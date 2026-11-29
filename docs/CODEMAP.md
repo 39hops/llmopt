@@ -624,7 +624,7 @@ Census: library 207, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-
 | qwen | qwen_family_probe.py | library | RESULTS, via:specs | RESULTS×2 | 1 | 1 | — | — |
 | qwen | qwen_gdn_kernel_qual.py | results-cited | RESULTS, specs | RESULTS×10, specs×1 | — | 1 | 1 | — |
 | qwen | qwen_gdn_obs.py | results-cited | RESULTS, specs | RESULTS×6, specs×1 | — | — | — | — |
-| qwen | qwen_gdn_promote.py | library | RESULTS | RESULTS×10 | 1 | 1 | 1 | — |
+| qwen | qwen_gdn_promote.py | library | RESULTS, via:specs | RESULTS×10 | 1 | 1 | 1 | — |
 | qwen | qwen_gdn_promote_collection.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | qwen | qwen_gdn_promote_obs.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | qwen | qwen_gdn_promote_study.sh | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
@@ -694,9 +694,9 @@ Census: library 207, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-
 | qwen | qwen_topset_census.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | qwen | qwen_tower_ladder.py | results-cited | RESULTS, via:specs | RESULTS×18 | — | 11 | — | — |
 | qwen | qwen_tree_adjudicate.py | library | RESULTS, specs | RESULTS×2, specs×1 | — | 1 | — | — |
-| qwen | qwen_w4_roofline.py | results-cited | RESULTS | RESULTS×5 | — | 1 | 1 | — |
-| qwen | qwen_w4_roofline_obs.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
-| qwen | qwen_w4_roofline_study.sh | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| qwen | qwen_w4_roofline.py | results-cited | RESULTS, specs | RESULTS×5, specs×2 | — | 1 | 1 | — |
+| qwen | qwen_w4_roofline_obs.py | results-cited | RESULTS, specs | RESULTS×3, specs×2 | — | — | — | — |
+| qwen | qwen_w4_roofline_study.sh | results-cited | RESULTS, specs | RESULTS×3, specs×1 | — | — | — | — |
 | qwen | qwen_whole0t.py | library | RESULTS, specs | RESULTS×7, specs×1 | 1 | 1 | 2 | — |
 | random | random_direction_control.py | library | RESULTS, specs | RESULTS×10, specs×3 | 1 | 2 | — | — |
 | rank | rank_read.py | spec-cited | specs | specs×2 | — | — | 1 | — |
