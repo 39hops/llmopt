@@ -66,15 +66,23 @@ class Problem:
                        else check_discovery)
             return checker(self._expr, prediction)
         if "Answer:" in prediction:
-            prediction = prediction.rsplit("Answer:", 1)[1].strip().splitlines()[0]
+            tail = prediction.rsplit("Answer:", 1)[1].strip()
+            prediction = tail.splitlines()[0] if tail else ""
         pred = parse_answer(prediction)
         if pred is None:
             return False
         try:
             if self.kind in ("integrate", "cint"):
-                # any antiderivative is correct: F'(pred) must equal integrand
+                # any antiderivative is correct: F'(pred) must equal integrand,
+                # but unevaluated Integral(...) expressions are not antiderivatives
+                if pred.has(sp.Integral):
+                    return False
                 pred = pred.subs(sp.Symbol("C"), 0)
                 return sp.simplify(sp.diff(pred, X) - self._expr) == 0
+            if self.kind == "differentiate" and pred.has(sp.Derivative):
+                return False
+            if self.kind == "limit" and pred.has(sp.Limit):
+                return False
             if self.kind == "eigenvalues":
                 # multiset equality, any order
                 got = pred if isinstance(pred, (tuple, list)) else (pred,)

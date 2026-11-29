@@ -305,8 +305,10 @@ def validate(doc: dict) -> dict:
             _validate_fence(rp["fence"], "refuted_if_predicate")
         _require(rp["direction"] in DIRECTIONS,
                  "refuted_if_predicate direction")
-        _require(isinstance(rp["value"], (int, float)),
-                 "refuted_if_predicate value must be numeric")
+        _require(bool(not isinstance(rp["value"], bool)
+                      and isinstance(rp["value"], (int, float))
+                      and math.isfinite(rp["value"])),
+                 "refuted_if_predicate value must be a finite real number")
     prec = doc.get("refutation_precedence")
     if prec is not None:
         _require(rp is not None,
@@ -434,10 +436,20 @@ def validate(doc: dict) -> dict:
                 _validate_fence(cj["fence"],
                                 f"bar {bar['id']} conjunct "
                                 f"{cj.get('measurement')!r}")
+                cunit = cj.get("unit", bar.get("unit"))
+                if cunit is not None:
+                    _require(cj["fence"]["unit"] == cunit,
+                             f"bar {bar['id']} conjunct "
+                             f"{cj.get('measurement')!r}: fence unit "
+                             f"{cj['fence']['unit']!r} differs from unit "
+                             f"{cunit!r}")
             _require(cj["direction"] in DIRECTIONS,
                      f"bar {bar['id']}: conjunct direction")
-            _require(isinstance(cj["value"], (int, float)),
-                     f"bar {bar['id']}: conjunct value must be numeric")
+            _require(bool(not isinstance(cj["value"], bool)
+                          and isinstance(cj["value"], (int, float))
+                          and math.isfinite(cj["value"])),
+                     f"bar {bar['id']}: conjunct value must be a finite "
+                     "real number")
     return doc
 
 
@@ -583,9 +595,25 @@ def adjudicate_refutation(prereg: dict, obs: dict,
             if by_id[i] != "FIRE":
                 return (f"NOT-REFUTED (condition: bar {i} "
                         f"{by_id[i]})")
+    if not obs.get("measurement_valid", False):
+        return ("UNRESOLVED (measurement_invalid: "
+                + obs.get("measurement_reason", "unstated") + ")")
     m = obs.get("measurements", {}).get(rp["measurement"])
     if m is None:
         return None
+    for key in ("metric", "population", "aggregation"):
+        if not isinstance(m.get(key), str) or not m.get(key):
+            raise MetricContractError(
+                "metric_identity_mismatch" if key == "metric"
+                else f"metric_{key}_mismatch",
+                f"refuted_if_predicate {rp['measurement']}: missing or "
+                f"invalid {key}={m.get(key)!r}")
+    if "fence" in rp and "unit" in m and m["unit"] != rp["fence"]["unit"]:
+        raise MetricContractError(
+            UNIT_MISMATCH,
+            f"refuted_if_predicate {rp['measurement']} fence unit "
+            f"{rp['fence']['unit']!r} differs from measurement unit "
+            f"{m['unit']!r}")
     value = _measured(m, f"refuted_if_predicate {rp['measurement']}")
     metric = Metric(value, m["metric"], m["population"],
                     m["aggregation"], provenance=m.get("provenance", ""))
@@ -645,12 +673,12 @@ def adjudicate_prereg(prereg: dict, obs: dict) -> list[BarOutcome]:
         # Contract check: the measurement must BE the registered
         # quantity. A mismatch is a pipeline bug, never an outcome.
         for key in ("metric", "population", "aggregation"):
-            if m[key] != bar[key]:
+            if m.get(key) != bar[key]:
                 raise MetricContractError(
                     "metric_identity_mismatch" if key == "metric"
                     else f"metric_{key}_mismatch",
                     f"bar {bar['id']} registered {key}={bar[key]!r}, "
-                    f"measurement carries {m[key]!r}")
+                    f"measurement carries {m.get(key)!r}")
         if "unit" in bar and m.get("unit") != bar["unit"]:
             raise MetricContractError(
                 UNIT_MISMATCH,
@@ -673,11 +701,12 @@ def adjudicate_prereg(prereg: dict, obs: dict) -> list[BarOutcome]:
             cm = obs.get("measurements", {}).get(cj["measurement"])
             if cm is None:
                 unresolved.append(f"conjunct {cj['measurement']}: not-run")
-                break
+                continue
             for key in ("metric", "population", "aggregation"):
-                if cm[key] != cj.get(key, bar[key]):
+                if cm.get(key) != cj.get(key, bar[key]):
                     raise MetricContractError(
-                        f"metric_{key}_mismatch",
+                        "metric_identity_mismatch" if key == "metric"
+                        else f"metric_{key}_mismatch",
                         f"bar {bar['id']} conjunct {cj['measurement']}")
             cunit = cj.get("unit", bar.get("unit"))
             if cunit is not None and cm.get("unit") != cunit:

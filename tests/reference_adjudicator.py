@@ -97,7 +97,7 @@ def bar_outcome(bar, obs):
         cm = ms.get(cj["measurement"])
         if cm is None:
             parts.append(UNRESOLVED)
-            break
+            continue
         if not _triple(cm, cj, bar):
             return REFUSE, "refuse"
         parts.append(predicate(cm.get("value"), cj["value"],
@@ -124,6 +124,8 @@ def refutation(doc, obs, bar_outcomes):
             return UNRESOLVED
         if bar_outcomes[i] != FIRE:
             return "NOT-REFUTED"
+    if not obs.get("measurement_valid", False):
+        return UNRESOLVED
     m = obs.get("measurements", {}).get(rp["measurement"])
     if m is None:
         return None
