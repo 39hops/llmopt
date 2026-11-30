@@ -1524,6 +1524,22 @@ ANSWER-FORM-0 + CENSOR-0 — the two desk residues of the EMITTER-DIVERGES suspe
 - `rolling(jobs, worker, wall_s, out_path, tag)` — Spawn-per-job rolling pool; kill at wall; stream rows.
 - `main()`
 
+### scratch/arithcode_poc.py
+Standalone deterministic integer arithmetic coding proof of concept.
+
+- `class BitWriter` (write_bit, finish)
+- `class BitReader` (read_bit)
+- `class IntArithEncoder` (encode_symbol, finish)
+- `class IntArithDecoder` (decode_symbol)
+- `_cum_from_counts(counts: Sequence[int]) -> list[int]`
+- `encode_static_o0(symbols: Sequence[int], vocab: int) -> tuple[bytes, dict]` — Static order-0 archive: magic(4B) + vocab(2B) + n(4B) + freqs(4B*V) + bits.
+- `decode_static_o0(archive: bytes) -> list[int]`
+- `_rescale_if_needed(counts: list[int], limit: int=1 << 20) -> None`
+- `encode_prequential(symbols: Sequence[int], vocab: int, order: int=2) -> tuple[bytes, dict]` — Online/prequential integer order-k archive: zero model bytes transmitted.
+- `decode_prequential(archive: bytes) -> list[int]`
+- `build_math_fixture(n_problems: int=120, seed: int=2026) -> tuple[list[int], int]` — Deterministic mathematical token fixture using MathTokenizer (V=40).
+- `main() -> None`
+
 ### scratch/assets_classify.py
 Classify every docs/assets/*.png into the figure taxonomy.
 
@@ -3247,6 +3263,17 @@ LOSS-FLOOR-1: empirical conditional entropy of the sat_s2 warm diet vs the measu
 ### scratch/lyap_compare.py
 Atlas-2 Lyapunov leg: function-space divergence between twin births. Observable (weight distance forbidden by doctrine): teacher-forced argmax disagreement on 200 fixed gen-4 rows — fraction of non-pad positions where the two models' greedy next- token predictions differ. Usage:   lyap_compare.py ckptA ckptB TAG   (d64/ffn256/heads4 assumed)
 
+
+### scratch/magic_bitboard_poc.py
+Magic-bitboard / perfect-hash analogy + bounded lossless BF16 plane codec.
+
+- `find_magic_hash(keys: list[int], table_bits: int, seed: int=0) -> tuple[int, int] | None` — Find a 64-bit multiplier M such that ((k * M) & 0xFFFFFFFFFFFFFFFF) >> shift
+- `bench_magic_bitboard() -> dict`
+- `encode_bf16_lossless(u16: np.ndarray) -> bytes` — Bit-exact lossless BF16 encoder (ZipNN-inspired plane split).
+- `decode_bf16_lossless(blob: bytes) -> np.ndarray`
+- `float32_to_bf16_u16(x: np.ndarray) -> np.ndarray`
+- `bench_bf16_codec() -> list[dict]`
+- `main() -> None`
 
 ### scratch/make_altpairs.py
 Farm verified ALTERNATIVE successors for a sample of corpus states (the distribution-rows bank, forward edition; motivated by the 2026-07-26 distribution readout: crystals put ZERO mass on equally-valid non-canonical moves). For each sampled unique cur, enumerate successors() (verified, non-identity) and keep children NOT already in the corpus as a nxt for that cur. Fork workers stream rows to shard files (killed-worker doctrine: partial shards survive the wall).
@@ -6989,7 +7016,7 @@ The certified integer core of the deterministic-birth program.
 
 - `rdiv(x, d)` — Round-half-away integer division, exact + deterministic.
 - `int_mm(a, w)` — [..., K] x [N, K] -> [..., N], exact int64 (order-free sum).
-- `isqrt_newton(x, iters=40)` — Exact elementwise floor-sqrt for int64 tensors (Newton +
+- `isqrt_newton(x, iters=40)` — Exact elementwise floor-sqrt for all non-negative int64 tensors
 - `mean_square_q32(x, dim, q=Q, eps32=EPS32)` — Mean square in Q16-squared units without false int64 overflow.
 - `rms_isqrt_q16(x, dim, q=Q, eps32=EPS32)` — Q16 magnitude for integer RMSNorm, exact floor square root.
 - `build_silu_tables()` — Shipped-bytes doctrine: build ONCE on cpu, pin the shas.
@@ -7576,9 +7603,9 @@ Derivation search: Stockfish-for-math foundations (roadmap #1).
 - `verify_edge(parent: sp.Expr, child: sp.Expr, *, exact: bool=False) -> bool` — Oracle check: a legal move preserves the value. Integral edges
 - `class _RuleTimeout`
 - `_timeboxed(fn, *args, default)` — Run fn under a RULE_WALL timer, returning default on timeout or
-- `successors(state: State, *, use_macros: bool=False, verify_p: float=1.0, only_rules: 'set[str] | None'=None, move_filter: 'Callable[[str], bool] | None'=None) -> Iterator[tuple[str, State]]` — Legal, non-identity, sympy-verified successor states. Rule moves
+- `successors(state: State, *, use_macros: bool=False, verify_p: float=1.0, only_rules: 'set[str] | None'=None, move_filter: 'Callable[[str], bool] | None'=None, exact: bool=False) -> Iterator[tuple[str, State]]` — Legal, non-identity, sympy-verified successor states. Rule moves
 - `class SearchResult`
-- `replay_verify(root: sp.Expr, history: tuple[str, ...], expected_expr: sp.Expr | None=None) -> bool` — Fully re-verify a winning path edge by edge (verify_p=1).
+- `replay_verify(root: sp.Expr, history: tuple[str, ...], expected_expr: sp.Expr | None=None, *, exact: bool=True) -> bool` — Fully re-verify a winning path edge by edge (verify_p=1).
 - `beam_search(expr: sp.Expr, *, width: int=8, max_plies: int=12, max_nodes: int | None=None, use_macros: bool=False, trace: list[State] | None=None, eval_fn: Callable[[State], float]=hce, proposer: Callable[[State, list[tuple[str, State]]], list[tuple[str, State]]] | None=None, propose_k: int | Callable[..., int] | None=None, verify_p: float=1.0, state_filter: 'Callable[[State], bool] | None'=None, select_fn: 'Callable[[list[State], int], list[State]] | None'=None, expand_rules: 'Callable[[State], set[str] | None] | None'=None, ply_hook: 'Callable[[int, list[State], int], bool] | None'=None) -> SearchResult` — Minimize hce over the rewrite tree. Returns the best solved
 
 ### llmopt/search/engine.py

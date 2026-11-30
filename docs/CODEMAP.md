@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 207, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-referenced 4, UNCITED 123 (of 990; library rows that are also doc-cited: 203)
+Census: library 209, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-referenced 4, UNCITED 123 (of 992; library rows that are also doc-cited: 203)
 
 ## scratch/
 
@@ -26,6 +26,7 @@ Census: library 207, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-
 | adjudicate | adjudicate_zx.py | library | specs, via:RESULTS | specs×1 | 1 | — | — | gate_zx.py |
 | anatomy | anatomy.py | results-cited | RESULTS, specs | RESULTS×5, specs×5 | — | — | 1 | — |
 | answerform0 | answerform0_censor0.py | results-cited | RESULTS, specs | RESULTS×4, specs×1 | — | — | — | — |
+| arithcode | arithcode_poc.py | library | — | — | 2 | — | — | — |
 | assets | assets_classify.py | spec-cited | specs | specs×1 | — | — | — | — |
 | atlas | atlas_precompute.py | spec-cited | specs | specs×1 | — | — | — | — |
 | atomdose1 | atomdose1_driver.sh | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | — | — | — |
@@ -313,6 +314,7 @@ Census: library 207, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-
 | lyap | lyap_compare.py | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | 2 | — | — |
 | lyapunov | lyapunov_birth.sh | UNCITED | — | — | — | — | — | — |
 | mac | mac_day_chain.sh | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
+| magic | magic_bitboard_poc.py | library | — | — | 1 | — | — | — |
 | make | make_altpairs.py | results-cited | RESULTS | RESULTS×1 | — | — | 1 | — |
 | make | make_ruleablate_shards.py | results-cited | RESULTS, specs | RESULTS×4, specs×2 | — | — | — | — |
 | make | make_union_diet.py | results-cited | specs, via:RESULTS | specs×1 | — | 1 | — | night_zx.sh |
