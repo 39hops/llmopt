@@ -1353,8 +1353,11 @@ regime tag on every bullet is the fence.
   sparsity contributed nothing measurable at that fraction. The three
   controls ran at seed 1234 and are not seed-paired to the R5 arms at
   seeds 111/222/333, so the 0-versus-82 contrast is across seeds (fence
-  back-booked by AMENDMENT FRONT-PAGE-RECEIPTS-2026-10-13). ([VERDICT
-  MOE-GT-1-R6](RESULTS.md#L19108 "id:2026-08-04-verdict-moe-gt-1-r6-the").)
+  back-booked by AMENDMENT FRONT-PAGE-RECEIPTS-2026-10-13).
+  **PROVISIONALLY UNRESOLVED (2026-11-29):** scored under the unpatched
+  SymPy oracle without saved raw answers; see
+  [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026").
+  ([VERDICT MOE-GT-1-R6](RESULTS.md#L19108 "id:2026-08-04-verdict-moe-gt-1-r6-the").)
 - [SINGLE-SEED] [FORMAT-BOUND] [FREE-RUN-GATED]
   [REGIME-SCOPED: measured deployment artifacts] At one unspent seed the
   argmax over masked fractions stayed at 45.3% (82/120 against a paired
@@ -1543,8 +1546,12 @@ regime tag on every bullet is the fence.
   EX1-C30-REPL-3](RESULTS.md#L22034 "id:2026-08-07-verdict-ex1-c30-repl-3-unresolved")). One gate
   seed; swapped sets derived from the frozen coverage-ladder draws;
   the bisection ladder (k=2, k=1) is the registered follow-up.
+  **ORACLE-BYPASS NOTICE (2026-11-29):** full re-scoring confirmed 123
+  of 289 booked `EX-ANAT-1` solves (42.6%) were SymPy-solver bypasses;
+  booked solve counts do not stand under the restricted oracle.
   ([PRE-REG EX-ANAT-1](RESULTS.md#L21603 "id:2026-08-06-pre-reg-ex-anat-1-the"); [VERDICT
-  EX-ANAT-1](RESULTS.md#L21639 "id:2026-08-06-verdict-ex-anat-1-p-follow").)
+  EX-ANAT-1](RESULTS.md#L21639 "id:2026-08-06-verdict-ex-anat-1-p-follow");
+  [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026").)
 - [MECHANISM-CONFIRMED] [FORMAT-BOUND] [FREE-RUN-GATED]
   [REGIME-SCOPED: measured deployment artifacts] The carrier
   mechanism decomposes: named top-demand exclusive experts are
@@ -1564,12 +1571,17 @@ regime tag on every bullet is the fence.
   beats-full NOT claimed; full-model baselines vary by gate seed
   (64/60/73), so mask-versus-full comparisons stay paired per
   seed. One gate seed for the arm batteries; the symmetric-swap
-  claim localizes to the k=4 exchange.
+  claim localizes to the k=4 exchange. **ORACLE-BYPASS NOTICE
+  (2026-11-29):** full re-scoring confirmed 188 of 601 `EX-ANAT-1B`
+  solves (31.3%) and 385 of 984 `EX-ANAT-2` solves (39.1%) were
+  SymPy-solver bypasses; booked solve counts do not stand under the
+  restricted oracle.
   ([VERDICT EX-ANAT-1B](RESULTS.md#L21704 "id:2026-08-06-verdict-ex-anat-1b-p-follow"); [VERDICT
   EX-ANAT-2](RESULTS.md#L21943 "id:2026-08-07-verdict-ex-anat-2-p-portable"); [VERDICT
   EX1-C30-REPL](RESULTS.md#L22007 "id:2026-08-07-verdict-ex1-c30-repl-p-third"); [VERDICT
   EX1-C30-REPL-3](RESULTS.md#L22034 "id:2026-08-07-verdict-ex1-c30-repl-3-unresolved"); [DESK
-  R-EMISSION-0](RESULTS.md#L21850 "id:2026-08-07-desk-r-emission-0-emission-and").)
+  R-EMISSION-0](RESULTS.md#L21850 "id:2026-08-07-desk-r-emission-0-emission-and");
+  [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026").)
 - [RETRACTED] [FORMAT-BOUND] [FREE-RUN-GATED]
   [REGIME-SCOPED: measured deployment artifacts] Two crest claims
   book at three fresh paired gate seeds each (the discovery pool
@@ -2600,7 +2612,10 @@ regime tag on every bullet is the fence.
   causally asymmetric (DECODE preserves prompt-built state and
   first-token prediction); crest now 9/9 seeds across three
   triples; single 4-bit instrument, identity by cell-exact
-  qualification evidence.
+  qualification evidence. **ORACLE-BYPASS NOTICE (2026-11-29):**
+  dissects the named-80 deletion crest retracted in `EX-FRESH` using
+  the same unpatched SymPy oracle; booked solve counts are subject to
+  [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026").
   ([VERDICT EX6-PHASE-0](RESULTS.md#L38436 "id:2026-08-21-verdict-ex6-phase-0-the-prompt").)
 
 - Expert-reuse temporal structure beyond recency is real offline and

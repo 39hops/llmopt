@@ -43,20 +43,22 @@ initialization. The rest of the vocabulary is in the
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/web/routing_crest-dark.png">
-  <img alt="A 30B-class mixture-of-experts masked to 58 of 128 experts per layer. Demand-ranked selection averages 81 of 120 against the paired full model's 66; two random masks and an anti-demand mask at the identical keep fraction score zero." src="docs/assets/web/routing_crest.png">
+  <img alt="Provisionally unresolved (scored under the unpatched SymPy oracle): a 30B-class mixture-of-experts masked to 58 of 128 experts per layer reported 81 of 120 against the paired full model's 66; two random masks and an anti-demand mask at the identical keep fraction reported zero. Raw answers were not saved." src="docs/assets/web/routing_crest.png">
 </picture>
 
-The score is the number solved out of 120 generated math problems, each answer checked
-by symbolic equivalence, never by string match. Masking Qwen3-30B-A3B-4bit
-(the 30B mixture-of-experts model behind every MoE result here, from
+Under the unpatched `Problem.check()` oracle, masking Qwen3-30B-A3B-4bit
+(the 30B mixture-of-experts model behind the MoE runs here, from
 `mlx-community`) to the top 45.3% of its per-layer math-demand experts,
-ranked by how often its router selected them on math prompts, **beat the paired full model at all six paired
-seeds**: 80, 82, 81 against 63, 73, 63 at the three registered ones, pooled
-+14.7 against a +7 bar declared before the run. At the identical keep fraction,
-random and anti-demand masks score nothing at all. The effect is selection,
-not sparsity, and *why* it happens is still unexplained. Scope: one model,
-one keep rule, mathgen L1–3, Mac MLX; the zero-scoring controls ran at their
-own seed and are not paired to those arms.
+ranked by how often its router selected them on math prompts, reported
+scores above the paired full model at six paired seeds: 80, 82, 81 against
+63, 73, 63 at the three registered seeds, pooled +14.7 against a +7 bar
+declared before the run, while random and anti-demand masks at the identical
+keep fraction reported zero. Because raw generated answers were not logged
+for `MOE-GT-1-R4/R5/R6` and downstream `EX-ANAT`/`EX-FRESH` re-scoring
+found 15.0% to 42.6% SymPy-solver bypasses under that same oracle, whether
+this selection contrast holds under the restricted oracle is provisionally
+unresolved. Scope: one model, one keep rule, mathgen L1-3, Mac MLX; the
+zero-scoring controls ran at their own seed and are not paired to those arms.
 
 **Averaging independently born weights does not degrade a model. It ends it.**
 
@@ -245,10 +247,12 @@ receipt lock records which is which.
 
 ## What remains uncertain
 
-**The crest has no mechanism.** Why masking the 30B MoE to its demand
-coalition beats full width on mathematics is unexplained. The two quantities a
-keep rule optimizes — coverage and recall of demanded experts — were measured
-not to predict even the *sign* of the effect.
+**The demand-masking crest is provisionally unresolved and has no mechanism.**
+Whether masking the 30B MoE to its demand coalition beats full width under the
+restricted oracle is unverified because raw answers were not logged for
+`MOE-GT-1-R4/R5/R6`. Even under the original scores, the two quantities a keep
+rule optimizes (coverage and recall of demanded experts) were measured not to
+predict even the *sign* of the effect.
 
 **The `EX-FRESH` swap-crest and deletion-crest claims are retracted (2026-11-29).**
 Full re-scoring of all 1,440 logged `EX-FRESH` answers under the restricted

@@ -178,8 +178,8 @@
   },
   "routing_crest": {
     "kind": "gate_track",
-    "title": "Which experts you keep is the difference between 0 and 81 of 120",
-    "scope": "Demand-ranked 58/128 masks beat the paired full model at every seed; random and anti-demand at the same keep score zero.",
+    "title": "Routing crest: 0 vs 81 of 120 (PROVISIONALLY UNRESOLVED)",
+    "scope": "Reported under unpatched SymPy oracle (raw answers unlogged); see AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29.",
     "denominator": 120,
     "arms": [
       {
@@ -225,10 +225,11 @@
         "mask": 81
       }
     ],
-    "fence": "VERDICT MOE-GT-1-R5/R6 · RESULTS.md#L18927 · masked v full PAIRED at seeds 111/222/333 (+17/+9/+18, pooled +14.7 v a +7 bar; full mean 66.33 drawn as 66); controls at seed 1234, NOT seed-paired · Mac MLX · mathgen L1-3",
+    "fence": "PROVISIONALLY UNRESOLVED (AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29) · VERDICT MOE-GT-1-R5/R6 · RESULTS.md#L18927 · Mac MLX · mathgen L1-3",
     "fence_ids": [
       "2026-08-04-verdict-moe-gt-1-r5-confirmed",
-      "2026-08-04-verdict-moe-gt-1-r6-the"
+      "2026-08-04-verdict-moe-gt-1-r6-the",
+      "2026-11-29-amendment-ex-sympy-oracle-bypass-2026"
     ]
   },
   "honesty_ledger": {
