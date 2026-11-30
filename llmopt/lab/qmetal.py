@@ -699,11 +699,14 @@ class _Resident:
         x = x if isinstance(x, mx.array) else mx.array(np.asarray(x))
         if x.dtype != mx.float32:
             x = x.astype(mx.float32)
+        if x.ndim == 0 or x.shape[-1] != C:
+            got = () if x.ndim == 0 else x.shape[-1]
+            raise ValueError(f"x width {got} != C {C}")
         squeeze = x.ndim == 1
-        x2 = x.reshape(1, -1) if squeeze else x.reshape(-1, C)
-        if x2.shape[1] != C:
-            raise ValueError(f"x width {x2.shape[1]} != C {C}")
+        x2 = x.reshape(1, C) if squeeze else x.reshape(-1, C)
         T = x2.shape[0]
+        if T == 0:
+            return mx.zeros((0, R), dtype=mx.float32)
         min_t = self.gemm_min_t if self.gemm_min_t is not None else GEMM_MIN_T_BY_CODEC[self.codec]
         scope = gemm_scope_state()
         allowed = self.prefill_gemm if scope is None else scope

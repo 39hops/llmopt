@@ -48,15 +48,18 @@ def int_mm(a, w):
     return (a.unsqueeze(-2) * w).sum(-1)
 
 
+_MAX_ISQRT_I64 = 3037000499  # floor(sqrt(2**63 - 1))
+
+
 def isqrt_newton(x, iters=40):
-    """Exact elementwise floor-sqrt for int64 tensors (Newton +
-    two-sided correction; r clamped >= 1 inside the loop)."""
+    """Exact elementwise floor-sqrt for all non-negative int64 tensors
+    [0, 2**63 - 1] without signed int64 overflow in r + x // r or (r+1)^2."""
     x = x.clone()
-    r = x.clone().clamp(min=1)
+    r = x.clone().clamp(min=1, max=_MAX_ISQRT_I64 + 1)
     for _ in range(iters):
         r = ((r + x // r) // 2).clamp(min=1)
-    r = torch.where(r * r > x, r - 1, r)
-    r = torch.where((r + 1) * (r + 1) <= x, r + 1, r)
+    r = torch.where(r > x // r, r - 1, r)
+    r = torch.where((r < _MAX_ISQRT_I64) & ((r + 1) <= x // (r + 1)), r + 1, r)
     return torch.where(x <= 0, torch.zeros_like(x), r)
 
 

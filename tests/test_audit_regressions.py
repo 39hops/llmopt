@@ -341,3 +341,51 @@ def test_tfim_ansatz_n2_entangles_instead_of_cancelling_cz():
     # Single-qubit n=1 should not apply self-CZ (remains equal to RY only)
     p1 = np.array([0.7])
     assert np.allclose(ansatz_state(p1, n=1, layers=1), ansatz_state(p1, n=1, layers=0))
+
+
+# --------------------------------------------------------- intmath & codecs
+
+def test_isqrt_newton_handles_int64_upper_boundary_without_overflow():
+    import torch
+    from llmopt.intmath import isqrt_newton
+    vals = torch.tensor([0, 1, 3037000499**2 - 1, 3037000499**2, (1 << 63) - 1], dtype=torch.int64)
+    got = isqrt_newton(vals).tolist()
+    assert got == [0, 1, 3037000498, 3037000499, 3037000499]
+
+
+def test_qcodec_fast_rejects_trailing_bytes_and_zero_dims():
+    from llmopt.lab.qcodec_fast import S16Rows, W4Rows
+    w4_valid = b"\x7f" * 1 + b"\x00" * 2048 + b"\x00" * 32
+    W4Rows(w4_valid, (1, 128))
+    with pytest.raises(ValueError):
+        W4Rows(w4_valid + b"\x00" * 16, (1, 128))
+    with pytest.raises(ValueError):
+        W4Rows(b"\x00" * 2048, (0, 128))
+
+    s16_valid = b"\x7f" * 1 + b"\x00" * 32 + b"\x00" * 64
+    S16Rows(s16_valid, (1, 128))
+    with pytest.raises(ValueError):
+        S16Rows(s16_valid + b"\x00" * 8, (1, 128))
+    with pytest.raises(ValueError):
+        S16Rows(b"\x00" * 32, (0, 128))
+
+
+def test_qmetal_rejects_wrong_width_2d_input_and_handles_empty_batch():
+    mx = pytest.importorskip("mlx.core")
+    from llmopt.lab.qmetal import W4Metal
+    R, C = 4, 128
+    nb = (R * C) // 128
+    buf = bytes([127] * nb) + b"\x00" * 2048 + b"\x00" * ((R * C) // 4)
+    res = W4Metal(buf, (R, C))
+    # (2, 64) has total size 128 == C but wrong width 64 != 128
+    with pytest.raises(ValueError):
+        res.gemm(mx.ones((2, 64), mx.float32))
+    out_empty = res.gemm(mx.zeros((0, C), mx.float32))
+    assert out_empty.shape == (0, R)
+
+
+def test_replay_verify_defaults_to_exact_symbolic_mode():
+    import inspect
+    from llmopt.search.derivation import replay_verify
+    sig = inspect.signature(replay_verify)
+    assert sig.parameters["exact"].default is True
