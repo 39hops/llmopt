@@ -238,7 +238,7 @@
     "parts": [
       {
         "label": "Replicated",
-        "value": 47,
+        "value": 46,
         "entity": "champion",
         "note": "holds at n≥3 paired seeds"
       },
@@ -262,7 +262,7 @@
       },
       {
         "label": "Retracted",
-        "value": 5,
+        "value": 6,
         "entity": "null",
         "note": "withdrawn in writing"
       }

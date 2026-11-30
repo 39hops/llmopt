@@ -36,7 +36,10 @@ says which arms are paired; a model is born when it is trained from a fresh
 initialization. The rest of the vocabulary is in the
 [glossary](GLOSSARY.md).
 
-**Which experts you keep is the difference between 0 and 81 of 120.**
+**Which experts you keep is the difference between 0 and 81 of 120 (PROVISIONALLY UNRESOLVED).**
+
+> **Evaluation-integrity notice (2026-11-29, `AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29`):**
+> An independent audit found that `llmopt/mathgen/problems.py:parse_answer()` called `sympy.parsing.sympy_parser.parse_expr(..., evaluate=True)` without restricting `global_dict`, allowing raw SymPy calls (`diff(...)`, `limit(...)`, `integrate(...)`) and unevaluated `Integral(...)` outputs to pass `Problem.check()`. Full re-scoring of the downstream `EX-ANAT-1..5` and `EX-FRESH` batteries (11,640 rows) confirmed 1,590 of 5,554 booked solves (28.6%) were SymPy-solver bypasses, retracting the `EX-FRESH` swap-crest and deletion-crest claims. Because `MOE-GT-1-R4/R5/R6` ran on the same model and oracle without saving raw generated answer text, the routing-crest headline below is **provisionally unresolved** pending re-evaluation under the restricted oracle and should not be treated as independently established.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/web/routing_crest-dark.png">
@@ -105,7 +108,7 @@ narrows again at k=128.
 </picture>
 
 <!-- llmopt:generated honesty-ledger:start -->
-The 434 curated claims in FINDINGS by maturity: 47 replicated, 102 mechanism-confirmed, 223 single-seed, 57 null, 5 retracted. 62 of 434 (14.3%) are null or retracted; 223 of 434 (51.4%) are single-seed.
+The 434 curated claims in FINDINGS by maturity: 46 replicated, 102 mechanism-confirmed, 223 single-seed, 57 null, 6 retracted. 63 of 434 (14.5%) are null or retracted; 223 of 434 (51.4%) are single-seed.
 <!-- llmopt:generated honesty-ledger:end -->
 
 Nulls and retractions sit beside the wins at the same prominence, because a
@@ -247,15 +250,15 @@ coalition beats full width on mathematics is unexplained. The two quantities a
 keep rule optimizes — coverage and recall of demanded experts — were measured
 not to predict even the *sign* of the effect.
 
-**The best current candidate is interference removal**, reachable either by
-the demand mask or by deleting a named 80-expert carrier population, 1.3% of
-the bank. Both forms replicated at three fresh paired seeds, with the router
-measured over-inclusive at the carriers' rank class. A control run in the same session
-complicated it: a matched-size random fill resurrected a dead core about as
-well as the verbal-branch fill, but that random pool was itself ~45%
-verbal-branch experts. Fills that exclude the verbal branch score 0 and 7 of
-120 against 16 to 55 for fills that include it. So the verbal population is
-necessary and recall does not organize it; what is *sufficient* is unmeasured.
+**The `EX-FRESH` swap-crest and deletion-crest claims are retracted (2026-11-29).**
+Full re-scoring of all 1,440 logged `EX-FRESH` answers under the restricted
+oracle (`AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29`) showed that 285 of 892
+booked solves (32.0%) were SymPy-solver bypasses (`diff`, `limit`, `integrate`,
+`Integral`) executed by `parse_expr(..., evaluate=True)`. Clean scores invert
+the swap-crest (112/360 against full 157/360) and collapse the 80-expert
+deletion-crest (155/360 against full 157/360 and 183/360 for the matched-rank
+random control). The earlier `MOE-GT-1-R5` demand-masking crest remains
+provisionally unresolved because its raw answer text was not logged.
 
 **The calibration-free packing law has a measured boundary.** It holds on
 at-capacity house crystals and does not transport to Qwen2.5-0.5B, where

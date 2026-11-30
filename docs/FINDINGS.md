@@ -1337,8 +1337,14 @@ regime tag on every bullet is the fence.
   against a registered +7 bar. Six paired seeds are the replication
   route; the claim is a gate claim on one vehicle, one keep rule, and
   mathgen L1-3, not a general quality claim, and the text/coherence
-  dissociation still applies. ([VERDICT MOE-GT-1-R4](RESULTS.md#L18861 "id:2026-08-04-verdict-moe-gt-1-r4-the");
-  [VERDICT MOE-GT-1-R5](RESULTS.md#L18927 "id:2026-08-04-verdict-moe-gt-1-r5-confirmed").)
+  dissociation still applies. PROVISIONALLY UNRESOLVED (2026-11-29):
+  raw answer text was not logged for R4/R5/R6, and the same
+  Problem.check()/parse_answer() oracle was later confirmed to execute
+  SymPy solver calls in EX-ANAT-1..5 and EX-FRESH; re-evaluation under
+  the restricted oracle is required before treating this claim as
+  established. ([VERDICT MOE-GT-1-R4](RESULTS.md#L18861 "id:2026-08-04-verdict-moe-gt-1-r4-the");
+  [VERDICT MOE-GT-1-R5](RESULTS.md#L18927 "id:2026-08-04-verdict-moe-gt-1-r5-confirmed");
+  [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026").)
 - [MECHANISM-CONFIRMED] [FORMAT-BOUND] [FREE-RUN-GATED]
   [REGIME-SCOPED: measured deployment artifacts] The effect is
   selection, not sparsity: at the identical 45.3% keep fraction, two
@@ -1564,40 +1570,25 @@ regime tag on every bullet is the fence.
   EX1-C30-REPL](RESULTS.md#L22007 "id:2026-08-07-verdict-ex1-c30-repl-p-third"); [VERDICT
   EX1-C30-REPL-3](RESULTS.md#L22034 "id:2026-08-07-verdict-ex1-c30-repl-3-unresolved"); [DESK
   R-EMISSION-0](RESULTS.md#L21850 "id:2026-08-07-desk-r-emission-0-emission-and").)
-- [REPLICATED] [FORMAT-BOUND] [FREE-RUN-GATED]
+- [RETRACTED] [FORMAT-BOUND] [FREE-RUN-GATED]
   [REGIME-SCOPED: measured deployment artifacts] Two crest claims
   book at three fresh paired gate seeds each (the discovery pool
   quarantined): a keep-set derived by identity surgery from two
   ~0.72-recall draws beats the full model (+53 pooled, 3/3), and
   deleting a NAMED 80-expert carrier set — 1.3% of the bank, 98.7%
   keep — beats the full model (+55 pooled) and beats matched-rank
-  random deletion (+27 pooled), 3/3 both. The carrier population is
-  REGIME-DUAL: the same named experts that transform carrier-poor
-  masked sets are net interference in the full router (single-seed
-  discovery +17 over full, controls +3/+7, decode-lens set quiet at
-  +4), and they are prefill-tilted in free routing (2.21x bank
-  share on prompt reading, 0.84x on decode — one decode trajectory,
-  descriptive). The control carried
-  its own finding: rank-matched random deletion alone beats full
-  (+28 pooled, 3/3) — the router is over-inclusive at the carrier
-  rank class, and identity roughly doubles the deletion gain. Two
-  interventions at opposite keep fractions (54.7% and 98.7%) land
-  the same gain class, consistent with one interference-removal
-  mechanism. CLAIM HIERARCHY, for weighting: GT-1's crest (+14.7
-  pooled, 6/6 paired seeds, 45.3% keep) remains the MOST-REPLICATED
-  crest claim (its per-seed effect is smaller; seed count is the
-  hierarchy axis); the swap and deletion crests are n=3 each
-  with their discovery seeds quarantined; the over-inclusion
-  finding is n=3 but scoped to the carriers' rank class only — a
-  uniform-random deletion control (pre-registration owed) must run
-  before any "generally over-inclusive" reading (that control has
-  since run: VERDICT EX4-UNIF, RESULTS.md#L28597, neither primary
-  bar fires; see the bullet in this section anchored there). Scope: one
-  vehicle, mathgen L1-3, drift finding scoped
-  to the carriers' rank class.
+  random deletion (+27 pooled), 3/3 both. RETRACTED (2026-11-29,
+  AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29): full re-scoring of all
+  1,440 EX-FRESH answers under the restricted oracle confirmed that 285
+  of 892 booked solves (32.0%) were SymPy-solver bypasses executed by
+  parse_expr(..., evaluate=True) (diff/limit/integrate/Integral). Clean
+  scores invert the swap-crest (112/360 vs full 157/360, -45, worse on
+  all three seeds) and collapse the deletion-crest (155/360 vs full
+  157/360, -2; loses by -28 to matched-rank random control 183/360).
   ([VERDICT EX-ANAT-3](RESULTS.md#L22353 "id:2026-08-07-verdict-ex-anat-3-neither-bar"); [DESK
   EX-ANAT-3-0](RESULTS.md#L22128 "id:2026-08-07-desk-ex-anat-3-0-the"); [VERDICT
-  EX-FRESH](RESULTS.md#L22454 "id:2026-08-07-verdict-ex-fresh-both-crest-claims").)
+  EX-FRESH](RESULTS.md#L22454 "id:2026-08-07-verdict-ex-fresh-both-crest-claims");
+  [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026").)
 - [NULL] [REGIME-SCOPED: toy weight-space subjects] Training
   DIRECTION (forward versus reverse curriculum) is invisible to
   weight readers across every inspected representation while
