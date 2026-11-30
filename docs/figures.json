@@ -225,11 +225,10 @@
         "mask": 81
       }
     ],
-    "fence": "PROVISIONALLY UNRESOLVED (AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29) · VERDICT MOE-GT-1-R5/R6 · RESULTS.md#L18927 · Mac MLX · mathgen L1-3",
+    "fence": "PROVISIONALLY UNRESOLVED (AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29) · VERDICT MOE-GT-1-R5/R6 · RESULTS.md#L18927 · full mean 66.33 drawn as 66 · controls at seed 1234, NOT seed-paired · Mac MLX · mathgen L1-3",
     "fence_ids": [
       "2026-08-04-verdict-moe-gt-1-r5-confirmed",
-      "2026-08-04-verdict-moe-gt-1-r6-the",
-      "2026-11-29-amendment-ex-sympy-oracle-bypass-2026"
+      "2026-08-04-verdict-moe-gt-1-r6-the"
     ]
   },
   "honesty_ledger": {
