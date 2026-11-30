@@ -130,6 +130,8 @@ def check_discovery(payload, prediction: str) -> bool:
             step_expr = parse_answer(s[5:])
     if closed is None or base_expr is None or step_expr is None:
         return False
+    if closed.has(sp.Sum) or step_expr.has(sp.Sum):
+        return False
     try:
         if sp.simplify(base_expr - base_truth) != 0:
             return False  # base must equal the sum's real value a_1

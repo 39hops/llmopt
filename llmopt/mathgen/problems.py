@@ -35,14 +35,45 @@ _PARSE_LOCALS = {
     "n": sp.Symbol("n"), "k": sp.Symbol("k"),
 }
 
+# Restricted global_dict: prevents parse_expr(..., evaluate=True) from
+# invoking SymPy solvers/operators (diff, integrate, limit, Integral,
+# Derivative, Limit, Sum, dsolve, solve, etc.) on model output.
+_PARSE_GLOBALS = {
+    "__builtins__": {},
+    "Symbol": sp.Symbol,
+    "Integer": sp.Integer,
+    "Float": sp.Float,
+    "Rational": sp.Rational,
+    "Tuple": sp.Tuple,
+    "abs": sp.Abs,
+    "Abs": sp.Abs,
+    "oo": sp.oo,
+    "zoo": sp.zoo,
+    "nan": sp.nan,
+    "asin": sp.asin,
+    "acos": sp.acos,
+    "atan": sp.atan,
+    "sinh": sp.sinh,
+    "cosh": sp.cosh,
+    "tanh": sp.tanh,
+    "sec": sp.sec,
+    "csc": sp.csc,
+    "cot": sp.cot,
+    "factorial": sp.factorial,
+}
+
 
 def parse_answer(text: str):
-    """Parse a model-produced expression. Returns None on garbage."""
+    """Parse a model-produced expression. Returns None on garbage or
+    disallowed solver/operator calls (diff, integrate, limit, etc.)."""
     text = text.strip().rstrip(".")
     if "=" in text:  # tolerate "F(x) = ..." style
         text = text.split("=")[-1]
     try:
-        return parse_expr(text, local_dict=_PARSE_LOCALS, evaluate=True)
+        return parse_expr(
+            text, local_dict=_PARSE_LOCALS, global_dict=_PARSE_GLOBALS,
+            evaluate=True,
+        )
     except Exception:
         return None
 

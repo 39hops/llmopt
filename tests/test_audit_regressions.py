@@ -193,16 +193,30 @@ def test_integrate_check_rejects_unevaluated_integral():
     assert p.check(p.answer) is True
     assert p.check(f"Integral({p._expr}, x)") is False
     assert p.check(f"Integral({p._expr}, x) + C") is False
+    assert p.check(f"integrate({p._expr}, x)") is False
 
 
 def test_differentiate_and_limit_check_reject_unevaluated_operators():
     pd = make_differentiate(level=1, seed=0)
     assert pd.check(pd.answer) is True
     assert pd.check("Derivative(x**2, x)") is False
+    assert pd.check(f"diff({pd.prompt.split(': ')[-1]}, x)") is False
 
     pl = make_limit(level=1, seed=0)
     assert pl.check(pl.answer) is True
     assert pl.check("Limit(x, x, 0)") is False
+    assert pl.check("limit((x**2 - 1)/(x - 1), x, 1)") is False
+
+
+def test_prove_discover_rejects_unevaluated_sum():
+    from llmopt.mathgen.proofs import make_prove_discover
+    p = make_prove_discover(level=1, seed=0)
+    a_k, base = p._expr
+    assert p.check(p.answer) is True
+    fake = (f"CLOSED: Sum({a_k}, (k, 1, n))\n"
+            f"BASE: {base}\n"
+            f"STEP: Sum({a_k}, (k, 1, n+1))")
+    assert p.check(fake) is False
 
 
 def test_problem_check_handles_trailing_answer_marker_without_indexerror():
