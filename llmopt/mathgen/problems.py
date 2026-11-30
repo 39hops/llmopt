@@ -80,13 +80,16 @@ _ALLOWED_AST_NODES = (
 
 
 def _ast_safe_math(text: str, max_nodes: int = 250) -> bool:
-    """Reject attribute access (e.g. (x**2).diff(x), x.__class__),
-    subscripts, lambdas, comprehensions, and non-whitelisted calls before
-    sympy's eval-based parse_expr runs."""
+    """Fail-closed AST validator run before sympy's eval-based parse_expr.
+
+    Rejects syntax errors (preventing SymPy tokenizer bypasses such as
+    ``(x**2).diff(x) + 0!``), attribute access, subscripts, lambdas,
+    comprehensions, and any call not in _ALLOWED_CALL_NAMES.
+    """
     try:
-        tree = ast.parse(text.replace("^", "**"), mode="eval")
+        tree = ast.parse(text, mode="eval")
     except SyntaxError:
-        return True  # let parse_expr handle/reject non-Python math syntax
+        return False
     nodes = list(ast.walk(tree))
     if len(nodes) > max_nodes:
         return False

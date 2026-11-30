@@ -97,14 +97,18 @@ def _subs_eval(e: sp.Expr) -> sp.Expr:
     return e.xreplace(repl) if repl else e
 
 
-def _is_zero(d: sp.Expr) -> bool:
-    """Bounded zero-test for edge verification. simplify() can burn
-    20+ minutes on 18-op exp/log/trig mixes (measured 2026-07-07), so:
-    expand fast path -> deterministic multi-point numeric screen (30
-    digits; identically-zero elementary expressions vanish at generic
-    points with overwhelming probability) -> simplify only for the
-    rare ambiguous leftovers. Terminal answers are still checked fully
-    symbolically in tests/bench; this bounds *edge* cost only."""
+def _is_zero(d: sp.Expr, *, exact: bool = False) -> bool:
+    """Bounded zero-test for edge verification.
+
+    When ``exact=False`` (default in-search mode), uses an expand fast path
+    followed by a 3-point numerical screen (with mixed signs) for
+    branch-free expressions to avoid 20+ minute simplify() stalls on complex
+    intermediate states. This numerical screen is a fast heuristic filter,
+    NOT a general symbolic proof of identity. Expressions containing
+    branch-cut / sign-sensitive operators (Abs, sign, log, Piecewise,
+    fractional powers) or calls with ``exact=True`` bypass the numerical
+    screen and require exact symbolic simplification ``sp.simplify(d) == 0``.
+    """
     d = sp.expand(d)
     if d == 0:
         return True
@@ -120,11 +124,14 @@ def _is_zero(d: sp.Expr) -> bool:
         d.has(sp.Abs, sp.sign, sp.log, sp.Piecewise)
         or any(not p.exp.is_integer for p in d.atoms(sp.Pow))
     )
-    if frees and not has_branch:
+    if frees and not exact and not has_branch:
         decided = True
+        signs = (1, -1, 1)
         for k in range(3):
             subs = {
-                v: sp.Float("0.7183") + sp.Rational(17 * (k + 1) + 5 * i, 100)
+                v: signs[k] * (
+                    sp.Float("0.7183") + sp.Rational(17 * (k + 1) + 5 * i, 100)
+                )
                 for i, v in enumerate(frees)
             }
             try:
@@ -142,7 +149,7 @@ def _is_zero(d: sp.Expr) -> bool:
     return sp.simplify(d) == 0
 
 
-def verify_edge(parent: sp.Expr, child: sp.Expr) -> bool:
+def verify_edge(parent: sp.Expr, child: sp.Expr, *, exact: bool = False) -> bool:
     """Oracle check: a legal move preserves the value. Integral edges
     are verified modulo an additive constant (antiderivatives are an
     equivalence class); Derivative-only edges must match exactly.
@@ -175,13 +182,13 @@ def verify_edge(parent: sp.Expr, child: sp.Expr) -> bool:
                 )
                 frees = parent.free_symbols | child.free_symbols
                 if has_def or not frees:
-                    return _is_zero(parent.doit() - child.doit())
+                    return _is_zero(parent.doit() - child.doit(), exact=exact)
                 d = parent - child
                 return all(
-                    _is_zero(sp.diff(d, v).doit(integrals=False))
+                    _is_zero(sp.diff(d, v).doit(integrals=False), exact=exact)
                     for v in frees)
             return _is_zero(parent.doit(integrals=False)
-                            - child.doit(integrals=False))
+                            - child.doit(integrals=False), exact=exact)
         except Exception:
             return False
 

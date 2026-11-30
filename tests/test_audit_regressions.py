@@ -228,10 +228,24 @@ def test_problem_check_handles_trailing_answer_marker_without_indexerror():
 def test_parse_answer_blocks_method_calls_and_dunder_attribute_access():
     from llmopt.mathgen.problems import parse_answer
     assert parse_answer("(x**2).diff(x)") is None
+    assert parse_answer("(x**2).diff(x) + 0!") is None
     assert parse_answer("(x**2).integrate(x)") is None
     assert parse_answer("(sin(x)/x).limit(x, 0)") is None
     assert parse_answer("x.__class__.__mro__") is None
     assert parse_answer("2*x + sin(x) - pi/3") is not None
+
+
+def test_is_zero_exact_mode_rejects_vanishing_sample_polynomial():
+    import sympy as sp
+    from llmopt.search.derivation import _is_zero
+    x = sp.Symbol("x")
+    p = (
+        (x - sp.Rational(8883, 10000))
+        * (x + sp.Rational(10583, 10000))
+        * (x - sp.Rational(12283, 10000))
+    )
+    assert _is_zero(p, exact=True) is False
+    assert _is_zero(sp.Rational(1, 10**26) * x, exact=True) is False
 
 
 def test_problem_check_handles_infinite_limits_and_trig_antiderivatives():

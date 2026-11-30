@@ -7572,8 +7572,8 @@ Derivation search: Stockfish-for-math foundations (roadmap #1).
 - `hce(state: State) -> float` — Hand-crafted evaluation, v0. Lower is better.
 - `_euler_rewrite(e: sp.Expr) -> sp.Expr` — The ceiling-mover (Artin's complex-numbers thread): rewrite trig
 - `_subs_eval(e: sp.Expr) -> sp.Expr` — Back-substitute solved Subs carriers (from i_usub) — a visible ply.
-- `_is_zero(d: sp.Expr) -> bool` — Bounded zero-test for edge verification. simplify() can burn
-- `verify_edge(parent: sp.Expr, child: sp.Expr) -> bool` — Oracle check: a legal move preserves the value. Integral edges
+- `_is_zero(d: sp.Expr, *, exact: bool=False) -> bool` — Bounded zero-test for edge verification.
+- `verify_edge(parent: sp.Expr, child: sp.Expr, *, exact: bool=False) -> bool` — Oracle check: a legal move preserves the value. Integral edges
 - `class _RuleTimeout`
 - `_timeboxed(fn, *args, default)` — Run fn under a RULE_WALL timer, returning default on timeout or
 - `successors(state: State, *, use_macros: bool=False, verify_p: float=1.0, only_rules: 'set[str] | None'=None, move_filter: 'Callable[[str], bool] | None'=None) -> Iterator[tuple[str, State]]` — Legal, non-identity, sympy-verified successor states. Rule moves
