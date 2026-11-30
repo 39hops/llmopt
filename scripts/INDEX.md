@@ -7572,13 +7572,13 @@ Derivation search: Stockfish-for-math foundations (roadmap #1).
 - `hce(state: State) -> float` — Hand-crafted evaluation, v0. Lower is better.
 - `_euler_rewrite(e: sp.Expr) -> sp.Expr` — The ceiling-mover (Artin's complex-numbers thread): rewrite trig
 - `_subs_eval(e: sp.Expr) -> sp.Expr` — Back-substitute solved Subs carriers (from i_usub) — a visible ply.
-- `_is_zero(d: sp.Expr) -> bool` — Bounded zero-test for edge verification. simplify() can burn
-- `verify_edge(parent: sp.Expr, child: sp.Expr) -> bool` — Oracle check: a legal move preserves the value. Integral edges
+- `_is_zero(d: sp.Expr, *, exact: bool=False) -> bool` — Bounded zero-test for edge verification.
+- `verify_edge(parent: sp.Expr, child: sp.Expr, *, exact: bool=False) -> bool` — Oracle check: a legal move preserves the value. Integral edges
 - `class _RuleTimeout`
 - `_timeboxed(fn, *args, default)` — Run fn under a RULE_WALL timer, returning default on timeout or
 - `successors(state: State, *, use_macros: bool=False, verify_p: float=1.0, only_rules: 'set[str] | None'=None, move_filter: 'Callable[[str], bool] | None'=None) -> Iterator[tuple[str, State]]` — Legal, non-identity, sympy-verified successor states. Rule moves
 - `class SearchResult`
-- `replay_verify(root: sp.Expr, history: tuple[str, ...]) -> bool` — Fully re-verify a winning path edge by edge (verify_p=1).
+- `replay_verify(root: sp.Expr, history: tuple[str, ...], expected_expr: sp.Expr | None=None) -> bool` — Fully re-verify a winning path edge by edge (verify_p=1).
 - `beam_search(expr: sp.Expr, *, width: int=8, max_plies: int=12, max_nodes: int | None=None, use_macros: bool=False, trace: list[State] | None=None, eval_fn: Callable[[State], float]=hce, proposer: Callable[[State, list[tuple[str, State]]], list[tuple[str, State]]] | None=None, propose_k: int | Callable[..., int] | None=None, verify_p: float=1.0, state_filter: 'Callable[[State], bool] | None'=None, select_fn: 'Callable[[list[State], int], list[State]] | None'=None, expand_rules: 'Callable[[State], set[str] | None] | None'=None, ply_hook: 'Callable[[int, list[State], int], bool] | None'=None) -> SearchResult` — Minimize hce over the rewrite tree. Returns the best solved
 
 ### llmopt/search/engine.py
@@ -7642,7 +7642,7 @@ Primitive differentiation rewrite rules (HCE rung 1, spec 2026-07-06-hce-rung1-p
 - `_usub_candidates(f: sp.Expr, x: sp.Symbol) -> list[sp.Expr]`
 - `i_usub(node: sp.Integral) -> list[sp.Expr]` — u-substitution: if f == h(g)·g', rewrite to Subs(∫h(u)du, u, g).
 - `i_parts(node: sp.Integral) -> list[sp.Expr]` — Integration by parts, stepwise: ∫u dv = u·∫dv − ∫(∫dv)·u'.
-- `_unpack_lim(node: sp.Limit)` — (f, x, a) for finite two-sided-representable limits, else None.
+- `_unpack_lim(node: sp.Limit)` — (f, x, a, direction) for finite limits, else None.
 - `l_direct(node: sp.Limit) -> list[sp.Expr]` — Continuity move: substitute when the value is finite/defined.
 - `l_factor_cancel(node: sp.Limit) -> list[sp.Expr]` — 0/0 rational forms: cancel the common factor, emit a new Limit.
 - `l_hopital(node: sp.Limit) -> list[sp.Expr]` — L'Hopital on 0/0: Limit(f/g) -> Limit(f'/g') with UNEVALUATED

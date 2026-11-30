@@ -20,6 +20,7 @@ and compositions (chain rule territory). Deterministic per seed.
 
 from __future__ import annotations
 
+import ast
 import random
 from dataclasses import dataclass, field
 
@@ -35,14 +36,87 @@ _PARSE_LOCALS = {
     "n": sp.Symbol("n"), "k": sp.Symbol("k"),
 }
 
+# Restricted global_dict: prevents parse_expr(..., evaluate=True) from
+# invoking SymPy solvers/operators (diff, integrate, limit, Integral,
+# Derivative, Limit, Sum, dsolve, solve, etc.) on model output.
+_PARSE_GLOBALS = {
+    "__builtins__": {},
+    "Symbol": sp.Symbol,
+    "Integer": sp.Integer,
+    "Float": sp.Float,
+    "Rational": sp.Rational,
+    "Tuple": sp.Tuple,
+    "Matrix": sp.Matrix,
+    "abs": sp.Abs,
+    "Abs": sp.Abs,
+    "oo": sp.oo,
+    "zoo": sp.zoo,
+    "nan": sp.nan,
+    "asin": sp.asin,
+    "acos": sp.acos,
+    "atan": sp.atan,
+    "sinh": sp.sinh,
+    "cosh": sp.cosh,
+    "tanh": sp.tanh,
+    "sec": sp.sec,
+    "csc": sp.csc,
+    "cot": sp.cot,
+    "factorial": sp.factorial,
+}
+
+
+_ALLOWED_CALL_NAMES = frozenset({
+    "sin", "cos", "tan", "exp", "log", "ln", "sqrt", "abs", "Abs",
+    "asin", "acos", "atan", "sinh", "cosh", "tanh", "sec", "csc", "cot",
+    "factorial", "Rational", "Integer", "Float", "Tuple", "Matrix",
+})
+
+_ALLOWED_AST_NODES = (
+    ast.Expression, ast.BinOp, ast.UnaryOp, ast.Constant, ast.Name,
+    ast.Call, ast.Tuple, ast.List, ast.Load,
+    ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow, ast.Mod, ast.FloorDiv,
+    ast.UAdd, ast.USub,
+)
+
+
+def _ast_safe_math(text: str, max_nodes: int = 250) -> bool:
+    """Fail-closed AST validator run before sympy's eval-based parse_expr.
+
+    Rejects syntax errors (preventing SymPy tokenizer bypasses such as
+    ``(x**2).diff(x) + 0!``), attribute access, subscripts, lambdas,
+    comprehensions, and any call not in _ALLOWED_CALL_NAMES.
+    """
+    try:
+        tree = ast.parse(text, mode="eval")
+    except SyntaxError:
+        return False
+    nodes = list(ast.walk(tree))
+    if len(nodes) > max_nodes:
+        return False
+    for node in nodes:
+        if not isinstance(node, _ALLOWED_AST_NODES):
+            return False
+        if isinstance(node, ast.Call):
+            if not isinstance(node.func, ast.Name):
+                return False
+            if node.func.id not in _ALLOWED_CALL_NAMES:
+                return False
+    return True
+
 
 def parse_answer(text: str):
-    """Parse a model-produced expression. Returns None on garbage."""
+    """Parse a model-produced expression. Returns None on garbage or
+    disallowed solver/operator calls (diff, integrate, limit, .diff(), etc.)."""
     text = text.strip().rstrip(".")
     if "=" in text:  # tolerate "F(x) = ..." style
-        text = text.split("=")[-1]
+        text = text.split("=")[-1].strip()
+    if not text or not _ast_safe_math(text):
+        return None
     try:
-        return parse_expr(text, local_dict=_PARSE_LOCALS, evaluate=True)
+        return parse_expr(
+            text, local_dict=_PARSE_LOCALS, global_dict=_PARSE_GLOBALS,
+            evaluate=True,
+        )
     except Exception:
         return None
 
@@ -66,15 +140,28 @@ class Problem:
                        else check_discovery)
             return checker(self._expr, prediction)
         if "Answer:" in prediction:
-            prediction = prediction.rsplit("Answer:", 1)[1].strip().splitlines()[0]
+            tail = prediction.rsplit("Answer:", 1)[1].strip()
+            prediction = tail.splitlines()[0] if tail else ""
         pred = parse_answer(prediction)
         if pred is None:
             return False
         try:
             if self.kind in ("integrate", "cint"):
-                # any antiderivative is correct: F'(pred) must equal integrand
+                # any antiderivative is correct: F'(pred) must equal integrand,
+                # but unevaluated Integral(...) expressions are not antiderivatives
+                if pred.has(sp.Integral):
+                    return False
                 pred = pred.subs(sp.Symbol("C"), 0)
-                return sp.simplify(sp.diff(pred, X) - self._expr) == 0
+                diff_expr = sp.diff(pred, X) - self._expr
+                if sp.simplify(diff_expr) == 0:
+                    return True
+                return sp.simplify(sp.expand_trig(diff_expr)) == 0
+            if self.kind == "differentiate" and pred.has(sp.Derivative):
+                return False
+            if self.kind == "limit" and pred.has(sp.Limit):
+                return False
+            if self._expr in (sp.oo, -sp.oo, sp.zoo):
+                return pred == self._expr
             if self.kind == "eigenvalues":
                 # multiset equality, any order
                 got = pred if isinstance(pred, (tuple, list)) else (pred,)

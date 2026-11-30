@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="399" viewBox="0 0 880 399" role="img">
 <rect width="880" height="399" fill="#fcfcfb"/>
-<text x="34" y="44" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#0b0b0b">Which experts you keep is the difference between 0 and 81 of 120</text>
-<text x="34" y="74" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#52514e">Demand-ranked 58/128 masks beat the paired full model at every seed; random and anti-demand at the same keep score zero.</text>
+<text x="34" y="44" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#0b0b0b">Routing crest: 0 vs 81 of 120 (PROVISIONALLY UNRESOLVED)</text>
+<text x="34" y="74" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#52514e">Reported under unpatched SymPy oracle (raw answers unlogged); see AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29.</text>
 <text x="220" y="120" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#52514e">top 45.3% by demand (mean of 3)</text>
 <rect x="234" y="108" width="550" height="16" rx="8" fill="#e1e0d9"><title>top 45.3% by demand (mean of 3): 81/120</title></rect>
 <rect x="234" y="108" width="371.2" height="16" rx="8" fill="#2a78d6"><title>top 45.3% by demand (mean of 3): 81/120</title></rect>
@@ -20,6 +20,6 @@
 <rect x="234" y="292" width="550" height="16" rx="8" fill="#e1e0d9"><title>anti-demand, same fraction: 0/120</title></rect>
 <text x="796" y="304" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="500" fill="#898781">0<tspan fill="#898781">/120</tspan></text>
 <line x1="34" y1="343" x2="846" y2="343" stroke="#e1e0d9" stroke-width="1"/>
-<text x="34" y="363" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#898781">VERDICT MOE-GT-1-R5/R6 · RESULTS.md#L18927 · masked v full PAIRED at seeds 111/222/333 (+17/+9/+18, pooled +14.7 v a +7</text>
-<text x="34" y="379" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#898781">bar; full mean 66.33 drawn as 66); controls at seed 1234, NOT seed-paired · Mac MLX · mathgen L1-3</text>
+<text x="34" y="363" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#898781">PROVISIONALLY UNRESOLVED (AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29) · VERDICT MOE-GT-1-R5/R6 · RESULTS.md#L18927 ·</text>
+<text x="34" y="379" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#898781">full mean 66.33 drawn as 66 · controls at seed 1234, NOT seed-paired · Mac MLX · mathgen L1-3</text>
 </svg>

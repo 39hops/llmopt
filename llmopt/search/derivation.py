@@ -97,14 +97,18 @@ def _subs_eval(e: sp.Expr) -> sp.Expr:
     return e.xreplace(repl) if repl else e
 
 
-def _is_zero(d: sp.Expr) -> bool:
-    """Bounded zero-test for edge verification. simplify() can burn
-    20+ minutes on 18-op exp/log/trig mixes (measured 2026-07-07), so:
-    expand fast path -> deterministic multi-point numeric screen (30
-    digits; identically-zero elementary expressions vanish at generic
-    points with overwhelming probability) -> simplify only for the
-    rare ambiguous leftovers. Terminal answers are still checked fully
-    symbolically in tests/bench; this bounds *edge* cost only."""
+def _is_zero(d: sp.Expr, *, exact: bool = False) -> bool:
+    """Bounded zero-test for edge verification.
+
+    When ``exact=False`` (default in-search mode), uses an expand fast path
+    followed by a 3-point numerical screen (with mixed signs) for
+    branch-free expressions to avoid 20+ minute simplify() stalls on complex
+    intermediate states. This numerical screen is a fast heuristic filter,
+    NOT a general symbolic proof of identity. Expressions containing
+    branch-cut / sign-sensitive operators (Abs, sign, log, Piecewise,
+    fractional powers) or calls with ``exact=True`` bypass the numerical
+    screen and require exact symbolic simplification ``sp.simplify(d) == 0``.
+    """
     d = sp.expand(d)
     if d == 0:
         return True
@@ -116,11 +120,18 @@ def _is_zero(d: sp.Expr) -> bool:
         # never admit an illegal one, so soundness is preserved.
         return False
     frees = sorted(d.free_symbols, key=str)
-    if frees:
+    has_branch = (
+        d.has(sp.Abs, sp.sign, sp.log, sp.Piecewise)
+        or any(not p.exp.is_integer for p in d.atoms(sp.Pow))
+    )
+    if frees and not exact and not has_branch:
         decided = True
+        signs = (1, -1, 1)
         for k in range(3):
             subs = {
-                v: sp.Float("0.7183") + sp.Rational(17 * (k + 1) + 5 * i, 100)
+                v: signs[k] * (
+                    sp.Float("0.7183") + sp.Rational(17 * (k + 1) + 5 * i, 100)
+                )
                 for i, v in enumerate(frees)
             }
             try:
@@ -138,7 +149,7 @@ def _is_zero(d: sp.Expr) -> bool:
     return sp.simplify(d) == 0
 
 
-def verify_edge(parent: sp.Expr, child: sp.Expr) -> bool:
+def verify_edge(parent: sp.Expr, child: sp.Expr, *, exact: bool = False) -> bool:
     """Oracle check: a legal move preserves the value. Integral edges
     are verified modulo an additive constant (antiderivatives are an
     equivalence class); Derivative-only edges must match exactly.
@@ -164,13 +175,20 @@ def verify_edge(parent: sp.Expr, child: sp.Expr) -> bool:
     def _check() -> bool:
         try:
             if parent.has(sp.Integral):
-                d = parent - child
+                has_def = any(
+                    len(lim) > 1
+                    for it in parent.atoms(sp.Integral)
+                    for lim in it.limits
+                )
                 frees = parent.free_symbols | child.free_symbols
+                if has_def or not frees:
+                    return _is_zero(parent.doit() - child.doit(), exact=exact)
+                d = parent - child
                 return all(
-                    _is_zero(sp.diff(d, v).doit(integrals=False))
+                    _is_zero(sp.diff(d, v).doit(integrals=False), exact=exact)
                     for v in frees)
             return _is_zero(parent.doit(integrals=False)
-                            - child.doit(integrals=False))
+                            - child.doit(integrals=False), exact=exact)
         except Exception:
             return False
 
@@ -350,7 +368,11 @@ class SearchResult:
     # verification and was discarded (honest-accounting counter)
 
 
-def replay_verify(root: sp.Expr, history: tuple[str, ...]) -> bool:
+def replay_verify(
+    root: sp.Expr,
+    history: tuple[str, ...],
+    expected_expr: sp.Expr | None = None,
+) -> bool:
     """Fully re-verify a winning path edge by edge (verify_p=1).
 
     Runs with a generous rule wall: in-search verification is allowed
@@ -365,12 +387,17 @@ def replay_verify(root: sp.Expr, history: tuple[str, ...]) -> bool:
     first-match walk can follow the wrong sibling and falsely flag a
     real win corrupted (latent since rung 2; exposed when the autopsy
     rules made multi-split wins common). Replay therefore BACKTRACKS
-    over all same-label children."""
+    over all same-label children and checks that the terminal state is
+    solved (and matches expected_expr when provided)."""
     global RULE_WALL
     saved, RULE_WALL = RULE_WALL, 60.0
 
     def walk(cur: State, i: int) -> bool:
         if i == len(history):
+            if not is_solved(cur):
+                return False
+            if expected_expr is not None and cur.expr != expected_expr:
+                return False
             return True
         for name, child in successors(cur, use_macros=True, verify_p=1.0):
             if name == history[i] and walk(child, i + 1):
@@ -451,14 +478,13 @@ def beam_search(
                 if trace is not None:
                     trace.append(child)
                 nodes += 1
-                if max_nodes is not None and nodes >= max_nodes:
-                    candidates.append(child)
-                    break
                 if is_solved(child) and (
                     best_solved is None or eval_fn(child) < eval_fn(best_solved)
                 ):
                     best_solved = child
                 candidates.append(child)
+                if max_nodes is not None and nodes >= max_nodes:
+                    break
             if max_nodes is not None and nodes >= max_nodes:
                 break
         if max_nodes is not None and nodes >= max_nodes:
@@ -482,7 +508,9 @@ def beam_search(
             if ply_hook(ply, beam, nodes):
                 break
     if best_solved is not None:
-        if verify_p < 1.0 and not replay_verify(expr, best_solved.history):
+        if verify_p < 1.0 and not replay_verify(
+            expr, best_solved.history, expected_expr=best_solved.expr
+        ):
             # sampled mode let a corrupted path through: discard, report
             return SearchResult(False, min(beam, key=eval_fn), nodes,
                                 corrupted=True)

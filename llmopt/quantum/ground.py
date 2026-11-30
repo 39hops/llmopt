@@ -59,6 +59,16 @@ def _apply_cz(state: np.ndarray, i: int, j: int, n: int) -> np.ndarray:
     return state * signs
 
 
+def _cz_ring_pairs(n: int) -> list[tuple[int, int]]:
+    """Distinct adjacent CZ pairs: empty for n<2, single (0,1) for n==2
+    (avoids CZ(0,1)@CZ(1,0)==I cancellation), periodic ring for n>=3."""
+    if n < 2:
+        return []
+    if n == 2:
+        return [(0, 1)]
+    return [(i, (i + 1) % n) for i in range(n)]
+
+
 def ansatz_state(params: np.ndarray, n: int, layers: int) -> np.ndarray:
     """Hardware-efficient: per layer, RY on every qubit then a CZ
     ring. layers=0 with one RY row = product (mean-field) state.
@@ -67,12 +77,13 @@ def ansatz_state(params: np.ndarray, n: int, layers: int) -> np.ndarray:
     state[0] = 1.0
     rows = max(layers, 1)
     th = params.reshape(rows, n)
+    cz_pairs = _cz_ring_pairs(n)
     for L in range(rows):
         for i in range(n):
             state = _apply_ry(state, th[L, i], i, n)
         if layers > 0:  # entangle between RY rows (none for product)
-            for i in range(n):
-                state = _apply_cz(state, i, (i + 1) % n, n)
+            for i, j in cz_pairs:
+                state = _apply_cz(state, i, j, n)
     return state
 
 
@@ -203,8 +214,8 @@ def struct_state(tokens: list[str], params: np.ndarray,
                     out[:, 1, :] = -1j * s * st[:, 0, :] + c * st[:, 1, :]
                 state = out.reshape(-1)
         elif t == "cz":
-            for i in range(n):
-                state = _apply_cz(state, i, (i + 1) % n, n)
+            for i, j in _cz_ring_pairs(n):
+                state = _apply_cz(state, i, j, n)
     return state
 
 
