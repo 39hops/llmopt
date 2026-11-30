@@ -191,6 +191,30 @@
    "source": "results",
    "tracked": true
   },
+  "logs/audit_2026_11_29/repro_moe_gt1_r5.py": {
+   "bytes": 8889,
+   "exists": true,
+   "local_only": true,
+   "sha256": "2016bbfd509d5a4c33154c29d0a8759b81c2b32470010b551320a378f3874127",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/audit_2026_11_30/moe_gt1_r5_repro_answers.jsonl": {
+   "bytes": 260254,
+   "exists": true,
+   "local_only": true,
+   "sha256": "2cbb6936d94ede29ca0fdad8b6b039141a0e59c72f77c2c8e8d28d6401029262",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/audit_2026_11_30/moe_gt1_r5_repro_summary.json": {
+   "bytes": 6698,
+   "exists": true,
+   "local_only": true,
+   "sha256": "7b44a276a962060bd08895327d44afd3ae4c4cd7fa887f53d276b6b8a62f0508",
+   "source": "results",
+   "tracked": false
+  },
   "logs/backsched_gate/gates.jsonl": {
    "bytes": 3266,
    "exists": true,

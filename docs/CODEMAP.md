@@ -474,7 +474,7 @@ Census: library 209, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-
 | mezo0 | mezo0_launch.sh | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | mlp | mlp_permutation_study.py | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | 1 | — | — |
 | moe | moe_gt1.py | library | REPRODUCE, RESULTS, specs, TOOLING | REPRODUCE×4, RESULTS×14, specs×7, TOOLING×8 | 4 | 6 | 2 | — |
-| moe | moe_gt1_arm2.py | library | REPRODUCE, RESULTS, specs, TOOLING | REPRODUCE×6, RESULTS×48, specs×7, TOOLING×31 | 16 | 26 | 2 | — |
+| moe | moe_gt1_arm2.py | library | REPRODUCE, RESULTS, specs, TOOLING | REPRODUCE×6, RESULTS×50, specs×7, TOOLING×31 | 16 | 26 | 2 | — |
 | morning | morning_run.sh | UNCITED | — | — | — | — | — | — |
 | mps | mps_sigma_gates.sh | UNCITED | — | — | — | — | — | — |
 | muon | muon_3ep_d256.py | results-cited | specs, via:RESULTS | specs×2 | — | 1 | — | night_28_mac.sh |
