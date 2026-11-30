@@ -116,7 +116,11 @@ def _is_zero(d: sp.Expr) -> bool:
         # never admit an illegal one, so soundness is preserved.
         return False
     frees = sorted(d.free_symbols, key=str)
-    if frees:
+    has_branch = (
+        d.has(sp.Abs, sp.sign, sp.log, sp.Piecewise)
+        or any(not p.exp.is_integer for p in d.atoms(sp.Pow))
+    )
+    if frees and not has_branch:
         decided = True
         for k in range(3):
             subs = {
@@ -164,8 +168,15 @@ def verify_edge(parent: sp.Expr, child: sp.Expr) -> bool:
     def _check() -> bool:
         try:
             if parent.has(sp.Integral):
-                d = parent - child
+                has_def = any(
+                    len(lim) > 1
+                    for it in parent.atoms(sp.Integral)
+                    for lim in it.limits
+                )
                 frees = parent.free_symbols | child.free_symbols
+                if has_def or not frees:
+                    return _is_zero(parent.doit() - child.doit())
+                d = parent - child
                 return all(
                     _is_zero(sp.diff(d, v).doit(integrals=False))
                     for v in frees)
@@ -350,7 +361,11 @@ class SearchResult:
     # verification and was discarded (honest-accounting counter)
 
 
-def replay_verify(root: sp.Expr, history: tuple[str, ...]) -> bool:
+def replay_verify(
+    root: sp.Expr,
+    history: tuple[str, ...],
+    expected_expr: sp.Expr | None = None,
+) -> bool:
     """Fully re-verify a winning path edge by edge (verify_p=1).
 
     Runs with a generous rule wall: in-search verification is allowed
@@ -365,12 +380,17 @@ def replay_verify(root: sp.Expr, history: tuple[str, ...]) -> bool:
     first-match walk can follow the wrong sibling and falsely flag a
     real win corrupted (latent since rung 2; exposed when the autopsy
     rules made multi-split wins common). Replay therefore BACKTRACKS
-    over all same-label children."""
+    over all same-label children and checks that the terminal state is
+    solved (and matches expected_expr when provided)."""
     global RULE_WALL
     saved, RULE_WALL = RULE_WALL, 60.0
 
     def walk(cur: State, i: int) -> bool:
         if i == len(history):
+            if not is_solved(cur):
+                return False
+            if expected_expr is not None and cur.expr != expected_expr:
+                return False
             return True
         for name, child in successors(cur, use_macros=True, verify_p=1.0):
             if name == history[i] and walk(child, i + 1):
@@ -451,14 +471,13 @@ def beam_search(
                 if trace is not None:
                     trace.append(child)
                 nodes += 1
-                if max_nodes is not None and nodes >= max_nodes:
-                    candidates.append(child)
-                    break
                 if is_solved(child) and (
                     best_solved is None or eval_fn(child) < eval_fn(best_solved)
                 ):
                     best_solved = child
                 candidates.append(child)
+                if max_nodes is not None and nodes >= max_nodes:
+                    break
             if max_nodes is not None and nodes >= max_nodes:
                 break
         if max_nodes is not None and nodes >= max_nodes:
@@ -482,7 +501,9 @@ def beam_search(
             if ply_hook(ply, beam, nodes):
                 break
     if best_solved is not None:
-        if verify_p < 1.0 and not replay_verify(expr, best_solved.history):
+        if verify_p < 1.0 and not replay_verify(
+            expr, best_solved.history, expected_expr=best_solved.expr
+        ):
             # sampled mode let a corrupted path through: discard, report
             return SearchResult(False, min(beam, key=eval_fn), nodes,
                                 corrupted=True)

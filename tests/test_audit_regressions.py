@@ -223,3 +223,107 @@ def test_problem_check_handles_trailing_answer_marker_without_indexerror():
     p = make_integrate(level=1, seed=0)
     assert p.check("Answer:") is False
     assert p.check("some trace\nAnswer:   \n") is False
+
+
+def test_parse_answer_blocks_method_calls_and_dunder_attribute_access():
+    from llmopt.mathgen.problems import parse_answer
+    assert parse_answer("(x**2).diff(x)") is None
+    assert parse_answer("(x**2).integrate(x)") is None
+    assert parse_answer("(sin(x)/x).limit(x, 0)") is None
+    assert parse_answer("x.__class__.__mro__") is None
+    assert parse_answer("2*x + sin(x) - pi/3") is not None
+
+
+def test_problem_check_handles_infinite_limits_and_trig_antiderivatives():
+    import sympy as sp
+    from llmopt.mathgen.problems import Problem
+    x = sp.Symbol("x")
+    p_inf = Problem(prompt="lim", answer="zoo", kind="limit", level=4, _expr=sp.zoo)
+    assert p_inf.check("zoo") is True
+    assert p_inf.check("0") is False
+    p_oo = Problem(prompt="lim", answer="oo", kind="limit", level=4, _expr=sp.oo)
+    assert p_oo.check("oo") is True
+    assert p_oo.check("-oo") is False
+
+    integrand = 135 * sp.cos(6 * x + 5) + 180 * sp.cos(8 * x + 5)
+    p_trig = Problem(
+        prompt="int", answer="45*sin(7*x + 5)*cos(x)",
+        kind="integrate", level=4, _expr=integrand,
+    )
+    assert p_trig.check("45*sin(7*x + 5)*cos(x)") is True
+
+
+# --------------------------------------------------------- search / calculus
+
+def test_is_zero_rejects_branch_cut_falsehoods():
+    import sympy as sp
+    from llmopt.search.derivation import _is_zero
+    x = sp.Symbol("x")
+    assert _is_zero(sp.sqrt(x**2) - x) is False
+    assert _is_zero(sp.log(x**2) - 2 * sp.log(x)) is False
+    assert _is_zero(sp.Abs(x) - x) is False
+    assert _is_zero((x + 1) ** 2 - (x**2 + 2 * x + 1)) is True
+
+
+def test_verify_edge_rejects_wrong_definite_integral():
+    import sympy as sp
+    from llmopt.search.derivation import verify_edge
+    x = sp.Symbol("x")
+    assert verify_edge(sp.Integral(x, (x, 0, 1)), sp.Integer(999)) is False
+    assert verify_edge(sp.Integral(x, (x, 0, 1)), sp.Rational(1, 2)) is True
+
+
+def test_limit_rules_preserve_one_sided_direction():
+    import sympy as sp
+    from llmopt.search.rules import l_factor_cancel, l_hopital
+    x = sp.Symbol("x")
+    lim1 = sp.Limit((x**2 - 1) / (x - 1), x, 1, dir="-")
+    out1 = l_factor_cancel(lim1)
+    assert len(out1) == 1 and out1[0].args[3] == sp.Symbol("-")
+    lim2 = sp.Limit(sp.sin(x) / x, x, 0, dir="-")
+    out2 = l_hopital(lim2)
+    assert len(out2) == 1 and out2[0].args[3] == sp.Symbol("-")
+
+
+def test_nested_i_usub_works_on_u_symbol():
+    import sympy as sp
+    from llmopt.search.rules import i_usub
+    u_ = sp.Symbol("u_")
+    moves = i_usub(sp.Integral(2 * u_ * sp.cos(u_**2), u_))
+    assert len(moves) >= 1
+
+
+def test_replay_verify_checks_terminal_expr():
+    import sympy as sp
+    from llmopt.search.derivation import beam_search, replay_verify
+    x = sp.Symbol("x")
+    root = sp.Integral(2 * x, x)
+    res = beam_search(root, width=4, max_plies=4)
+    assert res.solved is True
+    assert replay_verify(root, res.state.history, expected_expr=res.state.expr) is True
+    assert replay_verify(root, res.state.history, expected_expr=sp.Integer(999)) is False
+
+
+# --------------------------------------------------------- ZX & quantum
+
+def test_zx_state_key_distinguishes_simple_and_hadamard_edges():
+    zx = pytest.importorskip("pyzx")
+    from llmopt.search.zx_engine import ZXState
+    g1, g2 = zx.Graph(), zx.Graph()
+    for g, et in ((g1, zx.EdgeType.SIMPLE), (g2, zx.EdgeType.HADAMARD)):
+        a = g.add_vertex(zx.VertexType.Z, phase=0)
+        b = g.add_vertex(zx.VertexType.Z, phase=0)
+        g.add_edge((a, b), et)
+    assert ZXState(g1).key() != ZXState(g2).key()
+
+
+def test_tfim_ansatz_n2_entangles_instead_of_cancelling_cz():
+    import numpy as np
+    from llmopt.quantum.ground import ansatz_state
+    p = np.array([0.7, 1.1])
+    psi_prod = ansatz_state(p, n=2, layers=0)
+    psi_ent = ansatz_state(p, n=2, layers=1)
+    assert not np.allclose(psi_ent, psi_prod)
+    # Single-qubit n=1 should not apply self-CZ (remains equal to RY only)
+    p1 = np.array([0.7])
+    assert np.allclose(ansatz_state(p1, n=1, layers=1), ansatz_state(p1, n=1, layers=0))

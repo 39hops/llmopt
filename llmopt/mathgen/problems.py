@@ -20,6 +20,7 @@ and compositions (chain rule territory). Deterministic per seed.
 
 from __future__ import annotations
 
+import ast
 import random
 from dataclasses import dataclass, field
 
@@ -45,6 +46,7 @@ _PARSE_GLOBALS = {
     "Float": sp.Float,
     "Rational": sp.Rational,
     "Tuple": sp.Tuple,
+    "Matrix": sp.Matrix,
     "abs": sp.Abs,
     "Abs": sp.Abs,
     "oo": sp.oo,
@@ -63,12 +65,50 @@ _PARSE_GLOBALS = {
 }
 
 
+_ALLOWED_CALL_NAMES = frozenset({
+    "sin", "cos", "tan", "exp", "log", "ln", "sqrt", "abs", "Abs",
+    "asin", "acos", "atan", "sinh", "cosh", "tanh", "sec", "csc", "cot",
+    "factorial", "Rational", "Integer", "Float", "Tuple", "Matrix",
+})
+
+_ALLOWED_AST_NODES = (
+    ast.Expression, ast.BinOp, ast.UnaryOp, ast.Constant, ast.Name,
+    ast.Call, ast.Tuple, ast.List, ast.Load,
+    ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow, ast.Mod, ast.FloorDiv,
+    ast.UAdd, ast.USub,
+)
+
+
+def _ast_safe_math(text: str, max_nodes: int = 250) -> bool:
+    """Reject attribute access (e.g. (x**2).diff(x), x.__class__),
+    subscripts, lambdas, comprehensions, and non-whitelisted calls before
+    sympy's eval-based parse_expr runs."""
+    try:
+        tree = ast.parse(text.replace("^", "**"), mode="eval")
+    except SyntaxError:
+        return True  # let parse_expr handle/reject non-Python math syntax
+    nodes = list(ast.walk(tree))
+    if len(nodes) > max_nodes:
+        return False
+    for node in nodes:
+        if not isinstance(node, _ALLOWED_AST_NODES):
+            return False
+        if isinstance(node, ast.Call):
+            if not isinstance(node.func, ast.Name):
+                return False
+            if node.func.id not in _ALLOWED_CALL_NAMES:
+                return False
+    return True
+
+
 def parse_answer(text: str):
     """Parse a model-produced expression. Returns None on garbage or
-    disallowed solver/operator calls (diff, integrate, limit, etc.)."""
+    disallowed solver/operator calls (diff, integrate, limit, .diff(), etc.)."""
     text = text.strip().rstrip(".")
     if "=" in text:  # tolerate "F(x) = ..." style
-        text = text.split("=")[-1]
+        text = text.split("=")[-1].strip()
+    if not text or not _ast_safe_math(text):
+        return None
     try:
         return parse_expr(
             text, local_dict=_PARSE_LOCALS, global_dict=_PARSE_GLOBALS,
@@ -109,11 +149,16 @@ class Problem:
                 if pred.has(sp.Integral):
                     return False
                 pred = pred.subs(sp.Symbol("C"), 0)
-                return sp.simplify(sp.diff(pred, X) - self._expr) == 0
+                diff_expr = sp.diff(pred, X) - self._expr
+                if sp.simplify(diff_expr) == 0:
+                    return True
+                return sp.simplify(sp.expand_trig(diff_expr)) == 0
             if self.kind == "differentiate" and pred.has(sp.Derivative):
                 return False
             if self.kind == "limit" and pred.has(sp.Limit):
                 return False
+            if self._expr in (sp.oo, -sp.oo, sp.zoo):
+                return pred == self._expr
             if self.kind == "eigenvalues":
                 # multiset equality, any order
                 got = pred if isinstance(pred, (tuple, list)) else (pred,)

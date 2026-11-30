@@ -524,6 +524,7 @@ def i_usub(node: sp.Integral) -> list[sp.Expr]:
     if u is None:
         return []
     f, x = u
+    u_sym = U if (x != U and not f.has(U)) else sp.Dummy("u")
     out: list[sp.Expr] = []
     for g in _usub_candidates(f, x):
         dg = sp.diff(g, x)
@@ -532,10 +533,10 @@ def i_usub(node: sp.Integral) -> list[sp.Expr]:
         # doit=False: simplify's default doit EVALUATES inner Integral
         # nodes (pathology #1 through the back door) — and crashes
         # sympy's manualintegrate on complex integrands (euler states)
-        q = sp.simplify(sp.cancel(f / dg), doit=False).subs(g, U)
-        if q.has(x) or not q.has(U):
+        q = sp.simplify(sp.cancel(f / dg), doit=False).subs(g, u_sym)
+        if q.has(x) or not q.has(u_sym):
             continue
-        out.append(sp.Subs(sp.Integral(q, U), U, g))
+        out.append(sp.Subs(sp.Integral(q, u_sym), u_sym, g))
     return out
 
 
@@ -568,12 +569,12 @@ LimRule = Callable[[sp.Limit], "list[sp.Expr]"]
 
 
 def _unpack_lim(node: sp.Limit):
-    """(f, x, a) for finite two-sided-representable limits, else None.
+    """(f, x, a, direction) for finite limits, else None.
     sympy Limit args: (expr, var, point, dir)."""
-    f, x, a, _dir = node.args
+    f, x, a, direction = node.args
     if a in (sp.oo, -sp.oo):
         return None
-    return f, x, a
+    return f, x, a, direction
 
 
 def l_direct(node: sp.Limit) -> list[sp.Expr]:
@@ -581,7 +582,7 @@ def l_direct(node: sp.Limit) -> list[sp.Expr]:
     u = _unpack_lim(node)
     if u is None:
         return []
-    f, x, a = u
+    f, x, a, _direction = u
     try:
         v = f.subs(x, a)
     except Exception:
@@ -596,7 +597,7 @@ def l_factor_cancel(node: sp.Limit) -> list[sp.Expr]:
     u = _unpack_lim(node)
     if u is None:
         return []
-    f, x, a = u
+    f, x, a, direction = u
     num, den = f.as_numer_denom()
     if den == 1:
         return []
@@ -608,7 +609,7 @@ def l_factor_cancel(node: sp.Limit) -> list[sp.Expr]:
         return []
     if g == f:
         return []
-    return [sp.Limit(g, x, a)]
+    return [sp.Limit(g, x, a, dir=direction)]
 
 
 def l_hopital(node: sp.Limit) -> list[sp.Expr]:
@@ -617,7 +618,7 @@ def l_hopital(node: sp.Limit) -> list[sp.Expr]:
     u = _unpack_lim(node)
     if u is None:
         return []
-    f, x, a = u
+    f, x, a, direction = u
     num, den = f.as_numer_denom()
     if den == 1 or not den.has(x):
         return []
@@ -626,7 +627,8 @@ def l_hopital(node: sp.Limit) -> list[sp.Expr]:
             return []
     except Exception:
         return []
-    return [sp.Limit(sp.Derivative(num, x) / sp.Derivative(den, x), x, a)]
+    return [sp.Limit(sp.Derivative(num, x) / sp.Derivative(den, x),
+                     x, a, dir=direction)]
 
 
 LIM_RULES: list[tuple[str, LimRule]] = [
