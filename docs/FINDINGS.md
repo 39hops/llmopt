@@ -1328,23 +1328,23 @@ regime tag on every bullet is the fence.
 
 ## The routing crest and domain coalitions
 
-- [REPLICATED] [FORMAT-BOUND] [FREE-RUN-GATED]
+- [RETRACTED] [FORMAT-BOUND] [FREE-RUN-GATED]
   [REGIME-SCOPED: measured deployment artifacts] Masking a resident
   30B-class MoE to the top 45.3% of its per-layer math-demand experts
   (58 of 128) BEAT the paired full model on the 120-item mathgen gate at
   every one of six paired seeds — +14/+14/+16 descriptive, then
   +17/+9/+18 fully registered at three unspent seeds, pooled +14.7
-  against a registered +7 bar. Six paired seeds are the replication
-  route; the claim is a gate claim on one vehicle, one keep rule, and
-  mathgen L1-3, not a general quality claim, and the text/coherence
-  dissociation still applies. PROVISIONALLY UNRESOLVED (2026-11-29):
-  raw answer text was not logged for R4/R5/R6, and the same
-  Problem.check()/parse_answer() oracle was later confirmed to execute
-  SymPy solver calls in EX-ANAT-1..5 and EX-FRESH; re-evaluation under
-  the restricted oracle is required before treating this claim as
-  established. ([VERDICT MOE-GT-1-R4](RESULTS.md#L18861 "id:2026-08-04-verdict-moe-gt-1-r4-the");
+  against a registered +7 bar. **RETRACTED FOR MOE-GT-1-R5 (2026-11-30):**
+  faithful re-evaluation of `MOE-GT-1-R5` on exact HF revision
+  `d388dead1515f5e085ef7a0431dd8fadf0886c57` and `checkpoints/moe_gt1_arm0.json`
+  under the fail-closed oracle inverted all 3 registered seeds (39 v 58,
+  38 v 54, 38 v 48; pooled 115/360 vs full 160/360, -15.0/120 vs +7 bar)
+  because masking doubled raw SymPy solver-syntax emissions (133 vs 66).
+  `MOE-GT-1-R4` and `MOE-GT-1-R6` were not individually re-run and remain
+  provisionally unresolved. ([VERDICT MOE-GT-1-R4](RESULTS.md#L18861 "id:2026-08-04-verdict-moe-gt-1-r4-the");
   [VERDICT MOE-GT-1-R5](RESULTS.md#L18927 "id:2026-08-04-verdict-moe-gt-1-r5-confirmed");
-  [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026").)
+  [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026");
+  [AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30](RESULTS.md#L86702 "id:2026-11-30-amendment-moe-gt-1-r5-repro").)
 - [MECHANISM-CONFIRMED] [FORMAT-BOUND] [FREE-RUN-GATED]
   [REGIME-SCOPED: measured deployment artifacts] The effect is
   selection, not sparsity: at the identical 45.3% keep fraction, two

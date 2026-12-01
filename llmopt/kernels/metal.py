@@ -269,6 +269,7 @@ _ATTN_MERGE_SRC = """
         threadgroup_barrier(mem_flags::mem_threadgroup);
     }
     float M = red[0];
+    threadgroup_barrier(mem_flags::mem_threadgroup);
 
     // corr_c = exp2(m_c - M) rescales chunk c's partials to the global
     // max. Precompute once into shared memory (parallel over c) instead
@@ -377,6 +378,7 @@ _GQA_MERGE_SRC = """
         threadgroup_barrier(mem_flags::mem_threadgroup);
     }
     float M = red[0];
+    threadgroup_barrier(mem_flags::mem_threadgroup);
 
     threadgroup float corr[(uint)C];
     float local_l = 0.0f;

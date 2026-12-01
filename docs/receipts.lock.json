@@ -3949,6 +3949,27 @@
    "source": "results",
    "tracked": true
   },
+  "logs/moe_gt1_repro/moe_gt1_r5_causal_accounting.json": {
+   "bytes": 1955,
+   "exists": true,
+   "sha256": "2cc7df6e9ba036d7dbd73242de1eb1d0d417532df93d3dd2255b7f18f665b752",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/moe_gt1_repro/moe_gt1_r5_repro_answers.jsonl": {
+   "bytes": 260254,
+   "exists": true,
+   "sha256": "2cbb6936d94ede29ca0fdad8b6b039141a0e59c72f77c2c8e8d28d6401029262",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/moe_gt1_repro/moe_gt1_r5_repro_summary.json": {
+   "bytes": 6658,
+   "exists": true,
+   "sha256": "9d888278b6e44cc544487093e0e7d217ca5f9884f03c68290caafdc8d948160a",
+   "source": "results",
+   "tracked": true
+  },
   "logs/mult0/rev_b32.jsonl": {
    "bytes": 5680,
    "exists": true,

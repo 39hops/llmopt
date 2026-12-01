@@ -25,9 +25,12 @@ BLOCK = 128
 class W4Rows:
     def __init__(self, buf: bytes, shape):
         self.R, self.C = shape
-        if self.C % BLOCK or self.C % 4:
-            raise ValueError(f"invalid w4 row width {self.C}")
+        if self.R <= 0 or self.C <= 0 or self.C % BLOCK or self.C % 4:
+            raise ValueError(f"invalid w4 shape {shape}")
         nb = (self.R * self.C) // BLOCK
+        exp_len = nb + 2048 + (self.R * self.C) // 4
+        if len(buf) != exp_len:
+            raise ValueError(f"w4 payload length {len(buf)} != expected {exp_len}")
         self.exps = np.frombuffer(buf, np.uint8, nb, 0)
         self.cb = np.frombuffer(buf, np.float16, 1024, nb) \
             .reshape(256, 4).astype(np.float32)
@@ -49,9 +52,12 @@ class W4Rows:
 class S16Rows:
     def __init__(self, buf: bytes, shape):
         self.R, self.C = shape
-        if self.C % BLOCK or self.C % 2:
-            raise ValueError(f"invalid s16 row width {self.C}")
+        if self.R <= 0 or self.C <= 0 or self.C % BLOCK or self.C % 2:
+            raise ValueError(f"invalid s16 shape {shape}")
         nb = (self.R * self.C) // BLOCK
+        exp_len = nb + 32 + (self.R * self.C) // 2
+        if len(buf) != exp_len:
+            raise ValueError(f"s16 payload length {len(buf)} != expected {exp_len}")
         self.exps = np.frombuffer(buf, np.uint8, nb, 0)
         self.lv = np.frombuffer(buf, np.float16, 16, nb) \
             .astype(np.float32)

@@ -253,6 +253,7 @@ def successors(
     state: State, *, use_macros: bool = False, verify_p: float = 1.0,
     only_rules: "set[str] | None" = None,
     move_filter: "Callable[[str], bool] | None" = None,
+    exact: bool = False,
 ) -> Iterator[tuple[str, State]]:
     """Legal, non-identity, sympy-verified successor states. Rule moves
     target one Derivative node ((rule, node) pairs — real branching);
@@ -277,8 +278,10 @@ def successors(
             return
         if verify_p >= 1.0 or (hash(child.key()) % 1000) < verify_p * 1000:
             # timed-out verification rejects the edge (safe direction)
-            if not _timeboxed(verify_edge, state.expr, new_expr,
-                              default=False):
+            if not _timeboxed(
+                lambda a, b: verify_edge(a, b, exact=exact),
+                state.expr, new_expr, default=False,
+            ):
                 return
         seen.add(child.key())
         yield name, child
@@ -372,6 +375,8 @@ def replay_verify(
     root: sp.Expr,
     history: tuple[str, ...],
     expected_expr: sp.Expr | None = None,
+    *,
+    exact: bool = True,
 ) -> bool:
     """Fully re-verify a winning path edge by edge (verify_p=1).
 
@@ -399,7 +404,9 @@ def replay_verify(
             if expected_expr is not None and cur.expr != expected_expr:
                 return False
             return True
-        for name, child in successors(cur, use_macros=True, verify_p=1.0):
+        for name, child in successors(
+            cur, use_macros=True, verify_p=1.0, exact=exact
+        ):
             if name == history[i] and walk(child, i + 1):
                 return True
         return False

@@ -36,29 +36,26 @@ says which arms are paired; a model is born when it is trained from a fresh
 initialization. The rest of the vocabulary is in the
 [glossary](GLOSSARY.md).
 
-**Which experts you keep is the difference between 0 and 81 of 120 (PROVISIONALLY UNRESOLVED).**
+**Which experts you keep is the difference between 0 and 81 of 120 (RETRACTED for MOE-GT-1-R5).**
 
-> **Evaluation-integrity notice (2026-11-29, `AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29`):**
-> An independent audit found that `llmopt/mathgen/problems.py:parse_answer()` called `sympy.parsing.sympy_parser.parse_expr(..., evaluate=True)` without restricting `global_dict`, allowing raw SymPy calls (`diff(...)`, `limit(...)`, `integrate(...)`) and unevaluated `Integral(...)` outputs to pass `Problem.check()`. Full re-scoring of the downstream `EX-ANAT-1..5` and `EX-FRESH` batteries (11,640 rows) confirmed 1,590 of 5,554 booked solves (28.6%) were SymPy-solver bypasses, retracting the `EX-FRESH` swap-crest and deletion-crest claims. Because `MOE-GT-1-R4/R5/R6` ran on the same model and oracle without saving raw generated answer text, the routing-crest headline below is **provisionally unresolved** pending re-evaluation under the restricted oracle and should not be treated as independently established.
+> **Evaluation-integrity notice (2026-11-30, `AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30`, `AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29`):**
+> An independent audit found that `llmopt/mathgen/problems.py:parse_answer()` called `sympy.parsing.sympy_parser.parse_expr(..., evaluate=True)` without restricting `global_dict`, allowing raw SymPy calls (`diff(...)`, `limit(...)`, `integrate(...)`) and unevaluated `Integral(...)` outputs to pass `Problem.check()`. Full re-scoring of `EX-ANAT-1..5` and `EX-FRESH` (11,640 rows) retracted `EX-FRESH` (1,590/5,554 = 28.6% solver bypasses). Faithful re-evaluation of `MOE-GT-1-R5` on exact HF revision `d388dead1515f5e085ef7a0431dd8fadf0886c57` and `checkpoints/moe_gt1_arm0.json` under the fail-closed oracle **refutes `MOE-GT-1-R5` on 3/3 registered seeds**: 45.3% demand masking scores **115/360** (39, 38, 38) against **160/360** (58, 54, 48) for the paired full model (**-15.0/120**, inverted vs the historical +14.7/120), because masking doubled SymPy solver-syntax emissions from 66 to 133. `MOE-GT-1-R4` and `MOE-GT-1-R6` were not individually re-run and remain provisionally unresolved.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/web/routing_crest-dark.png">
-  <img alt="Provisionally unresolved (scored under the unpatched SymPy oracle): a 30B-class mixture-of-experts masked to 58 of 128 experts per layer reported 81 of 120 against the paired full model's 66; two random masks and an anti-demand mask at the identical keep fraction reported zero. Raw answers were not saved." src="docs/assets/web/routing_crest.png">
+  <img alt="Retracted for MOE-GT-1-R5 (scored under the unpatched SymPy oracle): historical plot showing 81 of 120 for 45.3% demand masking against 66 of 120 for the full model; faithful re-evaluation under the fail-closed oracle inverted all 3 seeds to 38.3 vs 53.3 of 120 (-15.0)." src="docs/assets/web/routing_crest.png">
 </picture>
 
 Under the unpatched `Problem.check()` oracle, masking Qwen3-30B-A3B-4bit
-(the 30B mixture-of-experts model behind the MoE runs here, from
-`mlx-community`) to the top 45.3% of its per-layer math-demand experts,
-ranked by how often its router selected them on math prompts, reported
-scores above the paired full model at six paired seeds: 80, 82, 81 against
-63, 73, 63 at the three registered seeds, pooled +14.7 against a +7 bar
-declared before the run, while random and anti-demand masks at the identical
-keep fraction reported zero. Because raw generated answers were not logged
-for `MOE-GT-1-R4/R5/R6` and downstream `EX-ANAT`/`EX-FRESH` re-scoring
-found 15.0% to 42.6% SymPy-solver bypasses under that same oracle, whether
-this selection contrast holds under the restricted oracle is provisionally
-unresolved. Scope: one model, one keep rule, mathgen L1-3, Mac MLX; the
-zero-scoring controls ran at their own seed and are not paired to those arms.
+(from `mlx-community`) to the top 45.3% of its per-layer math-demand experts
+reported 80, 82, 81 against 63, 73, 63 at seeds 111, 222, 333 (pooled +14.7
+against a +7 bar), while random and anti-demand masks at seed 1234 reported
+zero. Under faithful re-evaluation with the fail-closed oracle (matching the
+August 2026 greedy probe text verbatim on all 3 seeds), the full model scores
+58, 54, 48 (160/360) and the 45.3% demand mask drops to 39, 38, 38 (115/360,
+pooled -15.0/120), refuting `MOE-GT-1-R5`. The figure above is preserved as
+the historical record of the unpatched run; `MOE-GT-1-R4` and `MOE-GT-1-R6`
+were not individually re-run.
 
 **Averaging independently born weights does not degrade a model. It ends it.**
 
@@ -110,7 +107,7 @@ narrows again at k=128.
 </picture>
 
 <!-- llmopt:generated honesty-ledger:start -->
-The 434 curated claims in FINDINGS by maturity: 46 replicated, 102 mechanism-confirmed, 223 single-seed, 57 null, 6 retracted. 63 of 434 (14.5%) are null or retracted; 223 of 434 (51.4%) are single-seed.
+The 434 curated claims in FINDINGS by maturity: 45 replicated, 102 mechanism-confirmed, 223 single-seed, 57 null, 7 retracted. 64 of 434 (14.7%) are null or retracted; 223 of 434 (51.4%) are single-seed.
 <!-- llmopt:generated honesty-ledger:end -->
 
 Nulls and retractions sit beside the wins at the same prominence, because a
@@ -247,12 +244,13 @@ receipt lock records which is which.
 
 ## What remains uncertain
 
-**The demand-masking crest is provisionally unresolved and has no mechanism.**
-Whether masking the 30B MoE to its demand coalition beats full width under the
-restricted oracle is unverified because raw answers were not logged for
-`MOE-GT-1-R4/R5/R6`. Even under the original scores, the two quantities a keep
-rule optimizes (coverage and recall of demanded experts) were measured not to
-predict even the *sign* of the effect.
+**`MOE-GT-1-R5` is refuted and retracted (2026-11-30).** Faithful
+re-evaluation of `MOE-GT-1-R5` on exact HF revision
+`d388dead1515f5e085ef7a0431dd8fadf0886c57` under the fail-closed oracle
+(`AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30`) inverted all three registered seeds
+(115/360 masked vs 160/360 full, pooled -15.0/120) because masking doubled
+SymPy solver-syntax emissions (133 vs 66). `MOE-GT-1-R4` and `MOE-GT-1-R6`
+were not individually re-run and remain provisionally unresolved.
 
 **The `EX-FRESH` swap-crest and deletion-crest claims are retracted (2026-11-29).**
 Full re-scoring of all 1,440 logged `EX-FRESH` answers under the restricted

@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 207, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-referenced 4, UNCITED 123 (of 990; library rows that are also doc-cited: 203)
+Census: library 209, reproduce-pinned 9, results-cited 573, spec-cited 75, tool-referenced 4, UNCITED 123 (of 993; library rows that are also doc-cited: 203)
 
 ## scratch/
 
@@ -26,6 +26,7 @@ Census: library 207, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-
 | adjudicate | adjudicate_zx.py | library | specs, via:RESULTS | specs×1 | 1 | — | — | gate_zx.py |
 | anatomy | anatomy.py | results-cited | RESULTS, specs | RESULTS×5, specs×5 | — | — | 1 | — |
 | answerform0 | answerform0_censor0.py | results-cited | RESULTS, specs | RESULTS×4, specs×1 | — | — | — | — |
+| arithcode | arithcode_poc.py | library | — | — | 2 | — | — | — |
 | assets | assets_classify.py | spec-cited | specs | specs×1 | — | — | — | — |
 | atlas | atlas_precompute.py | spec-cited | specs | specs×1 | — | — | — | — |
 | atomdose1 | atomdose1_driver.sh | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | — | — | — |
@@ -313,6 +314,7 @@ Census: library 207, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-
 | lyap | lyap_compare.py | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | 2 | — | — |
 | lyapunov | lyapunov_birth.sh | UNCITED | — | — | — | — | — | — |
 | mac | mac_day_chain.sh | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
+| magic | magic_bitboard_poc.py | library | — | — | 1 | — | — | — |
 | make | make_altpairs.py | results-cited | RESULTS | RESULTS×1 | — | — | 1 | — |
 | make | make_ruleablate_shards.py | results-cited | RESULTS, specs | RESULTS×4, specs×2 | — | — | — | — |
 | make | make_union_diet.py | results-cited | specs, via:RESULTS | specs×1 | — | 1 | — | night_zx.sh |
@@ -472,7 +474,7 @@ Census: library 207, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-
 | mezo0 | mezo0_launch.sh | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | mlp | mlp_permutation_study.py | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | 1 | — | — |
 | moe | moe_gt1.py | library | REPRODUCE, RESULTS, specs, TOOLING | REPRODUCE×4, RESULTS×14, specs×7, TOOLING×8 | 4 | 6 | 2 | — |
-| moe | moe_gt1_arm2.py | library | REPRODUCE, RESULTS, specs, TOOLING | REPRODUCE×6, RESULTS×48, specs×7, TOOLING×31 | 16 | 26 | 2 | — |
+| moe | moe_gt1_arm2.py | library | REPRODUCE, RESULTS, specs, TOOLING | REPRODUCE×6, RESULTS×50, specs×7, TOOLING×31 | 17 | 26 | 2 | — |
 | morning | morning_run.sh | UNCITED | — | — | — | — | — | — |
 | mps | mps_sigma_gates.sh | UNCITED | — | — | — | — | — | — |
 | muon | muon_3ep_d256.py | results-cited | specs, via:RESULTS | specs×2 | — | 1 | — | night_28_mac.sh |
@@ -989,6 +991,7 @@ Census: library 207, reproduce-pinned 9, results-cited 572, spec-cited 75, tool-
 | render | render_anim.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×1, TOOLING×4 | 1 | 1 | — | — |
 | render | render_gallery.py | spec-cited | specs | specs×7 | — | — | — | — |
 | render | render_hero_neurons.py | spec-cited | specs | specs×4 | — | — | 1 | — |
+| repro | repro_moe_gt1.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | results | results_query.py | library | RESULTS, specs, TOOLING | RESULTS×2, specs×25, TOOLING×9 | — | 5 | — | — |
 | rjob | rjob.py | results-cited | RESULTS, specs, TOOLING | RESULTS×3, specs×3, TOOLING×6 | — | 3 | — | — |
 | sol | sol_enrich_results.py | library | specs | specs×3 | 1 | — | — | — |
