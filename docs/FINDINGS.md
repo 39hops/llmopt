@@ -1334,30 +1334,42 @@ regime tag on every bullet is the fence.
   (58 of 128) BEAT the paired full model on the 120-item mathgen gate at
   every one of six paired seeds — +14/+14/+16 descriptive, then
   +17/+9/+18 fully registered at three unspent seeds, pooled +14.7
-  against a registered +7 bar. **RETRACTED FOR MOE-GT-1-R5 (2026-11-30):**
-  faithful re-evaluation of `MOE-GT-1-R5` on exact HF revision
-  `d388dead1515f5e085ef7a0431dd8fadf0886c57` and `checkpoints/moe_gt1_arm0.json`
-  under the fail-closed oracle inverted all 3 registered seeds (39 v 58,
-  38 v 54, 38 v 48; pooled 115/360 vs full 160/360, -15.0/120 vs +7 bar)
-  because masking doubled raw SymPy solver-syntax emissions (133 vs 66).
-  `MOE-GT-1-R4` and `MOE-GT-1-R6` were not individually re-run and remain
-  provisionally unresolved. ([VERDICT MOE-GT-1-R4](RESULTS.md#L18861 "id:2026-08-04-verdict-moe-gt-1-r4-the");
+  against a registered +7 bar. **RETRACTED FOR BOTH MOE-GT-1-R4 AND
+  MOE-GT-1-R5 (2026-11-30, 2026-12-01):** faithful re-evaluation on
+  exact HF revision `d388dead1515f5e085ef7a0431dd8fadf0886c57` and
+  `checkpoints/moe_gt1_arm0.json` under the fail-closed oracle inverted
+  all 6 paired seeds — `MOE-GT-1-R5` seeds 111/222/333: 39 v 58,
+  38 v 54, 38 v 48 (pooled 115/360 vs full 160/360, -15.0/120 vs +7
+  bar; solver-syntax emissions 133 vs 66); `MOE-GT-1-R4` seeds
+  1234/42/7: 41 v 59, 41 v 54, 33 v 57 (pooled 115/360 vs full 170/360,
+  -18.3/120; solver-syntax emissions 128 vs 49). Combined R4+R5 across
+  all 6 seeds: 230/720 masked vs 330/720 full (-16.7/120).
+  ([VERDICT MOE-GT-1-R4](RESULTS.md#L18861 "id:2026-08-04-verdict-moe-gt-1-r4-the");
   [VERDICT MOE-GT-1-R5](RESULTS.md#L18927 "id:2026-08-04-verdict-moe-gt-1-r5-confirmed");
   [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026");
-  [AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30](RESULTS.md#L86702 "id:2026-11-30-amendment-moe-gt-1-r5-repro").)
+  [AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30](RESULTS.md#L86702 "id:2026-11-30-amendment-moe-gt-1-r5-repro");
+  [AMENDMENT MOE-GT-1-R4-R6-REPRO-2026-12-01](RESULTS.md#L86755 "id:2026-12-01-amendment-moe-gt-1-r4-r6").)
 - [MECHANISM-CONFIRMED] [FORMAT-BOUND] [FREE-RUN-GATED]
   [REGIME-SCOPED: measured deployment artifacts] The effect is
   selection, not sparsity: at the identical 45.3% keep fraction, two
   random masks and one anti-demand mask each scored 0/120, so WHICH
-  experts are kept is the difference between 0 and 82 of 120. Generic
-  sparsity contributed nothing measurable at that fraction. The three
-  controls ran at seed 1234 and are not seed-paired to the R5 arms at
-  seeds 111/222/333, so the 0-versus-82 contrast is across seeds (fence
-  back-booked by AMENDMENT FRONT-PAGE-RECEIPTS-2026-10-13).
-  **PROVISIONALLY UNRESOLVED (2026-11-29):** scored under the unpatched
-  SymPy oracle without saved raw answers; see
-  [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026").
-  ([VERDICT MOE-GT-1-R6](RESULTS.md#L19108 "id:2026-08-04-verdict-moe-gt-1-r6-the").)
+  experts are kept separates non-trivial performance from total
+  collapse. Generic sparsity contributed nothing measurable at that
+  fraction. The three controls ran at seed 1234 and are not seed-paired
+  to the R5 arms at seeds 111/222/333 (fence back-booked by AMENDMENT
+  FRONT-PAGE-RECEIPTS-2026-10-13). **REPRODUCED WITH NARROWED SCOPE
+  (2026-12-01):** faithful re-evaluation under the fail-closed oracle
+  reproduced 0/120 for `random:0`, `random:1`, and `anti:0` on seed
+  1234 (0 clean solves, 0 solver-syntax bypasses). Narrowed scope:
+  non-zero math retention under 45.3% masking requires keeping
+  demand-selected experts rather than random or anti-demand experts,
+  but demand masking itself degrades performance relative to the full
+  model on all 6 paired R4+R5 seeds (230/720 vs 330/720); the 0-vs-82
+  unpatched crest contrast is retracted and R6 does not establish
+  optimal expert selection or universal expert specialization.
+  ([VERDICT MOE-GT-1-R6](RESULTS.md#L19108 "id:2026-08-04-verdict-moe-gt-1-r6-the");
+  [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026");
+  [AMENDMENT MOE-GT-1-R4-R6-REPRO-2026-12-01](RESULTS.md#L86755 "id:2026-12-01-amendment-moe-gt-1-r4-r6").)
 - [SINGLE-SEED] [FORMAT-BOUND] [FREE-RUN-GATED]
   [REGIME-SCOPED: measured deployment artifacts] At one unspent seed the
   argmax over masked fractions stayed at 45.3% (82/120 against a paired

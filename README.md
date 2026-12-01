@@ -36,26 +36,27 @@ says which arms are paired; a model is born when it is trained from a fresh
 initialization. The rest of the vocabulary is in the
 [glossary](GLOSSARY.md).
 
-**Which experts you keep is the difference between 0 and 81 of 120 (RETRACTED for MOE-GT-1-R5).**
+**Which experts you keep is the difference between 0 and 81 of 120 (RETRACTED for MOE-GT-1-R4 and MOE-GT-1-R5; R6 controls reproduced with narrowed scope).**
 
-> **Evaluation-integrity notice (2026-11-30, `AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30`, `AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29`):**
-> An independent audit found that `llmopt/mathgen/problems.py:parse_answer()` called `sympy.parsing.sympy_parser.parse_expr(..., evaluate=True)` without restricting `global_dict`, allowing raw SymPy calls (`diff(...)`, `limit(...)`, `integrate(...)`) and unevaluated `Integral(...)` outputs to pass `Problem.check()`. Full re-scoring of `EX-ANAT-1..5` and `EX-FRESH` (11,640 rows) retracted `EX-FRESH` (1,590/5,554 = 28.6% solver bypasses). Faithful re-evaluation of `MOE-GT-1-R5` on exact HF revision `d388dead1515f5e085ef7a0431dd8fadf0886c57` and `checkpoints/moe_gt1_arm0.json` under the fail-closed oracle **refutes `MOE-GT-1-R5` on 3/3 registered seeds**: 45.3% demand masking scores **115/360** (39, 38, 38) against **160/360** (58, 54, 48) for the paired full model (**-15.0/120**, inverted vs the historical +14.7/120), because masking doubled SymPy solver-syntax emissions from 66 to 133. `MOE-GT-1-R4` and `MOE-GT-1-R6` were not individually re-run and remain provisionally unresolved.
+> **Evaluation-integrity notice (2026-12-01, `AMENDMENT MOE-GT-1-R4-R6-REPRO-2026-12-01`, `AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30`, `AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29`):**
+> An independent audit found that `llmopt/mathgen/problems.py:parse_answer()` called `sympy.parsing.sympy_parser.parse_expr(..., evaluate=True)` without restricting `global_dict`, allowing raw SymPy calls (`diff(...)`, `limit(...)`, `integrate(...)`) and unevaluated `Integral(...)` outputs to pass `Problem.check()`. Full re-scoring of `EX-ANAT-1..5` and `EX-FRESH` (11,640 rows) retracted `EX-FRESH` (1,590/5,554 = 28.6% solver bypasses). Faithful re-evaluation on exact HF revision `d388dead1515f5e085ef7a0431dd8fadf0886c57` and `checkpoints/moe_gt1_arm0.json` under the fail-closed oracle **refutes both `MOE-GT-1-R5` and `MOE-GT-1-R4` on 6/6 paired seeds**: `R5` (111/222/333) scores **115/360** masked vs **160/360** full (**-15.0/120**); `R4` (1234/42/7) scores **115/360** masked vs **170/360** full (**-18.3/120**); combined **230/720 vs 330/720 (-16.7/120)**, because masking more than doubled SymPy solver-syntax emissions (261 vs 115). `MOE-GT-1-R6` random and anti-demand controls **reproduced at 0/120** (`random:0`, `random:1`, `anti:0` on separate seed 1234, not seed-paired to R5), narrowing the surviving finding to: demand selection prevents total collapse under 45.3% masking, while still degrading performance below the full model.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/web/routing_crest-dark.png">
-  <img alt="Retracted for MOE-GT-1-R5 (scored under the unpatched SymPy oracle): historical plot showing 81 of 120 for 45.3% demand masking against 66 of 120 for the full model; faithful re-evaluation under the fail-closed oracle inverted all 3 seeds to 38.3 vs 53.3 of 120 (-15.0)." src="docs/assets/web/routing_crest.png">
+  <img alt="Retracted for MOE-GT-1-R4/R5 (scored under the unpatched SymPy oracle): historical plot showing 81 of 120 for 45.3% demand masking against 66 of 120 for the full model; faithful re-evaluation under the fail-closed oracle inverted all 6 paired R4+R5 seeds (230 vs 330 of 720, -16.7/120), while R6 random and anti-demand controls reproduced at 0/120 on seed 1234." src="docs/assets/web/routing_crest.png">
 </picture>
 
 Under the unpatched `Problem.check()` oracle, masking Qwen3-30B-A3B-4bit
 (from `mlx-community`) to the top 45.3% of its per-layer math-demand experts
 reported 80, 82, 81 against 63, 73, 63 at seeds 111, 222, 333 (pooled +14.7
 against a +7 bar), while random and anti-demand masks at seed 1234 reported
-zero. Under faithful re-evaluation with the fail-closed oracle (matching the
-August 2026 greedy probe text verbatim on all 3 seeds), the full model scores
-58, 54, 48 (160/360) and the 45.3% demand mask drops to 39, 38, 38 (115/360,
-pooled -15.0/120), refuting `MOE-GT-1-R5`. The figure above is preserved as
-the historical record of the unpatched run; `MOE-GT-1-R4` and `MOE-GT-1-R6`
-were not individually re-run.
+zero. Under faithful re-evaluation with the fail-closed oracle, the full model
+beats the 45.3% demand mask on all 6 paired seeds across `MOE-GT-1-R5`
+(160/360 vs 115/360, -15.0/120) and `MOE-GT-1-R4` (170/360 vs 115/360,
+-18.3/120; combined 330/720 vs 230/720, -16.7/120), refuting both routing-crest
+claims; `MOE-GT-1-R6` random and anti-demand controls reproduced at 0/120 on
+separate seed 1234 (not seed-paired to R5). The figure above is preserved as
+the historical record of the unpatched run.
 
 **Averaging independently born weights does not degrade a model. It ends it.**
 
@@ -244,13 +245,17 @@ receipt lock records which is which.
 
 ## What remains uncertain
 
-**`MOE-GT-1-R5` is refuted and retracted (2026-11-30).** Faithful
-re-evaluation of `MOE-GT-1-R5` on exact HF revision
-`d388dead1515f5e085ef7a0431dd8fadf0886c57` under the fail-closed oracle
-(`AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30`) inverted all three registered seeds
-(115/360 masked vs 160/360 full, pooled -15.0/120) because masking doubled
-SymPy solver-syntax emissions (133 vs 66). `MOE-GT-1-R4` and `MOE-GT-1-R6`
-were not individually re-run and remain provisionally unresolved.
+**`MOE-GT-1-R4` and `MOE-GT-1-R5` are refuted and retracted; `MOE-GT-1-R6` controls reproduced with narrowed scope (2026-11-30, 2026-12-01).** Faithful
+re-evaluation on exact HF revision `d388dead1515f5e085ef7a0431dd8fadf0886c57`
+under the fail-closed oracle (`AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30`,
+`AMENDMENT MOE-GT-1-R4-R6-REPRO-2026-12-01`) inverted all six paired seeds:
+`R5` 115/360 vs 160/360 (-15.0/120) and `R4` 115/360 vs 170/360 (-18.3/120;
+combined 230/720 vs 330/720, -16.7/120), because masking more than doubled
+SymPy solver-syntax emissions (261 vs 115). `MOE-GT-1-R6` random and
+anti-demand controls reproduced at 0/120 on separate seed 1234 (not
+seed-paired to R5), narrowing the surviving finding to: demand selection
+prevents total collapse under 45.3% masking while still degrading performance
+below the full model.
 
 **The `EX-FRESH` swap-crest and deletion-crest claims are retracted (2026-11-29).**
 Full re-scoring of all 1,440 logged `EX-FRESH` answers under the restricted
@@ -259,8 +264,7 @@ booked solves (32.0%) were SymPy-solver bypasses (`diff`, `limit`, `integrate`,
 `Integral`) executed by `parse_expr(..., evaluate=True)`. Clean scores invert
 the swap-crest (112/360 against full 157/360) and collapse the 80-expert
 deletion-crest (155/360 against full 157/360 and 183/360 for the matched-rank
-random control). The earlier `MOE-GT-1-R5` demand-masking crest remains
-provisionally unresolved because its raw answer text was not logged.
+random control).
 
 **The calibration-free packing law has a measured boundary.** It holds on
 at-capacity house crystals and does not transport to Qwen2.5-0.5B, where

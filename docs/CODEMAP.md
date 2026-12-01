@@ -991,7 +991,7 @@ Census: library 209, reproduce-pinned 9, results-cited 573, spec-cited 75, tool-
 | render | render_anim.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×1, TOOLING×4 | 1 | 1 | — | — |
 | render | render_gallery.py | spec-cited | specs | specs×7 | — | — | — | — |
 | render | render_hero_neurons.py | spec-cited | specs | specs×4 | — | — | 1 | — |
-| repro | repro_moe_gt1.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| repro | repro_moe_gt1.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | results | results_query.py | library | RESULTS, specs, TOOLING | RESULTS×2, specs×25, TOOLING×9 | — | 5 | — | — |
 | rjob | rjob.py | results-cited | RESULTS, specs, TOOLING | RESULTS×3, specs×3, TOOLING×6 | — | 3 | — | — |
 | sol | sol_enrich_results.py | library | specs | specs×3 | 1 | — | — | — |
