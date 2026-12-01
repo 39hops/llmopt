@@ -74,3 +74,33 @@ def test_bf16_lossless_codec_preserves_all_edge_bit_patterns():
     assert np.array_equal(w, rec)
     # Realistic neural BF16 weights compress substantially below raw 8192 bytes
     assert len(blob) < w.nbytes * 0.80
+
+
+def test_malformed_and_truncated_archives_are_rejected():
+    import pytest
+    with pytest.raises((ValueError, Exception)):
+        decode_static_o0(b"BAD!" + b"\x00" * 16)
+    with pytest.raises((ValueError, Exception)):
+        decode_prequential(b"BAD!" + b"\x00" * 16)
+    with pytest.raises(ValueError):
+        decode_bf16_lossless(b"XXXX" + b"\x00" * 16)
+    w = float32_to_bf16_u16(np.zeros(64, dtype=np.float32))
+    blob = encode_bf16_lossless(w)
+    with pytest.raises(ValueError):
+        decode_bf16_lossless(blob[:-4])
+
+
+def test_real_retained_checkpoint_bf16_lossless_roundtrip():
+    from pathlib import Path
+    import torch
+    ckpt = torch.load(
+        Path("checkpoints/confirmed/crystal-math/sym_birth_dense_mps_h8_ema.pt"),
+        map_location="cpu", weights_only=True,
+    )
+    sd = ckpt["model"] if isinstance(ckpt, dict) and "model" in ckpt else ckpt
+    first_2d = next(v for v in sd.values() if isinstance(v, torch.Tensor) and v.ndim == 2 and v.numel() >= 4096)
+    w_real = float32_to_bf16_u16(first_2d.detach().float().numpy().reshape(-1)[:4096])
+    blob = encode_bf16_lossless(w_real)
+    rec = decode_bf16_lossless(blob)
+    assert np.array_equal(w_real, rec)
+    assert len(blob) < w_real.nbytes * 0.85

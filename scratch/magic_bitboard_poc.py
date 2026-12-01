@@ -86,6 +86,19 @@ def bench_magic_bitboard() -> dict:
     for k, v in values.items():
         assert compact_tbl[((k * magic) & mask64) >> shift] == v
 
+    # Sorted compact key/value table: 256 * (2B key + 4B val) = 1,536 B
+    import bisect
+    sorted_keys = sorted(keys)
+    sorted_vals = [values[k] for k in sorted_keys]
+
+    # Non-member contract check: magic mapping is collision-free ONLY over the
+    # known 256-key domain; non-member keys can map to occupied slots.
+    occupied = {((k * magic) & mask64) >> shift for k in keys}
+    nonmember_collisions = sum(
+        1 for k in range(1 << 16)
+        if k not in values and (((k * magic) & mask64) >> shift) in occupied
+    )
+
     # Benchmark 100,000 lookups
     probe = keys * 400
     t0 = time.perf_counter()
@@ -97,9 +110,13 @@ def bench_magic_bitboard() -> dict:
     t_dict = time.perf_counter() - t0
 
     t0 = time.perf_counter()
+    s_sorted = sum(sorted_vals[bisect.bisect_left(sorted_keys, k)] for k in probe)
+    t_sorted = time.perf_counter() - t0
+
+    t0 = time.perf_counter()
     s_magic = sum(compact_tbl[((k * magic) & mask64) >> shift] for k in probe)
     t_magic = time.perf_counter() - t0
-    assert s_direct == s_dict == s_magic
+    assert s_direct == s_dict == s_sorted == s_magic
 
     return {
         "n_keys": len(keys),
@@ -108,12 +125,16 @@ def bench_magic_bitboard() -> dict:
         "shift": shift,
         "find_s": round(find_s, 4),
         "direct_table_bytes": (1 << 16) * 4,
+        "sorted_kv_table_bytes": len(keys) * (2 + 4),
         "magic_table_bytes": (1 << 9) * 4,
         "magic_metadata_bytes": 12,  # 8B magic + 4B shift
-        "compression_vs_direct": round(((1 << 16) * 4) / ((1 << 9) * 4 + 12), 2),
+        "compression_vs_direct_sparse": round(((1 << 16) * 4) / ((1 << 9) * 4 + 12), 2),
+        "ratio_vs_sorted_kv": round((len(keys) * 6) / ((1 << 9) * 4 + 12), 3),
+        "nonmember_slot_collisions": nonmember_collisions,
         "exact_all_keys": True,
         "lookup_100k_direct_ms": round(t_direct * 1000, 2),
         "lookup_100k_dict_ms": round(t_dict * 1000, 2),
+        "lookup_100k_sorted_ms": round(t_sorted * 1000, 2),
         "lookup_100k_magic_ms": round(t_magic * 1000, 2),
     }
 
@@ -161,20 +182,33 @@ def float32_to_bf16_u16(x: np.ndarray) -> np.ndarray:
 
 
 def bench_bf16_codec() -> list[dict]:
+    import lzma
+    import torch
+
     rng = np.random.default_rng(20261130)
     n = 16384  # 32,768 raw bytes
 
-    # Case 1 (Win): Realistic neural-weight distribution + explicit special values
+    # Case 1 (Real retained checkpoint weights converted to BF16)
+    ckpt_path = Path("checkpoints/confirmed/crystal-math/sym_birth_dense_mps_h8_ema.pt")
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+    sd = ckpt["model"] if isinstance(ckpt, dict) and "model" in ckpt else ckpt
+    first_2d = next(v for v in sd.values() if isinstance(v, torch.Tensor) and v.ndim == 2 and v.numel() >= n)
+    w_real = float32_to_bf16_u16(first_2d.detach().float().numpy().reshape(-1)[:n])
+
+    # Case 2 (Synthetic normal BF16 + explicit special edge bit patterns)
     w_norm = float32_to_bf16_u16(rng.normal(0.0, 0.02, size=n).astype(np.float32))
-    # Inject edge bit patterns: +0.0, -0.0, subnormals, +Inf, -Inf, NaN payloads
     edge_bits = np.array([0x0000, 0x8000, 0x0001, 0x807F, 0x7F80, 0xFF80, 0x7FC1, 0xFFFF], dtype=np.uint16)
     w_norm[:len(edge_bits)] = edge_bits
 
-    # Case 2 (Loss): Uniform random uint16 bit patterns (high-entropy exponents)
+    # Case 3 (Loss: Uniform random uint16 bit patterns — max-entropy exponents)
     w_rand = rng.integers(0, 65536, size=n, dtype=np.uint16)
 
     rows = []
-    for name, arr in [("neural_bf16_plus_edges", w_norm), ("uniform_random_u16_loss", w_rand)]:
+    for name, arr in [
+        ("real_crystal_ckpt_bf16", w_real),
+        ("synthetic_normal_bf16_plus_edges", w_norm),
+        ("uniform_random_u16_loss", w_rand),
+    ]:
         raw_bytes = arr.tobytes()
         t0 = time.perf_counter()
         blob = encode_bf16_lossless(arr)
@@ -190,6 +224,8 @@ def bench_bf16_codec() -> list[dict]:
         z_blob = zlib.compress(raw_bytes, level=6)
         t_zenc = time.perf_counter() - t0
 
+        lz_blob = lzma.compress(raw_bytes)
+
         rows.append({
             "case": name,
             "n_elems": n,
@@ -198,6 +234,8 @@ def bench_bf16_codec() -> list[dict]:
             "bf16_plane_ratio": round(len(raw_bytes) / len(blob), 3),
             "zlib_bytes": len(z_blob),
             "zlib_ratio": round(len(raw_bytes) / len(z_blob), 3),
+            "lzma_bytes": len(lz_blob),
+            "lzma_ratio": round(len(raw_bytes) / len(lz_blob), 3),
             "bit_exact_uint16": bit_exact,
             "enc_ms": round(t_enc * 1000, 2),
             "dec_ms": round(t_dec * 1000, 2),
