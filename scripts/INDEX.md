@@ -1268,6 +1268,13 @@ CLI for the README hero: llmopt.lab.anatomy dot views.
 
 - `main() -> None`
 
+### scripts/repro_moe_gt1.py
+Portable faithful reproduction runner for MOE-GT-1-R4, R5, and R6.
+
+- `sha256_file(path: Path) -> str`
+- `run_suite(suite: str, out_dir: Path) -> None`
+- `main() -> None`
+
 ### scripts/results_query.py
 Query docs/results-index.jsonl (the RESULTS.md index).
 

@@ -86703,40 +86703,50 @@ Dispositions:
 
 CONTRACT & FIDELITY. Re-executed the frozen `VERDICT MOE-GT-1-R5` contract
 (docs/RESULTS.md#L18927, jobs/gt1_r5.cmd, scratch/moe_gt1_arm2.py) using
-`logs/audit_2026_11_29/repro_moe_gt1_r5.py` against the exact historical
-HuggingFace revision `mlx-community/Qwen3-30B-A3B-4bit`
+`scripts/repro_moe_gt1.py` against the exact historical HuggingFace
+revision `mlx-community/Qwen3-30B-A3B-4bit`
 @ `d388dead1515f5e085ef7a0431dd8fadf0886c57` (unchanged since 2025-04-29;
 all 13 snapshot files SHA-256 hashed in
-`logs/audit_2026_11_30/moe_gt1_r5_repro_summary.json`), the retained demand
+`logs/moe_gt1_repro/moe_gt1_r5_repro_summary.json`), the retained demand
 log `checkpoints/moe_gt1_arm0.json`
 (`sha256: d83a27eb9e206c0ed1d539675299885e570c1e90fe54ed78ba6a81cf252215b1`),
 exact `enable_thinking=False` chat template, `MAX_TOKENS=96`,
 `PROBE_TOKENS=64`, `N_EVAL=120`, `FRACS=[1.0, 0.453]`, and
 `SEEDS=[111, 222, 333]`, scored under the merged fail-closed
 `llmopt.mathgen.problems.Problem.check()` inside `Oracle(wall=5.0)` with
-complete verbatim raw completions logged to
-`logs/audit_2026_11_30/moe_gt1_r5_repro_answers.jsonl`.
+complete verbatim raw completions tracked in
+`logs/moe_gt1_repro/moe_gt1_r5_repro_answers.jsonl`.
 Reproduction fidelity: greedy `PROBE` text on both `frac=1.0` and
 `frac=0.453` matched August 2026 `jobs/gt1_r5.log` character-for-character
 on all 3 seeds; open-loop recall matched exactly (`0.9014`); closed-loop
 recall matched within 0.002 (`0.8887/0.8898/0.8897` vs `0.8866/.../0.8875`,
 mlx 0.31.2 / mlx-lm 0.31.3).
 
-RESULTS (FAITHFUL RE-EVALUATION UNDER CORRECTED ORACLE, /120 per seed):
-  seed 111: full 58 {1:24, 2:21, 3:13} (15 solver_syntax, 0 to) -> 45.3% 39 {1:16, 2:16, 3:7}  (42 solver_syntax, 0 to)  delta = -19  (booked +17: 63->80)
-  seed 222: full 54 {1:20, 2:18, 3:16} (25 solver_syntax, 0 to) -> 45.3% 38 {1:17, 2:9, 3:12} (44 solver_syntax, 0 to)  delta = -16  (booked +9:  73->82)
-  seed 333: full 48 {1:21, 2:19, 3:8}  (26 solver_syntax, 1 to) -> 45.3% 38 {1:14, 2:15, 3:9} (47 solver_syntax, 0 to)  delta = -10  (booked +18: 63->81)
-  POOLED (/360): full 160 (53.3/120, 66 solver_syntax) -> 45.3% 115 (38.3/120, 133 solver_syntax); pooled delta = -45 (-15.0/120) vs registered +7 bar.
+RESULTS & EXACT ROW-LEVEL CAUSAL ACCOUNTING
+(receipt: `logs/moe_gt1_repro/moe_gt1_r5_causal_accounting.json`, safe
+AST-restricted fork-boxed compatibility check allowing only `{diff,
+integrate, limit, Integral, Derivative, Limit}` with `__builtins__={}`):
+  seed 111: full 58 clean + 5 old-accepted bypasses = 63 (booked 63; 10 solver-wrong, 47 other, 0 to)
+            mask 39 clean + 41 old-accepted bypasses = 80 (booked 80; 1 solver-wrong, 39 other, 0 to) | clean delta = -19
+  seed 222: full 54 clean + 19 old-accepted bypasses = 73 (booked 73; 6 solver-wrong, 41 other, 0 to)
+            mask 38 clean + 44 old-accepted bypasses = 82 (booked 82; 0 solver-wrong, 38 other, 0 to) | clean delta = -16
+  seed 333: full 48 clean + 15 old-accepted bypasses = 63 (booked 63; 11 solver-wrong, 45 other, 1 to)
+            mask 38 clean + 43 old-accepted bypasses = 81 (booked 81; 4 solver-wrong, 35 other, 0 to) | clean delta = -10
+  POOLED (/360): full 160 clean + 39 old-accepted bypasses = 199 (booked 199; 27 solver-wrong, 133 other, 1 to)
+                 mask 115 clean + 128 old-accepted bypasses = 243 (booked 243; 5 solver-wrong, 112 other, 0 to)
+                 clean pooled delta = -45 (-15.0/120) vs registered +7 bar; old-accepted bypass delta = +89 (+29.7/120).
 
 VERDICT & SCOPE:
 1. `VERDICT MOE-GT-1-R5` (L18927) is REFUTED and RETRACTED: under the
    corrected fail-closed oracle, 45.3% top-demand masking loses to the
    paired full model on 3/3 registered seeds (-19, -16, -10; pooled
-   -15.0/120). Masking doubled raw SymPy solver-syntax emissions (`diff`,
-   `limit`, `integrate`, `Integral`) from 66/360 (18.3%) to 133/360
-   (36.9%), which accounts for the entire historical +14.7/120 illusion.
-2. Scope boundary: `VERDICT MOE-GT-1-R4` (seeds 42/77/99) and
-   `VERDICT MOE-GT-1-R6` (random/anti controls at seed 1234) were not
-   individually re-run here and remain PROVISIONALLY UNRESOLVED.
+   -15.0/120). Exact row-level causal decomposition matches all 6/6
+   historical August 2026 arm totals with zero residual (63/80, 73/82,
+   63/81; pooled 199/243): +89 additional SymPy-solver bypasses accepted
+   by the old evaluator (128 vs 39) turned a -45 clean loss into the
+   historical +44 (+14.7/120) artifact.
+2. Scope boundary: `VERDICT MOE-GT-1-R4` (seeds 4242/777/90210) and
+   `VERDICT MOE-GT-1-R6` (random/anti controls at seed 1234) are tracked
+   separately (not conflated with R5).
 3. Historical entries and receipts (`jobs/gt1_r5.log`,
    `logs/opus/moe_gt1*.jsonl`) remain untouched in place.
