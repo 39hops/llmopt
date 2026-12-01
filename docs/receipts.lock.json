@@ -3949,6 +3949,22 @@
    "source": "results",
    "tracked": true
   },
+  "logs/moe_gt1_repro/moe_gt1_r4_repro_answers.jsonl": {
+   "bytes": 292310,
+   "exists": true,
+   "local_only": true,
+   "sha256": "495e2749c7b45abf20e402e9724be5ed5810e88180dd872f2030b48ca127f7ff",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/moe_gt1_repro/moe_gt1_r4_repro_summary.json": {
+   "bytes": 7499,
+   "exists": true,
+   "local_only": true,
+   "sha256": "fd82b16ce96863aae19abb5aea8c28007fcc0787290a70be6b1ed0b6fd248c64",
+   "source": "results",
+   "tracked": false
+  },
   "logs/moe_gt1_repro/moe_gt1_r5_causal_accounting.json": {
    "bytes": 1955,
    "exists": true,
@@ -3969,6 +3985,22 @@
    "sha256": "9d888278b6e44cc544487093e0e7d217ca5f9884f03c68290caafdc8d948160a",
    "source": "results",
    "tracked": true
+  },
+  "logs/moe_gt1_repro/moe_gt1_r6_repro_answers.jsonl": {
+   "bytes": 230029,
+   "exists": true,
+   "local_only": true,
+   "sha256": "bf14b8a3c780668848c4de2e2a2f6be1e7519a6463917278cffff1ebb3b6d15e",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/moe_gt1_repro/moe_gt1_r6_repro_summary.json": {
+   "bytes": 4338,
+   "exists": true,
+   "local_only": true,
+   "sha256": "7fdde3a3130461c04a8d8256d3f684a4b95c6683caecdc0a3e60055ba1c4e824",
+   "source": "results",
+   "tracked": false
   },
   "logs/mult0/rev_b32.jsonl": {
    "bytes": 5680,

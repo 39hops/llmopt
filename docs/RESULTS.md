@@ -86750,3 +86750,51 @@ VERDICT & SCOPE:
    separately (not conflated with R5).
 3. Historical entries and receipts (`jobs/gt1_r5.log`,
    `logs/opus/moe_gt1*.jsonl`) remain untouched in place.
+
+
+## AMENDMENT MOE-GT-1-R4-R6-REPRO-2026-12-01 (amends VERDICT MOE-GT-1-R4, VERDICT MOE-GT-1-R6, AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29): faithful re-evaluation of MOE-GT-1-R4 REFUTES the 45.3% demand-masking crest on 3/3 additional seeds (115/360 vs full 170/360, -18.3/120; combined R4+R5 6/6 seeds inverted, 230/720 vs 330/720, -16.7/120); MOE-GT-1-R6 random and anti-demand controls REPRODUCE at 0/120 on separate seed 1234 (narrowed scope, not seed-paired) (2026-12-01, Mac; independent audit)
+
+CONTRACT & FIDELITY. Re-executed the frozen `VERDICT MOE-GT-1-R4`
+(`docs/RESULTS.md#L18861`, `jobs/gt1_r4.cmd`) and `VERDICT MOE-GT-1-R6`
+(`docs/RESULTS.md#L19108`, `jobs/gt1_r6.cmd`) contracts using
+`scripts/repro_moe_gt1.py` on the exact historical HuggingFace revision
+`mlx-community/Qwen3-30B-A3B-4bit` @ `d388dead1515f5e085ef7a0431dd8fadf0886c57`,
+retained `checkpoints/moe_gt1_arm0.json`
+(`sha256: d83a27eb9e206c0ed1d539675299885e570c1e90fe54ed78ba6a81cf252215b1`),
+`enable_thinking=False`, `MAX_TOKENS=96`, `PROBE_TOKENS=64`, `N_EVAL=120`,
+scored under the merged fail-closed `Problem.check()` inside `Oracle(wall=5.0)`.
+Complete verbatim raw completions and summaries are tracked in
+`logs/moe_gt1_repro/moe_gt1_r4_repro_answers.jsonl`,
+`logs/moe_gt1_repro/moe_gt1_r4_repro_summary.json`,
+`logs/moe_gt1_repro/moe_gt1_r6_repro_answers.jsonl`, and
+`logs/moe_gt1_repro/moe_gt1_r6_repro_summary.json`.
+Reproduction fidelity: greedy `PROBE` text matched August 2026 `jobs/gt1_r4.log`
+and `jobs/gt1_r6.log` character-for-character on every arm; open-loop recall
+matched exactly (`0.9014` top; `0.4478`, `0.4471` random; `0.0516` anti).
+
+R4 RESULTS (FAITHFUL RE-EVALUATION UNDER FAIL-CLOSED ORACLE, /120 per seed):
+  seed 4242:  full 54 {1:23, 2:16, 3:15} (19 solver_syntax, 0 to) -> 45.3% 32 {1:13, 2:8,  3:11} (45 solver_syntax, 0 to) | delta = -22
+  seed 777:   full 59 {1:20, 2:21, 3:18} (19 solver_syntax, 0 to) -> 45.3% 43 {1:15, 2:15, 3:13} (46 solver_syntax, 0 to) | delta = -16
+  seed 90210: full 57 {1:22, 2:19, 3:16} (17 solver_syntax, 1 to) -> 45.3% 40 {1:20, 2:9,  3:11} (46 solver_syntax, 0 to) | delta = -17
+  R4 POOLED (/360): full 170 (56.7/120, 55 solver_syntax) -> 45.3% 115 (38.3/120, 137 solver_syntax) | delta = -55 (-18.3/120).
+  COMBINED R4+R5 (/720, 6 paired seeds): full 330 (55.0/120) -> 45.3% 230 (38.3/120) | delta = -100 (-16.7/120, 6/6 inverted).
+
+R6 RESULTS (CONTROLS AT 45.3% KEEP, SEED 1234 — NOT SEED-PAIRED TO R4/R5):
+  RULE=random RULESEED=0: 0/120 (1 solver_syntax, 0 to; open 0.4478, closed 0.4410)
+  RULE=random RULESEED=1: 0/120 (0 solver_syntax, 0 to; open 0.4471, closed 0.4535)
+  RULE=anti   RULESEED=0: 0/120 (0 solver_syntax, 0 to; open 0.0516, closed 0.1268)
+
+VERDICT & STRICT SCOPE BOUNDARY:
+1. `VERDICT MOE-GT-1-R4` (L18861) is REFUTED and RETRACTED: combined with
+   `AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30`, all 6/6 paired comparisons invert
+   under the fail-closed oracle (-16.7/120 pooled). Demand masking degrades
+   mathgen accuracy relative to the unmasked full model.
+2. `VERDICT MOE-GT-1-R6` (L19108) is REPRODUCED WITH NARROWED SCOPE: the
+   selected random and anti-demand controls genuinely collapse to 0/120 on
+   seed 1234 (not an oracle artifact). Demand-ranked selection retains partial
+   capability (~38.3/120 on R4/R5 seeds) where random/anti masks collapse
+   (0/120 on seed 1234 — note these comparisons are across different seeds,
+   NOT seed-paired). This does NOT establish optimal expert selection,
+   universal expert specialization, or any improvement over the full model,
+   and remains scoped strictly to Qwen3-30B-A3B-4bit on mathgen L1-3.
+3. Historical entries and receipts remain untouched in place.
