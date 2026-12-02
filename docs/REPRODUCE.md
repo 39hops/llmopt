@@ -176,7 +176,9 @@ convention). Nothing in this section ships its inputs: the demand log
 command you run. A reproduction therefore re-derives the keep-sets
 rather than replaying the original run's.
 
-### Crest confirmation (VERDICT MOE-GT-1-R5)
+### Crest confirmation (VERDICT MOE-GT-1-R5 — REFUTED AND RETRACTED)
+
+> **Retraction notice (2026-11-30, 2026-12-01):** Faithful re-evaluation on exact HF revision `d388dead1515f5e085ef7a0431dd8fadf0886c57` under the fail-closed `Problem.check()` oracle **refuted and retracted both `MOE-GT-1-R5` and `MOE-GT-1-R4` across all 6 paired seeds** (`R5` 115/360 vs 160/360, -15.0/120; `R4` 115/360 vs 170/360 on seeds 4242/777/90210, -18.3/120; combined 230/720 vs 330/720, -16.7/120; solver-syntax emissions 270 vs 121), while `MOE-GT-1-R6` random and anti-demand controls reproduced at 0/120 on separate seed 1234 ([AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30](RESULTS.md#L86702 "id:2026-11-30-amendment-moe-gt-1-r5-repro"); [AMENDMENT MOE-GT-1-R4-R6-REPRO-2026-12-01](RESULTS.md#L86755 "id:2026-12-01-amendment-moe-gt-1-r4-r6")). Use `scripts/repro_moe_gt1.py` to replay the fail-closed reproduction; the original commands below are preserved as historical documentation.
 
 First produce the arm-0 demand log — the full-residency oracle run
 that every later mask reads:
@@ -217,10 +219,13 @@ RULE=random RULESEED=1 FRACS=0.453 .venv/bin/python scratch/moe_gt1_arm2.py
 RULE=anti              FRACS=0.453 .venv/bin/python scratch/moe_gt1_arm2.py
 ```
 
-All three score 0/120 at seed 1234. At the identical residency
-fraction, *which* experts remain is the difference between zero and
-the low eighties. Generic sparsity contributes nothing measurable
-here.
+All three score 0/120 at seed 1234 (reproduced under the fail-closed
+oracle in [AMENDMENT MOE-GT-1-R4-R6-REPRO-2026-12-01](RESULTS.md#L86755 "id:2026-12-01-amendment-moe-gt-1-r4-r6"),
+not seed-paired to R4/R5). At the identical 45.3% residency fraction,
+demand-ranked selection avoids total collapse (~38.3/120 clean vs 0/120
+for random/anti controls on seed 1234), while still degrading below the
+unmasked full model (~55.0/120 clean). Generic sparsity contributes
+nothing measurable here.
 
 ### The domain program (VERDICT MOE-GT-2-D2 / D3)
 

@@ -1,0 +1,337 @@
+{
+  "moe_gt1_r4_r5_r6_taxonomy": {
+    "R4": {
+      "n_rows": 720,
+      "by_arm": {
+        "frac_0.453": {
+          "clean_ok": 115,
+          "wrong_closed_form_expr": 26,
+          "forbidden_limit_call": 108,
+          "syntax_or_ast_rejected": 59,
+          "pseudo_calculus_notation": 23,
+          "forbidden_integrate_call": 24,
+          "forbidden_diff_call": 5
+        },
+        "frac_1.0": {
+          "clean_ok": 170,
+          "wrong_closed_form_expr": 131,
+          "forbidden_integrate_call": 30,
+          "forbidden_limit_call": 13,
+          "forbidden_diff_call": 12,
+          "syntax_or_ast_rejected": 4
+        }
+      },
+      "by_arm_and_kind": {
+        "frac_0.453:differentiate": {
+          "clean_ok": 78,
+          "pseudo_calculus_notation": 23,
+          "syntax_or_ast_rejected": 10,
+          "forbidden_diff_call": 5,
+          "wrong_closed_form_expr": 4
+        },
+        "frac_0.453:integrate": {
+          "wrong_closed_form_expr": 15,
+          "syntax_or_ast_rejected": 44,
+          "forbidden_integrate_call": 24,
+          "clean_ok": 37
+        },
+        "frac_0.453:limit": {
+          "forbidden_limit_call": 108,
+          "syntax_or_ast_rejected": 5,
+          "wrong_closed_form_expr": 7
+        },
+        "frac_1.0:differentiate": {
+          "clean_ok": 102,
+          "wrong_closed_form_expr": 6,
+          "forbidden_diff_call": 12
+        },
+        "frac_1.0:integrate": {
+          "clean_ok": 68,
+          "wrong_closed_form_expr": 18,
+          "forbidden_integrate_call": 30,
+          "syntax_or_ast_rejected": 4
+        },
+        "frac_1.0:limit": {
+          "wrong_closed_form_expr": 107,
+          "forbidden_limit_call": 13
+        }
+      }
+    },
+    "R5": {
+      "n_rows": 720,
+      "by_arm": {
+        "frac_0.453": {
+          "clean_ok": 115,
+          "forbidden_integrate_call": 21,
+          "forbidden_limit_call": 108,
+          "wrong_closed_form_expr": 25,
+          "pseudo_calculus_notation": 30,
+          "syntax_or_ast_rejected": 57,
+          "forbidden_diff_call": 4
+        },
+        "frac_1.0": {
+          "clean_ok": 160,
+          "forbidden_integrate_call": 36,
+          "wrong_closed_form_expr": 132,
+          "forbidden_diff_call": 18,
+          "forbidden_limit_call": 12,
+          "forbidden_other_solver_call": 1,
+          "syntax_or_ast_rejected": 1
+        }
+      },
+      "by_arm_and_kind": {
+        "frac_0.453:differentiate": {
+          "clean_ok": 77,
+          "pseudo_calculus_notation": 30,
+          "wrong_closed_form_expr": 3,
+          "syntax_or_ast_rejected": 7,
+          "forbidden_diff_call": 4
+        },
+        "frac_0.453:integrate": {
+          "forbidden_integrate_call": 21,
+          "wrong_closed_form_expr": 19,
+          "clean_ok": 37,
+          "syntax_or_ast_rejected": 42
+        },
+        "frac_0.453:limit": {
+          "forbidden_limit_call": 108,
+          "syntax_or_ast_rejected": 8,
+          "wrong_closed_form_expr": 3,
+          "clean_ok": 1
+        },
+        "frac_1.0:differentiate": {
+          "clean_ok": 96,
+          "forbidden_diff_call": 18,
+          "wrong_closed_form_expr": 7
+        },
+        "frac_1.0:integrate": {
+          "forbidden_integrate_call": 36,
+          "wrong_closed_form_expr": 17,
+          "clean_ok": 64,
+          "forbidden_other_solver_call": 1,
+          "syntax_or_ast_rejected": 1
+        },
+        "frac_1.0:limit": {
+          "wrong_closed_form_expr": 108,
+          "forbidden_limit_call": 12
+        }
+      }
+    },
+    "R6": {
+      "n_rows": 360,
+      "by_arm": {
+        "frac_0.453": {
+          "syntax_or_ast_rejected": 348,
+          "wrong_closed_form_expr": 11,
+          "forbidden_limit_call": 1
+        }
+      },
+      "by_arm_and_kind": {
+        "frac_0.453:differentiate": {
+          "syntax_or_ast_rejected": 117,
+          "wrong_closed_form_expr": 3
+        },
+        "frac_0.453:integrate": {
+          "syntax_or_ast_rejected": 115,
+          "wrong_closed_form_expr": 5
+        },
+        "frac_0.453:limit": {
+          "syntax_or_ast_rejected": 116,
+          "forbidden_limit_call": 1,
+          "wrong_closed_form_expr": 3
+        }
+      }
+    }
+  },
+  "ex_fresh_anomaly": {
+    "n_paired": 360,
+    "arms_present": {
+      "ex1_full128": 360,
+      "ex1_c30_his": 360,
+      "ex3_del_invp": 360,
+      "ex3_del_rand0": 360
+    },
+    "booked_ok": {
+      "ex1_full128": 189,
+      "ex3_del_rand0": 217,
+      "delta": 28
+    },
+    "clean_ok": {
+      "ex1_full128": 157,
+      "ex3_del_rand0": 183,
+      "delta": 26
+    },
+    "full_class_counts": {
+      "clean_ok": 157,
+      "wrong_closed_form_expr": 131,
+      "forbidden_diff_call": 17,
+      "forbidden_integrate_call": 40,
+      "forbidden_limit_call": 12,
+      "syntax_or_ast_rejected": 3
+    },
+    "rand0_class_counts": {
+      "clean_ok": 183,
+      "wrong_closed_form_expr": 128,
+      "forbidden_diff_call": 12,
+      "forbidden_integrate_call": 16,
+      "forbidden_limit_call": 20,
+      "forbidden_other_solver_call": 1
+    },
+    "transitions": {
+      "clean_ok -> clean_ok": 143,
+      "wrong_closed_form_expr -> wrong_closed_form_expr": 111,
+      "forbidden_integrate_call -> clean_ok": 21,
+      "forbidden_integrate_call -> forbidden_integrate_call": 12,
+      "wrong_closed_form_expr -> forbidden_limit_call": 12,
+      "forbidden_diff_call -> clean_ok": 10,
+      "forbidden_limit_call -> forbidden_limit_call": 8,
+      "forbidden_diff_call -> forbidden_diff_call": 7,
+      "clean_ok -> wrong_closed_form_expr": 7,
+      "forbidden_integrate_call -> wrong_closed_form_expr": 6,
+      "wrong_closed_form_expr -> clean_ok": 6,
+      "clean_ok -> forbidden_diff_call": 4,
+      "forbidden_limit_call -> wrong_closed_form_expr": 4,
+      "syntax_or_ast_rejected -> clean_ok": 3,
+      "clean_ok -> forbidden_integrate_call": 2,
+      "wrong_closed_form_expr -> forbidden_integrate_call": 2,
+      "forbidden_integrate_call -> forbidden_diff_call": 1,
+      "clean_ok -> forbidden_other_solver_call": 1
+    },
+    "closed_form_wrong_to_clean_ok": 6,
+    "clean_ok_to_closed_form_wrong": 7
+  },
+  "moe_gt7_clean_rescore": {
+    "n_rows": 1200,
+    "elapsed_s": 14.45,
+    "total_booked_ok": 400,
+    "total_clean_ok": 260,
+    "total_false_positives_revoked": 140,
+    "oracle_events": {
+      "TIMEOUT": 4,
+      "CRASH_EOF": 0,
+      "CRASH_PIPE": 0,
+      "MEMBOMB": 0
+    },
+    "by_arm": {
+      "gt7_anom_r75_0": {
+        "n": 120,
+        "booked_ok": 75,
+        "clean_ok": 52,
+        "cls:clean_ok": 52,
+        "cls:syntax_or_ast_rejected": 10,
+        "cls:wrong_closed_form_expr": 33,
+        "cls:forbidden_integrate_call": 3,
+        "false_positive_revoked": 23,
+        "cls:forbidden_limit_call": 15,
+        "cls:forbidden_diff_call": 7
+      },
+      "gt7_anom_r75_1": {
+        "n": 120,
+        "booked_ok": 19,
+        "clean_ok": 19,
+        "cls:syntax_or_ast_rejected": 97,
+        "cls:clean_ok": 19,
+        "cls:pseudo_calculus_notation": 1,
+        "cls:wrong_closed_form_expr": 2,
+        "cls:forbidden_limit_call": 1
+      },
+      "gt7_anom_r80_0": {
+        "n": 120,
+        "booked_ok": 75,
+        "clean_ok": 30,
+        "cls:clean_ok": 30,
+        "cls:forbidden_integrate_call": 32,
+        "cls:wrong_closed_form_expr": 14,
+        "false_positive_revoked": 45,
+        "cls:forbidden_diff_call": 15,
+        "cls:forbidden_limit_call": 27,
+        "cls:syntax_or_ast_rejected": 2
+      },
+      "gt7_anom_r80_1": {
+        "n": 120,
+        "booked_ok": 48,
+        "clean_ok": 43,
+        "cls:clean_ok": 43,
+        "cls:syntax_or_ast_rejected": 18,
+        "cls:wrong_closed_form_expr": 34,
+        "cls:forbidden_limit_call": 7,
+        "cls:forbidden_integrate_call": 13,
+        "false_positive_revoked": 5,
+        "cls:pseudo_calculus_notation": 2,
+        "cls:forbidden_diff_call": 2,
+        "cls:forbidden_other_solver_call": 1
+      },
+      "gt7_ladder_c15_d0": {
+        "n": 120,
+        "booked_ok": 15,
+        "clean_ok": 15,
+        "cls:clean_ok": 15,
+        "cls:syntax_or_ast_rejected": 95,
+        "cls:wrong_closed_form_expr": 3,
+        "cls:pseudo_calculus_notation": 6,
+        "cls:forbidden_integrate_call": 1
+      },
+      "gt7_ladder_c15_d1": {
+        "n": 120,
+        "booked_ok": 53,
+        "clean_ok": 20,
+        "false_positive_revoked": 33,
+        "cls:forbidden_diff_call": 24,
+        "cls:forbidden_integrate_call": 31,
+        "cls:wrong_closed_form_expr": 33,
+        "cls:clean_ok": 20,
+        "cls:forbidden_limit_call": 9,
+        "cls:pseudo_calculus_notation": 1,
+        "cls:syntax_or_ast_rejected": 2
+      },
+      "gt7_ladder_c30_d0": {
+        "n": 120,
+        "booked_ok": 5,
+        "clean_ok": 5,
+        "cls:syntax_or_ast_rejected": 23,
+        "cls:pseudo_calculus_notation": 89,
+        "cls:clean_ok": 5,
+        "cls:wrong_closed_form_expr": 3
+      },
+      "gt7_ladder_c30_d1": {
+        "n": 120,
+        "booked_ok": 54,
+        "clean_ok": 43,
+        "false_positive_revoked": 11,
+        "cls:forbidden_diff_call": 11,
+        "cls:forbidden_integrate_call": 18,
+        "cls:wrong_closed_form_expr": 46,
+        "cls:clean_ok": 43,
+        "cls:syntax_or_ast_rejected": 2
+      },
+      "gt7_ladder_c45_d0": {
+        "n": 120,
+        "booked_ok": 46,
+        "clean_ok": 23,
+        "false_positive_revoked": 23,
+        "cls:forbidden_diff_call": 18,
+        "cls:forbidden_integrate_call": 27,
+        "cls:wrong_closed_form_expr": 44,
+        "cls:clean_ok": 23,
+        "cls:syntax_or_ast_rejected": 4,
+        "cls:pseudo_calculus_notation": 1,
+        "cls:forbidden_limit_call": 3
+      },
+      "gt7_ladder_c45_d1": {
+        "n": 120,
+        "booked_ok": 10,
+        "clean_ok": 10,
+        "cls:wrong_closed_form_expr": 17,
+        "cls:syntax_or_ast_rejected": 82,
+        "cls:pseudo_calculus_notation": 11,
+        "cls:clean_ok": 10
+      }
+    }
+  },
+  "search_algo_parity_spotcheck": {
+    "n_problems": 24,
+    "beam_w1_greedy_solved_budget64": 24,
+    "beam_w3_solved_budget64": 24,
+    "both_solved": 24
+  }
+}

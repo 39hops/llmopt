@@ -420,6 +420,14 @@ The zero-GPU champion candidate: adaptive-k with MARKOV confidence. Entropy over
 - `_check(kind, expr, truth)`
 - `main(n: int, budgets: list[int]) -> None`
 
+### scripts/bench_math_archive.py
+Evaluate MARC v1 lossless mathematical corpus compression against stdlib baselines (raw, gzip -9, bz2 -9, lzma -9) on 5 git-tracked mathematical corpora plus a deterministic incompressible pseudorandom control.
+
+- `_bench_stdlib(name: str, raw: bytes, comp_fn, decomp_fn) -> dict`
+- `_bench_marc(label: str, raw: bytes, mode: int, order: int=3) -> dict`
+- `evaluate_corpus(name: str, raw: bytes, source_path: str) -> dict`
+- `main() -> None`
+
 ### scripts/bench_metal_kernels.py
 Benchmark llmopt Metal kernels vs unfused MLX ops and mx.fast.*
 
@@ -7017,6 +7025,28 @@ XTERM-DIET-1 probe — sibling of the frozen basics_probe0.py (pre-reg RESULTS 2
 llmopt — an oracle-verified mathematics and physics ML lab.
 
 - `__getattr__(name)`
+
+### llmopt/archive.py
+Self-contained lossless archive for mathematical corpora (MARC v1).
+
+- `class BitWriter` (write_bit, finish)
+- `class BitReader` (read_bit)
+- `class IntArithEncoder` (encode_symbol, finish)
+- `class IntArithDecoder` (decode_target, consume_interval, decode_symbol)
+- `_cum_from_counts(counts: Sequence[int]) -> list[int]`
+- `class BijectiveMathTokenizer` (mine, serialize_dict, deserialize_dict, encode, decode)
+- `class _PPMNode` (bump)
+- `_encode_ppmc_tokens(tokens: Sequence[int], vocab: int, max_order: int=3) -> tuple[bytes, float]`
+- `_decode_ppmc_tokens(payload: bytes, n_tokens: int, vocab: int, max_order: int=3) -> list[int]`
+- `_scan_json_value_end(line: bytes, pos: int) -> int` — Return end offset of the JSON value starting at line[pos], or -1.
+- `_parse_jsonl_row_spans(line: bytes) -> tuple[list[bytes], list[bytes]] | None` — Split a flat JSON object line into (seps[C+1], vals[C]) with exact
+- `_candidate_refs(grid: list[list[bytes]], r: int, c: int, n_cols: int) -> list[bytes]`
+- `_encode_cell_with_refs(val: bytes, refs: list[bytes], copy_params: bytearray) -> bytes`
+- `_try_pack_structured_jsonl(raw: bytes) -> tuple[bytes, bytes] | None` — Return (schema_header, transformed_stream) if raw is a uniform-template
+- `_unpack_structured_jsonl(schema_and_rest: bytes, offset: int, col_stream: bytes) -> tuple[bytes, int]`
+- `compress_marc(raw: bytes, mode: int=MODE_STRUCT_REWRITE_PPMC, order: int=3, allow_passthrough: bool=True) -> tuple[bytes, dict]` — Compress raw bytes into a self-contained MARC v1 archive.
+- `decompress_marc(archive: bytes) -> bytes` — Decompress a MARC v1 archive back to exact raw bytes.
+- `sha256_hex(data: bytes) -> str`
 
 ### llmopt/intmath.py
 The certified integer core of the deterministic-birth program.

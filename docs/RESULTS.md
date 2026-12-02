@@ -86798,3 +86798,61 @@ VERDICT & STRICT SCOPE BOUNDARY:
    universal expert specialization, or any improvement over the full model,
    and remains scoped strictly to Qwen3-30B-A3B-4bit on mathgen L1-3.
 3. Historical entries and receipts remain untouched in place.
+
+
+## AMENDMENT MOE-GT-7-RESCORE-AND-EX-SCOPE-2026-12-02 (amends VERDICT MOE-GT-7, VERDICT EX5-LAYERMATCH-0, VERDICT EX6-PHASE-0, VERDICT EX6-LOC-0, VERDICT EX6-TEMPORAL-0, VERDICT EX6-DEPTH-0, VERDICT EX6-DEPTH-1, VERDICT EX6-B43-KNIFE-0, AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29): fail-closed re-scoring of MOE-GT-7 revokes 140/400 (35.0%) solver-call false positives — NULL verdict stands while apparent 75/120 random-draw anomalies collapse to 52/120 and 30/120; EX-FRESH rand0 +26 shift decomposed as formatting-only (-1 net closed-form math) (2026-12-02, Mac; independent audit)
+
+1. **`MOE-GT-7` CLEAN RE-SCORE (`logs/gt7/gt7_answers.jsonl`, 1,200 rows, seed 1234, `Oracle(wall=5.0)`; small summary receipt `logs/audit_2026_12_02/math_failure_modes_and_gt7_rescore.json` force-added to git for reproducibility):**
+   - Across all 10 `MOE-GT-7` arms, booked solves drop from **400/1200 to 260/1200** (**140/400 = 35.0%** SymPy solver-call false positives revoked; 4 SymPy timeouts boxed cleanly as failures):
+     - `gt7_ladder_c15_d0`: booked 15 -> clean **15/120** (0 revoked)
+     - `gt7_ladder_c15_d1`: booked 53 -> clean **20/120** (33 revoked: 31 `integrate`, 24 `diff`, 9 `limit` calls)
+     - `gt7_ladder_c30_d0`: booked 5  -> clean **5/120** (0 revoked; 89 pseudo-calculus `d/dx` syntax errors)
+     - `gt7_ladder_c30_d1`: booked 54 -> clean **43/120** (11 revoked)
+     - `gt7_ladder_c45_d0`: booked 46 -> clean **23/120** (23 revoked)
+     - `gt7_ladder_c45_d1`: booked 10 -> clean **10/120** (0 revoked)
+     - `gt7_anom_r75_0`:    booked 75 -> clean **52/120** (23 revoked)
+     - `gt7_anom_r75_1`:    booked 19 -> clean **19/120** (0 revoked)
+     - `gt7_anom_r80_0`:    booked 75 -> clean **30/120** (45/75 = 60.0% revoked: 32 `integrate`, 27 `limit`, 15 `diff`)
+     - `gt7_anom_r80_1`:    booked 48 -> clean **43/120** (5 revoked)
+   - **Disposition:** `VERDICT MOE-GT-7`'s primary `NULL` conclusion (coverage ladder fails monotonicity) **remains valid**, and the previously puzzling `75/120` random-draw "anomalies" (`r75_0`, `r80_0` above full `66/120`) are completely explained as unpatched SymPy solver-call bypasses — every clean arm sits below the clean full baseline (`54/120`–`59/120`).
+2. **`EX-FRESH` `ex3_del_rand0` (`+26` clean shift, `183/360` vs `157/360`) PAIRED DECOMPOSITION:**
+   - Exact problem-by-problem pairing of `logs/ex3/fresh_answers.jsonl` (`n=360`) shows closed-form mathematical transitions (`wrong_closed_form_expr <-> clean_ok`) are **6 gains vs 7 losses = -1 net**. The entire `+26` clean delta comes from output-format transitions (`forbidden_{integrate,diff,limit}_call -> clean_ok`: 44 rescues vs 7 reverse) on a **single reused mask draw (`n=1`)**; 3 independent rank-matched 80-expert deletions in `EX5` (`ex5_answers.jsonl`) averaged **129.3/360 clean** (-16.7 below full `146/360`).
+3. **DOWNSTREAM `EX5` / `EX6` SCOPE:** `VERDICT EX5-LAYERMATCH-0` and `VERDICT EX6-{PHASE,LOC,TEMPORAL,DEPTH-0,DEPTH-1,B43-KNIFE}-0` all dissect the retracted `EX-FRESH` named-80 crest under the unpatched SymPy oracle; explicit `ORACLE-BYPASS NOTICE` tags have been attached in `docs/FINDINGS.md` and `docs/BOARD.md`.
+
+
+## OBSERVATION MARC-LOSSLESS-CORPUS-ARCHIVE-2026-12-02: exact-integer 32-bit arithmetic PPM-C with JSONL rewrite-conservation transform (`llmopt/archive.py`) compresses 769,319 bytes across 5 git-tracked mathematical corpora to 37,743 bytes (20.38x, 0.392 bits/byte, 100% SHA-256 verified), outperforming gzip -9 (51,864 B), lzma -9 (45,556 B), and bz2 -9 (37,852 B) in aggregate (2026-12-02, Mac)
+
+DESIGN & SCOPE. Constructive information-theory experiment (`llmopt/archive.py`,
+`scripts/bench_math_archive.py`, `tests/test_math_archive.py`; small 22 KB
+summary receipt `logs/audit_2026_12_02/math_corpus_archive_results.json`
+force-added to git for lock verification), strictly standalone
+from model serving and zero-dependency beyond the Python standard library.
+Extends the pure-integer 32-bit Witten-Neal-Cleary coder (`IntArithEncoder` /
+`IntArithDecoder`, zero floating-point operations in the entropy coder) with:
+(1) a self-describing byte-grounded mathematical-atom dictionary (`0..255` raw
+bytes + up to 96 mined multi-byte math/JSON atoms serialized in the header),
+(2) exact-integer online PPM-C (`order=3`) with symbol exclusion (zero model
+bytes transmitted), (3) a lossless JSONL columnar template + rewrite-reference
+transform separating side-channel copy offsets from the PPM-C Markov context so
+conserved subtrees (`nxt[r] == cur[r+1]`, `cur[r] -> nxt[r]`) do not pollute
+n-gram conditioning, and (4) a 1-bit incompressible passthrough guard (`+9 B`
+header cap on random bytes).
+
+MEASURED ARCHIVE TOTALS (ALL HEADERS + DICTIONARY + SCHEMA + PAYLOAD INCLUDED, 100% SHA-256 VERIFIED):
+  `axiom_phaseD_167.jsonl`          (43,435 B):  gzip-9 4,141 B | lzma-9 3,956 B | bz2-9 3,567 B | MARC-atom-PPMC 3,716 B | MARC-struct-PPMC **3,530 B** (0.650 bpb, 12.31x)
+  `lean_certs_500.jsonl`            (75,532 B):  gzip-9 6,533 B | lzma-9 5,188 B | bz2-9 4,426 B | MARC-atom-PPMC **5,936 B** (0.629 bpb, 12.72x) | MARC-struct-PPMC 6,174 B
+  `champion_harvest.jsonl`         (210,711 B):  gzip-9 14,482 B | lzma-9 13,080 B | bz2-9 **11,169 B** | MARC-atom-PPMC 14,083 B | MARC-struct-PPMC 12,244 B (0.465 bpb, 17.21x)
+  `series_sample.jsonl`            (336,721 B):  gzip-9 16,719 B | lzma-9 13,912 B | bz2-9 10,518 B | MARC-atom-PPMC 14,855 B | MARC-struct-PPMC **8,559 B** (0.203 bpb, 39.34x)
+  `micromodel_calc_l4_shard0.jsonl`(102,920 B):  gzip-9 9,989 B | lzma-9 9,420 B | bz2-9 8,172 B | MARC-atom-PPMC 9,657 B | MARC-struct-PPMC **7,236 B** (0.562 bpb, 14.22x)
+  AGGREGATE 5 CORPORA              (769,319 B):  gzip-9 51,864 B (14.83x) | lzma-9 45,556 B (16.89x) | bz2-9 37,852 B (20.32x) | MARC-struct-PPMC **37,743 B (20.38x, 0.392 bpb)**
+  `random_sha256_32k_control`       (32,768 B):  gzip-9 32,796 B (+28 B) | lzma-9 32,828 B (+60 B) | bz2-9 33,262 B (+494 B) | MARC-struct-PPMC **32,777 B (+9 B, 8.002 bpb)** (unguarded PPM-C: 36,964 B).
+
+HONEST DOMAIN BOUNDARY. `MARC-struct-PPMC` beats `gzip -9`, `lzma -9`, and
+`bz2 -9` on sequential derivation/series corpora (`axiom_phaseD_167`,
+`series_sample`, `micromodel_calc_l4_shard0`) where `nxt` conserves subtrees
+from `cur`, and beats `gzip -9` and `lzma -9` on `champion_harvest`; on
+`lean_certs_500`, `bz2 -9` and `lzma -9` remain smaller because `lhs -> lean`
+rewrites `**` to `^` and abstracts `cos(x)` to `a1` rather than preserving
+verbatim byte substrings. Pure-Python encode/decode throughput is ~1–2.5 MB/s
+(0.04–0.14 s per corpus), suitable for offline research-corpus archival rather
+than real-time streaming.
