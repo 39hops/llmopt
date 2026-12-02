@@ -3,17 +3,15 @@ quantization regime a model's weights are in (promoted from
 scratch/capacity_meter.py; verdicts 2026-07-29/30).
 
 M = span_bits - code_stream_entropy at a per-row sigma/2 grid: the
-fixed-width penalty the sigma grid pays to the worst outlier.
-Measured dial (sigma-v-calibrated DeltaKL premium, monotone in M):
-  born crystals   M 0.8-1.6  -> ~1x (parity; sigma-law domain)
-  MoE experts     M 2.0-2.9  -> ~16x (monotone in PER-EXPERT size:
-                     Qwen3 5M/exp 2.93, OLMoE 6M 2.85, V3 45M 2.33,
-                     K2 40M 2.01)
-  web-dense LLMs  M 3.6-3.9  -> ~34x (use max-anchored/calibrated)
-Decision rule: sigma-law below M ~ 2 AND a knee-slack deployment
-metric (outcome scoring); otherwise per-row max-anchored grids.
-Fragility (k_c, flips/token) is an ORTHOGONAL axis this meter does
-not see — pair with the calibration probe for the full card.
+fixed-width dynamic-range penalty paid by an uncentered per-row sigma/2
+scalar grid to the worst outlier across the tensor (recoverable by entropy
+coding of the quantized integer stream, but sensitive to single extreme
+outliers, ceil(log2(span)) integer staircase jumps, and log(N) matrix-size
+extremes; NOT an achievable weight bitrate knee or functional-importance
+ordering — see STREAM-WDISTILL-0-CONTRACT, QWEN-CAPACITY-METER-1, and
+AUDIT-HISTORICAL-FAMILIES-2026-12-02).
+Fragility (k_c, flips/token) and cross-weight / activation-Hessian
+geometry are ORTHOGONAL axes this marginal histogram meter does not see.
 
 Undefined statistics are explicit (2026-10-16): ``meter_detailed``
 returns ``MeterResult(m_bits, kurtosis, flags)`` where a statistic the

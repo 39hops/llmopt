@@ -11,6 +11,8 @@ from llmopt.eval.stats import (
     eval_noise,
     paired_bootstrap_pvalue,
     pass_at_k,
+    roc_auc_tie_aware,
+    spearman_midrank,
     wilson_interval,
 )
 
@@ -114,3 +116,20 @@ def test_logits_close_fails_beyond_tol():
 
 def test_logits_close_shape_mismatch():
     assert not assert_logits_close(np.zeros((2, 2)), np.zeros((2, 3)))
+
+
+def test_spearman_midrank_permutation_invariant_under_heavy_ties():
+    y = [4, 4, 4, 4, 5, 5, 12, 50]
+    p = [2.1, 2.2, 2.1, 2.3, 2.4, 2.4, 3.5, 5.0]
+    rho_fwd = spearman_midrank(y, p)
+    rho_rev = spearman_midrank(y[::-1], p[::-1])
+    assert rho_fwd == pytest.approx(rho_rev, abs=1e-12)
+    assert 0.85 < rho_fwd <= 1.0
+    assert spearman_midrank([3, 3, 3], [1, 2, 3]) == 0.0
+
+
+def test_roc_auc_tie_aware_gives_half_credit_on_ties():
+    # Equal score on pos and neg must yield exact 0.5, not 0.0.
+    assert roc_auc_tie_aware([1.0, 1.0, 1.0, 1.0], [1, 0, 1, 0]) == pytest.approx(0.5)
+    # 1 strict win (2.0 > 1.0) and 1 tie (1.0 == 1.0) out of 2 pairs -> 0.75
+    assert roc_auc_tie_aware([2.0, 1.0, 1.0], [1, 1, 0]) == pytest.approx(0.75)

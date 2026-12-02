@@ -1,0 +1,561 @@
+{
+  "experiment": "MARC-SYNTAX-AST-0",
+  "prereg_commit": "479a9008",
+  "results": [
+    {
+      "corpus": "lean_certs_500",
+      "source": "data/lean_certs_500.jsonl (in-sample primary target)",
+      "raw_bytes": 75532,
+      "raw_sha256": "1d6e6124321c609421d2113c07d821ae1ff4767abd9f2a4bf700e373ef3dcaef",
+      "winner": "marc_v2_syntax_ppmc_m5",
+      "baselines": {
+        "gzip_9": {
+          "total_archive_bytes": 6533,
+          "bpb_total": 0.6919,
+          "ratio_vs_raw": 11.5616,
+          "encode_s": 0.00179,
+          "decode_s": 5e-05
+        },
+        "bz2_9": {
+          "total_archive_bytes": 4426,
+          "bpb_total": 0.4688,
+          "ratio_vs_raw": 17.0655,
+          "encode_s": 0.00351,
+          "decode_s": 0.00061
+        },
+        "lzma_9": {
+          "total_archive_bytes": 5188,
+          "bpb_total": 0.5495,
+          "ratio_vs_raw": 14.559,
+          "encode_s": 0.01057,
+          "decode_s": 0.00027
+        },
+        "zstd_19": {
+          "total_archive_bytes": 5274,
+          "bpb_total": 0.5586,
+          "ratio_vs_raw": 14.3216,
+          "encode_s": 0.04101,
+          "decode_s": 0.00318
+        }
+      },
+      "marc_arms": {
+        "marc_v1_flat_ppmc_m3": {
+          "mode": "marc_atom_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 132,
+          "schema_bytes": 0,
+          "predictor_bytes": 0,
+          "payload_bytes": 5790,
+          "total_archive_bytes": 5936,
+          "n_tokens": 42199,
+          "vocab": 279,
+          "theoretical_bits": 46318.51,
+          "raw_bytes": 75532,
+          "bpb_payload": 0.6133,
+          "bpb_total": 0.6287,
+          "bpb_theoretical": 0.6132,
+          "coder_overhead_bits": 1.49,
+          "ratio_vs_raw": 12.7244,
+          "encode_s": 0.08338,
+          "decode_s": 0.08362,
+          "archive_sha256": "882b5bcaf8c18266fd1eb5b3d8fdfd99ac9d7bcce51c391ddc15d4fef099d0d9",
+          "sha256_verified": true
+        },
+        "marc_v1_struct_ppmc_m4": {
+          "mode": "marc_struct_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 99,
+          "schema_bytes": 207,
+          "predictor_bytes": 0,
+          "payload_bytes": 5854,
+          "total_archive_bytes": 6174,
+          "n_tokens": 35591,
+          "vocab": 279,
+          "theoretical_bits": 46831.3,
+          "raw_bytes": 75532,
+          "bpb_payload": 0.62,
+          "bpb_total": 0.6539,
+          "bpb_theoretical": 0.62,
+          "coder_overhead_bits": 0.7,
+          "ratio_vs_raw": 12.2339,
+          "encode_s": 0.08458,
+          "decode_s": 0.08013,
+          "archive_sha256": "b712940804ff279b95b1db8da57940245e1c6927ad727522b71bf0aca0452261",
+          "sha256_verified": true
+        },
+        "marc_v2_syntax_ppmc_m5": {
+          "mode": "marc_syntax_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 62,
+          "schema_bytes": 499,
+          "predictor_bytes": 0,
+          "payload_bytes": 3201,
+          "total_archive_bytes": 3776,
+          "n_tokens": 14785,
+          "vocab": 272,
+          "theoretical_bits": 25604.61,
+          "syntax_stats": {
+            "lean_exact_raw_hits": 205,
+            "lean_exact_canon_hits": 106,
+            "lean_surround_patches": 59,
+            "history_cell_hits": 308
+          },
+          "raw_bytes": 75532,
+          "bpb_payload": 0.339,
+          "bpb_total": 0.3999,
+          "bpb_theoretical": 0.339,
+          "coder_overhead_bits": 3.39,
+          "ratio_vs_raw": 20.0032,
+          "encode_s": 0.0469,
+          "decode_s": 0.04586,
+          "archive_sha256": "6dcf0851765c93b2aa939e5f9f9ad910bd94748288a9c6b007e1b5e2dbb70af7",
+          "sha256_verified": true
+        }
+      }
+    },
+    {
+      "corpus": "lean_certs_held_500",
+      "source": "scratch/lean_real_corpus/parity_certs_v2.jsonl[500:1000] (blind held-out)",
+      "raw_bytes": 130698,
+      "raw_sha256": "ad98ea93aeeddc9853464144cc6b4dc31855157d82a59319d2d97b0a653d2bf6",
+      "winner": "marc_v2_syntax_ppmc_m5",
+      "baselines": {
+        "gzip_9": {
+          "total_archive_bytes": 17273,
+          "bpb_total": 1.0573,
+          "ratio_vs_raw": 7.5666,
+          "encode_s": 0.00411,
+          "decode_s": 0.0001
+        },
+        "bz2_9": {
+          "total_archive_bytes": 12944,
+          "bpb_total": 0.7923,
+          "ratio_vs_raw": 10.0972,
+          "encode_s": 0.00608,
+          "decode_s": 0.00132
+        },
+        "lzma_9": {
+          "total_archive_bytes": 15516,
+          "bpb_total": 0.9497,
+          "ratio_vs_raw": 8.4234,
+          "encode_s": 0.01838,
+          "decode_s": 0.00067
+        },
+        "zstd_19": {
+          "total_archive_bytes": 15262,
+          "bpb_total": 0.9342,
+          "ratio_vs_raw": 8.5636,
+          "encode_s": 0.04632,
+          "decode_s": 0.00324
+        }
+      },
+      "marc_arms": {
+        "marc_v1_flat_ppmc_m3": {
+          "mode": "marc_atom_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 205,
+          "schema_bytes": 0,
+          "predictor_bytes": 0,
+          "payload_bytes": 14622,
+          "total_archive_bytes": 14841,
+          "n_tokens": 77242,
+          "vocab": 288,
+          "theoretical_bits": 116972.92,
+          "raw_bytes": 130698,
+          "bpb_payload": 0.895,
+          "bpb_total": 0.9084,
+          "bpb_theoretical": 0.895,
+          "coder_overhead_bits": 3.08,
+          "ratio_vs_raw": 8.8065,
+          "encode_s": 0.17811,
+          "decode_s": 0.17737,
+          "archive_sha256": "091176e244c4a6124f89415757b4c1bdd27db41103fbb8adc806cd73ac08fe63",
+          "sha256_verified": true
+        },
+        "marc_v1_struct_ppmc_m4": {
+          "mode": "marc_struct_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 166,
+          "schema_bytes": 550,
+          "predictor_bytes": 0,
+          "payload_bytes": 12294,
+          "total_archive_bytes": 13024,
+          "n_tokens": 56780,
+          "vocab": 289,
+          "theoretical_bits": 98344.91,
+          "raw_bytes": 130698,
+          "bpb_payload": 0.7525,
+          "bpb_total": 0.7972,
+          "bpb_theoretical": 0.7525,
+          "coder_overhead_bits": 7.09,
+          "ratio_vs_raw": 10.0352,
+          "encode_s": 0.16373,
+          "decode_s": 0.14772,
+          "archive_sha256": "047fee3fa8ab975145a14ece34bb71f251ce9e2340c3d4d11bf3f3d5d21c419a",
+          "sha256_verified": true
+        },
+        "marc_v2_syntax_ppmc_m5": {
+          "mode": "marc_syntax_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 112,
+          "schema_bytes": 1240,
+          "predictor_bytes": 0,
+          "payload_bytes": 9959,
+          "total_archive_bytes": 11325,
+          "n_tokens": 37966,
+          "vocab": 283,
+          "theoretical_bits": 79670.54,
+          "syntax_stats": {
+            "lean_exact_raw_hits": 162,
+            "lean_exact_canon_hits": 27,
+            "lean_surround_patches": 291,
+            "history_cell_hits": 356
+          },
+          "raw_bytes": 130698,
+          "bpb_payload": 0.6096,
+          "bpb_total": 0.6932,
+          "bpb_theoretical": 0.6096,
+          "coder_overhead_bits": 1.46,
+          "ratio_vs_raw": 11.5407,
+          "encode_s": 0.12461,
+          "decode_s": 0.1188,
+          "archive_sha256": "b9f7e3592a9f16781b5e7fcfb74602832e86b8647af261d29ecb818cc5efeb32",
+          "sha256_verified": true
+        }
+      }
+    },
+    {
+      "corpus": "lean_certs_held_next500",
+      "source": "scratch/lean_real_corpus/parity_certs_v2.jsonl[1000:1500] (2nd blind held-out slice)",
+      "raw_bytes": 123974,
+      "raw_sha256": "b404869faaadc1b9999958971751beedb44e36c2a569f5ee4cca81d68171fc5b",
+      "winner": "marc_v2_syntax_ppmc_m5",
+      "baselines": {
+        "gzip_9": {
+          "total_archive_bytes": 16177,
+          "bpb_total": 1.0439,
+          "ratio_vs_raw": 7.6636,
+          "encode_s": 0.00403,
+          "decode_s": 0.0001
+        },
+        "bz2_9": {
+          "total_archive_bytes": 12082,
+          "bpb_total": 0.7796,
+          "ratio_vs_raw": 10.261,
+          "encode_s": 0.00575,
+          "decode_s": 0.00126
+        },
+        "lzma_9": {
+          "total_archive_bytes": 14488,
+          "bpb_total": 0.9349,
+          "ratio_vs_raw": 8.557,
+          "encode_s": 0.01603,
+          "decode_s": 0.00058
+        },
+        "zstd_19": {
+          "total_archive_bytes": 14248,
+          "bpb_total": 0.9194,
+          "ratio_vs_raw": 8.7012,
+          "encode_s": 0.04508,
+          "decode_s": 0.0035
+        }
+      },
+      "marc_arms": {
+        "marc_v1_flat_ppmc_m3": {
+          "mode": "marc_atom_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 203,
+          "schema_bytes": 0,
+          "predictor_bytes": 0,
+          "payload_bytes": 13581,
+          "total_archive_bytes": 13798,
+          "n_tokens": 72982,
+          "vocab": 288,
+          "theoretical_bits": 108644.15,
+          "raw_bytes": 123974,
+          "bpb_payload": 0.8764,
+          "bpb_total": 0.8904,
+          "bpb_theoretical": 0.8763,
+          "coder_overhead_bits": 3.85,
+          "ratio_vs_raw": 8.9849,
+          "encode_s": 0.16848,
+          "decode_s": 0.16746,
+          "archive_sha256": "7d0bc9746985013101032c9a8a57963569bbda0e0978a94a2aa2750aaccd7909",
+          "sha256_verified": true
+        },
+        "marc_v1_struct_ppmc_m4": {
+          "mode": "marc_struct_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 163,
+          "schema_bytes": 532,
+          "predictor_bytes": 0,
+          "payload_bytes": 11593,
+          "total_archive_bytes": 12302,
+          "n_tokens": 54146,
+          "vocab": 288,
+          "theoretical_bits": 92736.14,
+          "raw_bytes": 123974,
+          "bpb_payload": 0.7481,
+          "bpb_total": 0.7938,
+          "bpb_theoretical": 0.748,
+          "coder_overhead_bits": 7.86,
+          "ratio_vs_raw": 10.0775,
+          "encode_s": 0.15577,
+          "decode_s": 0.14082,
+          "archive_sha256": "fb04b61391af1cf952ce9d19766cd6c1e34120e3c55cec8a268452ba36ad4e60",
+          "sha256_verified": true
+        },
+        "marc_v2_syntax_ppmc_m5": {
+          "mode": "marc_syntax_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 106,
+          "schema_bytes": 1215,
+          "predictor_bytes": 0,
+          "payload_bytes": 9318,
+          "total_archive_bytes": 10653,
+          "n_tokens": 35649,
+          "vocab": 282,
+          "theoretical_bits": 74537.22,
+          "syntax_stats": {
+            "lean_exact_raw_hits": 187,
+            "lean_exact_canon_hits": 24,
+            "lean_surround_patches": 276,
+            "history_cell_hits": 351
+          },
+          "raw_bytes": 123974,
+          "bpb_payload": 0.6013,
+          "bpb_total": 0.6874,
+          "bpb_theoretical": 0.6012,
+          "coder_overhead_bits": 6.78,
+          "ratio_vs_raw": 11.6375,
+          "encode_s": 0.11647,
+          "decode_s": 0.11216,
+          "archive_sha256": "754b69f2cf065f4eec268e64204065e5a7a81d20288b8222dbe6ed2fe1e8f1d2",
+          "sha256_verified": true
+        }
+      }
+    },
+    {
+      "corpus": "engine_regret_labels",
+      "source": "data/engine_regret_labels.jsonl (non-Lean JSONL control)",
+      "raw_bytes": 144192,
+      "raw_sha256": "5c0de0d491bd4ce376236c426cafe69a232eb6db627d15d4822157df52a61ddd",
+      "winner": "lzma_9",
+      "baselines": {
+        "gzip_9": {
+          "total_archive_bytes": 20134,
+          "bpb_total": 1.1171,
+          "ratio_vs_raw": 7.1616,
+          "encode_s": 0.02181,
+          "decode_s": 0.0001
+        },
+        "bz2_9": {
+          "total_archive_bytes": 15540,
+          "bpb_total": 0.8622,
+          "ratio_vs_raw": 9.2788,
+          "encode_s": 0.00645,
+          "decode_s": 0.00147
+        },
+        "lzma_9": {
+          "total_archive_bytes": 14592,
+          "bpb_total": 0.8096,
+          "ratio_vs_raw": 9.8816,
+          "encode_s": 0.02539,
+          "decode_s": 0.00077
+        },
+        "zstd_19": {
+          "total_archive_bytes": 15536,
+          "bpb_total": 0.862,
+          "ratio_vs_raw": 9.2812,
+          "encode_s": 0.04829,
+          "decode_s": 0.00364
+        }
+      },
+      "marc_arms": {
+        "marc_v1_flat_ppmc_m3": {
+          "mode": "marc_atom_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 96,
+          "schema_bytes": 0,
+          "predictor_bytes": 0,
+          "payload_bytes": 17030,
+          "total_archive_bytes": 17140,
+          "n_tokens": 89721,
+          "vocab": 267,
+          "theoretical_bits": 136231.87,
+          "raw_bytes": 144192,
+          "bpb_payload": 0.9449,
+          "bpb_total": 0.951,
+          "bpb_theoretical": 0.9448,
+          "coder_overhead_bits": 8.13,
+          "ratio_vs_raw": 8.4126,
+          "encode_s": 0.19983,
+          "decode_s": 0.21348,
+          "archive_sha256": "30595d715e24e9dd8abd407c8a325a25aad916c5d1769eae55b055a2dc534d18",
+          "sha256_verified": true
+        },
+        "marc_v1_struct_ppmc_m4": {
+          "mode": "marc_struct_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 54,
+          "schema_bytes": 112,
+          "predictor_bytes": 0,
+          "payload_bytes": 16834,
+          "total_archive_bytes": 17014,
+          "n_tokens": 84540,
+          "vocab": 264,
+          "theoretical_bits": 134669.75,
+          "raw_bytes": 144192,
+          "bpb_payload": 0.934,
+          "bpb_total": 0.944,
+          "bpb_theoretical": 0.934,
+          "coder_overhead_bits": 2.25,
+          "ratio_vs_raw": 8.4749,
+          "encode_s": 0.20702,
+          "decode_s": 0.21689,
+          "archive_sha256": "9140abc9e66c00083ca4438ddd32bb42a803aa51c56e6b41f792980ddfa21c5e",
+          "sha256_verified": true
+        },
+        "marc_v2_syntax_ppmc_m5": {
+          "mode": "marc_syntax_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 57,
+          "schema_bytes": 585,
+          "predictor_bytes": 0,
+          "payload_bytes": 16203,
+          "total_archive_bytes": 16859,
+          "n_tokens": 82250,
+          "vocab": 265,
+          "theoretical_bits": 129616.2,
+          "syntax_stats": {
+            "lean_exact_raw_hits": 0,
+            "lean_exact_canon_hits": 0,
+            "lean_surround_patches": 0,
+            "history_cell_hits": 465
+          },
+          "raw_bytes": 144192,
+          "bpb_payload": 0.899,
+          "bpb_total": 0.9354,
+          "bpb_theoretical": 0.8989,
+          "coder_overhead_bits": 7.8,
+          "ratio_vs_raw": 8.5528,
+          "encode_s": 0.2051,
+          "decode_s": 0.2122,
+          "archive_sha256": "a76109571ec682ac4586752d5c911a1d4708d3ea6383379554c338dd12322e12",
+          "sha256_verified": true
+        }
+      }
+    },
+    {
+      "corpus": "ode_chains",
+      "source": "data/ode_chains.jsonl (derivation chains control)",
+      "raw_bytes": 58198,
+      "raw_sha256": "e426c51270c740c6ef2973c9b49d2825db26e0168c19da1043d2aa0b25959926",
+      "winner": "bz2_9",
+      "baselines": {
+        "gzip_9": {
+          "total_archive_bytes": 2373,
+          "bpb_total": 0.3262,
+          "ratio_vs_raw": 24.5251,
+          "encode_s": 0.00046,
+          "decode_s": 3e-05
+        },
+        "bz2_9": {
+          "total_archive_bytes": 1951,
+          "bpb_total": 0.2682,
+          "ratio_vs_raw": 29.8298,
+          "encode_s": 0.003,
+          "decode_s": 0.00039
+        },
+        "lzma_9": {
+          "total_archive_bytes": 2340,
+          "bpb_total": 0.3217,
+          "ratio_vs_raw": 24.8709,
+          "encode_s": 0.00488,
+          "decode_s": 0.00014
+        },
+        "zstd_19": {
+          "total_archive_bytes": 2176,
+          "bpb_total": 0.2991,
+          "ratio_vs_raw": 26.7454,
+          "encode_s": 0.03598,
+          "decode_s": 0.00363
+        }
+      },
+      "marc_arms": {
+        "marc_v1_flat_ppmc_m3": {
+          "mode": "marc_atom_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 155,
+          "schema_bytes": 0,
+          "predictor_bytes": 0,
+          "payload_bytes": 2036,
+          "total_archive_bytes": 2205,
+          "n_tokens": 27643,
+          "vocab": 277,
+          "theoretical_bits": 16284.45,
+          "raw_bytes": 58198,
+          "bpb_payload": 0.2799,
+          "bpb_total": 0.3031,
+          "bpb_theoretical": 0.2798,
+          "coder_overhead_bits": 3.55,
+          "ratio_vs_raw": 26.3937,
+          "encode_s": 0.04667,
+          "decode_s": 0.04683,
+          "archive_sha256": "327c36f1dc5b87595948473cab5c9342dba79476c01aaf5aefaa563bd9c72507",
+          "sha256_verified": true
+        },
+        "marc_v1_struct_ppmc_m4": {
+          "mode": "marc_struct_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 73,
+          "schema_bytes": 100,
+          "predictor_bytes": 0,
+          "payload_bytes": 2062,
+          "total_archive_bytes": 2249,
+          "n_tokens": 19974,
+          "vocab": 272,
+          "theoretical_bits": 16494.23,
+          "raw_bytes": 58198,
+          "bpb_payload": 0.2834,
+          "bpb_total": 0.3092,
+          "bpb_theoretical": 0.2834,
+          "coder_overhead_bits": 1.77,
+          "ratio_vs_raw": 25.8773,
+          "encode_s": 0.044,
+          "decode_s": 0.04053,
+          "archive_sha256": "fb9bf92c0b1b77994ed874eddad83456c1ff472a568a307774bc9f0e9194ef5c",
+          "sha256_verified": true
+        },
+        "marc_v2_syntax_ppmc_m5": {
+          "mode": "marc_syntax_ppmc_o3",
+          "header_bytes": 14,
+          "dictionary_bytes": 73,
+          "schema_bytes": 403,
+          "predictor_bytes": 0,
+          "payload_bytes": 1803,
+          "total_archive_bytes": 2293,
+          "n_tokens": 11689,
+          "vocab": 272,
+          "theoretical_bits": 14420.73,
+          "syntax_stats": {
+            "lean_exact_raw_hits": 0,
+            "lean_exact_canon_hits": 0,
+            "lean_surround_patches": 0,
+            "history_cell_hits": 303
+          },
+          "raw_bytes": 58198,
+          "bpb_payload": 0.2478,
+          "bpb_total": 0.3152,
+          "bpb_theoretical": 0.2478,
+          "coder_overhead_bits": 3.27,
+          "ratio_vs_raw": 25.3807,
+          "encode_s": 0.03087,
+          "decode_s": 0.02809,
+          "archive_sha256": "b6da411a94b73454b1095e6e7dfd608127e7de4a0aec856d8c416b0165699a09",
+          "sha256_verified": true
+        }
+      }
+    }
+  ]
+}

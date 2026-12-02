@@ -1,0 +1,171 @@
+{
+  "audit_date": "2026-12-02",
+  "scope": [
+    "Magic Estimator family (§5)",
+    "Weight-Space Reader family (§6)",
+    "BLACK HOLE MoEs & Capacity Meter (§7)",
+    "STAR-PROFILE, MICRO-STAR & Saturation (§8)",
+    "Remaining Qwen & 105 Lean kernel failures (§9)"
+  ],
+  "magic_estimator": {
+    "subfamilies": {
+      "risch_dead_state_pruner": {
+        "files": ["llmopt/search/magic.py", "scripts/bench_magic.py", "axiom:src/sym/risch.cpp"],
+        "nature": "Exact theorem-certified symbolic Liouville/Risch pruner, NOT a learned estimator",
+        "booked_effect": "+1 solve (55 vs 54, int L4; 40 vs 39 at budget 400); 0/22844 root problems in magic_labels*.jsonl are Risch-dead because make_integrate differentiates elementary F"
+      },
+      "learned_difficulty_estimator": {
+        "files": ["scripts/train_magic_estimator.py", "scripts/train_magic_llm.py", "scratch/complex_nnue.py", "llmopt/search/features.py"],
+        "retained_checkpoints": [
+          "checkpoints/magic_estimator.pt",
+          "checkpoints/magic_estimator_rf.pt",
+          "checkpoints/magic_estimator_v5.pt",
+          "checkpoints/magic_estimator_v6.pt",
+          "checkpoints/magic_estimator_v7.pt"
+        ]
+      }
+    },
+    "defects_verified": {
+      "ordinal_spearman_tie_bug": {
+        "location": "scripts/train_magic_estimator.py:26-39",
+        "copied_to": ["scripts/train_magic_llm.py:23-35", "scratch/complex_nnue.py:20", "scratch/fig_magic_scatter.py:43-57"],
+        "ground_truth_tied_row_share": "94.2% to 98.4% across all splits",
+        "row_order_sensitivity_example_v7": {
+          "buggy_file_order_rho": 0.5323,
+          "buggy_reversed_order_rho": 0.3680,
+          "true_midrank_rho": 0.4880
+        },
+        "recomputed_metrics": {
+          "v1_827": {"buggy_rho": 0.8222, "midrank_rho": 0.8358, "ops_buggy_rho": 0.1236, "ops_midrank_rho": 0.0854, "buggy_auc": 0.96700, "tie_aware_auc": 0.96709},
+          "v2_1243": {"buggy_rho": 0.8549, "midrank_rho": 0.8698, "ops_buggy_rho": 0.3419, "ops_midrank_rho": 0.2856, "buggy_auc": 0.97524, "tie_aware_auc": 0.97524},
+          "all_3689": {"buggy_rho": 0.8575, "midrank_rho": 0.8769, "ops_buggy_rho": 0.2172, "ops_midrank_rho": 0.1724, "buggy_auc": 0.98122, "tie_aware_auc": 0.98135},
+          "all_rf_3689": {"buggy_rho": 0.9063, "midrank_rho": 0.9146, "ops_buggy_rho": 0.2172, "ops_midrank_rho": 0.1724, "buggy_auc": 0.98622, "tie_aware_auc": 0.98634},
+          "v5_1571": {"buggy_rho": 0.8039, "midrank_rho": 0.8157, "ops_buggy_rho": 0.1635, "ops_midrank_rho": 0.1738, "buggy_auc": 0.94828, "tie_aware_auc": 0.94837},
+          "v6_1226": {"buggy_rho": 0.5783, "midrank_rho": 0.5774, "ops_buggy_rho": 0.3724, "ops_midrank_rho": 0.2962, "buggy_auc": 0.91638, "tie_aware_auc": 0.91638},
+          "v7_1468": {"buggy_rho": 0.5323, "midrank_rho": 0.4880, "ops_buggy_rho": 0.3735, "ops_midrank_rho": 0.2717, "buggy_auc": 0.94281, "tie_aware_auc": 0.94281},
+          "complex_nnue_v7": {"real64_midrank_rho": 0.5114, "cplx42_midrank_rho": 0.4932, "verdict_preserved": "NULL stands"}
+        }
+      },
+      "dead_beam_target_inversion": {
+        "description": "Unsolved roots with 0 legal moves terminate at nodes=1 (log2(1+1)=1.0), training MSE cost head to score unsolvable L4 integrals (pred_cost=0.70) as cheaper than 1-ply L1 polynomials (yc=2.0..2.32).",
+        "v5_capped_rescore_midrank_rho": 0.7479
+      },
+      "split_contamination_seed_parity_without_exclude": {
+        "all_3689_verbatim_test_in_train": "344 / 1848 (18.61%; L1 52.8%, L5 15.8%)",
+        "all_rf_clean_dedup_midrank_rho": 0.8919,
+        "all_3689_exact_feature_vector_in_train_share": 0.7662,
+        "novel_vs_seen_feature_midrank_rho": {
+          "v1_827": {"seen": 0.9587, "novel": 0.5003},
+          "all_3689": {"seen": 0.9198, "novel": 0.7839},
+          "v7_1468": {"seen": 0.6637, "novel": 0.4374}
+        }
+      },
+      "zero_variance_sd_clamp_ood_explosion": {
+        "zero_var_feature_indices": [1, 2, 3, 10, 13, 15, 17, 18],
+        "step_chains_nonroot_pred_median": 4098514.62,
+        "step_chains_nonroot_pred_max": 15305266.0
+      },
+      "router_autopsy_ceiling_slip": {
+        "booked_in_results_L918": "127/130 (+3)",
+        "verified_from_router_autopsy_jsonl": "125/130 (+1 over thr=5.5's 124/130; pure policy=122/130, pure markov=120/130)"
+      }
+    },
+    "structural_baselines": {
+      "all_rf_34f_linear_ridge_midrank_rho": 0.8117,
+      "all_rf_34f_linear_r2": 0.7498,
+      "v7_20f_linear_r2": 0.2548,
+      "v7_mlp_r2": 0.2619,
+      "count_ops_only_solvability_auc_range": [0.8115, 0.8892]
+    }
+  },
+  "weight_space_reader": {
+    "retained_receipt": {"path": "checkpoints/weight_reader_results.json", "raw": 0.808, "canonical": 0.824, "augmented": 0.884},
+    "exact_parameter_count": 796550,
+    "symmetry_verification": {
+      "paired_hidden_perm_max_abs_diff_fp32": 3.815e-6,
+      "paired_hidden_perm_max_abs_diff_fp64": 1.421e-14,
+      "tanh_sign_flip_gauge_max_abs_diff_fp64": 0.0,
+      "canonicalize_fails_sign_flip_share": "300/300 (100%)",
+      "min_adjacent_row_norm_gap_l1": 8.814e-6
+    },
+    "gauss_sign_bug": {
+      "location": "llmopt/weightspace/subjects.py:42",
+      "description": "a * exp(-b * x**2) + c with 50% negative b produces exploding positive exponentials up to 2981*a; 26/26 rejected gauss fits had b < 0, skewing accepted gauss subjects to P(b > 0) = 0.84."
+    },
+    "wiring_blindness_theorem_and_confound": {
+      "theorem": "WeightReader has no neuron-ID/positional embedding and mean-pools tokens, so independent row-only permutation R(p1,p2) (which destroys f(x), raising normalized MSE 4044x from 0.0006 to 2.43 on 180/180 eval MLPs) yields identical logits (max delta_logit = 3.34e-6).",
+      "wiring_blind_14_scalar_stats_mlp_600_train_acc": 0.8944,
+      "wiring_blind_6_norms_only_mlp_600_train_acc": 0.8111,
+      "tenet_nulls_unified_explanation": "All 4 TENET weight-reading rungs (W0=0.139, W1=10/20, W1-S=10..11/20, W1-R=10..11/20) nulled because norm/scale profiles were matched or shifted, whereas randinit=20/20 differed in raw weight variance."
+    }
+  },
+  "blackhole_moes_and_capacity_meter": {
+    "b0_16shard_forensic_correction": {
+      "receipt": "logs/blackhole_atlas.jsonl (18,673 tensors across 16 shards)",
+      "booked_stale_shard8_claims": {"up_proj_median": 1.93, "k_proj_median": 3.93, "shared": 3.93},
+      "verified_full_16shard_values": {
+        "up_proj_median": 2.929,
+        "up_proj_mean": 2.581,
+        "gate_proj_median": 2.929,
+        "gate_proj_mean": 2.549,
+        "down_proj_median": 2.930,
+        "down_proj_mean": 2.608,
+        "all_18432_experts_param_weighted_mean": 2.579,
+        "k_proj_median": 2.948,
+        "shared_actual_identity": "single tensor model.embed_tokens.weight (Qwen3-30B-A3B has 0 shared experts)"
+      }
+    },
+    "meter_mathematical_audit": {
+      "single_outlier_spike_768x2048_sigma_grid": {"clean_m": 1.9312, "one_10x_outlier_m": 3.9317},
+      "single_outlier_spike_1x4096_row_collapse": {"clean_m": 1.9319, "one_200x_outlier_m": 7.9720, "entropy_bits": 0.0280},
+      "iid_gaussian_size_bias": {"56x224_mean_m": 1.556, "64x256_mean_m": 1.680, "768x2048_mean_m": 1.931},
+      "integer_staircase_q05_q95_frac_part": [0.929, 0.933],
+      "rank4_gaussian_counterexample_m": 0.935,
+      "iid_gaussian_5bit_anisotropic_x_mse": {"sigma_pack": 0.02050, "rtn_5bit": 0.00340, "gptq_5bit": 0.00169, "awq_5bit": 0.00163},
+      "qwen3_8_27b_orthogonal_comparison": {
+        "meter_m_range_bits": [2.747, 3.948],
+        "true_lossless_bf16_marginal_h16_bpw": [10.471, 10.540],
+        "best_serialized_lossless_rans_bpw": [10.509, 10.636],
+        "lossy_w4_vq_whole0t_armA_gib": 6.501
+      }
+    }
+  },
+  "star_profile_and_saturation": {
+    "sympy_bypass_exposure": "ZERO (all gates route through llmopt/lab/verify.py:45-48,75 with .doit(integrals=False), Integral/Subs rejection, and 40-token vocabulary lacking solver names)",
+    "star_profile_3_status": "NEVER EXECUTED ([HOLD] on docs/BOARD.md:72)",
+    "saturation_1_optimizer_confound": {
+      "crown_c_s2_ep2_end_loss": 0.3295,
+      "sat_s2_cold_adamw_onecycle_spike_loss": 0.3653,
+      "sat_s2_end_loss": 0.3480,
+      "impact_on_floor_hk_1": "FLOOR-HK-1 (RESULTS.md:27086) mistakenly cited 0.3480 as grown-crown's loss floor; true ep2 floor was 0.3295, and fresh 3ep d512/L12 in GROW-DECOMP-1 reached 71/120 (0.3440 loss) without growth."
+    },
+    "micro_star_1_seed_dispersion": {
+      "d48_seed0_microstar": "10/120 (exact bar boundary)",
+      "d48_seed1_metallicity1": "6/120",
+      "d64_seeds_1_to_4_mergespace1": [12, 23, 30, 28]
+    }
+  },
+  "qwen_and_lean_closeout": {
+    "qwen_outstanding_documented": {
+      "GDN_KERNEL_0_bar_9": "Metal fused GDN recurrence kernel remains unimplemented/deferred; CPU/MPS PyTorch path serves verified WHOLE-0T arms.",
+      "qserve_split_thinking": "Unterminated <think> output (hitting max_new_tokens before </think>) returns entire text as thinking trace with empty final answer string by contract; callers must budget tokens or check non-empty answer.",
+      "qscore_ulp_scope": "Retained 1-record adversarial ULP check bounds tie-sensitivity on that single slice only and is NOT a universal numerical-error bound across prompts or sequence lengths."
+    },
+    "lean_105_failures_taxonomy": {
+      "corpus": "scratch/lean_real_corpus/parity_certs_v2.jsonl (21,914 eligible; 21,809 = 99.52% kernel-accepted; 105 failed)",
+      "false_mathematical_statements": 0,
+      "tactic_limitations_true_over_R": {
+        "total": 101,
+        "a1_monomial_denom_missing_backward_mul_ne_zero": 18,
+        "a2_product_denom_ring_nf_expansion_and_atom_order": 14,
+        "a3_multi_denom_or_entailed_factor_polynomial_gcd": 52,
+        "a4_single_poly_field_simp_qnf_refactor_atom_order": 17
+      },
+      "unsupported_transcendental_semantics_tan_eq_sin_div_cos": {
+        "total": 4,
+        "ids": ["e6026", "m6029", "e25994", "e70190"]
+      },
+      "verified_lean4_proof_fixture": "scratch/leancheck/ResidueTacticProof.lean (7 theorems compiled with 0 errors and 0 sorry under Lean v4.33.0-rc2)"
+    }
+  }
+}

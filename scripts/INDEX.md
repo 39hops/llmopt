@@ -400,6 +400,21 @@ The magic detector (physics night 3: Liouville 1835 as the Gottesman-Knill of in
 - `_check(kind, expr, truth)`
 - `main(n: int, budget: int) -> None`
 
+### scripts/bench_marc_cpp_parity.py
+Cross-language byte-for-byte parity & Release throughput benchmark between Python `llmopt/archive.py` and `axiom` C++23 `axiom-marc` (`ax::marc`).
+
+- `_run_cpp_compress(bin_path: Path, raw: bytes, mode: int, order: int, allow_passthrough: bool, tmp_dir: Path) -> tuple[bytes, dict]`
+- `_run_cpp_decompress(bin_path: Path, arc: bytes, tmp_dir: Path) -> bytes`
+- `_run_cpp_bench(bin_path: Path, raw: bytes, mode: int, order: int, iters: int, tmp_dir: Path) -> dict`
+- `main() -> None`
+
+### scripts/bench_marc_syntax_ast.py
+Pre-registered experiment MARC-SYNTAX-AST-0: evaluate lossless cross-grammar Lean certificate projection + multi-row cell-history dictionary (`MODE_SYNTAX_REWRITE_PPMC = 5`) against MARC v1 Mode 4, MARC v1 Mode 3, `gzip -9`, `bzip2 -9`, `lzma -9`, and `zstd -19`.
+
+- `_zstd19(raw: bytes) -> bytes`
+- `_eval_corpus(name: str, raw: bytes, source: str) -> dict`
+- `main() -> None`
+
 ### scripts/bench_markov.py
 Markov prior IN-SEARCH race: rule-bigram scores (zero inference cost) driving propose_k=3 pruning, on the same held-out seeds as the proposer race. Reference totals (n=15): full+hce 265, rand3 277, prop3(LLM) 288, adapt-T0.1 300. If markov3 lands near 288, the LLM's pruning value is rule grammar and the wall-clock tax is optional.
 
@@ -1234,6 +1249,18 @@ Neuron-geometry plots for the micro-model program (docs/assets).
 Depth anatomy: WHERE in the stack does the rewrite decision form?
 
 - `main(ckpt: str, d: int, layers: int, ffn: int, heads: int, n: int) -> None`
+
+### scripts/qualify_marc_heldout.py
+Blind held-out generalization qualification of shipped MARC v1 (PRE-REG MARC-HELDOUT-QUAL-0).
+
+- `_load_lines_slice(path: Path, start: int, end: int) -> bytes`
+- `build_heldout_fixtures() -> list[tuple[str, str, str, bytes]]` — Return list of (name, category, source_desc, raw_bytes).
+- `_mb_s(n_bytes: int, elapsed_s: float) -> float`
+- `_bench_external_or_stdlib(name: str, raw: bytes, comp_fn, decomp_fn) -> dict`
+- `_zstd_compress(raw: bytes) -> bytes`
+- `_zstd_decompress(blob: bytes) -> bytes`
+- `_bench_marc_arm(label: str, raw: bytes, mode: int, order: int=3) -> dict`
+- `main() -> None`
 
 ### scripts/qwen_chat.py
 Local greedy chat with the qualified Qwen3.8-27B arm C on this Mac (QWEN-INFERENCE-BASELINE-0): the command-line face of llmopt.lab.qserve.
@@ -7043,9 +7070,21 @@ Self-contained lossless archive for mathematical corpora (MARC v1).
 - `_candidate_refs(grid: list[list[bytes]], r: int, c: int, n_cols: int) -> list[bytes]`
 - `_encode_cell_with_refs(val: bytes, refs: list[bytes], copy_params: bytearray) -> bytes`
 - `_try_pack_structured_jsonl(raw: bytes) -> tuple[bytes, bytes] | None` — Return (schema_header, transformed_stream) if raw is a uniform-template
-- `_unpack_structured_jsonl(schema_and_rest: bytes, offset: int, col_stream: bytes) -> tuple[bytes, int]`
+- `_parse_schema_header(buf: bytes, offset: int, raw_len: int, allow_odd_cp: bool=False) -> tuple[int, int, list[bytes], bytes | None, bytes, int]`
+- `_unpack_structured_jsonl(schema_and_rest: bytes, offset: int, col_stream: bytes, raw_len: int) -> tuple[bytes, int]`
+- `_extract_schema_keys(seps: Sequence[bytes]) -> list[str]`
+- `_syntax_col_order(keys: Sequence[str]) -> list[int]`
+- `_canon_poly_expr(expr_s: str) -> str`
+- `_translate_to_lean_expr(expr_s: str, atom_items: Sequence[tuple[str, str]]) -> str`
+- `_predict_lean_json_cells(lhs_b: bytes, rhs_b: bytes, tactic_b: bytes, atoms_b: bytes) -> tuple[bytes, bytes] | None`
+- `_lcp_lcs(val: bytes, pred: bytes) -> tuple[int, int]`
+- `_escape_literal_bytes(data: bytes, out: bytearray) -> None`
+- `_encode_cell_mode5(val: bytes, refs: list[bytes], col_hist: list[bytes], col_hist_idx: dict[bytes, int], pred_pair: tuple[bytes, bytes] | None, copy_params: bytearray) -> bytes`
+- `_build_mode5_refs(grid: list[list[bytes]], r: int, c: int, decoded_cols: Sequence[int], matched_prev_row: int, pred_pair: tuple[bytes, bytes] | None) -> list[bytes]`
+- `_try_pack_syntax_jsonl(raw: bytes) -> tuple[bytes, bytes, dict] | None`
+- `_unpack_syntax_jsonl(schema_and_rest: bytes, offset: int, col_stream: bytes, raw_len: int) -> tuple[bytes, int]`
 - `compress_marc(raw: bytes, mode: int=MODE_STRUCT_REWRITE_PPMC, order: int=3, allow_passthrough: bool=True) -> tuple[bytes, dict]` — Compress raw bytes into a self-contained MARC v1 archive.
-- `decompress_marc(archive: bytes) -> bytes` — Decompress a MARC v1 archive back to exact raw bytes.
+- `decompress_marc(archive: bytes, max_output_bytes: int=DEFAULT_MAX_OUTPUT_BYTES) -> bytes` — Decompress a MARC v1 archive back to exact raw bytes.
 - `sha256_hex(data: bytes) -> str`
 
 ### llmopt/intmath.py
