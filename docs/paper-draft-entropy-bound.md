@@ -1,5 +1,12 @@
 # DRAFT SKELETON: Quantization at the Entropy Bound (P7/B5)
 
+> [!WARNING]
+> **Historical July 30, 2026 Draft — Superseded / Amended Claims Notice (2026-12-02 Audit):**
+> Preserved as historical lab record; do NOT cite unamended claims from this skeleton:
+> 1. **MoE/LLM transport & bitrate-knee claims retracted:** `C7` (`OLMoE` experts `16.3x` worse $\Delta\text{KL}$ than HQQ), `N2` (dial-pack `1.9x` worse than 6-bit RTN), `STREAM-WDISTILL-0-CONTRACT` (citing $M$ as a bitrate knee retracted as a category error), and `QWEN-CAPACITY-METER-1` (functional value ordering refuted; `1–2` bit row-sampling jumps).
+> 2. **Completed 16-shard `B0` numbers (`logs/blackhole_atlas.jsonl`, `n=18,673`):** `up_proj` median is `2.929` (not mid-run Shard-8 `1.93`), `k_proj` median is `2.948` (not `3.93`), parameter-weighted expert mean is `2.579` (vs unweighted median `2.93`), and `"shared"` (`3.93`) was the single tensor `model.embed_tokens.weight`. `P6-v2` (`16.48 GB`) is lossless *only* on lossily quantized `B1` integer codes (`~14.4%` op error on `sigma/2` tensors), not BF16 lossless (`35.38 GB` / `10.51` bpw floor).
+> 3. **Router-decorrelation causal claim (`§4`, L81–84) retracted** by `UMOE-2` & `HARDENING-P3-R5` (soft routing gives identical ~0 correlation; near-orthogonality is preserved random initialization). "Black-hole" / "holographic" language is metaphor only, with zero gravitational physics link.
+
 Working title: **"Quantization at the Entropy Bound:
 Calibration-Free Packing of At-Capacity Networks"**
 (alt, the Artin cut: "Black-Hole Experts: Router Focusing

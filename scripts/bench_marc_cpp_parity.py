@@ -2,7 +2,7 @@
 Python `llmopt/archive.py` and `axiom` C++23 `axiom-marc` (`ax::marc`).
 
 Usage:
-    python3 scripts/bench_marc_cpp_parity.py --axiom-marc /Users/artin/code/axiom/build-rel/axiom-marc
+    python3 scripts/bench_marc_cpp_parity.py --axiom-marc ../axiom/build-rel/axiom-marc
 """
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ def main() -> None:
     ap.add_argument(
         "--axiom-marc",
         type=Path,
-        default=Path("/Users/artin/code/axiom/build-rel/axiom-marc"),
+        default=REPO.parent / "axiom" / "build-rel" / "axiom-marc",
     )
     ap.add_argument(
         "--write-fixtures-dir",

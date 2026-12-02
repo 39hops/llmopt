@@ -250,7 +250,6 @@ def main() -> None:
             "runs": runs,
         }
         results.append(row)
-        m = by_codec["marc_v1_default"]
         print(
             f"=== {name:22s} [{category}] raw={len(raw):8,d} B | winner={winner:15s} ===",
             flush=True,

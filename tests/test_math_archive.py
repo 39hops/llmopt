@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import struct
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from llmopt.archive import (
     MODE_RAW_PASSTHROUGH,
     MODE_STATIC_BYTE_O0,
     MODE_STRUCT_REWRITE_PPMC,
+    MODE_SYNTAX_REWRITE_PPMC,
     QUARTER,
     BijectiveMathTokenizer,
     _unpack_structured_jsonl,
@@ -238,3 +240,42 @@ def test_marc_rejects_malformed_truncated_and_amplification_archives():
     struct.pack_into("<I", tampered, 5, len(b"hello math world! " * 20) + 5)
     with pytest.raises(ValueError, match="decoded length|exceeds max_output_bytes"):
         decompress_marc(bytes(tampered))
+
+
+def test_marc_mode5_lean_syntax_projection_and_arbitrary_residual():
+    raw = (REPO / "data" / "lean_certs_500.jsonl").read_bytes()
+    arc4, _ = compress_marc(raw, mode=MODE_STRUCT_REWRITE_PPMC, order=3)
+    arc5, meta5 = compress_marc(raw, mode=MODE_SYNTAX_REWRITE_PPMC, order=3)
+    assert decompress_marc(arc5) == raw
+    assert sha256_hex(decompress_marc(arc5)) == sha256_hex(raw)
+    assert len(arc5) < 4200
+    assert len(arc5) < len(arc4)
+    assert meta5["syntax_stats"]["lean_exact_raw_hits"] > 100
+
+    # Adversarial non-matching / custom Lean rows must still reconstruct bit-for-bit.
+    custom = (
+        b'{"id":"x0","lhs":"(cos(x) + 1)**2","rhs":"cos(x)**2 + 2*cos(x) + 1","lean":"CUSTOM HEADER  example (a1 x : \xe2\x84\x9d) :  WEIRD SPACING  \x00\x01\x02","tactic":"ring","atoms":{"a1":"cos(x)"}}\n'
+        b'{"id":"x1","lhs":"x/y","rhs":"x*y^-1","lean":"example (x y : \xe2\x84\x9d) (h1 : y \xe2\x89\xa0 0) : x/y = x*(1/y) := by field_simp; ring","tactic":"field_simp; ring","atoms":{}}\n'
+        b'{"id":"x2","lhs":"(cos(x) + 1)**2","rhs":"cos(x)**2 + 2*cos(x) + 1","lean":"example (a1 x : \xe2\x84\x9d) : (a1 + 1)^2 = 2*a1 + a1^2 + 1 := by ring","tactic":"ring","atoms":{"a1":"cos(x)"}}\n'
+        b'{"id":"x3","lhs":"123","rhs":456,"lean":["not","a","string"],"tactic":"rfl","atoms":"bad"}\n'
+    )
+    arc_c, _ = compress_marc(custom, mode=MODE_SYNTAX_REWRITE_PPMC, order=3, allow_passthrough=False)
+    assert decompress_marc(arc_c) == custom
+
+
+def test_marc_v1_golden_fixtures_parity():
+    fix_dir = REPO / "tests" / "fixtures" / "marc_v1"
+    manifest = json.loads((fix_dir / "manifest.json").read_text())
+    for item in manifest:
+        raw = (fix_dir / f"{item['name']}.raw").read_bytes()
+        expected_marc = (fix_dir / f"{item['name']}.marc").read_bytes()
+        assert sha256_hex(raw) == item["raw_sha256"]
+        assert sha256_hex(expected_marc) == item["archive_sha256"]
+        assert decompress_marc(expected_marc) == raw
+        re_encoded, _ = compress_marc(
+            raw,
+            mode=item["mode"],
+            order=item["order"],
+            allow_passthrough=item["allow_passthrough"],
+        )
+        assert re_encoded == expected_marc

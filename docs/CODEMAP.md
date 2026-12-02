@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 209, reproduce-pinned 10, results-cited 573, spec-cited 75, tool-referenced 4, UNCITED 123 (of 994; library rows that are also doc-cited: 203)
+Census: library 209, reproduce-pinned 10, results-cited 579, spec-cited 74, tool-referenced 4, UNCITED 121 (of 997; library rows that are also doc-cited: 203)
 
 ## scratch/
 
@@ -107,7 +107,7 @@ Census: library 209, reproduce-pinned 10, results-cited 573, spec-cited 75, tool
 | comp | comp_ladder.py | results-cited | RESULTS, specs | RESULTS×4, specs×2 | — | — | — | — |
 | complex | complex_birth.py | results-cited | specs, via:RESULTS | specs×2 | — | 8 | 1 | cplx_chain.sh |
 | complex | complex_model.py | library | RESULTS, specs | RESULTS×1, specs×3 | 6 | — | 1 | — |
-| complex | complex_nnue.py | UNCITED | — | — | — | — | — | — |
+| complex | complex_nnue.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | complexify | complexify_control.py | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | — | — | — |
 | confluence | confluence.py | UNCITED | — | — | — | — | — | — |
 | corner | corner_snap.py | UNCITED | — | — | — | — | — | — |
@@ -195,7 +195,7 @@ Census: library 209, reproduce-pinned 10, results-cited 573, spec-cited 75, tool
 | farmer | farmer_probe.py | results-cited | RESULTS, specs | RESULTS×2, specs×2 | — | — | — | — |
 | fb | fb_gate.py | library | RESULTS, specs | RESULTS×11, specs×2 | 1 | 3 | 1 | — |
 | fb | fb_prune.py | spec-cited | specs | specs×1 | — | — | — | — |
-| fig | fig_magic_scatter.py | spec-cited | specs | specs×1 | — | — | — | — |
+| fig | fig_magic_scatter.py | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | — | — | — |
 | first | first_moment_erasure.py | library | RESULTS, specs, via:TOOLING | RESULTS×37, specs×5 | 2 | 5 | — | — |
 | first | first_moment_erasure_ladder.py | library | RESULTS, specs, TOOLING | RESULTS×34, specs×6, TOOLING×1 | 2 | 5 | — | — |
 | first | first_moment_erasure_ladder2.py | library | RESULTS, specs, TOOLING | RESULTS×22, specs×4, TOOLING×1 | 2 | 4 | — | — |
@@ -497,7 +497,7 @@ Census: library 209, reproduce-pinned 10, results-cited 573, spec-cited 75, tool
 | night29 | night29.sh | spec-cited | specs | specs×1 | — | — | — | — |
 | night29b | night29b.sh | spec-cited | specs | specs×1 | — | — | — | — |
 | night30 | night30.sh | spec-cited | specs | specs×1 | — | — | — | — |
-| night30 | night30_mac.py | UNCITED | — | — | — | — | — | — |
+| night30 | night30_mac.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | night30b | night30b.sh | UNCITED | — | — | — | — | — | — |
 | night31 | night31.sh | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | night31 | night31_cuda.sh | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
@@ -888,7 +888,9 @@ Census: library 209, reproduce-pinned 10, results-cited 573, spec-cited 75, tool
 | bench | bench_llm_gating.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | bench | bench_lookup_static.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | bench | bench_luby.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
-| bench | bench_magic.py | library | RESULTS, specs | RESULTS×3, specs×1 | 1 | — | — | — |
+| bench | bench_magic.py | library | RESULTS, specs | RESULTS×4, specs×1 | 1 | — | — | — |
+| bench | bench_marc_cpp_parity.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| bench | bench_marc_syntax_ast.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | bench | bench_markov.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | bench | bench_markov_adaptive.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | bench | bench_math_archive.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
@@ -940,7 +942,7 @@ Census: library 209, reproduce-pinned 10, results-cited 573, spec-cited 75, tool
 | eval | eval_mathnative.py | UNCITED | — | — | — | — | — | — |
 | eval | eval_pruned_moe.py | results-cited | RESULTS, specs | RESULTS×2, specs×2 | — | — | — | — |
 | eval | eval_ruler.py | spec-cited | specs | specs×1 | — | — | — | — |
-| expert | expert_iter_steps.py | library | specs, via:RESULTS | specs×10 | 4 | — | — | farm_v22.py |
+| expert | expert_iter_steps.py | library | RESULTS, specs | RESULTS×1, specs×10 | 4 | — | — | — |
 | expert | expert_loop.py | library | specs, via:RESULTS | specs×16 | 3 | — | — | step_grpo.py |
 | farm | farm_algebra.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |
 | farm | farm_l4_calc.py | UNCITED | — | — | — | — | — | — |
@@ -987,6 +989,7 @@ Census: library 209, reproduce-pinned 10, results-cited 573, spec-cited 75, tool
 | plot | plot_identity_crest.py | spec-cited | specs | specs×3 | — | — | — | — |
 | plot | plot_neurons.py | spec-cited | specs | specs×6 | — | — | 1 | — |
 | probe | probe_depth.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| qualify | qualify_marc_heldout.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | qwen | qwen_chat.py | library | RESULTS, specs | RESULTS×70, specs×4 | 1 | 3 | — | — |
 | recover | recover_receipt.py | library | RESULTS, specs, TOOLING | RESULTS×2, specs×1, TOOLING×1 | — | 2 | — | — |
 | render | render_anim.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×1, TOOLING×4 | 1 | 1 | — | — |
@@ -1009,9 +1012,9 @@ Census: library 209, reproduce-pinned 10, results-cited 573, spec-cited 75, tool
 | tournament | tournament_birth.py | library | RESULTS, specs | RESULTS×3, specs×1 | 3 | 6 | — | — |
 | train | train_calculus.py | library | RESULTS, specs | RESULTS×9, specs×11 | 1 | — | 4 | — |
 | train | train_dispatcher.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
-| train | train_magic_estimator.py | library | RESULTS, via:specs, via:TOOLING | RESULTS×2 | 7 | — | 1 | — |
-| train | train_magic_llm.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
-| train | train_mathnative.py | library | RESULTS, specs, TOOLING | RESULTS×49, specs×17, TOOLING×2 | 113 | 39 | 1 | — |
+| train | train_magic_estimator.py | library | RESULTS, via:specs, via:TOOLING | RESULTS×7 | 7 | — | 1 | — |
+| train | train_magic_llm.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| train | train_mathnative.py | library | RESULTS, specs, TOOLING | RESULTS×50, specs×17, TOOLING×2 | 113 | 39 | 1 | — |
 | train | train_nnue.py | library | RESULTS, specs, via:TOOLING | RESULTS×1, specs×11 | 1 | — | 12 | — |
 | train | train_proposer.py | results-cited | RESULTS, specs | RESULTS×1, specs×5 | — | — | — | — |
 | train | train_syndrome_decoder.py | results-cited | RESULTS | RESULTS×2 | — | — | 1 | — |

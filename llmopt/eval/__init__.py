@@ -23,6 +23,8 @@ _EXPORTS = {
     "pass_at_k": "stats",
     "perplexity": "bench",
     "report": "roofline",
+    "roc_auc_tie_aware": "stats",
+    "spearman_midrank": "stats",
     "wilson_interval": "stats",
 }
 

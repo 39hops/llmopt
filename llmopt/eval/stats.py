@@ -123,3 +123,63 @@ def eval_noise(run_scores) -> dict:
         "std_of_means": float(means.std(ddof=1)) if len(means) > 1 else float("nan"),
         "min_detectable_effect": float(2 * means.std(ddof=1)) if len(means) > 1 else float("nan"),
     }
+
+
+def _midranks(values: np.ndarray) -> np.ndarray:
+    n = len(values)
+    order = np.argsort(values, kind="mergesort")
+    ranks = np.empty(n, dtype=np.float64)
+    i = 0
+    while i < n:
+        j = i
+        vi = values[order[i]]
+        while j + 1 < n and values[order[j + 1]] == vi:
+            j += 1
+        mid = 0.5 * (i + j) + 1.0
+        ranks[order[i : j + 1]] = mid
+        i = j + 1
+    return ranks
+
+
+def spearman_midrank(a, b) -> float:
+    """Tie-aware Spearman rank correlation rho_B using average midranks.
+
+    Invariant to input row permutation even under heavy discrete ties
+    (e.g. search node counts where 90%+ of problems share integer ties).
+    Returns 0.0 when either input is constant or length < 2.
+    """
+    xa = np.asarray(a, dtype=np.float64)
+    xb = np.asarray(b, dtype=np.float64)
+    if xa.ndim != 1 or xb.ndim != 1 or len(xa) != len(xb):
+        raise ValueError("spearman_midrank expects aligned 1-D sequences")
+    if len(xa) < 2:
+        return 0.0
+    ra = _midranks(xa)
+    rb = _midranks(xb)
+    da = ra - ra.mean()
+    db = rb - rb.mean()
+    denom = float(np.sqrt((da * da).sum() * (db * db).sum()))
+    if denom == 0.0:
+        return 0.0
+    return float((da * db).sum() / denom)
+
+
+def roc_auc_tie_aware(scores, labels) -> float:
+    """Exact tie-aware Mann-Whitney / Wilcoxon ROC-AUC (`0.5` credit on ties).
+
+    Computes `(sum_{p in pos, q in neg} [1(p > q) + 0.5 * 1(p == q)]) / (|pos|*|neg|)`
+    in O(N log N) via midranks. Raises ValueError if all labels are identical.
+    """
+    s = np.asarray(scores, dtype=np.float64)
+    y = np.asarray(labels, dtype=np.int64)
+    if s.ndim != 1 or y.ndim != 1 or len(s) != len(y):
+        raise ValueError("roc_auc_tie_aware expects aligned 1-D sequences")
+    pos_mask = y > 0
+    n_pos = int(pos_mask.sum())
+    n_neg = len(y) - n_pos
+    if n_pos == 0 or n_neg == 0:
+        raise ValueError("roc_auc_tie_aware requires at least one positive and one negative")
+    ranks = _midranks(s)
+    rank_sum_pos = float(ranks[pos_mask].sum())
+    u_stat = rank_sum_pos - n_pos * (n_pos + 1) * 0.5
+    return u_stat / (n_pos * n_neg)

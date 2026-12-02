@@ -205,6 +205,34 @@
    "source": "results",
    "tracked": true
   },
+  "logs/audit_2026_12_02_marc/historical_audits_and_lean_taxonomy.json": {
+   "bytes": 10163,
+   "exists": true,
+   "sha256": "207995bf0c87bd062d1abff39f437e629efd713fca8af3fbb83845b31cc9abb9",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/audit_2026_12_02_marc/marc_cpp_parity_and_throughput.json": {
+   "bytes": 11503,
+   "exists": true,
+   "sha256": "8eae2dcdf193d2578f806ac60b32b2372e99457c6147fee247753aa9fa851de2",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/audit_2026_12_02_marc/marc_heldout_qualification.json": {
+   "bytes": 49555,
+   "exists": true,
+   "sha256": "f023a606c2bbc421fbf88f45c5c569a7754495da8f3480f312bf597e6f9e0894",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/audit_2026_12_02_marc/marc_syntax_ast_experiment.json": {
+   "bytes": 18349,
+   "exists": true,
+   "sha256": "2af83ad434d9a328a8bfcddb4fbf0f53888ac184d59ca0d60a5316dd40f66b1a",
+   "source": "results",
+   "tracked": true
+  },
   "logs/backsched_gate/gates.jsonl": {
    "bytes": 3266,
    "exists": true,
