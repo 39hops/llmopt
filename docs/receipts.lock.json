@@ -7122,6 +7122,34 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_02/exact_opt_hilbert_study.json": {
+   "bytes": 1713,
+   "exists": true,
+   "sha256": "04b85b48b52590f2376dc2751e6a9886b85cdbaabf2bbb97cf72f15104b1b9cd",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_02/lean_complete_verification.json": {
+   "bytes": 4516,
+   "exists": true,
+   "sha256": "1bc72fac4d1087b1b5fd7842a5263022ee33ce61ad8d2958835ba834cb738952",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_02/marc_v2_streaming_bench.json": {
+   "bytes": 21589,
+   "exists": true,
+   "sha256": "ae2efccbce453628147c4d2119bd33befe34715d6857c60e08e58490b8cf3d53",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_02/weight_circuit_study.json": {
+   "bytes": 12497,
+   "exists": true,
+   "sha256": "f630f5f30108980ef7498a8278fb5f6c1c52e7d8244fb73c0d937e15bafe6f5b",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

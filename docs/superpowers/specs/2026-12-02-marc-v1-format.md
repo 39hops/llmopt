@@ -200,3 +200,38 @@ Iterate `c = 0..n_cols - 1`, and inside each column `r = 0..n_rows - 1`:
    - `0x10..0x1F` exceeds `copy_params` (`cp_idx + 2 > cp_len`), has `ln == 0`, or `off + ln > len(refs[tag & 0x0F])`;
    - any cell lacks its `0x01` terminator, any column lacks its `0x02` terminator, or unconsumed trailing bytes remain in `col_stream` (`idx != len(col_stream)`) or `copy_params` (`cp_idx != cp_len`);
    - reconstructed output exceeds `max_output_bytes` or differs from `raw_len`.
+
+
+---
+
+## 8. Mode `5` (`MODE_SYNTAX_REWRITE_PPMC`) — Cross-Grammar Homomorphism & Long-Distance Subtrees
+
+Mode `5` uses the outer header `"MARC" + u8(5) + u32_le(raw_len) + u8(order) + u32_le(n_tokens) + Schema + Dict + Payload` (with `allow_odd_cp = true`, `cp_len <= 3 * raw_len`), adding three lossless structural primitives:
+
+1. **Dependency-ordered columns:** When a `"lean"` column is present, it is encoded/decoded last (`syntax_col_order`) after `"lhs"`, `"rhs"`, `"tactic"`, and `"atoms"` are decoded.
+2. **Cross-grammar homomorphism predictor (`predict_lean_json_cells`):** Deterministically projects `(lhs, rhs, tactic, atoms)` into `(raw_stmt, canon_stmt)` and prepends both to `refs` (`0x00, 0x80` / `0x81` = `0`-byte exact match; `0x00, 0x04` / `0x05` + `u8(lcp), u8(lcs)` = surround patch).
+3. **Multi-row & long-distance columnar history:**
+   - `0x00, 0x03` + `u8(h_idx)`: copies exact cell `col_hist[h_idx]` (`0 <= h_idx < 255`) seen earlier in column `c`.
+   - `0x00, 0x06` + `u16_le(back_dist) + u8(ln)`: copies `ln` bytes (`1 <= ln <= 255`, `ln <= back_dist <= committed_len`, `back_dist <= 65535`) from committed bytes of column `c` (`col_arena[committed_len - back_dist : committed_len - back_dist + ln]`).
+
+---
+
+## 9. `MARB` v1 Streaming Multi-Block Container (`kStreamMagic = "MARB"`)
+
+Supports bounded-memory `std::istream -> std::ostream` streaming, `uint64_t` (`> 4 GiB`) inputs, independent $O(1)$ random-access block decoding, IEEE 802.3 `CRC-32` integrity verification, high-entropy fast bailout, and deterministic parallel block processing (`std::jthread`).
+
+### Outer Stream Header (`24` bytes, little-endian)
+| Offset | Type | Field | Description |
+|---:|---|---|---|
+| `0..4` | `char[4]` | `magic` | `"MARB"` (`0x4D 0x41 0x52 0x42`) |
+| `4` | `u8` | `version` | `1` |
+| `5` | `u8` | `mode` | Default block mode (`0..5`) |
+| `6` | `u8` | `order` | Default PPM-C / Laplace order (`0..8`) |
+| `7` | `u8` | `flags` | `0x01`: known total size; `0x02`: newline-aligned blocks; `0x04`: high-entropy bailout |
+| `8..12` | `u32` | `block_bytes` | Maximum uncompressed bytes per block (`256 .. 67,108,864`; default `262,144`) |
+| `12..16` | `u32` | `max_trie_nodes` | Per-block PPM-C trie node cap (`0` = unbounded; default `65,536`) |
+| `16..24` | `u64` | `declared_raw_bytes` | Exact total raw bytes if `flags & 0x01`, else `0xFFFFFFFFFFFFFFFF` |
+
+### Data Blocks & `16`-Byte EOF Footer
+- **Data Block (`raw_block_len > 0`):** `u32 raw_block_len` (`1..block_bytes`) + `u32 comp_block_len` + `u32 raw_block_crc32` (IEEE 802.3 `0xEDB88320`) + `u8[comp_block_len]` self-contained inner `MARC` frame.
+- **EOF Footer (`raw_block_len == 0`):** `u32(0)` + `u64 final_total_raw_bytes` + `u32 stream_crc32` (combined across all blocks via $\mathbb{F}_2$ operator squaring `crc32_combine`). Decoders MUST verify every block `CRC-32`, `final_total_raw_bytes`, `declared_raw_bytes` (when `flags & 0x01`), `stream_crc32`, and absence of trailing bytes.

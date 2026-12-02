@@ -1061,7 +1061,11 @@ def _predict_lean_json_cells(
     vars_str = " ".join(vars_list)
 
     hyps = ""
-    if "field_simp" in tactic or "ring_nf at *" in tactic:
+    if (
+        "field_simp" in tactic
+        or "ring_nf at *" in tactic
+        or "div_eq_div_iff" in tactic
+    ):
         dens: list[str] = []
         for expr_s in (lhs_p, rhs_p):
             for dm in _DENOM_RE.finditer(expr_s):
@@ -1337,6 +1341,7 @@ def _unpack_syntax_jsonl(
         col_hist: list[bytes] = []
         col_hist_set: set[bytes] = set()
         seen_row_for_cell: dict[bytes, int] = {}
+        col_arena = bytearray()
 
         for r in range(n_rows):
             pred_pair: tuple[bytes, bytes] | None = None
@@ -1353,6 +1358,7 @@ def _unpack_syntax_jsonl(
             cell = bytearray()
             terminated = False
             surround_target: tuple[bytes, int, int] | None = None
+            committed_len = len(col_arena)
 
             while idx < n_stream:
                 b = col_stream[idx]
@@ -1389,6 +1395,27 @@ def _unpack_syntax_jsonl(
                         if lcp + lcs > len(pred_b):
                             raise ValueError("Mode 5 surround (lcp + lcs) exceeds predictor")
                         surround_target = (pred_b, lcp, lcs)
+                    elif tag == 0x06:
+                        if cp_idx + 3 > len(copy_params):
+                            raise ValueError(
+                                "copy_params underflow on Mode 5 long subtree"
+                            )
+                        back_dist = int.from_bytes(
+                            copy_params[cp_idx : cp_idx + 2], "little"
+                        )
+                        ln = copy_params[cp_idx + 2]
+                        cp_idx += 3
+                        if (
+                            ln == 0
+                            or back_dist == 0
+                            or back_dist > committed_len
+                            or back_dist < ln
+                        ):
+                            raise ValueError(
+                                "out-of-bounds Mode 5 long subtree copy"
+                            )
+                        src_off = committed_len - back_dist
+                        cell.extend(col_arena[src_off : src_off + ln])
                     elif 0x80 <= tag <= 0x8F:
                         ref_idx = tag & 0x0F
                         if ref_idx >= len(refs):
@@ -1431,6 +1458,7 @@ def _unpack_syntax_jsonl(
             if total_cell_bytes + len(val) > raw_len:
                 raise ValueError("decoded Mode 5 cell exceeds raw_len")
             total_cell_bytes += len(val)
+            col_arena.extend(val)
             grid[r][c] = val
 
             if val and val not in col_hist_set and len(col_hist) < 255:

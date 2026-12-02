@@ -1,0 +1,745 @@
+{
+  "experiment": "MARC-V2-STREAMING-0",
+  "elapsed_sec": 36.38,
+  "cross_language_mode5_interop": {
+    "python_to_cpp_verified": true,
+    "cpp_to_python_verified": true,
+    "sample_raw_bytes": 126483,
+    "python_mode5_bytes": 11068,
+    "cpp_mode5_with_long_subtrees_bytes": 11123
+  },
+  "corpora_benchmarks": {
+    "lean_certs_held_500": {
+      "source": "scratch/lean_real_corpus/parity_certs_v2.jsonl[1500:2000]",
+      "raw_bytes": 126483,
+      "raw_sha256": "9d2a96e1d834ca94ac4ccb992e8768e2f1559833741cc832533a12f02b265bd9",
+      "codecs": {
+        "gzip -9": {
+          "archive_bytes": 17110,
+          "bpb": 1.0822,
+          "ratio": 7.392,
+          "encode_s": 0.00448,
+          "decode_s": 0.00018,
+          "encode_mb_s": 26.93,
+          "decode_mb_s": 680.37
+        },
+        "bzip2 -9": {
+          "archive_bytes": 12768,
+          "bpb": 0.8076,
+          "ratio": 9.906,
+          "encode_s": 0.00746,
+          "decode_s": 0.00132,
+          "encode_mb_s": 16.18,
+          "decode_mb_s": 91.1
+        },
+        "lzma -9": {
+          "archive_bytes": 15236,
+          "bpb": 0.9637,
+          "ratio": 8.302,
+          "encode_s": 0.02176,
+          "decode_s": 0.00089,
+          "encode_mb_s": 5.54,
+          "decode_mb_s": 135.36
+        },
+        "zstd -19": {
+          "archive_bytes": 15129,
+          "bpb": 0.9569,
+          "ratio": 8.36,
+          "encode_s": 0.06048,
+          "decode_s": 0.00427,
+          "encode_mb_s": 1.99,
+          "decode_mb_s": 28.27
+        },
+        "marc_v1_mode4_single": {
+          "container": "MARC",
+          "mode": "marc_struct_ppmc_o3",
+          "archive_bytes": 12854,
+          "bpb": 0.813,
+          "ratio": 9.84,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.00917,
+          "decode_s": 0.00738,
+          "encode_mb_s": 13.16,
+          "decode_mb_s": 16.34,
+          "peak_rss_mib": 3.2
+        },
+        "marc_v2_mode5_single": {
+          "container": "MARC",
+          "mode": "marc_syntax_ppmc_o3",
+          "archive_bytes": 11123,
+          "bpb": 0.7035,
+          "ratio": 11.371,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.0083,
+          "decode_s": 0.00708,
+          "encode_mb_s": 14.54,
+          "decode_mb_s": 17.04,
+          "peak_rss_mib": 4.3
+        },
+        "marb_v1_stream_256k_t1": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 11175,
+          "bpb": 0.7068,
+          "ratio": 11.318,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.00835,
+          "decode_s": 0.0072,
+          "encode_mb_s": 14.44,
+          "decode_mb_s": 16.76,
+          "peak_rss_mib": 5.23
+        },
+        "marb_v1_stream_256k_t8": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 11175,
+          "bpb": 0.7068,
+          "ratio": 11.318,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.0085,
+          "decode_s": 0.00723,
+          "encode_mb_s": 14.19,
+          "decode_mb_s": 16.67,
+          "peak_rss_mib": 5.23
+        }
+      }
+    },
+    "parity_certs_v2_full_5p5mb": {
+      "source": "scratch/lean_real_corpus/parity_certs_v2.jsonl",
+      "raw_bytes": 5547677,
+      "raw_sha256": "770f61a724903d596a9a864a24b325ab234e0b91c410766b2a87e58406d97fc0",
+      "codecs": {
+        "gzip -9": {
+          "archive_bytes": 698689,
+          "bpb": 1.0075,
+          "ratio": 7.94,
+          "encode_s": 0.19264,
+          "decode_s": 0.0056,
+          "encode_mb_s": 27.46,
+          "decode_mb_s": 944.6
+        },
+        "bzip2 -9": {
+          "archive_bytes": 452133,
+          "bpb": 0.652,
+          "ratio": 12.27,
+          "encode_s": 0.32619,
+          "decode_s": 0.06029,
+          "encode_mb_s": 16.22,
+          "decode_mb_s": 87.75
+        },
+        "lzma -9": {
+          "archive_bytes": 334972,
+          "bpb": 0.483,
+          "ratio": 16.562,
+          "encode_s": 0.96582,
+          "decode_s": 0.01711,
+          "encode_mb_s": 5.48,
+          "decode_mb_s": 309.18
+        },
+        "zstd -19": {
+          "archive_bytes": 338007,
+          "bpb": 0.4874,
+          "ratio": 16.413,
+          "encode_s": 1.67211,
+          "decode_s": 0.00759,
+          "encode_mb_s": 3.16,
+          "decode_mb_s": 697.1
+        },
+        "marc_v1_mode4_single": {
+          "container": "MARC",
+          "mode": "marc_struct_ppmc_o3",
+          "archive_bytes": 473554,
+          "bpb": 0.6829,
+          "ratio": 11.715,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.37976,
+          "decode_s": 0.29257,
+          "encode_mb_s": 13.93,
+          "decode_mb_s": 18.08,
+          "peak_rss_mib": 40.94
+        },
+        "marc_v2_mode5_single": {
+          "container": "MARC",
+          "mode": "marc_syntax_ppmc_o3",
+          "archive_bytes": 334721,
+          "bpb": 0.4827,
+          "ratio": 16.574,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.26223,
+          "decode_s": 0.21898,
+          "encode_mb_s": 20.18,
+          "decode_mb_s": 24.16,
+          "peak_rss_mib": 42.3
+        },
+        "marb_v1_stream_256k_t1": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 447750,
+          "bpb": 0.6457,
+          "ratio": 12.39,
+          "blocks": 22,
+          "passthrough_blocks": 0,
+          "encode_s": 0.35391,
+          "decode_s": 0.29541,
+          "encode_mb_s": 14.95,
+          "decode_mb_s": 17.91,
+          "peak_rss_mib": 35.41
+        },
+        "marb_v1_stream_256k_t8": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 447750,
+          "bpb": 0.6457,
+          "ratio": 12.39,
+          "blocks": 22,
+          "passthrough_blocks": 0,
+          "encode_s": 0.06804,
+          "decode_s": 0.05841,
+          "encode_mb_s": 77.76,
+          "decode_mb_s": 90.57,
+          "peak_rss_mib": 52.47
+        }
+      }
+    },
+    "math_trajectories_multi_mb": {
+      "source": "data/zx_farm1.jsonl[:2499768]",
+      "raw_bytes": 2499768,
+      "raw_sha256": "2ce7dbc6e7d3bbf63ccb7828b70352cb77adbe1247064a5cc7811be23d97528e",
+      "codecs": {
+        "gzip -9": {
+          "archive_bytes": 293203,
+          "bpb": 0.9383,
+          "ratio": 8.526,
+          "encode_s": 0.23679,
+          "decode_s": 0.00286,
+          "encode_mb_s": 10.07,
+          "decode_mb_s": 834.92
+        },
+        "bzip2 -9": {
+          "archive_bytes": 192725,
+          "bpb": 0.6168,
+          "ratio": 12.971,
+          "encode_s": 0.15116,
+          "decode_s": 0.02721,
+          "encode_mb_s": 15.77,
+          "decode_mb_s": 87.62
+        },
+        "lzma -9": {
+          "archive_bytes": 223592,
+          "bpb": 0.7156,
+          "ratio": 11.18,
+          "encode_s": 0.56365,
+          "decode_s": 0.00998,
+          "encode_mb_s": 4.23,
+          "decode_mb_s": 238.81
+        },
+        "zstd -19": {
+          "archive_bytes": 230893,
+          "bpb": 0.7389,
+          "ratio": 10.827,
+          "encode_s": 0.69203,
+          "decode_s": 0.00588,
+          "encode_mb_s": 3.44,
+          "decode_mb_s": 405.53
+        },
+        "marc_v1_mode4_single": {
+          "container": "MARC",
+          "mode": "marc_struct_ppmc_o3",
+          "archive_bytes": 202130,
+          "bpb": 0.6469,
+          "ratio": 12.367,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.12856,
+          "decode_s": 0.10344,
+          "encode_mb_s": 18.54,
+          "decode_mb_s": 23.05,
+          "peak_rss_mib": 19.17
+        },
+        "marc_v2_mode5_single": {
+          "container": "MARC",
+          "mode": "marc_syntax_ppmc_o3",
+          "archive_bytes": 202918,
+          "bpb": 0.6494,
+          "ratio": 12.319,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.13527,
+          "decode_s": 0.1046,
+          "encode_mb_s": 17.62,
+          "decode_mb_s": 22.79,
+          "peak_rss_mib": 22.45
+        },
+        "marb_v1_stream_256k_t1": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 215789,
+          "bpb": 0.6906,
+          "ratio": 11.584,
+          "blocks": 10,
+          "passthrough_blocks": 0,
+          "encode_s": 0.15292,
+          "decode_s": 0.12156,
+          "encode_mb_s": 15.59,
+          "decode_mb_s": 19.61,
+          "peak_rss_mib": 18.53
+        },
+        "marb_v1_stream_256k_t8": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 215789,
+          "bpb": 0.6906,
+          "ratio": 11.584,
+          "blocks": 10,
+          "passthrough_blocks": 0,
+          "encode_s": 0.03657,
+          "decode_s": 0.02753,
+          "encode_mb_s": 65.18,
+          "decode_mb_s": 86.61,
+          "peak_rss_mib": 32.11
+        }
+      }
+    },
+    "multi_math_stream_10mb": {
+      "source": "concat(parity_certs_v2 + math_trajectories + parity_certs_prefix)",
+      "raw_bytes": 10546924,
+      "raw_sha256": "392e2c99f787b6842fec7808f81c931fdff3924ba720b98ca78feb20377eaad8",
+      "codecs": {
+        "gzip -9": {
+          "archive_bytes": 1308337,
+          "bpb": 0.9924,
+          "ratio": 8.061,
+          "encode_s": 0.51691,
+          "decode_s": 0.01076,
+          "encode_mb_s": 19.46,
+          "decode_mb_s": 934.92
+        },
+        "bzip2 -9": {
+          "archive_bytes": 852519,
+          "bpb": 0.6466,
+          "ratio": 12.371,
+          "encode_s": 0.62403,
+          "decode_s": 0.1182,
+          "encode_mb_s": 16.12,
+          "decode_mb_s": 85.1
+        },
+        "lzma -9": {
+          "archive_bytes": 559088,
+          "bpb": 0.4241,
+          "ratio": 18.865,
+          "encode_s": 1.84687,
+          "decode_s": 0.02963,
+          "encode_mb_s": 5.45,
+          "decode_mb_s": 339.45
+        },
+        "zstd -19": {
+          "archive_bytes": 567037,
+          "bpb": 0.4301,
+          "ratio": 18.6,
+          "encode_s": 2.56218,
+          "decode_s": 0.01533,
+          "encode_mb_s": 3.93,
+          "decode_mb_s": 656.05
+        },
+        "marc_v1_mode4_single": {
+          "container": "MARC",
+          "mode": "marc_atom_ppmc_o3",
+          "archive_bytes": 1052647,
+          "bpb": 0.7984,
+          "ratio": 10.019,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 1.24086,
+          "decode_s": 0.98532,
+          "encode_mb_s": 8.11,
+          "decode_mb_s": 10.21,
+          "peak_rss_mib": 53.58
+        },
+        "marc_v2_mode5_single": {
+          "container": "MARC",
+          "mode": "marc_atom_ppmc_o3",
+          "archive_bytes": 1052647,
+          "bpb": 0.7984,
+          "ratio": 10.019,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.94953,
+          "decode_s": 0.74103,
+          "encode_mb_s": 10.59,
+          "decode_mb_s": 13.57,
+          "peak_rss_mib": 52.84
+        },
+        "marb_v1_stream_256k_t1": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 876033,
+          "bpb": 0.6645,
+          "ratio": 12.039,
+          "blocks": 41,
+          "passthrough_blocks": 0,
+          "encode_s": 0.69978,
+          "decode_s": 0.57428,
+          "encode_mb_s": 14.37,
+          "decode_mb_s": 17.51,
+          "peak_rss_mib": 57.09
+        },
+        "marb_v1_stream_256k_t8": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 876033,
+          "bpb": 0.6645,
+          "ratio": 12.039,
+          "blocks": 41,
+          "passthrough_blocks": 0,
+          "encode_s": 0.1339,
+          "decode_s": 0.11075,
+          "encode_mb_s": 75.12,
+          "decode_mb_s": 90.82,
+          "peak_rss_mib": 75.39
+        }
+      }
+    },
+    "prose_theory_findings": {
+      "source": "docs/THEORY.md + docs/FINDINGS.md",
+      "raw_bytes": 401696,
+      "raw_sha256": "acff888ce9a8dcb22c0be59aee2e836419aea9609c80d4604391d54fa1fee265",
+      "codecs": {
+        "gzip -9": {
+          "archive_bytes": 147858,
+          "bpb": 2.9447,
+          "ratio": 2.717,
+          "encode_s": 0.01212,
+          "decode_s": 0.0011,
+          "encode_mb_s": 31.6,
+          "decode_mb_s": 348.63
+        },
+        "bzip2 -9": {
+          "archive_bytes": 118722,
+          "bpb": 2.3644,
+          "ratio": 3.384,
+          "encode_s": 0.01916,
+          "decode_s": 0.00782,
+          "encode_mb_s": 19.99,
+          "decode_mb_s": 49.01
+        },
+        "lzma -9": {
+          "archive_bytes": 128440,
+          "bpb": 2.558,
+          "ratio": 3.127,
+          "encode_s": 0.07697,
+          "decode_s": 0.00497,
+          "encode_mb_s": 4.98,
+          "decode_mb_s": 77.08
+        },
+        "zstd -19": {
+          "archive_bytes": 131748,
+          "bpb": 2.6238,
+          "ratio": 3.049,
+          "encode_s": 0.05818,
+          "decode_s": 0.00511,
+          "encode_mb_s": 6.58,
+          "decode_mb_s": 74.99
+        },
+        "marc_v1_mode4_single": {
+          "container": "MARC",
+          "mode": "marc_atom_ppmc_o3",
+          "archive_bytes": 125382,
+          "bpb": 2.4971,
+          "ratio": 3.204,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.08753,
+          "decode_s": 0.07975,
+          "encode_mb_s": 4.38,
+          "decode_mb_s": 4.8,
+          "peak_rss_mib": 6.66
+        },
+        "marc_v2_mode5_single": {
+          "container": "MARC",
+          "mode": "marc_atom_ppmc_o3",
+          "archive_bytes": 125382,
+          "bpb": 2.4971,
+          "ratio": 3.204,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.08674,
+          "decode_s": 0.08015,
+          "encode_mb_s": 4.42,
+          "decode_mb_s": 4.78,
+          "peak_rss_mib": 6.64
+        },
+        "marb_v1_stream_256k_t1": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 127649,
+          "bpb": 2.5422,
+          "ratio": 3.147,
+          "blocks": 2,
+          "passthrough_blocks": 0,
+          "encode_s": 0.08866,
+          "decode_s": 0.08266,
+          "encode_mb_s": 4.32,
+          "decode_mb_s": 4.63,
+          "peak_rss_mib": 8.16
+        },
+        "marb_v1_stream_256k_t8": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 127649,
+          "bpb": 2.5422,
+          "ratio": 3.147,
+          "blocks": 2,
+          "passthrough_blocks": 0,
+          "encode_s": 0.05879,
+          "decode_s": 0.05396,
+          "encode_mb_s": 6.52,
+          "decode_mb_s": 7.1,
+          "peak_rss_mib": 10.25
+        }
+      }
+    },
+    "incomp_sha256_1mib": {
+      "source": "deterministic_sha256_blocks_1048576B",
+      "raw_bytes": 1048576,
+      "raw_sha256": "df9bdc17aa38c11a75b2c2334d489e5ee3fb525336490a6defec696fab72c553",
+      "codecs": {
+        "gzip -9": {
+          "archive_bytes": 1048914,
+          "bpb": 8.0026,
+          "ratio": 1.0,
+          "encode_s": 0.0181,
+          "decode_s": 0.00031,
+          "encode_mb_s": 55.24,
+          "decode_mb_s": 3205.12
+        },
+        "bzip2 -9": {
+          "archive_bytes": 1053695,
+          "bpb": 8.0391,
+          "ratio": 0.995,
+          "encode_s": 0.07343,
+          "decode_s": 0.03588,
+          "encode_mb_s": 13.62,
+          "decode_mb_s": 27.87
+        },
+        "lzma -9": {
+          "archive_bytes": 1048688,
+          "bpb": 8.0009,
+          "ratio": 1.0,
+          "encode_s": 0.143,
+          "decode_s": 0.00124,
+          "encode_mb_s": 6.99,
+          "decode_mb_s": 803.45
+        },
+        "zstd -19": {
+          "archive_bytes": 1048613,
+          "bpb": 8.0003,
+          "ratio": 1.0,
+          "encode_s": 0.0297,
+          "decode_s": 0.00515,
+          "encode_mb_s": 33.67,
+          "decode_mb_s": 194.28
+        },
+        "marc_v1_mode4_single": {
+          "container": "MARC",
+          "mode": "marc_atom_ppmc_o3+passthrough_guard",
+          "archive_bytes": 1048585,
+          "bpb": 8.0001,
+          "ratio": 1.0,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.80021,
+          "decode_s": 2e-05,
+          "encode_mb_s": 1.25,
+          "decode_mb_s": 45890.51,
+          "peak_rss_mib": 215.48
+        },
+        "marc_v2_mode5_single": {
+          "container": "MARC",
+          "mode": "marc_atom_ppmc_o3+passthrough_guard",
+          "archive_bytes": 1048585,
+          "bpb": 8.0001,
+          "ratio": 1.0,
+          "blocks": 1,
+          "passthrough_blocks": 0,
+          "encode_s": 0.81011,
+          "decode_s": 2e-05,
+          "encode_mb_s": 1.23,
+          "decode_mb_s": 45628.76,
+          "peak_rss_mib": 215.55
+        },
+        "marb_v1_stream_256k_t1": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 1048721,
+          "bpb": 8.0011,
+          "ratio": 1.0,
+          "blocks": 5,
+          "passthrough_blocks": 5,
+          "encode_s": 0.00291,
+          "decode_s": 0.00238,
+          "encode_mb_s": 344.12,
+          "decode_mb_s": 420.12,
+          "peak_rss_mib": 12.41
+        },
+        "marb_v1_stream_256k_t8": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 1048721,
+          "bpb": 8.0011,
+          "ratio": 1.0,
+          "blocks": 5,
+          "passthrough_blocks": 5,
+          "encode_s": 0.00106,
+          "decode_s": 0.00084,
+          "encode_mb_s": 944.96,
+          "decode_mb_s": 1194.21,
+          "peak_rss_mib": 12.59
+        },
+        "marb_v1_no_fast_bailout_control": {
+          "container": "MARB",
+          "mode": "marb_syntax_ppmc_o3",
+          "archive_bytes": 1048721,
+          "bpb": 8.0011,
+          "ratio": 1.0,
+          "blocks": 5,
+          "passthrough_blocks": 5,
+          "encode_s": 0.6469,
+          "decode_s": 0.00259,
+          "encode_mb_s": 1.55,
+          "decode_mb_s": 386.69,
+          "peak_rss_mib": 20.58
+        }
+      }
+    }
+  },
+  "symbolic_transition_ablations": {
+    "lean_certs_held_500": {
+      "rung0_static_byte_o0": {
+        "container": "MARC",
+        "mode": "marc_static_byte_o0",
+        "archive_bytes": 78949,
+        "bpb": 4.9935,
+        "ratio": 1.602,
+        "blocks": 1,
+        "passthrough_blocks": 0,
+        "encode_s": 0.00514,
+        "decode_s": 0.00653,
+        "encode_mb_s": 23.49,
+        "decode_mb_s": 18.49,
+        "peak_rss_mib": 2.11
+      },
+      "rung2_math_atom_ppmc_o3": {
+        "container": "MARC",
+        "mode": "marc_atom_ppmc_o3",
+        "archive_bytes": 14386,
+        "bpb": 0.9099,
+        "ratio": 8.792,
+        "blocks": 1,
+        "passthrough_blocks": 0,
+        "encode_s": 0.01187,
+        "decode_s": 0.00966,
+        "encode_mb_s": 10.17,
+        "decode_mb_s": 12.49,
+        "peak_rss_mib": 2.75
+      },
+      "rung3_jsonl_local_rewrite_mode4": {
+        "container": "MARC",
+        "mode": "marc_struct_ppmc_o3",
+        "archive_bytes": 12854,
+        "bpb": 0.813,
+        "ratio": 9.84,
+        "blocks": 1,
+        "passthrough_blocks": 0,
+        "encode_s": 0.00969,
+        "decode_s": 0.00792,
+        "encode_mb_s": 12.45,
+        "decode_mb_s": 15.23,
+        "peak_rss_mib": 3.14
+      },
+      "rung4_homomorphism_and_64k_subtree_mode5": {
+        "container": "MARC",
+        "mode": "marc_syntax_ppmc_o3",
+        "archive_bytes": 11123,
+        "bpb": 0.7035,
+        "ratio": 11.371,
+        "blocks": 1,
+        "passthrough_blocks": 0,
+        "encode_s": 0.00846,
+        "decode_s": 0.00729,
+        "encode_mb_s": 14.26,
+        "decode_mb_s": 16.56,
+        "peak_rss_mib": 4.06
+      }
+    },
+    "math_trajectories_80kb_slice": {
+      "rung0_static_byte_o0": {
+        "container": "MARC",
+        "mode": "marc_static_byte_o0",
+        "archive_bytes": 50083,
+        "bpb": 4.7429,
+        "ratio": 1.687,
+        "blocks": 1,
+        "passthrough_blocks": 0,
+        "encode_s": 0.00329,
+        "decode_s": 0.00417,
+        "encode_mb_s": 24.46,
+        "decode_mb_s": 19.3,
+        "peak_rss_mib": 1.97
+      },
+      "rung1_raw_byte_ppmc_o3": {
+        "archive_bytes": 10404,
+        "bpb": 0.9853,
+        "ratio": 8.12,
+        "theoretical_bpb": 0.9837
+      },
+      "rung2_math_atom_ppmc_o3": {
+        "container": "MARC",
+        "mode": "marc_atom_ppmc_o3",
+        "archive_bytes": 8842,
+        "bpb": 0.8374,
+        "ratio": 9.554,
+        "blocks": 1,
+        "passthrough_blocks": 0,
+        "encode_s": 0.0067,
+        "decode_s": 0.00582,
+        "encode_mb_s": 12.02,
+        "decode_mb_s": 13.84,
+        "peak_rss_mib": 2.33
+      },
+      "rung3_jsonl_local_rewrite_mode4": {
+        "container": "MARC",
+        "mode": "marc_struct_ppmc_o3",
+        "archive_bytes": 7872,
+        "bpb": 0.7455,
+        "ratio": 10.731,
+        "blocks": 1,
+        "passthrough_blocks": 0,
+        "encode_s": 0.00519,
+        "decode_s": 0.00409,
+        "encode_mb_s": 15.53,
+        "decode_mb_s": 19.68,
+        "peak_rss_mib": 2.53
+      },
+      "rung4_homomorphism_and_64k_subtree_mode5": {
+        "container": "MARC",
+        "mode": "marc_syntax_ppmc_o3",
+        "archive_bytes": 7790,
+        "bpb": 0.7377,
+        "ratio": 10.844,
+        "blocks": 1,
+        "passthrough_blocks": 0,
+        "encode_s": 0.00537,
+        "decode_s": 0.00427,
+        "encode_mb_s": 15.01,
+        "decode_mb_s": 18.86,
+        "peak_rss_mib": 3.0
+      }
+    }
+  }
+}

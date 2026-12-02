@@ -415,6 +415,17 @@ Pre-registered experiment MARC-SYNTAX-AST-0: evaluate lossless cross-grammar Lea
 - `_eval_corpus(name: str, raw: bytes, source: str) -> dict`
 - `main() -> None`
 
+### scripts/bench_marc_v2_streaming.py
+Benchmark MARC v2 (Mode 5 + MARB v1 streaming/parallel container) against gzip -9, bzip2 -9, lzma -9, zstd -19, and MARC v1, plus 5-rung symbolic-transition information-theory ablations and cross-language C++/Python Mode 5 parity checks.
+
+- `sha256_bytes(data: bytes) -> str`
+- `build_corpora() -> dict[str, tuple[bytes, str]]`
+- `bench_std_codec(name: str, raw: bytes, iters: int=1) -> dict`
+- `bench_axiom_marc(raw: bytes, extra_args: list[str], iters: int=2) -> dict`
+- `run_ablation_ladder(name: str, raw: bytes) -> dict` — Measure the 5-rung symbolic-transition entropy reduction ladder.
+- `verify_cross_language_mode5(sample: bytes) -> dict`
+- `main() -> None`
+
 ### scripts/bench_markov.py
 Markov prior IN-SEARCH race: rule-bigram scores (zero inference cost) driving propose_k=3 pruning, on the same held-out seeds as the proposer race. Reference totals (n=15): full+hce 265, rand3 277, prop3(LLM) 288, adapt-T0.1 300. If markov3 lands near 288, the LLM's pruning value is rule grammar and the wall-clock tax is optional.
 
@@ -1364,6 +1375,24 @@ Phase 2: GRPO from birth — the math-native 19M climbs on the Mac.
 - `collect(model, tok, dev, n_groups, seed0)`
 - `logp_new(model, tok, g, dev)`
 - `main(cycles: int, src_path: str | None=None, out_path: str | None=None, d: int=384, layers: int=8, ffn: int=1536, heads: int=6, groups_n: int=GROUPS) -> None`
+
+### scripts/study_weight_space_circuits.py
+WEIGHT-CIRCUIT-1 & EXACT-OPT-HILBERT-0 constructive mathematical studies.
+
+- `class CircSubject`
+- `eval_target_4(family: str, coeffs: tuple[float, float, float], x: torch.Tensor) -> torch.Tensor`
+- `draw_coeffs_4(rng: random.Random) -> tuple[float, float, float]`
+- `project_batch_norms_inplace(bw: list[torch.Tensor]) -> None`
+- `fit_batch_mlps(specs: list[tuple[str, int, tuple[float, float, float], int]], norm_matched: bool, steps: int=500) -> tuple[list[list[torch.Tensor]], list[float]]`
+- `build_paired_split(n_subjects: int, seed: int, split_tag: str, exclude: set[tuple[str, tuple[float, float, float]]]) -> tuple[list[CircSubject], list[CircSubject]]`
+- `extract_norms6(weights: list[torch.Tensor]) -> torch.Tensor`
+- `extract_norm_spec14(weights: list[torch.Tensor]) -> torch.Tensor`
+- `train_and_eval_feature_mlp(x_tr: torch.Tensor, y_tr: torch.Tensor, eval_sets: dict[str, torch.Tensor], y_te: torch.Tensor, seed: int, n_classes: int=4) -> tuple[dict[str, float], dict[str, torch.Tensor]]`
+- `train_and_eval_weight_reader(train_subs: list[CircSubject], eval_weight_lists: dict[str, list[list[torch.Tensor]]], y_te: torch.Tensor, *, canonical: bool, augment: bool, seed: int) -> tuple[dict[str, float], dict[str, torch.Tensor]]`
+- `run_weight_circuit_study() -> dict`
+- `exact_rational_gaussian_elim(a_in: list[list[fractions.Fraction]], b_in: list[fractions.Fraction]) -> tuple[list[fractions.Fraction], int]`
+- `run_exact_opt_hilbert_study() -> dict`
+- `main() -> None`
 
 ### scripts/sweep_lookup.py
 Sweep prompt-lookup hyperparams (max_ngram x num_draft) on the StaticCache + CUDA graphs path.
