@@ -43,6 +43,11 @@ QUARTER = HALF >> 1
 THREE_QUARTER = HALF + QUARTER
 MASK = FULL - 1
 MAX_TOTAL_FREQ = 1 << 20
+MAX_U32 = 0xFFFFFFFF
+MAX_STATIC_O0_RAW_LEN = QUARTER - 257
+MAX_ORDER = 8
+MAX_DICT_ATOMS = 512
+DEFAULT_MAX_OUTPUT_BYTES = 256 * 1024 * 1024
 
 
 # ------------------------------------------------ Pure-integer arithmetic coder
@@ -254,8 +259,11 @@ class BijectiveMathTokenizer:
         if offset + 2 > len(buf):
             raise ValueError("truncated atom dictionary header")
         (n_atoms,) = struct.unpack_from("<H", buf, offset)
+        if n_atoms > MAX_DICT_ATOMS:
+            raise ValueError(f"atom dictionary size {n_atoms} exceeds {MAX_DICT_ATOMS}")
         offset += 2
         atoms: list[bytes] = []
+        seen: set[bytes] = set()
         for _ in range(n_atoms):
             if offset >= len(buf):
                 raise ValueError("truncated atom length")
@@ -263,7 +271,11 @@ class BijectiveMathTokenizer:
             offset += 1
             if offset + ln > len(buf):
                 raise ValueError("truncated atom bytes")
-            atoms.append(buf[offset : offset + ln])
+            atom = buf[offset : offset + ln]
+            if atom in seen:
+                raise ValueError("duplicate atom in dictionary")
+            seen.add(atom)
+            atoms.append(atom)
             offset += ln
         return cls(atoms), offset
 
@@ -287,9 +299,24 @@ class BijectiveMathTokenizer:
                 i += 1
         return out
 
-    def decode(self, tokens: Sequence[int]) -> bytes:
+    def decode(
+        self,
+        tokens: Sequence[int],
+        max_output_bytes: int = DEFAULT_MAX_OUTPUT_BYTES,
+    ) -> bytes:
         table = self._table
-        return b"".join(table[t] for t in tokens)
+        vocab = self.vocab_size
+        out = bytearray()
+        for t in tokens:
+            if t < 0 or t >= vocab:
+                raise ValueError(f"token id {t} outside [0, {vocab})")
+            piece = table[t]
+            if len(out) + len(piece) > max_output_bytes:
+                raise ValueError(
+                    f"decoded token stream exceeds max_output_bytes ({max_output_bytes})"
+                )
+            out.extend(piece)
+        return bytes(out)
 
 
 # ----------------------------------------- Exact-integer PPM-C with exclusion
@@ -748,34 +775,71 @@ def _try_pack_structured_jsonl(raw: bytes) -> tuple[bytes, bytes] | None:
     return bytes(schema), bytes(col_stream)
 
 
-def _unpack_structured_jsonl(
-    schema_and_rest: bytes, offset: int, col_stream: bytes
-) -> tuple[bytes, int]:
-    n_rows, n_cols = struct.unpack_from("<IB", schema_and_rest, offset)
+def _parse_schema_header(
+    buf: bytes, offset: int, raw_len: int
+) -> tuple[int, int, list[bytes], bytes | None, bytes, int]:
+    if offset + 5 > len(buf):
+        raise ValueError("truncated structured schema header")
+    n_rows, n_cols = struct.unpack_from("<IB", buf, offset)
     offset += 5
+    if n_rows < 4 or n_rows > raw_len:
+        raise ValueError(f"invalid structured row count {n_rows} for raw_len {raw_len}")
+    if not (1 <= n_cols <= 64):
+        raise ValueError(f"invalid structured column count {n_cols}")
     seps: list[bytes] = []
     for _ in range(n_cols + 1):
-        (slen,) = struct.unpack_from("<H", schema_and_rest, offset)
+        if offset + 2 > len(buf):
+            raise ValueError("truncated separator length in structured schema")
+        (slen,) = struct.unpack_from("<H", buf, offset)
         offset += 2
-        seps.append(schema_and_rest[offset : offset + slen])
+        if offset + slen > len(buf):
+            raise ValueError("truncated separator bytes in structured schema")
+        seps.append(buf[offset : offset + slen])
         offset += slen
-    has_override = schema_and_rest[offset]
+    if offset >= len(buf):
+        raise ValueError("truncated override flag in structured schema")
+    has_override = buf[offset]
     offset += 1
+    if has_override not in (0, 1):
+        raise ValueError(f"invalid has_override flag {has_override}")
     last_sep_override: bytes | None = None
     if has_override:
-        (olen,) = struct.unpack_from("<H", schema_and_rest, offset)
+        if offset + 2 > len(buf):
+            raise ValueError("truncated override length in structured schema")
+        (olen,) = struct.unpack_from("<H", buf, offset)
         offset += 2
-        last_sep_override = schema_and_rest[offset : offset + olen]
+        if offset + olen > len(buf):
+            raise ValueError("truncated override bytes in structured schema")
+        last_sep_override = buf[offset : offset + olen]
         offset += olen
-    (cp_len,) = struct.unpack_from("<I", schema_and_rest, offset)
+    if offset + 4 > len(buf):
+        raise ValueError("truncated copy_params length in structured schema")
+    (cp_len,) = struct.unpack_from("<I", buf, offset)
     offset += 4
-    copy_params = schema_and_rest[offset : offset + cp_len]
+    if cp_len % 2 != 0 or cp_len > 2 * raw_len:
+        raise ValueError(f"invalid copy_params length {cp_len}")
+    if offset + cp_len > len(buf):
+        raise ValueError("truncated copy_params bytes in structured schema")
+    copy_params = buf[offset : offset + cp_len]
     offset += cp_len
+    return n_rows, n_cols, seps, last_sep_override, copy_params, offset
+
+
+def _unpack_structured_jsonl(
+    schema_and_rest: bytes,
+    offset: int,
+    col_stream: bytes,
+    raw_len: int,
+) -> tuple[bytes, int]:
+    n_rows, n_cols, seps, last_sep_override, copy_params, offset = _parse_schema_header(
+        schema_and_rest, offset, raw_len
+    )
     cp_idx = 0
 
     grid: list[list[bytes]] = [[b""] * n_cols for _ in range(n_rows)]
     idx = 0
     n_stream = len(col_stream)
+    total_cell_bytes = 0
     for c in range(n_cols):
         for r in range(n_rows):
             refs: list[bytes] = []
@@ -793,31 +857,64 @@ def _unpack_structured_jsonl(
                 if v and v not in refs and len(refs) < 15:
                     refs.append(v)
             cell = bytearray()
+            terminated = False
             while idx < n_stream:
                 b = col_stream[idx]
                 idx += 1
                 if b == 0x01:
+                    terminated = True
                     break
                 if b == 0x00:
+                    if idx >= n_stream:
+                        raise ValueError("truncated escape tag in structured stream")
                     tag = col_stream[idx]
                     idx += 1
                     if tag in (0x00, 0x01, 0x02):
                         cell.append(tag)
                     elif 0x80 <= tag <= 0x8F:
-                        cell.extend(refs[tag & 0x0F])
+                        ref_idx = tag & 0x0F
+                        if ref_idx >= len(refs):
+                            raise ValueError(
+                                f"full-cell ref index {ref_idx} >= {len(refs)}"
+                            )
+                        cell.extend(refs[ref_idx])
                     elif 0x10 <= tag <= 0x1F:
+                        ref_idx = tag & 0x0F
+                        if ref_idx >= len(refs):
+                            raise ValueError(
+                                f"span-copy ref index {ref_idx} >= {len(refs)}"
+                            )
+                        if cp_idx + 2 > len(copy_params):
+                            raise ValueError("copy_params underflow in structured stream")
                         off = copy_params[cp_idx]
                         ln = copy_params[cp_idx + 1]
                         cp_idx += 2
-                        cell.extend(refs[tag & 0x0F][off : off + ln])
+                        ref = refs[ref_idx]
+                        if ln == 0 or off + ln > len(ref):
+                            raise ValueError(
+                                f"out-of-bounds span copy ({off}, {ln}) on ref len {len(ref)}"
+                            )
+                        cell.extend(ref[off : off + ln])
                     else:
                         raise ValueError(f"unknown escape tag {tag:#x}")
                 else:
+                    if b == 0x02:
+                        raise ValueError("unexpected column terminator inside cell")
                     cell.append(b)
+                if total_cell_bytes + len(cell) > raw_len:
+                    raise ValueError("decoded cell bytes exceed declared raw_len")
+            if not terminated:
+                raise ValueError("unterminated cell in structured stream")
+            total_cell_bytes += len(cell)
             grid[r][c] = bytes(cell)
         if idx >= n_stream or col_stream[idx] != 0x02:
             raise ValueError("missing column terminator in structured stream")
         idx += 1
+
+    if idx != n_stream:
+        raise ValueError("unconsumed trailing bytes in structured stream")
+    if cp_idx != len(copy_params):
+        raise ValueError("unconsumed copy_params bytes in structured stream")
 
     out = bytearray()
     for r in range(n_rows):
@@ -830,6 +927,8 @@ def _unpack_structured_jsonl(
             out.extend(last_sep_override)
         else:
             out.extend(seps[n_cols])
+        if len(out) > raw_len:
+            raise ValueError("reconstructed structured output exceeds declared raw_len")
     return bytes(out), offset
 
 
@@ -845,8 +944,16 @@ def compress_marc(
     """Compress raw bytes into a self-contained MARC v1 archive."""
     t0 = time.perf_counter()
     raw_len = len(raw)
+    if raw_len > MAX_U32:
+        raise ValueError(f"raw input length {raw_len} exceeds MARC v1 uint32 limit")
+    if not (0 <= order <= MAX_ORDER):
+        raise ValueError(f"MARC context order {order} outside [0, {MAX_ORDER}]")
 
     if mode == MODE_STATIC_BYTE_O0:
+        if raw_len > MAX_STATIC_O0_RAW_LEN:
+            raise ValueError(
+                f"MODE_STATIC_BYTE_O0 raw_len {raw_len} exceeds {MAX_STATIC_O0_RAW_LEN}"
+            )
         counts = [1] * 256
         for b in raw:
             counts[b] += 1
@@ -999,33 +1106,64 @@ def compress_marc(
     return archive, meta
 
 
-def decompress_marc(archive: bytes) -> bytes:
+def decompress_marc(
+    archive: bytes,
+    max_output_bytes: int = DEFAULT_MAX_OUTPUT_BYTES,
+) -> bytes:
     """Decompress a MARC v1 archive back to exact raw bytes."""
+    if max_output_bytes < 0:
+        raise ValueError("max_output_bytes must be non-negative")
     if len(archive) < 9:
         raise ValueError("truncated MARC header")
     magic, mode, raw_len = struct.unpack_from("<4sBI", archive, 0)
     if magic != MAGIC:
         raise ValueError(f"bad MARC magic {magic!r}")
+    if raw_len > max_output_bytes:
+        raise ValueError(
+            f"MARC raw_len {raw_len} exceeds max_output_bytes {max_output_bytes}"
+        )
     offset = 9
 
     if mode == MODE_RAW_PASSTHROUGH:
-        out = archive[offset : offset + raw_len]
-        if len(out) != raw_len:
-            raise ValueError("truncated MARC raw passthrough")
-        return out
+        if len(archive) != offset + raw_len:
+            raise ValueError(
+                f"invalid MARC passthrough archive length {len(archive)} != {offset + raw_len}"
+            )
+        return archive[offset : offset + raw_len]
 
     if mode == MODE_STATIC_BYTE_O0:
+        if raw_len > MAX_STATIC_O0_RAW_LEN:
+            raise ValueError(
+                f"MODE_STATIC_BYTE_O0 raw_len {raw_len} exceeds {MAX_STATIC_O0_RAW_LEN}"
+            )
+        if len(archive) < offset + 256 * 4 + 1:
+            raise ValueError("truncated MARC static-byte header or payload")
         counts = list(struct.unpack_from("<256I", archive, offset))
         offset += 256 * 4
+        for c in counts:
+            if c == 0 or c >= QUARTER:
+                raise ValueError(f"invalid static byte count {c}")
         cum = _cum_from_counts(counts)
+        if cum[-1] >= QUARTER:
+            raise ValueError(f"static total frequency {cum[-1]} >= {QUARTER}")
         dec = IntArithDecoder(archive[offset:])
         out = bytes(dec.decode_symbol(cum) for _ in range(raw_len))
         return out
 
     if mode == MODE_MATH_ATOM_LAPLACE:
+        if len(archive) < offset + 5:
+            raise ValueError("truncated MARC atom-laplace header")
         order, n_tokens = struct.unpack_from("<BI", archive, offset)
         offset += 5
+        if order > MAX_ORDER:
+            raise ValueError(f"MARC context order {order} exceeds {MAX_ORDER}")
+        if n_tokens > raw_len or (raw_len == 0) != (n_tokens == 0):
+            raise ValueError(
+                f"invalid token count {n_tokens} for raw_len {raw_len}"
+            )
         tok, offset = BijectiveMathTokenizer.deserialize_dict(archive, offset)
+        if offset >= len(archive):
+            raise ValueError("missing arithmetic payload in MARC atom-laplace")
         vocab = tok.vocab_size
         dec = IntArithDecoder(archive[offset:])
         tables: dict[tuple[int, ...], list[int]] = {}
@@ -1047,41 +1185,52 @@ def decompress_marc(archive: bytes) -> bytes:
                     cnts[i] = max(1, cnts[i] >> 1)
             if order > 0:
                 ctx.append(s)
-        out = tok.decode(tokens)
+        out = tok.decode(tokens, max_output_bytes=raw_len)
         if len(out) != raw_len:
             raise ValueError(f"decoded length {len(out)} != {raw_len}")
         return out
 
     if mode == MODE_MATH_ATOM_PPMC:
+        if len(archive) < offset + 5:
+            raise ValueError("truncated MARC atom-ppmc header")
         order, n_tokens = struct.unpack_from("<BI", archive, offset)
         offset += 5
+        if order > MAX_ORDER:
+            raise ValueError(f"MARC context order {order} exceeds {MAX_ORDER}")
+        if n_tokens > raw_len or (raw_len == 0) != (n_tokens == 0):
+            raise ValueError(
+                f"invalid token count {n_tokens} for raw_len {raw_len}"
+            )
         tok, offset = BijectiveMathTokenizer.deserialize_dict(archive, offset)
+        if offset >= len(archive):
+            raise ValueError("missing arithmetic payload in MARC atom-ppmc")
         tokens = _decode_ppmc_tokens(archive[offset:], n_tokens, tok.vocab_size, order)
-        out = tok.decode(tokens)
+        out = tok.decode(tokens, max_output_bytes=raw_len)
         if len(out) != raw_len:
             raise ValueError(f"decoded length {len(out)} != {raw_len}")
         return out
 
     if mode == MODE_STRUCT_REWRITE_PPMC:
+        if len(archive) < offset + 5:
+            raise ValueError("truncated MARC struct-ppmc header")
         order, n_tokens = struct.unpack_from("<BI", archive, offset)
         offset += 5
-        # Peek past schema header to deserialize dictionary + payload.
-        n_rows, n_cols = struct.unpack_from("<IB", archive, offset)
-        s_off = offset + 5
-        for _ in range(n_cols + 1):
-            (slen,) = struct.unpack_from("<H", archive, s_off)
-            s_off += 2 + slen
-        has_ov = archive[s_off]
-        s_off += 1
-        if has_ov:
-            (olen,) = struct.unpack_from("<H", archive, s_off)
-            s_off += 2 + olen
-        (cp_len,) = struct.unpack_from("<I", archive, s_off)
-        s_off += 4 + cp_len
+        if order > MAX_ORDER:
+            raise ValueError(f"MARC context order {order} exceeds {MAX_ORDER}")
+        if raw_len == 0:
+            raise ValueError("MODE_STRUCT_REWRITE_PPMC invalid for empty input")
+        n_rows, n_cols, _, _, _, s_off = _parse_schema_header(archive, offset, raw_len)
+        max_col_bytes = 2 * raw_len + n_rows * n_cols + n_cols + 64
+        if n_tokens == 0 or n_tokens > max_col_bytes:
+            raise ValueError(
+                f"invalid structured token count {n_tokens} (max {max_col_bytes})"
+            )
         tok, p_off = BijectiveMathTokenizer.deserialize_dict(archive, s_off)
+        if p_off >= len(archive):
+            raise ValueError("missing arithmetic payload in MARC struct-ppmc")
         tokens = _decode_ppmc_tokens(archive[p_off:], n_tokens, tok.vocab_size, order)
-        col_stream = tok.decode(tokens)
-        out, _ = _unpack_structured_jsonl(archive, offset, col_stream)
+        col_stream = tok.decode(tokens, max_output_bytes=max_col_bytes)
+        out, _ = _unpack_structured_jsonl(archive, offset, col_stream, raw_len)
         if len(out) != raw_len:
             raise ValueError(f"decoded length {len(out)} != {raw_len}")
         return out

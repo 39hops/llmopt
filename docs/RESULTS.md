@@ -86883,3 +86883,71 @@ REGISTERED BARS & PRIOR:
   - Bar 1 (EXACTNESS): 11/11 held-out fixtures recover bit-identical SHA-256 on round-trip (`decompress_marc(compress_marc(raw)[0]) == raw`), and incompressible expansion on `incomp_atlas_npz` and `incomp_sha256_64k` is strictly `<= +9` bytes.
   - Bar 2 (CHAIN GENERALIZATION): on unseen sequential derivation/rewrite JSONL fixtures where rows conserve subtrees (`ode_chains`, `zx_farm1_held_500`), shipped `MARC` v1 beats `gzip -9` and comes within `5%` of or beats `lzma -9`.
   - Bar 3 (HONEST LOSS BOUNDARY): on ordinary English prose (`GLOSSARY.md`, `docs/REPRODUCE.md`) and cross-grammar Lean certificates (`lean_certs_held_500`), `bzip2 -9` / `lzma -9` are expected to beat `MARC` v1 (whose regex atom miner and JSONL columnar splitter are specialized to mathematical JSONL); every per-file loss is reported without post-hoc configuration switching.
+
+
+## VERDICT MARC-HELDOUT-QUAL-0: shipped MARC v1 generalizes out-of-sample across 7 unseen mathematical corpora (793,402 B -> 75,305 B, 10.54x / 0.759 bpb, 11/11 SHA-256 verified) — beats gzip -9 (97,364 B), zstd -19 (82,399 B), and lzma -9 (80,124 B), trails bzip2 -9 (73,155 B); C++23 port (`axiom-marc`) achieves 100% byte-for-byte encoded parity at 20–27x higher speed and 1.7–4.3 MiB RSS (2026-12-02, Mac)
+
+RECEIPTS. `scripts/qualify_marc_heldout.py` -> `logs/audit_2026_12_02_marc/marc_heldout_qualification.json`;
+`scripts/bench_marc_cpp_parity.py` -> `logs/audit_2026_12_02_marc/marc_cpp_parity_and_throughput.json`;
+spec `docs/superpowers/specs/2026-12-02-marc-v1-format.md`.
+
+MEASURED BLIND HELD-OUT TABLE (evaluated at unmodified `e2e2de97` default `compress_marc(raw)`):
+  1. `ode_chains` (58,198 B):          bz2-9 **1,951 B** | zstd-19 2,176 B | MARC-v1 2,249 B (0.309 bpb, 25.88x) | lzma-9 2,340 B | gzip-9 2,373 B.
+  2. `e3_battery50_txt` (7,760 B):     bz2-9 **783 B**   | MARC-v1 940 B (0.969 bpb, 8.26x) | zstd-19 969 B | gzip-9 1,042 B | lzma-9 1,056 B.
+  3. `axiom_qual_roots` (47,930 B):    MARC-v1 **5,284 B (0.882 bpb, 9.07x)** | bz2-9 5,481 B | lzma-9 6,664 B | zstd-19 6,761 B | gzip-9 7,602 B.
+  4. `series_probe_1e` (54,890 B):     bz2-9 **3,771 B** | MARC-v1 4,088 B (0.596 bpb, 13.43x) | zstd-19 4,334 B | lzma-9 4,384 B | gzip-9 4,861 B.
+  5. `zx_farm1_held_500` (349,734 B):  bz2-9 **32,685 B** | MARC-v1 32,706 B (0.748 bpb, 10.69x; flat PPM-C 40,645 B, -7,939 B from rewrite refs) | lzma-9 35,572 B | zstd-19 37,361 B | gzip-9 44,079 B.
+  6. `lean_certs_held_500` (130,698 B): bz2-9 **12,944 B** | MARC-v1 13,024 B (0.797 bpb, 10.04x; flat PPM-C 14,841 B) | zstd-19 15,262 B | lzma-9 15,516 B | gzip-9 17,273 B.
+  7. `engine_regret_labels` (144,192 B): lzma-9 **14,592 B** | zstd-19 15,536 B | bz2-9 15,540 B | MARC-v1 17,014 B (0.944 bpb, 8.48x) | gzip-9 20,134 B.
+  8. `prose_glossary_md` (12,413 B):   MARC-v1 **4,436 B (2.859 bpb)** | bz2-9 4,642 B | lzma-9 4,876 B | zstd-19 4,905 B | gzip-9 5,048 B.
+  9. `prose_reproduce_md` (19,544 B):  MARC-v1 **7,719 B (3.160 bpb)** | bz2-9 8,105 B | lzma-9 8,260 B | zstd-19 8,352 B | gzip-9 8,601 B.
+  10. `incomp_atlas_npz` (150,233 B):  zstd-19 **148,287 B** | gzip-9 148,605 B | lzma-9 148,708 B | bz2-9 150,030 B | MARC-v1 150,242 B (+9 B passthrough).
+  11. `incomp_sha256_64k` (65,536 B):  MARC-v1 **65,545 B (+9 B)** | zstd-19 65,549 B (+13 B) | gzip-9 65,574 B (+38 B) | lzma-9 65,600 B (+64 B) | bz2-9 66,160 B (+624 B).
+
+AGGREGATES & HONEST DOMAIN BOUNDARY:
+  - **7 Unseen Math Corpora (793,402 B):** `bz2 -9` **73,155 B (0.738 bpb, 10.85x)** < `MARC v1` **75,305 B (0.759 bpb, 10.54x)** < `lzma -9` 80,124 B (0.808 bpb) < `zstd -19` 82,399 B (0.831 bpb) < `gzip -9` 97,364 B (0.982 bpb).
+  - **All 11 Held-Out Fixtures (1,041,128 B):** `bz2 -9` **302,092 B (2.321 bpb)** < `MARC v1` **303,247 B (2.330 bpb)** < `lzma -9` 307,568 B < `zstd -19` 309,492 B < `gzip -9` 325,192 B.
+  - **Registered Bars:** Bar 1 (11/11 SHA-256 exact, `<= +9 B` incompressible) **PASS**; Bar 2 (`ode_chains` 2,249 < 2,340 lzma-9; `zx_farm1_held_500` 32,706 < 35,572 lzma-9) **PASS**; Bar 3 (honest loss reporting) **PASS** — `MARC v1` loses to `bz2 -9` on 5/7 math corpora and loses to `lzma -9`/`zstd -19`/`bz2 -9` on non-chain `engine_regret_labels` (+2,422 B vs `lzma -9`), because MARC v1's Mode 4 reference window only inspects adjacent rows (`r-1`, `r+1`) and `<=255`-byte spans, missing long-distance multi-row repeats captured by BWT (`900 KB` block) and LZMA. Also surfaced: before triggering the `+9 B` passthrough guard on high-entropy `incomp_atlas_npz`, Python PPM-C allocated `81.0 MiB` of 3-gram context dicts (`0.04 MB/s`).
+  - **Standalone STL-Only C++23 Port (`axiom` `ax::marc` / `axiom-marc`):** `48/48` synthetic mode-matrix cases and `11/11` real corpora (`7.8 KB` up to `5.55 MB` `parity_certs_v2.jsonl`) achieve **100% byte-for-byte encoded archive SHA-256 identity** (`cpp_bytes == py_bytes`) and bidirectional cross-decode parity. Measured AppleClang `-O3` Release throughput on mathematical corpora is **`12.3–27.3 MB/s` encode (`18.8–22.3x` Python) and `14.2–37.5 MB/s` decode (`21.8–26.7x` Python)** (`1.7–4.3 MiB` RSS on `<=350 KB` corpora; `16.5 MiB` on `2.08 MB` `zx_farm1`; `41.8 MiB` on `5.55 MB` `parity_certs_v2`; `63.7 GB/s` decode on Mode 0 passthrough) — a major practical speedup over Python, though honestly below the `50–100x` / `100 MB/s` hypothesis due to the inherent token-serial dependency of multi-order PPM-C trie updates and bit-at-a-time arithmetic renormalization.
+
+
+## PRE-REG MARC-SYNTAX-AST-0: versioned lossless cross-grammar Lean certificate projection + multi-row cell-history dictionary (`MODE_SYNTAX_REWRITE_PPMC = 5`) on `lean_certs_500.jsonl` and held-out `lean_certs_held_500` (2026-12-02, Mac)
+
+QUESTION & MECHANISM. On `data/lean_certs_500.jsonl` (75,532 B), MARC v1 Mode 4
+(`6,174 B`) lost to `bzip2 -9` (`4,426 B`) and `lzma -9` (`5,188 B`) for two
+structural reasons diagnosed above: (1) cross-grammar translation (`lhs`/`rhs`
+use `**` and `cos(x)`, while `lean` uses `^`, `a1`, sorted `Add` summands, and
+deterministic `example (... : ℝ) : ... := by ...` boilerplate), and (2) Mode 4
+only checks `grid[r-1][c]` rather than deduplicating repeated cells across a
+bounded multi-row history (`<= 256` unique prior cells per column).
+
+We register versioned `MODE_SYNTAX_REWRITE_PPMC = 5` (preserving Modes `0..4`
+bit-for-bit untouched for MARC v1 compatibility) combining:
+  1. **Bounded multi-row column cell-history reference (`<= 255` unique prior
+     cells per column):** exact full-cell back-reference (`0x00, 0x03` + 1-byte
+     history index) so repeated expressions/certificates `k <= 255` unique rows
+     apart collapse to 3 stream/side-channel bytes without reordering rows.
+  2. **Deterministic cross-grammar `lean` predictor + exact byte-patch residual:**
+     when JSONL schema keys include `"lhs"`, `"rhs"`, `"lean"`, `"tactic"`, and
+     `"atoms"`, decode those four columns BEFORE `"lean"`, construct two
+     zero-side-information deterministic predictors (`raw_pred` = atom-substituted
+     `** -> ^` raw Lean statement; `canon_pred` = distributed/summand-sorted
+     Lean statement), and encode `"lean"` as `0x00 0x04` (exact `raw_pred` hit),
+     `0x00 0x05` (exact `canon_pred` hit), or `0x00 0x06` + exact `(lcp, lcs)`
+     longest-common-prefix/suffix byte patch against `raw_pred` — guaranteeing
+     **100% byte-exact syntactic reconstruction** of every character, whitespace,
+     Unicode symbol, and parenthesization.
+
+REGISTERED BARS:
+  - Bar 1 (EXACT BYTE BIJECTION): 100% SHA-256 bit-identical round-trip on
+    `data/lean_certs_500.jsonl`, held-out `lean_certs_held_500`
+    (`parity_certs_v2.jsonl[500:1000]`), and adversarial non-matching `lean`
+    strings; MARC v1 Modes `0..4` remain 100% unchanged.
+  - Bar 2 (IN-SAMPLE TARGET): total serialized archive bytes (header + schema +
+    side-channel + atom dictionary + arithmetic payload) on `lean_certs_500.jsonl`
+    strictly beats `bzip2 -9` (`4,426 B`), testing the `< 4,200 B` target.
+  - Bar 3 (OUT-OF-SAMPLE GENERALIZATION): frozen Mode 5 (zero re-tuning after
+    observing held-out) also beats `MARC v1` (`13,024 B`), `lzma -9` (`15,516 B`),
+    `zstd -19` (`15,262 B`), and `bzip2 -9` (`12,944 B`) on held-out
+    `lean_certs_held_500` (130,698 B).
+
