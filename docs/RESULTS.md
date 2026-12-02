@@ -86856,3 +86856,30 @@ rewrites `**` to `^` and abstracts `cos(x)` to `a1` rather than preserving
 verbatim byte substrings. Pure-Python encode/decode throughput is ~1–2.5 MB/s
 (0.04–0.14 s per corpus), suitable for offline research-corpus archival rather
 than real-time streaming.
+
+
+## PRE-REG MARC-HELDOUT-QUAL-0: blind held-out generalization qualification of shipped MARC v1 (`llmopt.archive.compress_marc` at `e2e2de97`) across 11 unseen mathematical, prose, and incompressible fixtures before any codec modification or C++ port (2026-12-02, Mac)
+
+QUESTION & PROTOCOL. Does the shipped, unmodified `MARC` v1 default codec
+(`compress_marc(raw, mode=MODE_STRUCT_REWRITE_PPMC, order=3, allow_passthrough=True)`
+at commit `e2e2de97`) generalize out-of-sample across unseen mathematical
+formats without retrospective mode selection, and where does it honestly lose
+to established lossless compressors (`gzip -9`, `bzip2 -9`, `lzma -9`, and
+`zstd -19`)?
+
+BLIND HELD-OUT FIXTURES (11 fixtures across 8 categories; zero used in MARC v1 development):
+  1. `ode_chains` (derivation chains): `data/ode_chains.jsonl` (full git-tracked file)
+  2. `e3_battery50_txt` (plain-text calculus expressions): `data/e3_battery50.txt` (full git-tracked file)
+  3. `axiom_qual_roots` (calculus integral roots JSONL): `data/axiom_qual_roots.jsonl` (full file)
+  4. `series_probe_1e` (power/ODE series probes): `data/series_probe_1e.jsonl` (full file)
+  5. `zx_farm1_held_500` (ZX-calculus rewrite steps): first 500 lines of `data/zx_farm1_held.jsonl`
+  6. `lean_certs_held_500` (held-out real Lean 4 certs): lines 501–1,000 of `scratch/lean_real_corpus/parity_certs_v2.jsonl`
+  7. `engine_regret_labels` (non-chain mathematical JSONL): `data/engine_regret_labels.jsonl` (full git-tracked file)
+  8. `prose_glossary_md` + `prose_reproduce_md` (ordinary non-math English prose controls): `GLOSSARY.md` and `docs/REPRODUCE.md`
+  9. `incomp_atlas_npz` + `incomp_sha256_64k` (pre-compressed binary + pseudorandom incompressible controls): `data/anim/atlas.npz` and 65,536 deterministic SHA-256 CTR bytes (`marc-heldout-neg-0..2047`).
+  (Total 11 files across the 8 categories; evaluated once at frozen `e2e2de97` code before any v1 robustness edit or v2 syntax experiment.)
+
+REGISTERED BARS & PRIOR:
+  - Bar 1 (EXACTNESS): 11/11 held-out fixtures recover bit-identical SHA-256 on round-trip (`decompress_marc(compress_marc(raw)[0]) == raw`), and incompressible expansion on `incomp_atlas_npz` and `incomp_sha256_64k` is strictly `<= +9` bytes.
+  - Bar 2 (CHAIN GENERALIZATION): on unseen sequential derivation/rewrite JSONL fixtures where rows conserve subtrees (`ode_chains`, `zx_farm1_held_500`), shipped `MARC` v1 beats `gzip -9` and comes within `5%` of or beats `lzma -9`.
+  - Bar 3 (HONEST LOSS BOUNDARY): on ordinary English prose (`GLOSSARY.md`, `docs/REPRODUCE.md`) and cross-grammar Lean certificates (`lean_certs_held_500`), `bzip2 -9` / `lzma -9` are expected to beat `MARC` v1 (whose regex atom miner and JSONL columnar splitter are specialized to mathematical JSONL); every per-file loss is reported without post-hoc configuration switching.
