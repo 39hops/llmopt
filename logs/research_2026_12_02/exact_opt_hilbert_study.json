@@ -1,0 +1,49 @@
+{
+  "experiment": "EXACT-OPT-HILBERT-0",
+  "elapsed_sec": 0.134,
+  "axiom_rational_bridge_verified": true,
+  "systems": {
+    "hilbert_n4": {
+      "n": 4,
+      "approx_cond_HTH": 240700000.0,
+      "fp32_bit_identical_deterministic": true,
+      "fp32_spd_preserved_in_HTH": true,
+      "fp32_min_eig_HTH": 6.152e-09,
+      "rel_err_fp32_early_round_normal_eq": 0.807426,
+      "rel_err_fp64_normal_eq": 7.777e-09,
+      "rel_err_fp64_gd_10000_steps": 0.072721,
+      "rel_err_fp64_cg_2n_steps": 0.0,
+      "rel_err_exact_rational": 0.0,
+      "rel_err_exact_rational_then_terminal_fp32": 0.0,
+      "max_intermediate_rational_bits": 28
+    },
+    "hilbert_n6": {
+      "n": 6,
+      "approx_cond_HTH": 223500000000000.0,
+      "fp32_bit_identical_deterministic": true,
+      "fp32_spd_preserved_in_HTH": true,
+      "fp32_min_eig_HTH": -2.012e-09,
+      "rel_err_fp32_early_round_normal_eq": 8.533619,
+      "rel_err_fp64_normal_eq": 0.002437,
+      "rel_err_fp64_gd_10000_steps": 0.052769,
+      "rel_err_fp64_cg_2n_steps": 0.000383,
+      "rel_err_exact_rational": 0.0,
+      "rel_err_exact_rational_then_terminal_fp32": 0.0,
+      "max_intermediate_rational_bits": 57
+    },
+    "hilbert_n8": {
+      "n": 8,
+      "approx_cond_HTH": 2.328e+20,
+      "fp32_bit_identical_deterministic": true,
+      "fp32_spd_preserved_in_HTH": false,
+      "fp32_min_eig_HTH": -3.318e-08,
+      "rel_err_fp32_early_round_normal_eq": 0.038781,
+      "rel_err_fp64_normal_eq": 0.000156,
+      "rel_err_fp64_gd_10000_steps": 0.04096,
+      "rel_err_fp64_cg_2n_steps": 0.001244,
+      "rel_err_exact_rational": 0.0,
+      "rel_err_exact_rational_then_terminal_fp32": 0.0,
+      "max_intermediate_rational_bits": 88
+    }
+  }
+}

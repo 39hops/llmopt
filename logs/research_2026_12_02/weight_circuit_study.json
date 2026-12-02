@@ -1,0 +1,393 @@
+{
+  "experiment": "WEIGHT-CIRCUIT-1",
+  "elapsed_sec": 75.75,
+  "n_seeds": 3,
+  "norm_targets": [
+    6.0,
+    4.0,
+    6.0,
+    2.0,
+    3.0
+  ],
+  "chance_accuracy": 0.25,
+  "three_seed_means": {
+    "unconstrained_U": {
+      "ScalarNorms6": {
+        "acc_intact": 0.8139,
+        "acc_gauge_G": 0.8139,
+        "acc_row_destroyed_R": 0.8139,
+        "intact_vs_R_pred_agreement": 1.0
+      },
+      "ScalarNormSpec14": {
+        "acc_intact": 0.9083,
+        "acc_gauge_G": 0.9083,
+        "acc_row_destroyed_R": 0.9083,
+        "intact_vs_R_pred_agreement": 1.0
+      },
+      "GaugePolyPaths17": {
+        "acc_intact": 0.8972,
+        "acc_gauge_G": 0.8972,
+        "acc_row_destroyed_R": 0.35,
+        "intact_vs_R_pred_agreement": 0.3694
+      },
+      "GaugeCircuitProbe22": {
+        "acc_intact": 0.9528,
+        "acc_gauge_G": 0.9528,
+        "acc_row_destroyed_R": 0.4111,
+        "intact_vs_R_pred_agreement": 0.4083
+      },
+      "WeightReaderAug": {
+        "acc_intact": 0.5333,
+        "acc_gauge_G": 0.5333,
+        "acc_row_destroyed_R": 0.5333,
+        "intact_vs_R_pred_agreement": 1.0
+      },
+      "CanonicalWeightReader": {
+        "acc_intact": 0.4306,
+        "acc_gauge_G": 0.4472,
+        "acc_row_destroyed_R": 0.4278,
+        "intact_vs_R_pred_agreement": 0.5972
+      }
+    },
+    "norm_matched_N": {
+      "ScalarNorms6": {
+        "acc_intact": 0.25,
+        "acc_gauge_G": 0.25,
+        "acc_row_destroyed_R": 0.25,
+        "intact_vs_R_pred_agreement": 1.0
+      },
+      "ScalarNormSpec14": {
+        "acc_intact": 0.2861,
+        "acc_gauge_G": 0.2861,
+        "acc_row_destroyed_R": 0.2861,
+        "intact_vs_R_pred_agreement": 1.0
+      },
+      "GaugePolyPaths17": {
+        "acc_intact": 0.4056,
+        "acc_gauge_G": 0.4056,
+        "acc_row_destroyed_R": 0.2528,
+        "intact_vs_R_pred_agreement": 0.2306
+      },
+      "GaugeCircuitProbe22": {
+        "acc_intact": 0.6972,
+        "acc_gauge_G": 0.6972,
+        "acc_row_destroyed_R": 0.2361,
+        "intact_vs_R_pred_agreement": 0.2222
+      },
+      "WeightReaderAug": {
+        "acc_intact": 0.2861,
+        "acc_gauge_G": 0.2361,
+        "acc_row_destroyed_R": 0.2861,
+        "intact_vs_R_pred_agreement": 1.0
+      },
+      "CanonicalWeightReader": {
+        "acc_intact": 0.2417,
+        "acc_gauge_G": 0.1917,
+        "acc_row_destroyed_R": 0.2028,
+        "intact_vs_R_pred_agreement": 0.3778
+      }
+    }
+  },
+  "per_seed": {
+    "seed_0": {
+      "unconstrained_U": {
+        "mean_fit_mse": 0.001237,
+        "max_fit_mse": 0.007593,
+        "max_norm_deviation": 0.0,
+        "max_gauge_function_diff": 4.768e-07,
+        "median_row_destroyed_mse_jump_x": 7686.9,
+        "probes": {
+          "ScalarNorms6": {
+            "acc_intact": 0.8333,
+            "acc_gauge_G": 0.8333,
+            "acc_row_destroyed_R": 0.8333,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 9.537e-07
+          },
+          "ScalarNormSpec14": {
+            "acc_intact": 0.9583,
+            "acc_gauge_G": 0.9583,
+            "acc_row_destroyed_R": 0.9583,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 1.431e-06
+          },
+          "GaugePolyPaths17": {
+            "acc_intact": 0.9167,
+            "acc_gauge_G": 0.9167,
+            "acc_row_destroyed_R": 0.3583,
+            "intact_vs_R_pred_agreement": 0.4,
+            "max_gauge_feature_diff": 0.0
+          },
+          "GaugeCircuitProbe22": {
+            "acc_intact": 0.975,
+            "acc_gauge_G": 0.975,
+            "acc_row_destroyed_R": 0.45,
+            "intact_vs_R_pred_agreement": 0.4667,
+            "max_gauge_feature_diff": 0.0
+          },
+          "WeightReaderAug": {
+            "acc_intact": 0.5583,
+            "acc_gauge_G": 0.5667,
+            "acc_row_destroyed_R": 0.5583,
+            "intact_vs_R_pred_agreement": 1.0
+          },
+          "CanonicalWeightReader": {
+            "acc_intact": 0.4,
+            "acc_gauge_G": 0.475,
+            "acc_row_destroyed_R": 0.425,
+            "intact_vs_R_pred_agreement": 0.4917
+          }
+        }
+      },
+      "norm_matched_N": {
+        "mean_fit_mse": 0.000842,
+        "max_fit_mse": 0.007553,
+        "max_norm_deviation": 9.537e-07,
+        "max_gauge_function_diff": 9.537e-07,
+        "median_row_destroyed_mse_jump_x": 27795.6,
+        "probes": {
+          "ScalarNorms6": {
+            "acc_intact": 0.25,
+            "acc_gauge_G": 0.25,
+            "acc_row_destroyed_R": 0.25,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 9.537e-07
+          },
+          "ScalarNormSpec14": {
+            "acc_intact": 0.2333,
+            "acc_gauge_G": 0.2333,
+            "acc_row_destroyed_R": 0.2333,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 1.192e-06
+          },
+          "GaugePolyPaths17": {
+            "acc_intact": 0.4,
+            "acc_gauge_G": 0.4,
+            "acc_row_destroyed_R": 0.275,
+            "intact_vs_R_pred_agreement": 0.2167,
+            "max_gauge_feature_diff": 0.0
+          },
+          "GaugeCircuitProbe22": {
+            "acc_intact": 0.725,
+            "acc_gauge_G": 0.725,
+            "acc_row_destroyed_R": 0.25,
+            "intact_vs_R_pred_agreement": 0.2583,
+            "max_gauge_feature_diff": 0.0
+          },
+          "WeightReaderAug": {
+            "acc_intact": 0.3167,
+            "acc_gauge_G": 0.2417,
+            "acc_row_destroyed_R": 0.3167,
+            "intact_vs_R_pred_agreement": 1.0
+          },
+          "CanonicalWeightReader": {
+            "acc_intact": 0.275,
+            "acc_gauge_G": 0.2583,
+            "acc_row_destroyed_R": 0.2167,
+            "intact_vs_R_pred_agreement": 0.4
+          }
+        }
+      }
+    },
+    "seed_1": {
+      "unconstrained_U": {
+        "mean_fit_mse": 0.001047,
+        "max_fit_mse": 0.006731,
+        "max_norm_deviation": 0.0,
+        "max_gauge_function_diff": 5.96e-07,
+        "median_row_destroyed_mse_jump_x": 9466.5,
+        "probes": {
+          "ScalarNorms6": {
+            "acc_intact": 0.8,
+            "acc_gauge_G": 0.8,
+            "acc_row_destroyed_R": 0.8,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 9.537e-07
+          },
+          "ScalarNormSpec14": {
+            "acc_intact": 0.8667,
+            "acc_gauge_G": 0.8667,
+            "acc_row_destroyed_R": 0.8667,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 1.431e-06
+          },
+          "GaugePolyPaths17": {
+            "acc_intact": 0.8667,
+            "acc_gauge_G": 0.8667,
+            "acc_row_destroyed_R": 0.35,
+            "intact_vs_R_pred_agreement": 0.35,
+            "max_gauge_feature_diff": 0.0
+          },
+          "GaugeCircuitProbe22": {
+            "acc_intact": 0.925,
+            "acc_gauge_G": 0.925,
+            "acc_row_destroyed_R": 0.3917,
+            "intact_vs_R_pred_agreement": 0.375,
+            "max_gauge_feature_diff": 0.0
+          },
+          "WeightReaderAug": {
+            "acc_intact": 0.4833,
+            "acc_gauge_G": 0.4583,
+            "acc_row_destroyed_R": 0.4833,
+            "intact_vs_R_pred_agreement": 1.0
+          },
+          "CanonicalWeightReader": {
+            "acc_intact": 0.325,
+            "acc_gauge_G": 0.35,
+            "acc_row_destroyed_R": 0.3333,
+            "intact_vs_R_pred_agreement": 0.5833
+          }
+        }
+      },
+      "norm_matched_N": {
+        "mean_fit_mse": 0.00071,
+        "max_fit_mse": 0.005082,
+        "max_norm_deviation": 9.537e-07,
+        "max_gauge_function_diff": 8.345e-07,
+        "median_row_destroyed_mse_jump_x": 23965.6,
+        "probes": {
+          "ScalarNorms6": {
+            "acc_intact": 0.25,
+            "acc_gauge_G": 0.25,
+            "acc_row_destroyed_R": 0.25,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 9.537e-07
+          },
+          "ScalarNormSpec14": {
+            "acc_intact": 0.3,
+            "acc_gauge_G": 0.3,
+            "acc_row_destroyed_R": 0.3,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 1.431e-06
+          },
+          "GaugePolyPaths17": {
+            "acc_intact": 0.4167,
+            "acc_gauge_G": 0.4167,
+            "acc_row_destroyed_R": 0.2167,
+            "intact_vs_R_pred_agreement": 0.1917,
+            "max_gauge_feature_diff": 0.0
+          },
+          "GaugeCircuitProbe22": {
+            "acc_intact": 0.7417,
+            "acc_gauge_G": 0.7417,
+            "acc_row_destroyed_R": 0.2167,
+            "intact_vs_R_pred_agreement": 0.1917,
+            "max_gauge_feature_diff": 0.0
+          },
+          "WeightReaderAug": {
+            "acc_intact": 0.2667,
+            "acc_gauge_G": 0.1917,
+            "acc_row_destroyed_R": 0.2667,
+            "intact_vs_R_pred_agreement": 1.0
+          },
+          "CanonicalWeightReader": {
+            "acc_intact": 0.225,
+            "acc_gauge_G": 0.175,
+            "acc_row_destroyed_R": 0.2167,
+            "intact_vs_R_pred_agreement": 0.3667
+          }
+        }
+      }
+    },
+    "seed_2": {
+      "unconstrained_U": {
+        "mean_fit_mse": 0.000802,
+        "max_fit_mse": 0.006517,
+        "max_norm_deviation": 0.0,
+        "max_gauge_function_diff": 4.768e-07,
+        "median_row_destroyed_mse_jump_x": 10467.5,
+        "probes": {
+          "ScalarNorms6": {
+            "acc_intact": 0.8083,
+            "acc_gauge_G": 0.8083,
+            "acc_row_destroyed_R": 0.8083,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 9.537e-07
+          },
+          "ScalarNormSpec14": {
+            "acc_intact": 0.9,
+            "acc_gauge_G": 0.9,
+            "acc_row_destroyed_R": 0.9,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 1.431e-06
+          },
+          "GaugePolyPaths17": {
+            "acc_intact": 0.9083,
+            "acc_gauge_G": 0.9083,
+            "acc_row_destroyed_R": 0.3417,
+            "intact_vs_R_pred_agreement": 0.3583,
+            "max_gauge_feature_diff": 0.0
+          },
+          "GaugeCircuitProbe22": {
+            "acc_intact": 0.9583,
+            "acc_gauge_G": 0.9583,
+            "acc_row_destroyed_R": 0.3917,
+            "intact_vs_R_pred_agreement": 0.3833,
+            "max_gauge_feature_diff": 0.0
+          },
+          "WeightReaderAug": {
+            "acc_intact": 0.5583,
+            "acc_gauge_G": 0.575,
+            "acc_row_destroyed_R": 0.5583,
+            "intact_vs_R_pred_agreement": 1.0
+          },
+          "CanonicalWeightReader": {
+            "acc_intact": 0.5667,
+            "acc_gauge_G": 0.5167,
+            "acc_row_destroyed_R": 0.525,
+            "intact_vs_R_pred_agreement": 0.7167
+          }
+        }
+      },
+      "norm_matched_N": {
+        "mean_fit_mse": 0.000806,
+        "max_fit_mse": 0.007805,
+        "max_norm_deviation": 1.431e-06,
+        "max_gauge_function_diff": 8.345e-07,
+        "median_row_destroyed_mse_jump_x": 28627.8,
+        "probes": {
+          "ScalarNorms6": {
+            "acc_intact": 0.25,
+            "acc_gauge_G": 0.25,
+            "acc_row_destroyed_R": 0.25,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 9.537e-07
+          },
+          "ScalarNormSpec14": {
+            "acc_intact": 0.325,
+            "acc_gauge_G": 0.325,
+            "acc_row_destroyed_R": 0.325,
+            "intact_vs_R_pred_agreement": 1.0,
+            "max_gauge_feature_diff": 1.669e-06
+          },
+          "GaugePolyPaths17": {
+            "acc_intact": 0.4,
+            "acc_gauge_G": 0.4,
+            "acc_row_destroyed_R": 0.2667,
+            "intact_vs_R_pred_agreement": 0.2833,
+            "max_gauge_feature_diff": 0.0
+          },
+          "GaugeCircuitProbe22": {
+            "acc_intact": 0.625,
+            "acc_gauge_G": 0.625,
+            "acc_row_destroyed_R": 0.2417,
+            "intact_vs_R_pred_agreement": 0.2167,
+            "max_gauge_feature_diff": 0.0
+          },
+          "WeightReaderAug": {
+            "acc_intact": 0.275,
+            "acc_gauge_G": 0.275,
+            "acc_row_destroyed_R": 0.275,
+            "intact_vs_R_pred_agreement": 1.0
+          },
+          "CanonicalWeightReader": {
+            "acc_intact": 0.225,
+            "acc_gauge_G": 0.1417,
+            "acc_row_destroyed_R": 0.175,
+            "intact_vs_R_pred_agreement": 0.3667
+          }
+        }
+      }
+    }
+  }
+}

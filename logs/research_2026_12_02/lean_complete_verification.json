@@ -1,0 +1,55 @@
+{
+  "corpus": "scratch/lean_real_corpus/parity_certs_v2.jsonl",
+  "lean_version": "leanprover/lean4:v4.33.0-rc2",
+  "elapsed_sec": 117.68,
+  "total_rows": 21914,
+  "eligible_rows": 21914,
+  "ineligible_rows": 0,
+  "reflexive_rfl_rows": 18475,
+  "non_reflexive_rows": 3439,
+  "tactic_breakdown": {
+    "rfl": 18475,
+    "ring": 681,
+    "ring_nf": 760,
+    "div_clear_simp_ring_nf": 1998
+  },
+  "proposition_header_preserved_checks": 5,
+  "previous_kernel_accepted": 21809,
+  "previous_kernel_failed": 105,
+  "kernel_accepted": 21910,
+  "kernel_failed": 4,
+  "former_5_newly_non_reflexive_failures_now_accepted": {
+    "m21785": true,
+    "m27251": true,
+    "m27822": true,
+    "m38129": true,
+    "m54973": true
+  },
+  "remaining_failures_count": 4,
+  "remaining_failures": {
+    "e25994": {
+      "lhs": "9*log(x)/tan(3*x) + 9*log(2)/tan(3*x) + 3*log(sin(3*x))/x",
+      "rhs": "9*log(x)/tan(3*x) + 9*log(2)*cos(3*x)/sin(3*x) + 3*log(sin(3*x))/x",
+      "lean": "example (a1 a2 a3 x : \u211d) (fn_log : \u211d \u2192 \u211d) (h1 : a1 \u2260 0) (h2 : x \u2260 0) (h3 : a2 \u2260 0) : 9*fn_log (x)/a1 + 9*fn_log (2)/a1 + 3*fn_log (a2)/x = 9*fn_log (x)/a1 + 9*fn_log (2)*a3/a2 + 3*fn_log (a2)/x := by (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf",
+      "error": "unsolved goals"
+    },
+    "e6026": {
+      "lhs": "2/tan(x) - 3*sin(log(-x))/x",
+      "rhs": "2*cos(x)/sin(x) - 3*sin(log(-x))/x",
+      "lean": "example (a1 a2 a3 x : \u211d) (fn_sin : \u211d \u2192 \u211d) (h1 : a1 \u2260 0) (h2 : x \u2260 0) (h3 : fn_sin (x) \u2260 0) : 2/a1 - 3*fn_sin (a2)/x = 2*a3/(fn_sin (x)) - 3*fn_sin (a2)/x := by (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf",
+      "error": "unsolved goals"
+    },
+    "e70190": {
+      "lhs": "-4*log(x)*tan(x) - 8*log(2)*tan(x) + 4*log(cos(x))/x",
+      "rhs": "-4*log(x)*tan(x) - 8*log(2)*sin(x)/cos(x) + 4*log(cos(x))/x",
+      "lean": "example (a1 a2 a3 x : \u211d) (fn_log : \u211d \u2192 \u211d) (h1 : x \u2260 0) (h2 : a2 \u2260 0) : (-4)*fn_log (x)*a1 - 8*fn_log (2)*a1 + 4*fn_log (a2)/x = (-4)*fn_log (x)*a1 - 8*fn_log (2)*a3/a2 + 4*fn_log (a2)/x := by (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf",
+      "error": "unsolved goals"
+    },
+    "m6029": {
+      "lhs": "2*sin(x)**-1*cos(x) + 3*(-x)**-1*sin(log(-x))",
+      "rhs": "2/tan(x) - 3*sin(log(-x))/x",
+      "lean": "example (a1 a2 a3 x : \u211d) (fn_sin : \u211d \u2192 \u211d) (h1 : fn_sin (x) \u2260 0) (h2 : -x \u2260 0) (h3 : a3 \u2260 0) (h4 : x \u2260 0) : 2*1/(fn_sin (x))*a1 + 3*1/(-x)*fn_sin (a2) = 2/a3 - 3*fn_sin (a2)/x := by (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf",
+      "error": "unsolved goals"
+    }
+  }
+}
