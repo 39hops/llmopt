@@ -86993,3 +86993,61 @@ SUMMARY OF INDEPENDENT AUDIT FINDINGS (zero headline null/refutation flips; conc
      - *105 Lean Kernel Failures (`21,809 / 21,914 = 99.52%` accepted):* **`0 / 105` false mathematical statements**; **`101 / 105` (`96.2%`) true algebraic identities over $\mathbb{R}$** hitting `ring_nf` + `field_simp` tactic limitations (`18` monomial `(c*x^k)⁻¹` lacking backward `mul_ne_zero_iff`; `14` split inverse products `A⁻¹*B⁻¹ = (A*B)⁻¹` including all 5 newly non-reflexive rows `m21785, m27251, m27822, m38129, m54973`; `52` multi-denominator / entailed-factor polynomial GCD cases; `17` `FieldSimp` `qNF.gcd` refactor / `AtomM` order flips); and **`4 / 105` (`3.8%`) unsupported trigonometric semantics** (`e6026, m6029, e25994, e70190`: `tan(u) = sin(u)/cos(u)`). Kernel-verified proof fixture `scratch/leancheck/ResidueTacticProof.lean` closes all 5 newly non-reflexive failures + `(a1)`/`(a3)` representatives in Lean `v4.33.0-rc2` with zero `sorry`.
 
 
+## PRE-REG WEIGHT-CIRCUIT-1: separating superficial weight-norm footprints from hyperoctahedral-gauge-invariant cross-layer circuitry on sphere-projected norm-matched mathematical MLPs (2026-12-02, Mac)
+
+MOTIVATION & HYPOTHESIS. Our independent audit (`AMENDMENT AUDIT-HISTORICAL-FAMILIES-2026-12-02`)
+proved that `WeightReader` (`llmopt/weightspace/reader.py`) is algebraically
+invariant to function-destroying independent row permutations $R(p_1, p_2)$
+(`max Δlogit = 3.34e-6`) and succeeded on `WEIGHT-READER-0` via raw weight-scale
+footprints, while `canonicalize` (`subjects.py:134`) breaks under `tanh`'s exact
+$\mathbb{Z}_2^{16} \times \mathbb{Z}_2^{16}$ sign-flip gauge symmetry. We test whether
+removing all layerwise Frobenius-norm cues via exact sphere projection separates
+wiring-blind readers from hyperoctahedral-gauge-invariant cross-layer path contractions.
+
+DESIGN (n=3 paired seeds `{0, 1, 2}`, Mac CPU):
+  - 4 mathematical target families on $[-2, 2]$ (`sin`, `cos2`, shifted Legendre `P2`,
+    shifted Legendre `P3`; `240` train / `120` held-out test `1-16-16-1` `tanh` MLPs per
+    seed, `exclude=`-guarded coefficients, oracle fit `MSE < 0.008`).
+  - Two paired subject regimes on identical target functions:
+    * Regime `U` (unconstrained Adam),
+    * Regime `N` (sphere-projected exact norm-matched: `||W1||_F=3.0, ||b1||_2=1.5,
+      ||W2||_F=4.0, ||b2||_2=1.0, ||W3||_F=2.5, b3=0` enforced identically on all MLPs).
+  - Four weight-space readers evaluated on (i) intact test MLPs, (ii) exact
+    hyperoctahedral gauge twins $G \in (\mathbb{Z}_2^{16} \rtimes S_{16})^2$ (`max |Δf| < 1e-6`),
+    and (iii) wiring-destroying independent row permutations $R(p_1, p_2)$:
+    1. `ScalarNorms6` (6 layer Frobenius/L2 norms only — negative control on Regime `N`),
+    2. `ScalarNormSpec14` (6 norms + 8 within-layer spectral/moment scalars),
+    3. `WeightReaderAug` (`llmopt/weightspace/reader.py`, permutation-augmented),
+    4. `CanonicalWeightReader` (`canonicalize` + `WeightReader`),
+    5. `GaugeCircuitProbe` (exact $(\mathbb{Z}_2^{16} \rtimes S_{16})^2$-invariant cross-layer
+       contraction invariants coupling $W_1, b_1 \leftrightarrow W_2, b_2 \leftrightarrow W_3$
+       purely in weight space without grid evaluation).
+
+REGISTERED BARS:
+  - Bar 1 (EXACT NORM MATCHING & FIT): 100% of Regime `N` MLPs satisfy `fit_mse < 0.008`
+    and `max | ||T||_2 - target | < 1e-5`, collapsing `ScalarNorms6` to chance (`<= 0.30`
+    mean test accuracy, chance `0.250`).
+  - Bar 2 (GAUGE INVARIANCE VS CANONICALIZATION BREAKDOWN): `GaugeCircuitProbe` achieves
+    `>= 0.85` mean test accuracy on Regime `N` intact MLPs AND zero accuracy drop (`|Δ| <= 0.005`)
+    under full hyperoctahedral gauge $G \in (\mathbb{Z}_2^{16} \rtimes S_{16})^2$, whereas
+    `CanonicalWeightReader` drops by `>= 0.25` under random sign-flip gauge $G$.
+  - Bar 3 (GENUINE WIRING SENSITIVITY): Under function-destroying independent row
+    permutations $R(p_1, p_2)$, `WeightReaderAug` outputs identical predictions
+    (`agreement = 1.000` between intact and wiring-destroyed MLPs!), whereas
+    `GaugeCircuitProbe` drops sharply toward chance (`<= 0.40`), proving its accuracy
+    depends on genuine cross-layer functional connectivity.
+
+
+## PRE-REG EXACT-OPT-HILBERT-0: separating determinism, rounding placement, rational bit-growth, and iterative conditioning barriers on analytically solvable Hilbert least-squares systems (2026-12-02, Mac)
+
+DESIGN & BARS. Compare fixed-order `fp32`, `fp64`, iterative `fp64` Gradient Descent
+(`10,000` steps) and Conjugate Gradient, and exact rational normal-equation elimination
+(cross-checked between `axiom` C++ `ax::rational` and Python `Fraction`) on polynomial
+design / Hilbert systems $n \in \{4, 6, 8\}$ with exact known solution $x^\star = \mathbf{1}_n$:
+  - Bar 1: Demonstrate bit-identical determinism with `O(1)` mathematical error (`fp32`
+    normal equations fail on $n \ge 6$; `fp64` fails on $n = 8$ where $\kappa(H_8^\top H_8) > 10^{20}$),
+    while exact rational elimination + single terminal `fp32` rounding achieves machine-epsilon
+    (`<= 1e-7`) relative error at all $n \in \{4, 6, 8\}$.
+  - Bar 2: Measure exact rational numerator/denominator bit-length growth across elimination
+    steps and iterative GD $\kappa^2$-stagnation vs CG finite-step roundoff floor.
+
