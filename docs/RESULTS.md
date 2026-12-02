@@ -87051,3 +87051,13 @@ design / Hilbert systems $n \in \{4, 6, 8\}$ with exact known solution $x^\star 
   - Bar 2: Measure exact rational numerator/denominator bit-length growth across elimination
     steps and iterative GD $\kappa^2$-stagnation vs CG finite-step roundoff floor.
 
+## AMENDMENT WEIGHT-CIRCUIT-1-RADII (amends PRE-REG WEIGHT-CIRCUIT-1, before classifier launch): sphere-radius feasibility calibration `(6.0, 4.0, 6.0, 2.0, 3.0)` & `cos(1.3*w*pi*x/2)` after `||W1||_F=3.0, ||b1||_2=1.5` starved multi-lobe cosine inflection coverage on `[-2, 2]` (2026-12-02, Mac)
+
+NOTE. Initial subject generation under `||W1||_F=3.0, ||b1||_2=1.5` stalled in the
+`fit_mse < 0.008` rejection loop on `cos(2*w*pi*x/2)` (zero classifiers trained or
+evaluated): per-unit slope `|w_1| ~ 3/4 = 0.75` and bias budget `||b_1||_2 = 1.5`
+cannot place 5–6 `tanh` inflection knots across `[-2, 2]`. Widening the shared
+exact sphere radii to `(6.0, 4.0, 6.0, 2.0, 3.0)` (`b3 = 0`) with `cos(1.3*w*pi*x/2)`
+preserves exact layerwise norm identity across all 4 families while allowing rapid
+convergence; all three registered bars (`Bars 1..3`) remain frozen unchanged.
+
