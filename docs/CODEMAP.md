@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 209, reproduce-pinned 9, results-cited 573, spec-cited 75, tool-referenced 4, UNCITED 123 (of 993; library rows that are also doc-cited: 203)
+Census: library 209, reproduce-pinned 10, results-cited 573, spec-cited 75, tool-referenced 4, UNCITED 123 (of 994; library rows that are also doc-cited: 203)
 
 ## scratch/
 
@@ -891,6 +891,7 @@ Census: library 209, reproduce-pinned 9, results-cited 573, spec-cited 75, tool-
 | bench | bench_magic.py | library | RESULTS, specs | RESULTS×3, specs×1 | 1 | — | — | — |
 | bench | bench_markov.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | bench | bench_markov_adaptive.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| bench | bench_math_archive.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | bench | bench_metal_kernels.py | results-cited | RESULTS, specs | RESULTS×1, specs×8 | — | — | 2 | — |
 | bench | bench_mlx_integration.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | bench | bench_nnue.py | results-cited | RESULTS, specs | RESULTS×1, specs×8 | — | — | 1 | — |
@@ -991,7 +992,7 @@ Census: library 209, reproduce-pinned 9, results-cited 573, spec-cited 75, tool-
 | render | render_anim.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×1, TOOLING×4 | 1 | 1 | — | — |
 | render | render_gallery.py | spec-cited | specs | specs×7 | — | — | — | — |
 | render | render_hero_neurons.py | spec-cited | specs | specs×4 | — | — | 1 | — |
-| repro | repro_moe_gt1.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| repro | repro_moe_gt1.py | reproduce-pinned | REPRODUCE, RESULTS | REPRODUCE×1, RESULTS×3 | — | — | — | — |
 | results | results_query.py | library | RESULTS, specs, TOOLING | RESULTS×2, specs×25, TOOLING×9 | — | 5 | — | — |
 | rjob | rjob.py | results-cited | RESULTS, specs, TOOLING | RESULTS×3, specs×3, TOOLING×6 | — | 3 | — | — |
 | sol | sol_enrich_results.py | library | specs | specs×3 | 1 | — | — | — |

@@ -389,3 +389,59 @@ def test_replay_verify_defaults_to_exact_symbolic_mode():
     from llmopt.search.derivation import replay_verify
     sig = inspect.signature(replay_verify)
     assert sig.parameters["exact"].default is True
+
+
+def test_qartifact_chain_rejects_duplicate_or_traversal_filenames(tmp_path):
+    import hashlib
+    from llmopt.lab import qartifact
+
+    f = tmp_path / "manifest.json"
+    f.write_text("{}")
+    sha = hashlib.sha256(b"{}").hexdigest()
+
+    dup_chain = tmp_path / "dup.txt"
+    dup_chain.write_text("".join(f"{sha}  manifest.json\n" for _ in range(qartifact.CHAIN_ROWS)))
+    with pytest.raises(SystemExit, match="duplicate chain filename"):
+        qartifact.verify_chain(str(tmp_path), str(dup_chain))
+
+    trav_chain = tmp_path / "trav.txt"
+    rows = [f"{sha}  ../manifest.json\n"] + [
+        f"{sha}  s{i}.bin\n" for i in range(qartifact.CHAIN_ROWS - 1)
+    ]
+    trav_chain.write_text("".join(rows))
+    with pytest.raises(SystemExit, match="invalid chain filename"):
+        qartifact.verify_chain(str(tmp_path), str(trav_chain))
+
+
+def test_qcodec_expected_len_and_qmetal_zero_rows_refused():
+    from llmopt.lab.qcodec import expected_len
+
+    with pytest.raises(ValueError):
+        expected_len("w4", [130])
+    with pytest.raises(ValueError):
+        expected_len("s16", [3, 100])
+
+    mx = pytest.importorskip("mlx.core")
+    _ = mx
+    from llmopt.lab.qmetal import S16Metal, W4Metal
+
+    with pytest.raises(ValueError, match="positive dimensions"):
+        S16Metal(b"\x00" * 32, (0, 128))
+    with pytest.raises(ValueError, match="positive dimensions"):
+        W4Metal(b"\x00" * 2048, (0, 128))
+
+
+def test_qbattery_json_rejects_nan_and_handles_braces_in_strings():
+    from llmopt.lab import qbattery
+
+    task = {
+        "kind": "json",
+        "schema": {"total": "number", "costliest_sku": "string"},
+        "expected": {"total": 12.5, "costliest_sku": "A}B"},
+        "tol": {"total": 0.01},
+    }
+    ok_nan, _ = qbattery.check_json(task, ['{"total": NaN, "costliest_sku": "A}B"}'])
+    assert ok_nan is False
+    ok_brace, _ = qbattery.check_json(task, ['Result: {"total": 12.5, "costliest_sku": "A}B"}'])
+    assert ok_brace is True
+

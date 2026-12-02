@@ -66,12 +66,23 @@ def verify_chain(art_dir: str, chain_path: str | None,
     if len(rows) != CHAIN_ROWS:
         raise QualifyError(f"rung0: chain has {len(rows)} rows, "
                            f"expected {CHAIN_ROWS}")
-    for sha, fname in rows:
+    seen_fnames = set()
+    for row in rows:
+        if len(row) != 2:
+            raise QualifyError(f"rung0: malformed chain row {row!r}")
+        sha, fname = row
+        if os.path.basename(fname) != fname or fname in ("", ".", ".."):
+            raise QualifyError(f"rung0: invalid chain filename {fname!r}")
+        if fname in seen_fnames:
+            raise QualifyError(f"rung0: duplicate chain filename {fname!r}")
+        seen_fnames.add(fname)
         p = os.path.join(art_dir, fname)
         got = _sha(p) if os.path.exists(p) else "ABSENT"
         if got != sha:
             raise QualifyError(f"rung0: {fname} sha {got[:12]} != "
                                f"chain {sha[:12]}")
+    if "manifest.json" not in seen_fnames:
+        raise QualifyError("rung0: chain does not cover manifest.json")
     return {"checked": len(rows), "unchained": False}
 
 

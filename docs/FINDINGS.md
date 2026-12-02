@@ -1341,9 +1341,10 @@ regime tag on every bullet is the fence.
   all 6 paired seeds — `MOE-GT-1-R5` seeds 111/222/333: 39 v 58,
   38 v 54, 38 v 48 (pooled 115/360 vs full 160/360, -15.0/120 vs +7
   bar; solver-syntax emissions 133 vs 66); `MOE-GT-1-R4` seeds
-  1234/42/7: 41 v 59, 41 v 54, 33 v 57 (pooled 115/360 vs full 170/360,
-  -18.3/120; solver-syntax emissions 128 vs 49). Combined R4+R5 across
-  all 6 seeds: 230/720 masked vs 330/720 full (-16.7/120).
+  4242/777/90210: 32 v 54, 43 v 59, 40 v 57 (pooled 115/360 vs full 170/360,
+  -18.3/120; solver-syntax emissions 137 vs 55). Combined R4+R5 across
+  all 6 seeds: 230/720 masked vs 330/720 full (-16.7/120; solver-syntax
+  emissions 270 vs 121).
   ([VERDICT MOE-GT-1-R4](RESULTS.md#L18861 "id:2026-08-04-verdict-moe-gt-1-r4-the");
   [VERDICT MOE-GT-1-R5](RESULTS.md#L18927 "id:2026-08-04-verdict-moe-gt-1-r5-confirmed");
   [AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026");
@@ -1890,7 +1891,13 @@ regime tag on every bullet is the fence.
   demand deletion costs -26 with a booked 9.56% recall confound.
   Over-inclusion stays claimed at the carriers' rank class only;
   draw-to-draw spread missed the variance-dominates bar by one
-  solve. ([VERDICT EX4-UNIF](RESULTS.md#L28597 "id:2026-08-13-verdict-ex4-unif-neither-primary-bar").)
+  solve. **ORACLE-BYPASS NOTICE (2026-11-29):** scored under the
+  unpatched SymPy `Problem.check()` oracle; clean re-scoring of the
+  single rank-matched draw `ex3_del_rand0` shows closed-form accuracy
+  gains/losses of 6 vs 7 (-1 net), with the apparent +26/+28 shift
+  driven by solver-string formatting
+  ([AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026")).
+  ([VERDICT EX4-UNIF](RESULTS.md#L28597 "id:2026-08-13-verdict-ex4-unif-neither-primary-bar").)
 
 - [SINGLE-SEED] [REGIME-SCOPED: house crystals] Data ORDER at
   birth is not free: a fixed easy-to-hard curriculum (levels
@@ -2596,7 +2603,11 @@ regime tag on every bullet is the fence.
   1001/2002/3003; +43 pooled on the virgin 4001/5002/6003, signs
   3/3 each), on the pinned 4-bit instrument with a cell-exact
   qualification. Replication route: second registered seed triple,
-  same device, same instrument.
+  same device, same instrument. **ORACLE-BYPASS NOTICE (2026-11-29):**
+  scored under the unpatched SymPy `Problem.check()` oracle; the parent
+  1001/2002/3003 named-80 deletion crest collapsed from +55 to -2 (155
+  vs 157/360) upon clean re-scoring
+  ([AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026")).
   ([VERDICT EX5-LAYERMATCH-0](RESULTS.md#L37996 "id:2026-08-21-verdict-ex5-layermatch-0-carrier-identity").)
 - [SINGLE-SEED] [moe] [mac] [mechanism] At fixed layer profile,
   NAMED carrier identity is robust while rank-window membership
@@ -2609,6 +2620,10 @@ regime tag on every bullet is the fence.
   is the mechanism unit; rank-window masks also delete ~1.8-2x the
   layer-only demand share (covariate, not matched); no directional
   family claim (median gap +13 sub-resolution, ranges interleave).
+  **ORACLE-BYPASS NOTICE (2026-11-29):** scored under the unpatched
+  SymPy oracle; clean re-scoring of `ex5_answers.jsonl` collapses fresh
+  rank-window draws to an average of 129.3/360 (-16.7 below full 146/360)
+  ([AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026")).
   ([VERDICT EX5-LAYERMATCH-0](RESULTS.md#L37996 "id:2026-08-21-verdict-ex5-layermatch-0-carrier-identity").)
 
 - [MECHANISM-CONFIRMED] [moe] [mac] [mechanism] The named-80
@@ -2659,6 +2674,9 @@ regime tag on every bullet is the fence.
   4-bit instrument, greedy, named-80 keepset, pooled n=3 seeds with
   3/3 sign consistency; TOKEN1_ONLY reads via the corrected
   prompt_tail semantics (it masks generated z1's routing).
+  **ORACLE-BYPASS NOTICE (2026-11-29):** dissects the retracted
+  `EX-FRESH` named-80 crest under the unpatched SymPy oracle
+  ([AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026")).
   ([VERDICT EX6-LOC-0](RESULTS.md#L39826 "id:2026-08-21-verdict-ex6-loc-0-no-single").)
 
 - **The launch step is special, not merely early**: masking the
@@ -2675,7 +2693,10 @@ regime tag on every bullet is the fence.
   4-bit instrument, greedy, named-80 keepset, pooled n=3 seeds;
   dose-validity clause satisfied at 0/360 zero-dose both arms; the
   bar-5 ordering read books TIE (|gap| < 7); WHY z1 is privileged
-  (KV/attention mediation) stays hypothesis.
+  (KV/attention mediation) stays hypothesis. **ORACLE-BYPASS NOTICE
+  (2026-11-29):** dissects the retracted `EX-FRESH` named-80 crest
+  under the unpatched SymPy oracle
+  ([AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026")).
   ([VERDICT EX6-TEMPORAL-0](RESULTS.md#L40150 "id:2026-08-21-verdict-ex6-temporal-0-the-launch").)
 
 - **z1's launch-step healing lives in the LAST 16 MoE layers**:
@@ -2694,7 +2715,10 @@ regime tag on every bullet is the fence.
   greedy, named-80 keepset, pooled n=3 seeds 120/seed; band arms =
   one temporal-call position x 16 layers, displacement disclosed
   not matched; DISTRIBUTED house prior refuted as registered;
-  KV/attention mediation stays hypothesis.
+  KV/attention mediation stays hypothesis. **ORACLE-BYPASS NOTICE
+  (2026-11-29):** dissects the retracted `EX-FRESH` named-80 crest
+  under the unpatched SymPy oracle
+  ([AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026")).
   ([VERDICT EX6-DEPTH-0](RESULTS.md#L40389 "id:2026-08-21-verdict-ex6-depth-0-z1-healing").)
 
 - **MATH-CYBER rung 0 is a wrapper, not a build**: the closed-loop
@@ -2730,6 +2754,9 @@ regime tag on every bullet is the fence.
   behavioral-not-bit (AMENDMENT -DESK-INERTNESS); demanded-expert
   identity unrecorded — identity census + same-block
   matched-identity intervention are the named next observables.
+  **ORACLE-BYPASS NOTICE (2026-11-29):** dissects the retracted
+  `EX-FRESH` named-80 crest under the unpatched SymPy oracle
+  ([AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026")).
   ([VERDICT EX6-DEPTH-1](RESULTS.md#L40756 "id:2026-08-22-verdict-ex6-depth-1-the-launch").)
 
 - [NULL] [REGIME-SCOPED: tested MoE recipes]
@@ -2764,7 +2791,9 @@ regime tag on every bullet is the fence.
   named keepset, n=3 seeds x 120, Mac-only; naming fence for
   expert 71 unchanged; dose scope 0.559 of the MoE write /
   0.160 of the normalized MLP input, residual-stream ratio
-  unpaid.
+  unpaid. **ORACLE-BYPASS NOTICE (2026-11-29):** dissects the
+  retracted `EX-FRESH` named-80 crest under the unpatched SymPy oracle
+  ([AMENDMENT EX-SYMPY-ORACLE-BYPASS-2026-11-29](RESULTS.md#L86624 "id:2026-11-29-amendment-ex-sympy-oracle-bypass-2026")).
   ([VERDICT EX6-B43-KNIFE-0](RESULTS.md#L41427 "id:2026-08-22-verdict-ex6-b43-knife-0-the").)
 
 - [SINGLE-SEED] [REGIME-SCOPED: calculus search]

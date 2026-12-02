@@ -32,7 +32,7 @@ deliver the file. Only **tracked** artifacts travel with the repo.
 
 | chain | README claim | verdicts | receipts | checkpoints / inputs | re-run here |
 |---|---|---|---|---|---|
-| routing crest | masked 45.3% keep beats the paired full model, +17/+9/+18 at three seeds; random and anti masks 0/120 | R5 L18927, R6 L19108 | tracked and locked (R5, R6 rows); R6 driver log tracked | keep-set local-only; 30B vehicle not cached | blocked: vehicle download (about 17 GB) exceeds free disk |
+| routing crest (RETRACTED for R4/R5; R6 narrowed) | historical unpatched run booked +17/+9/+18 at three seeds; fail-closed reproduction inverted 6/6 R4+R5 seeds (-16.7/120) while R6 controls reproduced at 0/120 on seed 1234 | R5 L18927, R6 L19108, AMENDMENTS L86702 & L86755 | tracked and locked (original + `logs/moe_gt1_repro/` receipts) | keep-set tracked; 30B vehicle on external archive | reproduced on Mac (2026-11-30 & 2026-12-01) |
 | merge_space | six independent-pair averages gate exactly zero; same-init merges land in the parent band at n=3 | MERGE-SPACE-1 L26770, -5 L27158 (values also from -3 L26947, -4 L27013) | tracked and locked since AMENDMENT L77967 (recovered from the 3080) | 33 checkpoints and 16 merge sidecars local-only (copies; originals on the 3080) | births 3080-scoped; gate side re-runnable in-family against the recovered checkpoints; not re-run |
 | loss_floor | floor 0.4364 to 0.3478 nats across d64 to d512, never near H_32 = 0.187 | FLOOR-HK-1 L27055 | tracked and locked since AMENDMENT L77881 | four checkpoints local-only | tolerance re-birth only (mps is run-level nondeterministic); not attempted |
 | effective_context | deep positions improve about one nat from k=16 to k=128 at every width; bar 2 did not fire | KEFF-PROBE-1 L27332 | tracked and locked since AMENDMENT L77881 | the four loss_floor checkpoints, local-only | yes while the checkpoints survive: deterministic CPU loss readout, minutes; not re-run this phase |
@@ -43,15 +43,22 @@ driver, window artifact and contract digest are all tracked, and all
 sixteen replayed digest-exact on this Mac on 2026-10-13. They certify
 trajectory identity, not any front-page number.
 
-## 1. Routing crest (MOE-GT-1-R5 / R6)
+## 1. Routing crest (MOE-GT-1-R5 / R6 — R4/R5 RETRACTED; R6 NARROWED)
 
-- Claim and scope: on `mlx-community/Qwen3-30B-A3B-4bit`, keeping the
-  top 45.3% math-demand experts per layer beat the paired full model on
-  the 120-item mathgen L1-3 gate at seeds 111/222/333 (+17/+9/+18,
-  pooled +14.7 against a registered +7 bar); two random 45.3% masks
-  and one anti-demand mask scored 0/120 at seed 1234. Gate claim on one
-  vehicle, one keep rule, one domain; the controls are not seed-paired
-  to the R5 arms.
+- Claim and scope: under the unpatched `Problem.check()` oracle on
+  `mlx-community/Qwen3-30B-A3B-4bit`, keeping the top 45.3% math-demand
+  experts per layer booked +17/+9/+18 at seeds 111/222/333 (+14.7 vs +7
+  bar), while two random 45.3% masks and one anti-demand mask scored
+  0/120 at seed 1234. **Update (2026-11-30, 2026-12-01):** faithful
+  re-evaluation on exact HF revision `d388dead1515f5e085ef7a0431dd8fadf0886c57`
+  under the fail-closed oracle **refuted and retracted both `MOE-GT-1-R5`
+  (115/360 vs 160/360, -15.0/120) and `MOE-GT-1-R4` (115/360 vs 170/360
+  on seeds 4242/777/90210, -18.3/120)** — masking more than doubled SymPy
+  solver-syntax emissions (270 vs 121 across the 6 seeds) — while
+  `MOE-GT-1-R6` random and anti-demand controls reproduced at 0/120 on
+  seed 1234 (not seed-paired to R4/R5; see
+  [AMENDMENT MOE-GT-1-R5-REPRO-2026-11-30](RESULTS.md#L86702 "id:2026-11-30-amendment-moe-gt-1-r5-repro")
+  and [AMENDMENT MOE-GT-1-R4-R6-REPRO-2026-12-01](RESULTS.md#L86755 "id:2026-12-01-amendment-moe-gt-1-r4-r6")).
 - Registration and verdict: PRE-REG MOE-GT-1-R5 (L18912) before VERDICT
   R5 (L18927); PRE-REG R6 (L19054) before VERDICT R6 (L19108). Prose
   adjudication (predates `docs/preregs/`).

@@ -640,6 +640,8 @@ def _check_shape(codec: str, shape, buf_len: int, version: int = None):
     if len(shape) != 2:
         raise ValueError(f"{codec} expects a 2-d shape, got {shape}")
     R, C = int(shape[0]), int(shape[1])
+    if R <= 0 or C <= 0:
+        raise ValueError(f"{codec} expects positive dimensions, got {shape}")
     if C % BLOCK or (codec == "w4" and C % 16) or (codec == "s16" and C % 8):
         raise ValueError(f"{codec} row width {C} must be a multiple of 128")
     if version == 2 and codec == "w4" and C % 256:

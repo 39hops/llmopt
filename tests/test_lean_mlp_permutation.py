@@ -24,8 +24,8 @@ def test_mlp_permutation_lean_has_no_sorry_axiom_or_opaque():
 
 
 @pytest.mark.skipif(not LAKE.exists() or shutil.which("git") is None
-                    or not (LEAN_DIR / ".lake" / "packages" / "mathlib" / ".lake" / "build").exists(),
-                    reason="Lean toolchain or Mathlib build cache absent")
+                    or not (LEAN_DIR / ".lake" / "packages" / "mathlib" / ".lake" / "build" / "lib" / "lean" / "Mathlib.olean").exists(),
+                    reason="Lean toolchain or full Mathlib.olean build cache absent")
 def test_mlp_permutation_lean_compiles_on_standard_axioms(tmp_path):
     probe = tmp_path / "Probe.lean"
     names = ("swiglu_perm_invariant", "gatedMlp_perm_invariant", "gatedMlp_perm_invariant_fun")

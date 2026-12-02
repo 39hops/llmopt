@@ -191,6 +191,20 @@
    "source": "results",
    "tracked": true
   },
+  "logs/audit_2026_12_02/math_corpus_archive_results.json": {
+   "bytes": 22854,
+   "exists": true,
+   "sha256": "8fee5dfd86ef32f4da97503400084112c641c19cb2184fc095d784ad97b3e841",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/audit_2026_12_02/math_failure_modes_and_gt7_rescore.json": {
+   "bytes": 10073,
+   "exists": true,
+   "sha256": "f2e97ab5a958f099ea624cb5dc770f3f0545dc1d4821033d3790b8d1c5b3f4a6",
+   "source": "results",
+   "tracked": true
+  },
   "logs/backsched_gate/gates.jsonl": {
    "bytes": 3266,
    "exists": true,
@@ -569,6 +583,14 @@
    "sha256": "8ff8d18a7aa14a2b7cdfa8cebeb404129b1553b4e762534bd313646f3f60b9d3",
    "source": "results",
    "tracked": true
+  },
+  "logs/ex3/fresh_answers.jsonl": {
+   "bytes": 118184,
+   "exists": true,
+   "local_only": true,
+   "sha256": "a3d4c0d73a8f4574d6b9dc665a6beb5c869b24d25913de09d827811a2453023e",
+   "source": "results",
+   "tracked": false
   },
   "logs/ex4/ex4.jsonl": {
    "bytes": 9710,
@@ -1426,6 +1448,14 @@
    "sha256": "86a5b80edd88b42f57db9127e7a60e86f9345f873b65cd481097a68ac16804eb",
    "source": "results",
    "tracked": true
+  },
+  "logs/gt7/gt7_answers.jsonl": {
+   "bytes": 153254,
+   "exists": true,
+   "local_only": true,
+   "sha256": "ff7c089be0237adf12a32455a6ee0d4325139cea29fd67203d6760a2b7032587",
+   "source": "results",
+   "tracked": false
   },
   "logs/housekeeping/smoke_prune_inventory_2026-09-11.json": {
    "bytes": 25008,
@@ -3952,18 +3982,16 @@
   "logs/moe_gt1_repro/moe_gt1_r4_repro_answers.jsonl": {
    "bytes": 292310,
    "exists": true,
-   "local_only": true,
    "sha256": "495e2749c7b45abf20e402e9724be5ed5810e88180dd872f2030b48ca127f7ff",
    "source": "results",
-   "tracked": false
+   "tracked": true
   },
   "logs/moe_gt1_repro/moe_gt1_r4_repro_summary.json": {
    "bytes": 7499,
    "exists": true,
-   "local_only": true,
    "sha256": "fd82b16ce96863aae19abb5aea8c28007fcc0787290a70be6b1ed0b6fd248c64",
    "source": "results",
-   "tracked": false
+   "tracked": true
   },
   "logs/moe_gt1_repro/moe_gt1_r5_causal_accounting.json": {
    "bytes": 1955,
@@ -3989,18 +4017,16 @@
   "logs/moe_gt1_repro/moe_gt1_r6_repro_answers.jsonl": {
    "bytes": 230029,
    "exists": true,
-   "local_only": true,
    "sha256": "bf14b8a3c780668848c4de2e2a2f6be1e7519a6463917278cffff1ebb3b6d15e",
    "source": "results",
-   "tracked": false
+   "tracked": true
   },
   "logs/moe_gt1_repro/moe_gt1_r6_repro_summary.json": {
    "bytes": 4338,
    "exists": true,
-   "local_only": true,
    "sha256": "7fdde3a3130461c04a8d8256d3f684a4b95c6683caecdc0a3e60055ba1c4e824",
    "source": "results",
-   "tracked": false
+   "tracked": true
   },
   "logs/mult0/rev_b32.jsonl": {
    "bytes": 5680,

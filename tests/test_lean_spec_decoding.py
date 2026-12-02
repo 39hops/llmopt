@@ -19,8 +19,8 @@ def test_spec_decoding_lean_has_no_sorry_outside_the_header():
 
 
 @pytest.mark.skipif(not LAKE.exists() or shutil.which("git") is None
-                    or not (LEAN_DIR / ".lake" / "packages" / "mathlib" / ".lake" / "build").exists(),
-                    reason="Lean toolchain or Mathlib build cache absent")
+                    or not (LEAN_DIR / ".lake" / "packages" / "mathlib" / ".lake" / "build" / "lib" / "lean" / "Mathlib.olean").exists(),
+                    reason="Lean toolchain or full Mathlib.olean build cache absent")
 def test_spec_decoding_lean_compiles():
     r = subprocess.run([str(LAKE), "env", "lean", str(FILE)], cwd=LEAN_DIR,
                        capture_output=True, text=True, timeout=600)

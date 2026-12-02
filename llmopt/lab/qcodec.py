@@ -30,18 +30,21 @@ BLOCK = 128
 
 
 def expected_len(codec: str, shape) -> int:
-    n = 1
-    for d in shape:
-        n *= d
-    if codec == "w4":
-        return n // BLOCK + 2048 + n // 4
-    if codec == "s16":
-        return n // BLOCK + 32 + n // 2
-    if codec == "raw":
-        return n * 2
     if codec == "excluded":
         return 0
-    raise ValueError(f"unknown codec {codec!r}")
+    if codec not in ("w4", "s16", "raw"):
+        raise ValueError(f"unknown codec {codec!r}")
+    n = 1
+    for d in shape:
+        if int(d) < 0:
+            raise ValueError(f"negative dimension in shape {shape}")
+        n *= int(d)
+    if codec in ("w4", "s16"):
+        _shape_contract(codec, shape)
+        if codec == "w4":
+            return n // BLOCK + 2048 + n // 4
+        return n // BLOCK + 32 + n // 2
+    return n * 2
 
 
 def dec_raw(buf: bytes, shape, dtype: str) -> np.ndarray:

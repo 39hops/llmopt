@@ -42,6 +42,7 @@ import math
 import os
 import random
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -208,19 +209,15 @@ def _last_int(text: str) -> Optional[int]:
 
 
 def _first_json(text: str):
+    dec = json.JSONDecoder()
     start = text.find("{")
     while start != -1:
-        depth = 0
-        for j in range(start, len(text)):
-            if text[j] == "{":
-                depth += 1
-            elif text[j] == "}":
-                depth -= 1
-                if depth == 0:
-                    try:
-                        return json.loads(text[start:j + 1])
-                    except json.JSONDecodeError:
-                        break
+        try:
+            obj, _ = dec.raw_decode(text, start)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
         start = text.find("{", start + 1)
     return None
 
@@ -245,7 +242,8 @@ def check_json(task, replies) -> tuple[bool, str]:
         if k not in obj:
             return False, f"missing key {k}"
         v = obj[k]
-        ok = {"number": isinstance(v, (int, float)) and not isinstance(v, bool), "integer": isinstance(v, int) and not isinstance(v, bool),
+        ok = {"number": isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v)),
+              "integer": isinstance(v, int) and not isinstance(v, bool),
               "string": isinstance(v, str), "list": isinstance(v, list), "dict": isinstance(v, dict)}[ty]
         if not ok:
             return False, f"key {k} is not {ty}"
@@ -316,17 +314,20 @@ def run_code_sandboxed(code: str, tests: list, time_limit_s: int = 10) -> dict:
                f"(allow file-read* (subpath \"{d}\"))(deny process-exec)(allow process-exec (literal \"{py}\"))")
 
     try:
-        p = subprocess.run(["/usr/bin/sandbox-exec", "-p", profile, py, "-I", "-B", prog], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-                           text=True, timeout=time_limit_s + 2, cwd=d, env={})
-        rc, err = p.returncode, p.stderr[-800:]
-        timed_out = False
-    except subprocess.TimeoutExpired:
-        rc, err, timed_out = None, "wall timeout", True
-    try:
-        with open(os.path.join(d, "out.txt"), errors="replace") as f:
-            out = f.read(1 << 20)
-    except OSError:
-        out = ""
+        try:
+            p = subprocess.run(["/usr/bin/sandbox-exec", "-p", profile, py, "-I", "-B", prog], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                               text=True, timeout=time_limit_s + 2, cwd=d, env={})
+            rc, err = p.returncode, p.stderr[-800:]
+            timed_out = False
+        except subprocess.TimeoutExpired:
+            rc, err, timed_out = None, "wall timeout", True
+        try:
+            with open(os.path.join(d, "out.txt"), errors="replace") as f:
+                out = f.read(1 << 20)
+        except OSError:
+            out = ""
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
     if "QBAT-START" not in out:
         return {"status": "error", "reason": "the sandboxed interpreter did not start the harness", "returncode": rc, "stderr": err}
     ok = rc == 0 and f"ALL-TESTS-PASSED-{nonce}" in out
