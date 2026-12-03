@@ -87159,3 +87159,97 @@ MEASURED RESULTS ($G = H_n^\top H_n$, exact solution $x^\star = \mathbf{1}_n$, `
     (`spd_preserved = False`, `min_eig = -3.32e-8`); `fp64` GD stalls at `4.10%`, `fp64` CG at `0.124%`; exact rational
     elimination (`max 88 bits`, exceeding 64-bit fixed integers and requiring `bigint` / `i256`) + terminal `fp32`
     recovers $x^\star$ with **`0.0` error**.
+
+
+## PRE-REG MARB-V21-SHARED-DICT-0: shared immutable atom/subtree dictionaries, depth-1 content-addressed block refs, and `std::istream` footer-indexed random access in `MARB v2.1` (2026-12-03, Mac)
+
+OBJECTIVE & FROZEN BENCHMARK PANEL (sealed before tuning). Recover single-frame `MARC v2`
+compression efficiency inside multi-block `MARB` while preserving independent per-block
+entropy-coder state, deterministic multithreaded encoding/decoding, bounded memory, `O(1)`
+stream-backed random access without loading the full archive into RAM, and 100% backward
+compatibility with `MARC v1/v2` and `MARB v1`. We treat the `0.483 bpb` + `~80 MB/s`
+combination as an unestablished hypothesis to measure honestly, not a foregone target.
+
+FROZEN 8-CORPUS BENCHMARK PANEL:
+  1. `lean_certs_held_500_v3`: `scratch/lean_real_corpus/parity_certs_v2.jsonl[2000:2500]` (fresh blind 500-cert slice),
+  2. `parity_certs_v2_full`: `scratch/lean_real_corpus/parity_certs_v2.jsonl` (`5,547,677 B`, 21,914 rows),
+  3. `zx_farm1_multi_mb`: `data/zx_farm1.jsonl[:2499768]` (`2.50 MB` ZX trajectories),
+  4. `magic_labels_all_rf`: `data/magic_labels_all_rf.jsonl` (`1,234,121 B`, 3,689 rows of expressions + 34-float arrays),
+  5. `multi_math_stream_10mb`: `10,546,924 B` heterogeneous concatenated stream (`parity_certs_v2 + zx_farm1 + parity_certs_v2_prefix`),
+  6. `prose_docs_bundle`: `docs/THEORY.md + docs/FINDINGS.md` (technical prose control),
+  7. `numerical_morph_npz`: `data/anim/morph.npz` (`254 KB` binary numerical archive control),
+  8. `incomp_sha256_1mib`: `1,048,576 B` deterministic SHA-256 high-entropy control.
+
+REGISTERED ABLATIONS & BARS:
+  - Baselines: `gzip -9`, `bzip2 -9`, `lzma -9`, `zstd -19`, `MARC v1` (Mode 4), `MARC v2` (Mode 5), `MARB v1` (`256 KiB`, `t=1, 8`).
+  - `MARB v2.1` dictionary & block-size ablations: (a) `SharedAtomsOnly`, (b) `PrefixHeaderDict` (single-pass non-seekable streaming: immutable `atoms + shared_cells + shared_subtrees` serialized in `MARB v2` header with `dict_crc32`, zero Block-0 decode dependency), (c) `Block0Seed` (`0 B` header dict; Block 0 decoded first on cold random access, cached on warm lookups — initialization latency explicitly timed), (d) `GlobalSampledDict` (strided global dictionary + depth-1 content-addressed exact-block dedup `kBlockFlagExactRef`, zero dependency chains), and block sizes `64, 256, 512, 1024 KiB`.
+  - Bar 1 (EXACTNESS & BACKWARD COMPATIBILITY): `100%` SHA-256 + IEEE `CRC-32` exactness across all 8 corpora (`t=1` == `t=8` byte-for-bit); `MARC v1/v2` and `MARB v1` golden archives decode byte-identically.
+  - Bar 2 (COMPRESSION GAIN AT BOUNDED PARALLELISM): `MARB v2.1` (`256 KiB`) strictly reduces archive size below `MARB v1` (`447,750 B`) on `parity_certs_v2_full` by `>= 10%` (`<= 402,975 B`) while maintaining `>= 50 MB/s` 8-thread throughput and `O(1)` disk-stream random access without reading non-target blocks.
+  - Bar 3 (STREAMING & ADVERSARIAL HARDENING): Pass dedicated tests for `> 1 MiB` single-line JSONL records, non-seekable `std::istream` pipes, bounded block-index memory (`max_index_entries`), `n_rows > raw_len` schema-bomb rejection, truncated/corrupted shared dictionaries, `max_output_bytes` enforcement, and `> 4 GiB` (`4.25 GiB`) streaming `uint64_t` offset/CRC-32 integrity.
+
+
+## PRE-REG AXIOM-NATIVE-DIFFICULTY-REPRO-0: three-leg independent `axiom` verification, trajectory replay, and native search comparison against historical SymPy difficulty records (2026-12-03, Mac)
+
+DESIGN & BARS (no new estimator training campaign). Across a deterministic stratified sample
+of `360` unique `L1..L8` problems from `data/magic_labels_all_rf.jsonl` + `data/magic_labels_v7.jsonl`
+(`45` per level `L1..L8`), all `130` rows of `data/router_autopsy.jsonl`, and `200` retained
+derivation chains (`data/step_chains.jsonl` + `data/syndrome_labels.jsonl` / `policy_labels_v2.jsonl`),
+separate three operations:
+  - **Leg A (Verify Retained Derivations):** Check `200` retained solved step transitions via
+    `axiom_sym.verify_edge` / `equivalent_mod_const` and cross-verify via `fork`-timeboxed SymPy differentiation.
+  - **Leg B (Replay Retained Rule Chains):** Replay historical rule sequences through pure-native
+    `axiom_sym.replay_verify` (no SymPy `i_heurisch` slot), separating exact replays from `i_heurisch`
+    leaf-closer dependencies and rule-branch differences.
+  - **Leg C (Independent Pure-Native `axiom` Search):** Run `axiom_sym.solve(root, budget=200, plies=24, width=3, heurisch=None, equivalence=None, deadline_ms=5000)`
+    on all `360` `L1..L8` problems and all `130` `router_autopsy.jsonl` problems; cross-verify every
+    `axiom` antiderivative via `fork`-isolated SymPy `diff(ans, x) - integrand == 0`; compare solve
+    coverage by level, node-expansion accounting (`verify_p=1.0` eager vs SymPy `verify_p=0.1` + learned
+    dispatcher), plies, wall time, `dead_reason` Risch certificates, right-censored budget exhaustion vs
+    early dead-end exhaustion, and test whether pure-native `axiom` expands the `125/130` `router_autopsy`
+    oracle union ceiling.
+
+
+## PRE-REG LEAN-TYPED-TRIG-0: opt-in `Mathlib` `Real.sin`/`Real.cos`/`Real.tan` emission in `ax::sym::to_lean` closing `e6026, m6029, e25994, e70190` without weakening propositions (2026-12-03, Mac)
+
+DESIGN & BARS. Keep `LeanMode::kAlgebraic` (uninterpreted functions, zero trig imports) as the
+unchanged default, and add opt-in `LeanMode::kMathlibRealTrig` emitting `Real.sin`, `Real.cos`,
+`Real.tan` over eligible real arguments (preserving opaque non-trig subterms like `log(-x)` as
+universally quantified real atoms `a_i : ℝ` and emitting zero non-syntactic domain hypotheses),
+rewriting `Real.tan` via Mathlib's `Real.tan_eq_sin_div_cos` (`Mathlib.Analysis.Complex.Trigonometric`)
+before fraction-bubbling `simp` + `try ring_nf`:
+  - Bar 1: Independent Lean `v4.33.0-rc2` kernel accepts all 4 target certificates (`e6026`, `m6029`,
+    `e25994`, `e70190`) with zero `sorry`, zero custom axioms, and zero added domain hypotheses.
+  - Bar 2: Kernel rejects 5 negative controls (`tan(x) = cos(x)/sin(x)`, `sin(x) + cos(x) = 1`,
+    `tan(x)*cos(x) = sin(x)` without syntactic `/cos(x)` — testing Lean's totalized `Real.tan (π/2) = 0`
+    singularity semantics — plus zero-denominator and fractional-exponent eligibility fences).
+  - Bar 3: Qualify all `21,914` rows of `parity_certs_v2.jsonl` (`21,914 / 21,914` target if zero
+    typed-mode regressions occur; any regression reported honestly).
+
+
+## PRE-REG HASH-NUMERICAL-STORAGE-AND-ROOFLINE-0: content-addressed block deduplication, reversible numerical delta/plane coding, `MARB` random-access tensor lookup, memory-bandwidth roofline model, and optional 4th-order weight-circuit jet (2026-12-03, Mac)
+
+DESIGN & BARS (no model downloads, no production serving changes):
+  1. **Exact Content-Addressed Deduplication:** Measure SHA-256 content-addressed block dedup at
+     `64 B, 256 B, 1 KiB, 4 KiB, 16 KiB, 64 KiB` (accounting for 32-B SHA-256 digests, 8-B offsets,
+     4-B ref IDs, padding, and byte-exact collision verification) on standalone tensors/checkpoints
+     (`sym_birth_dense_mps_h8_ema.pt`, `umoe_gravmoe_s1.pt`, `tables_A.npz`, W4/S16 quantized buffers)
+     vs multi-checkpoint lifecycle/variant sets (`umoe_{gravmoe,lb}_s{1,2}.pt`, `proposer_{lora,tr_r1,tr_r2}.pt`,
+     `cal_dilute_{10,30}_s1.pt`).
+  2. **Reversible Numerical Delta & Plane Coding:** Compare raw, XOR delta, integer-residual delta,
+     BF16/FP32 exponent-plane separation (`ZipNN`/`DFloat11`-style), byte-shuffle, and `MARB v2.1` /
+     `zstd -19` / `lzma -9` across unrelated matrices, real checkpoint pairs, and synthetic post-training
+     deltas (`||ΔW||_F/||W||_F` in `{1e-1, 1.28e-3, 6.95e-5}` matching `K2-HORIZON`), charging full
+     base-array + metadata bytes in every total.
+  3. **Indexed Numerical Block Decoding (`MARB v2.1`):** Benchmark cold `ifstream` single-block seek+decode
+     vs warm decode vs full-array materialization on standalone numerical tensor archives (encoded bytes
+     read, decoded bytes produced, peak temporary RSS, `CRC-32` cost).
+  4. **Mathematical Memory-Bandwidth & Out-of-Core Cost Model:** Derive and numerically verify the exact
+     break-even decompression inequalities $D > \frac{B_{\text{src}}}{1 - r}$ and batch-reuse arithmetic
+     ridge points across $T \in \{1, 4, 16, 64, 256\}$ on Mac M3 Pro (`150 GB/s` peak / `133 GB/s` MLX
+     stream / `96 GB/s` W4 fused / `105 GB/s` slab write / `4.0 GB/s` NVMe SSD / `4.06` FP32 & `4.62`
+     FP16 TFLOPS), assessing out-of-core storage-backed feasibility honestly.
+  5. **Optional `WEIGHT-CIRCUIT-2` (4th-Order Origin Jet):** Derive the exact 4th-order chain-rule
+     contraction $c_4 = \frac{1}{24}f^{(4)}(0)$ for `1-16-16-1` `tanh` MLPs, verify against numerical/autograd
+     4th derivatives (`atol < 1e-8`), and test the unverified `> 0.90` hypothesis on `WEIGHT-CIRCUIT-1`'s
+     exact paired sphere-projected Regime `N` ($n=3$ seeds, intact vs gauge $G$ vs broken wiring $R$).
+
