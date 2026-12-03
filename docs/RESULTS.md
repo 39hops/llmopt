@@ -87253,3 +87253,166 @@ DESIGN & BARS (no model downloads, no production serving changes):
      4th derivatives (`atol < 1e-8`), and test the unverified `> 0.90` hypothesis on `WEIGHT-CIRCUIT-1`'s
      exact paired sphere-projected Regime `N` ($n=3$ seeds, intact vs gauge $G$ vs broken wiring $R$).
 
+
+## VERDICT LEAN-TYPED-TRIG-0: ALL THREE BARS PASS — opt-in `Mathlib` `Real.sin`/`Real.cos`/`Real.tan` emission closes all 4 remaining trigonometric certificates (`e6026, m6029, e25994, e70190`) and reaches 21,914 / 21,914 (100.000%) Lean 4 kernel acceptance on `parity_certs_v2.jsonl` with 5 / 5 negative controls rejected (2026-12-03, Mac)
+
+RECEIPT. `scripts/verify_lean_typed_trig.py` -> `logs/research_2026_12_03/lean_typed_trig_verification.json`;
+`axiom` implementation (`include/ax/sym/print_lean.hpp`, `src/sym/print_lean.cpp`, `bindings/axiom_sym.cpp`,
+`tests/sym/print_lean_test.cpp`; merged to `axiom` `main` `31fcef91` via PR #6, post-merge CI `47200513563` green).
+
+MEASURED RESULTS (`leanprover/lean4:v4.33.0-rc2` + `Mathlib.Analysis.Complex.Trigonometric`, `136.55 s`):
+  - **Bar 1 (4 TARGET TRIG CERTIFICATES — PASS):** Default `lean_mode="algebraic"` remains byte-unchanged
+    (uninterpreted functions, rightly rejecting `e6026, m6029, e25994, e70190`). Opt-in `lean_mode="mathlib_real_trig"`
+    emits `Real.sin`, `Real.cos`, `Real.tan` over eligible real arguments while keeping opaque non-trig subterms
+    (`log(-x)`) as universally quantified real atoms (`a_1 : ℝ`) and adding **zero** non-syntactic domain hypotheses,
+    closing **`4 / 4` target rows** (`e6026, m6029, e25994, e70190`) with `0` `sorry` and `0` custom axioms.
+  - **Bar 2 (5 NEGATIVE CONTROLS — PASS):** All **`5 / 5` negative controls pass**: Lean rejects `tan(x) = cos(x)/sin(x)`,
+    `sin(x) + cos(x) = 1`, and crucially `tan(x)*cos(x) = sin(x)` without syntactic `/cos(x)` (confirming Lean's totalized
+    `a / 0 = 0` pole semantics at $x = \pi/2$ prevents unsound cancellation when `Real.cos x != 0` is absent), while
+    `sin(x)/0 = 0` and `sqrt(x)*sqrt(x) = x` remain fenced ineligible.
+  - **Bar 3 (FULL 21,914-ROW CORPUS — PASS):** Attempting pure rational fraction-clearing first (`((<kDivClearTactic>); done)`)
+    before unfolding `Real.tan_eq_sin_div_cos` preserves rational-in-`tan` identities (`e20289, e52974, m52977`) where
+    `cos(u) != 0` is absent, achieving **`21,914 / 21,914` (`100.000%`)** independent Lean 4 kernel acceptance
+    (`18,475` `rfl`, `367` `ring`, `1,072` `ring_nf`, `1,987` `div_clear_simp_ring_nf`, `13` `tan_unfold_div_clear_simp_ring_nf`).
+
+
+## VERDICT MARB-V21-SHARED-DICT-0: BARS 1 & 3 PASS, BAR 2 PARTIAL AT 256 KiB (-6.37% on `parity_certs_v2`, -8.99% beating single-frame `MARC v2` on `zx_farm1`) AND CLEARS `<= 402,975 B` AT 1024 KiB (`388,666 B`, -13.20%, 53.7 MB/s) — shared dictionaries, Order-1 PPM-C `copy_params`, `O(1)` `std::istream` random reader, and 4.25 GiB streaming verified (2026-12-03, Mac)
+
+RECEIPT. `scripts/bench_marb_v21.py` -> `logs/research_2026_12_03/marb_v21_bench.json`; `axiom` implementation
+(`include/ax/core/marc.hpp`, `src/core/marc.cpp`, `tools/marc_main.cpp`, `tests/core/marc_test.cpp`; merged to `axiom`
+`main` `31fcef91` via PR #6); wire specification `docs/superpowers/specs/2026-12-02-marc-v1-format.md` (§10).
+
+MEASURED ABLATIONS & FROZEN 8-CORPUS PANEL (`100%` SHA-256 + IEEE `CRC-32` verified; `16 / 16` `t=1 == t=8` byte-identical):
+  - **Bar 1 (EXACTNESS, DETERMINISM & BACKWARD COMPATIBILITY — PASS):** `100%` bit-exact reconstruction across all 8 corpora,
+    all 5 dictionary modes, and all 4 block sizes (`64..1024 KiB`); `t=1` and `t=8` produce identical archive SHA-256 digests on
+    `16 / 16` configurations; `MARC v1/v2` and `MARB v1` golden archives decode byte-identically.
+  - **Bar 2 (COMPRESSION GAIN AT BOUNDED PARALLELISM — PARTIAL AT `256 KiB`, PASS AT `1024 KiB`):**
+    * **`parity_certs_v2_full` (`5,547,677 B`):** At `256 KiB` (`22` independent blocks), `MARB v2.1` reduces `MARB v1`
+      (`447,750 B`, `0.646 bpb`) to **`429,330 B`** (`AtomsOnly` cold, `-4.11%`, `60.6 MB/s` enc / `86.7 MB/s` dec, `136 B`
+      header dict) and **`419,222 B`** (`Block0Seed` warm, **`-6.37%`**, `0.605 bpb`, `57.0 MB/s` enc / `60.1 MB/s` dec, `0 B`
+      header dict) — strictly beating `MARB v1`, `MARC v1` (`473,554 B`), and `bzip2 -9` (`452,133 B`) at `> 50 MB/s`, while
+      honestly stopping short of the `-10%` (`402,975 B`) threshold at `256 KiB` because resetting per-block Order-3 PPM-C context
+      22 times costs ~`84 KB` of irreducible adaptation overhead relative to single-frame `MARC v2` (`334,721 B`, `0.483 bpb`,
+      `20.8 MB/s`). Increasing block size to **`512 KiB` (`403,005 B`, `-9.99%`, `53.9 MB/s`)** and **`1024 KiB` (`Block0Seed`
+      `388,666 B`, `0.560 bpb`, `-13.20%`, `53.7 MB/s` enc; `AtomsOnly` `393,791 B`, `0.568 bpb`, `-12.05%`, `59.1 MB/s` enc /
+      `82.6 MB/s` dec)** clears `<= 402,975 B` cleanly, falsifying the Simultaneous `0.483 bpb + 80 MB/s` conjecture on reset blocks
+      and mapping the exact block-size Pareto curve.
+    * **Out-of-sample wins beating single-frame `MARC v2`:** On `zx_farm1_multi_mb` (`2.50 MB`), `MARB v2.1` (`256 KiB`) drops
+      from `215,789 B` (`MARB v1`) to **`196,381 B`** (`Block0Seed`, **`-8.99%`**) and **`200,264 B`** (`AtomsOnly`, `51.9 MB/s`
+      enc / `74.4 MB/s` dec) — **beating single-frame `MARC v2` (`202,918 B`), `MARC v1` (`202,130 B`), `lzma -9` (`223,592 B`),
+      and `zstd -19` (`230,893 B`)**! On `lean_certs_held_500_v3` (`126,887 B`), `MARB v2.1` (`AtomsOnly`) hits **`10,450 B`
+      (`0.659 bpb`)**, beating `MARC v2` (`10,619 B`), `bzip2 -9` (`12,322 B`), `zstd -19` (`14,649 B`), and `lzma -9` (`14,860 B`).
+      On `magic_labels_all_rf` (`1.23 MB`), `MARB v2.1` (`Block0Seed`) cuts `MARB v1` (`62,792 B`) to **`57,329 B` (`-8.70%`, `55.6 MB/s`)**.
+    * **Cold vs Warm Random-Access Tradeoff (`MarbRandomReader` on `std::ifstream`):** `AtomsOnly` loads `896 B` metadata and reads
+      `19,519 B` (`15.4 ms` cold / `14.7 ms` warm, `5.05 MiB` RSS); `Block0Seed` loads `760 B` metadata, pays `40,143 B` I/O
+      (`41.7 ms` cold, decoding Block `0` + Block `11`), and caches the seed for `19,030 B` (`14.8 ms` warm).
+    * **Honest boundary on `multi_math_stream_10mb` (`876,033 -> 843,965 B`):** Newline-aligned block boundaries shift when the
+      repeated `parity_certs_v2` prefix follows `5,547,677 + 2,499,768 B` (non-multiple of `256 KiB`), so fixed-split exact-block
+      dedup fires `0` times (`866,091 B` with/without dedup), whereas aligned exact block repeats compress to `4 B` payload refs
+      (`MARCTest.MarbV21DepthOneExactBlockDedupAndCorruptionGuards`).
+  - **Bar 3 (STREAMING, ADVERSARIAL HARDENING & `> 4 GiB` — PASS):** C++23 ASan/UBSan + `ctest` (`590/590` pass) verify `> 1.1 MiB`
+    single-line JSONL records, non-seekable `std::istream` pipes, `max_index_entries` footer-index cap, schema-bomb (`n_rows > raw_len`)
+    and corrupted/truncated `"MSHD"` rejection, `max_output_bytes` enforcement, and **`4.25 GiB` (`4,563,402,752 B`, `4,353` blocks,
+    `last_block_raw_offset = 4,563,208,174 > 2^32`)** streaming + post-4-GiB random-block verification (`encode 69.98 MB/s`,
+    `decode 102.33 MB/s`, `peak_rss = 97.1 MiB`).
+
+
+## VERDICT AXIOM-NATIVE-DIFFICULTY-REPRO-0: pure-native `axiom_sym` verifies 193 / 194 parsed step transitions (96.5% of 200), replays 172 / 200 historical rule chains verbatim (199 / 200 with native search), solves 326 / 360 stratified `L1..L8` integrals (100% SymPy-verified, 15 `axiom`-only rescues, `L6` quartic rational bottleneck isolated), and expands the `router_autopsy` union ceiling from 125 / 130 to 127 / 130 at `budget=200` (128 / 130 at `budget=1000`) (2026-12-03, Mac)
+
+RECEIPT. `scripts/study_axiom_difficulty_replication.py` -> `logs/research_2026_12_03/axiom_difficulty_replication.json`
+(`axiom_git_sha = 31fcef91c50410b5d3dde226b263a7bfd2836e48`, `interface_version = 8`, pure-native `heurisch=None, equivalence=None`,
+every `axiom` antiderivative cross-checked via `os.fork` + `SIGKILL` SymPy `diff`).
+
+THREE-LEG SEPARATION RESULTS:
+  1. **Leg A (`data/step_chains.jsonl`, `200` solved transitions):** `194 / 200` parse as single-root `Integral(...)` (`6` rows are
+     split `Integral(...) + Integral(...)` sums); `axiom_sym.verify_edge` accepts **`193 / 194` (`99.48%` of parsed, `96.5%` overall)**
+     and `equivalent_mod_const` accepts `187 / 194` (`4` `Subs(...)` antiderivatives + `2` `sqrt` branch-cut evaluations).
+  2. **Leg B (`200` historical SymPy rule chains joined from `3,501` trajectories in `policy_labels_v2.jsonl`):** **`172 / 200` (`86.0%`)**
+     replay verbatim under `axiom_sym.replay_verify`; of the `28` rule-naming/normalization divergences (`cancel`/`expand` vs explicit
+     `i_const_factor`/`i_ansatz_exp`), pure-native `axiom_sym.solve` rescues **`27 / 28` (`199 / 200 = 99.5%` total coverage)**.
+  3. **Leg C1 (`360` stratified `L1..L8` integrals, `45` per level, `budget=200, width=3, plies=24, deadline_ms=5000`):**
+     - Historical SymPy solved `334 / 360` (`92.78%`); **pure-native `axiom` solved `326 / 360` (`90.56%`), with `326 / 326` (`100.0%`)
+       verified by fork-isolated SymPy differentiation (`0` false positives)** and median wall **`14.68 ms`** (mean `590.9 ms`).
+     - Concordance: `both_solved = 311`, **`axiom_only = 15`**, `sympy_only = 23`, `neither_solved = 11` (**union `349 / 360 = 96.94%`**).
+     - Per-level (`SymPy` vs `axiom`): `L1` `45 v 45`, `L2` `45 v 45`, `L3` `43 v 45` (`+2` `axiom`), `L4` `37 v 37`,
+       **`L5` `38 v 43` (`84.4% -> 95.6%`, `+5` `axiom`)**, **`L6` `44 v 30` (`-14`, `11` hitting `5 s` wall deadline in `i_usub`
+       on degree-4 rational functions where SymPy's partial-fraction `apart`/Bronstein-Trager closes in 1 ply)**, `L7` `40 v 39`
+       (`4` `axiom_only` on `atan*log` via `i_linear_basis` in 5 nodes vs SymPy `104..128`-node failures), `L8` `42 v 42` (`3` `axiom_only`).
+     - Jointly solved (`n = 311`) cost rank correlation: `log1p(nodes)` Spearman **`0.6432`** (Pearson `0.6283`), `plies` Spearman **`0.7395`**
+       — difficulty rank order transfers substantially, while absolute node counts are engine-specific (`verify_p=1.0` eager C++ vs
+       SymPy `verify_p=0.1` + learned `dispatcher_v3`), confirming legacy SymPy node counts MUST NOT be mixed with native `axiom` labels.
+  4. **Leg C2 (`data/router_autopsy.jsonl`, all `130` problems):** Historical `Markov` = `120/130`, `Policy` = `122/130`,
+     `Markov ∪ Policy` = `125/130` (`5` neither-solved rows). Pure-native `axiom` (`budget=200`) solves **`124 / 130`** (`124/124`
+     SymPy-verified) and **solves 2 of the 5 historical neither-solved rows (`i=74, 126`: `(9*log(kx)+18)*log(kx)` in `31` nodes via
+     `i_parts -> i_log_power -> i_linear_basis`), expanding the union ceiling from `125 / 130` to `127 / 130`**; at `budget=1000, width=5`,
+     native `axiom` also solves `i=46` in `518` nodes (SymPy-verified), lifting verified elementary solvability to **`128 / 130`**.
+
+
+## VERDICT HASH-NUMERICAL-STORAGE-AND-ROOFLINE-0: 0.000% standalone dense-weight hash dedup (-0.07% to -68.8% net after SHA-256 index overhead) vs +24.95% on 50%-frozen checkpoint pairs, 1.51x lossless BF16 exponent-plane compression and 2.90x (0.232 bpb marginal) reversible XOR-delta compression on 6.95e-5 post-training deltas, 0.78% archive I/O random tensor block lookup, and exact Mac M3 Pro decompression break-even roofline $D^\star = B_{\text{src}} / (1 - r)$ (2026-12-03, Mac)
+
+RECEIPT. `scripts/study_numerical_storage_and_jet4.py` -> `logs/research_2026_12_03/numerical_storage_and_roofline.json`.
+
+MEASURED RESULTS (charging 100% of SHA-256 32-B digests, 8-B offsets, 4-B block refs, padding, and shared base arrays):
+  1. **Content-Addressed SHA-256 Block Deduplication (`64 B .. 64 KiB`, byte-verified):**
+     - **Standalone & unshared multi-seed checkpoints (`sym_birth_dense_mps_h8_ema.pt`, `umoe_gravmoe_s1.pt`, `calculus_lora.pt`,
+       `proposer_{lora,tr_r1,tr_r2}.pt`, `cal_dilute_{10,30}_s1.pt`, `umoe_{gravmoe,lb}`):** **`0.000%` duplicate hits at every
+       granularity**, yielding net expansion of **`-68.75%` at `64 B`**, `-17.19%` at `256 B`, `-4.30%` at `1 KiB`, `-1.08%` at `4 KiB`,
+       and `-0.07%` at `64 KiB`. `tables_A.npz` (`0.48%` raw hits) and `WHOLE-0T W4+S16` (`1.02%` raw hits at `<= 1 KiB`) remain net
+       negative (`-0.55%` to `-67.1%`) once index bytes are charged.
+     - **Partial-freeze checkpoint pairs (`50%` frozen BF16 backbone):** `25.0%` raw block hits convert to **`+24.17%` net savings at
+       `4 KiB`** (`1.319x`) and **`+24.95%` at `64 KiB`** (`1.332x`), while `64 B` still loses `-28.13%` to metadata overhead.
+  2. **Bijective BF16 Plane Split & Reversible Post-Training Delta Coding (`100%` SHA-256 lossless):**
+     - **Unrelated / full-retrain BF16 checkpoints:** Raw `zstd -19` achieves `1.282x` (`6.24 bpb`); bijective 8-bit exponent +
+       sign-mantissa split (`(u16 >> 7) & 0xFF` || `((u16 >> 8) & 0x80) | (u16 & 0x7F)`) lifts lossless compression to **`1.512x`
+       (`5.29 bpb`)** with `MARB Mode 1` (`1.509x` with `zstd -19`). On unrelated (`crown_birth_vs_grown` `0.59%` unchanged, `proposer_r1_vs_r2`
+       `0.09%` unchanged), XOR delta matches or slightly trails independent exponent-plane coding (`1.571x` on `crown`, `1.450x` vs `1.464x`
+       on `proposer`).
+     - **`K2-HORIZON`-scale post-training deltas (charging full compressed base + delta + header):** At `||ΔW||_F/||W||_F = 1e-1`
+       (`1.8%` unchanged), XOR-delta + `MARB Mode 1` reaches **`1.672x` pair (`4.28 bpb` marginal)**; at **`1.28e-3` (`63.3%` exact
+       BF16 unchanged)**, **`2.468x` pair (`1.192 bpb` marginal, `312.5 KB` vs `2.10 MB` raw)**; at **`6.95e-5` (`95.6%` unchanged)**,
+       **`2.898x` two-checkpoint total (`0.232 bpb` marginal — `34.5x` smaller second checkpoint, `60.7 KB` vs `2.10 MB`)**, beating
+       modular `uint16` residual (`0.350 bpb`) because carry propagation dirties adjacent bit-planes across sign/exponent boundaries.
+  3. **Indexed `MARB v2.1` Numerical Tensor Lookup (`[4096, 1024]` `8.00 MiB` BF16 matrix, `CRC-32` @ `29.1 GB/s`):**
+     - `64 KiB` blocks (`129` blocks, `1.270x` lossless, `85.8 MB/s` 8-thread full decode): `MarbRandomReader` loads `4,184 B` index
+       metadata and decodes a single row-block reading **`51,363 B` (`0.778%` of archive)** in **`5.22 ms` cold / `3.66 ms` warm**
+       with **`1.73 MiB` peak RSS** (`18.4x` faster than full-tensor decode). `256 KiB` blocks (`1.289x`, `94.3 MB/s` full decode)
+       read `3.12%` of archive in `15.0 ms` warm (`2.23 MiB` RSS).
+  4. **Mac M3 Pro Memory-Bandwidth & Out-of-Core Roofline ($D^\star = B_{\text{src}} / (1 - r)$, ridge `34.74 FLOP/B`):**
+     - **In-RAM (`B_src = 133 GB/s`):** Lossless `1.32x` BF16 requires **`D > 548.6 GB/s`** and `W4` (`3.56x`) requires **`D > 185.0 GB/s`**
+       to beat raw RAM streaming on $T=1$ decode (`0.252 ms` for `[4096, 4096]`). CPU lossless codecs (`0.09–1.5 GB/s`, `33.8–373 ms`)
+       are **`134x–1,478x` too slow** for online per-token weight decompression; GPU-fused `W4` (`96 GB/s` effective -> `341 GB/s` BF16-eq,
+       `0.098 ms`) wins for $T \le 16$, merging into the `4.62 TFLOPS` compute roof by $T \ge 64$ (`0.465 ms` at $T=64$, `1.859 ms` at $T=256$).
+     - **Out-of-Core NVMe SSD (`B_src = 4.0 GB/s`):** Break-even drops to **`16.5 GB/s`** (`1.32x` lossless) and **`5.57 GB/s`** (`W4`).
+       `W4` cuts `[4096, 4096]` NVMe layer load `8.40 -> 2.46 ms` (`3.42x`), while `1.5 GB/s` CPU lossless slows NVMe `8.40 -> 22.38 ms`
+       — proving lossless entropy codecs (`MARB`, `zstd`) belong to **disk/network archival, multi-version delta storage, and selective
+       expert/adapter paging**, whereas **online token-generation bandwidth requires GPU-register-fused fixed-rate formats (`W4`/`FP8`
+       or GPU ANS/Huffman kernels exceeding `550 GB/s`)**.
+
+
+## VERDICT WEIGHT-CIRCUIT-2: analytical 4th-order jet contraction $c_4 = \frac{1}{24}f^{(4)}(0)$ verified to `1.24e-14` against autograd and reproduces `WEIGHT-CIRCUIT-1` (`0.6972`) bit-for-bit, lifting norm-matched Regime `N` to `0.7111` / `0.7222` (`0.0000` gauge drop) while REFUTING the `> 0.90` pointwise-jet hypothesis via Sobolev derivative ill-posedness ($c_1, c_2$ $r = 0.996, 0.910$ vs $c_3, c_4$ $\text{RMSE}/\sigma = 6.25\times, 26.1\times$) (2026-12-03, Mac)
+
+RECEIPT. `scripts/study_numerical_storage_and_jet4.py --only-wc2` -> `logs/research_2026_12_03/weight_circuit_jet4.json`;
+`llmopt/weightspace/circuits.py` + `tests/test_weight_circuit_and_marc_v2.py`.
+
+MEASURED RESULTS (`n = 3` paired seeds `0, 1, 2`, exact `WEIGHT-CIRCUIT-1` sphere-projected Regime `N` split):
+  - **Exact Analytical Jet Contraction & Gauge Invariance:** Faà di Bruno chain-rule contractions $c_4 = \frac{1}{24}f^{(4)}(0)$
+    and $c_5 = \frac{1}{120}f^{(5)}(0)$ match `float64` 4th- and 5th-order `torch.autograd.grad` to **`1.24e-14`** and **`4.29e-14`**
+    max absolute error, with **exact `0.0` feature difference and `0.0000` accuracy drop** under $(\mathbb{Z}_2^{16} \rtimes S_{16})^2$
+    hyperoctahedral gauge transforms $G$, and collapse to chance (`0.231–0.261`) under wiring-destroying row permutations $R$.
+  - **Prospective Test of the `> 0.90` Hypothesis (REFUTED):** `GaugeCircuitProbe22_Order3` reproduces `WEIGHT-CIRCUIT-1` identically
+    (`0.9528` Regime `U`, **`0.6972`** Regime `N`). Adding $c_4$ (`GaugeCircuitProbe23_Jet4Only`) lifts Regime `N` to **`0.7111`
+    (`+1.39 pp`)**, and adding $(c_4, c_5, \text{jet2\_norm}, \text{jet4\_ratio})$ (`GaugeCircuitProbe26_Jet45`) reaches **`0.7222`
+    (`+2.50 pp`)** — a real improvement, but **decisively refuting the unverified `> 0.90` hypothesis (`0.7222 < 0.85 < 0.90`)**.
+  - **Mathematical Mechanism (Sobolev $L^2 \to C^k(0)$ Ill-Posedness):** Comparing the trained `1-16-16-1` `tanh` MLPs' exact origin
+    derivatives $c_k^{\text{MLP}}$ against the analytical target functions' $c_k^\star$ on Regime `N` (`fit_mse < 0.008` in $L^2([-2, 2])$)
+    reveals a sharp derivative-order cliff:
+    * $k = 1$ ($f'(0)$): Pearson **`r = 0.9961`**, $\text{RMSE}/\sigma(c_1^\star) = \mathbf{0.0892}$;
+    * $k = 2$ ($\frac{1}{2}f''(0)$): Pearson **`r = 0.9101`**, $\text{RMSE}/\sigma(c_2^\star) = \mathbf{0.4536}$;
+    * $k = 3$ ($\frac{1}{6}f^{(3)}(0)$): Pearson **`r = -0.0684`**, $\text{RMSE}/\sigma(c_3^\star) = \mathbf{6.2514}$;
+    * $k = 4$ ($\frac{1}{24}f^{(4)}(0)$): Pearson **`r = 0.0173`**, $\text{RMSE}/\sigma(c_4^\star) = \mathbf{26.1214}$.
+    Because $L^2([-2, 2])$ fitting leaves small high-frequency `tanh` knot ripples $\epsilon \cos(\omega x)$ ($\|W_1\|_F = 6, \|W_2\|_F = 6$),
+    $k$-th pointwise differentiation at $x = 0$ amplifies ripple error by $\omega^k$, swamping $c_3, c_4$ by `6.25x` and `26.1x`! Closing
+    the remaining gap without spatial grid evaluation therefore requires **non-local/integral gauge-invariant weight moments** (e.g.,
+    outgoing-path-weighted distributions of first-layer inflection knots $-b_{1,i}/w_{1,i}$), not higher-order single-point jets.
+
+

@@ -7,7 +7,6 @@ from __future__ import annotations
 import hashlib
 import json
 import lzma
-import math
 import os
 from pathlib import Path
 import shutil
@@ -138,7 +137,6 @@ def _build_whole0t_w4_s16_buffers(w_dense: torch.Tensor) -> tuple[bytes, bytes]:
     """
     shape = tuple(int(d) for d in w_dense.shape)
     arr = w_dense.detach().cpu().numpy().astype(np.float32).reshape(-1, BLOCK)
-    nb = arr.shape[0]
     amax = np.maximum(np.max(np.abs(arr), axis=1), 1e-12)
     exps = np.clip(np.ceil(np.log2(amax)).astype(np.int32) + 127, 1, 254).astype(np.uint8)
     scales = np.exp2(exps.astype(np.int32) - 127).astype(np.float32)

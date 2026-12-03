@@ -1,0 +1,151 @@
+{
+  "experiment": "LEAN-TYPED-TRIG-0",
+  "corpus": "scratch/lean_real_corpus/parity_certs_v2.jsonl",
+  "lean_version": "leanprover/lean4:v4.33.0-rc2",
+  "mathlib_module": "Mathlib.Analysis.Complex.Trigonometric",
+  "axiom_git_sha": "31fcef91c50410b5d3dde226b263a7bfd2836e48",
+  "elapsed_sec": 136.55,
+  "total_rows": 21914,
+  "eligible_rows": 21914,
+  "ineligible_rows": 0,
+  "sorry_or_axiom_violations": 0,
+  "tactic_breakdown": {
+    "rfl": 18475,
+    "ring": 367,
+    "ring_nf": 1072,
+    "div_clear_simp_ring_nf": 1987,
+    "tan_unfold_div_clear_simp_ring_nf": 13
+  },
+  "kernel_accepted": 21914,
+  "kernel_failed": 0,
+  "acceptance_rate": 1.0,
+  "target_4_trig_certificates": {
+    "e6026": {
+      "lhs": "2/tan(x) - 3*sin(log(-x))/x",
+      "rhs": "2*cos(x)/sin(x) - 3*sin(log(-x))/x",
+      "algebraic_mode": {
+        "eligible": true,
+        "statement": "example (a1 a2 a3 x : \u211d) (fn_sin : \u211d \u2192 \u211d) (h1 : a1 \u2260 0) (h2 : x \u2260 0) (h3 : fn_sin (x) \u2260 0) : 2/a1 - 3*fn_sin (a2)/x = 2*a3/(fn_sin (x)) - 3*fn_sin (a2)/x := by (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf",
+        "kernel_accepted": false
+      },
+      "mathlib_real_trig_mode": {
+        "eligible": true,
+        "statement": "example (a1 x : \u211d) (h1 : Real.tan (x) \u2260 0) (h2 : x \u2260 0) (h3 : Real.sin (x) \u2260 0) : 2/(Real.tan (x)) - 3*Real.sin (a1)/x = 2*Real.cos (x)/(Real.sin (x)) - 3*Real.sin (a1)/x := by first | (((repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf); done) | (try simp only [Real.tan_eq_sin_div_cos, one_mul, mul_one] at *; (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf)",
+        "atoms": {
+          "a1": "log(-x)"
+        },
+        "kernel_accepted": true,
+        "error": ""
+      }
+    },
+    "m6029": {
+      "lhs": "2*sin(x)**-1*cos(x) + 3*(-x)**-1*sin(log(-x))",
+      "rhs": "2/tan(x) - 3*sin(log(-x))/x",
+      "algebraic_mode": {
+        "eligible": true,
+        "statement": "example (a1 a2 a3 x : \u211d) (fn_sin : \u211d \u2192 \u211d) (h1 : fn_sin (x) \u2260 0) (h2 : -x \u2260 0) (h3 : a3 \u2260 0) (h4 : x \u2260 0) : 2*1/(fn_sin (x))*a1 + 3*1/(-x)*fn_sin (a2) = 2/a3 - 3*fn_sin (a2)/x := by (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf",
+        "kernel_accepted": false
+      },
+      "mathlib_real_trig_mode": {
+        "eligible": true,
+        "statement": "example (a1 x : \u211d) (h1 : Real.sin (x) \u2260 0) (h2 : -x \u2260 0) (h3 : Real.tan (x) \u2260 0) (h4 : x \u2260 0) : 2*1/(Real.sin (x))*Real.cos (x) + 3*1/(-x)*Real.sin (a1) = 2/(Real.tan (x)) - 3*Real.sin (a1)/x := by first | (((repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf); done) | (try simp only [Real.tan_eq_sin_div_cos, one_mul, mul_one] at *; (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf)",
+        "atoms": {
+          "a1": "log(-x)"
+        },
+        "kernel_accepted": true,
+        "error": ""
+      }
+    },
+    "e25994": {
+      "lhs": "9*log(x)/tan(3*x) + 9*log(2)/tan(3*x) + 3*log(sin(3*x))/x",
+      "rhs": "9*log(x)/tan(3*x) + 9*log(2)*cos(3*x)/sin(3*x) + 3*log(sin(3*x))/x",
+      "algebraic_mode": {
+        "eligible": true,
+        "statement": "example (a1 a2 a3 x : \u211d) (fn_log : \u211d \u2192 \u211d) (h1 : a1 \u2260 0) (h2 : x \u2260 0) (h3 : a2 \u2260 0) : 9*fn_log (x)/a1 + 9*fn_log (2)/a1 + 3*fn_log (a2)/x = 9*fn_log (x)/a1 + 9*fn_log (2)*a3/a2 + 3*fn_log (a2)/x := by (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf",
+        "kernel_accepted": false
+      },
+      "mathlib_real_trig_mode": {
+        "eligible": true,
+        "statement": "example (x : \u211d) (fn_log : \u211d \u2192 \u211d) (h1 : Real.tan (3*x) \u2260 0) (h2 : x \u2260 0) (h3 : Real.sin (3*x) \u2260 0) : 9*fn_log (x)/(Real.tan (3*x)) + 9*fn_log (2)/(Real.tan (3*x)) + 3*fn_log (Real.sin (3*x))/x = 9*fn_log (x)/(Real.tan (3*x)) + 9*fn_log (2)*Real.cos (3*x)/(Real.sin (3*x)) + 3*fn_log (Real.sin (3*x))/x := by first | (((repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf); done) | (try simp only [Real.tan_eq_sin_div_cos, one_mul, mul_one] at *; (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf)",
+        "atoms": {},
+        "kernel_accepted": true,
+        "error": ""
+      }
+    },
+    "e70190": {
+      "lhs": "-4*log(x)*tan(x) - 8*log(2)*tan(x) + 4*log(cos(x))/x",
+      "rhs": "-4*log(x)*tan(x) - 8*log(2)*sin(x)/cos(x) + 4*log(cos(x))/x",
+      "algebraic_mode": {
+        "eligible": true,
+        "statement": "example (a1 a2 a3 x : \u211d) (fn_log : \u211d \u2192 \u211d) (h1 : x \u2260 0) (h2 : a2 \u2260 0) : (-4)*fn_log (x)*a1 - 8*fn_log (2)*a1 + 4*fn_log (a2)/x = (-4)*fn_log (x)*a1 - 8*fn_log (2)*a3/a2 + 4*fn_log (a2)/x := by (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf",
+        "kernel_accepted": false
+      },
+      "mathlib_real_trig_mode": {
+        "eligible": true,
+        "statement": "example (x : \u211d) (fn_log : \u211d \u2192 \u211d) (h1 : x \u2260 0) (h2 : Real.cos (x) \u2260 0) : (-4)*fn_log (x)*Real.tan (x) - 8*fn_log (2)*Real.tan (x) + 4*fn_log (Real.cos (x))/x = (-4)*fn_log (x)*Real.tan (x) - 8*fn_log (2)*Real.sin (x)/(Real.cos (x)) + 4*fn_log (Real.cos (x))/x := by first | (((repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf); done) | (try simp only [Real.tan_eq_sin_div_cos, one_mul, mul_one] at *; (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf)",
+        "atoms": {},
+        "kernel_accepted": true,
+        "error": ""
+      }
+    }
+  },
+  "negative_controls": {
+    "neg1_swapped_tan_ratio": {
+      "lhs": "tan(x)",
+      "rhs": "cos(x)/sin(x)",
+      "eligible": true,
+      "expected_eligible": true,
+      "statement": "example (x : \u211d) (h1 : Real.sin (x) \u2260 0) : Real.tan (x) = Real.cos (x)/(Real.sin (x)) := by first | (((repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf); done) | (try simp only [Real.tan_eq_sin_div_cos, one_mul, mul_one] at *; (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf)",
+      "kernel_accepted": false,
+      "expected_accepted": false,
+      "control_passed": true,
+      "diagnostic": "scratch/leancheck/tmp7rav2ux6.lean:7:88: error: unsolved goals\nx : \u211d\nh1 : Real.sin x \u2260 0\n\u22a2 Real.sin x ^ 2 * (Real.cos x)\u207b\u00b9 = Real.cos x"
+    },
+    "neg2_false_linear_trig": {
+      "lhs": "sin(x) + cos(x)",
+      "rhs": "1",
+      "eligible": true,
+      "expected_eligible": true,
+      "statement": "example (x : \u211d) : Real.sin (x) + Real.cos (x) = 1 := by ring_nf",
+      "kernel_accepted": false,
+      "expected_accepted": false,
+      "control_passed": true,
+      "diagnostic": "scratch/leancheck/tmpayagh6y7.lean:7:53: error: unsolved goals\nx : \u211d\n\u22a2 Real.sin x + Real.cos x = 1"
+    },
+    "neg3_totalized_pole_tan_mul_cos_no_cos_hyp": {
+      "lhs": "tan(x)*cos(x)",
+      "rhs": "sin(x)",
+      "eligible": true,
+      "expected_eligible": true,
+      "statement": "example (x : \u211d) : Real.tan (x)*Real.cos (x) = Real.sin (x) := by first | (((repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf); done) | (try simp only [Real.tan_eq_sin_div_cos, one_mul, mul_one] at *; (repeat simp (disch := with_reducible_and_instances repeat' (first | assumption | refine mul_ne_zero ?_ ?_ | refine pow_ne_zero _ ?_ | refine neg_ne_zero.mpr ?_ | exact one_ne_zero | apply NeZero.ne | exact And.left \u2039_\u203a | exact And.right \u2039_\u203a)) only [\u2190 neg_div, div_pow, div_div, div_div_eq_mul_div, div_mul_eq_mul_div, \u2190 mul_div_assoc, div_add_div, div_add', add_div', div_sub_div, div_sub', sub_div', div_self, div_ne_zero_iff, div_eq_div_iff, div_eq_iff, eq_div_iff] at *); try ring_nf)",
+      "kernel_accepted": false,
+      "expected_accepted": false,
+      "control_passed": true,
+      "diagnostic": "scratch/leancheck/tmpqmrwhldq.lean:7:62: error: unsolved goals\nx : \u211d\n\u22a2 Real.sin x * Real.cos x * (Real.cos x)\u207b\u00b9 = Real.sin x"
+    },
+    "neg4_literal_zero_denom": {
+      "lhs": "sin(x)/0",
+      "rhs": "0",
+      "eligible": false,
+      "expected_eligible": false,
+      "statement": "",
+      "kernel_accepted": false,
+      "expected_accepted": false,
+      "control_passed": true,
+      "diagnostic": "ineligible_fenced"
+    },
+    "neg5_ring_level_sqrt": {
+      "lhs": "sqrt(x)*sqrt(x)",
+      "rhs": "x",
+      "eligible": false,
+      "expected_eligible": false,
+      "statement": "",
+      "kernel_accepted": false,
+      "expected_accepted": false,
+      "control_passed": true,
+      "diagnostic": "ineligible_fenced"
+    }
+  },
+  "all_negative_controls_passed": true,
+  "remaining_failures": {}
+}
