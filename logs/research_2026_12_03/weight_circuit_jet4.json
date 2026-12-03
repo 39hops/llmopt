@@ -1,0 +1,181 @@
+{
+  "experiment": "WEIGHT-CIRCUIT-2",
+  "elapsed_sec": 87.39,
+  "max_autograd_c4_abs_error": 1.2434497875801753e-14,
+  "max_autograd_c5_abs_error": 4.285460875053104e-14,
+  "origin_jet_mlp_vs_target_fidelity_seed0_N": {
+    "order_1_c1": {
+      "pearson_r_mlp_vs_true": 0.9961,
+      "rmse_over_target_std": 0.0892
+    },
+    "order_2_c2": {
+      "pearson_r_mlp_vs_true": 0.9101,
+      "rmse_over_target_std": 0.4536
+    },
+    "order_3_c3": {
+      "pearson_r_mlp_vs_true": -0.0684,
+      "rmse_over_target_std": 6.2514
+    },
+    "order_4_c4": {
+      "pearson_r_mlp_vs_true": 0.0173,
+      "rmse_over_target_std": 26.1214
+    }
+  },
+  "three_seed_means": {
+    "GaugeCircuitProbe22_Order3": {
+      "mean_regime_U_intact": 0.9528,
+      "mean_regime_N_intact": 0.6972,
+      "mean_regime_N_gauge_G": 0.6972,
+      "mean_regime_N_broken_R": 0.2361,
+      "gauge_drop": 0.0,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": false,
+      "passes_0p90_hypothesis": false
+    },
+    "GaugeCircuitProbe23_Jet4Only": {
+      "mean_regime_U_intact": 0.9472,
+      "mean_regime_N_intact": 0.7111,
+      "mean_regime_N_gauge_G": 0.7111,
+      "mean_regime_N_broken_R": 0.2306,
+      "gauge_drop": 0.0,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": false,
+      "passes_0p90_hypothesis": false
+    },
+    "GaugeCircuitProbe26_Jet45": {
+      "mean_regime_U_intact": 0.9417,
+      "mean_regime_N_intact": 0.7222,
+      "mean_regime_N_gauge_G": 0.7222,
+      "mean_regime_N_broken_R": 0.2611,
+      "gauge_drop": 0.0,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": false,
+      "passes_0p90_hypothesis": false
+    }
+  },
+  "per_seed": {
+    "seed_0": {
+      "GaugeCircuitProbe22_Order3": {
+        "regime_U_intact": 0.975,
+        "regime_N_intact": 0.725,
+        "regime_N_gauge_G": 0.725,
+        "regime_N_broken_R": 0.25,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.7333,
+          "cos2": 0.7667,
+          "leg_p2": 0.6333,
+          "leg_p3": 0.7667
+        }
+      },
+      "GaugeCircuitProbe23_Jet4Only": {
+        "regime_U_intact": 0.9417,
+        "regime_N_intact": 0.6667,
+        "regime_N_gauge_G": 0.6667,
+        "regime_N_broken_R": 0.25,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.7,
+          "cos2": 0.8,
+          "leg_p2": 0.5667,
+          "leg_p3": 0.6
+        }
+      },
+      "GaugeCircuitProbe26_Jet45": {
+        "regime_U_intact": 0.9667,
+        "regime_N_intact": 0.75,
+        "regime_N_gauge_G": 0.75,
+        "regime_N_broken_R": 0.2583,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.7,
+          "cos2": 0.8667,
+          "leg_p2": 0.6667,
+          "leg_p3": 0.7667
+        }
+      }
+    },
+    "seed_1": {
+      "GaugeCircuitProbe22_Order3": {
+        "regime_U_intact": 0.925,
+        "regime_N_intact": 0.7417,
+        "regime_N_gauge_G": 0.7417,
+        "regime_N_broken_R": 0.2167,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.8333,
+          "cos2": 0.8667,
+          "leg_p2": 0.6333,
+          "leg_p3": 0.6333
+        }
+      },
+      "GaugeCircuitProbe23_Jet4Only": {
+        "regime_U_intact": 0.9083,
+        "regime_N_intact": 0.7917,
+        "regime_N_gauge_G": 0.7917,
+        "regime_N_broken_R": 0.2167,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.9,
+          "cos2": 0.9,
+          "leg_p2": 0.6667,
+          "leg_p3": 0.7
+        }
+      },
+      "GaugeCircuitProbe26_Jet45": {
+        "regime_U_intact": 0.9167,
+        "regime_N_intact": 0.75,
+        "regime_N_gauge_G": 0.75,
+        "regime_N_broken_R": 0.275,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.8,
+          "cos2": 0.8333,
+          "leg_p2": 0.6333,
+          "leg_p3": 0.7333
+        }
+      }
+    },
+    "seed_2": {
+      "GaugeCircuitProbe22_Order3": {
+        "regime_U_intact": 0.9583,
+        "regime_N_intact": 0.625,
+        "regime_N_gauge_G": 0.625,
+        "regime_N_broken_R": 0.2417,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.6,
+          "cos2": 0.8333,
+          "leg_p2": 0.5333,
+          "leg_p3": 0.5333
+        }
+      },
+      "GaugeCircuitProbe23_Jet4Only": {
+        "regime_U_intact": 0.9917,
+        "regime_N_intact": 0.675,
+        "regime_N_gauge_G": 0.675,
+        "regime_N_broken_R": 0.225,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.6,
+          "cos2": 0.8667,
+          "leg_p2": 0.6333,
+          "leg_p3": 0.6
+        }
+      },
+      "GaugeCircuitProbe26_Jet45": {
+        "regime_U_intact": 0.9417,
+        "regime_N_intact": 0.6667,
+        "regime_N_gauge_G": 0.6667,
+        "regime_N_broken_R": 0.25,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.5333,
+          "cos2": 0.9333,
+          "leg_p2": 0.5,
+          "leg_p3": 0.7
+        }
+      }
+    }
+  }
+}

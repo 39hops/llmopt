@@ -1,0 +1,993 @@
+{
+  "experiment": "AXIOM-NATIVE-DIFFICULTY-REPRO-0",
+  "axiom_git_sha": "31fcef91c50410b5d3dde226b263a7bfd2836e48",
+  "interface_version": 8,
+  "elapsed_sec": 377.72,
+  "leg_a_step_verification": {
+    "sampled_transitions": 200,
+    "parse_errors": 6,
+    "axiom_verify_edge_accepted": 193,
+    "axiom_equivalent_mod_const_accepted": 187,
+    "sympy_fork_verified": 194,
+    "verify_edge_rate": 0.965,
+    "equivalent_mod_const_rate": 0.935,
+    "discrepancy_examples": [
+      {
+        "level": 4,
+        "cur": "Integral(-2*(10*x + 7*cos(7*x) + 2)*sin(5*x**2 + 2*x + sin(7*x) + 5), x)",
+        "nxt": "Subs(2*cos(u_), u_, 5*x**2 + 2*x + sin(7*x) + 5)",
+        "verify_edge": true,
+        "equivalent_mod_const": false,
+        "sympy_fork": "VERIFIED"
+      },
+      {
+        "cur": "Integral(288*x**3*cos(6*x + 2) + 144*x**2*sin(6*x + 2), x) + Integral(90*exp(6*x + 6), x)",
+        "nxt": "48*x**3*sin(6*x + 2) + 15*exp(6*x + 6)",
+        "reason": "parse:parse: trailing input (at offset 45)"
+      },
+      {
+        "cur": "Integral(-9*(12*x**2 + 4*cos(4*x) + 2)*sin(4*x**3 + 2*x + sin(4*x) + 1), x) + Integral(36*(4*x + 2)*sin(2*x**2 + 2*x + 1)*cos(x) + 36*sin(x)*cos(2*x**2 + 2*x + 1), x)",
+        "nxt": "-36*cos(x)*cos(2*x**2 + 2*x + 1) + 9*cos(4*x**3 + 2*x + sin(4*x) + 1)",
+        "reason": "parse:parse: trailing input (at offset 62)"
+      },
+      {
+        "level": 4,
+        "cur": "Integral(18*(-x**2 + 2*sin(6*x) + 1)*sin(x**3 - 3*x + cos(6*x) + 3), x)",
+        "nxt": "Subs(6*cos(u_), u_, x**3 - 3*x + cos(6*x) + 3)",
+        "verify_edge": true,
+        "equivalent_mod_const": false,
+        "sympy_fork": "VERIFIED"
+      },
+      {
+        "level": 4,
+        "cur": "Integral(-48*(5*x + 2)*cos(5*x**2 + 4*x + 1) + 3*(2*x + cos(x) + 2)*exp(x**2 + 2*x + sin(x)), x)",
+        "nxt": "3*exp(2*x)*exp(x**2)*exp(sin(x)) - 24*sin(5*x**2 + 4*x + 1)",
+        "verify_edge": false,
+        "equivalent_mod_const": false,
+        "sympy_fork": "VERIFIED"
+      },
+      {
+        "level": 5,
+        "cur": "Integral(3*(180*x**5 - 185*x**3 + 90*x**2 + 36*x - 23)/sqrt(4*x**3 - 3*x + 1), x)",
+        "nxt": "sqrt(4*x**3 - 3*x + 1)*(30*x**3 - 24*x + 30)",
+        "verify_edge": true,
+        "equivalent_mod_const": false,
+        "sympy_fork": "VERIFIED"
+      },
+      {
+        "level": 5,
+        "cur": "Integral(3*(48*x**4 - 21*x**3 - 7*x**2 + 18*x - 5)/sqrt(4*x**2 - 2*x + 1), x)",
+        "nxt": "sqrt(4*x**2 - 2*x + 1)*(9*x**3 - 6*x + 9)",
+        "verify_edge": true,
+        "equivalent_mod_const": false,
+        "sympy_fork": "VERIFIED"
+      },
+      {
+        "cur": "Integral(3, x) + Integral(7/(x**2 + 1), x) + Integral(14*x*log(2*x) + 7*x, x)",
+        "nxt": "7*x**2*log(2*x) + 3*x + 7*atan(x)",
+        "reason": "parse:parse: trailing input (at offset 1)"
+      },
+      {
+        "cur": "Integral(1, x) + Integral((2 - 4*x)*(3*x**2 - 3*x)/(2*x**2 - 2*x + 5)**2 + (6*x - 3)/(2*x**2 - 2*x + 5), x)",
+        "nxt": "x + (3*x**2 - 3*x)/(2*x**2 - 2*x + 5)",
+        "reason": "parse:parse: trailing input (at offset 1)"
+      },
+      {
+        "level": 8,
+        "cur": "Integral(3*(4*(3*x + 1)*(4*x**2 - x + 3) + (8*x - 1)*(3*x**2 + 2*x + 2)*log(3*x**2 + 2*x + 2))/(2*(3*x**2 + 2*x + 2)*sqrt(4*x**2 - x + 3)), x)",
+        "nxt": "3*log(3*x**2 + 2*x + 2)*sqrt(4*x**2 - x + 3)",
+        "verify_edge": true,
+        "equivalent_mod_const": false,
+        "sympy_fork": "VERIFIED"
+      },
+      {
+        "cur": "Integral(-4*sin(x)/cos(x), x) + Integral(6*x*(4*x + 1)*cos(log(2*x**2 + x + 2))/(2*x**2 + x + 2) + 6*sin(log(2*x**2 + x + 2)), x)",
+        "nxt": "6*x*sin(log(2*x**2 + x + 2)) + 4*log(cos(x))",
+        "reason": "parse:parse: trailing input (at offset 16)"
+      },
+      {
+        "cur": "Integral((6*x + 2)*atan(2*x)/(3*x**2 + 2*x + 1) + 2*log(3*x**2 + 2*x + 1)/(4*x**2 + 1), x) + Integral(-2*x*(2*x - 2)*sin(log(x**2 - 2*x + 4))/(x**2 - 2*x + 4) + 2*cos(log(x**2 - 2*x + 4)), x)",
+        "nxt": "2*x*cos(log(x**2 - 2*x + 4)) + log(3*x**2 + 2*x + 1)*atan(2*x)",
+        "reason": "parse:parse: trailing input (at offset 77)"
+      },
+      {
+        "level": 4,
+        "cur": "Integral(6*(15*x**2 - 5*sin(5*x) + 3)*cos(5*x**3 + 3*x + cos(5*x) + 5), x)",
+        "nxt": "Subs(6*sin(u_), u_, 5*x**3 + 3*x + cos(5*x) + 5)",
+        "verify_edge": true,
+        "equivalent_mod_const": false,
+        "sympy_fork": "VERIFIED"
+      }
+    ]
+  },
+  "leg_b_rule_chain_replay": {
+    "total_reconstructed_chains_in_corpus": 3501,
+    "sampled_chains": 200,
+    "contains_i_heurisch": 0,
+    "pure_table_rule_chains": 200,
+    "replay_verify_exact_pass": 172,
+    "replay_verify_overall_rate": 0.86,
+    "replay_verify_no_heurisch_pass": 172,
+    "replay_verify_no_heurisch_rate": 0.86,
+    "non_replaying_rescued_by_native_solve": 27,
+    "non_replay_taxonomy": {
+      "sympy_rule_name_or_branch_diff_rescued_by_native_search": 27,
+      "sympy_rule_name_or_branch_diff_unsolved": 1
+    },
+    "examples": [
+      {
+        "level": 1,
+        "seed": 710409,
+        "integrand": "2*x + 2",
+        "sympy_rules": [
+          "cancel",
+          "i_power",
+          "i_const"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_sum",
+          "i_const_factor",
+          "i_power",
+          "i_const"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 1,
+        "seed": 710194,
+        "integrand": "18*x**2 - 2*x + 1",
+        "sympy_rules": [
+          "i_sum",
+          "i_const",
+          "cancel",
+          "i_power",
+          "i_power"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_sum",
+          "i_const",
+          "i_const_factor",
+          "i_power",
+          "i_const_factor",
+          "i_power"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 1,
+        "seed": 710200,
+        "integrand": "4*x*(-3*x - 4)",
+        "sympy_rules": [
+          "expand",
+          "cancel",
+          "i_power",
+          "i_power"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_const_factor",
+          "i_parts",
+          "i_power",
+          "i_const_factor",
+          "i_power"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 1,
+        "seed": 710393,
+        "integrand": "21*x**2 + 12*x + 1",
+        "sympy_rules": [
+          "i_sum",
+          "i_const",
+          "cancel",
+          "i_power",
+          "i_power"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_sum",
+          "i_const",
+          "i_const_factor",
+          "i_power",
+          "i_const_factor",
+          "i_power"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 1,
+        "seed": 710425,
+        "integrand": "12*x**2 + 14*x + 6",
+        "sympy_rules": [
+          "i_sum",
+          "i_const",
+          "cancel",
+          "i_power",
+          "i_power"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_sum",
+          "i_const_factor",
+          "i_power",
+          "i_const",
+          "i_const_factor",
+          "i_power"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 2,
+        "seed": 700137,
+        "integrand": "exp(x)",
+        "sympy_rules": [
+          "i_linear_basis"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_table"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 3,
+        "seed": 700038,
+        "integrand": "12*log(x)*cos(x) + 12*sin(x)/x",
+        "sympy_rules": [
+          "cancel",
+          "i_parts",
+          "i_linear_basis",
+          "cancel",
+          "i_parts",
+          "i_linear_basis",
+          "cancel",
+          "i_parts"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_unprod"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 3,
+        "seed": 700186,
+        "integrand": "(10*x - 1)*exp(5*x**2 - x + 5)",
+        "sympy_rules": [
+          "i_usub",
+          "i_linear_basis"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_ansatz_exp"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 3,
+        "seed": 700016,
+        "integrand": "(8*x - 2)*exp(4*x**2 - 2*x + 5)",
+        "sympy_rules": [
+          "i_usub",
+          "i_linear_basis"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_ansatz_exp"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 3,
+        "seed": 710004,
+        "integrand": "-9*sqrt(2)*exp(x)*cos(x + pi/4)",
+        "sympy_rules": [
+          "i_linear_basis"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_const_factor",
+          "i_cyclic"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 3,
+        "seed": 710243,
+        "integrand": "15*x**2*exp(5*x**3)",
+        "sympy_rules": [
+          "i_usub",
+          "i_linear_basis"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_ansatz_exp"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      },
+      {
+        "level": 3,
+        "seed": 700224,
+        "integrand": "63*log(x) + 63",
+        "sympy_rules": [
+          "cancel",
+          "i_const",
+          "i_table"
+        ],
+        "native_rescued": true,
+        "native_history": [
+          "i_unprod"
+        ],
+        "reason": "sympy_rule_name_or_branch_diff_rescued_by_native_search"
+      }
+    ]
+  },
+  "leg_c1_stratified_l1_l8_native_solve": {
+    "total_problems": 360,
+    "concordance": {
+      "both_solved": 311,
+      "axiom_only": 15,
+      "neither_solved": 11,
+      "sympy_only": 23
+    },
+    "sympy_total_solved": 334,
+    "axiom_native_total_solved": 326,
+    "sympy_cross_verification_of_axiom_answers": {
+      "VERIFIED": 326
+    },
+    "jointly_solved_count": 311,
+    "jointly_solved_log1p_nodes_pearson_r": 0.6283,
+    "jointly_solved_log1p_nodes_spearman_rho": 0.6432,
+    "jointly_solved_plies_spearman_rho": 0.7395,
+    "risch_dead_agreement": {
+      "sym_False_ax_False": 360
+    },
+    "axiom_unsolved_taxonomy": {
+      "censored_node_budget_200": 13,
+      "censored_wall_deadline": 21
+    },
+    "axiom_overall_mean_wall_ms": 590.91,
+    "axiom_overall_median_wall_ms": 14.676,
+    "per_level": {
+      "L1": {
+        "n": 45,
+        "sympy_solved": 45,
+        "axiom_native_solved": 45,
+        "sympy_solve_rate": 1.0,
+        "axiom_solve_rate": 1.0,
+        "concordance": {
+          "both_solved": 45
+        },
+        "sympy_solved_median_nodes": 16,
+        "axiom_solved_median_nodes": 12,
+        "axiom_mean_wall_ms": 3.232,
+        "axiom_p95_wall_ms": 6.459,
+        "unsolved_taxonomy": {}
+      },
+      "L2": {
+        "n": 45,
+        "sympy_solved": 45,
+        "axiom_native_solved": 45,
+        "sympy_solve_rate": 1.0,
+        "axiom_solve_rate": 1.0,
+        "concordance": {
+          "both_solved": 45
+        },
+        "sympy_solved_median_nodes": 4,
+        "axiom_solved_median_nodes": 4,
+        "axiom_mean_wall_ms": 5.624,
+        "axiom_p95_wall_ms": 9.729,
+        "unsolved_taxonomy": {}
+      },
+      "L3": {
+        "n": 45,
+        "sympy_solved": 43,
+        "axiom_native_solved": 45,
+        "sympy_solve_rate": 0.9556,
+        "axiom_solve_rate": 1.0,
+        "concordance": {
+          "both_solved": 43,
+          "axiom_only": 2
+        },
+        "sympy_solved_median_nodes": 4,
+        "axiom_solved_median_nodes": 5,
+        "axiom_mean_wall_ms": 7.934,
+        "axiom_p95_wall_ms": 19.341,
+        "unsolved_taxonomy": {}
+      },
+      "L4": {
+        "n": 45,
+        "sympy_solved": 37,
+        "axiom_native_solved": 37,
+        "sympy_solve_rate": 0.8222,
+        "axiom_solve_rate": 0.8222,
+        "concordance": {
+          "both_solved": 36,
+          "neither_solved": 7,
+          "axiom_only": 1,
+          "sympy_only": 1
+        },
+        "sympy_solved_median_nodes": 5,
+        "axiom_solved_median_nodes": 5,
+        "axiom_mean_wall_ms": 489.236,
+        "axiom_p95_wall_ms": 2502.475,
+        "unsolved_taxonomy": {
+          "censored_node_budget_200": 6,
+          "censored_wall_deadline": 2
+        }
+      },
+      "L5": {
+        "n": 45,
+        "sympy_solved": 38,
+        "axiom_native_solved": 43,
+        "sympy_solve_rate": 0.8444,
+        "axiom_solve_rate": 0.9556,
+        "concordance": {
+          "both_solved": 38,
+          "axiom_only": 5,
+          "neither_solved": 2
+        },
+        "sympy_solved_median_nodes": 4.0,
+        "axiom_solved_median_nodes": 9,
+        "axiom_mean_wall_ms": 265.392,
+        "axiom_p95_wall_ms": 127.789,
+        "unsolved_taxonomy": {
+          "censored_wall_deadline": 2
+        }
+      },
+      "L6": {
+        "n": 45,
+        "sympy_solved": 44,
+        "axiom_native_solved": 30,
+        "sympy_solve_rate": 0.9778,
+        "axiom_solve_rate": 0.6667,
+        "concordance": {
+          "both_solved": 30,
+          "sympy_only": 14,
+          "neither_solved": 1
+        },
+        "sympy_solved_median_nodes": 5.0,
+        "axiom_solved_median_nodes": 6.0,
+        "axiom_mean_wall_ms": 2302.192,
+        "axiom_p95_wall_ms": 8870.193,
+        "unsolved_taxonomy": {
+          "censored_wall_deadline": 11,
+          "censored_node_budget_200": 4
+        }
+      },
+      "L7": {
+        "n": 45,
+        "sympy_solved": 40,
+        "axiom_native_solved": 39,
+        "sympy_solve_rate": 0.8889,
+        "axiom_solve_rate": 0.8667,
+        "concordance": {
+          "axiom_only": 4,
+          "both_solved": 35,
+          "sympy_only": 5,
+          "neither_solved": 1
+        },
+        "sympy_solved_median_nodes": 4.5,
+        "axiom_solved_median_nodes": 5,
+        "axiom_mean_wall_ms": 1108.935,
+        "axiom_p95_wall_ms": 6142.72,
+        "unsolved_taxonomy": {
+          "censored_wall_deadline": 5,
+          "censored_node_budget_200": 1
+        }
+      },
+      "L8": {
+        "n": 45,
+        "sympy_solved": 42,
+        "axiom_native_solved": 42,
+        "sympy_solve_rate": 0.9333,
+        "axiom_solve_rate": 0.9333,
+        "concordance": {
+          "both_solved": 39,
+          "sympy_only": 3,
+          "axiom_only": 3
+        },
+        "sympy_solved_median_nodes": 4.0,
+        "axiom_solved_median_nodes": 7.0,
+        "axiom_mean_wall_ms": 544.74,
+        "axiom_p95_wall_ms": 1053.302,
+        "unsolved_taxonomy": {
+          "censored_node_budget_200": 2,
+          "censored_wall_deadline": 1
+        }
+      }
+    },
+    "divergent_examples": [
+      {
+        "kind": "axiom_only",
+        "level": 3,
+        "seed": 710029,
+        "integrand": "8*x + 24*exp(x)*log(x) + 24*exp(x)/x",
+        "sympy_nodes": 78,
+        "axiom_nodes": 4,
+        "axiom_plies": 1,
+        "axiom_history": [
+          "i_linear_basis"
+        ],
+        "axiom_answer": "4*x**2 + 24*exp(x)*log(x)"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 3,
+        "seed": 710419,
+        "integrand": "-25*x**4 + 2*exp(x)*log(x) + 2*exp(x)/x",
+        "sympy_nodes": 87,
+        "axiom_nodes": 4,
+        "axiom_plies": 1,
+        "axiom_history": [
+          "i_linear_basis"
+        ],
+        "axiom_answer": "(-5)*x**5 + 2*exp(x)*log(x)"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 4,
+        "seed": 710333,
+        "integrand": "36*(5*x + 2)**2*cos(5*x**2 + 4*x + 1) - 16*(4*x - 3*sin(6*x) + 2)*sin(4*x**2 + 4*x + cos(6*x) + 5) + 90*sin(5*x**2 + 4*x + 1)",
+        "sympy_nodes": 104,
+        "axiom_nodes": 9,
+        "axiom_plies": 2,
+        "axiom_history": [
+          "i_unprod",
+          "i_linear_basis"
+        ],
+        "axiom_answer": "8*cos(4*x + 4*x**2 + cos(6*x) + 5) + 36*sin(4*x + 5*x**2 + 1) + 90*x*sin(4*x + 5*x**2 + 1)"
+      },
+      {
+        "kind": "sympy_only",
+        "level": 4,
+        "seed": 2100064,
+        "integrand": "14*(8*x - 3)*sin(4*x**2 - 3*x + 2)*cos(x) + 14*sin(x)*cos(4*x**2 - 3*x + 2)",
+        "sympy_nodes": 19,
+        "sympy_plies": 5,
+        "axiom_nodes": 200,
+        "axiom_expired": false,
+        "axiom_dead_reason": ""
+      },
+      {
+        "kind": "axiom_only",
+        "level": 5,
+        "seed": 710396,
+        "integrand": "10*x*log(x)**2 + 10*x*log(x) - 36*exp(4*x)*sin(4*x) + 36*exp(4*x)*cos(4*x)",
+        "sympy_nodes": 104,
+        "axiom_nodes": 122,
+        "axiom_plies": 5,
+        "axiom_history": [
+          "i_sum",
+          "i_log_power",
+          "i_cyclic",
+          "i_cyclic",
+          "i_log_power"
+        ],
+        "axiom_answer": "(-9/8)*((-4)*cos(4*x) + 4*sin(4*x))*exp(4*x) + 9/8*(4*cos(4*x) + 4*sin(4*x))*exp(4*x) + 10*((-1/2)*log(x) + 1/2*log(x)**2 + 1/4)*x**2 + 10*(1/2*log(x) - 1/4)*x**2"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 5,
+        "seed": 700070,
+        "integrand": "14*x*(log(3*x) + 1)*log(3*x)",
+        "sympy_nodes": 16,
+        "axiom_nodes": 43,
+        "axiom_plies": 4,
+        "axiom_history": [
+          "cancel",
+          "i_sum",
+          "i_log_power",
+          "i_log_power"
+        ],
+        "axiom_answer": "14*((-1/2)*log(3*x) + 1/2*log(3*x)**2 + 1/4)*x**2 + 14*(1/2*log(3*x) - 1/4)*x**2"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 5,
+        "seed": 700085,
+        "integrand": "16*x*(log(2*x) + 1)*log(2*x)",
+        "sympy_nodes": 16,
+        "axiom_nodes": 43,
+        "axiom_plies": 4,
+        "axiom_history": [
+          "cancel",
+          "i_sum",
+          "i_log_power",
+          "i_log_power"
+        ],
+        "axiom_answer": "16*((-1/2)*log(2*x) + 1/2*log(2*x)**2 + 1/4)*x**2 + 16*(1/2*log(2*x) - 1/4)*x**2"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 5,
+        "seed": 710333,
+        "integrand": "1 + 12/sqrt(1 - 4*x**2)",
+        "sympy_nodes": 110,
+        "axiom_nodes": 14,
+        "axiom_plies": 3,
+        "axiom_history": [
+          "i_sum",
+          "i_inverse_trig",
+          "i_const"
+        ],
+        "axiom_answer": "x + 6*asin(2*x)"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 5,
+        "seed": 710495,
+        "integrand": "-exp(4*x)*sin(x) + 4*exp(4*x)*cos(x) + 2*log(2*x)**2 + 4*log(2*x)",
+        "sympy_nodes": 59,
+        "axiom_nodes": 108,
+        "axiom_plies": 5,
+        "axiom_history": [
+          "i_sum",
+          "i_log_power",
+          "i_cyclic",
+          "i_cyclic",
+          "i_log_power"
+        ],
+        "axiom_answer": "(-1/17)*(-cos(x) + 4*sin(x))*exp(4*x) + 4/17*(4*cos(x) + sin(x))*exp(4*x) + 2*x*((-2)*log(2*x) + log(2*x)**2 + 2) + 4*x*(log(2*x) - 1)"
+      },
+      {
+        "kind": "sympy_only",
+        "level": 6,
+        "seed": 2100153,
+        "integrand": "2*(12*x**4 + 24*x**3 + 51*x**2 - 4)/(9*x**4 + 18*x**3 + 33*x**2 + 24*x + 16)",
+        "sympy_nodes": 5,
+        "sympy_plies": 1,
+        "axiom_nodes": 10,
+        "axiom_expired": true,
+        "axiom_dead_reason": ""
+      },
+      {
+        "kind": "sympy_only",
+        "level": 6,
+        "seed": 2100077,
+        "integrand": "18*(3*x + 3)/sqrt(4*x + 3) + 27*sqrt(4*x + 3) + sqrt(8*x + 3)*(9*x**2 - 2) + 3*log(5*x)**2 + 6*log(5*x) + 3 + 2/(4*x**2 + 1) + 4*(3*x**3 - 2*x + 3)/sqrt(8*x + 3)",
+        "sympy_nodes": 64,
+        "sympy_plies": 9,
+        "axiom_nodes": 200,
+        "axiom_expired": false,
+        "axiom_dead_reason": ""
+      },
+      {
+        "kind": "sympy_only",
+        "level": 6,
+        "seed": 2100175,
+        "integrand": "(80*x**4 - 128*x**3 + 53*x**2 - 10*x + 4)/(x**2*(25*x**2 - 40*x + 16))",
+        "sympy_nodes": 5,
+        "sympy_plies": 1,
+        "axiom_nodes": 10,
+        "axiom_expired": true,
+        "axiom_dead_reason": ""
+      },
+      {
+        "kind": "sympy_only",
+        "level": 6,
+        "seed": 2100012,
+        "integrand": "36*exp(4*x)*sin(2*x) + 12*exp(4*x)*sin(4*x) + 18*exp(4*x)*cos(2*x) + 12*exp(4*x)*cos(4*x) + 18*exp(2*x)*sin(2*x) + 18*exp(2*x)*cos(2*x) + 3*log(5*x)**2 + 6*log(5*x)",
+        "sympy_nodes": 5,
+        "sympy_plies": 1,
+        "axiom_nodes": 200,
+        "axiom_expired": false,
+        "axiom_dead_reason": ""
+      },
+      {
+        "kind": "sympy_only",
+        "level": 6,
+        "seed": 2100013,
+        "integrand": "(5*x**4 + 53*x**2 - 6*x + 28)/(x**4 + 8*x**2 + 16)",
+        "sympy_nodes": 5,
+        "sympy_plies": 1,
+        "axiom_nodes": 8,
+        "axiom_expired": true,
+        "axiom_dead_reason": ""
+      },
+      {
+        "kind": "sympy_only",
+        "level": 6,
+        "seed": 2100044,
+        "integrand": "((9*x**2 + 1)*(6*x**2*log(x)**2 + 4*x**2*log(x) + x**2*log(244140625)*log(x) + x**2*log(625) + 6*x**2*log(5)**2 - 21*exp(4*x)*sin(3*x) + 28*exp(4*x)*cos(3*x) + 6*sqrt(2)*exp(x)*cos(x + pi/4) + 3) + 21)/(9*x**2 + 1)",
+        "sympy_nodes": 10,
+        "sympy_plies": 2,
+        "axiom_nodes": 4,
+        "axiom_expired": true,
+        "axiom_dead_reason": ""
+      },
+      {
+        "kind": "sympy_only",
+        "level": 6,
+        "seed": 2100096,
+        "integrand": "(75*x**4 - 30*x**3 + 69*x**2 - 46*x + 13)/(25*x**4 - 10*x**3 + 21*x**2 - 4*x + 4)",
+        "sympy_nodes": 5,
+        "sympy_plies": 1,
+        "axiom_nodes": 10,
+        "axiom_expired": true,
+        "axiom_dead_reason": ""
+      },
+      {
+        "kind": "axiom_only",
+        "level": 7,
+        "seed": 2100108,
+        "integrand": "5*(3*(2*x + 1)*log(4*x + 2) + 2*(9*x**2 + 1)*atan(3*x))/((2*x + 1)*(9*x**2 + 1))",
+        "sympy_nodes": 114,
+        "axiom_nodes": 5,
+        "axiom_plies": 1,
+        "axiom_history": [
+          "i_linear_basis"
+        ],
+        "axiom_answer": "5*atan(3*x)*log(4*x + 2)"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 7,
+        "seed": 2100249,
+        "integrand": "3*(2*(x + 2)*log(2*x + 4) + (4*x**2 + 1)*atan(2*x))/((x + 2)*(4*x**2 + 1))",
+        "sympy_nodes": 128,
+        "axiom_nodes": 5,
+        "axiom_plies": 1,
+        "axiom_history": [
+          "i_linear_basis"
+        ],
+        "axiom_answer": "3*atan(2*x)*log(2*x + 4)"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 7,
+        "seed": 2100150,
+        "integrand": "4*((x + 1)*log(2*x + 2) + (x**2 + 1)*atan(x))/((x + 1)*(x**2 + 1))",
+        "sympy_nodes": 104,
+        "axiom_nodes": 5,
+        "axiom_plies": 1,
+        "axiom_history": [
+          "i_linear_basis"
+        ],
+        "axiom_answer": "4*atan(x)*log(2*x + 2)"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 7,
+        "seed": 2100235,
+        "integrand": "3*(3*(x + 1)*log(2*x + 2) + (9*x**2 + 1)*atan(3*x))/((x + 1)*(9*x**2 + 1))",
+        "sympy_nodes": 118,
+        "axiom_nodes": 5,
+        "axiom_plies": 1,
+        "axiom_history": [
+          "i_linear_basis"
+        ],
+        "axiom_answer": "3*atan(3*x)*log(2*x + 2)"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 8,
+        "seed": 950010,
+        "integrand": "(8*x*(x + 2)*(3*x + 1)*log(x)*cos(log(3*x**2 + 2*x + 3)) - x*(3*x**2 + 2*x + 3)*sin(log(x + 2)) + 4*(x + 2)*(3*x**2 + 2*x + 3)*sin(log(3*x**2 + 2*x + 3)))/(x*(x + 2)*(3*x**2 + 2*x + 3))",
+        "sympy_nodes": 182,
+        "axiom_nodes": 4,
+        "axiom_plies": 1,
+        "axiom_history": [
+          "i_linear_basis"
+        ],
+        "axiom_answer": "4*log(x)*sin(log(2*x + 3*x**2 + 3)) + cos(log(x + 2))"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 8,
+        "seed": 950028,
+        "integrand": "(3*x*(2*x + 1)*cos(log(3*x**2 + 3*x + 3)) + 3*(x**2 + x + 1)*sin(log(3*x**2 + 3*x + 3)))/(x**2 + x + 1)",
+        "sympy_nodes": 180,
+        "axiom_nodes": 5,
+        "axiom_plies": 1,
+        "axiom_history": [
+          "i_linear_basis"
+        ],
+        "axiom_answer": "3*x*sin(log(3*x + 3*x**2 + 3))"
+      },
+      {
+        "kind": "axiom_only",
+        "level": 8,
+        "seed": 950145,
+        "integrand": "4*x*(2*x**2*cos(log(4*x**2 + 2)) + (2*x**2 + 1)*sin(log(4*x**2 + 2)))/(2*x**2 + 1)",
+        "sympy_nodes": 141,
+        "axiom_nodes": 7,
+        "axiom_plies": 1,
+        "axiom_history": [
+          "i_linear_basis"
+        ],
+        "axiom_answer": "2*x**2*sin(log(4*x**2 + 2))"
+      }
+    ]
+  },
+  "leg_c2_router_autopsy_130": {
+    "total_rows": 130,
+    "markov_solved": 120,
+    "policy_solved": 122,
+    "historical_markov_union_policy": 125,
+    "axiom_native_b200_solved": 124,
+    "axiom_native_sympy_verified": 124,
+    "three_way_union_b200": 127,
+    "axiom_rescues_where_policy_failed": [
+      {
+        "i": 74,
+        "level": 5,
+        "integrand": "(9*log(4*x) + 18)*log(4*x)",
+        "markov": false,
+        "policy": false,
+        "axiom_nodes": 31,
+        "axiom_history": [
+          "i_parts",
+          "i_log_power",
+          "i_linear_basis"
+        ]
+      },
+      {
+        "i": 77,
+        "level": 5,
+        "integrand": "12*x*(log(3*x) + 1)*log(3*x)",
+        "markov": true,
+        "policy": false,
+        "axiom_nodes": 43,
+        "axiom_history": [
+          "cancel",
+          "i_sum",
+          "i_log_power",
+          "i_log_power"
+        ]
+      },
+      {
+        "i": 108,
+        "level": 5,
+        "integrand": "14*x*(log(3*x) + 1)*log(3*x)",
+        "markov": true,
+        "policy": false,
+        "axiom_nodes": 43,
+        "axiom_history": [
+          "cancel",
+          "i_sum",
+          "i_log_power",
+          "i_log_power"
+        ]
+      },
+      {
+        "i": 126,
+        "level": 5,
+        "integrand": "(9*log(3*x) + 18)*log(3*x)",
+        "markov": false,
+        "policy": false,
+        "axiom_nodes": 31,
+        "axiom_history": [
+          "i_parts",
+          "i_log_power",
+          "i_linear_basis"
+        ]
+      }
+    ],
+    "historical_5_neither_autopsy": [
+      {
+        "i": 42,
+        "level": 4,
+        "est_cost": 7.634,
+        "integrand": "(72*sqrt(x)*(x + 3*(2*x**2 - 1)**2)*exp(8*x**3 - 12*x + 12) + 4*(4*sqrt(x)*(4*x + 1) + sqrt(3))*exp(sqrt(3)*sqrt(x) + 4*x**2 + 2*x + 4))/sqrt(x)",
+        "dead_reason": "",
+        "axiom_b200_solved": false,
+        "axiom_b200_nodes": 200,
+        "axiom_b1000_w5_solved": false,
+        "axiom_b1000_w5_nodes": 368,
+        "axiom_b1000_w5_verify": "UNSOLVED",
+        "axiom_b1000_w5_history": []
+      },
+      {
+        "i": 46,
+        "level": 4,
+        "est_cost": 4.607,
+        "integrand": "(-20*x - 4)*sin(x)*sin(5*x**2 + 2*x + 4) + 2*cos(x)*cos(5*x**2 + 2*x + 4)",
+        "dead_reason": "",
+        "axiom_b200_solved": false,
+        "axiom_b200_nodes": 200,
+        "axiom_b1000_w5_solved": true,
+        "axiom_b1000_w5_nodes": 518,
+        "axiom_b1000_w5_verify": "VERIFIED",
+        "axiom_b1000_w5_history": [
+          "i_sum",
+          "i_parts",
+          "i_const_factor",
+          "i_const_factor",
+          "i_const_factor",
+          "cancel",
+          "i_parts",
+          "i_table",
+          "i_parts",
+          "i_linear_basis",
+          "subs_eval",
+          "i_sum",
+          "i_const_factor",
+          "i_const_factor",
+          "cancel",
+          "i_sum",
+          "i_const_factor",
+          "i_const_factor"
+        ]
+      },
+      {
+        "i": 74,
+        "level": 5,
+        "est_cost": 5.64,
+        "integrand": "(9*log(4*x) + 18)*log(4*x)",
+        "dead_reason": "",
+        "axiom_b200_solved": true,
+        "axiom_b200_nodes": 31,
+        "axiom_b1000_w5_solved": true,
+        "axiom_b1000_w5_nodes": 51,
+        "axiom_b1000_w5_verify": "VERIFIED",
+        "axiom_b1000_w5_history": [
+          "i_parts",
+          "i_linear_basis",
+          "i_linear_basis"
+        ]
+      },
+      {
+        "i": 93,
+        "level": 5,
+        "est_cost": 7.33,
+        "integrand": "((4*x**2 + 1)*(3*x**2*log(5*x)**2 + 2*x**2*log(5*x) + 1) + 8)/(4*x**2 + 1)",
+        "dead_reason": "",
+        "axiom_b200_solved": false,
+        "axiom_b200_nodes": 57,
+        "axiom_b1000_w5_solved": false,
+        "axiom_b1000_w5_nodes": 33,
+        "axiom_b1000_w5_verify": "UNSOLVED",
+        "axiom_b1000_w5_history": []
+      },
+      {
+        "i": 126,
+        "level": 5,
+        "est_cost": 5.64,
+        "integrand": "(9*log(3*x) + 18)*log(3*x)",
+        "dead_reason": "",
+        "axiom_b200_solved": true,
+        "axiom_b200_nodes": 31,
+        "axiom_b1000_w5_solved": true,
+        "axiom_b1000_w5_nodes": 51,
+        "axiom_b1000_w5_verify": "VERIFIED",
+        "axiom_b1000_w5_history": [
+          "i_parts",
+          "i_linear_basis",
+          "i_linear_basis"
+        ]
+      }
+    ]
+  },
+  "proposed_native_dataset_spec": {
+    "schema_version": "axiom_difficulty_v1",
+    "engine_fence": "engine == 'axiom_native' (never mixed with legacy SymPy verify_p=0.1 labels)",
+    "provenance_fields": [
+      "axiom_git_sha",
+      "interface_version",
+      "budget",
+      "width",
+      "max_plies",
+      "deadline_ms",
+      "use_macros"
+    ],
+    "split_leakage_controls": [
+      "Deduplicate across train/val/test by BOTH raw integrand sstr AND axiom_sym.canonical(integrand, 'x')",
+      "Pass explicit exclude= canonical integrand sets when generating eval splits (never seed offsets alone)",
+      "Stratify by generator level L1..L8 and syntactic operator family"
+    ],
+    "censoring_and_outcome_fields": [
+      "solved (bool)",
+      "outcome_status in {'SOLVED_VERIFIED', 'RISCH_CERTIFIED_DEAD', 'EXHAUSTED_FINITE_DEAD_END', 'CENSORED_NODE_BUDGET', 'CENSORED_WALL_DEADLINE'}",
+      "nodes_expanded (int, verify_p=1.0 eager oracle edges)",
+      "total_plies (int, including algebraic normalization moves)",
+      "carrier_plies (int, excluding cancel/expand/subs_eval)",
+      "dead_reason (str, empty if uncertified)",
+      "winning_history (list[str], replay_verify-checked)"
+    ],
+    "modeling_guidance": "Train survival/Tobit or multi-head classification+cost estimators that treat CENSORED_NODE_BUDGET and CENSORED_WALL_DEADLINE as right-censored lower bounds (nodes >= B) rather than point-mass targets at log1p(200), while separating RISCH_CERTIFIED_DEAD and EXHAUSTED_FINITE_DEAD_END as distinct structural classes."
+  }
+}

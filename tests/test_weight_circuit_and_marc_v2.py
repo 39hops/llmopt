@@ -20,7 +20,10 @@ from llmopt.weightspace.circuits import (
     apply_hyperoctahedral_gauge,
     apply_row_only_perm,
     extract_gauge_circuit22,
+    extract_gauge_circuit23_jet4,
+    extract_gauge_circuit26,
     extract_gauge_poly_paths17,
+    extract_origin_jet_higher,
 )
 from llmopt.weightspace.reader import _LAYER_IDS, HIDDEN, WeightReader, tokenize
 from llmopt.weightspace.subjects import canonicalize, forward
@@ -142,3 +145,35 @@ def test_mode5_predict_lean_supports_new_div_clear_tactic_and_tag06_decode():
     bad_arc = hdr + bytes(bad_schema) + dict_b + payload
     with pytest.raises(ValueError, match="long subtree"):
         decompress_marc(bad_arc)
+
+
+def test_fourth_and_fifth_order_origin_jet_contractions_match_autograd_and_gauge():
+    w = _sample_weights(17)
+    w64 = [t.double() for t in w]
+    x0 = torch.zeros((1, 1), dtype=torch.float64, requires_grad=True)
+    h1 = torch.tanh(x0 @ w64[0].T + w64[1])
+    h2 = torch.tanh(h1 @ w64[2].T + w64[3])
+    y = (h2 @ w64[4].T + w64[5])[0, 0]
+
+    d1 = torch.autograd.grad(y, x0, create_graph=True)[0][0, 0]
+    d2 = torch.autograd.grad(d1, x0, create_graph=True)[0][0, 0]
+    d3 = torch.autograd.grad(d2, x0, create_graph=True)[0][0, 0]
+    d4 = torch.autograd.grad(d3, x0, create_graph=True)[0][0, 0]
+    d5 = torch.autograd.grad(d4, x0, create_graph=False)[0][0, 0]
+
+    c4, c5, _, _ = extract_origin_jet_higher(w)
+    assert abs(c4 - float(d4.detach()) / 24.0) < 1e-10
+    assert abs(c5 - float(d5.detach()) / 120.0) < 1e-10
+
+    g = torch.Generator().manual_seed(123)
+    p1 = torch.randperm(HIDDEN, generator=g)
+    p2 = torch.randperm(HIDDEN, generator=g)
+    s1 = torch.where(torch.randint(0, 2, (HIDDEN,), generator=g) == 0, -1.0, 1.0)
+    s2 = torch.where(torch.randint(0, 2, (HIDDEN,), generator=g) == 0, -1.0, 1.0)
+    wg = apply_hyperoctahedral_gauge(w, p1, s1, p2, s2)
+    assert torch.allclose(
+        extract_gauge_circuit23_jet4(w), extract_gauge_circuit23_jet4(wg), atol=1e-5
+    )
+    assert torch.allclose(
+        extract_gauge_circuit26(w), extract_gauge_circuit26(wg), atol=1e-5
+    )

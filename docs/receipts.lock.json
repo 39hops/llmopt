@@ -7150,6 +7150,41 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_03/axiom_difficulty_replication.json": {
+   "bytes": 30583,
+   "exists": true,
+   "sha256": "644c780cc4ff50b574d8df2dd8d048c4506727811c8e5435fc757ee36c267948",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_03/lean_typed_trig_verification.json": {
+   "bytes": 15470,
+   "exists": true,
+   "sha256": "8949a6314f309bdae0b4a37461dd47d6b98e1db17fff567f27eaf2b307e58df3",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_03/marb_v21_bench.json": {
+   "bytes": 107046,
+   "exists": true,
+   "sha256": "907552a195e8efb81d44fed8527abf935e6fbc8cd41503516a41f2e9c548e164",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_03/numerical_storage_and_roofline.json": {
+   "bytes": 46048,
+   "exists": true,
+   "sha256": "5ed6118f115dc444da38b3d1259629b3957e1f1aeeeab0494bf7e9a19c1e67ca",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_03/weight_circuit_jet4.json": {
+   "bytes": 5182,
+   "exists": true,
+   "sha256": "e2cce568295d08c922b391902d51c14c4aaef2170846c7ee94f126ebd64aa1f4",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,
