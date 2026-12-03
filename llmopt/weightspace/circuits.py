@@ -113,3 +113,71 @@ def extract_gauge_circuit22(weights: list[torch.Tensor]) -> torch.Tensor:
 
     jet5 = torch.tensor([c0, c1, c2, c3, c_energy], dtype=torch.float32)
     return torch.cat([poly17, jet5], dim=0)
+
+
+def extract_origin_jet_higher(weights: list[torch.Tensor]) -> tuple[float, float, float, float]:
+    """Exact 4th- and 5th-order Faà di Bruno origin Maclaurin contractions (x = 0 only):
+    returns (c4 = f^(4)(0)/24, c5 = f^(5)(0)/120, jet2_norm, jet4_ratio).
+    """
+    w1 = weights[0][:, 0].double()
+    b1 = weights[1].double()
+    w2 = weights[2].double()
+    b2 = weights[3].double()
+    w3 = weights[4][0, :].double()
+
+    t1 = torch.tanh(b1)
+    s1 = 1.0 - t1.pow(2)
+    q1 = s1 * w1
+    q2 = (-2.0 * t1 * s1) * w1.pow(2)
+    q3 = (-2.0 * s1 * (1.0 - 3.0 * t1.pow(2))) * w1.pow(3)
+    q4 = (8.0 * t1 * s1 * (2.0 - 3.0 * t1.pow(2))) * w1.pow(4)
+    q5 = (8.0 * s1 * (2.0 - 15.0 * t1.pow(2) + 15.0 * t1.pow(4))) * w1.pow(5)
+
+    u2_0 = w2 @ t1 + b2
+    t2 = torch.tanh(u2_0)
+    s2 = 1.0 - t2.pow(2)
+    beta2 = -2.0 * t2 * s2
+    gamma2 = -2.0 * s2 * (1.0 - 3.0 * t2.pow(2))
+    delta2 = 8.0 * t2 * s2 * (2.0 - 3.0 * t2.pow(2))
+    eps2 = 8.0 * s2 * (2.0 - 15.0 * t2.pow(2) + 15.0 * t2.pow(4))
+
+    z1 = w2 @ q1
+    z2 = w2 @ q2
+    z3 = w2 @ q3
+    z4 = w2 @ q4
+    z5 = w2 @ q5
+
+    c2 = float(0.5 * (w3 @ (beta2 * z1.pow(2) + s2 * z2)))
+    h2_4 = (
+        delta2 * z1.pow(4)
+        + 6.0 * gamma2 * z1.pow(2) * z2
+        + beta2 * (3.0 * z2.pow(2) + 4.0 * z1 * z3)
+        + s2 * z4
+    )
+    h2_5 = (
+        eps2 * z1.pow(5)
+        + 10.0 * delta2 * z1.pow(3) * z2
+        + gamma2 * (15.0 * z1 * z2.pow(2) + 10.0 * z1.pow(2) * z3)
+        + beta2 * (10.0 * z2 * z3 + 5.0 * z1 * z4)
+        + s2 * z5
+    )
+    c4 = float((1.0 / 24.0) * (w3 @ h2_4))
+    c5 = float((1.0 / 120.0) * (w3 @ h2_5))
+    jet2_norm = float((s2.sqrt() * z2).norm())
+    jet4_ratio = float(c4 / (abs(c2) + 0.05))
+    return (c4, c5, jet2_norm, jet4_ratio)
+
+
+def extract_gauge_circuit23_jet4(weights: list[torch.Tensor]) -> torch.Tensor:
+    """22-feature probe + single 4th-order Maclaurin contraction c4 = f^(4)(0)/24."""
+    base22 = extract_gauge_circuit22(weights)
+    c4, _, _, _ = extract_origin_jet_higher(weights)
+    return torch.cat([base22, torch.tensor([c4], dtype=torch.float32)], dim=0)
+
+
+def extract_gauge_circuit26(weights: list[torch.Tensor]) -> torch.Tensor:
+    """22-feature probe + (c4, c5, jet2_norm, jet4_ratio) evaluated strictly at x = 0."""
+    base22 = extract_gauge_circuit22(weights)
+    c4, c5, jet2_norm, jet4_ratio = extract_origin_jet_higher(weights)
+    extra = torch.tensor([c4, c5, jet2_norm, jet4_ratio], dtype=torch.float32)
+    return torch.cat([base22, extra], dim=0)

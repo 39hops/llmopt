@@ -400,6 +400,16 @@ The magic detector (physics night 3: Liouville 1835 as the Gottesman-Knill of in
 - `_check(kind, expr, truth)`
 - `main(n: int, budget: int) -> None`
 
+### scripts/bench_marb_v21.py
+MARB v2.1 shared-dictionary, block-size, random-access, and >4 GiB streaming benchmark.
+
+- `sha256_bytes(data: bytes) -> str`
+- `build_frozen_corpora() -> dict[str, tuple[bytes, str]]`
+- `bench_std_codec(name: str, raw: bytes, iters: int=2) -> dict`
+- `run_axiom_marc_bench(in_path: Path, extra_args: list[str], iters: int=3) -> dict`
+- `run_disk_random_reader_check(in_path: Path, extra_args: list[str]) -> dict`
+- `main() -> int`
+
 ### scripts/bench_marc_cpp_parity.py
 Cross-language byte-for-byte parity & Release throughput benchmark between Python `llmopt/archive.py` and `axiom` C++23 `axiom-marc` (`ax::marc`).
 
@@ -1376,6 +1386,40 @@ Phase 2: GRPO from birth — the math-native 19M climbs on the Mac.
 - `logp_new(model, tok, g, dev)`
 - `main(cycles: int, src_path: str | None=None, out_path: str | None=None, d: int=384, layers: int=8, ffn: int=1536, heads: int=6, groups_n: int=GROUPS) -> None`
 
+### scripts/study_axiom_difficulty_replication.py
+Native `axiom` replication and audit of historical SymPy difficulty records.
+
+- `_load_axiom_sym()`
+- `fork_sympy_check_antideriv(ans_sstr: str, integrand_sstr: str, timeout_s: float=3.0) -> str` — Fork-isolated SymPy antiderivative check (house rule: NEVER SIGALRM on SymPy).
+- `pearson_r(xs: list[float], ys: list[float]) -> float`
+- `spearman_rho(xs: list[float], ys: list[float]) -> float`
+- `run_leg_a(ax) -> dict` — Leg A: Verify 200 retained solved transitions from data/step_chains.jsonl.
+- `run_leg_b(ax) -> dict` — Leg B: Replay 200 historical SymPy rule sequences via pure-native axiom_sym.replay_verify.
+- `run_leg_c_stratified(ax) -> dict` — Leg C1: 360 stratified L1..L8 problems (45 per level) solved pure-natively.
+- `run_leg_c_router_autopsy(ax) -> dict` — Leg C2: All 130 rows of data/router_autopsy.jsonl vs 125/130 union ceiling.
+- `main() -> int`
+
+### scripts/study_numerical_storage_and_jet4.py
+Bounded study of hash-addressed numerical storage, reversible delta/plane compression, MARB v2.1 indexed tensor lookup, Mac M3 Pro memory-bandwidth roofline, and 4th-order weight-circuit Maclaurin jet invariants (PRE-REG HASH-NUMERICAL-STORAGE-AND-ROOFLINE-0).
+
+- `_extract_pt_tensor_bytes(pt_path: Path, max_bytes: int=8 * 1024 * 1024) -> tuple[bytes, dict[str, torch.Tensor]]`
+- `eval_content_addressed_dedup(name: str, payload: bytes, block_sizes: tuple[int, ...]) -> dict`
+- `_build_whole0t_w4_s16_buffers(w_dense: torch.Tensor) -> tuple[bytes, bytes]` — Encode a 2D float32 weight matrix into canonical WHOLE-0T w4 and s16 binary buffers
+- `run_4a_dedup_experiments() -> dict`
+- `_zstd_compress(data: bytes) -> bytes`
+- `_zstd_decompress(comp: bytes) -> bytes`
+- `_byte_transpose_u16(arr_u16: np.ndarray) -> bytes` — Reversible BF16/FP16 byte-plane split: high byte (sign+7 exp bits) || low byte (1 exp+7 mant bits).
+- `_byte_untranspose_u16(buf: bytes, n_elems: int) -> np.ndarray`
+- `_bf16_exact_exp_mant_split(arr_u16: np.ndarray) -> bytes` — Exact BF16 bit-field separation (ZipNN/DFloat11 style):
+- `_bf16_exact_exp_mant_unsplit(buf: bytes, n_elems: int) -> np.ndarray`
+- `_marb_compress_bytes(raw: bytes, mode: int=1, block_kib: int=256) -> bytes`
+- `eval_bf16_pair_schemes(name: str, base_u16: np.ndarray, target_u16: np.ndarray) -> dict`
+- `run_4b_reversible_delta_experiments() -> dict`
+- `run_4c_marb_indexed_tensor_lookup() -> dict` — Pack an 8.0 MiB [4096, 1024] BF16 weight matrix (blockwise exponent-mantissa split)
+- `run_5_memory_bandwidth_roofline_model() -> dict` — Analytical + empirically anchored memory-bandwidth & out-of-core roofline model
+- `run_6_weight_circuit_jet4_followup() -> dict` — WEIGHT-CIRCUIT-2: Evaluate exact 4th-order Maclaurin jet contraction c4 = f^(4)(0)/24
+- `main() -> int`
+
 ### scripts/study_weight_space_circuits.py
 WEIGHT-CIRCUIT-1 & EXACT-OPT-HILBERT-0 constructive mathematical studies.
 
@@ -1558,6 +1602,15 @@ Validity autopsy: WHERE do the ~38% invalid steps go wrong?
 
 - `classify(cand: str, cur: str, visited: set, valids: list, sp) -> str`
 - `main(ckpt: str, d: int, layers: int, ffn: int, heads: int, n: int, out: str) -> None`
+
+### scripts/verify_lean_typed_trig.py
+Independent Lean 4 kernel qualification for opt-in typed Mathlib Real trig mode.
+
+- `_find_lake() -> str`
+- `_load_axiom_sym()`
+- `_run_lean_source(lake_bin: str, content: str, timeout_s: float=120.0) -> tuple[bool, str]`
+- `_verify_batch(lake_bin: str, batch: list[tuple[str, str]]) -> tuple[list[str], list[tuple[str, str, str]]]`
+- `main() -> int`
 
 ## scratch/
 

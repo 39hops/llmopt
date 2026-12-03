@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 209, reproduce-pinned 10, results-cited 581, spec-cited 74, tool-referenced 4, UNCITED 121 (of 999; library rows that are also doc-cited: 203)
+Census: library 210, reproduce-pinned 10, results-cited 584, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1003; library rows that are also doc-cited: 204)
 
 ## scratch/
 
@@ -889,6 +889,7 @@ Census: library 209, reproduce-pinned 10, results-cited 581, spec-cited 74, tool
 | bench | bench_lookup_static.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | bench | bench_luby.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | bench | bench_magic.py | library | RESULTS, specs | RESULTS×4, specs×1 | 1 | — | — | — |
+| bench | bench_marb_v21.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | bench | bench_marc_cpp_parity.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | bench | bench_marc_syntax_ast.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | bench | bench_marc_v2_streaming.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
@@ -1003,7 +1004,9 @@ Census: library 209, reproduce-pinned 10, results-cited 581, spec-cited 74, tool
 | sol | sol_generate_tables.py | spec-cited | specs | specs×3 | — | — | — | — |
 | step | step_grpo.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
 | step | step_grpo_micro.py | library | RESULTS, specs, TOOLING | RESULTS×45, specs×26, TOOLING×2 | 95 | 4 | 3 | — |
-| study | study_weight_space_circuits.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_axiom_difficulty_replication.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
+| study | study_numerical_storage_and_jet4.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_weight_space_circuits.py | library | RESULTS | RESULTS×4 | 1 | — | — | — |
 | sweep | sweep_lookup.py | UNCITED | — | — | — | — | 1 | — |
 | sweep | sweep_lookup_mlx.py | UNCITED | — | — | — | — | — | — |
 | tabula | tabula_rasa_r0.py | UNCITED | — | — | — | — | — | — |
@@ -1026,3 +1029,4 @@ Census: library 209, reproduce-pinned 10, results-cited 581, spec-cited 74, tool
 | train | train_value_head.py | results-cited | RESULTS, TOOLING | RESULTS×2, TOOLING×1 | — | — | — | — |
 | train | train_weight_reader.py | results-cited | RESULTS, specs | RESULTS×1, specs×4 | — | — | — | — |
 | validity | validity_autopsy.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| verify | verify_lean_typed_trig.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |

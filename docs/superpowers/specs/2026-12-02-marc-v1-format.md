@@ -1,7 +1,7 @@
 # MARC v1 Lossless Mathematical Archive Format Specification
 
-**Date:** 2026-12-02  
-**Status:** Canonical wire specification (MARC v1, Modes `0..4`)  
+**Date:** 2026-12-02 (updated 2026-12-03 for MARB v2.1)  
+**Status:** Canonical wire specification (MARC v1/v2 Modes `0..5` & MARB v1/v2.1 streaming containers)  
 **Implementations:**
 - Reference Python implementation: `llmopt/archive.py` (`39hops/llmopt`)
 - Standalone STL-only C++23 implementation: `include/ax/core/marc.hpp`, `src/core/marc.cpp`, `tools/marc_main.cpp` (`39hops/axiom`)
@@ -235,3 +235,43 @@ Supports bounded-memory `std::istream -> std::ostream` streaming, `uint64_t` (`>
 ### Data Blocks & `16`-Byte EOF Footer
 - **Data Block (`raw_block_len > 0`):** `u32 raw_block_len` (`1..block_bytes`) + `u32 comp_block_len` + `u32 raw_block_crc32` (IEEE 802.3 `0xEDB88320`) + `u8[comp_block_len]` self-contained inner `MARC` frame.
 - **EOF Footer (`raw_block_len == 0`):** `u32(0)` + `u64 final_total_raw_bytes` + `u32 stream_crc32` (combined across all blocks via $\mathbb{F}_2$ operator squaring `crc32_combine`). Decoders MUST verify every block `CRC-32`, `final_total_raw_bytes`, `declared_raw_bytes` (when `flags & 0x01`), `stream_crc32`, and absence of trailing bytes.
+
+---
+
+## 10. `MARB` v2.1 Shared-Dictionary & Indexed Streaming Container (`version = 2`)
+
+`MARB` v2.1 (`kStreamVersion = 2`) preserves 100% backward compatibility with `MARC` v1/v2 and `MARB` v1 while closing the cross-block dictionary, `copy_params`, and random-access gaps without introducing sequential inter-block entropy-coder dependencies.
+
+### Outer Header (`24` bytes) & Optional Compressed Header Dictionary
+- Uses the same 24-byte outer header layout as §9 with `version = 2` and extended `flags`:
+  - `0x01`: `kStreamFlagKnownTotal` (`declared_raw_bytes` exact)
+  - `0x02`: `kStreamFlagNewlineAlign` (newline-aligned block splits on `[0.75 * B, B]`)
+  - `0x04`: `kStreamFlagHighEntropy` (`O(N)` incompressible block bailout)
+  - `0x08`: `kStreamFlagWarmPpmc` (each block clones a frozen read-only `base_ppmc_arena` synthesized deterministically from the shared dictionary with `0` extra wire bytes)
+  - `0x10`: `kStreamFlagHasHeaderDict` (12-byte header-dictionary prefix + compressed `"MSHD"` blob immediately follows byte `24`)
+  - `(flags >> 5) & 0x07`: `DictMode` (`0 = kNone`, `1 = kAtomsOnly`, `2 = kPrefixHeaderDict`, `3 = kBlock0Seed`, `4 = kGlobalHeaderDict`)
+- **Header Dictionary Blob (present iff `flags & 0x10`):**
+  - `u32 dict_comp_len` + `u32 dict_raw_len` (`14 <= dict_raw_len <= 524,288`) + `u32 dict_raw_crc32` + `u8[dict_comp_len]` (`MARC` Mode 3 compressed `"MSHD"` payload). Decoders MUST verify `dict_raw_len <= 524,288` BEFORE allocation and check `crc32_ieee(raw_dict) == dict_raw_crc32`.
+  - Uncompressed `"MSHD"` layout: `"MSHD"` (`4 B`) + `u8 dict_version` (`1`) + `u8 dflags` (`0x01` cells, `0x02` subtrees, `0x04` row templates; `dflags & ~0x07 == 0`) + `AtomDict` (`n_atoms <= 512`) + `u16 n_cells` (`<= 8,192`, each `u16 len <= 16,384` + bytes) + `u16 n_templates` (`<= 8,192`: `lhs` array, `rhs` array with `0xFFFF` sentinel when `rhs == lhs`, `atoms` array) + `u32 subtree_arena_len` (`<= 65,535`) + `u8[subtree_arena_len]`.
+- **`Block0Seed` (`DictMode = 3`):** Emits `0` header dictionary bytes (`flags & 0x10 == 0`). Block `0` is encoded as a self-contained `"MARC"` frame; its decoded bytes deterministically seed `SharedDict` (including up to `64 KiB` of packed column stream for `base_ppmc_arena` warmup) for all blocks $k \ge 1$. Random-access readers decode Block `0` once on cold initialization and cache `SharedDict` for all subsequent $O(1)$ warm block reads.
+
+### Shared-Dictionary Inner Block Frame (`"MRCS"`) & Compressed `copy_params`
+- Blocks referencing a shared dictionary omit redundant per-block `AtomDict` bytes and use inner magic `"MRCS"` (`0x4D 0x52 0x43 0x53`):
+  `char[4] "MRCS"` + `u8 inner_mode` (`2..5`) + `u32 raw_len` + `u8 order` + `u32 n_tokens` + `[Schema if mode in {4, 5}]` + `payload`.
+- **Extended Mode 5 shared-dictionary tags (`col_stream`):**
+  - `0x00, 0x07` + `u16_le(s_idx)`: copies exact frequent cross-block cell `shared.cells[s_idx]` (`s_idx < shared.cells.size()`).
+  - `0x00, 0x08` + `u16_le(shared_off) + u8(ln)`: copies `ln` bytes (`38 <= ln <= 255`, `shared_off + ln <= shared.subtree_arena.size()`) from the immutable `shared.subtree_arena`.
+  - Cross-block `RowTemplate`: when row `r`'s `lhs` matches `shared.templates[t].lhs` and has no earlier intra-block duplicate row, `(tp.rhs, tp.atoms)` is pushed into `refs` (`0x00, 0x80 | k` = `0` side-channel bytes).
+- **Order-1 PPM-C `copy_params` compression:** In `"MRCS"` Mode `4`/`5` schemas, if bit `31` of `cp_hdr` is set (`cp_hdr & 0x80000000`), `cp_raw_len = cp_hdr & 0x7FFFFFFF` (`1 <= cp_raw_len <= 3 * raw_len + 64`) is followed by `u32 cp_comp_len` and `u8[cp_comp_len]` Order-1 byte PPM-C bitstream (`max_trie_nodes = 4,096`).
+
+### Depth-1 Exact-Block Deduplication (`0x80000004`)
+- Within a bounded write-once canonical window (`<= 16 MiB` total raw bytes, max `64` slots), if block `j` is byte-for-byte identical (`CRC-32` + full `memcmp`) to an earlier canonical non-reference block `i < j`, block `j` is emitted with `comp_block_len = 0x80000004` (`kCompFlagDedupRef | 4`) and a 4-byte payload `u32_le(i)`.
+- **Depth-1 invariant:** Canonical targets MUST NOT themselves be dedup references (`!target.is_dedup`), bounding random-access lookup to at most 1 canonical block read (zero reference chains) and rejecting forward/self references (`i >= j`).
+
+### Bounded Footer Block Index & `32`-Byte `"BMF2"` Trailer
+- After the last data block, `MARB` v2.1 writes a 4-byte EOF block sentinel `u32_le(0)`.
+- If `total_blocks <= max_index_entries` (default `262,144`), an array of `total_blocks` **32-byte `IndexRecord`s** follows immediately at `index_offset`:
+  `u64 raw_offset` + `u64 archive_payload_offset` + `u32 raw_len` + `u32 comp_len_and_flag` + `u32 raw_crc32` + `u32 aux_info` (`ref_block_index` if dedup, else `inner_mode`). If `total_blocks > max_index_entries`, the encoder drops the in-RAM index (`index_offset = 0`, `index_crc32 = 0`) so streaming memory stays strictly $O(1)$ on unbounded multi-GiB pipes.
+- Every `MARB` v2.1 stream ends with a **32-byte `"BMF2"` trailer**:
+  `u64 final_total_raw_bytes` + `u32 stream_crc32` + `u32 total_blocks_u32` (`0xFFFFFFFF` if `> 2^32 - 1`) + `u64 index_offset` + `u32 index_crc32` + `char[4] "BMF2"`.
+- `MarbRandomReader(std::istream&)` seeks to `EOF - 32`, validates `"BMF2"` and `index_crc32`, loads only the header, optional shared dictionary, and compact 32 B/block index, and serves `read_block(k)` / `read_raw_slice(offset, len)` via `seekg` without reading non-target blocks into RAM.
