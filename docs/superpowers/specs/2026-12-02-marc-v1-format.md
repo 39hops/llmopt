@@ -275,3 +275,19 @@ Supports bounded-memory `std::istream -> std::ostream` streaming, `uint64_t` (`>
 - Every `MARB` v2.1 stream ends with a **32-byte `"BMF2"` trailer**:
   `u64 final_total_raw_bytes` + `u32 stream_crc32` + `u32 total_blocks_u32` (`0xFFFFFFFF` if `> 2^32 - 1`) + `u64 index_offset` + `u32 index_crc32` + `char[4] "BMF2"`.
 - `MarbRandomReader(std::istream&)` seeks to `EOF - 32`, validates `"BMF2"` and `index_crc32`, loads only the header, optional shared dictionary, and compact 32 B/block index, and serves `read_block(k)` / `read_raw_slice(offset, len)` via `seekg` without reading non-target blocks into RAM.
+
+---
+
+## 11. `MARB` v2.2 Content-Defined Chunking (`--cdc`, Zero Wire-Format Bump)
+
+Fixed-offset block chunking suffers catastrophic boundary-shift desynchronization whenever an insertion, deletion, or unaligned prefix precedes a repeated segment (e.g., `multi_math_stream_10mb` had `0` dedup hits under fixed `256 KiB` chunks because its middle `zx_farm1` slice had length `2,499,768 B`, shifting all subsequent block boundaries by `+140,472 B`).
+
+`MARB` v2.2 (`StreamOptions::content_defined_chunking = true`, CLI `--cdc`) adds shift-resilient **Normalized FastCDC** strictly inside the chunk-boundary producer while preserving **100% `MARB` v2 (`version = 2`) wire compatibility**:
+
+1. **64-bit Gear Rolling Hash (`kGearTable`):** Compile-time deterministic `SplitMix64(0x4D41524243444331ULL + i)` 256-entry table with step `fp = (fp << 1) + kGearTable[byte]`, whose top bit depends on a local causal window of `<= 64` bytes (guaranteed re-synchronization within one block after an arbitrary byte insertion).
+2. **Normalized Two-Mask Chunking (`[min_chunk, normal_chunk, max_chunk]`):**
+   - Given target `B = opts.block_bytes` (`--block-kib`), sets `min_chunk = max(256, B / 4)`, `normal_chunk = B`, and `max_chunk = min(kMaxStreamBlockBytes, 2 * B)`.
+   - Writes `hdr_block_bytes = max_chunk` in the 24-byte `MARB` header so unmodified `MARB` v2 decoders, `MarbRandomReader` binary-search `IndexRecord` offsets, and `max_dedup_slots_for_block` validate variable-sized CDC blocks (`raw_block_len <= max_chunk`) with zero format changes.
+   - Uses strict mask (`bits + 1` top MSBs zero) on `[min_chunk, normal_chunk)` and relaxed mask (`max(1, bits - 1)` top MSBs zero) on `[normal_chunk, max_chunk)` to concentrate chunk lengths tightly around `B` and prevent pathologically tiny or max-capped tail runs.
+3. **Shift-Invariant Local Forward Newline Snapping (`<= 2048 B`):** When `newline_align` is enabled, once the Gear hash fires at anchor `pos`, the splitter scans forward up to `min(max_chunk, pos + 2048)` for the first `'\n'` so Mode 4/5 JSONL blocks remain cleanly line-aligned while keeping the cut point 100% determined by local content around `pos` (never dependent on block-start offset).
+4. **Determinism & Parallelism:** Because `read_next_chunk` cuts chunks sequentially on the input stream before dispatching independent `(block_index, raw_chunk)` jobs to the worker pool, archive bytes are **bit-for-bit identical** between `--threads 1` and `--threads 8`.

@@ -1,0 +1,574 @@
+{
+  "experiment": "WEIGHT-CIRCUIT-3-SPECTRAL-INVARIANTS",
+  "elapsed_sec": 65.19,
+  "anti_grid_fence_verified": true,
+  "analytical_sobolev_cliff_and_jet_collision": {
+    "fitting_residual_eps": 0.015,
+    "sobolev_ripple_amplification": {
+      "omega=2.0": {
+        "rms_L2_on_minus2_2": 0.011243,
+        "induced_abs_delta_c2": 0.03,
+        "induced_abs_delta_c4": 0.01,
+        "amplification_c4_over_rms_L2": 0.89
+      },
+      "omega=4.0": {
+        "rms_L2_on_minus2_2": 0.010511,
+        "induced_abs_delta_c2": 0.12,
+        "induced_abs_delta_c4": 0.16,
+        "amplification_c4_over_rms_L2": 15.22
+      },
+      "omega=6.0": {
+        "rms_L2_on_minus2_2": 0.010405,
+        "induced_abs_delta_c2": 0.27,
+        "induced_abs_delta_c4": 0.81,
+        "amplification_c4_over_rms_L2": 77.85
+      },
+      "omega=8.0": {
+        "rms_L2_on_minus2_2": 0.010698,
+        "induced_abs_delta_c2": 0.48,
+        "induced_abs_delta_c4": 2.56,
+        "amplification_c4_over_rms_L2": 239.31
+      }
+    },
+    "origin_jet_sin_vs_leg_p3_collision": {
+      "collision_frequency_scale_w_star": 1.006584,
+      "lies_inside_benchmark_band_0p75_1p25": true,
+      "sin_c3_over_c1_at_w_star": -0.41666667,
+      "leg_p3_c3_over_c1": -0.41666667,
+      "origin_jet_difference_up_to_order_4": 0.0
+    }
+  },
+  "tier_b_gaunt_legendre_vs_true_mlp_modes_seed0": {
+    "raw_taylor_P1_r": 0.316,
+    "wiener_hermite_P1_r": 0.9756,
+    "raw_taylor_P2_r": 0.6447,
+    "wiener_hermite_P2_r": 0.9838,
+    "raw_taylor_P3_r": 0.6325,
+    "wiener_hermite_P3_r": 0.9853,
+    "raw_taylor_P4_r": 0.6545,
+    "wiener_hermite_P4_r": 0.9534
+  },
+  "three_seed_means": {
+    "Baseline_PolyPaths17": {
+      "tier": "TIER_A_ALGEBRAIC",
+      "feature_dim": 17,
+      "mean_regime_U_intact": 0.8972,
+      "mean_regime_N_intact": 0.4056,
+      "mean_regime_N_gauge_G": 0.4056,
+      "mean_regime_N_broken_R": 0.2528,
+      "gauge_drop": 0.0,
+      "wiring_sensitivity_drop": 0.1528,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": false
+    },
+    "Baseline_GaugeCircuit22_Order3": {
+      "tier": "ORIGIN_JET_X0",
+      "feature_dim": 22,
+      "mean_regime_U_intact": 0.9528,
+      "mean_regime_N_intact": 0.6972,
+      "mean_regime_N_gauge_G": 0.6972,
+      "mean_regime_N_broken_R": 0.2361,
+      "gauge_drop": 0.0,
+      "wiring_sensitivity_drop": 0.4611,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": false
+    },
+    "Baseline_GaugeCircuit26_Order5": {
+      "tier": "ORIGIN_JET_X0",
+      "feature_dim": 26,
+      "mean_regime_U_intact": 0.9417,
+      "mean_regime_N_intact": 0.7222,
+      "mean_regime_N_gauge_G": 0.7222,
+      "mean_regime_N_broken_R": 0.2611,
+      "gauge_drop": 0.0,
+      "wiring_sensitivity_drop": 0.4611,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": false
+    },
+    "TierA_AlgebraicSVD_KnotMoments": {
+      "tier": "TIER_A_STRICT_ZERO_TANH_ZERO_GRID",
+      "feature_dim": 58,
+      "mean_regime_U_intact": 0.95,
+      "mean_regime_N_intact": 0.4361,
+      "mean_regime_N_gauge_G": 0.4361,
+      "mean_regime_N_broken_R": 0.2639,
+      "gauge_drop": 0.0,
+      "wiring_sensitivity_drop": 0.1722,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": false
+    },
+    "TierB1_PolylogLegendre_RawTaylorGaunt": {
+      "tier": "TIER_B_CLOSED_FORM_SPECTRAL_ZERO_GRID",
+      "feature_dim": 31,
+      "mean_regime_U_intact": 0.9694,
+      "mean_regime_N_intact": 0.5389,
+      "mean_regime_N_gauge_G": 0.5389,
+      "mean_regime_N_broken_R": 0.2611,
+      "gauge_drop": 0.0,
+      "wiring_sensitivity_drop": 0.2778,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": false
+    },
+    "TierB2_PolylogLegendre_WienerHermiteGaunt": {
+      "tier": "TIER_B_CLOSED_FORM_SPECTRAL_ZERO_GRID",
+      "feature_dim": 15,
+      "mean_regime_U_intact": 0.9917,
+      "mean_regime_N_intact": 0.9528,
+      "mean_regime_N_gauge_G": 0.9528,
+      "mean_regime_N_broken_R": 0.2333,
+      "gauge_drop": 0.0,
+      "wiring_sensitivity_drop": 0.7194,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": true
+    },
+    "Fused_Circuit41_Jet5_Plus_WienerLegendre": {
+      "tier": "FUSED_ZERO_GRID_COMPACT",
+      "feature_dim": 41,
+      "mean_regime_U_intact": 0.9833,
+      "mean_regime_N_intact": 0.9306,
+      "mean_regime_N_gauge_G": 0.9306,
+      "mean_regime_N_broken_R": 0.2444,
+      "gauge_drop": 0.0,
+      "wiring_sensitivity_drop": 0.6861,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": true
+    },
+    "Fused_TierAB_CircuitV3_87d_ZeroGrid": {
+      "tier": "FUSED_ZERO_GRID_WIDE",
+      "feature_dim": 98,
+      "mean_regime_U_intact": 0.9833,
+      "mean_regime_N_intact": 0.6194,
+      "mean_regime_N_gauge_G": 0.6194,
+      "mean_regime_N_broken_R": 0.2472,
+      "gauge_drop": 0.0,
+      "wiring_sensitivity_drop": 0.3722,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": false
+    },
+    "Ceiling_FunctionSpace_32ptGrid": {
+      "tier": "EXPLICIT_SPATIAL_GRID_CEILING",
+      "feature_dim": 32,
+      "mean_regime_U_intact": 1.0,
+      "mean_regime_N_intact": 1.0,
+      "mean_regime_N_gauge_G": 1.0,
+      "mean_regime_N_broken_R": 0.2361,
+      "gauge_drop": 0.0,
+      "wiring_sensitivity_drop": 0.7639,
+      "max_gauge_feature_abs_diff": 0.0,
+      "passes_wc1_0p85_bar": true
+    }
+  },
+  "per_seed": {
+    "seed_0": {
+      "Baseline_PolyPaths17": {
+        "tier": "TIER_A_ALGEBRAIC",
+        "feature_dim": 17,
+        "regime_U_intact": 0.9167,
+        "regime_N_intact": 0.4,
+        "regime_N_gauge_G": 0.4,
+        "regime_N_broken_R": 0.275,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.4,
+          "cos2": 0.5,
+          "leg_p2": 0.3667,
+          "leg_p3": 0.3333
+        }
+      },
+      "Baseline_GaugeCircuit22_Order3": {
+        "tier": "ORIGIN_JET_X0",
+        "feature_dim": 22,
+        "regime_U_intact": 0.975,
+        "regime_N_intact": 0.725,
+        "regime_N_gauge_G": 0.725,
+        "regime_N_broken_R": 0.25,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.7333,
+          "cos2": 0.7667,
+          "leg_p2": 0.6333,
+          "leg_p3": 0.7667
+        }
+      },
+      "Baseline_GaugeCircuit26_Order5": {
+        "tier": "ORIGIN_JET_X0",
+        "feature_dim": 26,
+        "regime_U_intact": 0.9667,
+        "regime_N_intact": 0.75,
+        "regime_N_gauge_G": 0.75,
+        "regime_N_broken_R": 0.2583,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.7,
+          "cos2": 0.8667,
+          "leg_p2": 0.6667,
+          "leg_p3": 0.7667
+        }
+      },
+      "TierA_AlgebraicSVD_KnotMoments": {
+        "tier": "TIER_A_STRICT_ZERO_TANH_ZERO_GRID",
+        "feature_dim": 58,
+        "regime_U_intact": 0.9667,
+        "regime_N_intact": 0.45,
+        "regime_N_gauge_G": 0.45,
+        "regime_N_broken_R": 0.35,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.4333,
+          "cos2": 0.3667,
+          "leg_p2": 0.5,
+          "leg_p3": 0.5
+        }
+      },
+      "TierB1_PolylogLegendre_RawTaylorGaunt": {
+        "tier": "TIER_B_CLOSED_FORM_SPECTRAL_ZERO_GRID",
+        "feature_dim": 31,
+        "regime_U_intact": 0.9583,
+        "regime_N_intact": 0.525,
+        "regime_N_gauge_G": 0.525,
+        "regime_N_broken_R": 0.25,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.4333,
+          "cos2": 0.6,
+          "leg_p2": 0.6,
+          "leg_p3": 0.4667
+        }
+      },
+      "TierB2_PolylogLegendre_WienerHermiteGaunt": {
+        "tier": "TIER_B_CLOSED_FORM_SPECTRAL_ZERO_GRID",
+        "feature_dim": 15,
+        "regime_U_intact": 0.9917,
+        "regime_N_intact": 0.975,
+        "regime_N_gauge_G": 0.975,
+        "regime_N_broken_R": 0.2417,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.9667,
+          "cos2": 0.9667,
+          "leg_p2": 0.9667,
+          "leg_p3": 1.0
+        }
+      },
+      "Fused_Circuit41_Jet5_Plus_WienerLegendre": {
+        "tier": "FUSED_ZERO_GRID_COMPACT",
+        "feature_dim": 41,
+        "regime_U_intact": 0.9917,
+        "regime_N_intact": 0.9167,
+        "regime_N_gauge_G": 0.9167,
+        "regime_N_broken_R": 0.2417,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.9333,
+          "cos2": 0.8667,
+          "leg_p2": 0.8667,
+          "leg_p3": 1.0
+        }
+      },
+      "Fused_TierAB_CircuitV3_87d_ZeroGrid": {
+        "tier": "FUSED_ZERO_GRID_WIDE",
+        "feature_dim": 98,
+        "regime_U_intact": 0.9833,
+        "regime_N_intact": 0.6083,
+        "regime_N_gauge_G": 0.6083,
+        "regime_N_broken_R": 0.2417,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.5333,
+          "cos2": 0.6,
+          "leg_p2": 0.6,
+          "leg_p3": 0.7
+        }
+      },
+      "Ceiling_FunctionSpace_32ptGrid": {
+        "tier": "EXPLICIT_SPATIAL_GRID_CEILING",
+        "feature_dim": 32,
+        "regime_U_intact": 1.0,
+        "regime_N_intact": 1.0,
+        "regime_N_gauge_G": 1.0,
+        "regime_N_broken_R": 0.225,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 1.0,
+          "cos2": 1.0,
+          "leg_p2": 1.0,
+          "leg_p3": 1.0
+        }
+      }
+    },
+    "seed_1": {
+      "Baseline_PolyPaths17": {
+        "tier": "TIER_A_ALGEBRAIC",
+        "feature_dim": 17,
+        "regime_U_intact": 0.8667,
+        "regime_N_intact": 0.4167,
+        "regime_N_gauge_G": 0.4167,
+        "regime_N_broken_R": 0.2167,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.2333,
+          "cos2": 0.4667,
+          "leg_p2": 0.5,
+          "leg_p3": 0.4667
+        }
+      },
+      "Baseline_GaugeCircuit22_Order3": {
+        "tier": "ORIGIN_JET_X0",
+        "feature_dim": 22,
+        "regime_U_intact": 0.925,
+        "regime_N_intact": 0.7417,
+        "regime_N_gauge_G": 0.7417,
+        "regime_N_broken_R": 0.2167,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.8333,
+          "cos2": 0.8667,
+          "leg_p2": 0.6333,
+          "leg_p3": 0.6333
+        }
+      },
+      "Baseline_GaugeCircuit26_Order5": {
+        "tier": "ORIGIN_JET_X0",
+        "feature_dim": 26,
+        "regime_U_intact": 0.9167,
+        "regime_N_intact": 0.75,
+        "regime_N_gauge_G": 0.75,
+        "regime_N_broken_R": 0.275,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.8,
+          "cos2": 0.8333,
+          "leg_p2": 0.6333,
+          "leg_p3": 0.7333
+        }
+      },
+      "TierA_AlgebraicSVD_KnotMoments": {
+        "tier": "TIER_A_STRICT_ZERO_TANH_ZERO_GRID",
+        "feature_dim": 58,
+        "regime_U_intact": 0.925,
+        "regime_N_intact": 0.475,
+        "regime_N_gauge_G": 0.475,
+        "regime_N_broken_R": 0.175,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.5,
+          "cos2": 0.3333,
+          "leg_p2": 0.4667,
+          "leg_p3": 0.6
+        }
+      },
+      "TierB1_PolylogLegendre_RawTaylorGaunt": {
+        "tier": "TIER_B_CLOSED_FORM_SPECTRAL_ZERO_GRID",
+        "feature_dim": 31,
+        "regime_U_intact": 0.975,
+        "regime_N_intact": 0.5167,
+        "regime_N_gauge_G": 0.5167,
+        "regime_N_broken_R": 0.2417,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.3667,
+          "cos2": 0.7,
+          "leg_p2": 0.3333,
+          "leg_p3": 0.6667
+        }
+      },
+      "TierB2_PolylogLegendre_WienerHermiteGaunt": {
+        "tier": "TIER_B_CLOSED_FORM_SPECTRAL_ZERO_GRID",
+        "feature_dim": 15,
+        "regime_U_intact": 0.9917,
+        "regime_N_intact": 0.9417,
+        "regime_N_gauge_G": 0.9417,
+        "regime_N_broken_R": 0.2333,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.9667,
+          "cos2": 0.9,
+          "leg_p2": 0.9,
+          "leg_p3": 1.0
+        }
+      },
+      "Fused_Circuit41_Jet5_Plus_WienerLegendre": {
+        "tier": "FUSED_ZERO_GRID_COMPACT",
+        "feature_dim": 41,
+        "regime_U_intact": 0.975,
+        "regime_N_intact": 0.9583,
+        "regime_N_gauge_G": 0.9583,
+        "regime_N_broken_R": 0.2583,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.9667,
+          "cos2": 1.0,
+          "leg_p2": 0.8667,
+          "leg_p3": 1.0
+        }
+      },
+      "Fused_TierAB_CircuitV3_87d_ZeroGrid": {
+        "tier": "FUSED_ZERO_GRID_WIDE",
+        "feature_dim": 98,
+        "regime_U_intact": 0.9667,
+        "regime_N_intact": 0.6667,
+        "regime_N_gauge_G": 0.6667,
+        "regime_N_broken_R": 0.2333,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.6333,
+          "cos2": 0.7,
+          "leg_p2": 0.5333,
+          "leg_p3": 0.8
+        }
+      },
+      "Ceiling_FunctionSpace_32ptGrid": {
+        "tier": "EXPLICIT_SPATIAL_GRID_CEILING",
+        "feature_dim": 32,
+        "regime_U_intact": 1.0,
+        "regime_N_intact": 1.0,
+        "regime_N_gauge_G": 1.0,
+        "regime_N_broken_R": 0.25,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 1.0,
+          "cos2": 1.0,
+          "leg_p2": 1.0,
+          "leg_p3": 1.0
+        }
+      }
+    },
+    "seed_2": {
+      "Baseline_PolyPaths17": {
+        "tier": "TIER_A_ALGEBRAIC",
+        "feature_dim": 17,
+        "regime_U_intact": 0.9083,
+        "regime_N_intact": 0.4,
+        "regime_N_gauge_G": 0.4,
+        "regime_N_broken_R": 0.2667,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.3333,
+          "cos2": 0.5,
+          "leg_p2": 0.3667,
+          "leg_p3": 0.4
+        }
+      },
+      "Baseline_GaugeCircuit22_Order3": {
+        "tier": "ORIGIN_JET_X0",
+        "feature_dim": 22,
+        "regime_U_intact": 0.9583,
+        "regime_N_intact": 0.625,
+        "regime_N_gauge_G": 0.625,
+        "regime_N_broken_R": 0.2417,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.6,
+          "cos2": 0.8333,
+          "leg_p2": 0.5333,
+          "leg_p3": 0.5333
+        }
+      },
+      "Baseline_GaugeCircuit26_Order5": {
+        "tier": "ORIGIN_JET_X0",
+        "feature_dim": 26,
+        "regime_U_intact": 0.9417,
+        "regime_N_intact": 0.6667,
+        "regime_N_gauge_G": 0.6667,
+        "regime_N_broken_R": 0.25,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.5333,
+          "cos2": 0.9333,
+          "leg_p2": 0.5,
+          "leg_p3": 0.7
+        }
+      },
+      "TierA_AlgebraicSVD_KnotMoments": {
+        "tier": "TIER_A_STRICT_ZERO_TANH_ZERO_GRID",
+        "feature_dim": 58,
+        "regime_U_intact": 0.9583,
+        "regime_N_intact": 0.3833,
+        "regime_N_gauge_G": 0.3833,
+        "regime_N_broken_R": 0.2667,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.2667,
+          "cos2": 0.4,
+          "leg_p2": 0.3667,
+          "leg_p3": 0.5
+        }
+      },
+      "TierB1_PolylogLegendre_RawTaylorGaunt": {
+        "tier": "TIER_B_CLOSED_FORM_SPECTRAL_ZERO_GRID",
+        "feature_dim": 31,
+        "regime_U_intact": 0.975,
+        "regime_N_intact": 0.575,
+        "regime_N_gauge_G": 0.575,
+        "regime_N_broken_R": 0.2917,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.5667,
+          "cos2": 0.7,
+          "leg_p2": 0.5333,
+          "leg_p3": 0.5
+        }
+      },
+      "TierB2_PolylogLegendre_WienerHermiteGaunt": {
+        "tier": "TIER_B_CLOSED_FORM_SPECTRAL_ZERO_GRID",
+        "feature_dim": 15,
+        "regime_U_intact": 0.9917,
+        "regime_N_intact": 0.9417,
+        "regime_N_gauge_G": 0.9417,
+        "regime_N_broken_R": 0.225,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.9667,
+          "cos2": 0.9,
+          "leg_p2": 0.9,
+          "leg_p3": 1.0
+        }
+      },
+      "Fused_Circuit41_Jet5_Plus_WienerLegendre": {
+        "tier": "FUSED_ZERO_GRID_COMPACT",
+        "feature_dim": 41,
+        "regime_U_intact": 0.9833,
+        "regime_N_intact": 0.9167,
+        "regime_N_gauge_G": 0.9167,
+        "regime_N_broken_R": 0.2333,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.9667,
+          "cos2": 0.8667,
+          "leg_p2": 0.8333,
+          "leg_p3": 1.0
+        }
+      },
+      "Fused_TierAB_CircuitV3_87d_ZeroGrid": {
+        "tier": "FUSED_ZERO_GRID_WIDE",
+        "feature_dim": 98,
+        "regime_U_intact": 1.0,
+        "regime_N_intact": 0.5833,
+        "regime_N_gauge_G": 0.5833,
+        "regime_N_broken_R": 0.2667,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 0.4333,
+          "cos2": 0.7333,
+          "leg_p2": 0.5,
+          "leg_p3": 0.6667
+        }
+      },
+      "Ceiling_FunctionSpace_32ptGrid": {
+        "tier": "EXPLICIT_SPATIAL_GRID_CEILING",
+        "feature_dim": 32,
+        "regime_U_intact": 1.0,
+        "regime_N_intact": 1.0,
+        "regime_N_gauge_G": 1.0,
+        "regime_N_broken_R": 0.2333,
+        "max_gauge_feature_abs_diff": 0.0,
+        "regime_N_per_family_acc": {
+          "sin": 1.0,
+          "cos2": 1.0,
+          "leg_p2": 1.0,
+          "leg_p3": 1.0
+        }
+      }
+    }
+  }
+}

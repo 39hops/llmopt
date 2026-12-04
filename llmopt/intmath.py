@@ -35,12 +35,37 @@ TSE = 8 * Q        # exp table range [-TSE, 0] (Q units)
 EPS32 = 42950       # round(1e-5 * 2^32), RMS epsilon
 
 
+_I64_MIN = -(1 << 63)
+_I64_MAX = (1 << 63) - 1
+
+
 def rdiv(x, d):
     """Round-half-away integer division, exact + deterministic.
 
-    d may be a python int or a tensor; sign handled symmetrically.
+    d may be a python int or a tensor (strictly positive); sign handled
+    symmetrically, failing loudly on d <= 0 or signed int64 overflow.
     """
-    return torch.sign(x) * ((x.abs() + d // 2) // d)
+    if isinstance(d, torch.Tensor):
+        if bool((d <= 0).any()):
+            raise ValueError("rdiv requires positive divisor d > 0")
+        d_half = d // 2
+    else:
+        d = int(d)
+        if d <= 0:
+            raise ValueError(f"rdiv requires positive divisor d > 0, got {d}")
+        d_half = d // 2
+    if isinstance(x, torch.Tensor) and x.dtype == torch.int64:
+        if x.numel() > 0:
+            if bool((x == _I64_MIN).any()):
+                raise OverflowError("rdiv signed int64 overflow on INT64_MIN")
+            ax = x.abs()
+            if isinstance(d_half, torch.Tensor):
+                if bool((ax > _I64_MAX - d_half).any()):
+                    raise OverflowError("rdiv signed int64 overflow in |x| + d // 2")
+            elif d_half > 0 and bool((ax > _I64_MAX - d_half).any()):
+                raise OverflowError("rdiv signed int64 overflow in |x| + d // 2")
+            return torch.sign(x) * ((ax + d_half) // d)
+    return torch.sign(x) * ((x.abs() + d_half) // d)
 
 
 def int_mm(a, w):
@@ -173,13 +198,21 @@ class IntAdamW:
             bc2d >>= 1
         nz = tot = 0
         for w, m, v, g in zip(self.p, self.m, self.v, grads):
+            if g.numel() > 0 and int(g.abs().max()) > 3037000499:
+                raise OverflowError("IntAdamW gradient square g*g exceeds int64 ceiling")
             m.copy_(rdiv(self.B1N * m + (self.B1D - self.B1N) * g,
                          self.B1D))
             v.copy_(rdiv(self.B2N * v
                          + (self.B2D - self.B2N) * rdiv(g * g, Q),
                          self.B2D))
+            if m.numel() > 0 and bc1n > 0 and int(m.abs().max()) > (_I64_MAX - max(bc1d, 1) // 2) // bc1n:
+                raise OverflowError("IntAdamW m * bc1n exceeds signed int64 headroom")
+            if v.numel() > 0 and bc2n > 0 and int(v.abs().max()) > (_I64_MAX - max(bc2d, 1) // 2) // bc2n:
+                raise OverflowError("IntAdamW v * bc2n exceeds signed int64 headroom")
             mh = rdiv(m * bc1n, max(bc1d, 1))
             vh = rdiv(v * bc2n, max(bc2d, 1))
+            if vh.numel() > 0 and int(vh.abs().max()) > _I64_MAX // Q:
+                raise OverflowError("IntAdamW vh * Q exceeds signed int64 headroom")
             den = isqrt_newton(vh * Q) + self.EPS
             upd = rdiv(self.lrn * mh * (Q << self.shift),
                        self.lrd * den)

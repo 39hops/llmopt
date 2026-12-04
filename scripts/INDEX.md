@@ -410,6 +410,13 @@ MARB v2.1 shared-dictionary, block-size, random-access, and >4 GiB streaming ben
 - `run_disk_random_reader_check(in_path: Path, extra_args: list[str]) -> dict`
 - `main() -> int`
 
+### scripts/bench_marb_v22_cdc.py
+MARB v2.2 content-defined chunking (`--cdc`) benchmark (`MARB-V22-CDC-0`).
+
+- `run_marc_bench(in_path: Path, args: list[str], iters: int=2) -> dict`
+- `run_marc_compress_and_verify(in_path: Path, raw_bytes: bytes, args: list[str]) -> tuple[dict, str, dict]`
+- `main() -> int`
+
 ### scripts/bench_marc_cpp_parity.py
 Cross-language byte-for-byte parity & Release throughput benchmark between Python `llmopt/archive.py` and `axiom` C++23 `axiom-marc` (`ax::marc`).
 
@@ -1399,6 +1406,43 @@ Native `axiom` replication and audit of historical SymPy difficulty records.
 - `run_leg_c_router_autopsy(ax) -> dict` — Leg C2: All 130 rows of data/router_autopsy.jsonl vs 125/130 union ceiling.
 - `main() -> int`
 
+### scripts/study_axiom_rational_int_v2.py
+Native `axiom` rational integration (Horowitz-Ostrogradsky + Descartes quartics) and difficulty-estimation replication (`AXIOM-RATIONAL-INT-1`).
+
+- `_load_axiom_sym()`
+- `fork_sympy_check_state_diff(cur_sstr: str, nxt_sstr: str, timeout_s: float=3.0) -> str` — Fork-isolated SymPy verification that d/dx(cur - nxt) == 0 with zero residual Integral
+- `pearson_r(xs: list[float], ys: list[float]) -> float`
+- `run_leg_a(ax) -> dict`
+- `run_leg_b(ax) -> dict`
+- `run_leg_c_stratified(ax) -> dict`
+- `run_leg_c_router_autopsy(ax) -> dict`
+- `main() -> int`
+
+### scripts/study_formal_equivalence_and_symmetries.py
+Formal equivalence verification (SAT/SMT/Lean 4 kernel) and weight-space gauge canonicalization + MARC/coset information-content study (`FORMAL-EQUIV-SAT-SMT-0`).
+
+- `_find_lake() -> str`
+- `_emit_lean_linear_expr(net: RationalLinearMLP) -> str`
+- `run_lean4_equivalence_certificates(lin_a: RationalLinearMLP, lin_gl: RationalLinearMLP) -> dict` — Emit and kernel-check (`lake env lean`, 0 `sorry`) formal equivalence (`forall`)
+- `_weights_to_raw_bytes(weights: list[torch.Tensor], dtype: torch.dtype) -> bytes`
+- `_weights_to_symbolic_jsonl_line(net_id: int, weights: list[torch.Tensor], quant_q: int=256) -> str` — Serialize quantized rationalized `1 -> H -> H -> 1` MLP into a symbolic JSONL record
+- `run_symmetry_and_marc_information_experiment() -> dict` — Test byte-exact vs functional canonicalization on 64 `1->16->16->1` MLPs across:
+- `main() -> int`
+
+### scripts/study_infotheory_ratios_and_qr.py
+Information theory (apparent randomness vs mathematical structure), recurring ratios `[0.60, 0.72]` look-elsewhere null analysis, and Householder QR / SVD vs Normal-Equations conditioning study (`INFO-THEORY-RATIOS-AND-QR-0`).
+
+- `_empirical_byte_entropies(data: bytes) -> dict`
+- `_pi_binary_bytes(n_bytes: int) -> bytes` — Deterministic binary expansion of fractional part of pi (pi - 3) using exact
+- `_logistic_r4_bytes(n_bytes: int) -> bytes` — Deterministic chaotic logistic map x_{k+1} = 4 * x_k * (1 - x_k) evaluated in
+- `_compress_zstd_and_marc(raw: bytes) -> dict`
+- `run_part1_infotheory_streams() -> dict`
+- `run_part2_recurring_ratios_null() -> dict`
+- `_exact_q_solve(a_q: list[list[Fraction]], b_q: list[Fraction]) -> list[Fraction]`
+- `_householder_qr_lstsq_fp64(a: np.ndarray, b: np.ndarray) -> np.ndarray` — Explicit textbook Householder QR least-squares solver in IEEE-754 binary64
+- `run_part3_conditioning_qr_svd_vs_normal_eq() -> dict` — Compare rectangular Vandermonde least squares A in Q^{24 x n} (n in {6, 8, 10, 12})
+- `main() -> int`
+
 ### scripts/study_numerical_storage_and_jet4.py
 Bounded study of hash-addressed numerical storage, reversible delta/plane compression, MARB v2.1 indexed tensor lookup, Mac M3 Pro memory-bandwidth roofline, and 4th-order weight-circuit Maclaurin jet invariants (PRE-REG HASH-NUMERICAL-STORAGE-AND-ROOFLINE-0).
 
@@ -1418,6 +1462,13 @@ Bounded study of hash-addressed numerical storage, reversible delta/plane compre
 - `run_4c_marb_indexed_tensor_lookup() -> dict` — Pack an 8.0 MiB [4096, 1024] BF16 weight matrix (blockwise exponent-mantissa split)
 - `run_5_memory_bandwidth_roofline_model() -> dict` — Analytical + empirically anchored memory-bandwidth & out-of-core roofline model
 - `run_6_weight_circuit_jet4_followup() -> dict` — WEIGHT-CIRCUIT-2: Evaluate exact 4th-order Maclaurin jet contraction c4 = f^(4)(0)/24
+- `main() -> int`
+
+### scripts/study_weight_circuit_v3_spectral.py
+Weight-circuit derivative cliff & global spectral invariants (`WEIGHT-CIRCUIT-3`).
+
+- `_extract_function_ceiling_32pt(weights: list[torch.Tensor]) -> torch.Tensor` — Explicit Function-Space Ceiling ONLY (evaluates MLP at 32 grid points on [-2, 2];
+- `run_analytical_sobolev_cliff_diagnostics() -> dict` — Quantify why L^2([-2, 2]) training leaves high-order pointwise derivatives at x=0
 - `main() -> int`
 
 ### scripts/study_weight_space_circuits.py
@@ -7169,6 +7220,50 @@ Self-contained lossless archive for mathematical corpora (MARC v1).
 - `decompress_marc(archive: bytes, max_output_bytes: int=DEFAULT_MAX_OUTPUT_BYTES) -> bytes` — Decompress a MARC v1 archive back to exact raw bytes.
 - `sha256_hex(data: bytes) -> str`
 
+### llmopt/equivalence_formal.py
+Formal equivalence verification, weight-space gauge canonicalization, and bijective coset serialization across five representation classes.
+
+- `class Verdict`
+- `class EquivalenceVerdict`
+- `_frac_mat(mat) -> list[list[Fraction]]`
+- `_frac_vec(vec) -> list[Fraction]`
+- `_matmul_q(a: list[list[Fraction]], b: list[list[Fraction]]) -> list[list[Fraction]]`
+- `_matvec_q(a: list[list[Fraction]], x: list[Fraction]) -> list[Fraction]`
+- `_vecadd_q(a: list[Fraction], b: list[Fraction]) -> list[Fraction]`
+- `_mat_inv_q(a: list[list[Fraction]]) -> list[list[Fraction]]` — Exact Gauss-Jordan inverse over Q; raises ValueError if singular.
+- `_mat_rank_q(a: list[list[Fraction]]) -> int`
+- `class RationalLinearMLP` (from_numbers, eval_exact, end_to_end_affine, apply_gl_gauge, layer_ranks)
+- `verify_rational_linear_equivalence(net_a: RationalLinearMLP, net_b: RationalLinearMLP) -> EquivalenceVerdict` — Decide exists x in Q^d : net_a(x) != net_b(x) with exact completeness.
+- `canonical_poly_q(terms: dict[Monomial, int | Fraction], n_vars: int) -> PolyDict`
+- `eval_poly_q(poly: PolyDict, point: list[Fraction]) -> Fraction`
+- `_find_nonzero_point_q(diff_poly: PolyDict, n_vars: int) -> list[Fraction]` — Deterministic constructive root-avoiding witness for a nonzero polynomial over Q.
+- `verify_polynomial_equivalence(poly_a: PolyDict, poly_b: PolyDict, n_vars: int) -> EquivalenceVerdict`
+- `schwartz_zippel_error_bound(total_degree: int, grid_size: int) -> Fraction` — Upper bound d / |S| on false-equivalence probability for uniform draw from S^n.
+- `construct_grid_vanishing_polynomial(grid_points: list[int | Fraction]) -> PolyDict` — Construct P(x) = prod_{g in grid_points} (x - g), which vanishes at EVERY point
+- `class AffinePiece1D` (eval_at)
+- `class RationalReLU1DNet` (from_numbers, eval_exact, apply_monomial_gauge, exact_affine_decomposition)
+- `verify_rational_relu_1d_equivalence(net_a: RationalReLU1DNet, net_b: RationalReLU1DNet, lo: int | Fraction=Fraction(-4, 1), hi: int | Fraction=Fraction(4, 1)) -> EquivalenceVerdict` — Exact cell-LP equivalence check for 1D rational ReLU networks over [lo, hi].
+- `_float_lex_key(val: float) -> tuple[int, float]` — Signed lexicographic key treating -0.0 and +0.0 consistently as 0.0.
+- `_perm_to_lehmer(perm: list[int]) -> int` — Bijective Lehmer factorial-number-system index in [0, H! - 1].
+- `_lehmer_to_perm(idx: int, h: int) -> list[int]`
+- `_signs_to_mask(signs: list[int]) -> int`
+- `_mask_to_signs(mask: int, h: int) -> list[int]`
+- `class HyperoctahedralCanonResult`
+- `canonicalize_tanh_mlp_hyperoctahedral(weights: list[Any], *, max_tie_group_enum: int=6) -> HyperoctahedralCanonResult` — Compute the exact lexicographic canonical representative of a 1 -> H -> H -> 1
+- `invert_hyperoctahedral_coset(canonical_weights: list[Any], coset_index: int) -> list[Any]` — Exact inverse of `canonicalize_tanh_mlp_hyperoctahedral`: given `theta_canon` and
+- `check_sussmann_irreducibility(weights: list[Any], tol: float=1e-12) -> tuple[bool, list[str]]` — Check Sussmann (1992) / Fefferman (1994) irreducibility conditions on 1 -> H1 -> H2 -> 1 tanh MLP.
+- `reduce_tanh_mlp_exact(weights: list[Any]) -> tuple[float, list[tuple[float, float, list[tuple[float, float]]]]]` — Reduce a 1 -> H1 -> H2 -> 1 tanh MLP into a canonical Sussmann-reduced functional signature:
+- `_iv_tanh(z, iv)` — Sound single-occurrence outward-rounded interval enclosure for tanh(z):
+- `_eval_tanh_mlp_iv(weights: list[Any], x_iv, iv)` — Certified outward-rounded interval evaluation of 1 -> H1 -> H2 -> 1 tanh MLP.
+- `verify_tanh_mlp_equivalence(weights_a: list[Any], weights_b: list[Any], *, domain: tuple[float, float]=(-2.0, 2.0), dps: int=45, n_probes: int=33) -> EquivalenceVerdict` — Formal three-valued equivalence verifier for 1 -> H1 -> H2 -> 1 tanh MLPs:
+- `class Gate`
+- `class BooleanCircuit` (add_input, add_const, add_not, add_and, add_or, add_xor, eval_bits)
+- `build_ripple_carry_adder(n_bits: int, *, bug_bit: int | None=None) -> BooleanCircuit` — Build an n-bit unsigned Ripple-Carry Adder producing n+1 sum bits (LSB first).
+- `build_carry_lookahead_adder(n_bits: int) -> BooleanCircuit` — Build an n-bit hierarchical Carry-Lookahead Adder (4-bit Kogge/CLA groups)
+- `encode_miter_tseitin_cnf(ckt_a: BooleanCircuit, ckt_b: BooleanCircuit) -> tuple[int, list[tuple[int, ...]], list[int]]` — Encode the combinational miter `exists x : ckt_a(x) != ckt_b(x)` into equisatisfiable CNF.
+- `dpll_solve_cnf(num_vars: int, clauses: list[tuple[int, ...]], *, max_decisions: int=200000) -> tuple[Verdict, dict[int, bool] | None, dict[str, int]]` — Deterministic iterative DPLL SAT solver with unit propagation and Jeroslow-Wang branching.
+- `verify_boolean_circuit_equivalence(ckt_a: BooleanCircuit, ckt_b: BooleanCircuit, *, max_decisions: int=200000) -> EquivalenceVerdict` — Solve `exists x in {0,1}^n : ckt_a(x) != ckt_b(x)` via Tseitin CNF + DPLL.
+
 ### llmopt/intmath.py
 The certified integer core of the deterministic-birth program.
 
@@ -7738,6 +7833,8 @@ External-slot callbacks for axiom's hybrid engine config.
 
 - `_heurisch_worker(node_s: str, q) -> None`
 - `heurisch(node_sstr: str) -> list[str]`
+- `_iv_atan(u, iv)` — Certified outward-rounded interval enclosure for strictly increasing atan(u) on R
+- `_eval_iv_ast(expr, env, iv)` — Certified outward-rounded real interval evaluator over SymPy AST.
 - `_equiv_worker(lhs: str, rhs: str, q) -> None`
 - `equivalence(lhs_sstr: str, rhs_sstr: str) -> str`
 
@@ -7764,7 +7861,7 @@ Derivation search: Stockfish-for-math foundations (roadmap #1).
 - `successors(state: State, *, use_macros: bool=False, verify_p: float=1.0, only_rules: 'set[str] | None'=None, move_filter: 'Callable[[str], bool] | None'=None, exact: bool=False) -> Iterator[tuple[str, State]]` — Legal, non-identity, sympy-verified successor states. Rule moves
 - `class SearchResult`
 - `replay_verify(root: sp.Expr, history: tuple[str, ...], expected_expr: sp.Expr | None=None, *, exact: bool=True) -> bool` — Fully re-verify a winning path edge by edge (verify_p=1).
-- `beam_search(expr: sp.Expr, *, width: int=8, max_plies: int=12, max_nodes: int | None=None, use_macros: bool=False, trace: list[State] | None=None, eval_fn: Callable[[State], float]=hce, proposer: Callable[[State, list[tuple[str, State]]], list[tuple[str, State]]] | None=None, propose_k: int | Callable[..., int] | None=None, verify_p: float=1.0, state_filter: 'Callable[[State], bool] | None'=None, select_fn: 'Callable[[list[State], int], list[State]] | None'=None, expand_rules: 'Callable[[State], set[str] | None] | None'=None, ply_hook: 'Callable[[int, list[State], int], bool] | None'=None) -> SearchResult` — Minimize hce over the rewrite tree. Returns the best solved
+- `beam_search(expr: sp.Expr, *, width: int=8, max_plies: int=12, max_nodes: int | None=None, use_macros: bool=False, trace: list[State] | None=None, eval_fn: Callable[[State], float]=hce, proposer: Callable[[State, list[tuple[str, State]]], list[tuple[str, State]]] | None=None, propose_k: int | Callable[..., int] | None=None, verify_p: float=1.0, exact: bool=False, state_filter: 'Callable[[State], bool] | None'=None, select_fn: 'Callable[[list[State], int], list[State]] | None'=None, expand_rules: 'Callable[[State], set[str] | None] | None'=None, ply_hook: 'Callable[[int, list[State], int], bool] | None'=None) -> SearchResult` — Minimize hce over the rewrite tree. Returns the best solved
 
 ### llmopt/search/engine.py
 The measured-best engines, as one import (integration of the 2026-07-06..08 racing results — see docs/RESULTS.md).
