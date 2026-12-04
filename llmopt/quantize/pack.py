@@ -34,8 +34,13 @@ def pack_tensor(w, k_step: float = 2.0):
     minc, maxc = int(codes.min()), int(codes.max())
     span = maxc - minc + 1
     bits = max(1, math.ceil(math.log2(span)))
-    u = (codes - minc).astype(np.uint32).ravel()
-    planes = ((u[:, None] >> np.arange(bits)[None, :]) & 1).astype(np.uint8)
+    if bits > 62:
+        raise ValueError(
+            f"pack_tensor bits={bits} (span={span}) exceeds uint64 bit-packing ceiling (62)"
+        )
+    u = (codes - minc).astype(np.uint64).ravel()
+    shifts = np.arange(bits, dtype=np.uint64)[None, :]
+    planes = ((u[:, None] >> shifts) & np.uint64(1)).astype(np.uint8)
     packed = np.packbits(planes.ravel())
     _, cnt = np.unique(u, return_counts=True)
     p = cnt / cnt.sum()
@@ -47,10 +52,14 @@ def unpack_tensor(packed, q, minc, bits, shape):
     import numpy as np
     import torch
 
+    if bits < 1 or bits > 62:
+        raise ValueError(f"unpack_tensor bits={bits} outside supported range [1, 62]")
     n = int(np.prod(shape))
     planes = np.unpackbits(packed, count=n * bits).reshape(n, bits)
-    u = (planes.astype(np.uint32) << np.arange(bits, dtype=np.uint32)).sum(1)
-    codes = u.astype(np.int64) + minc
+    u = (planes.astype(np.uint64) << np.arange(bits, dtype=np.uint64)).sum(
+        axis=1, dtype=np.uint64
+    )
+    codes = u.astype(np.int64) + int(minc)
     return torch.from_numpy(codes).float().reshape(shape) / q
 
 

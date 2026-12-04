@@ -44,13 +44,28 @@ def assert_logits_close(
     """Tolerance comparison for logits/logprobs tensors or arrays.
 
     Reports max abs error and worst position instead of a bare boolean.
+    Fails closed on NaN or Inf entries (preventing inf <= inf false passes)
+    and supports torch.bfloat16 inputs.
     """
+    import math
     import numpy as np
+
+    if not (math.isfinite(atol) and math.isfinite(rtol) and atol >= 0.0 and rtol >= 0.0):
+        raise ValueError(f"atol={atol}, rtol={rtol} must be finite and non-negative")
 
     ref = np.asarray(_to_numpy(reference), dtype=np.float64)
     opt = np.asarray(_to_numpy(optimized), dtype=np.float64)
     if ref.shape != opt.shape:
         return EquivalenceReport(False, f"shape mismatch: {ref.shape} vs {opt.shape}")
+    if ref.size == 0:
+        return EquivalenceReport(True, f"empty shape={ref.shape} (PASS)")
+    if not (np.isfinite(ref).all() and np.isfinite(opt).all()):
+        bad_mask = (~np.isfinite(ref)) | (~np.isfinite(opt))
+        worst = np.unravel_index(int(np.argmax(bad_mask)), ref.shape)
+        return EquivalenceReport(
+            False,
+            f"non-finite value at {worst}: ref={ref[worst]!r} opt={opt[worst]!r} (FAIL)",
+        )
     err = np.abs(ref - opt)
     bound = atol + rtol * np.abs(ref)
     ok = bool((err <= bound).all())
@@ -64,5 +79,8 @@ def assert_logits_close(
 
 def _to_numpy(x):
     if hasattr(x, "detach"):
-        return x.detach().cpu().numpy()
+        t = x.detach().cpu()
+        if str(getattr(t, "dtype", "")) == "torch.bfloat16":
+            t = t.float()
+        return t.numpy()
     return x

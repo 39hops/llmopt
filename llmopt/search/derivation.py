@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import signal
 import time
+import zlib
 from dataclasses import dataclass, field
 from typing import Callable, Iterator
 
@@ -130,7 +131,7 @@ def _is_zero(d: sp.Expr, *, exact: bool = False) -> bool:
         for k in range(3):
             subs = {
                 v: signs[k] * (
-                    sp.Float("0.7183") + sp.Rational(17 * (k + 1) + 5 * i, 100)
+                    sp.Rational(7183, 10000) + sp.Rational(17 * (k + 1) + 5 * i, 100)
                 )
                 for i, v in enumerate(frees)
             }
@@ -276,7 +277,7 @@ def successors(
         child = State(new_expr, state.plies + 1, state.history + (name,))
         if child.key() in seen:
             return
-        if verify_p >= 1.0 or (hash(child.key()) % 1000) < verify_p * 1000:
+        if verify_p >= 1.0 or (zlib.crc32(child.key().encode("utf-8")) % 1000) < verify_p * 1000:
             # timed-out verification rejects the edge (safe direction)
             if not _timeboxed(
                 lambda a, b: verify_edge(a, b, exact=exact),
@@ -432,6 +433,7 @@ def beam_search(
     | None = None,
     propose_k: int | Callable[..., int] | None = None,
     verify_p: float = 1.0,
+    exact: bool = False,
     state_filter: "Callable[[State], bool] | None" = None,
     select_fn: "Callable[[list[State], int], list[State]] | None" = None,
     expand_rules: "Callable[[State], set[str] | None] | None" = None,
@@ -454,10 +456,11 @@ def beam_search(
             # (a gate miss costs one full expansion, never a solution)
             gate = expand_rules(s) if expand_rules is not None else None
             kids = list(successors(s, use_macros=use_macros,
-                                   verify_p=verify_p, only_rules=gate))
+                                   verify_p=verify_p, exact=exact,
+                                   only_rules=gate))
             if not kids and gate is not None:
                 kids = list(successors(s, use_macros=use_macros,
-                                       verify_p=verify_p))
+                                       verify_p=verify_p, exact=exact))
             scores = None
             if proposer is not None:
                 out = proposer(s, kids)
@@ -515,10 +518,10 @@ def beam_search(
             if ply_hook(ply, beam, nodes):
                 break
     if best_solved is not None:
-        if verify_p < 1.0 and not replay_verify(
-            expr, best_solved.history, expected_expr=best_solved.expr
+        if (verify_p < 1.0 or not exact) and not replay_verify(
+            expr, best_solved.history, expected_expr=best_solved.expr, exact=True
         ):
-            # sampled mode let a corrupted path through: discard, report
+            # sampled or fast-evalf mode let a corrupted path through: discard, report
             return SearchResult(False, min(beam, key=eval_fn), nodes,
                                 corrupted=True)
         return SearchResult(True, best_solved, nodes)

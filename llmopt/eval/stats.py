@@ -16,13 +16,22 @@ def pass_at_k(n: int, c: int, k: int) -> float:
     n samples drawn, c correct, probability >=1 correct in a random size-k
     subset: 1 - C(n-c, k) / C(n, k), computed stably in log space.
     """
+    if n < 0 or k < 0:
+        raise ValueError(f"n={n}, k={k} must be non-negative")
     if k > n:
         raise ValueError(f"k={k} > n={n}")
     if c < 0 or c > n:
         raise ValueError(f"c={c} out of range [0, {n}]")
+    if k == 0 or c == 0:
+        return 0.0
     if n - c < k:
         return 1.0
-    return 1.0 - math.exp(_log_comb(n - c, k) - _log_comb(n, k))
+    # Exact symmetry C(n-c, k) / C(n, k) = prod_{i=0}^{min(k,c)-1} (1 - max(k,c)/(n-i))
+    # avoids catastrophic cancellation in lgamma(n-c+1) - lgamma(n+1) for small pass@k.
+    s = min(k, c)
+    m = max(k, c)
+    log_fail = math.fsum(math.log1p(-m / (n - i)) for i in range(s))
+    return -math.expm1(log_fail)
 
 
 def _log_comb(n: int, k: int) -> float:
@@ -82,8 +91,10 @@ def paired_bootstrap_pvalue(
 def wilson_interval(successes: int, n: int, *, level: float = 0.95) -> CI:
     """Wilson score interval for a binomial proportion (better than normal
     approx at small n / extreme p)."""
-    if n == 0:
+    if n <= 0:
         raise ValueError("n must be > 0")
+    if successes < 0 or successes > n:
+        raise ValueError(f"successes={successes} out of range [0, {n}]")
     z = _z_for(level)
     p = successes / n
     denom = 1 + z * z / n
@@ -152,6 +163,8 @@ def spearman_midrank(a, b) -> float:
     xb = np.asarray(b, dtype=np.float64)
     if xa.ndim != 1 or xb.ndim != 1 or len(xa) != len(xb):
         raise ValueError("spearman_midrank expects aligned 1-D sequences")
+    if not (np.isfinite(xa).all() and np.isfinite(xb).all()):
+        raise ValueError("spearman_midrank requires finite inputs (no NaN/Inf)")
     if len(xa) < 2:
         return 0.0
     ra = _midranks(xa)
@@ -161,7 +174,7 @@ def spearman_midrank(a, b) -> float:
     denom = float(np.sqrt((da * da).sum() * (db * db).sum()))
     if denom == 0.0:
         return 0.0
-    return float((da * db).sum() / denom)
+    return float(np.clip((da * db).sum() / denom, -1.0, 1.0))
 
 
 def roc_auc_tie_aware(scores, labels) -> float:
@@ -171,9 +184,14 @@ def roc_auc_tie_aware(scores, labels) -> float:
     in O(N log N) via midranks. Raises ValueError if all labels are identical.
     """
     s = np.asarray(scores, dtype=np.float64)
-    y = np.asarray(labels, dtype=np.int64)
+    y_raw = np.asarray(labels)
+    if y_raw.dtype.kind == "f" and not np.isfinite(y_raw).all():
+        raise ValueError("roc_auc_tie_aware requires finite labels")
+    y = np.asarray(y_raw, dtype=np.int64)
     if s.ndim != 1 or y.ndim != 1 or len(s) != len(y):
         raise ValueError("roc_auc_tie_aware expects aligned 1-D sequences")
+    if not np.isfinite(s).all():
+        raise ValueError("roc_auc_tie_aware requires finite scores (no NaN/Inf)")
     pos_mask = y > 0
     n_pos = int(pos_mask.sum())
     n_neg = len(y) - n_pos
