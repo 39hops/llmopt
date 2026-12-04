@@ -1,0 +1,217 @@
+{
+  "experiment": "FORMAL-EQUIV-SAT-SMT-0",
+  "elapsed_sec": 9.32,
+  "class_1_rational_linear_mlp": {
+    "gl_orbit_twin": {
+      "verdict": "UNSAT",
+      "cert": "EXACT_AFFINE_COLLAPSE"
+    },
+    "disjoint_gl_rank_mismatched_twin": {
+      "verdict": "UNSAT",
+      "cert": "DISJOINT_GL_ORBIT_EXACT_AFFINE_COLLAPSE",
+      "metadata": {
+        "ranks_a": [
+          0,
+          0,
+          0
+        ],
+        "ranks_b": [
+          1,
+          1,
+          1
+        ],
+        "gl_orbit_compatible": false
+      }
+    },
+    "micro_perturbation_1e_minus_15": {
+      "verdict": "SAT",
+      "witness": [
+        "1"
+      ],
+      "residual": [
+        "-1/1000000000000000"
+      ]
+    }
+  },
+  "class_2_multivariate_polynomials": {
+    "cubic_binomial_identity": {
+      "verdict": "UNSAT"
+    },
+    "degree_11_grid_vanishing_trap": {
+      "grid_points_matched": 11,
+      "observational_mismatch_on_grid": 0,
+      "schwartz_zippel_bound_on_11pt_grid": "1",
+      "schwartz_zippel_bound_on_1000pt_grid": "11/1000",
+      "formal_verdict": "SAT",
+      "witness": [
+        "6"
+      ],
+      "exact_residual_at_witness": "39916800"
+    }
+  },
+  "class_3_piecewise_linear_relu_1d": {
+    "monomial_gauge_twin": {
+      "verdict": "UNSAT",
+      "meta": {
+        "pieces_a": 6,
+        "pieces_b": 6,
+        "refined_vertices": 7
+      }
+    },
+    "non_monomial_shifted_identity": {
+      "verdict": "UNSAT",
+      "meta": {
+        "pieces_a": 1,
+        "pieces_b": 1,
+        "refined_vertices": 2
+      }
+    },
+    "narrow_spike_1_1000_to_3_1000": {
+      "verdict": "SAT",
+      "exact_maximizer_witness": "1/500",
+      "exact_max_residual": "1/1000"
+    }
+  },
+  "class_4_tanh_mlp_and_interval_soundness": {
+    "hyperoctahedral_orbit_twin": {
+      "verdict": "UNSAT",
+      "cert": "HYPEROCTAHEDRAL_ORBIT_IDENTITY"
+    },
+    "row_only_wiring_broken": {
+      "verdict": "SAT",
+      "witness": 1.997734678366016,
+      "enclosure": [
+        "[-1.7882291095307176391108553620314878694077826930786, -1.7882291095307176391108553620314878694077826930786]",
+        "[-1.7882291095307176391108553620314878694077826767885, -1.7882291095307176391108553620314878694077826767885]"
+      ]
+    },
+    "sub_precision_2p5e_minus_16_at_12_dps": {
+      "verdict": "UNKNOWN"
+    },
+    "sub_precision_2p5e_minus_16_at_45_dps": {
+      "verdict": "SAT"
+    }
+  },
+  "class_5_boolean_adder_circuits_tseitin_dpll": {
+    "adder_8bit_rca_eq_cla_65536_inputs": {
+      "verdict": "UNSAT",
+      "stats": {
+        "num_vars": 151,
+        "num_clauses": 443,
+        "decisions": 71463,
+        "propagations": 1581101,
+        "conflicts": 71464
+      }
+    },
+    "adder_12bit_rca_eq_cla_16777216_inputs": {
+      "verdict": "UNKNOWN",
+      "stats": {
+        "num_vars": 225,
+        "num_clauses": 661,
+        "decisions": 200000,
+        "propagations": 4481870,
+        "conflicts": 199985
+      }
+    },
+    "adder_12bit_carry_bug_bit7": {
+      "verdict": "SAT",
+      "witness_bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stats": {
+        "num_vars": 226,
+        "num_clauses": 664,
+        "decisions": 2036,
+        "propagations": 49960,
+        "conflicts": 2012
+      }
+    },
+    "adder_12bit_capped_2_decisions": {
+      "verdict": "UNKNOWN"
+    }
+  },
+  "lean4_kernel_certificates": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+    "kernel_exit_code": 0,
+    "contains_sorry": false,
+    "verified_theorems": [
+      "linear_gl2_gauge_equiv",
+      "linear_disjoint_orbit_equiv",
+      "poly_grid_trap_obs_match",
+      "relu_non_monomial_global_equiv",
+      "relu_narrow_spike_refutation",
+      "tanh_hyperoctahedral_and_sussmann_equiv",
+      "full_adder_rca_eq_cla",
+      "buggy_adder_carry_refuted"
+    ],
+    "theorem_count": 8,
+    "elapsed_sec": 2.034
+  },
+  "symmetry_canonicalization_and_marc_info": {
+    "architecture": "1 -> 16 -> 16 -> 1 tanh MLP",
+    "scalar_parameters": 321,
+    "fp32_raw_bits_per_mlp": 10272,
+    "bf16_raw_bits_per_mlp": 5136,
+    "exact_hyperoctahedral_group_order": "1880178355509689199068681601024000000",
+    "generic_coset_entropy_bits": 120.500281,
+    "theoretical_functional_saving_pct_fp32": 1.1731,
+    "theoretical_functional_saving_pct_bf16": 2.3462,
+    "degenerate_tied_example_stabilizer_order": 4,
+    "bit_exact_coset_inversion_verified_128_mlps": true,
+    "ensemble_64_independent_mlps": {
+      "count": 64,
+      "unique_canonical_orbits": 64,
+      "fp32_raw_bytes": 82176,
+      "fp32_raw_zlib_bytes": 76248,
+      "fp32_canonical_only_functional_zlib_bytes": 76245,
+      "fp32_canonical_plus_coset_byte_exact_zlib_bytes": 77285,
+      "fp32_functional_dedup_table_bytes": 82240,
+      "bf16_raw_bytes": 41088,
+      "bf16_raw_zlib_bytes": 32727,
+      "bf16_canonical_only_functional_zlib_bytes": 32662,
+      "bf16_canonical_plus_coset_byte_exact_zlib_bytes": 33735,
+      "symbolic_jsonl_raw_bytes": 874828,
+      "symbolic_jsonl_raw_marc_v2_bytes": 71382,
+      "symbolic_jsonl_canonical_marc_v2_bytes": 69163
+    },
+    "ensemble_64_gauged_copies_of_4_mlps": {
+      "count": 64,
+      "unique_canonical_orbits": 4,
+      "fp32_raw_bytes": 82176,
+      "fp32_raw_zlib_bytes": 41559,
+      "fp32_canonical_only_functional_zlib_bytes": 5471,
+      "fp32_canonical_plus_coset_byte_exact_zlib_bytes": 6542,
+      "fp32_functional_dedup_table_bytes": 5200,
+      "bf16_raw_bytes": 41088,
+      "bf16_raw_zlib_bytes": 31117,
+      "bf16_canonical_only_functional_zlib_bytes": 2436,
+      "bf16_canonical_plus_coset_byte_exact_zlib_bytes": 3538,
+      "symbolic_jsonl_raw_bytes": 850280,
+      "symbolic_jsonl_raw_marc_v2_bytes": 59435,
+      "symbolic_jsonl_canonical_marc_v2_bytes": 4244
+    }
+  }
+}

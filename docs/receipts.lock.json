@@ -7185,6 +7185,41 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_03_phase2/axiom_rational_int_v2.json": {
+   "bytes": 10911,
+   "exists": true,
+   "sha256": "b9fb0352e9cc7a8032303e2c38dca41d87a264006aa060e667f64760a24c7abc",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_03_phase2/formal_equivalence_and_symmetries.json": {
+   "bytes": 5949,
+   "exists": true,
+   "sha256": "bc6653b9a9414d6a46beb9e73672549611809be8e017b05318776dcf670e9e86",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_03_phase2/infotheory_ratios_and_qr.json": {
+   "bytes": 7153,
+   "exists": true,
+   "sha256": "436482f9ee2b863447d98ddb766d08a574cebdd9d61400fda8b60734069d7b23",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_03_phase2/marb_v22_cdc_bench.json": {
+   "bytes": 76618,
+   "exists": true,
+   "sha256": "555b650a576667318a277a185e7f88e7ecb207d41bd8989bc4275b6e8f479bbf",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_03_phase2/weight_circuit_v3_spectral.json": {
+   "bytes": 17752,
+   "exists": true,
+   "sha256": "6000df1c8fb42d56e0b356b054a420e9a357384873165f0dee34d63d66265fa9",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

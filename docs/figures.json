@@ -238,13 +238,13 @@
     "parts": [
       {
         "label": "Replicated",
-        "value": 48,
+        "value": 50,
         "entity": "champion",
         "note": "holds at n≥3 paired seeds"
       },
       {
         "label": "Mechanism confirmed",
-        "value": 110,
+        "value": 113,
         "entity": "shared",
         "note": "the cause was isolated"
       },
@@ -267,7 +267,7 @@
         "note": "withdrawn in writing"
       }
     ],
-    "fence": "docs/FINDINGS.md · 445 curated claims · recounted from the source at build time",
+    "fence": "docs/FINDINGS.md · 450 curated claims · recounted from the source at build time",
     "fence_ids": []
   }
 }

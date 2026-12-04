@@ -108,7 +108,7 @@ narrows again at k=128.
 </picture>
 
 <!-- llmopt:generated honesty-ledger:start -->
-The 445 curated claims in FINDINGS by maturity: 48 replicated, 110 mechanism-confirmed, 223 single-seed, 57 null, 7 retracted. 64 of 445 (14.4%) are null or retracted; 223 of 445 (50.1%) are single-seed.
+The 450 curated claims in FINDINGS by maturity: 50 replicated, 113 mechanism-confirmed, 223 single-seed, 57 null, 7 retracted. 64 of 450 (14.2%) are null or retracted; 223 of 450 (49.6%) are single-seed.
 <!-- llmopt:generated honesty-ledger:end -->
 
 Nulls and retractions sit beside the wins at the same prominence, because a
