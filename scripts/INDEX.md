@@ -1429,6 +1429,18 @@ Formal equivalence verification (SAT/SMT/Lean 4 kernel) and weight-space gauge c
 - `run_symmetry_and_marc_information_experiment() -> dict` — Test byte-exact vs functional canonicalization on 64 `1->16->16->1` MLPs across:
 - `main() -> int`
 
+### scripts/study_historical_reverify_tokenization_and_axiom_v3.py
+Historical affected-rung verification (§7), `bpb`-normalized mathematical tokenization & entropy (§8), and `axiom` v3 Rothstein-Trager + `MARB v2.3` qualification & `zstd` reconciliation (§9) (`PRE-REG TOKENIZATION-ENTROPY-AND-AXIOM-V3-0`).
+
+- `_sympy_verify_antideriv_fork(integrand_s: str, cand_s: str, timeout_s: float=4.0) -> bool`
+- `run_section7_historical_reverify() -> dict`
+- `class _DeterministicByteBPE` (train, encode)
+- `_encode_gctok_lossless(data: bytes) -> tuple[list[int], int]` — Grammar-closed MathTokenizer (40 calculus + 7 ZX atoms) + 256 UTF-8 byte fallback (`V = 303`).
+- `_token_stream_bpb_metrics(tok_ids: list[int], raw_byte_len: int, vocab_size: int, dict_overhead_bytes: int=0) -> dict` — Compute unigram, conditional bigram, and conditional trigram entropies (both plug-in
+- `run_section8_math_tokenization_bpb() -> dict`
+- `run_section9_axiom_v3_marb_v23_and_zstd() -> dict`
+- `main() -> int`
+
 ### scripts/study_infotheory_ratios_and_qr.py
 Information theory (apparent randomness vs mathematical structure), recurring ratios `[0.60, 0.72]` look-elsewhere null analysis, and Householder QR / SVD vs Normal-Equations conditioning study (`INFO-THEORY-RATIOS-AND-QR-0`).
 
@@ -1462,6 +1474,31 @@ Bounded study of hash-addressed numerical storage, reversible delta/plane compre
 - `run_4c_marb_indexed_tensor_lookup() -> dict` — Pack an 8.0 MiB [4096, 1024] BF16 weight matrix (blockwise exponent-mantissa split)
 - `run_5_memory_bandwidth_roofline_model() -> dict` — Analytical + empirically anchored memory-bandwidth & out-of-core roofline model
 - `run_6_weight_circuit_jet4_followup() -> dict` — WEIGHT-CIRCUIT-2: Evaluate exact 4th-order Maclaurin jet contraction c4 = f^(4)(0)/24
+- `main() -> int`
+
+### scripts/study_qwen38_architecture_and_identifiability.py
+Qwen3.8-27B static operator census, exact continuous/discrete gauge symmetry verification, and training-distribution non-identifiability study (`PRE-REG QWEN38-OPERATOR-GAUGE-AND-IDENTIFIABILITY-0`).
+
+- `run_section4_qwen38_static_census() -> dict`
+- `_rms_norm_f64(x: torch.Tensor, weight: torch.Tensor, eps: float=1e-06) -> torch.Tensor`
+- `_apply_partial_rope_f64(x: torch.Tensor, d_rot: int, theta: float=10000000.0) -> torch.Tensor` — Half-rotated RoPE on first `d_rot` dims of x [B, S, H, d_h]; remaining `d_h - d_rot` pass through.
+- `_rand_orthogonal(n: int, gen: torch.Generator, det_pos: bool=False) -> torch.Tensor`
+- `run_section5_operator_gauge_symmetries() -> dict`
+- `_solve_rational_linear_3x3(a, b)`
+- `run_section6_training_identifiability() -> dict`
+- `main() -> int`
+
+### scripts/study_wc4_qualification_generalization_2d.py
+WEIGHT-CIRCUIT-4: Mathematical qualification of Wiener-Hermite Legendre contractions, 8-family generalization, double negative controls, 2D zero-grid circuits, and functional representation rate-distortion (`PRE-REG WEIGHT-CIRCUIT-4-QUALIFICATION-AND-2D`).
+
+- `_gl_quadrature_1d(n_pts: int=256, max_deg: int=12)` — External ground-truth Gauss-Legendre nodes/weights and orthonormal P_tilde_0..max_deg on [-1, 1].
+- `_eval_mlp_1d_f64(weights: list[torch.Tensor], x: torch.Tensor) -> torch.Tensor`
+- `run_section1_qualification() -> dict`
+- `eval_target_8_unseen(family: str, coeffs: tuple[float, float, float], x: torch.Tensor, half_width: float=2.0) -> torch.Tensor`
+- `_fit_custom_1d_batch(specs: list[tuple[str, int, tuple[float, float, float], int]], eval_fn, half_width: float=2.0, steps: int=600) -> tuple[list[list[torch.Tensor]], list[float]]`
+- `_build_custom_1d_split(families: tuple[str, ...], eval_fn, n_per_fam: int, seed: int, tag: str, exclude: set, half_width: float=2.0, wider_params: bool=False) -> list[wc1.CircSubject]`
+- `run_section2_generalization_and_2d() -> dict`
+- `run_section3_functional_representations() -> dict`
 - `main() -> int`
 
 ### scripts/study_weight_circuit_v3_spectral.py

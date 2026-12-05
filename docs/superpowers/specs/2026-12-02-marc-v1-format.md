@@ -291,3 +291,15 @@ Fixed-offset block chunking suffers catastrophic boundary-shift desynchronizatio
    - Uses strict mask (`bits + 1` top MSBs zero) on `[min_chunk, normal_chunk)` and relaxed mask (`max(1, bits - 1)` top MSBs zero) on `[normal_chunk, max_chunk)` to concentrate chunk lengths tightly around `B` and prevent pathologically tiny or max-capped tail runs.
 3. **Shift-Invariant Local Forward Newline Snapping (`<= 2048 B`):** When `newline_align` is enabled, once the Gear hash fires at anchor `pos`, the splitter scans forward up to `min(max_chunk, pos + 2048)` for the first `'\n'` so Mode 4/5 JSONL blocks remain cleanly line-aligned while keeping the cut point 100% determined by local content around `pos` (never dependent on block-start offset).
 4. **Determinism & Parallelism:** Because `read_next_chunk` cuts chunks sequentially on the input stream before dispatching independent `(block_index, raw_chunk)` jobs to the worker pool, archive bytes are **bit-for-bit identical** between `--threads 1` and `--threads 8`.
+
+---
+
+## 12. `MARB` v2.3 Sub-Block CDC Subtree Anchoring (Zero Wire-Format Bump)
+
+In `MARB` v2.1–v2.2, `build_shared_dict_from_samples` mined `SharedDict::subtree_arena` using fixed-stride `64`-byte prefixes (`cell.substr(0, 64)`) and matched Mode `5` shared-arena subtrees (`0x00, 0x08`) only via fixed-position prefix probes. A single leading wrapper (`(1 + ...)` or shifted coefficient) shifted interior subtrees off fixed byte offsets.
+
+`MARB` v2.3 (`axiom` `main` `2dbeec47cc3e01dc84429df610b5051721ec7d55`) upgrades shared-dictionary subtree mining and Mode `5` shared-arena matching strictly on the encoder/miner side with **zero wire-format or decoder changes**:
+
+1. **Sub-Block Gear CDC Subtree Segmentation (`split_cell_cdc_subtrees`):** Cells of length `>= 48 B` are segmented into shift-resilient `38..192 B` chunks using a causal Gear rolling hash (`(fp & 0x1FULL) == 0`) snapped forward (`<= 24 B`) to mathematical expression delimiters (`')'`, `' '`, `'+'`, `'-'`, `','`, `'='`). Frequent repeated subtrees (`count >= 3`, ranked by `(count - 1) * (len - 5)`) populate `SharedDict::subtree_arena` (`<= 65,535 B`).
+2. **12-Byte Anchor Probe into `subtree_arena`:** Mode `5` encoder indexes 12-byte anchors across `shared.subtree_arena` (`step = 4`, up to `4` candidate offsets per anchor) and emits standard `0x00, 0x08` + `u16_le(shared_off) + u8(ln)` (`ln >= 38`) copies at arbitrary interior cell offsets `i`.
+3. **Wire Compatibility:** Both `"MSHD"` (`dict_version = 1`) and `"MRCS"` (`0x00, 0x08`) retain identical byte layouts and invariants, so all `MARB` v2.1/v2.2/v2.3 decoders interoperate losslessly.

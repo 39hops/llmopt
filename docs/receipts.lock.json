@@ -7220,6 +7220,27 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_04/historical_reverify_and_tokenization.json": {
+   "bytes": 37939,
+   "exists": true,
+   "sha256": "5ab0431686dae61c099e90915fa5c4714a1de7c9bef5751d56168a207c655d31",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_04/qwen38_architecture_and_identifiability.json": {
+   "bytes": 9460,
+   "exists": true,
+   "sha256": "bc6bd0968859110cc93b0d2a8fd84c8a605fa2a72d38daba76a8451ab414c8c2",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_04/wc4_qualification_generalization_2d.json": {
+   "bytes": 19316,
+   "exists": true,
+   "sha256": "108a0a617f8cb8b0ee8277c29d417a84d480ebd379a9fb7081eb408981c2bc0b",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,
