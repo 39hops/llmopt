@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 211, reproduce-pinned 10, results-cited 588, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1008; library rows that are also doc-cited: 205)
+Census: library 211, reproduce-pinned 10, results-cited 591, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1011; library rows that are also doc-cited: 205)
 
 ## scratch/
 
@@ -699,7 +699,7 @@ Census: library 211, reproduce-pinned 10, results-cited 588, spec-cited 74, tool
 | qwen | qwen_w4_roofline.py | results-cited | RESULTS, specs | RESULTS×5, specs×2 | — | 1 | 1 | — |
 | qwen | qwen_w4_roofline_obs.py | results-cited | RESULTS, specs | RESULTS×3, specs×2 | — | — | — | — |
 | qwen | qwen_w4_roofline_study.sh | results-cited | RESULTS, specs | RESULTS×3, specs×1 | — | — | — | — |
-| qwen | qwen_whole0t.py | library | RESULTS, specs | RESULTS×7, specs×1 | 1 | 1 | 2 | — |
+| qwen | qwen_whole0t.py | library | RESULTS, specs | RESULTS×7, specs×1 | 1 | 1 | 3 | — |
 | random | random_direction_control.py | library | RESULTS, specs | RESULTS×10, specs×3 | 1 | 2 | — | — |
 | rank | rank_read.py | spec-cited | specs | specs×2 | — | — | 1 | — |
 | rat | rat_deploy.py | results-cited | RESULTS, specs | RESULTS×3, specs×7 | — | 2 | 1 | — |
@@ -889,8 +889,8 @@ Census: library 211, reproduce-pinned 10, results-cited 588, spec-cited 74, tool
 | bench | bench_lookup_static.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | bench | bench_luby.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | bench | bench_magic.py | library | RESULTS, specs | RESULTS×4, specs×1 | 1 | — | — | — |
-| bench | bench_marb_v21.py | library | RESULTS | RESULTS×3 | 1 | — | — | — |
-| bench | bench_marb_v22_cdc.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| bench | bench_marb_v21.py | library | RESULTS | RESULTS×3 | 2 | — | — | — |
+| bench | bench_marb_v22_cdc.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | bench | bench_marc_cpp_parity.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | bench | bench_marc_syntax_ast.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | bench | bench_marc_v2_streaming.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
@@ -1008,10 +1008,13 @@ Census: library 211, reproduce-pinned 10, results-cited 588, spec-cited 74, tool
 | study | study_axiom_difficulty_replication.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | study | study_axiom_rational_int_v2.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_formal_equivalence_and_symmetries.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_historical_reverify_tokenization_and_axiom_v3.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_infotheory_ratios_and_qr.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_numerical_storage_and_jet4.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_qwen38_architecture_and_identifiability.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_wc4_qualification_generalization_2d.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_weight_circuit_v3_spectral.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
-| study | study_weight_space_circuits.py | library | RESULTS | RESULTS×4 | 2 | — | — | — |
+| study | study_weight_space_circuits.py | library | RESULTS | RESULTS×4 | 4 | — | — | — |
 | sweep | sweep_lookup.py | UNCITED | — | — | — | — | 1 | — |
 | sweep | sweep_lookup_mlx.py | UNCITED | — | — | — | — | — | — |
 | tabula | tabula_rasa_r0.py | UNCITED | — | — | — | — | — | — |
