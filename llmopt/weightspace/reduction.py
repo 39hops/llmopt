@@ -486,6 +486,54 @@ def combine_linear_combination_exact(
     return reduce_tanh_mlp_exact(concat, theorem_name=theorem_name)
 
 
+def _linear_sum_assignment_min(cost: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Exact O(n^3) Kuhn-Munkres Hungarian algorithm minimizing sum_i cost[i, col[i]]
+    with zero external (scipy) dependencies."""
+    c = np.asarray(cost, dtype=np.float64)
+    n = c.shape[0]
+    u = np.zeros(n + 1, dtype=np.float64)
+    v = np.zeros(n + 1, dtype=np.float64)
+    p = np.zeros(n + 1, dtype=np.int64)
+    way = np.zeros(n + 1, dtype=np.int64)
+    for i in range(1, n + 1):
+        p[0] = i
+        j0 = 0
+        minv = np.full(n + 1, np.inf, dtype=np.float64)
+        used = np.zeros(n + 1, dtype=bool)
+        while True:
+            used[j0] = True
+            i0 = int(p[j0])
+            delta = np.inf
+            j1 = 0
+            for j in range(1, n + 1):
+                if not used[j]:
+                    cur = float(c[i0 - 1, j - 1] - u[i0] - v[j])
+                    if cur < minv[j]:
+                        minv[j] = cur
+                        way[j] = j0
+                    if minv[j] < delta:
+                        delta = float(minv[j])
+                        j1 = j
+            for j in range(n + 1):
+                if used[j]:
+                    u[p[j]] += delta
+                    v[j] -= delta
+                else:
+                    minv[j] -= delta
+            j0 = j1
+            if p[j0] == 0:
+                break
+        while j0 != 0:
+            j1 = int(way[j0])
+            p[j0] = p[j1]
+            j0 = j1
+    col_ind = np.zeros(n, dtype=np.int64)
+    for j in range(1, n + 1):
+        if p[j] > 0:
+            col_ind[p[j] - 1] = j - 1
+    return np.arange(n, dtype=np.int64), col_ind
+
+
 def git_rebasin_align_1d_tanh_2layer(
     weights_a: list[torch.Tensor], weights_b: list[torch.Tensor], n_iters: int = 12
 ) -> list[torch.Tensor]:
@@ -494,8 +542,6 @@ def git_rebasin_align_1d_tanh_2layer(
     Alternating coordinate-ascent maximization of <theta_A, g . theta_B> via
     signed Hungarian / linear-sum assignment!
     """
-    from scipy.optimize import linear_sum_assignment
-
     wa = [t.detach().double().clone() for t in weights_a]
     wb = [t.detach().double().clone() for t in weights_b]
     h1 = wa[0].shape[0]
@@ -516,7 +562,7 @@ def git_rebasin_align_1d_tanh_2layer(
             + wa[2].numpy().T @ w2_b_p2
         )  # [H1, H1]
         abs_sim1 = np.abs(sim1)
-        row_ind, col_ind = linear_sum_assignment(-abs_sim1)
+        row_ind, col_ind = _linear_sum_assignment_min(-abs_sim1)
         p1 = col_ind
         s1 = np.where(sim1[row_ind, col_ind] >= 0.0, 1.0, -1.0)
 
@@ -528,7 +574,7 @@ def git_rebasin_align_1d_tanh_2layer(
             + wa[4].numpy().T @ wb[4].numpy()
         )  # [H2, H2]
         abs_sim2 = np.abs(sim2)
-        row_ind2, col_ind2 = linear_sum_assignment(-abs_sim2)
+        row_ind2, col_ind2 = _linear_sum_assignment_min(-abs_sim2)
         p2 = col_ind2
         s2 = np.where(sim2[row_ind2, col_ind2] >= 0.0, 1.0, -1.0)
 

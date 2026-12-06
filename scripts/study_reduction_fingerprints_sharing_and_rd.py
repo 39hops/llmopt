@@ -31,8 +31,27 @@ import tempfile
 import time
 
 import numpy as np
-from scipy.stats import spearmanr
 import torch
+
+
+def _spearman_midrank(x: np.ndarray, y: np.ndarray) -> float:
+    def _ranks(v: np.ndarray) -> np.ndarray:
+        order = np.argsort(v, kind="mergesort")
+        sv = v[order]
+        rk = np.empty(len(v), dtype=np.float64)
+        i = 0
+        while i < len(v):
+            j = i + 1
+            while j < len(v) and sv[j] == sv[i]:
+                j += 1
+            rk[order[i:j]] = 0.5 * (i + j - 1) + 1.0
+            i = j
+        return rk
+
+    rx = _ranks(np.asarray(x, dtype=np.float64)) - np.mean(np.arange(1, len(x) + 1))
+    ry = _ranks(np.asarray(y, dtype=np.float64)) - np.mean(np.arange(1, len(y) + 1))
+    denom = float(np.linalg.norm(rx) * np.linalg.norm(ry))
+    return float(rx @ ry / denom) if denom > 0.0 else 0.0
 
 REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
@@ -529,12 +548,12 @@ def run_part2_functional_fingerprints_and_collisions() -> dict:
     arr = np.array(all_rows, dtype=np.float64)
     gt_l2 = arr[:, 5]
     spearman_vs_gt = {
-        "RawParamL2": round(float(spearmanr(arr[:, 0], gt_l2).statistic), 4),
-        "HyperoctahedralCanonL2": round(float(spearmanr(arr[:, 1], gt_l2).statistic), 4),
-        "OriginJetOrder4L2": round(float(spearmanr(arr[:, 2], gt_l2).statistic), 4),
-        "WienerLegendreM4": round(float(spearmanr(arr[:, 3], gt_l2).statistic), 4),
-        "WienerLegendreM8": round(float(spearmanr(arr[:, 4], gt_l2).statistic), 4),
-        "SupNorm": round(float(spearmanr(arr[:, 6], gt_l2).statistic), 4),
+        "RawParamL2": round(_spearman_midrank(arr[:, 0], gt_l2), 4),
+        "HyperoctahedralCanonL2": round(_spearman_midrank(arr[:, 1], gt_l2), 4),
+        "OriginJetOrder4L2": round(_spearman_midrank(arr[:, 2], gt_l2), 4),
+        "WienerLegendreM4": round(_spearman_midrank(arr[:, 3], gt_l2), 4),
+        "WienerLegendreM8": round(_spearman_midrank(arr[:, 4], gt_l2), 4),
+        "SupNorm": round(_spearman_midrank(arr[:, 6], gt_l2), 4),
     }
 
     # Two-stage screening -> formal escalation demonstration on 1D rational tanh candidates:

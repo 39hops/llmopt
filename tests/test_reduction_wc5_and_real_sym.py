@@ -180,3 +180,18 @@ def test_corrected_x5_legendre_identity_and_non_strict_bessel_zero_tail():
     ]
     det = extract_gauge_wiener_legendre_general(ws_const, max_deg=4, return_details=True)
     assert float(det["sigma2_trunc"].abs().max()) == 0.0
+
+
+def test_hungarian_matches_exact_brute_force_5x5():
+    import itertools
+    from llmopt.weightspace.reduction import _linear_sum_assignment_min
+
+    rng = np.random.default_rng(20261205)
+    for _ in range(25):
+        cost = rng.standard_normal((5, 5))
+        rows, cols = _linear_sum_assignment_min(cost)
+        assert list(rows) == [0, 1, 2, 3, 4]
+        assert sorted(cols.tolist()) == [0, 1, 2, 3, 4]
+        got = float(cost[rows, cols].sum())
+        best = min(float(sum(cost[i, p[i]] for i in range(5))) for p in itertools.permutations(range(5)))
+        assert abs(got - best) < 1e-12
