@@ -7241,6 +7241,27 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_05/qwen38_real_tensor_symmetries.json": {
+   "bytes": 41419,
+   "exists": true,
+   "sha256": "e29cccd1db13e3b630b7b0b46f8706fe3c46b2c0e9e879735dd4d91ca26cb39b",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_05/reduction_fingerprints_sharing_and_rd.json": {
+   "bytes": 38310,
+   "exists": true,
+   "sha256": "1ec6522843404a4e5110e4ecd9a04ad28931dfa0593152236905288a501b062f",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_05/wc5_prospective_and_budget.json": {
+   "bytes": 32120,
+   "exists": true,
+   "sha256": "b4b116777dc6c062492feca4948cefb543fb4d4a6264659ad4cab77ef05832da",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

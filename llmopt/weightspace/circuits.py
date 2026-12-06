@@ -593,8 +593,8 @@ def extract_gauge_wiener_legendre_spec(weights: list[torch.Tensor]) -> torch.Ten
 
     Damps the secular linear bleed of raw 3rd-order Taylor Gaunt expansion when the
     truncated degree-4 Bessel/Parseval spectral energy sigma_{j,<=4}^2 = sum_{m=1}^4 U_hat[j, m]^2
-    (a strict Bessel lower bound on full L^2 variance Var(U_j) = sigma_{j,<=4}^2 + R_{j,>4})
-    exceeds tanh's convergence radius pi/2:
+    (a non-strict Bessel lower bound sigma_{j,<=4}^2 <= Var(U_j) = sigma_{j,<=4}^2 + R_{j,>4},
+    strict whenever R_{j,>4} > 0) exceeds tanh's convergence radius pi/2:
       - Gaussian-convolved saturation scale s_j = sqrt(1 + (pi / 2) * sigma_{j,<=4}^2)
       - Approximate Wiener-Hermite chaos H_2 = delta_U^2 - sigma_{j,<=4}^2,
         H_3 = delta_U^3 - 3 * sigma_{j,<=4}^2 * delta_U.
