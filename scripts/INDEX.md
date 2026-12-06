@@ -1488,6 +1488,35 @@ Qwen3.8-27B static operator census, exact continuous/discrete gauge symmetry ver
 - `run_section6_training_identifiability() -> dict`
 - `main() -> int`
 
+### scripts/study_qwen38_real_tensor_symmetries.py
+Study 1 (2026-12-05): Real Qwen3.8-27B Trained-Tensor Operator Symmetry & Numerical Qualification (`PRE-REG QWEN38-REAL-TENSOR-SYMMETRY-1`).
+
+- `_sha256_bytes(b: bytes) -> str`
+- `_rms_norm_f64(x: torch.Tensor, g: torch.Tensor, eps: float=1e-06) -> torch.Tensor`
+- `_l2_norm_f64(x: torch.Tensor, eps: float=1e-06) -> torch.Tensor`
+- `_apply_partial_rope_f64(x: torch.Tensor, positions: torch.Tensor, rotary_dim: int=64, theta: float=10000000.0) -> torch.Tensor` — Exact 64-dim partial NeoX/half-split RoPE on `x` of shape `[B, S, H, D]` (`D = 256`).
+- `_metrics(ref: torch.Tensor, cand: torch.Tensor) -> dict[str, float]`
+- `class ArmCReader` (read_raw_payload, read_fp32)
+- `_load_vendor_bf16_slice(st_path: Path, key: str) -> tuple[torch.Tensor, torch.Tensor]` — Read a single tensor from a vendor `.safetensors` file in read-only mode without
+- `_encode_w4_with_frozen_codebook(w_f32: np.ndarray, orig_w4_buf: bytes, shape: tuple[int, int]) -> np.ndarray` — Re-quantize `w_f32` onto Arm C's frozen 256x4 VQ codebook and block-128 E8M0 scale law
+- `_permute_w4_blocks_128_lossless(orig_w4_buf: bytes, shape: tuple[int, int], blk_perm: np.ndarray, axis: int) -> bytes` — Losslessly permute 128-element blocks of a W4 payload without touching float values!
+- `main() -> None`
+
+### scripts/study_reduction_fingerprints_sharing_and_rd.py
+STRUCTURAL-REDUCTION-FINGERPRINT-RD-0: - Part 1 (§3): Exact mathematical network reduction (`reduce_tanh_mlp_exact`,   `reduce_rational_linear_mlp`, polynomial cancellation, DAG CSE) certified by   `axiom_sym` + `mpmath.iv` + Lean 4 (`v4.33.0-rc2`, `0` `sorry`) + near-collinear   negative controls. - Part 2 (§4): 6 functional distance lenses across 6 controlled pair classes   (including adversarial origin-jet and degree-4 Nyquist collisions) + two-stage   fingerprint -> formal verification escalation. - Part 3 (§5): Combining small mathematical networks strictly separated across   Objective A (dual-output `(f, g)` exact shared trunk), Objective B (`f + g` exact   combination), and Objective C (approximate single-capacity Git Re-Basin vs naive   average vs L2 distillation). - Part 4 (§6): Complete self-decoding `WCRD` rate-distortion accounting L(R) vs   (D_{L^2}, D_{L^infty}, D_{H^1}) across smooth, oscillatory, nonsmooth kinked, and   narrow-spike networks + MARC v2 / MARB v2.4. - Part 5 (§7): Qualification of `axiom` PR #9 (`integrate_rational_complete`   Lazard-Rioboo-Trager `RootSum` + fork-isolated SymPy verification, and `MARB v2.4`   `--dict-mode auto` across the frozen 8-corpus panel).
+
+- `_find_lake() -> str`
+- `_verify_lean4_source(lean_src: str) -> dict`
+- `_fork_sympy_verify_rootsum(integrand_s: str, axiom_sstr: str, timeout_s: float=15.0) -> tuple[bool, str]` — Process-isolated SymPy verification (fork+exec subprocess + SIGKILL deadline,
+- `run_part1_exact_network_reduction() -> dict`
+- `_fit_single_mlp_16(target_fn, seed: int, steps: int=600) -> list[torch.Tensor]`
+- `_flat_w(ws: list[torch.Tensor]) -> torch.Tensor`
+- `run_part2_functional_fingerprints_and_collisions() -> dict`
+- `run_part3_combining_small_networks() -> dict`
+- `run_part4_self_contained_rate_distortion() -> dict`
+- `run_part5_axiom_rootsum_and_marb_v24() -> dict`
+- `main() -> None`
+
 ### scripts/study_wc4_qualification_generalization_2d.py
 WEIGHT-CIRCUIT-4: Mathematical qualification of Wiener-Hermite Legendre contractions, 8-family generalization, double negative controls, 2D zero-grid circuits, and functional representation rate-distortion (`PRE-REG WEIGHT-CIRCUIT-4-QUALIFICATION-AND-2D`).
 
@@ -1500,6 +1529,22 @@ WEIGHT-CIRCUIT-4: Mathematical qualification of Wiener-Hermite Legendre contract
 - `run_section2_generalization_and_2d() -> dict`
 - `run_section3_functional_representations() -> dict`
 - `main() -> int`
+
+### scripts/study_wc5_prospective_and_budget.py
+WEIGHT-CIRCUIT-5: Prospective 5-seed (`3,000`-subject) spectral qualification, failed-fit resampling audit, parameter-range OOD test, direct zero-classifier functional reconstruction across domains L in {1, 2, 3}, corrected x^5 Legendre identity check, and wall-clock computational budget comparison (`PRE-REG WEIGHT-CIRCUIT-5-PROSPECTIVE`).
+
+- `_gl_quadrature_1d(n_pts: int, max_deg: int)`
+- `_eval_mlp_1d_f64(weights: list[torch.Tensor], x: torch.Tensor) -> torch.Tensor`
+- `_extract_direct_spatial_grid(weights: list[torch.Tensor], k_pts: int, L: float=2.0) -> torch.Tensor`
+- `train_frozen_wc5_classifier(x_tr: torch.Tensor, y_tr: torch.Tensor, eval_sets: dict[str, torch.Tensor], y_te: torch.Tensor, seed: int, n_classes: int=4, *, epochs: int=350, lr: float=0.004, wd: float=0.001, seed_offset: int=500) -> tuple[dict[str, float], dict[str, torch.Tensor]]` — Frozen prospective classifier specified in PRE-REG WEIGHT-CIRCUIT-5-PROSPECTIVE.
+- `build_norm_matched_split_with_audit(n_subjects: int, seed: int, split_tag: str, exclude: set[tuple[str, tuple[float, float, float]]], *, mse_threshold: float | None=0.008, coeff_drawer=None) -> tuple[list[wc1.CircSubject], dict]` — Build sphere-projected Regime N subjects while recording exact candidate/rejection counts.
+- `_paired_ci_stats(arm_preds_concat: torch.Tensor, ref_preds_concat: torch.Tensor, y_concat: torch.Tensor, arm_seed_accs: list[float], ref_seed_accs: list[float], rng_seed: int=20261205) -> dict` — Exact paired per-subject McNemar/bootstrap 95% CI (N = 1,000 test subjects) + 5-seed paired t-interval.
+- `_make_gauge_and_broken_twins(subs: list[wc1.CircSubject], seed_tag: int)`
+- `_extract_all_frozen_arms(weights_list: list[list[torch.Tensor]]) -> dict[str, torch.Tensor]`
+- `run_part1_prospective_cohort_a() -> dict` — 5 fresh seeds (101..105), 600 subjects/seed = 3,000 subjects (400 train / 200 test per seed).
+- `run_part2_parameter_ood_and_reconstruction() -> dict` — True parameter-subinterval OOD + direct zero-classifier functional reconstruction across domains L in {1, 2, 3}.
+- `run_part3_wallclock_budget() -> dict` — Measure exact extraction + reconstruction wall-clock cost (us/network) vs direct K-point spatial evaluation.
+- `main() -> None`
 
 ### scripts/study_weight_circuit_v3_spectral.py
 Weight-circuit derivative cliff & global spectral invariants (`WEIGHT-CIRCUIT-3`).

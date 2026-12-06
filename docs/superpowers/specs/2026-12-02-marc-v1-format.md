@@ -303,3 +303,16 @@ In `MARB` v2.1–v2.2, `build_shared_dict_from_samples` mined `SharedDict::subtr
 1. **Sub-Block Gear CDC Subtree Segmentation (`split_cell_cdc_subtrees`):** Cells of length `>= 48 B` are segmented into shift-resilient `38..192 B` chunks using a causal Gear rolling hash (`(fp & 0x1FULL) == 0`) snapped forward (`<= 24 B`) to mathematical expression delimiters (`')'`, `' '`, `'+'`, `'-'`, `','`, `'='`). Frequent repeated subtrees (`count >= 3`, ranked by `(count - 1) * (len - 5)`) populate `SharedDict::subtree_arena` (`<= 65,535 B`).
 2. **12-Byte Anchor Probe into `subtree_arena`:** Mode `5` encoder indexes 12-byte anchors across `shared.subtree_arena` (`step = 4`, up to `4` candidate offsets per anchor) and emits standard `0x00, 0x08` + `u16_le(shared_off) + u8(ln)` (`ln >= 38`) copies at arbitrary interior cell offsets `i`.
 3. **Wire Compatibility:** Both `"MSHD"` (`dict_version = 1`) and `"MRCS"` (`0x00, 0x08`) retain identical byte layouts and invariants, so all `MARB` v2.1/v2.2/v2.3 decoders interoperate losslessly.
+
+---
+
+## 13. `MARB` v2.4 Adaptive Dictionary Selection (`--dict-mode auto`) & Context-Preserving Thresholds (Zero Wire-Format Bump)
+
+Audit of `MARB` v2.3 isolated two distinct causes of its small corpus-dependent `+0.14%..+1.1%` shift on homogeneous short-cell corpora:
+1. Lowering `SharedSubtreeTable::kMinMatch` (`38 -> 28`) and `LongSubtreeTable::kMinMatch` (`28 -> 24`) broke Order-3 PPM-C arithmetic context chains on short cells (`~24..36 B`) where `4 B` `copy_params` + `2 B` escape overhead outweighed literal arithmetic coding.
+2. Emitting `"MSHD"` header dictionaries on single-block streams (`lean_certs_held_500_v3`) or homogeneous tabular streams where `Block0Seed` (`DictMode = 3`, `0` `"MSHD"` header bytes) strictly dominates `PrefixHeaderDict` (`DictMode = 2`).
+
+`MARB` v2.4 (`axiom` `main` `29ec28bb0684a5c1972573107f50f84565c3bf84`) resolves both strictly on the encoder side while preserving **100% `MARB` v2 wire compatibility**:
+1. **Restored Context-Preserving Thresholds:** Restores `SharedSubtreeTable::kMinMatch = 38` and `LongSubtreeTable::kMinMatch = 28` while retaining `split_cell_cdc_subtrees` (`>= 38 B` delimiter-snapped Gear CDC chunks) for genuine medium/long repeated mathematical subtrees.
+2. **Single-Block Header-Dictionary Bypass:** Whenever lookahead buffer segmentation finishes at EOF within a single chunk (`pending_chunks.size() <= 1`), `compress_marb_v2` automatically degrades `PrefixHeaderDict` / `GlobalHeaderDict` / `Auto` to `DictMode::kNone` (`0` redundant `"MSHD"` bytes).
+3. **Encoder-Only `DictMode::kAuto` (`--dict-mode auto`):** On multi-block streams, `kAuto` deterministically trials `Block0Seed` vs `PrefixHeaderDict` on the already-buffered lookahead chunks `(chunk_0, chunk_1)` (`<= 2` chunks, `O(B)` bounded memory, `t=1 == t=8` deterministic) and emits standard wire `DictMode = 3` (`kBlock0Seed`) or `DictMode = 2` (`kPrefixHeaderDict`) — requiring zero decoder changes.
