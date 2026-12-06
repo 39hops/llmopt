@@ -1418,6 +1418,34 @@ Native `axiom` rational integration (Horowitz-Ostrogradsky + Descartes quartics)
 - `run_leg_c_router_autopsy(ax) -> dict`
 - `main() -> int`
 
+### scripts/study_complex_commutant_codec_and_efficiency.py
+Study C (2026-12-06): Complex Geometry, Operator Commutants & Historical Audit (§5), Qwen `WHOLE-0T` `W4`/`S16` Codec Automorphisms (§10), Task-Specific Multi-Objective Efficiency Frontiers (§7), and `DIMENSION-PRECISION-INFORMATION` Exchange (Addendum §1–§4).
+
+- `_j_half(n: int) -> np.ndarray`
+- `_commutant_split(w: np.ndarray, j_out: np.ndarray, j_in: np.ndarray) -> dict[str, Any]`
+- `_fisher_exact_two_sided(a: int, b: int, c: int, d: int) -> float` — Exact two-sided Fisher exact p-value using pure-Python `math.comb` (`0` scipy).
+- `run_part1_complex_commutant_and_qwen_geometry() -> dict[str, Any]`
+- `_encode_whole0t_w4_exact_law(w: np.ndarray, codebook_256x4: np.ndarray | None=None, seed: int=0) -> tuple[bytes, np.ndarray]` — Exact `WHOLE-0T` `enc_w4` block-128 `E8M0` (`ceil(log2(amax(|Wb|)))`) + 256x4 fp16 VQ encoder.
+- `_encode_whole0t_s16_exact_law(w: np.ndarray, levels_16: np.ndarray | None=None) -> tuple[bytes, np.ndarray]`
+- `run_part2_codec_symmetry_characterization() -> dict[str, Any]`
+- `run_part3_dimension_precision_information_and_frontiers() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_epsilon_reduction_and_rootsum_lean.py
+Study A (2026-12-06): Report-Challenge Verification (§1), Certified Epsilon-Approximate Network Reduction (`EPSILON-REDUCTION-CERT-1`, §2), Lean 4 `RootSum` Algebraic-Trace Certificates (`LEAN-ROOTSUM-TRACE-0`, §9), and `MARC v2` / `MARB v2.4` Symbolic CSE (§11).
+
+- `_spearman_midrank(x: np.ndarray, y: np.ndarray) -> float`
+- `_pearson_corr(x: np.ndarray, y: np.ndarray) -> float`
+- `_find_lake() -> str`
+- `_verify_lean4_source(lean_src: str) -> dict[str, Any]`
+- `_fork_sympy_verify_rootsum(integrand_str: str, rootsum_expr_str: str, timeout_s: float=15.0) -> dict[str, Any]` — Subprocess-isolated (`Popen` + `SIGKILL` timeout) SymPy companion-matrix verifier.
+- `run_part1_challenge_dispositions() -> dict[str, Any]`
+- `run_part2_certified_epsilon_reduction() -> dict[str, Any]`
+- `run_part3_rootsum_lean_verification() -> dict[str, Any]`
+- `_build_reversible_cse_archive(nets: list[TanhMLP1D]) -> tuple[bytes, list[TanhMLP1D]]` — Reversible dictionary CSE over canonical `tanh(a*x + b)` basis atoms across a corpus
+- `run_part4_marc_marb_cse() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_formal_equivalence_and_symmetries.py
 Formal equivalence verification (SAT/SMT/Lean 4 kernel) and weight-space gauge canonicalization + MARC/coset information-content study (`FORMAL-EQUIV-SAT-SMT-0`).
 
@@ -1545,6 +1573,21 @@ WEIGHT-CIRCUIT-5: Prospective 5-seed (`3,000`-subject) spectral qualification, f
 - `run_part1_prospective_cohort_a() -> dict` — 5 fresh seeds (101..105), 600 subjects/seed = 3,000 subjects (400 train / 200 test per seed).
 - `run_part2_parameter_ood_and_reconstruction() -> dict` — True parameter-subinterval OOD + direct zero-classifier functional reconstruction across domains L in {1, 2, 3}.
 - `run_part3_wallclock_budget() -> dict` — Measure exact extraction + reconstruction wall-clock cost (us/network) vs direct K-point spatial evaluation.
+- `main() -> None`
+
+### scripts/study_wc6_rep_vs_extraction_and_adaptive_rd.py
+Study B (2026-12-06): `WEIGHT-CIRCUIT-6` Representation vs Extraction Factorial (§3), Adaptive Mathematical Representations (§4), Infinite-Dimensional Hilbert Decay & Distinct Dimension Concepts (§6), and Unified Information-Geometry Accounting (§8).
+
+- `_fit_multinomial_logreg_exact(x_tr: np.ndarray, y_tr: np.ndarray, n_classes: int=4, C: float=1.0, max_iter: int=250) -> tuple[np.ndarray, np.ndarray, np.ndarray]` — Exact convex L2-regularized multinomial logistic regression via standardized features
+- `_predict_logreg(x: np.ndarray, model: tuple[np.ndarray, np.ndarray, np.ndarray]) -> np.ndarray`
+- `_fit_ridge_classifier(x_tr: np.ndarray, y_tr: np.ndarray, n_classes: int=4, alpha: float=1.0)`
+- `_predict_ridge(x: np.ndarray, model) -> np.ndarray`
+- `_eval_4fam_targets(fam: np.ndarray, amp: np.ndarray, freq: np.ndarray, phase: np.ndarray, x_grid: np.ndarray) -> np.ndarray` — Evaluate 4 genuinely `(amp, freq, phase)`-sensitive mathematical families on `x_grid` (`[G]`):
+- `_fit_batched_mlps_norm_matched(y_targets: np.ndarray, x_grid: np.ndarray, seed: int, hidden: int=16, steps: int=550, mse_cap: float=0.015) -> tuple[list[list[torch.Tensor]], np.ndarray]` — Vectorized training of `N` independent `1 -> 16 -> 16 -> 1` tanh MLPs in parallel on `x_grid`,
+- `_eval_mlp_grid_f64(ws: list[torch.Tensor], x_grid: np.ndarray) -> np.ndarray`
+- `_extract_wc6_factorial_features(ws_list: list[list[torch.Tensor]], domain_L: float=2.0) -> dict[str, np.ndarray]` — Extract matched 7D & 16D factorial feature matrices isolating:
+- `run_part1_wc6_factorial() -> dict[str, Any]`
+- `run_part2_adaptive_bases_and_hilbert_geometry() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_weight_circuit_v3_spectral.py
@@ -7373,6 +7416,40 @@ One-command reproduction of pinned llmopt results.
 - `_runner_env(spec: dict, base: dict[str, str] | None=None) -> dict[str, str]` — Remove ambient experiment knobs before applying the pinned contract.
 - `reproduce(name: str) -> int`
 - `main(argv: list[str] | None=None) -> int`
+
+### llmopt/rootsum_lean.py
+Formal Lean 4 polynomial-ring and companion-matrix trace certificates (`0` `sorry`) for Lazard-Rioboo-Trager algebraic `RootSum` antiderivatives produced by `axiom`.
+
+- `_q_trim(p: list[Fraction]) -> list[Fraction]`
+- `_q_add(a: list[Fraction], b: list[Fraction]) -> list[Fraction]`
+- `_q_sub(a: list[Fraction], b: list[Fraction]) -> list[Fraction]`
+- `_q_scale(s: Fraction, a: list[Fraction]) -> list[Fraction]`
+- `_q_mul(a: list[Fraction], b: list[Fraction]) -> list[Fraction]`
+- `_q_deriv(a: list[Fraction]) -> list[Fraction]`
+- `_q_divmod(a: list[Fraction], b: list[Fraction]) -> tuple[list[Fraction], list[Fraction]]`
+- `_q_xgcd(a: list[Fraction], b: list[Fraction]) -> tuple[list[Fraction], list[Fraction], list[Fraction]]` — Extended Euclidean algorithm in Q[t]: returns `(g_monic, u, v)` with `u*a + v*b == g_monic`.
+- `_q_gcd(a: list[Fraction], b: list[Fraction]) -> list[Fraction]`
+- `_clear_poly_to_z(p: list[Fraction]) -> tuple[list[int], int]` — Return `(p_int, scale_den > 0)` such that `p_int[i] == scale_den * p[i]` in Z and gcd of `p_int` is 1 (if nonzero).
+- `class RatFnX` (zero, one, from_q, make, is_zero, inv, deriv_x)
+- `_rx_trim(p: list[RatFnX]) -> list[RatFnX]`
+- `_rx_add(a: list[RatFnX], b: list[RatFnX]) -> list[RatFnX]`
+- `_rx_sub(a: list[RatFnX], b: list[RatFnX]) -> list[RatFnX]`
+- `_rx_mul(a: list[RatFnX], b: list[RatFnX]) -> list[RatFnX]`
+- `_rx_divmod(a: list[RatFnX], b: list[RatFnX]) -> tuple[list[RatFnX], list[RatFnX]]`
+- `_rx_xgcd(a: list[RatFnX], b: list[RatFnX]) -> tuple[list[RatFnX], list[RatFnX], list[RatFnX]]`
+- `class RootSumTermSpec`
+- `_eval_ast_ratfn_x(node: ast.AST, var_x: str='x') -> RatFnX`
+- `_eval_ast_bivar_poly_qxt(node: ast.AST, var_x: str, var_t: str) -> list[list[Fraction]]` — Parse polynomial in Q[x][t] (allowing rational scalar divisions, no x or t in denominators).
+- `_bivar_q_trim(p: list[list[Fraction]]) -> list[list[Fraction]]`
+- `_bivar_q_add(a: list[list[Fraction]], b: list[list[Fraction]]) -> list[list[Fraction]]`
+- `_bivar_q_mul(a: list[list[Fraction]], b: list[list[Fraction]]) -> list[list[Fraction]]`
+- `parse_antiderivative_structure(anti_str: str, var_x: str='x') -> tuple[RatFnX, list[RootSumTermSpec]]` — Decompose an `axiom` antiderivative string into:
+- `lean_rootsum_trace_prelude() -> str` — Self-contained Lean 4 prelude (`0` `sorry`) defining formal integer polynomial rings
+- `_fmt_poly_z(p: list[int]) -> str`
+- `_fmt_bivar_z(biv: list[list[int]]) -> str`
+- `_fmt_real_poly(p: list[int], var: str='x') -> str`
+- `class LeanRootSumCertificate`
+- `build_rootsum_lean_certificate(integrand_str: str, antiderivative_str: str, theorem_name: str, var_x: str='x') -> LeanRootSumCertificate` — Construct an assumption-transparent, zero-`sorry`, zero-`native_decide` Lean 4 certificate
 
 ### llmopt/runlog.py
 llmopt.runlog — standard run logging with honest wallclock.

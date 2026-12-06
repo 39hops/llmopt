@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 211, reproduce-pinned 10, results-cited 594, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1014; library rows that are also doc-cited: 205)
+Census: library 212, reproduce-pinned 10, results-cited 596, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1017; library rows that are also doc-cited: 206)
 
 ## scratch/
 
@@ -762,7 +762,7 @@ Census: library 211, reproduce-pinned 10, results-cited 594, spec-cited 74, tool
 | ssm | ssm_star.py | library | RESULTS, via:specs, via:TOOLING | RESULTS×2 | 1 | 1 | — | — |
 | ssm | ssm_star1.sh | UNCITED | — | — | — | — | — | — |
 | stability | stability_atlas.sh | UNCITED | — | — | — | — | — | — |
-| star | star_profile.py | results-cited | RESULTS | RESULTS×7 | — | — | — | — |
+| star | star_profile.py | results-cited | RESULTS | RESULTS×9 | — | — | — | — |
 | strassen | strassen_bench.py | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | 1 | — | — |
 | stream | stream_wdistill0.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |
 | stream | stream_wdistill0s.py | library | RESULTS, via:specs | RESULTS×1 | 2 | 2 | — | — |
@@ -1007,15 +1007,18 @@ Census: library 211, reproduce-pinned 10, results-cited 594, spec-cited 74, tool
 | step | step_grpo_micro.py | library | RESULTS, specs, TOOLING | RESULTS×45, specs×26, TOOLING×2 | 95 | 4 | 3 | — |
 | study | study_axiom_difficulty_replication.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | study | study_axiom_rational_int_v2.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_complex_commutant_codec_and_efficiency.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
+| study | study_epsilon_reduction_and_rootsum_lean.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_formal_equivalence_and_symmetries.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_historical_reverify_tokenization_and_axiom_v3.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_infotheory_ratios_and_qr.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_numerical_storage_and_jet4.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_qwen38_architecture_and_identifiability.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
-| study | study_qwen38_real_tensor_symmetries.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_qwen38_real_tensor_symmetries.py | library | RESULTS | RESULTS×4 | 1 | — | — | — |
 | study | study_reduction_fingerprints_sharing_and_rd.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_wc4_qualification_generalization_2d.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
-| study | study_wc5_prospective_and_budget.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_wc5_prospective_and_budget.py | results-cited | RESULTS | RESULTS×7 | — | — | — | — |
+| study | study_wc6_rep_vs_extraction_and_adaptive_rd.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_weight_circuit_v3_spectral.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_weight_space_circuits.py | library | RESULTS | RESULTS×4 | 6 | — | — | — |
 | sweep | sweep_lookup.py | UNCITED | — | — | — | — | 1 | — |

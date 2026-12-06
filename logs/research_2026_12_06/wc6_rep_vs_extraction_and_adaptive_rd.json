@@ -1,0 +1,1318 @@
+{
+  "study": "WEIGHT-CIRCUIT-6_AND_ADAPTIVE-REPRESENTATIONS",
+  "elapsed_s": 30.79,
+  "part1_wc6_representation_vs_extraction": {
+    "n_seeds": 5,
+    "total_fitted_networks": 3300,
+    "post_hoc_filtering": "NONE (100% unfiltered cohorts across all 5 seeds)",
+    "fit_mse_audit": [
+      {
+        "seed": 201,
+        "total_subjects": 660,
+        "mean_fit_mse": 0.000149,
+        "p95_fit_mse": 0.000447,
+        "unfiltered_fraction_retained": 1.0
+      },
+      {
+        "seed": 202,
+        "total_subjects": 660,
+        "mean_fit_mse": 0.000146,
+        "p95_fit_mse": 0.000497,
+        "unfiltered_fraction_retained": 1.0
+      },
+      {
+        "seed": 203,
+        "total_subjects": 660,
+        "mean_fit_mse": 0.00016,
+        "p95_fit_mse": 0.000551,
+        "unfiltered_fraction_retained": 1.0
+      },
+      {
+        "seed": 204,
+        "total_subjects": 660,
+        "mean_fit_mse": 0.000153,
+        "p95_fit_mse": 0.000411,
+        "unfiltered_fraction_retained": 1.0
+      },
+      {
+        "seed": 205,
+        "total_subjects": 660,
+        "mean_fit_mse": 0.000175,
+        "p95_fit_mse": 0.000533,
+        "unfiltered_fraction_retained": 1.0
+      }
+    ],
+    "arm_summaries": {
+      "RawSpatial_7pt": {
+        "splits": {
+          "ID_Test": {
+            "mean": 0.4433,
+            "sd_across_5_seeds": 0.0641,
+            "ci95_df4": [
+              0.3637,
+              0.5229
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 0.514,
+            "sd_across_5_seeds": 0.068,
+            "ci95_df4": [
+              0.4295,
+              0.5985
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.33,
+            "sd_across_5_seeds": 0.0453,
+            "ci95_df4": [
+              0.2738,
+              0.3862
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.358,
+            "sd_across_5_seeds": 0.0507,
+            "ci95_df4": [
+              0.2951,
+              0.4209
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.4133,
+            "sd_across_5_seeds": 0.0591,
+            "ci95_df4": [
+              0.3399,
+              0.4867
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.4038,
+          "sd_across_5_seeds": 0.051,
+          "ci95_df4": [
+            0.3405,
+            0.4672
+          ],
+          "per_seed": [
+            0.3696,
+            0.4142,
+            0.4033,
+            0.3496,
+            0.4825
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.4074,
+          "0.1": 0.4086,
+          "1.0": 0.4038,
+          "10.0": 0.4043,
+          "100.0": 0.3823
+        },
+        "ridge_classifier_OOD_mean": 0.388
+      },
+      "UnitNormSpatial_7pt": {
+        "splits": {
+          "ID_Test": {
+            "mean": 0.4367,
+            "sd_across_5_seeds": 0.0869,
+            "ci95_df4": [
+              0.3287,
+              0.5446
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 0.512,
+            "sd_across_5_seeds": 0.0973,
+            "ci95_df4": [
+              0.3912,
+              0.6328
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.352,
+            "sd_across_5_seeds": 0.0444,
+            "ci95_df4": [
+              0.2969,
+              0.4071
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.362,
+            "sd_across_5_seeds": 0.0683,
+            "ci95_df4": [
+              0.2771,
+              0.4469
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.4217,
+            "sd_across_5_seeds": 0.0847,
+            "ci95_df4": [
+              0.3165,
+              0.5268
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.4119,
+          "sd_across_5_seeds": 0.0634,
+          "ci95_df4": [
+            0.3332,
+            0.4906
+          ],
+          "per_seed": [
+            0.3946,
+            0.4158,
+            0.4138,
+            0.3292,
+            0.5062
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.4245,
+          "0.1": 0.4128,
+          "1.0": 0.4119,
+          "10.0": 0.4064,
+          "100.0": 0.3773
+        },
+        "ridge_classifier_OOD_mean": 0.4
+      },
+      "AbsNormSpatial_7pt": {
+        "splits": {
+          "ID_Test": {
+            "mean": 1.0,
+            "sd_across_5_seeds": 0.0,
+            "ci95_df4": [
+              1.0,
+              1.0
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 1.0,
+            "sd_across_5_seeds": 0.0,
+            "ci95_df4": [
+              1.0,
+              1.0
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.44,
+            "sd_across_5_seeds": 0.0255,
+            "ci95_df4": [
+              0.4083,
+              0.4717
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.774,
+            "sd_across_5_seeds": 0.0288,
+            "ci95_df4": [
+              0.7382,
+              0.8098
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.69,
+            "sd_across_5_seeds": 0.0109,
+            "ci95_df4": [
+              0.6765,
+              0.7035
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.726,
+          "sd_across_5_seeds": 0.0108,
+          "ci95_df4": [
+            0.7125,
+            0.7395
+          ],
+          "per_seed": [
+            0.7429,
+            0.73,
+            0.7158,
+            0.7188,
+            0.7225
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.7295,
+          "0.1": 0.7239,
+          "1.0": 0.726,
+          "10.0": 0.7273,
+          "100.0": 0.7322
+        },
+        "ridge_classifier_OOD_mean": 0.7425
+      },
+      "RawSpatial_16pt": {
+        "splits": {
+          "ID_Test": {
+            "mean": 0.44,
+            "sd_across_5_seeds": 0.0535,
+            "ci95_df4": [
+              0.3736,
+              0.5064
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 0.508,
+            "sd_across_5_seeds": 0.076,
+            "ci95_df4": [
+              0.4137,
+              0.6023
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.354,
+            "sd_across_5_seeds": 0.0611,
+            "ci95_df4": [
+              0.2782,
+              0.4298
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.354,
+            "sd_across_5_seeds": 0.0503,
+            "ci95_df4": [
+              0.2915,
+              0.4165
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.4067,
+            "sd_across_5_seeds": 0.0678,
+            "ci95_df4": [
+              0.3225,
+              0.4909
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.4057,
+          "sd_across_5_seeds": 0.0573,
+          "ci95_df4": [
+            0.3345,
+            0.4768
+          ],
+          "per_seed": [
+            0.3746,
+            0.4163,
+            0.3946,
+            0.3458,
+            0.4971
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.4079,
+          "0.1": 0.4108,
+          "1.0": 0.4057,
+          "10.0": 0.4013,
+          "100.0": 0.3843
+        },
+        "ridge_classifier_OOD_mean": 0.3935
+      },
+      "UnitNormSpatial_16pt": {
+        "splits": {
+          "ID_Test": {
+            "mean": 0.4433,
+            "sd_across_5_seeds": 0.0688,
+            "ci95_df4": [
+              0.3579,
+              0.5288
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 0.512,
+            "sd_across_5_seeds": 0.0939,
+            "ci95_df4": [
+              0.3954,
+              0.6286
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.364,
+            "sd_across_5_seeds": 0.0754,
+            "ci95_df4": [
+              0.2704,
+              0.4576
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.358,
+            "sd_across_5_seeds": 0.0736,
+            "ci95_df4": [
+              0.2666,
+              0.4494
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.4133,
+            "sd_across_5_seeds": 0.0887,
+            "ci95_df4": [
+              0.3032,
+              0.5235
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.4118,
+          "sd_across_5_seeds": 0.0748,
+          "ci95_df4": [
+            0.319,
+            0.5047
+          ],
+          "per_seed": [
+            0.4021,
+            0.4158,
+            0.4104,
+            0.31,
+            0.5208
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.4308,
+          "0.1": 0.4158,
+          "1.0": 0.4118,
+          "10.0": 0.4087,
+          "100.0": 0.3908
+        },
+        "ridge_classifier_OOD_mean": 0.4067
+      },
+      "AbsNormSpatial_16pt": {
+        "splits": {
+          "ID_Test": {
+            "mean": 1.0,
+            "sd_across_5_seeds": 0.0,
+            "ci95_df4": [
+              1.0,
+              1.0
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 1.0,
+            "sd_across_5_seeds": 0.0,
+            "ci95_df4": [
+              1.0,
+              1.0
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.488,
+            "sd_across_5_seeds": 0.0342,
+            "ci95_df4": [
+              0.4455,
+              0.5305
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.866,
+            "sd_across_5_seeds": 0.0336,
+            "ci95_df4": [
+              0.8243,
+              0.9077
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.5733,
+            "sd_across_5_seeds": 0.0231,
+            "ci95_df4": [
+              0.5446,
+              0.602
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.7318,
+          "sd_across_5_seeds": 0.0054,
+          "ci95_df4": [
+            0.7251,
+            0.7385
+          ],
+          "per_seed": [
+            0.7396,
+            0.7283,
+            0.7333,
+            0.7254,
+            0.7325
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.7362,
+          "0.1": 0.7287,
+          "1.0": 0.7318,
+          "10.0": 0.7318,
+          "100.0": 0.7321
+        },
+        "ridge_classifier_OOD_mean": 0.6217
+      },
+      "GridLegendre_Raw_7d": {
+        "splits": {
+          "ID_Test": {
+            "mean": 0.4367,
+            "sd_across_5_seeds": 0.0375,
+            "ci95_df4": [
+              0.39,
+              0.4833
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 0.492,
+            "sd_across_5_seeds": 0.0722,
+            "ci95_df4": [
+              0.4023,
+              0.5817
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.372,
+            "sd_across_5_seeds": 0.0856,
+            "ci95_df4": [
+              0.2658,
+              0.4782
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.354,
+            "sd_across_5_seeds": 0.0493,
+            "ci95_df4": [
+              0.2928,
+              0.4152
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.4067,
+            "sd_across_5_seeds": 0.0706,
+            "ci95_df4": [
+              0.3191,
+              0.4943
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.4062,
+          "sd_across_5_seeds": 0.0573,
+          "ci95_df4": [
+            0.335,
+            0.4774
+          ],
+          "per_seed": [
+            0.3721,
+            0.4008,
+            0.3754,
+            0.3758,
+            0.5067
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.4036,
+          "0.1": 0.4046,
+          "1.0": 0.4062,
+          "10.0": 0.3992,
+          "100.0": 0.3816
+        },
+        "ridge_classifier_OOD_mean": 0.4009
+      },
+      "GridLegendre_NormAbs_7d": {
+        "splits": {
+          "ID_Test": {
+            "mean": 1.0,
+            "sd_across_5_seeds": 0.0,
+            "ci95_df4": [
+              1.0,
+              1.0
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 1.0,
+            "sd_across_5_seeds": 0.0,
+            "ci95_df4": [
+              1.0,
+              1.0
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.728,
+            "sd_across_5_seeds": 0.0753,
+            "ci95_df4": [
+              0.6345,
+              0.8215
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 1.0,
+            "sd_across_5_seeds": 0.0,
+            "ci95_df4": [
+              1.0,
+              1.0
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.6083,
+            "sd_across_5_seeds": 0.0377,
+            "ci95_df4": [
+              0.5615,
+              0.6552
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.8341,
+          "sd_across_5_seeds": 0.0224,
+          "ci95_df4": [
+            0.8062,
+            0.8619
+          ],
+          "per_seed": [
+            0.8187,
+            0.8608,
+            0.8192,
+            0.8154,
+            0.8562
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.8268,
+          "0.1": 0.8304,
+          "1.0": 0.8341,
+          "10.0": 0.8363,
+          "100.0": 0.8381
+        },
+        "ridge_classifier_OOD_mean": 0.8388
+      },
+      "GridFourier_NormAbs_7d": {
+        "splits": {
+          "ID_Test": {
+            "mean": 1.0,
+            "sd_across_5_seeds": 0.0,
+            "ci95_df4": [
+              1.0,
+              1.0
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 1.0,
+            "sd_across_5_seeds": 0.0,
+            "ci95_df4": [
+              1.0,
+              1.0
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.386,
+            "sd_across_5_seeds": 0.0089,
+            "ci95_df4": [
+              0.3749,
+              0.3971
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.932,
+            "sd_across_5_seeds": 0.0249,
+            "ci95_df4": [
+              0.9011,
+              0.9629
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.6033,
+            "sd_across_5_seeds": 0.0225,
+            "ci95_df4": [
+              0.5754,
+              0.6313
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.7303,
+          "sd_across_5_seeds": 0.0094,
+          "ci95_df4": [
+            0.7187,
+            0.742
+          ],
+          "per_seed": [
+            0.7417,
+            0.7388,
+            0.7275,
+            0.7217,
+            0.7221
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.6959,
+          "0.1": 0.7208,
+          "1.0": 0.7303,
+          "10.0": 0.7367,
+          "100.0": 0.7411
+        },
+        "ridge_classifier_OOD_mean": 0.8087
+      },
+      "WeightWiener_Raw_7d": {
+        "splits": {
+          "ID_Test": {
+            "mean": 0.4,
+            "sd_across_5_seeds": 0.0687,
+            "ci95_df4": [
+              0.3147,
+              0.4853
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 0.456,
+            "sd_across_5_seeds": 0.1097,
+            "ci95_df4": [
+              0.3198,
+              0.5922
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.324,
+            "sd_across_5_seeds": 0.0994,
+            "ci95_df4": [
+              0.2006,
+              0.4474
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.304,
+            "sd_across_5_seeds": 0.0888,
+            "ci95_df4": [
+              0.1938,
+              0.4142
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.3483,
+            "sd_across_5_seeds": 0.1268,
+            "ci95_df4": [
+              0.1908,
+              0.5058
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.3581,
+          "sd_across_5_seeds": 0.091,
+          "ci95_df4": [
+            0.2451,
+            0.471
+          ],
+          "per_seed": [
+            0.2375,
+            0.4012,
+            0.3546,
+            0.3167,
+            0.4804
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.3909,
+          "0.1": 0.3646,
+          "1.0": 0.3581,
+          "10.0": 0.3543,
+          "100.0": 0.3556
+        },
+        "ridge_classifier_OOD_mean": 0.3564
+      },
+      "WeightWiener_NormAbs_7d": {
+        "splits": {
+          "ID_Test": {
+            "mean": 0.9917,
+            "sd_across_5_seeds": 0.0083,
+            "ci95_df4": [
+              0.9813,
+              1.002
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 0.992,
+            "sd_across_5_seeds": 0.0084,
+            "ci95_df4": [
+              0.9816,
+              1.0024
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.678,
+            "sd_across_5_seeds": 0.0449,
+            "ci95_df4": [
+              0.6222,
+              0.7338
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.954,
+            "sd_across_5_seeds": 0.0288,
+            "ci95_df4": [
+              0.9182,
+              0.9898
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.67,
+            "sd_across_5_seeds": 0.0519,
+            "ci95_df4": [
+              0.6055,
+              0.7345
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.8235,
+          "sd_across_5_seeds": 0.0272,
+          "ci95_df4": [
+            0.7897,
+            0.8573
+          ],
+          "per_seed": [
+            0.8171,
+            0.8563,
+            0.8167,
+            0.7854,
+            0.8421
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.8091,
+          "0.1": 0.8213,
+          "1.0": 0.8235,
+          "10.0": 0.8246,
+          "100.0": 0.8199
+        },
+        "ridge_classifier_OOD_mean": 0.8219
+      },
+      "OriginJet_26d": {
+        "splits": {
+          "ID_Test": {
+            "mean": 0.7533,
+            "sd_across_5_seeds": 0.0579,
+            "ci95_df4": [
+              0.6814,
+              0.8252
+            ]
+          },
+          "OOD_Amplitude": {
+            "mean": 0.434,
+            "sd_across_5_seeds": 0.0434,
+            "ci95_df4": [
+              0.3802,
+              0.4878
+            ]
+          },
+          "OOD_Frequency": {
+            "mean": 0.452,
+            "sd_across_5_seeds": 0.0432,
+            "ci95_df4": [
+              0.3983,
+              0.5057
+            ]
+          },
+          "OOD_Phase": {
+            "mean": 0.54,
+            "sd_across_5_seeds": 0.043,
+            "ci95_df4": [
+              0.4866,
+              0.5934
+            ]
+          },
+          "OOD_DomainWidth_L1p45": {
+            "mean": 0.7533,
+            "sd_across_5_seeds": 0.0579,
+            "ci95_df4": [
+              0.6814,
+              0.8252
+            ]
+          }
+        },
+        "OOD_4Axis_MacroMean": {
+          "mean": 0.5448,
+          "sd_across_5_seeds": 0.0248,
+          "ci95_df4": [
+            0.514,
+            0.5756
+          ],
+          "per_seed": [
+            0.5417,
+            0.5729,
+            0.5146,
+            0.5667,
+            0.5283
+          ]
+        },
+        "classifier_C_sweep_OOD_mean": {
+          "0.01": 0.4938,
+          "0.1": 0.5328,
+          "1.0": 0.5448,
+          "10.0": 0.5428,
+          "100.0": 0.5361
+        },
+        "ridge_classifier_OOD_mean": 0.544
+      }
+    },
+    "causal_attribution_paired_contrasts_OOD_4axis": {
+      "Effect_C1_UnitScaleOnly_on_Spatial7 (UnitNormSpatial_7pt - RawSpatial_7pt)": {
+        "mean_delta_pp": 0.81,
+        "ci95_df4_pp": [
+          -1.51,
+          3.12
+        ],
+        "wins_out_of_5_seeds": 4
+      },
+      "Effect_C2_SignAndScaleNorm_on_Spatial7 (AbsNormSpatial_7pt - RawSpatial_7pt)": {
+        "mean_delta_pp": 32.22,
+        "ci95_df4_pp": [
+          25.5,
+          38.93
+        ],
+        "wins_out_of_5_seeds": 5
+      },
+      "Effect_C_SignAndScaleNorm_on_Legendre7 (GridLegendre_NormAbs_7d - GridLegendre_Raw_7d)": {
+        "mean_delta_pp": 42.79,
+        "ci95_df4_pp": [
+          37.27,
+          48.31
+        ],
+        "wins_out_of_5_seeds": 5
+      },
+      "Effect_A_PureSpectralBasis_MatchedAbsNorm7d (GridLegendre_NormAbs_7d - AbsNormSpatial_7pt)": {
+        "mean_delta_pp": 10.81,
+        "ci95_df4_pp": [
+          7.78,
+          13.83
+        ],
+        "wins_out_of_5_seeds": 5
+      },
+      "Effect_A_PureSpectralBasis_vs_AbsNorm16pt (GridLegendre_NormAbs_7d - AbsNormSpatial_16pt)": {
+        "mean_delta_pp": 10.22,
+        "ci95_df4_pp": [
+          7.23,
+          13.22
+        ],
+        "wins_out_of_5_seeds": 5
+      },
+      "Effect_B_WeightVsGrid_Extraction_Normalized (WeightWiener_NormAbs_7d - GridLegendre_NormAbs_7d)": {
+        "mean_delta_pp": -1.05,
+        "ci95_df4_pp": [
+          -2.54,
+          0.43
+        ],
+        "wins_out_of_5_seeds": 0
+      },
+      "Effect_PolynomialVsFourier_NonPeriodicDomain (GridLegendre_NormAbs_7d - GridFourier_NormAbs_7d)": {
+        "mean_delta_pp": 10.37,
+        "ci95_df4_pp": [
+          7.45,
+          13.29
+        ],
+        "wins_out_of_5_seeds": 5
+      }
+    },
+    "ood_functional_reconstruction_rmse_300_nets_per_seed": {
+      "GridLegendre_7d": 0.00578,
+      "WeightWiener_7d": 0.06899,
+      "PWLinear_7pt": 0.05477
+    },
+    "wall_clock_latency_us_per_net": {
+      "UnitNormSpatial_7pt_us": 19.07,
+      "GridLegendre_NormAbs_7d_16ptGL_us": 27.01,
+      "WeightWiener_NormAbs_7d_ZeroGrid_us": 1528.03,
+      "ratio_WeightWiener_over_GridLegendre": 56.57
+    }
+  },
+  "part2_adaptive_bases_hilbert_and_infogeom": {
+    "adaptive_6functions_x_9representations": {
+      "F1_AnalyticNonPeriodic": {
+        "best_lossy_basis_by_L2": "Chebyshev_M16_50B",
+        "best_lossy_basis_by_H1": "Chebyshev_M16_50B",
+        "representations": {
+          "Legendre_M16_50B": {
+            "bytes": 50,
+            "D_L2": 3e-05,
+            "D_Linf": 0.000272,
+            "D_H1": 0.000881,
+            "parseval_unquant_tail_L2": 1e-05
+          },
+          "Chebyshev_M16_50B": {
+            "bytes": 50,
+            "D_L2": 2.7e-05,
+            "D_Linf": 7.1e-05,
+            "D_H1": 0.000312
+          },
+          "Fourier_H8_50B": {
+            "bytes": 50,
+            "D_L2": 0.098445,
+            "D_Linf": 0.636344,
+            "D_H1": 1.314878
+          },
+          "HermiteFunc_M15_52B": {
+            "bytes": 52,
+            "D_L2": 0.104304,
+            "D_Linf": 0.69306,
+            "D_H1": 0.787718
+          },
+          "AdaptivePWLinear_K9_52B": {
+            "bytes": 52,
+            "D_L2": 0.006579,
+            "D_Linf": 0.011343,
+            "D_H1": 0.049789
+          },
+          "AdaptiveCubicHermite_K6_56B": {
+            "bytes": 56,
+            "D_L2": 0.001737,
+            "D_Linf": 0.004894,
+            "D_H1": 0.005763
+          },
+          "Wavelet_Haar_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.040241,
+            "D_Linf": 0.141426,
+            "D_H1": 1.769706
+          },
+          "Wavelet_DaubechiesD4_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.061577,
+            "D_Linf": 0.725034,
+            "D_H1": 2.689705
+          },
+          "SymbolicExpr_WCRD": {
+            "bytes": 39,
+            "D_L2": 0.0,
+            "D_Linf": 0.0,
+            "D_H1": 2e-06
+          }
+        }
+      },
+      "F2_PeriodicSmooth_2Harmonics": {
+        "best_lossy_basis_by_L2": "Fourier_H8_50B",
+        "best_lossy_basis_by_H1": "Fourier_H8_50B",
+        "representations": {
+          "Legendre_M16_50B": {
+            "bytes": 50,
+            "D_L2": 0.002697,
+            "D_Linf": 0.014386,
+            "D_H1": 0.095404,
+            "parseval_unquant_tail_L2": 0.002688
+          },
+          "Chebyshev_M16_50B": {
+            "bytes": 50,
+            "D_L2": 0.002987,
+            "D_Linf": 0.004622,
+            "D_H1": 0.052984
+          },
+          "Fourier_H8_50B": {
+            "bytes": 50,
+            "D_L2": 1.1e-05,
+            "D_Linf": 1.5e-05,
+            "D_H1": 0.00022
+          },
+          "HermiteFunc_M15_52B": {
+            "bytes": 52,
+            "D_L2": 0.104597,
+            "D_Linf": 0.445715,
+            "D_H1": 0.770469
+          },
+          "AdaptivePWLinear_K9_52B": {
+            "bytes": 52,
+            "D_L2": 0.208352,
+            "D_Linf": 0.397921,
+            "D_H1": 1.546181
+          },
+          "AdaptiveCubicHermite_K6_56B": {
+            "bytes": 56,
+            "D_L2": 0.302343,
+            "D_Linf": 0.621627,
+            "D_H1": 1.310288
+          },
+          "Wavelet_Haar_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.169732,
+            "D_Linf": 0.578565,
+            "D_H1": 8.519484
+          },
+          "Wavelet_DaubechiesD4_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.168335,
+            "D_Linf": 0.465541,
+            "D_H1": 3.187968
+          },
+          "SymbolicExpr_WCRD": {
+            "bytes": 71,
+            "D_L2": 0.0,
+            "D_Linf": 0.0,
+            "D_H1": 0.000213
+          }
+        }
+      },
+      "F3_GaussianLocalizedPacket": {
+        "best_lossy_basis_by_L2": "Fourier_H8_50B",
+        "best_lossy_basis_by_H1": "Fourier_H8_50B",
+        "representations": {
+          "Legendre_M16_50B": {
+            "bytes": 50,
+            "D_L2": 0.000887,
+            "D_Linf": 0.00414,
+            "D_H1": 0.027758,
+            "parseval_unquant_tail_L2": 0.000885
+          },
+          "Chebyshev_M16_50B": {
+            "bytes": 50,
+            "D_L2": 0.000966,
+            "D_Linf": 0.001622,
+            "D_H1": 0.01553
+          },
+          "Fourier_H8_50B": {
+            "bytes": 50,
+            "D_L2": 6.2e-05,
+            "D_Linf": 0.000481,
+            "D_H1": 0.001538
+          },
+          "HermiteFunc_M15_52B": {
+            "bytes": 52,
+            "D_L2": 0.000425,
+            "D_Linf": 0.000673,
+            "D_H1": 0.003347
+          },
+          "AdaptivePWLinear_K9_52B": {
+            "bytes": 52,
+            "D_L2": 0.048678,
+            "D_Linf": 0.076118,
+            "D_H1": 0.370867
+          },
+          "AdaptiveCubicHermite_K6_56B": {
+            "bytes": 56,
+            "D_L2": 0.053759,
+            "D_Linf": 0.107536,
+            "D_H1": 0.184328
+          },
+          "Wavelet_Haar_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.079289,
+            "D_Linf": 0.26242,
+            "D_H1": 3.22087
+          },
+          "Wavelet_DaubechiesD4_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.049708,
+            "D_Linf": 0.13703,
+            "D_H1": 0.895455
+          },
+          "SymbolicExpr_WCRD": {
+            "bytes": 44,
+            "D_L2": 0.0,
+            "D_Linf": 0.0,
+            "D_H1": 3e-06
+          }
+        }
+      },
+      "F4_PiecewiseLinearKinks": {
+        "best_lossy_basis_by_L2": "AdaptivePWLinear_K9_52B",
+        "best_lossy_basis_by_H1": "AdaptivePWLinear_K9_52B",
+        "representations": {
+          "Legendre_M16_50B": {
+            "bytes": 50,
+            "D_L2": 0.017535,
+            "D_Linf": 0.073841,
+            "D_H1": 0.356031,
+            "parseval_unquant_tail_L2": 0.01786
+          },
+          "Chebyshev_M16_50B": {
+            "bytes": 50,
+            "D_L2": 0.018041,
+            "D_Linf": 0.078511,
+            "D_H1": 0.275048
+          },
+          "Fourier_H8_50B": {
+            "bytes": 50,
+            "D_L2": 0.156332,
+            "D_Linf": 1.006636,
+            "D_H1": 2.081142
+          },
+          "HermiteFunc_M15_52B": {
+            "bytes": 52,
+            "D_L2": 0.117915,
+            "D_Linf": 0.724899,
+            "D_H1": 0.941432
+          },
+          "AdaptivePWLinear_K9_52B": {
+            "bytes": 52,
+            "D_L2": 1.5e-05,
+            "D_Linf": 0.000341,
+            "D_H1": 0.011734
+          },
+          "AdaptiveCubicHermite_K6_56B": {
+            "bytes": 56,
+            "D_L2": 0.143368,
+            "D_Linf": 0.355453,
+            "D_H1": 0.385246
+          },
+          "Wavelet_Haar_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.070038,
+            "D_Linf": 0.211258,
+            "D_H1": 3.309616
+          },
+          "Wavelet_DaubechiesD4_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.12728,
+            "D_Linf": 1.456113,
+            "D_H1": 3.691089
+          },
+          "SymbolicExpr_WCRD": {
+            "bytes": 45,
+            "D_L2": 0.0,
+            "D_Linf": 0.0,
+            "D_H1": 0.011266
+          }
+        }
+      },
+      "F5_LocalizedNarrowSpike": {
+        "best_lossy_basis_by_L2": "AdaptivePWLinear_K9_52B",
+        "best_lossy_basis_by_H1": "AdaptivePWLinear_K9_52B",
+        "representations": {
+          "Legendre_M16_50B": {
+            "bytes": 50,
+            "D_L2": 0.102273,
+            "D_Linf": 0.654161,
+            "D_H1": 2.120101,
+            "parseval_unquant_tail_L2": 0.102424
+          },
+          "Chebyshev_M16_50B": {
+            "bytes": 50,
+            "D_L2": 0.102924,
+            "D_Linf": 0.666747,
+            "D_H1": 2.026272
+          },
+          "Fourier_H8_50B": {
+            "bytes": 50,
+            "D_L2": 0.08275,
+            "D_Linf": 0.513842,
+            "D_H1": 1.886169
+          },
+          "HermiteFunc_M15_52B": {
+            "bytes": 52,
+            "D_L2": 0.105004,
+            "D_Linf": 0.67917,
+            "D_H1": 2.013234
+          },
+          "AdaptivePWLinear_K9_52B": {
+            "bytes": 52,
+            "D_L2": 0.016833,
+            "D_Linf": 0.053104,
+            "D_H1": 0.587449
+          },
+          "AdaptiveCubicHermite_K6_56B": {
+            "bytes": 56,
+            "D_L2": 0.52531,
+            "D_Linf": 0.870461,
+            "D_H1": 1.17048
+          },
+          "Wavelet_Haar_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.020669,
+            "D_Linf": 0.221421,
+            "D_H1": 2.538647
+          },
+          "Wavelet_DaubechiesD4_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.029478,
+            "D_Linf": 0.105558,
+            "D_H1": 1.055208
+          },
+          "SymbolicExpr_WCRD": {
+            "bytes": 65,
+            "D_L2": 0.0,
+            "D_Linf": 0.0,
+            "D_H1": 0.000336
+          }
+        }
+      },
+      "F6_HighFreqNonPeriodic": {
+        "best_lossy_basis_by_L2": "Wavelet_Haar_K9_54B",
+        "best_lossy_basis_by_H1": "Chebyshev_M16_50B",
+        "representations": {
+          "Legendre_M16_50B": {
+            "bytes": 50,
+            "D_L2": 0.642236,
+            "D_Linf": 1.075838,
+            "D_H1": 11.02444,
+            "parseval_unquant_tail_L2": 0.64209
+          },
+          "Chebyshev_M16_50B": {
+            "bytes": 50,
+            "D_L2": 0.651127,
+            "D_Linf": 1.170452,
+            "D_H1": 9.469025
+          },
+          "Fourier_H8_50B": {
+            "bytes": 50,
+            "D_L2": 0.742271,
+            "D_Linf": 1.132057,
+            "D_H1": 10.099793
+          },
+          "HermiteFunc_M15_52B": {
+            "bytes": 52,
+            "D_L2": 0.71485,
+            "D_Linf": 1.092574,
+            "D_H1": 10.021872
+          },
+          "AdaptivePWLinear_K9_52B": {
+            "bytes": 52,
+            "D_L2": 0.99788,
+            "D_Linf": 1.912541,
+            "D_H1": 9.97977
+          },
+          "AdaptiveCubicHermite_K6_56B": {
+            "bytes": 56,
+            "D_L2": 1.013487,
+            "D_Linf": 1.999078,
+            "D_H1": 10.526285
+          },
+          "Wavelet_Haar_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.523458,
+            "D_Linf": 1.194712,
+            "D_H1": 16.258014
+          },
+          "Wavelet_DaubechiesD4_K9_54B": {
+            "bytes": 54,
+            "D_L2": 0.578317,
+            "D_Linf": 1.33521,
+            "D_H1": 10.338132
+          },
+          "SymbolicExpr_WCRD": {
+            "bytes": 50,
+            "D_L2": 0.0,
+            "D_Linf": 0.0,
+            "D_H1": 0.000318
+          }
+        }
+      }
+    },
+    "distinct_dimension_quantities_proof": {
+      "dirichlet_green_operator_on_L2": {
+        "hilbert_space_dimension": "infinite (aleph_0)",
+        "discretized_ambient_entries_256x256": 65536,
+        "discretized_algebraic_rank": 256,
+        "participation_ratio_effective_rank": 2.4882,
+        "analytical_exact_PR_limit_90_over_36": 2.5,
+        "shannon_entropy_effective_rank": 4.9871,
+        "hilbert_99pct_energy_truncation_dim": 49,
+        "hilbert_99p9pct_energy_truncation_dim": 181
+      },
+      "nonlinear_1d_circle_curve_embedded_in_R64": {
+        "intrinsic_manifold_dimension": 1,
+        "ambient_dimension": 64,
+        "linear_subspace_algebraic_rank": 64,
+        "participation_ratio_effective_rank": 4.8148
+      }
+    },
+    "information_geometry_exact_example": {
+      "bloated_network_units": 8,
+      "bloated_wcrd_rat_bytes": 62,
+      "minimal_sussmann_units": 1,
+      "minimal_wcrd_rat_bytes": 20,
+      "bloated_vs_minimal_functional_D_Linf": 0.0,
+      "tiny_0p02_bias_perturbation_functional_D_Linf": 0.099996,
+      "amplification_sensitivity_ratio_D_Linf_over_param_L2": 5.0
+    }
+  }
+}

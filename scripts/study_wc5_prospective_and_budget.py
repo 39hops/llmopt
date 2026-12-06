@@ -206,7 +206,8 @@ def _paired_ci_stats(
     diff_item = arm_ok - ref_ok  # in {-1, 0, +1}, length 1000
     mean_diff = float(np.mean(diff_item))
 
-    # 10,000-draw paired bootstrap over the 1,000 held-out test items
+    # 4,000-draw paired subject-level bootstrap over the 1,000 held-out test items
+    # (note: subject-level resampling conditional on the 5 trained classifiers; see seed_paired_t_95ci_df4 for cross-seed uncertainty)
     rng = np.random.default_rng(rng_seed)
     n_items = len(diff_item)
     boot_idx = rng.integers(0, n_items, size=(4000, n_items))

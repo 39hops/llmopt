@@ -7262,6 +7262,27 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_06/complex_commutant_codec_and_efficiency.json": {
+   "bytes": 9156,
+   "exists": true,
+   "sha256": "2b8798343732e7bfb7ca92209500870b2dbd245f40560eb1032beccd6ebedbbc",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_06/epsilon_reduction_and_rootsum_lean.json": {
+   "bytes": 18344,
+   "exists": true,
+   "sha256": "62561fdd96448ec1133d54a22b206584a87b2dfc2c0f2ac92f0a7121b75e7984",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_06/wc6_rep_vs_extraction_and_adaptive_rd.json": {
+   "bytes": 33700,
+   "exists": true,
+   "sha256": "98282c55aaab8e679a2e80d01712ec26775fc51c7511e6dc94ccf0c845b2a212",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,
