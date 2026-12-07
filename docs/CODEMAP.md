@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 212, reproduce-pinned 10, results-cited 596, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1017; library rows that are also doc-cited: 206)
+Census: library 212, reproduce-pinned 10, results-cited 600, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1021; library rows that are also doc-cited: 206)
 
 ## scratch/
 
@@ -106,7 +106,7 @@ Census: library 212, reproduce-pinned 10, results-cited 596, spec-cited 74, tool
 | closers | closers_chain.sh | UNCITED | — | — | — | — | — | — |
 | comp | comp_ladder.py | results-cited | RESULTS, specs | RESULTS×4, specs×2 | — | — | — | — |
 | complex | complex_birth.py | results-cited | specs, via:RESULTS | specs×2 | — | 8 | 1 | cplx_chain.sh |
-| complex | complex_model.py | library | RESULTS, specs | RESULTS×1, specs×3 | 6 | — | 1 | — |
+| complex | complex_model.py | library | RESULTS, specs | RESULTS×4, specs×3 | 6 | — | 1 | — |
 | complex | complex_nnue.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | complexify | complexify_control.py | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | — | — | — |
 | confluence | confluence.py | UNCITED | — | — | — | — | — | — |
@@ -210,10 +210,10 @@ Census: library 212, reproduce-pinned 10, results-cited 596, spec-cited 74, tool
 | fmt | fmt_pp_watcher.sh | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | format | format_delta_prep.py | results-cited | via:RESULTS | — | — | 1 | 1 | fmt_chain.sh |
 | format | format_ladder.py | results-cited | specs, via:RESULTS | specs×1 | — | 3 | — | fmt_chain.sh |
-| fourier | fourier_g9.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
+| fourier | fourier_g9.py | results-cited | RESULTS | RESULTS×5 | — | 1 | — | — |
 | fourier | fourier_probe.py | UNCITED | — | — | — | — | — | — |
 | fourier2 | fourier2_modbirth.py | UNCITED | — | — | — | — | — | — |
-| fourier2b | fourier2b_widemod.py | library | RESULTS, specs | RESULTS×4, specs×1 | 2 | — | — | — |
+| fourier2b | fourier2b_widemod.py | library | RESULTS, specs | RESULTS×7, specs×1 | 2 | 1 | — | — |
 | fourier3 | fourier3_algdiet.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | fourier4a | fourier4a_dynamics.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | fp64 | fp64_paired.py | spec-cited | specs | specs×1 | — | — | — | — |
@@ -588,7 +588,7 @@ Census: library 212, reproduce-pinned 10, results-cited 596, spec-cited 74, tool
 | qmetal | qmetal_traffic_probe.py | library | RESULTS, specs | RESULTS×2, specs×1 | 1 | — | — | — |
 | qmetal | qmetal_w4_probe.py | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | — | — | — |
 | quat | quat_commutant.py | library | RESULTS, specs | RESULTS×2, specs×3 | 1 | — | — | — |
-| quat | quat_convert.py | library | RESULTS, specs | RESULTS×5, specs×3 | 1 | — | — | — |
+| quat | quat_convert.py | library | RESULTS, specs | RESULTS×9, specs×3 | 1 | — | — | — |
 | quick | quick_exact_3080.sh | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | — | — | — |
 | qwen | qwen_alttok_derive.py | results-cited | RESULTS, specs | RESULTS×3, specs×2 | — | 1 | — | — |
 | qwen | qwen_attrib_adjudicate.py | library | specs | specs×2 | 1 | 1 | 1 | — |
@@ -623,7 +623,7 @@ Census: library 212, reproduce-pinned 10, results-cited 596, spec-cited 74, tool
 | qwen | qwen_effort_quant.py | results-cited | RESULTS | RESULTS×7 | — | — | 1 | — |
 | qwen | qwen_effort_study.sh | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | qwen | qwen_effort_tower.py | results-cited | RESULTS, via:specs | RESULTS×3 | — | 1 | — | — |
-| qwen | qwen_family_probe.py | library | RESULTS, via:specs | RESULTS×2 | 1 | 1 | — | — |
+| qwen | qwen_family_probe.py | library | RESULTS, via:specs | RESULTS×2 | 1 | 1 | 1 | — |
 | qwen | qwen_gdn_kernel_qual.py | results-cited | RESULTS, specs | RESULTS×10, specs×1 | — | 1 | 1 | — |
 | qwen | qwen_gdn_obs.py | results-cited | RESULTS, specs | RESULTS×6, specs×1 | — | — | — | — |
 | qwen | qwen_gdn_promote.py | library | RESULTS, via:specs | RESULTS×10 | 1 | 1 | 1 | — |
@@ -689,7 +689,7 @@ Census: library 212, reproduce-pinned 10, results-cited 596, spec-cited 74, tool
 | qwen | qwen_rk_rider.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | qwen | qwen_runtime0r.py | library | RESULTS | RESULTS×1 | 1 | 1 | 2 | — |
 | qwen | qwen_serve_perf.py | results-cited | RESULTS | RESULTS×3 | — | 1 | — | — |
-| qwen | qwen_stream_probe.py | library | RESULTS, via:specs | RESULTS×2 | 2 | 3 | — | — |
+| qwen | qwen_stream_probe.py | library | RESULTS, via:specs | RESULTS×2 | 2 | 3 | 1 | — |
 | qwen | qwen_teacher_pass.py | library | RESULTS | RESULTS×2 | 2 | 1 | — | — |
 | qwen | qwen_teacher_sidecar.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | qwen | qwen_think_obs.py | results-cited | RESULTS | RESULTS×9 | — | — | — | — |
@@ -699,7 +699,7 @@ Census: library 212, reproduce-pinned 10, results-cited 596, spec-cited 74, tool
 | qwen | qwen_w4_roofline.py | results-cited | RESULTS, specs | RESULTS×5, specs×2 | — | 1 | 1 | — |
 | qwen | qwen_w4_roofline_obs.py | results-cited | RESULTS, specs | RESULTS×3, specs×2 | — | — | — | — |
 | qwen | qwen_w4_roofline_study.sh | results-cited | RESULTS, specs | RESULTS×3, specs×1 | — | — | — | — |
-| qwen | qwen_whole0t.py | library | RESULTS, specs | RESULTS×7, specs×1 | 1 | 1 | 3 | — |
+| qwen | qwen_whole0t.py | library | RESULTS, specs | RESULTS×7, specs×1 | 1 | 1 | 4 | — |
 | random | random_direction_control.py | library | RESULTS, specs | RESULTS×10, specs×3 | 1 | 2 | — | — |
 | rank | rank_read.py | spec-cited | specs | specs×2 | — | — | 1 | — |
 | rat | rat_deploy.py | results-cited | RESULTS, specs | RESULTS×3, specs×7 | — | 2 | 1 | — |
@@ -762,7 +762,7 @@ Census: library 212, reproduce-pinned 10, results-cited 596, spec-cited 74, tool
 | ssm | ssm_star.py | library | RESULTS, via:specs, via:TOOLING | RESULTS×2 | 1 | 1 | — | — |
 | ssm | ssm_star1.sh | UNCITED | — | — | — | — | — | — |
 | stability | stability_atlas.sh | UNCITED | — | — | — | — | — | — |
-| star | star_profile.py | results-cited | RESULTS | RESULTS×9 | — | — | — | — |
+| star | star_profile.py | results-cited | RESULTS | RESULTS×11 | — | — | — | — |
 | strassen | strassen_bench.py | results-cited | RESULTS, specs | RESULTS×2, specs×1 | — | 1 | — | — |
 | stream | stream_wdistill0.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |
 | stream | stream_wdistill0s.py | library | RESULTS, via:specs | RESULTS×1 | 2 | 2 | — | — |
@@ -1007,18 +1007,22 @@ Census: library 212, reproduce-pinned 10, results-cited 596, spec-cited 74, tool
 | step | step_grpo_micro.py | library | RESULTS, specs, TOOLING | RESULTS×45, specs×26, TOOLING×2 | 95 | 4 | 3 | — |
 | study | study_axiom_difficulty_replication.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | study | study_axiom_rational_int_v2.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
-| study | study_complex_commutant_codec_and_efficiency.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
+| study | study_challenges_2a_2h_and_qwen_s16_perm.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
+| study | study_complex_commutant_codec_and_efficiency.py | results-cited | RESULTS | RESULTS×9 | — | — | — | — |
+| study | study_dimprec2_infogeom_multilayer_and_stellar.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_epsilon_reduction_and_rootsum_lean.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_formal_equivalence_and_symmetries.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_functional_circuit_complexity.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_historical_reverify_tokenization_and_axiom_v3.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_infotheory_ratios_and_qr.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_learning_dynamics_and_stability.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_numerical_storage_and_jet4.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_qwen38_architecture_and_identifiability.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_qwen38_real_tensor_symmetries.py | library | RESULTS | RESULTS×4 | 1 | — | — | — |
 | study | study_reduction_fingerprints_sharing_and_rd.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_wc4_qualification_generalization_2d.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_wc5_prospective_and_budget.py | results-cited | RESULTS | RESULTS×7 | — | — | — | — |
-| study | study_wc6_rep_vs_extraction_and_adaptive_rd.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_wc6_rep_vs_extraction_and_adaptive_rd.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_weight_circuit_v3_spectral.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_weight_space_circuits.py | library | RESULTS | RESULTS×4 | 6 | — | — | — |
 | sweep | sweep_lookup.py | UNCITED | — | — | — | — | 1 | — |

@@ -1,0 +1,2980 @@
+{
+  "study": "DIMPREC-2-INFOGEOM-AND-MULTILAYER-CERT-2",
+  "elapsed_s": 23.501,
+  "part1_dimprec2_smoothness_and_parseval": {
+    "dyadic_vs_nondyadic_verification": {
+      "dyadic_deg3_f32_max_abs_err_256bits": 0.0,
+      "nondyadic_tenths_f64_representation_err_at_u_3_4": 9.992007221626409e-17
+    },
+    "parseval_orthogonality_and_conditioning": {
+      "parseval_l2_identity_abs_residual": 8.784409289384898e-17,
+      "orthonormal_legendre_gram_cond_deg15": 1.0,
+      "monomial_vandermonde_gram_cond_deg15": 52851285558.35122
+    },
+    "bernstein_ellipse_spectral_decay_F2": {
+      "analytic_singularity_u": "+- i / sqrt(2)",
+      "theoretical_bernstein_rho": 1.931852,
+      "theoretical_log_decay_rate_ln_rho": 0.658479,
+      "empirical_chebyshev_log_decay_rate_m4_21": 0.65485,
+      "relative_rate_agreement_err": 0.0055
+    },
+    "header_inclusive_frontiers_6families_4budgets": {
+      "F1_ExactDyadicPoly_deg3": {
+        "budgets": {
+          "B_192bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M4_b16",
+              "family_kind": "uniform_legendre",
+              "M": 4,
+              "b": 16,
+              "total_bits": 192,
+              "rmse": 0.00011677126737382902
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M4_b16",
+              "family_kind": "uniform_legendre",
+              "M": 4,
+              "b": 16,
+              "total_bits": 192,
+              "rmse": 0.00011677126737382902
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Uniform_M4_b16",
+              "family_kind": "uniform_legendre",
+              "M": 4,
+              "b": 16,
+              "total_bits": 192,
+              "rmse": 0.00011677126737382902
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M4_b16",
+                "family_kind": "uniform_legendre",
+                "M": 4,
+                "b": 16,
+                "total_bits": 192,
+                "rmse": 0.00011677126737382902
+              },
+              {
+                "scheme": "Legendre_Uniform_M4_b8",
+                "family_kind": "uniform_legendre",
+                "M": 4,
+                "b": 8,
+                "total_bits": 192,
+                "rmse": 0.0017774697864376106
+              },
+              {
+                "scheme": "Legendre_Uniform_M5_b6",
+                "family_kind": "uniform_legendre",
+                "M": 5,
+                "b": 6,
+                "total_bits": 190,
+                "rmse": 0.006217715180765538
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 16,
+                "total_bits": 192,
+                "rmse": 0.3194468766791888
+              },
+              {
+                "b": 4,
+                "M": 8,
+                "total_bits": 192,
+                "rmse": 0.0274443144210431
+              },
+              {
+                "b": 6,
+                "M": 5,
+                "total_bits": 190,
+                "rmse": 0.006217715180765538
+              },
+              {
+                "b": 8,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.0017774697864376106
+              },
+              {
+                "b": 12,
+                "M": 2,
+                "total_bits": 184,
+                "rmse": 0.580163182289793
+              },
+              {
+                "b": 16,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.00011677126737382902
+              },
+              {
+                "b": 32,
+                "M": 2,
+                "total_bits": 192,
+                "rmse": 0.5801631593589697
+              },
+              {
+                "b": 64,
+                "M": 1,
+                "total_bits": 192,
+                "rmse": 0.6485481892202452
+              }
+            ]
+          },
+          "B_320bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M6_b32",
+              "family_kind": "uniform_legendre",
+              "M": 6,
+              "b": 32,
+              "total_bits": 320,
+              "rmse": 1.2069904461651363e-08
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M6_b32",
+              "family_kind": "uniform_legendre",
+              "M": 6,
+              "b": 32,
+              "total_bits": 320,
+              "rmse": 1.2069904461651363e-08
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi4x16b_Mlo24x4b",
+              "family_kind": "mixed_legendre",
+              "M": 28,
+              "b": -1,
+              "total_bits": 320,
+              "rmse": 0.000116771267372405
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M6_b32",
+                "family_kind": "uniform_legendre",
+                "M": 6,
+                "b": 32,
+                "total_bits": 320,
+                "rmse": 1.2069904461651363e-08
+              },
+              {
+                "scheme": "Legendre_Uniform_M13_b12",
+                "family_kind": "uniform_legendre",
+                "M": 13,
+                "b": 12,
+                "total_bits": 316,
+                "rmse": 8.909041632627114e-05
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi4x16b_Mlo24x4b",
+                "family_kind": "mixed_legendre",
+                "M": 28,
+                "b": -1,
+                "total_bits": 320,
+                "rmse": 0.000116771267372405
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.3194468766791888
+              },
+              {
+                "b": 4,
+                "M": 40,
+                "total_bits": 320,
+                "rmse": 0.0274443144210431
+              },
+              {
+                "b": 6,
+                "M": 26,
+                "total_bits": 316,
+                "rmse": 0.006217715180765538
+              },
+              {
+                "b": 8,
+                "M": 20,
+                "total_bits": 320,
+                "rmse": 0.0017774697864376106
+              },
+              {
+                "b": 12,
+                "M": 13,
+                "total_bits": 316,
+                "rmse": 8.909041632627114e-05
+              },
+              {
+                "b": 16,
+                "M": 12,
+                "total_bits": 320,
+                "rmse": 0.00011677126737382902
+              },
+              {
+                "b": 32,
+                "M": 6,
+                "total_bits": 320,
+                "rmse": 1.2069904461651363e-08
+              },
+              {
+                "b": 64,
+                "M": 3,
+                "total_bits": 320,
+                "rmse": 0.4731483953792497
+              }
+            ]
+          },
+          "B_512bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M6_b64",
+              "family_kind": "uniform_legendre",
+              "M": 6,
+              "b": 64,
+              "total_bits": 512,
+              "rmse": 2.529328541862912e-14
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M6_b64",
+              "family_kind": "uniform_legendre",
+              "M": 6,
+              "b": 64,
+              "total_bits": 512,
+              "rmse": 2.529328541862912e-14
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi4x16b_Mlo60x4b",
+              "family_kind": "mixed_legendre",
+              "M": 64,
+              "b": -1,
+              "total_bits": 464,
+              "rmse": 0.00011677126736124756
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M6_b64",
+                "family_kind": "uniform_legendre",
+                "M": 6,
+                "b": 64,
+                "total_bits": 512,
+                "rmse": 2.529328541862912e-14
+              },
+              {
+                "scheme": "Legendre_Uniform_M12_b32",
+                "family_kind": "uniform_legendre",
+                "M": 12,
+                "b": 32,
+                "total_bits": 512,
+                "rmse": 1.2069904430403704e-08
+              },
+              {
+                "scheme": "Legendre_Uniform_M29_b12",
+                "family_kind": "uniform_legendre",
+                "M": 29,
+                "b": 12,
+                "total_bits": 508,
+                "rmse": 8.909041632627114e-05
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.3194468766791888
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.0274443144210431
+              },
+              {
+                "b": 6,
+                "M": 58,
+                "total_bits": 508,
+                "rmse": 0.006217715180765538
+              },
+              {
+                "b": 8,
+                "M": 44,
+                "total_bits": 512,
+                "rmse": 0.0017774697864376106
+              },
+              {
+                "b": 12,
+                "M": 29,
+                "total_bits": 508,
+                "rmse": 8.909041632627114e-05
+              },
+              {
+                "b": 16,
+                "M": 24,
+                "total_bits": 512,
+                "rmse": 0.00011677126737382902
+              },
+              {
+                "b": 32,
+                "M": 12,
+                "total_bits": 512,
+                "rmse": 1.2069904430403704e-08
+              },
+              {
+                "b": 64,
+                "M": 6,
+                "total_bits": 512,
+                "rmse": 2.529328541862912e-14
+              }
+            ]
+          },
+          "B_1024bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M14_b64",
+              "family_kind": "uniform_legendre",
+              "M": 14,
+              "b": 64,
+              "total_bits": 1024,
+              "rmse": 4.4179184529179794e-14
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M14_b64",
+              "family_kind": "uniform_legendre",
+              "M": 14,
+              "b": 64,
+              "total_bits": 1024,
+              "rmse": 4.4179184529179794e-14
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi4x16b_Mlo60x4b",
+              "family_kind": "mixed_legendre",
+              "M": 64,
+              "b": -1,
+              "total_bits": 464,
+              "rmse": 0.00011677126736124756
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M14_b64",
+                "family_kind": "uniform_legendre",
+                "M": 14,
+                "b": 64,
+                "total_bits": 1024,
+                "rmse": 4.4179184529179794e-14
+              },
+              {
+                "scheme": "Legendre_Uniform_M28_b32",
+                "family_kind": "uniform_legendre",
+                "M": 28,
+                "b": 32,
+                "total_bits": 1024,
+                "rmse": 1.2069904302440207e-08
+              },
+              {
+                "scheme": "Legendre_Uniform_M64_b12",
+                "family_kind": "uniform_legendre",
+                "M": 64,
+                "b": 12,
+                "total_bits": 928,
+                "rmse": 8.909041632627114e-05
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.3194468766791888
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.0274443144210431
+              },
+              {
+                "b": 6,
+                "M": 64,
+                "total_bits": 544,
+                "rmse": 0.006217715180765538
+              },
+              {
+                "b": 8,
+                "M": 64,
+                "total_bits": 672,
+                "rmse": 0.0017774697864376106
+              },
+              {
+                "b": 12,
+                "M": 64,
+                "total_bits": 928,
+                "rmse": 8.909041632627114e-05
+              },
+              {
+                "b": 16,
+                "M": 56,
+                "total_bits": 1024,
+                "rmse": 0.00011677126737382902
+              },
+              {
+                "b": 32,
+                "M": 28,
+                "total_bits": 1024,
+                "rmse": 1.2069904302440207e-08
+              },
+              {
+                "b": 64,
+                "M": 14,
+                "total_bits": 1024,
+                "rmse": 4.4179184529179794e-14
+              }
+            ]
+          }
+        },
+        "symbolic_wcrd": {
+          "wcrd_total_bits": 616,
+          "wcrd_bytes": 77
+        },
+        "legendre_coeff_magnitudes_first16": [
+          0.25,
+          0.28867513,
+          0.3354102,
+          0.47245559,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "F2_AnalyticRunge_exp_rat": {
+        "budgets": {
+          "B_192bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M5_b6",
+              "family_kind": "uniform_legendre",
+              "M": 5,
+              "b": 6,
+              "total_bits": 190,
+              "rmse": 0.030043927083011422
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M5_b6",
+              "family_kind": "uniform_legendre",
+              "M": 5,
+              "b": 6,
+              "total_bits": 190,
+              "rmse": 0.030043927083011422
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Uniform_M5_b6",
+              "family_kind": "uniform_legendre",
+              "M": 5,
+              "b": 6,
+              "total_bits": 190,
+              "rmse": 0.030043927083011422
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M5_b6",
+                "family_kind": "uniform_legendre",
+                "M": 5,
+                "b": 6,
+                "total_bits": 190,
+                "rmse": 0.030043927083011422
+              },
+              {
+                "scheme": "Legendre_Uniform_M4_b16",
+                "family_kind": "uniform_legendre",
+                "M": 4,
+                "b": 16,
+                "total_bits": 192,
+                "rmse": 0.042135464180287394
+              },
+              {
+                "scheme": "Legendre_Uniform_M4_b8",
+                "family_kind": "uniform_legendre",
+                "M": 4,
+                "b": 8,
+                "total_bits": 192,
+                "rmse": 0.04228504733048081
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 16,
+                "total_bits": 192,
+                "rmse": 0.40618885787913916
+              },
+              {
+                "b": 4,
+                "M": 8,
+                "total_bits": 192,
+                "rmse": 0.06405590006893469
+              },
+              {
+                "b": 6,
+                "M": 5,
+                "total_bits": 190,
+                "rmse": 0.030043927083011422
+              },
+              {
+                "b": 8,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.04228504733048081
+              },
+              {
+                "b": 12,
+                "M": 2,
+                "total_bits": 184,
+                "rmse": 0.13424054132369445
+              },
+              {
+                "b": 16,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.042135464180287394
+              },
+              {
+                "b": 32,
+                "M": 2,
+                "total_bits": 192,
+                "rmse": 0.13424061710683058
+              },
+              {
+                "b": 64,
+                "M": 1,
+                "total_bits": 192,
+                "rmse": 0.48482216110685866
+              }
+            ]
+          },
+          "B_320bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Mixed_Mhi8x16b_Mlo5x6b",
+              "family_kind": "mixed_legendre",
+              "M": 13,
+              "b": -1,
+              "total_bits": 318,
+              "rmse": 0.00024314007740166364
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M12_b16",
+              "family_kind": "uniform_legendre",
+              "M": 12,
+              "b": 16,
+              "total_bits": 320,
+              "rmse": 0.00028844344763682896
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi8x16b_Mlo5x6b",
+              "family_kind": "mixed_legendre",
+              "M": 13,
+              "b": -1,
+              "total_bits": 318,
+              "rmse": 0.00024314007740166364
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Mixed_Mhi8x16b_Mlo5x6b",
+                "family_kind": "mixed_legendre",
+                "M": 13,
+                "b": -1,
+                "total_bits": 318,
+                "rmse": 0.00024314007740166364
+              },
+              {
+                "scheme": "Legendre_Uniform_M12_b16",
+                "family_kind": "uniform_legendre",
+                "M": 12,
+                "b": 16,
+                "total_bits": 320,
+                "rmse": 0.00028844344763682896
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi6x16b_Mlo10x6b",
+                "family_kind": "mixed_legendre",
+                "M": 16,
+                "b": -1,
+                "total_bits": 316,
+                "rmse": 0.0003413724404811054
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.40618885787913916
+              },
+              {
+                "b": 4,
+                "M": 40,
+                "total_bits": 320,
+                "rmse": 0.06405590006893469
+              },
+              {
+                "b": 6,
+                "M": 26,
+                "total_bits": 316,
+                "rmse": 0.016845099575386293
+              },
+              {
+                "b": 8,
+                "M": 20,
+                "total_bits": 320,
+                "rmse": 0.005516599446128795
+              },
+              {
+                "b": 12,
+                "M": 13,
+                "total_bits": 316,
+                "rmse": 0.0005056145670295818
+              },
+              {
+                "b": 16,
+                "M": 12,
+                "total_bits": 320,
+                "rmse": 0.00028844344763682896
+              },
+              {
+                "b": 32,
+                "M": 6,
+                "total_bits": 320,
+                "rmse": 0.011259131941048599
+              },
+              {
+                "b": 64,
+                "M": 3,
+                "total_bits": 320,
+                "rmse": 0.098339837493396
+              }
+            ]
+          },
+          "B_512bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M24_b16",
+              "family_kind": "uniform_legendre",
+              "M": 24,
+              "b": 16,
+              "total_bits": 512,
+              "rmse": 0.0001884650170036823
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M24_b16",
+              "family_kind": "uniform_legendre",
+              "M": 24,
+              "b": 16,
+              "total_bits": 512,
+              "rmse": 0.0001884650170036823
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi12x16b_Mlo26x6b",
+              "family_kind": "mixed_legendre",
+              "M": 38,
+              "b": -1,
+              "total_bits": 508,
+              "rmse": 0.0001885485020709883
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M24_b16",
+                "family_kind": "uniform_legendre",
+                "M": 24,
+                "b": 16,
+                "total_bits": 512,
+                "rmse": 0.0001884650170036823
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi12x16b_Mlo26x6b",
+                "family_kind": "mixed_legendre",
+                "M": 38,
+                "b": -1,
+                "total_bits": 508,
+                "rmse": 0.0001885485020709883
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi12x16b_Mlo40x4b",
+                "family_kind": "mixed_legendre",
+                "M": 52,
+                "b": -1,
+                "total_bits": 512,
+                "rmse": 0.00018979094419586143
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.40618885787913916
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.06405590006893469
+              },
+              {
+                "b": 6,
+                "M": 58,
+                "total_bits": 508,
+                "rmse": 0.016845099575386293
+              },
+              {
+                "b": 8,
+                "M": 44,
+                "total_bits": 512,
+                "rmse": 0.005516599446128795
+              },
+              {
+                "b": 12,
+                "M": 29,
+                "total_bits": 508,
+                "rmse": 0.0005056145670295818
+              },
+              {
+                "b": 16,
+                "M": 24,
+                "total_bits": 512,
+                "rmse": 0.0001884650170036823
+              },
+              {
+                "b": 32,
+                "M": 12,
+                "total_bits": 512,
+                "rmse": 0.00021820269260981154
+              },
+              {
+                "b": 64,
+                "M": 6,
+                "total_bits": 512,
+                "rmse": 0.01125913192572092
+              }
+            ]
+          },
+          "B_1024bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M28_b32",
+              "family_kind": "uniform_legendre",
+              "M": 28,
+              "b": 32,
+              "total_bits": 1024,
+              "rmse": 9.212969659810182e-09
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M28_b32",
+              "family_kind": "uniform_legendre",
+              "M": 28,
+              "b": 32,
+              "total_bits": 1024,
+              "rmse": 9.212969659810182e-09
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi12x16b_Mlo52x6b",
+              "family_kind": "mixed_legendre",
+              "M": 64,
+              "b": -1,
+              "total_bits": 664,
+              "rmse": 0.0001885485020709883
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M28_b32",
+                "family_kind": "uniform_legendre",
+                "M": 28,
+                "b": 32,
+                "total_bits": 1024,
+                "rmse": 9.212969659810182e-09
+              },
+              {
+                "scheme": "Legendre_Uniform_M14_b64",
+                "family_kind": "uniform_legendre",
+                "M": 14,
+                "b": 64,
+                "total_bits": 1024,
+                "rmse": 5.854961171465223e-05
+              },
+              {
+                "scheme": "Legendre_Uniform_M56_b16",
+                "family_kind": "uniform_legendre",
+                "M": 56,
+                "b": 16,
+                "total_bits": 1024,
+                "rmse": 0.00018846489121604484
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.40618885787913916
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.06405590006893469
+              },
+              {
+                "b": 6,
+                "M": 64,
+                "total_bits": 544,
+                "rmse": 0.016845099575386293
+              },
+              {
+                "b": 8,
+                "M": 64,
+                "total_bits": 672,
+                "rmse": 0.005516599446128795
+              },
+              {
+                "b": 12,
+                "M": 64,
+                "total_bits": 928,
+                "rmse": 0.0005056145670295818
+              },
+              {
+                "b": 16,
+                "M": 56,
+                "total_bits": 1024,
+                "rmse": 0.00018846489121604484
+              },
+              {
+                "b": 32,
+                "M": 28,
+                "total_bits": 1024,
+                "rmse": 9.212969659810182e-09
+              },
+              {
+                "b": 64,
+                "M": 14,
+                "total_bits": 1024,
+                "rmse": 5.854961171465223e-05
+              }
+            ]
+          }
+        },
+        "symbolic_wcrd": {
+          "wcrd_total_bits": 288,
+          "wcrd_bytes": 36
+        },
+        "legendre_coeff_magnitudes_first16": [
+          0.84881776,
+          0.46578499,
+          0.09136726,
+          0.08880714,
+          0.03194545,
+          0.02499657,
+          0.00849526,
+          0.0067135,
+          0.00228405,
+          0.00180304,
+          0.0006131,
+          0.00048383,
+          0.00016448,
+          0.00012977,
+          4.411e-05,
+          3.48e-05
+        ]
+      },
+      "F3_PeriodicTrig_harmonics": {
+        "budgets": {
+          "B_192bits": {
+            "overall_winner": {
+              "scheme": "Fourier_M4_b16",
+              "family_kind": "fourier",
+              "M": 4,
+              "b": 16,
+              "total_bits": 192,
+              "rmse": 8.443406881948738e-05
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M8_b4",
+              "family_kind": "uniform_legendre",
+              "M": 8,
+              "b": 4,
+              "total_bits": 192,
+              "rmse": 0.08031940172973606
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Uniform_M8_b4",
+              "family_kind": "uniform_legendre",
+              "M": 8,
+              "b": 4,
+              "total_bits": 192,
+              "rmse": 0.08031940172973606
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Fourier_M4_b16",
+                "family_kind": "fourier",
+                "M": 4,
+                "b": 16,
+                "total_bits": 192,
+                "rmse": 8.443406881948738e-05
+              },
+              {
+                "scheme": "Fourier_M4_b8",
+                "family_kind": "fourier",
+                "M": 4,
+                "b": 8,
+                "total_bits": 192,
+                "rmse": 0.002784560741585136
+              },
+              {
+                "scheme": "Legendre_Uniform_M8_b4",
+                "family_kind": "uniform_legendre",
+                "M": 8,
+                "b": 4,
+                "total_bits": 192,
+                "rmse": 0.08031940172973606
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 16,
+                "total_bits": 192,
+                "rmse": 0.37340057613193545
+              },
+              {
+                "b": 4,
+                "M": 8,
+                "total_bits": 192,
+                "rmse": 0.08031940172973606
+              },
+              {
+                "b": 6,
+                "M": 5,
+                "total_bits": 190,
+                "rmse": 0.21126777973569563
+              },
+              {
+                "b": 8,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.3495460126664047
+              },
+              {
+                "b": 12,
+                "M": 2,
+                "total_bits": 184,
+                "rmse": 0.5669633529118183
+              },
+              {
+                "b": 16,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.34954166697769856
+              },
+              {
+                "b": 32,
+                "M": 2,
+                "total_bits": 192,
+                "rmse": 0.5669633528857319
+              },
+              {
+                "b": 64,
+                "M": 1,
+                "total_bits": 192,
+                "rmse": 0.7904536570189189
+              }
+            ]
+          },
+          "B_320bits": {
+            "overall_winner": {
+              "scheme": "Fourier_M6_b32",
+              "family_kind": "fourier",
+              "M": 6,
+              "b": 32,
+              "total_bits": 320,
+              "rmse": 1.352803806986021e-08
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M13_b12",
+              "family_kind": "uniform_legendre",
+              "M": 13,
+              "b": 12,
+              "total_bits": 316,
+              "rmse": 0.0002900505535267937
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi8x16b_Mlo5x6b",
+              "family_kind": "mixed_legendre",
+              "M": 13,
+              "b": -1,
+              "total_bits": 318,
+              "rmse": 0.0006739574755685119
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Fourier_M6_b32",
+                "family_kind": "fourier",
+                "M": 6,
+                "b": 32,
+                "total_bits": 320,
+                "rmse": 1.352803806986021e-08
+              },
+              {
+                "scheme": "Fourier_M12_b16",
+                "family_kind": "fourier",
+                "M": 12,
+                "b": 16,
+                "total_bits": 320,
+                "rmse": 8.443406881948738e-05
+              },
+              {
+                "scheme": "Legendre_Uniform_M13_b12",
+                "family_kind": "uniform_legendre",
+                "M": 13,
+                "b": 12,
+                "total_bits": 316,
+                "rmse": 0.0002900505535267937
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.37340057613193545
+              },
+              {
+                "b": 4,
+                "M": 40,
+                "total_bits": 320,
+                "rmse": 0.0713220010631621
+              },
+              {
+                "b": 6,
+                "M": 26,
+                "total_bits": 316,
+                "rmse": 0.014509480515007504
+              },
+              {
+                "b": 8,
+                "M": 20,
+                "total_bits": 320,
+                "rmse": 0.003705218524390688
+              },
+              {
+                "b": 12,
+                "M": 13,
+                "total_bits": 316,
+                "rmse": 0.0002900505535267937
+              },
+              {
+                "b": 16,
+                "M": 12,
+                "total_bits": 320,
+                "rmse": 0.000583832754966766
+              },
+              {
+                "b": 32,
+                "M": 6,
+                "total_bits": 320,
+                "rmse": 0.2003308972687198
+              },
+              {
+                "b": 64,
+                "M": 3,
+                "total_bits": 320,
+                "rmse": 0.5604976062191401
+              }
+            ]
+          },
+          "B_512bits": {
+            "overall_winner": {
+              "scheme": "Fourier_M12_b32",
+              "family_kind": "fourier",
+              "M": 12,
+              "b": 32,
+              "total_bits": 512,
+              "rmse": 1.3528038069099428e-08
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M24_b16",
+              "family_kind": "uniform_legendre",
+              "M": 24,
+              "b": 16,
+              "total_bits": 512,
+              "rmse": 0.00012629288995920634
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi12x16b_Mlo26x6b",
+              "family_kind": "mixed_legendre",
+              "M": 38,
+              "b": -1,
+              "total_bits": 508,
+              "rmse": 0.00012636378960441142
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Fourier_M12_b32",
+                "family_kind": "fourier",
+                "M": 12,
+                "b": 32,
+                "total_bits": 512,
+                "rmse": 1.3528038069099428e-08
+              },
+              {
+                "scheme": "Fourier_M24_b16",
+                "family_kind": "fourier",
+                "M": 24,
+                "b": 16,
+                "total_bits": 512,
+                "rmse": 8.443406881948738e-05
+              },
+              {
+                "scheme": "Legendre_Uniform_M24_b16",
+                "family_kind": "uniform_legendre",
+                "M": 24,
+                "b": 16,
+                "total_bits": 512,
+                "rmse": 0.00012629288995920634
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.37340057613193545
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.0713220010631621
+              },
+              {
+                "b": 6,
+                "M": 58,
+                "total_bits": 508,
+                "rmse": 0.014509480515007504
+              },
+              {
+                "b": 8,
+                "M": 44,
+                "total_bits": 512,
+                "rmse": 0.003705218524390688
+              },
+              {
+                "b": 12,
+                "M": 29,
+                "total_bits": 508,
+                "rmse": 0.0002900505535267937
+              },
+              {
+                "b": 16,
+                "M": 24,
+                "total_bits": 512,
+                "rmse": 0.00012629288995920634
+              },
+              {
+                "b": 32,
+                "M": 12,
+                "total_bits": 512,
+                "rmse": 0.000569033769093909
+              },
+              {
+                "b": 64,
+                "M": 6,
+                "total_bits": 512,
+                "rmse": 0.20033089723440237
+              }
+            ]
+          },
+          "B_1024bits": {
+            "overall_winner": {
+              "scheme": "Fourier_M28_b32",
+              "family_kind": "fourier",
+              "M": 28,
+              "b": 32,
+              "total_bits": 1024,
+              "rmse": 1.3528038059059709e-08
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M28_b32",
+              "family_kind": "uniform_legendre",
+              "M": 28,
+              "b": 32,
+              "total_bits": 1024,
+              "rmse": 1.3770574123847276e-08
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi12x16b_Mlo52x6b",
+              "family_kind": "mixed_legendre",
+              "M": 64,
+              "b": -1,
+              "total_bits": 664,
+              "rmse": 0.00012636378960441142
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Fourier_M28_b32",
+                "family_kind": "fourier",
+                "M": 28,
+                "b": 32,
+                "total_bits": 1024,
+                "rmse": 1.3528038059059709e-08
+              },
+              {
+                "scheme": "Legendre_Uniform_M28_b32",
+                "family_kind": "uniform_legendre",
+                "M": 28,
+                "b": 32,
+                "total_bits": 1024,
+                "rmse": 1.3770574123847276e-08
+              },
+              {
+                "scheme": "Legendre_Uniform_M14_b64",
+                "family_kind": "uniform_legendre",
+                "M": 14,
+                "b": 64,
+                "total_bits": 1024,
+                "rmse": 3.419950749984715e-05
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.37340057613193545
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.0713220010631621
+              },
+              {
+                "b": 6,
+                "M": 64,
+                "total_bits": 544,
+                "rmse": 0.014509480515007504
+              },
+              {
+                "b": 8,
+                "M": 64,
+                "total_bits": 672,
+                "rmse": 0.003705218524390688
+              },
+              {
+                "b": 12,
+                "M": 64,
+                "total_bits": 928,
+                "rmse": 0.0002900505535267937
+              },
+              {
+                "b": 16,
+                "M": 56,
+                "total_bits": 1024,
+                "rmse": 0.00012629288995920634
+              },
+              {
+                "b": 32,
+                "M": 28,
+                "total_bits": 1024,
+                "rmse": 1.3770574123847276e-08
+              },
+              {
+                "b": 64,
+                "M": 14,
+                "total_bits": 1024,
+                "rmse": 3.419950749984715e-05
+              }
+            ]
+          }
+        },
+        "symbolic_wcrd": {
+          "wcrd_total_bits": 312,
+          "wcrd_bytes": 39
+        },
+        "legendre_coeff_magnitudes_first16": [
+          0.0,
+          0.5513289,
+          0.0849604,
+          0.43777429,
+          0.27889868,
+          0.06611829,
+          0.1939154,
+          0.00429701,
+          0.04848435,
+          0.00015651,
+          0.00655925,
+          3.66e-06,
+          0.00056505,
+          6e-08,
+          3.395e-05,
+          0.0
+        ]
+      },
+      "F4_PiecewiseLinearKinks": {
+        "budgets": {
+          "B_192bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M8_b4",
+              "family_kind": "uniform_legendre",
+              "M": 8,
+              "b": 4,
+              "total_bits": 192,
+              "rmse": 0.050617080342901896
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M8_b4",
+              "family_kind": "uniform_legendre",
+              "M": 8,
+              "b": 4,
+              "total_bits": 192,
+              "rmse": 0.050617080342901896
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Uniform_M8_b4",
+              "family_kind": "uniform_legendre",
+              "M": 8,
+              "b": 4,
+              "total_bits": 192,
+              "rmse": 0.050617080342901896
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M8_b4",
+                "family_kind": "uniform_legendre",
+                "M": 8,
+                "b": 4,
+                "total_bits": 192,
+                "rmse": 0.050617080342901896
+              },
+              {
+                "scheme": "Legendre_Uniform_M5_b6",
+                "family_kind": "uniform_legendre",
+                "M": 5,
+                "b": 6,
+                "total_bits": 190,
+                "rmse": 0.07611097714325203
+              },
+              {
+                "scheme": "Legendre_Uniform_M4_b16",
+                "family_kind": "uniform_legendre",
+                "M": 4,
+                "b": 16,
+                "total_bits": 192,
+                "rmse": 0.07809069888223652
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 16,
+                "total_bits": 192,
+                "rmse": 0.2023735994013187
+              },
+              {
+                "b": 4,
+                "M": 8,
+                "total_bits": 192,
+                "rmse": 0.050617080342901896
+              },
+              {
+                "b": 6,
+                "M": 5,
+                "total_bits": 190,
+                "rmse": 0.07611097714325203
+              },
+              {
+                "b": 8,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.07812315212012409
+              },
+              {
+                "b": 12,
+                "M": 2,
+                "total_bits": 184,
+                "rmse": 0.1700570065529511
+              },
+              {
+                "b": 16,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.07809069888223652
+              },
+              {
+                "b": 32,
+                "M": 2,
+                "total_bits": 192,
+                "rmse": 0.17005700439491653
+              },
+              {
+                "b": 64,
+                "M": 1,
+                "total_bits": 192,
+                "rmse": 0.5007072985452133
+              }
+            ]
+          },
+          "B_320bits": {
+            "overall_winner": {
+              "scheme": "AdaptiveKnotLinearSpline_K6_fp16",
+              "family_kind": "adaptive_spline",
+              "M": 6,
+              "b": 16,
+              "total_bits": 320,
+              "rmse": 6.601287318305989e-05
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M20_b8",
+              "family_kind": "uniform_legendre",
+              "M": 20,
+              "b": 8,
+              "total_bits": 320,
+              "rmse": 0.007328107767231248
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi4x16b_Mlo16x6b",
+              "family_kind": "mixed_legendre",
+              "M": 20,
+              "b": -1,
+              "total_bits": 320,
+              "rmse": 0.006376824031345152
+            },
+            "top3_schemes": [
+              {
+                "scheme": "AdaptiveKnotLinearSpline_K6_fp16",
+                "family_kind": "adaptive_spline",
+                "M": 6,
+                "b": 16,
+                "total_bits": 320,
+                "rmse": 6.601287318305989e-05
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi4x16b_Mlo16x6b",
+                "family_kind": "mixed_legendre",
+                "M": 20,
+                "b": -1,
+                "total_bits": 320,
+                "rmse": 0.006376824031345152
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi6x16b_Mlo16x4b",
+                "family_kind": "mixed_legendre",
+                "M": 22,
+                "b": -1,
+                "total_bits": 320,
+                "rmse": 0.0069822463072365835
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.2023735994013187
+              },
+              {
+                "b": 4,
+                "M": 40,
+                "total_bits": 320,
+                "rmse": 0.050617080342901896
+              },
+              {
+                "b": 6,
+                "M": 26,
+                "total_bits": 316,
+                "rmse": 0.020888700393655892
+              },
+              {
+                "b": 8,
+                "M": 20,
+                "total_bits": 320,
+                "rmse": 0.007328107767231248
+              },
+              {
+                "b": 12,
+                "M": 13,
+                "total_bits": 316,
+                "rmse": 0.013952937006439263
+              },
+              {
+                "b": 16,
+                "M": 12,
+                "total_bits": 320,
+                "rmse": 0.014502172837323198
+              },
+              {
+                "b": 32,
+                "M": 6,
+                "total_bits": 320,
+                "rmse": 0.03543297978655899
+              },
+              {
+                "b": 64,
+                "M": 3,
+                "total_bits": 320,
+                "rmse": 0.16993482221385753
+              }
+            ]
+          },
+          "B_512bits": {
+            "overall_winner": {
+              "scheme": "AdaptiveKnotLinearSpline_K12_fp16",
+              "family_kind": "adaptive_spline",
+              "M": 12,
+              "b": 16,
+              "total_bits": 512,
+              "rmse": 6.29827653209457e-05
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M29_b12",
+              "family_kind": "uniform_legendre",
+              "M": 29,
+              "b": 12,
+              "total_bits": 508,
+              "rmse": 0.0032442988775668443
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi8x16b_Mlo37x6b",
+              "family_kind": "mixed_legendre",
+              "M": 45,
+              "b": -1,
+              "total_bits": 510,
+              "rmse": 0.001993742177793205
+            },
+            "top3_schemes": [
+              {
+                "scheme": "AdaptiveKnotLinearSpline_K12_fp16",
+                "family_kind": "adaptive_spline",
+                "M": 12,
+                "b": 16,
+                "total_bits": 512,
+                "rmse": 6.29827653209457e-05
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi8x16b_Mlo37x6b",
+                "family_kind": "mixed_legendre",
+                "M": 45,
+                "b": -1,
+                "total_bits": 510,
+                "rmse": 0.001993742177793205
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi6x16b_Mlo42x6b",
+                "family_kind": "mixed_legendre",
+                "M": 48,
+                "b": -1,
+                "total_bits": 508,
+                "rmse": 0.0022124358694608722
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.2023735994013187
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.050617080342901896
+              },
+              {
+                "b": 6,
+                "M": 58,
+                "total_bits": 508,
+                "rmse": 0.020888700393655892
+              },
+              {
+                "b": 8,
+                "M": 44,
+                "total_bits": 512,
+                "rmse": 0.006353479231762345
+              },
+              {
+                "b": 12,
+                "M": 29,
+                "total_bits": 508,
+                "rmse": 0.0032442988775668443
+              },
+              {
+                "b": 16,
+                "M": 24,
+                "total_bits": 512,
+                "rmse": 0.00536709822706853
+              },
+              {
+                "b": 32,
+                "M": 12,
+                "total_bits": 512,
+                "rmse": 0.014502127154601368
+              },
+              {
+                "b": 64,
+                "M": 6,
+                "total_bits": 512,
+                "rmse": 0.0354329798140289
+              }
+            ]
+          },
+          "B_1024bits": {
+            "overall_winner": {
+              "scheme": "AdaptiveKnotLinearSpline_K28_fp16",
+              "family_kind": "adaptive_spline",
+              "M": 28,
+              "b": 16,
+              "total_bits": 1024,
+              "rmse": 8.630041436599617e-05
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M64_b12",
+              "family_kind": "uniform_legendre",
+              "M": 64,
+              "b": 12,
+              "total_bits": 928,
+              "rmse": 0.0012593066194469748
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi12x16b_Mlo52x6b",
+              "family_kind": "mixed_legendre",
+              "M": 64,
+              "b": -1,
+              "total_bits": 664,
+              "rmse": 0.0012107770842400994
+            },
+            "top3_schemes": [
+              {
+                "scheme": "AdaptiveKnotLinearSpline_K28_fp16",
+                "family_kind": "adaptive_spline",
+                "M": 28,
+                "b": 16,
+                "total_bits": 1024,
+                "rmse": 8.630041436599617e-05
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi12x16b_Mlo52x6b",
+                "family_kind": "mixed_legendre",
+                "M": 64,
+                "b": -1,
+                "total_bits": 664,
+                "rmse": 0.0012107770842400994
+              },
+              {
+                "scheme": "Legendre_Uniform_M64_b12",
+                "family_kind": "uniform_legendre",
+                "M": 64,
+                "b": 12,
+                "total_bits": 928,
+                "rmse": 0.0012593066194469748
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.2023735994013187
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.050617080342901896
+              },
+              {
+                "b": 6,
+                "M": 64,
+                "total_bits": 544,
+                "rmse": 0.020888700393655892
+              },
+              {
+                "b": 8,
+                "M": 64,
+                "total_bits": 672,
+                "rmse": 0.006353479231762345
+              },
+              {
+                "b": 12,
+                "M": 64,
+                "total_bits": 928,
+                "rmse": 0.0012593066194469748
+              },
+              {
+                "b": 16,
+                "M": 56,
+                "total_bits": 1024,
+                "rmse": 0.0013375658474539458
+              },
+              {
+                "b": 32,
+                "M": 28,
+                "total_bits": 1024,
+                "rmse": 0.0036185283867524337
+              },
+              {
+                "b": 64,
+                "M": 14,
+                "total_bits": 1024,
+                "rmse": 0.012154869529809816
+              }
+            ]
+          }
+        },
+        "symbolic_wcrd": {
+          "wcrd_total_bits": 368,
+          "wcrd_bytes": 46
+        },
+        "legendre_coeff_magnitudes_first16": [
+          0.1096937,
+          0.47092794,
+          0.00640568,
+          0.15089653,
+          0.01940787,
+          0.06679065,
+          0.01547509,
+          0.02633736,
+          0.00789093,
+          0.00529951,
+          0.00081461,
+          0.00428032,
+          0.00397988,
+          0.00684704,
+          0.00590495,
+          0.00564147
+        ]
+      },
+      "F5_LocalizedGaussianSpike": {
+        "budgets": {
+          "B_192bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M8_b4",
+              "family_kind": "uniform_legendre",
+              "M": 8,
+              "b": 4,
+              "total_bits": 192,
+              "rmse": 0.13273485435631877
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M8_b4",
+              "family_kind": "uniform_legendre",
+              "M": 8,
+              "b": 4,
+              "total_bits": 192,
+              "rmse": 0.13273485435631877
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Uniform_M8_b4",
+              "family_kind": "uniform_legendre",
+              "M": 8,
+              "b": 4,
+              "total_bits": 192,
+              "rmse": 0.13273485435631877
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M8_b4",
+                "family_kind": "uniform_legendre",
+                "M": 8,
+                "b": 4,
+                "total_bits": 192,
+                "rmse": 0.13273485435631877
+              },
+              {
+                "scheme": "Legendre_Uniform_M16_b2",
+                "family_kind": "uniform_legendre",
+                "M": 16,
+                "b": 2,
+                "total_bits": 192,
+                "rmse": 0.16839873949186496
+              },
+              {
+                "scheme": "Legendre_Uniform_M5_b6",
+                "family_kind": "uniform_legendre",
+                "M": 5,
+                "b": 6,
+                "total_bits": 190,
+                "rmse": 0.2106215141280686
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 16,
+                "total_bits": 192,
+                "rmse": 0.16839873949186496
+              },
+              {
+                "b": 4,
+                "M": 8,
+                "total_bits": 192,
+                "rmse": 0.13273485435631877
+              },
+              {
+                "b": 6,
+                "M": 5,
+                "total_bits": 190,
+                "rmse": 0.2106215141280686
+              },
+              {
+                "b": 8,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.21209153698500077
+              },
+              {
+                "b": 12,
+                "M": 2,
+                "total_bits": 184,
+                "rmse": 0.27697935444148203
+              },
+              {
+                "b": 16,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.21209116062694341
+              },
+              {
+                "b": 32,
+                "M": 2,
+                "total_bits": 192,
+                "rmse": 0.2769793627017153
+              },
+              {
+                "b": 64,
+                "M": 1,
+                "total_bits": 192,
+                "rmse": 0.28514096471374384
+              }
+            ]
+          },
+          "B_320bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Mixed_Mhi2x16b_Mlo21x6b",
+              "family_kind": "mixed_legendre",
+              "M": 23,
+              "b": -1,
+              "total_bits": 318,
+              "rmse": 0.005800923705502618
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M26_b6",
+              "family_kind": "uniform_legendre",
+              "M": 26,
+              "b": 6,
+              "total_bits": 316,
+              "rmse": 0.006110442578949119
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi2x16b_Mlo21x6b",
+              "family_kind": "mixed_legendre",
+              "M": 23,
+              "b": -1,
+              "total_bits": 318,
+              "rmse": 0.005800923705502618
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Mixed_Mhi2x16b_Mlo21x6b",
+                "family_kind": "mixed_legendre",
+                "M": 23,
+                "b": -1,
+                "total_bits": 318,
+                "rmse": 0.005800923705502618
+              },
+              {
+                "scheme": "Legendre_Uniform_M26_b6",
+                "family_kind": "uniform_legendre",
+                "M": 26,
+                "b": 6,
+                "total_bits": 316,
+                "rmse": 0.006110442578949119
+              },
+              {
+                "scheme": "Legendre_Uniform_M20_b8",
+                "family_kind": "uniform_legendre",
+                "M": 20,
+                "b": 8,
+                "total_bits": 320,
+                "rmse": 0.008657728111251784
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.16839873949186496
+              },
+              {
+                "b": 4,
+                "M": 40,
+                "total_bits": 320,
+                "rmse": 0.030236452351350487
+              },
+              {
+                "b": 6,
+                "M": 26,
+                "total_bits": 316,
+                "rmse": 0.006110442578949119
+              },
+              {
+                "b": 8,
+                "M": 20,
+                "total_bits": 320,
+                "rmse": 0.008657728111251784
+              },
+              {
+                "b": 12,
+                "M": 13,
+                "total_bits": 316,
+                "rmse": 0.04959187564280159
+              },
+              {
+                "b": 16,
+                "M": 12,
+                "total_bits": 320,
+                "rmse": 0.06413647274021406
+              },
+              {
+                "b": 32,
+                "M": 6,
+                "total_bits": 320,
+                "rmse": 0.16296749059684873
+              },
+              {
+                "b": 64,
+                "M": 3,
+                "total_bits": 320,
+                "rmse": 0.25258227321090276
+              }
+            ]
+          },
+          "B_512bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M29_b12",
+              "family_kind": "uniform_legendre",
+              "M": 29,
+              "b": 12,
+              "total_bits": 508,
+              "rmse": 0.0003631044206045908
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M29_b12",
+              "family_kind": "uniform_legendre",
+              "M": 29,
+              "b": 12,
+              "total_bits": 508,
+              "rmse": 0.0003631044206045908
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi12x16b_Mlo26x6b",
+              "family_kind": "mixed_legendre",
+              "M": 38,
+              "b": -1,
+              "total_bits": 508,
+              "rmse": 0.0013323006610199291
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M29_b12",
+                "family_kind": "uniform_legendre",
+                "M": 29,
+                "b": 12,
+                "total_bits": 508,
+                "rmse": 0.0003631044206045908
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi12x16b_Mlo26x6b",
+                "family_kind": "mixed_legendre",
+                "M": 38,
+                "b": -1,
+                "total_bits": 508,
+                "rmse": 0.0013323006610199291
+              },
+              {
+                "scheme": "Legendre_Uniform_M44_b8",
+                "family_kind": "uniform_legendre",
+                "M": 44,
+                "b": 8,
+                "total_bits": 512,
+                "rmse": 0.001704800524579507
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.16839873949186496
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.030236452351350487
+              },
+              {
+                "b": 6,
+                "M": 58,
+                "total_bits": 508,
+                "rmse": 0.006110442578949119
+              },
+              {
+                "b": 8,
+                "M": 44,
+                "total_bits": 512,
+                "rmse": 0.001704800524579507
+              },
+              {
+                "b": 12,
+                "M": 29,
+                "total_bits": 508,
+                "rmse": 0.0003631044206045908
+              },
+              {
+                "b": 16,
+                "M": 24,
+                "total_bits": 512,
+                "rmse": 0.002082357047310301
+              },
+              {
+                "b": 32,
+                "M": 12,
+                "total_bits": 512,
+                "rmse": 0.06413650129910531
+              },
+              {
+                "b": 64,
+                "M": 6,
+                "total_bits": 512,
+                "rmse": 0.16296749058854518
+              }
+            ]
+          },
+          "B_1024bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M56_b16",
+              "family_kind": "uniform_legendre",
+              "M": 56,
+              "b": 16,
+              "total_bits": 1024,
+              "rmse": 8.09813797444759e-05
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M56_b16",
+              "family_kind": "uniform_legendre",
+              "M": 56,
+              "b": 16,
+              "total_bits": 1024,
+              "rmse": 8.09813797444759e-05
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi12x16b_Mlo52x6b",
+              "family_kind": "mixed_legendre",
+              "M": 64,
+              "b": -1,
+              "total_bits": 664,
+              "rmse": 0.0013323006610199291
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M56_b16",
+                "family_kind": "uniform_legendre",
+                "M": 56,
+                "b": 16,
+                "total_bits": 1024,
+                "rmse": 8.09813797444759e-05
+              },
+              {
+                "scheme": "Legendre_Uniform_M64_b12",
+                "family_kind": "uniform_legendre",
+                "M": 64,
+                "b": 12,
+                "total_bits": 928,
+                "rmse": 0.00011991269478166667
+              },
+              {
+                "scheme": "Legendre_Uniform_M28_b32",
+                "family_kind": "uniform_legendre",
+                "M": 28,
+                "b": 32,
+                "total_bits": 1024,
+                "rmse": 0.0003700948979022588
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.16839873949186496
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.030236452351350487
+              },
+              {
+                "b": 6,
+                "M": 64,
+                "total_bits": 544,
+                "rmse": 0.006110442578949119
+              },
+              {
+                "b": 8,
+                "M": 64,
+                "total_bits": 672,
+                "rmse": 0.001704800524579507
+              },
+              {
+                "b": 12,
+                "M": 64,
+                "total_bits": 928,
+                "rmse": 0.00011991269478166667
+              },
+              {
+                "b": 16,
+                "M": 56,
+                "total_bits": 1024,
+                "rmse": 8.09813797444759e-05
+              },
+              {
+                "b": 32,
+                "M": 28,
+                "total_bits": 1024,
+                "rmse": 0.0003700948979022588
+              },
+              {
+                "b": 64,
+                "M": 14,
+                "total_bits": 1024,
+                "rmse": 0.03596215613057591
+              }
+            ]
+          }
+        },
+        "symbolic_wcrd": null,
+        "legendre_coeff_magnitudes_first16": [
+          0.14770449,
+          0.06758806,
+          0.11367043,
+          0.13726476,
+          0.02490231,
+          0.13343285,
+          0.0519244,
+          0.08127185,
+          0.08393202,
+          0.01930805,
+          0.072477,
+          0.02180316,
+          0.04058142,
+          0.03416318,
+          0.01124641,
+          0.02726879
+        ]
+      },
+      "F6_StellarLaneEmden_n1": {
+        "budgets": {
+          "B_192bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M4_b16",
+              "family_kind": "uniform_legendre",
+              "M": 4,
+              "b": 16,
+              "total_bits": 192,
+              "rmse": 0.0010291847781958687
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M4_b16",
+              "family_kind": "uniform_legendre",
+              "M": 4,
+              "b": 16,
+              "total_bits": 192,
+              "rmse": 0.0010291847781958687
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Uniform_M4_b16",
+              "family_kind": "uniform_legendre",
+              "M": 4,
+              "b": 16,
+              "total_bits": 192,
+              "rmse": 0.0010291847781958687
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M4_b16",
+                "family_kind": "uniform_legendre",
+                "M": 4,
+                "b": 16,
+                "total_bits": 192,
+                "rmse": 0.0010291847781958687
+              },
+              {
+                "scheme": "Legendre_Uniform_M4_b8",
+                "family_kind": "uniform_legendre",
+                "M": 4,
+                "b": 8,
+                "total_bits": 192,
+                "rmse": 0.002526197888416881
+              },
+              {
+                "scheme": "Legendre_Uniform_M5_b6",
+                "family_kind": "uniform_legendre",
+                "M": 5,
+                "b": 6,
+                "total_bits": 190,
+                "rmse": 0.0055773244132484336
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 16,
+                "total_bits": 192,
+                "rmse": 0.2745082610265391
+              },
+              {
+                "b": 4,
+                "M": 8,
+                "total_bits": 192,
+                "rmse": 0.049413346357650496
+              },
+              {
+                "b": 6,
+                "M": 5,
+                "total_bits": 190,
+                "rmse": 0.0055773244132484336
+              },
+              {
+                "b": 8,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.002526197888416881
+              },
+              {
+                "b": 12,
+                "M": 2,
+                "total_bits": 184,
+                "rmse": 0.046075956017222766
+              },
+              {
+                "b": 16,
+                "M": 4,
+                "total_bits": 192,
+                "rmse": 0.0010291847781958687
+              },
+              {
+                "b": 32,
+                "M": 2,
+                "total_bits": 192,
+                "rmse": 0.04607592302762082
+              },
+              {
+                "b": 64,
+                "M": 1,
+                "total_bits": 192,
+                "rmse": 0.32247261240461444
+              }
+            ]
+          },
+          "B_320bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M6_b32",
+              "family_kind": "uniform_legendre",
+              "M": 6,
+              "b": 32,
+              "total_bits": 320,
+              "rmse": 1.1639834480872804e-05
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M6_b32",
+              "family_kind": "uniform_legendre",
+              "M": 6,
+              "b": 32,
+              "total_bits": 320,
+              "rmse": 1.1639834480872804e-05
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi8x16b_Mlo8x4b",
+              "family_kind": "mixed_legendre",
+              "M": 16,
+              "b": -1,
+              "total_bits": 320,
+              "rmse": 0.00014001389104656341
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M6_b32",
+                "family_kind": "uniform_legendre",
+                "M": 6,
+                "b": 32,
+                "total_bits": 320,
+                "rmse": 1.1639834480872804e-05
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi8x16b_Mlo8x4b",
+                "family_kind": "mixed_legendre",
+                "M": 16,
+                "b": -1,
+                "total_bits": 320,
+                "rmse": 0.00014001389104656341
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi8x16b_Mlo5x6b",
+                "family_kind": "mixed_legendre",
+                "M": 13,
+                "b": -1,
+                "total_bits": 318,
+                "rmse": 0.0001400138951292115
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.2745082610265391
+              },
+              {
+                "b": 4,
+                "M": 40,
+                "total_bits": 320,
+                "rmse": 0.049413346357650496
+              },
+              {
+                "b": 6,
+                "M": 26,
+                "total_bits": 316,
+                "rmse": 0.0055773244132484336
+              },
+              {
+                "b": 8,
+                "M": 20,
+                "total_bits": 320,
+                "rmse": 0.002526197888416881
+              },
+              {
+                "b": 12,
+                "M": 13,
+                "total_bits": 316,
+                "rmse": 0.00014314223330078106
+              },
+              {
+                "b": 16,
+                "M": 12,
+                "total_bits": 320,
+                "rmse": 0.00014001394938943258
+              },
+              {
+                "b": 32,
+                "M": 6,
+                "total_bits": 320,
+                "rmse": 1.1639834480872804e-05
+              },
+              {
+                "b": 64,
+                "M": 3,
+                "total_bits": 320,
+                "rmse": 0.02050011100467012
+              }
+            ]
+          },
+          "B_512bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M12_b32",
+              "family_kind": "uniform_legendre",
+              "M": 12,
+              "b": 32,
+              "total_bits": 512,
+              "rmse": 1.0384878707511397e-08
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M12_b32",
+              "family_kind": "uniform_legendre",
+              "M": 12,
+              "b": 32,
+              "total_bits": 512,
+              "rmse": 1.0384878707511397e-08
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi8x16b_Mlo56x4b",
+              "family_kind": "mixed_legendre",
+              "M": 64,
+              "b": -1,
+              "total_bits": 512,
+              "rmse": 0.00014001389104656341
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M12_b32",
+                "family_kind": "uniform_legendre",
+                "M": 12,
+                "b": 32,
+                "total_bits": 512,
+                "rmse": 1.0384878707511397e-08
+              },
+              {
+                "scheme": "Legendre_Uniform_M6_b64",
+                "family_kind": "uniform_legendre",
+                "M": 6,
+                "b": 64,
+                "total_bits": 512,
+                "rmse": 1.1639802750692943e-05
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi8x16b_Mlo56x4b",
+                "family_kind": "mixed_legendre",
+                "M": 64,
+                "b": -1,
+                "total_bits": 512,
+                "rmse": 0.00014001389104656341
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.2745082610265391
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.049413346357650496
+              },
+              {
+                "b": 6,
+                "M": 58,
+                "total_bits": 508,
+                "rmse": 0.0055773244132484336
+              },
+              {
+                "b": 8,
+                "M": 44,
+                "total_bits": 512,
+                "rmse": 0.002526197888416881
+              },
+              {
+                "b": 12,
+                "M": 29,
+                "total_bits": 508,
+                "rmse": 0.00014314223330078106
+              },
+              {
+                "b": 16,
+                "M": 24,
+                "total_bits": 512,
+                "rmse": 0.00014001394938943258
+              },
+              {
+                "b": 32,
+                "M": 12,
+                "total_bits": 512,
+                "rmse": 1.0384878707511397e-08
+              },
+              {
+                "b": 64,
+                "M": 6,
+                "total_bits": 512,
+                "rmse": 1.1639802750692943e-05
+              }
+            ]
+          },
+          "B_1024bits": {
+            "overall_winner": {
+              "scheme": "Legendre_Uniform_M14_b64",
+              "family_kind": "uniform_legendre",
+              "M": 14,
+              "b": 64,
+              "total_bits": 1024,
+              "rmse": 1.8123692489217048e-14
+            },
+            "best_uniform_legendre": {
+              "scheme": "Legendre_Uniform_M14_b64",
+              "family_kind": "uniform_legendre",
+              "M": 14,
+              "b": 64,
+              "total_bits": 1024,
+              "rmse": 1.8123692489217048e-14
+            },
+            "best_mixed_legendre": {
+              "scheme": "Legendre_Mixed_Mhi8x16b_Mlo56x4b",
+              "family_kind": "mixed_legendre",
+              "M": 64,
+              "b": -1,
+              "total_bits": 512,
+              "rmse": 0.00014001389104656341
+            },
+            "top3_schemes": [
+              {
+                "scheme": "Legendre_Uniform_M14_b64",
+                "family_kind": "uniform_legendre",
+                "M": 14,
+                "b": 64,
+                "total_bits": 1024,
+                "rmse": 1.8123692489217048e-14
+              },
+              {
+                "scheme": "Legendre_Uniform_M28_b32",
+                "family_kind": "uniform_legendre",
+                "M": 28,
+                "b": 32,
+                "total_bits": 1024,
+                "rmse": 1.038488369735761e-08
+              },
+              {
+                "scheme": "Legendre_Mixed_Mhi8x16b_Mlo56x4b",
+                "family_kind": "mixed_legendre",
+                "M": 64,
+                "b": -1,
+                "total_bits": 512,
+                "rmse": 0.00014001389104656341
+              }
+            ],
+            "all_uniform_legendre_curve": [
+              {
+                "b": 2,
+                "M": 64,
+                "total_bits": 288,
+                "rmse": 0.2745082610265391
+              },
+              {
+                "b": 4,
+                "M": 64,
+                "total_bits": 416,
+                "rmse": 0.049413346357650496
+              },
+              {
+                "b": 6,
+                "M": 64,
+                "total_bits": 544,
+                "rmse": 0.0055773244132484336
+              },
+              {
+                "b": 8,
+                "M": 64,
+                "total_bits": 672,
+                "rmse": 0.002526197888416881
+              },
+              {
+                "b": 12,
+                "M": 64,
+                "total_bits": 928,
+                "rmse": 0.00014314223330078106
+              },
+              {
+                "b": 16,
+                "M": 56,
+                "total_bits": 1024,
+                "rmse": 0.00014001394938943258
+              },
+              {
+                "b": 32,
+                "M": 28,
+                "total_bits": 1024,
+                "rmse": 1.038488369735761e-08
+              },
+              {
+                "b": 64,
+                "M": 14,
+                "total_bits": 1024,
+                "rmse": 1.8123692489217048e-14
+              }
+            ]
+          }
+        },
+        "symbolic_wcrd": null,
+        "legendre_coeff_magnitudes_first16": [
+          0.58948987,
+          0.31905266,
+          0.0412269,
+          0.02044668,
+          0.00091115,
+          0.00045266,
+          1.039e-05,
+          5.17e-06,
+          7e-08,
+          4e-08,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "part2_functional_information_geometry": {
+    "irreducible_2unit_7params": {
+      "param_dim": 7,
+      "algebraic_rank": 7,
+      "nullspace_dim": 0,
+      "participation_ratio_rank": 2.1211,
+      "shannon_effective_rank": 2.3395,
+      "eigvals": [
+        1.44823211,
+        1.05350714,
+        0.08778181,
+        0.02054861,
+        0.00112429,
+        0.0003711,
+        4.3e-07
+      ]
+    },
+    "sussmann_split_4unit_13params": {
+      "param_dim": 13,
+      "algebraic_rank": 7,
+      "nullspace_dim": 6,
+      "participation_ratio_rank": 1.8848,
+      "shannon_effective_rank": 2.0911,
+      "global_dw2_null_l2_err_by_t": {
+        "0.001": 4.96353465953596e-17,
+        "0.01": 5.080233967636446e-17,
+        "0.1": 6.176123715558904e-17,
+        "0.5": 7.332803623397731e-17
+      },
+      "local_only_dw1_null_l2_err_by_t": {
+        "0.001": 3.749109145295011e-08,
+        "0.01": 3.753156772415848e-06,
+        "0.1": 0.00037952852418604935,
+        "0.5": 0.010046232219748062
+      },
+      "local_null_10x_step_error_ratio_expected_100": 100.108
+    },
+    "near_collinear_6unit_19params": {
+      "param_dim": 19,
+      "algebraic_rank": 8,
+      "nullspace_dim": 11,
+      "participation_ratio_rank": 1.6465,
+      "shannon_effective_rank": 1.8771,
+      "sloppy_eigval_dynamic_range_lambda1_over_lambda19": 3.114306306059828e+30
+    },
+    "reparameterization_invariance_test": {
+      "trace_G_theta": 2.611565,
+      "trace_G_psi_rescaled": 54.37151,
+      "quad_form_theta": 0.04772192124730389,
+      "quad_form_psi": 0.04772192124730389,
+      "abs_invariance_diff": 0.0
+    }
+  },
+  "part3_multilayer_cert2_and_cpp23_rootsum": {
+    "multilayer_K1_to_K4_comparison": [
+      {
+        "K_hidden_layers": 1,
+        "orig_params": 49,
+        "reduced_params": 25,
+        "orig_model_fp32_bytes": 220,
+        "reduced_model_fp32_bytes": 124,
+        "observed_grid_sup_error": 0.01121,
+        "worst_case_lipschitz_bound": 0.022268,
+        "worst_case_lipschitz_looseness_ratio": 1.99,
+        "worst_case_lipschitz_verify_ms": 1.18,
+        "zonotope_and_coupled_mvt_by_subintervals": {
+          "N_1": {
+            "affine_zonotope_bound": 0.6292969,
+            "affine_looseness_ratio": 56.137,
+            "coupled_mvt_bound": 3.5082725,
+            "coupled_mvt_looseness_ratio": 312.958,
+            "verify_ms": 5.05,
+            "certificate_bytes": 48
+          },
+          "N_8": {
+            "affine_zonotope_bound": 0.0236366,
+            "affine_looseness_ratio": 2.109,
+            "coupled_mvt_bound": 0.0732578,
+            "coupled_mvt_looseness_ratio": 6.535,
+            "verify_ms": 33.44,
+            "certificate_bytes": 272
+          },
+          "N_32": {
+            "affine_zonotope_bound": 0.0118853,
+            "affine_looseness_ratio": 1.06,
+            "coupled_mvt_bound": 0.0139042,
+            "coupled_mvt_looseness_ratio": 1.24,
+            "verify_ms": 131.4,
+            "certificate_bytes": 1040
+          },
+          "N_128": {
+            "affine_zonotope_bound": 0.0112514,
+            "affine_looseness_ratio": 1.004,
+            "coupled_mvt_bound": 0.0113752,
+            "coupled_mvt_looseness_ratio": 1.015,
+            "verify_ms": 523.52,
+            "certificate_bytes": 4112
+          }
+        }
+      },
+      {
+        "K_hidden_layers": 2,
+        "orig_params": 321,
+        "reduced_params": 137,
+        "orig_model_fp32_bytes": 1316,
+        "reduced_model_fp32_bytes": 580,
+        "observed_grid_sup_error": 0.0081303,
+        "worst_case_lipschitz_bound": 0.1373646,
+        "worst_case_lipschitz_looseness_ratio": 16.9,
+        "worst_case_lipschitz_verify_ms": 1.93,
+        "zonotope_and_coupled_mvt_by_subintervals": {
+          "N_1": {
+            "affine_zonotope_bound": 3.9672321,
+            "affine_looseness_ratio": 487.955,
+            "coupled_mvt_bound": 41.406638,
+            "coupled_mvt_looseness_ratio": 5092.869,
+            "verify_ms": 15.25,
+            "certificate_bytes": 48
+          },
+          "N_8": {
+            "affine_zonotope_bound": 0.1773125,
+            "affine_looseness_ratio": 21.809,
+            "coupled_mvt_bound": 0.7399748,
+            "coupled_mvt_looseness_ratio": 91.014,
+            "verify_ms": 113.65,
+            "certificate_bytes": 272
+          },
+          "N_32": {
+            "affine_zonotope_bound": 0.0181677,
+            "affine_looseness_ratio": 2.235,
+            "coupled_mvt_bound": 0.0577284,
+            "coupled_mvt_looseness_ratio": 7.1,
+            "verify_ms": 463.55,
+            "certificate_bytes": 1040
+          },
+          "N_128": {
+            "affine_zonotope_bound": 0.0086837,
+            "affine_looseness_ratio": 1.068,
+            "coupled_mvt_bound": 0.0107114,
+            "coupled_mvt_looseness_ratio": 1.317,
+            "verify_ms": 1819.2,
+            "certificate_bytes": 4112
+          }
+        }
+      },
+      {
+        "K_hidden_layers": 3,
+        "orig_params": 593,
+        "reduced_params": 230,
+        "orig_model_fp32_bytes": 2412,
+        "reduced_model_fp32_bytes": 960,
+        "observed_grid_sup_error": 0.0117703,
+        "worst_case_lipschitz_bound": 0.4573838,
+        "worst_case_lipschitz_looseness_ratio": 38.86,
+        "worst_case_lipschitz_verify_ms": 3.52,
+        "zonotope_and_coupled_mvt_by_subintervals": {
+          "N_1": {
+            "affine_zonotope_bound": 6.052766,
+            "affine_looseness_ratio": 514.24,
+            "coupled_mvt_bound": 159.1251404,
+            "coupled_mvt_looseness_ratio": 13519.195,
+            "verify_ms": 25.35,
+            "certificate_bytes": 48
+          },
+          "N_8": {
+            "affine_zonotope_bound": 0.2360135,
+            "affine_looseness_ratio": 20.052,
+            "coupled_mvt_bound": 1.4981609,
+            "coupled_mvt_looseness_ratio": 127.283,
+            "verify_ms": 191.6,
+            "certificate_bytes": 272
+          },
+          "N_32": {
+            "affine_zonotope_bound": 0.0214802,
+            "affine_looseness_ratio": 1.825,
+            "coupled_mvt_bound": 0.0804909,
+            "coupled_mvt_looseness_ratio": 6.838,
+            "verify_ms": 762.02,
+            "certificate_bytes": 1040
+          },
+          "N_128": {
+            "affine_zonotope_bound": 0.0122141,
+            "affine_looseness_ratio": 1.038,
+            "coupled_mvt_bound": 0.0142453,
+            "coupled_mvt_looseness_ratio": 1.21,
+            "verify_ms": 3101.21,
+            "certificate_bytes": 4112
+          }
+        }
+      },
+      {
+        "K_hidden_layers": 4,
+        "orig_params": 865,
+        "reduced_params": 504,
+        "orig_model_fp32_bytes": 3508,
+        "reduced_model_fp32_bytes": 2064,
+        "observed_grid_sup_error": 0.0069542,
+        "worst_case_lipschitz_bound": 1.2426674,
+        "worst_case_lipschitz_looseness_ratio": 178.69,
+        "worst_case_lipschitz_verify_ms": 4.56,
+        "zonotope_and_coupled_mvt_by_subintervals": {
+          "N_1": {
+            "affine_zonotope_bound": 10.8920051,
+            "affine_looseness_ratio": 1566.242,
+            "coupled_mvt_bound": 914.8496608,
+            "coupled_mvt_looseness_ratio": 131553.032,
+            "verify_ms": 39.36,
+            "certificate_bytes": 48
+          },
+          "N_8": {
+            "affine_zonotope_bound": 0.4948317,
+            "affine_looseness_ratio": 71.156,
+            "coupled_mvt_bound": 5.4449718,
+            "coupled_mvt_looseness_ratio": 782.973,
+            "verify_ms": 302.98,
+            "certificate_bytes": 272
+          },
+          "N_32": {
+            "affine_zonotope_bound": 0.0367511,
+            "affine_looseness_ratio": 5.285,
+            "coupled_mvt_bound": 0.1763535,
+            "coupled_mvt_looseness_ratio": 25.359,
+            "verify_ms": 1223.51,
+            "certificate_bytes": 1040
+          },
+          "N_128": {
+            "affine_zonotope_bound": 0.0083102,
+            "affine_looseness_ratio": 1.195,
+            "coupled_mvt_bound": 0.0161871,
+            "coupled_mvt_looseness_ratio": 2.328,
+            "verify_ms": 4899.34,
+            "certificate_bytes": 4112
+          }
+        }
+      }
+    ],
+    "lean4_2layer_pathwise_certificates": {
+      "verification": {
+        "accepted": true,
+        "returncode": 0,
+        "elapsed_s": 7.349,
+        "stderr": ""
+      },
+      "theorems": [
+        {
+          "theorem_name": "twolayer_pathwise_1",
+          "lean_pathwise_bound_str": "1229/30000",
+          "lean_pathwise_bound_float": 0.0409667,
+          "lean_theorem_utf8_bytes": 13186
+        },
+        {
+          "theorem_name": "twolayer_pathwise_2_cancelling_w2",
+          "lean_pathwise_bound_str": "89/800",
+          "lean_pathwise_bound_float": 0.11125,
+          "lean_theorem_utf8_bytes": 11928
+        },
+        {
+          "theorem_name": "twolayer_pathwise_3_3clusters",
+          "lean_pathwise_bound_str": "83/2500",
+          "lean_pathwise_bound_float": 0.0332,
+          "lean_theorem_utf8_bytes": 18294
+        }
+      ]
+    },
+    "adversarial_negative_controls": {
+      "intergrid_spike_control": {
+        "naive_8pt_grid_max_err": 6e-06,
+        "true_dense_sup_lower": 0.527073,
+        "coupled_mvt_128_certified_upper": 1.206522,
+        "soundness_holds": true
+      },
+      "opposite_sign_cancellation_control": {
+        "true_dense_sup_lower": 0.079827,
+        "coupled_mvt_64_certified_upper": 0.08119,
+        "looseness_ratio": 1.017
+      }
+    },
+    "native_cpp23_rootsum_lean_bridge": {
+      "available": true,
+      "axiom_git_sha": "a57f60eb53dd1d463994bc0cad60ebcbbe5b15f6",
+      "interface_version": 9,
+      "s5_ok": true,
+      "s6_ok": true,
+      "lean4_verified": {
+        "accepted": true,
+        "returncode": 0,
+        "elapsed_s": 2.257,
+        "stderr": ""
+      }
+    }
+  },
+  "part4_lane_emden_and_critical_thresholds": {
+    "lane_emden_polytropes": [
+      {
+        "polytropic_n": 0.0,
+        "adiabatic_gamma_1_plus_1_over_n": "infinity",
+        "first_zero_xi1": 2.44949,
+        "dimensionless_mass_neg_xi1_sq_dtheta": 4.898979,
+        "d_ln_M_d_ln_rhoc_exponent": 1.5,
+        "radial_pulsation_stability_sign_3Gamma_minus_4": "positive_infinite",
+        "theta_at_xi_2": 0.3333333183,
+        "max_ode_residual": 0.0
+      },
+      {
+        "polytropic_n": 1.0,
+        "adiabatic_gamma_1_plus_1_over_n": 2.0,
+        "first_zero_xi1": 3.141593,
+        "dimensionless_mass_neg_xi1_sq_dtheta": 3.141592,
+        "d_ln_M_d_ln_rhoc_exponent": 1.0,
+        "radial_pulsation_stability_sign_3Gamma_minus_4": 2.0,
+        "theta_at_xi_2": 0.4546487125,
+        "max_ode_residual": 1.3877787807814457e-17
+      },
+      {
+        "polytropic_n": 1.5,
+        "adiabatic_gamma_1_plus_1_over_n": 1.666667,
+        "first_zero_xi1": 3.653754,
+        "dimensionless_mass_neg_xi1_sq_dtheta": 2.714055,
+        "d_ln_M_d_ln_rhoc_exponent": 0.75,
+        "radial_pulsation_stability_sign_3Gamma_minus_4": 1.0,
+        "theta_at_xi_2": 0.4959367651,
+        "max_ode_residual": 1.3877787807814457e-17
+      },
+      {
+        "polytropic_n": 3.0,
+        "adiabatic_gamma_1_plus_1_over_n": 1.333333,
+        "first_zero_xi1": 6.896849,
+        "dimensionless_mass_neg_xi1_sq_dtheta": 2.018236,
+        "d_ln_M_d_ln_rhoc_exponent": 0.0,
+        "radial_pulsation_stability_sign_3Gamma_minus_4": 0.0,
+        "theta_at_xi_2": 0.582850518,
+        "max_ode_residual": 6.938893903907228e-18
+      },
+      {
+        "polytropic_n": 4.0,
+        "adiabatic_gamma_1_plus_1_over_n": 1.25,
+        "first_zero_xi1": 14.971546,
+        "dimensionless_mass_neg_xi1_sq_dtheta": 1.79723,
+        "d_ln_M_d_ln_rhoc_exponent": -0.5,
+        "radial_pulsation_stability_sign_3Gamma_minus_4": -0.25,
+        "theta_at_xi_2": 0.6229407747,
+        "max_ode_residual": 6.938893903907228e-18
+      }
+    ],
+    "analytical_closed_form_checks": {
+      "n0_xi1_abs_err_vs_sqrt6": 2.5721682206381047e-07,
+      "n1_xi1_abs_err_vs_pi": 3.4641020674186507e-07,
+      "n5_theta_at_xi2_abs_err_vs_plummer": 2.9920228516999714e-09,
+      "chandrasekhar_n3_limiting_mass_factor": 2.018236
+    },
+    "critical_threshold_summary": {
+      "critical_adiabatic_index_gamma_crit": "4/3",
+      "critical_polytropic_index_n_crit": 3,
+      "homologous_eigenfrequency_factor": "omega_0^2 propto (3 * Gamma_1 - 4)",
+      "bekenstein_hawking_entropy_formula": "S_BH / k_B = A / (4 * l_P^2) = (c^3 * A) / (4 * G * hbar)",
+      "scientific_boundary_note": "Purely structural mathematical analogy: critical bifurcation thresholds (eta*lam = 2*(1+beta), rank walls N > d_k, and Gamma_crit = 4/3) each arise from sign change of a stability quadratic or rank operator in their own governing equations; astrophysical constants do NOT govern neural weights."
+    }
+  }
+}

@@ -1418,6 +1418,18 @@ Native `axiom` rational integration (Horowitz-Ostrogradsky + Descartes quartics)
 - `run_leg_c_router_autopsy(ax) -> dict`
 - `main() -> int`
 
+### scripts/study_challenges_2a_2h_and_qwen_s16_perm.py
+Controlled empirical & formal verification of Report Challenges §2A–2H, Native C++23 `axiom_sym.to_lean_rootsum` parity + Lean 4 (`v4.33.0-rc2`) kernel qualification, and Bounded Read-Only `QWEN38-S16-OUTLIER-PERM-0` (`§10`).
+
+- `_sha256_bytes(b: bytes) -> str`
+- `_binom_exact_two_sided_mcnemar(n10: int, n01: int) -> float`
+- `_spearman_midrank(x: np.ndarray, y: np.ndarray) -> float`
+- `_dp_levels_16(count: np.ndarray, ssum: np.ndarray, ssq: np.ndarray, k_lv: int=16) -> np.ndarray` — Exact optimal K-level scalar solver matching `scratch/qwen_family_probe.py:dp_levels`.
+- `_e8m0_np(wb_f32: np.ndarray) -> np.ndarray` — Exact `scratch/qwen_stream_probe.py:e8m0` on `[..., 128]` float32 blocks.
+- `_quantize_s16_frozen_levels(w_f32: np.ndarray, levels_f32: np.ndarray) -> np.ndarray` — Exact `S16` block-128 E8M0 quantization with a frozen 16-level codebook.
+- `_encode_s16_full_dp(w_f32: np.ndarray) -> tuple[bytes, np.ndarray]` — Exact full `enc_s16` (`scratch/qwen_whole0t.py:141-181`) refitting 16 DP levels.
+- `main() -> None`
+
 ### scripts/study_complex_commutant_codec_and_efficiency.py
 Study C (2026-12-06): Complex Geometry, Operator Commutants & Historical Audit (§5), Qwen `WHOLE-0T` `W4`/`S16` Codec Automorphisms (§10), Task-Specific Multi-Objective Efficiency Frontiers (§7), and `DIMENSION-PRECISION-INFORMATION` Exchange (Addendum §1–§4).
 
@@ -1429,6 +1441,22 @@ Study C (2026-12-06): Complex Geometry, Operator Commutants & Historical Audit (
 - `_encode_whole0t_s16_exact_law(w: np.ndarray, levels_16: np.ndarray | None=None) -> tuple[bytes, np.ndarray]`
 - `run_part2_codec_symmetry_characterization() -> dict[str, Any]`
 - `run_part3_dimension_precision_information_and_frontiers() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_dimprec2_infogeom_multilayer_and_stellar.py
+Dimension-Precision-Computation Smoothness Frontiers (`DIMENSION-PRECISION-INFORMATION-2`, §5 & §9), Functional Information Geometry & Coarse-Graining (§6), Certified Multilayer Zonotope & Lean 4 Pathwise Reduction (`EPSILON-REDUCTION-CERT-2`, §8), Native `axiom` C++23 `RootSum` Qualification Bridge (§11), and Classical Lane-Emden / Critical Threshold Reference Mathematics (§12).
+
+- `_verify_lean4_code(lean_source: str, timeout_s: float=90.0) -> dict[str, Any]`
+- `_orthonormal_legendre_eval(u: np.ndarray, max_m: int) -> np.ndarray` — Evaluate orthonormal Legendre basis `phi_m(u) = sqrt(m + 0.5) * P_m(u)` for `m = 0..max_m - 1`
+- `_quantize_uniform_sym(arr: np.ndarray, bits: int) -> tuple[np.ndarray, int]` — Quantize `arr` at `bits`-bit precision, returning `(dequantized_arr, payload_plus_scale_bits)`
+- `_quantize_mixed_2band(arr: np.ndarray, m_hi: int, bits_hi: int, bits_lo: int) -> tuple[np.ndarray, int]` — Mixed-precision spectral allocation: leading `m_hi` modes at `bits_hi` + remaining
+- `_lane_emden_n1_on_u(u: np.ndarray) -> np.ndarray`
+- `_run_part1_dimprec2_and_spectral_decay() -> dict[str, Any]`
+- `_run_part2_information_geometry() -> dict[str, Any]`
+- `_serialize_multilayer_fp32_bytes(net: MultilayerTanhMLP) -> bytes`
+- `_run_part3_multilayer_cert2_and_rootsum() -> dict[str, Any]`
+- `_integrate_lane_emden(n_idx: float, xi_max: float=12.0, dt: float=0.001) -> dict[str, Any]` — Integrate `theta'' + (2/xi)*theta' + theta^n = 0` from `xi_0 = 1e-4` using exact
+- `_run_part4_stellar_and_horizon_reference() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_epsilon_reduction_and_rootsum_lean.py
@@ -1457,6 +1485,17 @@ Formal equivalence verification (SAT/SMT/Lean 4 kernel) and weight-space gauge c
 - `run_symmetry_and_marc_information_experiment() -> dict` — Test byte-exact vs functional canonicalization on 64 `1->16->16->1` MLPs across:
 - `main() -> int`
 
+### scripts/study_functional_circuit_complexity.py
+Primary Research Direction: `FUNCTIONAL-CIRCUIT-COMPLEXITY` (`FCC-1..3`, §3), Shared Mathematical Representations & J-Space Conceptual Analogy (§7), and Resource-Bounded `MARC v2` / `MARB v2.4` Minimum Description Length (§13).
+
+- `_chebyshev_min_bytes_at_tol(y_eval: np.ndarray, x_eval: np.ndarray, L: float, tol_l2: float=0.025) -> tuple[int, int, float]` — Find the smallest Chebyshev degree `M in {1..32}` whose standalone self-decoding
+- `_two_part_gaussian_mdl_bits(repr_bytes: int, train_mse: float, n_train: int, sigma_floor: float=0.0001) -> float` — Restricted two-part Gaussian MDL upper bound (in bits):
+- `_run_1d_fcc_tasks() -> dict[str, Any]`
+- `_run_modular_addition_grokking_fcc() -> dict[str, Any]` — Modular addition `(a + b) mod 17` (`289` total pairs: `130` train / `159` held-out)
+- `_run_shared_abstraction_and_retained_ssd_analysis() -> dict[str, Any]` — §7 Shared intermediate representation `h(x) = x_1^2 + x_2^2` supporting 4 tasks
+- `_run_resource_bounded_marc_marb_mdl() -> dict[str, Any]` — §13 Resource-bounded description accounting (`bytes`, `decode_ms`, `eval_us`, `verify_ms`)
+- `main() -> None`
+
 ### scripts/study_historical_reverify_tokenization_and_axiom_v3.py
 Historical affected-rung verification (§7), `bpb`-normalized mathematical tokenization & entropy (§8), and `axiom` v3 Rothstein-Trager + `MARB v2.3` qualification & `zstd` reconciliation (§9) (`PRE-REG TOKENIZATION-ENTROPY-AND-AXIOM-V3-0`).
 
@@ -1482,6 +1521,24 @@ Information theory (apparent randomness vs mathematical structure), recurring ra
 - `_householder_qr_lstsq_fp64(a: np.ndarray, b: np.ndarray) -> np.ndarray` — Explicit textbook Householder QR least-squares solver in IEEE-754 binary64
 - `run_part3_conditioning_qr_svd_vs_normal_eq() -> dict` — Compare rectangular Vandermonde least squares A in Q^{24 x n} (n in {6, 8, 10, 12})
 - `main() -> int`
+
+### scripts/study_learning_dynamics_and_stability.py
+Learning Dynamics, Phase-Space Portraits, Classical Dynamical Reference Systems (Logistic Map, Harmonic Oscillator, Hamiltonian Double Pendulum), Precision Horizon, Edge of Stability, and Parameter Divergence vs Functional Convergence (`LEARNING-DYNAMICS-AND-STABILITY-1`, §4A–§4E).
+
+- `_linear_sum_assignment_np(cost: np.ndarray) -> tuple[np.ndarray, np.ndarray]` — Exact O(n^3) Kuhn-Munkres min-cost bipartite matching in pure NumPy
+- `_align_2layer_tanh_hyperoctahedral(params_ref: tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray], params_mov: tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray], n_sweeps: int=5) -> float` — Align `params_mov = (W1, b1, W2, b2, W3, b3)` onto `params_ref` over the exact
+- `_run_4a_analytical_momentum_and_conditioning() -> dict[str, Any]` — Verify exact roots of Heavy-Ball momentum `r^2 - (1 + beta - eta*lam)*r + beta = 0`:
+- `_double_pendulum_rhs(state: np.ndarray, g: float=9.81) -> np.ndarray` — Exact Euler-Lagrange RHS for equal-mass equal-length planar double pendulum
+- `_double_pendulum_energy_and_p2(state: np.ndarray, g: float=9.81) -> tuple[float, float]` — Total mechanical energy `H` (zero at downward equilibrium `th1=th2=0` shifted by `+3g`)
+- `_rk4_step(rhs_fn, y: np.ndarray, dt: float) -> np.ndarray`
+- `_integrate_dp(y0: np.ndarray, dt: float, n_steps: int, sample_stride: int=20) -> dict[str, Any]`
+- `_benettin_ftle_dp(y0: np.ndarray, dt: float=0.001, renorm_steps: int=25, n_cycles: int=800) -> float` — Compute maximal finite-time Lyapunov exponent (FTLE) via Benettin periodic
+- `_run_4b_classical_dynamical_systems() -> dict[str, Any]`
+- `class _TwoLayerTanh` (forward, numpy_tuple, flat_vec)
+- `_make_base_init(seed: int, h: int=16) -> _TwoLayerTanh`
+- `_step_stateful_momentum(net: _TwoLayerTanh, moms: list[torch.Tensor], x_b: torch.Tensor, y_b: torch.Tensor, lr: float, beta: float) -> float`
+- `_run_4cde_neural_trajectories_precision_and_eos() -> dict[str, Any]`
+- `main() -> None`
 
 ### scripts/study_numerical_storage_and_jet4.py
 Bounded study of hash-addressed numerical storage, reversible delta/plane compression, MARB v2.1 indexed tensor lookup, Mac M3 Pro memory-bandwidth roofline, and 4th-order weight-circuit Maclaurin jet invariants (PRE-REG HASH-NUMERICAL-STORAGE-AND-ROOFLINE-0).
