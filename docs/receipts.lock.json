@@ -7339,6 +7339,41 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_07d/learning_basins0.json": {
+   "bytes": 198651,
+   "exists": true,
+   "sha256": "0eece49bed7c28e87e2cfeb7cec3f544d9a77f4e46e0806b159a5340c981340b",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_07d/math_ir_discovery_compositional_and_fmdl3.json": {
+   "bytes": 37656,
+   "exists": true,
+   "sha256": "637448fda85b6cb3d450d4dd81bc9b211ff32a8b3f563b0467288c8221a4292a",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_07d/phase_c_reconciliation_audit.json": {
+   "bytes": 7696,
+   "exists": true,
+   "sha256": "4f51200c5e34e0e4112f08a8373d766f35a8b6619cb6c91c40ea2072808c072d",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_07d/quotient_coverage1_and_slt_llc1.json": {
+   "bytes": 57156,
+   "exists": true,
+   "sha256": "60c70b1fb7210a8de4720e3a2722cf16f643fa744b0da758c6d3517dad8d2541",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_07d/qwen38_bilinear_qk0_and_cert_taylor0.json": {
+   "bytes": 58852,
+   "exists": true,
+   "sha256": "7ce8572ec67ccfbe65b134d30b8d7c3ec015fd3e398853af89266926ec092f24",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

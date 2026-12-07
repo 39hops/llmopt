@@ -1320,3 +1320,840 @@ def emit_lean_2d_2layer_pathwise_certificate(
         lines.append("  linarith")
 
     return "\n".join(lines) + "\n", eps_cert
+
+
+# ============================================================================
+# Phase D §12 (`MULTILAYER-CERT-TAYLOR-0`):
+#   Stage 1: Exact Hash-Consed Shared-Subexpression DAG Recognition & Cancellation
+#   Stage 2: Outward-Rounded `mpmath.iv` 2nd-Order Quadratic Taylor Models (`TaylorModel2D`)
+# ============================================================================
+
+
+@dataclass(frozen=True)
+class TaylorModel2D:
+    """Outward-rounded 2D 2nd-order Quadratic Taylor Model over `(eps_1, eps_2) in [-1, 1]^2`:
+        `g(eps_1, eps_2) in c0 + c1*eps_1 + c2*eps_2 + c11*eps_1^2 + c12*eps_1*eps_2 + c22*eps_2^2 + rem_iv`
+    where `c0..c22` are exact dyadic/rational `Fraction`s and `rem_iv` is an outward-rounded
+    `mpmath.iv.mpf` remainder interval absorbing all truncation and rounding errors."""
+
+    c0: Fraction
+    c1: Fraction
+    c2: Fraction
+    c11: Fraction
+    c12: Fraction
+    c22: Fraction
+    rem_iv: Any
+
+
+def _iv_split_mid_and_rem(
+    iv_coeffs: tuple[Any, Any, Any, Any, Any, Any],
+    base_rem_iv: Any,
+) -> TaylorModel2D:
+    """Split six `mpmath.iv.mpf` coefficient intervals into exact `Fraction` midpoints
+    `(q0, q1, q2, q11, q12, q22)` and rigorously absorb every `(iv_k - q_k) * Range(M_k)`
+    into `rem_iv` (`eps_k in [-1, 1]`, `eps_k^2 in [0, 1]`)."""
+    sym_iv = mpmath.iv.mpf([-1, 1])
+    sq_iv = mpmath.iv.mpf([0, 1])
+    monom_ranges = (
+        mpmath.iv.mpf(1),
+        sym_iv,
+        sym_iv,
+        sq_iv,
+        sym_iv,
+        sq_iv,
+    )
+    qs: list[Fraction] = []
+    rem = base_rem_iv
+    for iv_c, mr in zip(iv_coeffs, monom_ranges):
+        lo_f = float(mpmath.mpf(iv_c.a))
+        hi_f = float(mpmath.mpf(iv_c.b))
+        mid_f = 0.5 * (lo_f + hi_f)
+        q_mid = Fraction(mid_f) if math.isfinite(mid_f) else Fraction(0)
+        pt_iv = _exact_val_to_iv(q_mid)
+        rem = rem + (iv_c - pt_iv) * mr
+        qs.append(q_mid)
+    return TaylorModel2D(qs[0], qs[1], qs[2], qs[3], qs[4], qs[5], rem)
+
+
+def _enclose_quadratic_2d_poly_exact_iv(tm: TaylorModel2D) -> Any:
+    """Exact global range `[min_{[-1,1]^2} Q, max_{[-1,1]^2} Q]` of the quadratic polynomial
+    `Q(u, v) = c0 + c1*u + c2*v + c11*u^2 + c12*u*v + c22*v^2` over `[-1, 1]^2`!
+    Evaluates all 4 corners, <= 4 exact rational 1D boundary critical points, and <= 1 exact
+    rational interior stationary point `nabla Q = 0` in exact `Fraction` arithmetic (note:
+    when `4*c11*c22 - c12^2 == 0`, any interior line of critical points intersects the
+    boundary `partial([-1, 1]^2)`, so the boundary critical points achieve the exact value!)."""
+    q0, q1, q2, q11, q12, q22 = tm.c0, tm.c1, tm.c2, tm.c11, tm.c12, tm.c22
+    neg1 = Fraction(-1)
+    pos1 = Fraction(1)
+    cands: list[tuple[Fraction, Fraction]] = [
+        (neg1, neg1),
+        (neg1, pos1),
+        (pos1, neg1),
+        (pos1, pos1),
+    ]
+    # 4 boundary edges:
+    if q22 != 0:
+        for u_s in (neg1, pos1):
+            v_star = -(q2 + q12 * u_s) / (2 * q22)
+            if neg1 < v_star < pos1:
+                cands.append((u_s, v_star))
+    if q11 != 0:
+        for v_s in (neg1, pos1):
+            u_star = -(q1 + q12 * v_s) / (2 * q11)
+            if neg1 < u_star < pos1:
+                cands.append((u_star, v_s))
+    # Interior critical point `2*q11*u + q12*v = -q1`, `q12*u + 2*q22*v = -q2`:
+    det_q = 4 * q11 * q22 - q12 * q12
+    if det_q != 0:
+        u_in = (-2 * q22 * q1 + q12 * q2) / det_q
+        v_in = (q12 * q1 - 2 * q11 * q2) / det_q
+        if neg1 < u_in < pos1 and neg1 < v_in < pos1:
+            cands.append((u_in, v_in))
+
+    vals_q = [
+        q0 + q1 * u + q2 * v + q11 * u * u + q12 * u * v + q22 * v * v
+        for u, v in cands
+    ]
+    min_q = min(vals_q)
+    max_q = max(vals_q)
+    return mpmath.iv.mpf([_exact_val_to_iv(min_q).a, _exact_val_to_iv(max_q).b])
+
+
+def enclose_tm2d_iv(tm: TaylorModel2D) -> Any:
+    """Sound outward-rounded `mpmath.iv.mpf` enclosure of `tm` over `[-1, 1]^2`."""
+    return _enclose_quadratic_2d_poly_exact_iv(tm) + tm.rem_iv
+
+
+def _tm2d_const(val_q: Fraction) -> TaylorModel2D:
+    z = Fraction(0)
+    return TaylorModel2D(val_q, z, z, z, z, z, mpmath.iv.mpf(0))
+
+
+def _tm2d_const_iv(val_iv: Any) -> TaylorModel2D:
+    z = mpmath.iv.mpf(0)
+    return _iv_split_mid_and_rem((val_iv, z, z, z, z, z), z)
+
+
+def _tm2d_linear_comb(bias_q: Fraction, terms: tuple[tuple[TaylorModel2D, Fraction], ...]) -> TaylorModel2D:
+    """Outward-rounded linear combination `bias_q + sum_k w_k * tm_k`."""
+    iv0 = _exact_val_to_iv(bias_q)
+    iv1 = mpmath.iv.mpf(0)
+    iv2 = mpmath.iv.mpf(0)
+    iv11 = mpmath.iv.mpf(0)
+    iv12 = mpmath.iv.mpf(0)
+    iv22 = mpmath.iv.mpf(0)
+    rem = mpmath.iv.mpf(0)
+    for tm, wq in terms:
+        w_iv = _exact_val_to_iv(wq)
+        iv0 = iv0 + w_iv * _exact_val_to_iv(tm.c0)
+        iv1 = iv1 + w_iv * _exact_val_to_iv(tm.c1)
+        iv2 = iv2 + w_iv * _exact_val_to_iv(tm.c2)
+        iv11 = iv11 + w_iv * _exact_val_to_iv(tm.c11)
+        iv12 = iv12 + w_iv * _exact_val_to_iv(tm.c12)
+        iv22 = iv22 + w_iv * _exact_val_to_iv(tm.c22)
+        rem = rem + w_iv * tm.rem_iv
+    return _iv_split_mid_and_rem((iv0, iv1, iv2, iv11, iv12, iv22), rem)
+
+
+def _tm2d_mul(ta: TaylorModel2D, tb: TaylorModel2D) -> TaylorModel2D:
+    """Outward-rounded product `ta * tb` accounting for all 36 degree-0..4 cross-terms."""
+    a0, a1, a2 = _exact_val_to_iv(ta.c0), _exact_val_to_iv(ta.c1), _exact_val_to_iv(ta.c2)
+    a11, a12, a22 = _exact_val_to_iv(ta.c11), _exact_val_to_iv(ta.c12), _exact_val_to_iv(ta.c22)
+    b0, b1, b2 = _exact_val_to_iv(tb.c0), _exact_val_to_iv(tb.c1), _exact_val_to_iv(tb.c2)
+    b11, b12, b22 = _exact_val_to_iv(tb.c11), _exact_val_to_iv(tb.c12), _exact_val_to_iv(tb.c22)
+
+    iv0 = a0 * b0
+    iv1 = a0 * b1 + a1 * b0
+    iv2 = a0 * b2 + a2 * b0
+    iv11 = a0 * b11 + a1 * b1 + a11 * b0
+    iv12 = a0 * b12 + a1 * b2 + a2 * b1 + a12 * b0
+    iv22 = a0 * b22 + a2 * b2 + a22 * b0
+
+    sym_iv = mpmath.iv.mpf([-1, 1])
+    sq_iv = mpmath.iv.mpf([0, 1])
+    # All 12 degree-3 products (monomials in [-1, 1]):
+    d3 = (
+        (a1 * b11 + a11 * b1) * sym_iv
+        + (a1 * b12 + a2 * b11 + a11 * b2 + a12 * b1) * sym_iv
+        + (a1 * b22 + a2 * b12 + a12 * b2 + a22 * b1) * sym_iv
+        + (a2 * b22 + a22 * b2) * sym_iv
+    )
+    # All 9 degree-4 products (even powers eps_1^4, eps_1^2*eps_2^2, eps_2^4 lie in [0, 1]!):
+    d4 = (
+        (a11 * b11) * sq_iv
+        + (a11 * b12 + a12 * b11) * sym_iv
+        + (a11 * b22 + a12 * b12 + a22 * b11) * sq_iv
+        + (a12 * b22 + a22 * b12) * sym_iv
+        + (a22 * b22) * sq_iv
+    )
+    pa_iv = _enclose_quadratic_2d_poly_exact_iv(ta)
+    pb_iv = _enclose_quadratic_2d_poly_exact_iv(tb)
+    rem = d3 + d4 + pa_iv * tb.rem_iv + ta.rem_iv * pb_iv + ta.rem_iv * tb.rem_iv
+    return _iv_split_mid_and_rem((iv0, iv1, iv2, iv11, iv12, iv22), rem)
+
+
+def _tm2d_scale_and_add_iv(
+    phi0_iv: Any,
+    phi1_iv: Any,
+    tm_delta: TaylorModel2D,
+    phi2_iv: Any,
+    tm_delta_sq: TaylorModel2D,
+    lagrange3_rem_iv: Any,
+) -> TaylorModel2D:
+    """Compute `phi0 + phi1 * tm_delta + phi2 * tm_delta_sq + lagrange3_rem` in `mpmath.iv`."""
+    d0, d1, d2 = _exact_val_to_iv(tm_delta.c0), _exact_val_to_iv(tm_delta.c1), _exact_val_to_iv(tm_delta.c2)
+    d11, d12, d22 = _exact_val_to_iv(tm_delta.c11), _exact_val_to_iv(tm_delta.c12), _exact_val_to_iv(tm_delta.c22)
+    s0, s1, s2 = _exact_val_to_iv(tm_delta_sq.c0), _exact_val_to_iv(tm_delta_sq.c1), _exact_val_to_iv(tm_delta_sq.c2)
+    s11, s12, s22 = _exact_val_to_iv(tm_delta_sq.c11), _exact_val_to_iv(tm_delta_sq.c12), _exact_val_to_iv(tm_delta_sq.c22)
+
+    iv0 = phi0_iv + phi1_iv * d0 + phi2_iv * s0
+    iv1 = phi1_iv * d1 + phi2_iv * s1
+    iv2 = phi1_iv * d2 + phi2_iv * s2
+    iv11 = phi1_iv * d11 + phi2_iv * s11
+    iv12 = phi1_iv * d12 + phi2_iv * s12
+    iv22 = phi1_iv * d22 + phi2_iv * s22
+    rem = phi1_iv * tm_delta.rem_iv + phi2_iv * tm_delta_sq.rem_iv + lagrange3_rem_iv
+    return _iv_split_mid_and_rem((iv0, iv1, iv2, iv11, iv12, iv22), rem)
+
+
+def _tm2d_recenter(tm: TaylorModel2D) -> tuple[Fraction, TaylorModel2D]:
+    """Extract centered expansion point `z0_q` (folding midpoint of `rem_iv`) and return
+    `(z0_q, tm_delta)` such that `tm == z0_q + tm_delta` and `tm_delta.c0 == 0`."""
+    rm_f = 0.5 * (float(mpmath.mpf(tm.rem_iv.a)) + float(mpmath.mpf(tm.rem_iv.b)))
+    rm_q = Fraction(rm_f) if math.isfinite(rm_f) else Fraction(0)
+    z0_q = tm.c0 + rm_q
+    rem_centered = tm.rem_iv - _exact_val_to_iv(rm_q)
+    tm_delta = TaylorModel2D(Fraction(0), tm.c1, tm.c2, tm.c11, tm.c12, tm.c22, rem_centered)
+    return z0_q, tm_delta
+
+
+def _tm2d_unary(tm: TaylorModel2D, op_name: str) -> TaylorModel2D:
+    """Outward-rounded 2nd-order Taylor propagation through `TANH`, `SIN`, `COS`, `EXP`, `RECIP`."""
+    one = mpmath.iv.mpf(1)
+    two = mpmath.iv.mpf(2)
+    three = mpmath.iv.mpf(3)
+    six = mpmath.iv.mpf(6)
+    nine = mpmath.iv.mpf(9)
+    half = one / two
+
+    z0_q, tm_delta = _tm2d_recenter(tm)
+    z0_iv = _exact_val_to_iv(z0_q)
+    delta_iv = enclose_tm2d_iv(tm_delta)
+    z_range_iv = z0_iv + delta_iv
+    tm_delta_sq = _tm2d_mul(tm_delta, tm_delta)
+    delta_cubed_iv = delta_iv * delta_iv * delta_iv
+
+    if op_name == "TANH":
+        t0 = _iv_tanh(z0_iv)
+        s0_raw = one - t0 * t0
+        s0 = mpmath.iv.mpf([max(mpmath.mpf(0), mpmath.mpf(s0_raw.a)), min(mpmath.mpf(1), mpmath.mpf(s0_raw.b))])
+        phi0 = t0
+        phi1 = s0
+        phi2 = -t0 * s0
+        # Single-occurrence exact enclosure of `tanh'''(z)/6 = -(1/9)*(3*tanh^2(z) - 2)^2 + 1/9`:
+        t_box = _iv_tanh(z_range_iv)
+        u_sq = t_box * t_box
+        d3_over_6 = (one - (three * u_sq - two) ** 2) / nine
+        tm_taylor = _tm2d_scale_and_add_iv(phi0, phi1, tm_delta, phi2, tm_delta_sq, d3_over_6 * delta_cubed_iv)
+
+        # Also form outward chord enclosure `alpha * z + dev_iv` (preserving quadratic terms of `z`!)
+        # so saturated wide boxes never suffer cubic blowup while refined/curved boxes get O(h^3):
+        a_mpf = mpmath.mpf(z_range_iv.a)
+        b_mpf = mpmath.mpf(z_range_iv.b)
+        if b_mpf - a_mpf > mpmath.mpf("1e-24"):
+            ia_iv = mpmath.iv.mpf([a_mpf, a_mpf])
+            ib_iv = mpmath.iv.mpf([b_mpf, b_mpf])
+            ta_iv = _iv_tanh(ia_iv)
+            tb_iv = _iv_tanh(ib_iv)
+            slope_iv = (tb_iv - ta_iv) / (ib_iv - ia_iv)
+            alpha_mid = min(max((mpmath.mpf(slope_iv.a) + mpmath.mpf(slope_iv.b)) / 2, mpmath.mpf(0)), mpmath.mpf(1))
+            alpha_iv = mpmath.iv.mpf([alpha_mid, alpha_mid])
+            ga_iv = ta_iv - alpha_iv * ia_iv
+            gb_iv = tb_iv - alpha_iv * ib_iv
+            g_lo = min(mpmath.mpf(ga_iv.a), mpmath.mpf(gb_iv.a))
+            g_hi = max(mpmath.mpf(ga_iv.b), mpmath.mpf(gb_iv.b))
+            if mpmath.mpf(0) < alpha_mid < mpmath.mpf(1):
+                u_iv = mpmath.iv.sqrt(one - alpha_iv)
+                z_crit = half * mpmath.iv.log((one + u_iv) / (one - u_iv))
+                for zc in (z_crit, -z_crit):
+                    if mpmath.mpf(zc.b) >= a_mpf and mpmath.mpf(zc.a) <= b_mpf:
+                        zc_cl = mpmath.iv.mpf([max(a_mpf, mpmath.mpf(zc.a)), min(b_mpf, mpmath.mpf(zc.b))])
+                        gc = _iv_tanh(zc_cl) - alpha_iv * zc_cl
+                        g_lo = min(g_lo, mpmath.mpf(gc.a))
+                        g_hi = max(g_hi, mpmath.mpf(gc.b))
+            elif alpha_mid == mpmath.mpf(1) and a_mpf <= 0 <= b_mpf:
+                g_lo = min(g_lo, mpmath.mpf(0))
+                g_hi = max(g_hi, mpmath.mpf(0))
+            dev_iv = mpmath.iv.mpf([g_lo, g_hi])
+            tm_chord = _iv_split_mid_and_rem(
+                (
+                    alpha_iv * _exact_val_to_iv(tm.c0),
+                    alpha_iv * _exact_val_to_iv(tm.c1),
+                    alpha_iv * _exact_val_to_iv(tm.c2),
+                    alpha_iv * _exact_val_to_iv(tm.c11),
+                    alpha_iv * _exact_val_to_iv(tm.c12),
+                    alpha_iv * _exact_val_to_iv(tm.c22),
+                ),
+                alpha_iv * tm.rem_iv + dev_iv,
+            )
+            w_tay = mpmath.mpf(tm_taylor.rem_iv.b) - mpmath.mpf(tm_taylor.rem_iv.a)
+            w_chd = mpmath.mpf(tm_chord.rem_iv.b) - mpmath.mpf(tm_chord.rem_iv.a)
+            if w_chd < w_tay:
+                return tm_chord
+        return tm_taylor
+
+    if op_name == "SIN":
+        s0 = mpmath.iv.sin(z0_iv)
+        c0 = mpmath.iv.cos(z0_iv)
+        d3_over_6 = -mpmath.iv.cos(z_range_iv) / six
+        return _tm2d_scale_and_add_iv(s0, c0, tm_delta, -half * s0, tm_delta_sq, d3_over_6 * delta_cubed_iv)
+
+    if op_name == "COS":
+        s0 = mpmath.iv.sin(z0_iv)
+        c0 = mpmath.iv.cos(z0_iv)
+        d3_over_6 = mpmath.iv.sin(z_range_iv) / six
+        return _tm2d_scale_and_add_iv(c0, -s0, tm_delta, -half * c0, tm_delta_sq, d3_over_6 * delta_cubed_iv)
+
+    if op_name == "EXP":
+        e0 = mpmath.iv.exp(z0_iv)
+        d3_over_6 = mpmath.iv.exp(z_range_iv) / six
+        return _tm2d_scale_and_add_iv(e0, e0, tm_delta, half * e0, tm_delta_sq, d3_over_6 * delta_cubed_iv)
+
+    if op_name == "RECIP":
+        if 0 in z_range_iv:
+            raise ValueError("TaylorModel2D RECIP divisor straddles 0")
+        inv0 = one / z0_iv
+        inv2 = inv0 * inv0
+        inv3 = inv2 * inv0
+        d3_over_6 = -(one / (z_range_iv ** 4))
+        return _tm2d_scale_and_add_iv(inv0, -inv2, tm_delta, inv3, tm_delta_sq, d3_over_6 * delta_cubed_iv)
+
+    raise ValueError(f"Unsupported TaylorModel2D unary op {op_name!r}")
+
+
+class _SharedExactDAG2D:
+    """Stage 1 exact rational hash-consing DAG builder unifying `MultilayerTanhMLP`
+    and `MathIRProgram` (`d_in == 2`), performing automatic Common-Subexpression
+    Elimination (CSE), odd-parity `tanh(-z) = -tanh(z)` canonicalization, and exact
+    rational cancellation of identical subgraphs across `f_A - f_B`."""
+
+    def __init__(self) -> None:
+        self.nodes: list[tuple[Any, ...]] = []
+        self._memo: dict[tuple[Any, ...], int] = {}
+        self.in0 = self._intern(("INPUT", 0))
+        self.in1 = self._intern(("INPUT", 1))
+
+    def _intern(self, spec: tuple[Any, ...]) -> int:
+        if spec in self._memo:
+            return self._memo[spec]
+        nid = len(self.nodes)
+        self.nodes.append(spec)
+        self._memo[spec] = nid
+        return nid
+
+    def build_linear(self, bias_q: Fraction, weighted_terms: list[tuple[int, Fraction]]) -> int:
+        """Flatten nested `LINEAR` nodes so affine combinations canonicalize completely over Q."""
+        acc_b = Fraction(bias_q)
+        acc_w: dict[int, Fraction] = {}
+        for nid, wq in weighted_terms:
+            if wq == 0:
+                continue
+            spec = self.nodes[nid]
+            if spec[0] == "LINEAR":
+                sub_b: Fraction = spec[1]
+                sub_terms: tuple[tuple[int, Fraction], ...] = spec[2]
+                acc_b += wq * sub_b
+                for cid, cw in sub_terms:
+                    acc_w[cid] = acc_w.get(cid, Fraction(0)) + wq * cw
+            else:
+                acc_w[nid] = acc_w.get(nid, Fraction(0)) + wq
+        clean = tuple(sorted((cid, cw) for cid, cw in acc_w.items() if cw != 0))
+        return self._intern(("LINEAR", acc_b, clean))
+
+    def build_tanh_signed(self, arg_nid: int) -> tuple[int, Fraction]:
+        """Return `(node_id, sign_q)` applying `tanh(0) = 0` and `tanh(-z) = -tanh(z)`."""
+        spec = self.nodes[arg_nid]
+        if spec[0] == "LINEAR":
+            b_q: Fraction = spec[1]
+            terms: tuple[tuple[int, Fraction], ...] = spec[2]
+            if not terms and b_q == 0:
+                return self.build_linear(Fraction(0), []), Fraction(0)
+            # Canonicalize sign by first non-zero coefficient (or bias if constant):
+            first_val = terms[0][1] if terms else b_q
+            if first_val < 0:
+                neg_terms = tuple((cid, -cw) for cid, cw in terms)
+                pos_lin = self._intern(("LINEAR", -b_q, neg_terms))
+                return self._intern(("TANH", pos_lin)), Fraction(-1)
+        return self._intern(("TANH", arg_nid)), Fraction(1)
+
+    def lower_mlp(self, net: MultilayerTanhMLP) -> int:
+        assert net.input_dim == 2
+        cur_units: list[tuple[int, Fraction]] = [(self.in0, Fraction(1)), (self.in1, Fraction(1))]
+        k_hid = net.num_hidden_layers
+        for ell in range(k_hid):
+            w = net.weights[ell]
+            b = net.biases[ell]
+            nxt_units: list[tuple[int, Fraction]] = []
+            for r in range(w.shape[0]):
+                terms = [
+                    (cur_units[c][0], Fraction(float(w[r, c])) * cur_units[c][1])
+                    for c in range(w.shape[1])
+                ]
+                lin_id = self.build_linear(Fraction(float(b[r])), terms)
+                t_id, s_q = self.build_tanh_signed(lin_id)
+                nxt_units.append((t_id, s_q))
+            cur_units = nxt_units
+        w_out = net.weights[k_hid]
+        b_out = net.biases[k_hid]
+        out_terms = [
+            (cur_units[c][0], Fraction(float(w_out[0, c])) * cur_units[c][1])
+            for c in range(w_out.shape[1])
+        ]
+        return self.build_linear(Fraction(float(b_out[0])), out_terms)
+
+    def lower_math_ir(self, prog: Any) -> int:
+        from llmopt.weightspace.math_ir import (
+            OP_ADD,
+            OP_CONST_E,
+            OP_CONST_F64,
+            OP_CONST_PI,
+            OP_CONST_RAT,
+            OP_COS,
+            OP_DIV,
+            OP_EXP,
+            OP_INPUT,
+            OP_MUL,
+            OP_NEG,
+            OP_POW_INT,
+            OP_SIN,
+            OP_SUB,
+            OP_TANH,
+        )
+
+        assert prog.input_dim == 2 and prog.output_dim == 1
+        reg_ids: list[int] = []
+        for ins in prog.instrs:
+            op = ins.op
+            if op == OP_INPUT:
+                reg_ids.append(self.in0 if ins.a == 0 else self.in1)
+            elif op == OP_CONST_RAT:
+                reg_ids.append(self.build_linear(ins.rat_val, []))
+            elif op == OP_CONST_F64:
+                reg_ids.append(self.build_linear(Fraction(float(ins.f64_val)), []))
+            elif op == OP_CONST_PI:
+                reg_ids.append(self._intern(("CONST_SPEC", "PI")))
+            elif op == OP_CONST_E:
+                reg_ids.append(self._intern(("CONST_SPEC", "E")))
+            elif op == OP_ADD:
+                reg_ids.append(self.build_linear(Fraction(0), [(reg_ids[ins.a], Fraction(1)), (reg_ids[ins.b], Fraction(1))]))
+            elif op == OP_SUB:
+                reg_ids.append(self.build_linear(Fraction(0), [(reg_ids[ins.a], Fraction(1)), (reg_ids[ins.b], Fraction(-1))]))
+            elif op == OP_NEG:
+                reg_ids.append(self.build_linear(Fraction(0), [(reg_ids[ins.a], Fraction(-1))]))
+            elif op == OP_MUL:
+                a_id, b_id = sorted((reg_ids[ins.a], reg_ids[ins.b]))
+                reg_ids.append(self._intern(("MUL", a_id, b_id)))
+            elif op == OP_DIV:
+                reg_b = self._intern(("RECIP", reg_ids[ins.b]))
+                a_id, b_id = sorted((reg_ids[ins.a], reg_b))
+                reg_ids.append(self._intern(("MUL", a_id, b_id)))
+            elif op == OP_POW_INT:
+                reg_ids.append(self._intern(("POW_INT", reg_ids[ins.a], int(ins.param))))
+            elif op == OP_TANH:
+                t_id, s_q = self.build_tanh_signed(reg_ids[ins.a])
+                reg_ids.append(t_id if s_q == 1 else self.build_linear(Fraction(0), [(t_id, s_q)]))
+            elif op == OP_SIN:
+                reg_ids.append(self._intern(("SIN", reg_ids[ins.a])))
+            elif op == OP_COS:
+                reg_ids.append(self._intern(("COS", reg_ids[ins.a])))
+            elif op == OP_EXP:
+                reg_ids.append(self._intern(("EXP", reg_ids[ins.a])))
+            else:
+                raise ValueError(f"Unsupported MathIR opcode {op} in TaylorModel2D certifier")
+        return reg_ids[prog.output_regs[0]]
+
+    def reachable_subgraph(self, root_id: int) -> list[int]:
+        """Topological list of reachable node IDs strictly required to evaluate `root_id`."""
+        vis: set[int] = set()
+        order: list[int] = []
+
+        def _dfs(nid: int) -> None:
+            if nid in vis:
+                return
+            vis.add(nid)
+            spec = self.nodes[nid]
+            kind = spec[0]
+            if kind == "LINEAR":
+                for cid, _ in spec[2]:
+                    _dfs(cid)
+            elif kind in ("TANH", "SIN", "COS", "EXP", "RECIP", "POW_INT"):
+                _dfs(spec[1])
+            elif kind == "MUL":
+                _dfs(spec[1])
+                _dfs(spec[2])
+            order.append(nid)
+
+        _dfs(root_id)
+        return order
+
+
+def _eval_fn_2d_np(fn_obj: Any, pts: np.ndarray) -> np.ndarray:
+    if isinstance(fn_obj, MultilayerTanhMLP):
+        return fn_obj.eval_np(pts)
+    from llmopt.weightspace.math_ir import eval_contract_5_fixed_float
+
+    res = eval_contract_5_fixed_float(fn_obj, pts)
+    assert res["status"] == "OK" and res["values"] is not None
+    return np.asarray(res["values"], dtype=np.float64).reshape(-1)
+
+
+def _lipschitz_2d_mlp_upper(net: MultilayerTanhMLP) -> float:
+    """Closed-form global L1-to-scalar Lipschitz upper bound `||W_{K+1}||_1 * prod ||W_l||_{inf/1}`
+    such that `|f(x) - f(x_0)| <= L_1 * (|x_1 - x_{0,1}| + |x_2 - x_{0,2}|)` (`sup |tanh'| = 1`)."""
+    # Propagate per-neuron sensitivity vector `(s_x1, s_x2)` through `|W_l|`:
+    sens = np.eye(2, dtype=np.float64)  # [2, 2]
+    for ell in range(net.num_hidden_layers):
+        sens = np.abs(net.weights[ell]) @ sens
+    s_out = np.abs(net.weights[net.num_hidden_layers]) @ sens  # [1, 2]
+    return float(np.max(s_out))
+
+
+def certify_2d_sup_diff_taylor_dag(
+    fn_a: Any,
+    fn_b: Any,
+    domain_half_width: float = 2.0,
+    initial_grid_per_axis: int = 4,
+    max_boxes: int = 128,
+    *,
+    dps: int = 35,
+    eval_grid_per_axis: int = 129,
+) -> dict[str, Any]:
+    """Two-stage 2D supremum-difference certifier (`§12 MULTILAYER-CERT-TAYLOR-0`):
+      - **Stage 1 (Exact Hash-Consed Shared-Subexpression DAG Cancellation)**:
+        Interns `fn_a` and `fn_b` (`MultilayerTanhMLP` or `MathIRProgram`) into a single
+        exact rational DAG with `tanh(-z) = -tanh(z)` parity canonicalization. Collapses
+        `f_A == f_B` (including arbitrary hyperoctahedral permutation/sign-flip gauge twins!)
+        to exact `0.0` in `0` box evaluations, and eliminates shared intermediate subgraphs.
+      - **Stage 2 (Outward-Rounded `mpmath.iv` 2nd-Order Quadratic Taylor Models)**:
+        Propagates `(c_0, c_1, c_2, c_11, c_12, c_22) + R_iv` across the surviving difference
+        DAG with exact rational boundary+interior quadratic extremum enclosure over `[-1, 1]^2`
+        and adaptive priority-queue box subdivision.
+    Also computes side-by-side diagnostic baselines (`lipschitz_coarse_bound`, `naive_interval_upper`,
+    `zonotope_1st_no_dag_upper`, and `zonotope_1st_exact_dag_upper`) on the exact same boxes!
+    """
+    l_q = Fraction(float(domain_half_width))
+    m0 = int(initial_grid_per_axis)
+    assert m0 >= 1 and max_boxes >= m0 * m0
+
+    dag = _SharedExactDAG2D()
+    id_a = dag.lower_mlp(fn_a) if isinstance(fn_a, MultilayerTanhMLP) else dag.lower_math_ir(fn_a)
+    id_b = dag.lower_mlp(fn_b) if isinstance(fn_b, MultilayerTanhMLP) else dag.lower_math_ir(fn_b)
+    total_nodes_before_cancel = len(dag.nodes)
+    diff_root = dag.build_linear(Fraction(0), [(id_a, Fraction(1)), (id_b, Fraction(-1))])
+    root_spec = dag.nodes[diff_root]
+    exact_zero = root_spec[0] == "LINEAR" and root_spec[1] == 0 and len(root_spec[2]) == 0
+
+    if exact_zero:
+        return {
+            "rigorous_iv": True,
+            "exact_dag_collapsed_to_zero": True,
+            "total_dag_nodes_interned": total_nodes_before_cancel,
+            "surviving_diff_dag_nodes": 0,
+            "initial_boxes": 0,
+            "final_boxes": 0,
+            "observed_grid_sup_lower": 0.0,
+            "certified_lower_bound": 0.0,
+            "coarse_lipschitz_upper": 0.0,
+            "coarse_naive_interval_upper": 0.0,
+            "coarse_zonotope_1st_no_dag_upper": 0.0,
+            "coarse_zonotope_1st_exact_dag_upper": 0.0,
+            "coarse_taylor_2nd_exact_dag_upper": 0.0,
+            "final_naive_interval_upper": 0.0,
+            "final_zonotope_1st_no_dag_upper": 0.0,
+            "final_zonotope_1st_exact_dag_upper": 0.0,
+            "final_taylor_2nd_exact_dag_upper": 0.0,
+            "adaptive_certified_upper": 0.0,
+            "adaptive_looseness_ratio": 0.0,
+            "refinement_history": [{"n_boxes": 0, "taylor_2nd_exact_dag_upper": 0.0}],
+        }
+
+    topo_ids = dag.reachable_subgraph(diff_root)
+    has_both_mlps = isinstance(fn_a, MultilayerTanhMLP) and isinstance(fn_b, MultilayerTanhMLP)
+    wa_iv, ba_iv = _net_to_iv_params(fn_a) if isinstance(fn_a, MultilayerTanhMLP) else ([], [])
+    wb_iv, bb_iv = _net_to_iv_params(fn_b) if isinstance(fn_b, MultilayerTanhMLP) else ([], [])
+    lip_const = (
+        (_lipschitz_2d_mlp_upper(fn_a) + _lipschitz_2d_mlp_upper(fn_b))
+        if has_both_mlps
+        else float("inf")
+    )
+
+    old_dps = mpmath.mp.dps
+    mpmath.mp.dps = int(dps)
+    try:
+        zero_iv = mpmath.iv.mpf(0)
+        one_iv = mpmath.iv.mpf(1)
+
+        def _eval_dag_on_box(
+            b0: tuple[Fraction, Fraction],
+            b1: tuple[Fraction, Fraction],
+        ) -> tuple[float, float, float, float, float, int, float]:
+            m0_q = (b0[0] + b0[1]) / 2
+            r0_q = (b0[1] - b0[0]) / 2
+            m1_q = (b1[0] + b1[1]) / 2
+            r1_q = (b1[1] - b1[0]) / 2
+
+            # --- 1. Stage 1 + Stage 2: Exact-DAG 2nd-Order Quadratic Taylor Model ---
+            tm_env: dict[int, TaylorModel2D] = {}
+            # Also evaluate exact-DAG point value at center `(m0_q, m1_q)` + exact-DAG 1st-order zonotope
+            # + naive interval along the SAME exact DAG:
+            pt_env: dict[int, Any] = {}
+            iv_env: dict[int, Any] = {}
+            z1_env: dict[int, tuple[Any, Any, Any, Any]] = {}  # (c, g0, g1, r)
+
+            x0_pt = _exact_val_to_iv(m0_q)
+            x1_pt = _exact_val_to_iv(m1_q)
+            x0_box = mpmath.iv.mpf([_exact_val_to_iv(b0[0]).a, _exact_val_to_iv(b0[1]).b])
+            x1_box = mpmath.iv.mpf([_exact_val_to_iv(b1[0]).a, _exact_val_to_iv(b1[1]).b])
+            r0_iv = _exact_val_to_iv(r0_q)
+            r1_iv = _exact_val_to_iv(r1_q)
+
+            for nid in topo_ids:
+                spec = dag.nodes[nid]
+                kind = spec[0]
+                if kind == "INPUT":
+                    if spec[1] == 0:
+                        tm_env[nid] = TaylorModel2D(m0_q, r0_q, Fraction(0), Fraction(0), Fraction(0), Fraction(0), zero_iv)
+                        pt_env[nid] = x0_pt
+                        iv_env[nid] = x0_box
+                        z1_env[nid] = (x0_pt, r0_iv, zero_iv, zero_iv)
+                    else:
+                        tm_env[nid] = TaylorModel2D(m1_q, Fraction(0), r1_q, Fraction(0), Fraction(0), Fraction(0), zero_iv)
+                        pt_env[nid] = x1_pt
+                        iv_env[nid] = x1_box
+                        z1_env[nid] = (x1_pt, zero_iv, r1_iv, zero_iv)
+                elif kind == "CONST_SPEC":
+                    c_iv = mpmath.iv.pi if spec[1] == "PI" else mpmath.iv.e
+                    tm_env[nid] = _tm2d_const_iv(c_iv)
+                    pt_env[nid] = c_iv
+                    iv_env[nid] = c_iv
+                    mid_f = 0.5 * (float(mpmath.mpf(c_iv.a)) + float(mpmath.mpf(c_iv.b)))
+                    cm_iv = _exact_val_to_iv(Fraction(mid_f))
+                    z1_env[nid] = (cm_iv, zero_iv, zero_iv, mpmath.iv.mpf([0, abs(c_iv - cm_iv).b]))
+                elif kind == "LINEAR":
+                    bq: Fraction = spec[1]
+                    terms: tuple[tuple[int, Fraction], ...] = spec[2]
+                    tm_env[nid] = _tm2d_linear_comb(bq, tuple((tm_env[cid], cw) for cid, cw in terms))
+                    b_iv = _exact_val_to_iv(bq)
+                    acc_pt = b_iv
+                    acc_iv = b_iv
+                    acc_zc = b_iv
+                    acc_zg0 = zero_iv
+                    acc_zg1 = zero_iv
+                    acc_zr = zero_iv
+                    for cid, cw in terms:
+                        w_iv = _exact_val_to_iv(cw)
+                        acc_pt = acc_pt + w_iv * pt_env[cid]
+                        acc_iv = acc_iv + w_iv * iv_env[cid]
+                        zc, zg0, zg1, zr = z1_env[cid]
+                        acc_zc = acc_zc + w_iv * zc
+                        acc_zg0 = acc_zg0 + w_iv * zg0
+                        acc_zg1 = acc_zg1 + w_iv * zg1
+                        acc_zr = acc_zr + abs(w_iv) * zr
+                    pt_env[nid] = acc_pt
+                    iv_env[nid] = acc_iv
+                    z1_env[nid] = (acc_zc, acc_zg0, acc_zg1, mpmath.iv.mpf([0, acc_zr.b]))
+                elif kind in ("TANH", "SIN", "COS", "EXP", "RECIP"):
+                    cid = spec[1]
+                    tm_env[nid] = _tm2d_unary(tm_env[cid], kind)
+                    if kind == "TANH":
+                        pt_env[nid] = _iv_tanh(pt_env[cid])
+                        iv_env[nid] = _iv_tanh(iv_env[cid])
+                        zc, zg0, zg1, zr = z1_env[cid]
+                        oc, og, or_l = _affine_tanh_iv([zc], [[zg0, zg1]], [zr])
+                        z1_env[nid] = (oc[0], og[0][0], og[0][1], or_l[0])
+                    else:
+                        if kind == "SIN":
+                            pt_env[nid] = mpmath.iv.sin(pt_env[cid])
+                            iv_env[nid] = mpmath.iv.sin(iv_env[cid])
+                        elif kind == "COS":
+                            pt_env[nid] = mpmath.iv.cos(pt_env[cid])
+                            iv_env[nid] = mpmath.iv.cos(iv_env[cid])
+                        elif kind == "EXP":
+                            pt_env[nid] = mpmath.iv.exp(pt_env[cid])
+                            iv_env[nid] = mpmath.iv.exp(iv_env[cid])
+                        else:
+                            pt_env[nid] = one_iv / pt_env[cid]
+                            iv_env[nid] = one_iv / iv_env[cid]
+                        # Enclosure fallback for 1st-order zonotope comparator on non-tanh MathIR primitives:
+                        encl = iv_env[nid]
+                        mid_f = 0.5 * (float(mpmath.mpf(encl.a)) + float(mpmath.mpf(encl.b)))
+                        cm = _exact_val_to_iv(Fraction(mid_f))
+                        z1_env[nid] = (cm, zero_iv, zero_iv, mpmath.iv.mpf([0, abs(encl - cm).b]))
+                elif kind == "MUL":
+                    ca, cb = spec[1], spec[2]
+                    tm_env[nid] = _tm2d_mul(tm_env[ca], tm_env[cb])
+                    pt_env[nid] = pt_env[ca] * pt_env[cb]
+                    iv_env[nid] = iv_env[ca] * iv_env[cb]
+                    # Bilinear 1st-order zonotope step `(ca0 + ga.eps)(cb0 + gb.eps)`:
+                    ac, ag0, ag1, ar = z1_env[ca]
+                    bc, bg0, bg1, br = z1_env[cb]
+                    ra_span = abs(ag0) + abs(ag1) + ar
+                    rb_span = abs(bg0) + abs(bg1) + br
+                    cross_rem = (abs(ag0) + abs(ag1)) * (abs(bg0) + abs(bg1)) + abs(ac) * br + abs(bc) * ar + ra_span * br + ar * rb_span
+                    z1_env[nid] = (ac * bc, ac * bg0 + ag0 * bc, ac * bg1 + ag1 * bc, mpmath.iv.mpf([0, cross_rem.b]))
+                elif kind == "POW_INT":
+                    ca, k_exp = spec[1], int(spec[2])
+                    pt_env[nid] = pt_env[ca] ** k_exp
+                    iv_env[nid] = iv_env[ca] ** k_exp
+                    if k_exp == 0:
+                        tm_env[nid] = _tm2d_const(Fraction(1))
+                    else:
+                        base_tm = tm_env[ca] if k_exp > 0 else _tm2d_unary(tm_env[ca], "RECIP")
+                        e_rem = abs(k_exp)
+                        acc_tm = _tm2d_const(Fraction(1))
+                        cur_tm = base_tm
+                        while e_rem > 0:
+                            if e_rem & 1:
+                                acc_tm = _tm2d_mul(acc_tm, cur_tm)
+                            e_rem >>= 1
+                            if e_rem > 0:
+                                cur_tm = _tm2d_mul(cur_tm, cur_tm)
+                        tm_env[nid] = acc_tm
+                    encl = iv_env[nid]
+                    mid_f = 0.5 * (float(mpmath.mpf(encl.a)) + float(mpmath.mpf(encl.b)))
+                    cm = _exact_val_to_iv(Fraction(mid_f))
+                    z1_env[nid] = (cm, zero_iv, zero_iv, mpmath.iv.mpf([0, abs(encl - cm).b]))
+
+            tm_out = tm_env[diff_root]
+            encl_tm = enclose_tm2d_iv(tm_out)
+            ub_taylor2 = _iv_upper_f64(abs(encl_tm))
+            lb_mid = max(0.0, _iv_lower_f64(abs(pt_env[diff_root])))
+            ub_naive = _iv_upper_f64(abs(iv_env[diff_root]))
+
+            zc_o, zg0_o, zg1_o, zr_o = z1_env[diff_root]
+            ub_zono_dag = _iv_upper_f64(abs(zc_o) + abs(zg0_o) + abs(zg1_o) + zr_o)
+
+            if has_both_mlps:
+                ya_c, ya_g, ya_r = _eval_net_affine_iv_preconv(wa_iv, ba_iv, [b0, b1])
+                yb_c, yb_g, yb_r = _eval_net_affine_iv_preconv(wb_iv, bb_iv, [b0, b1])
+                ub_zono_nodag = _iv_upper_f64(
+                    abs(ya_c - yb_c) + abs(ya_g[0] - yb_g[0]) + abs(ya_g[1] - yb_g[1]) + ya_r + yb_r
+                )
+                ub_lip = _iv_upper_f64(abs(pt_env[diff_root])) + lip_const * float(r0_q + r1_q)
+            else:
+                ub_zono_nodag = ub_zono_dag
+                ub_lip = ub_naive
+
+            # Sensitivity along axis 0 vs axis 1 (linear + quadratic variation on box):
+            s0 = float(abs(tm_out.c1) + abs(tm_out.c11) + Fraction(1, 2) * abs(tm_out.c12)) + 1e-18 * float(r0_q)
+            s1 = float(abs(tm_out.c2) + abs(tm_out.c22) + Fraction(1, 2) * abs(tm_out.c12)) + 1e-18 * float(r1_q)
+            split_ax = 0 if s0 >= s1 else 1
+            return ub_taylor2, ub_zono_dag, ub_zono_nodag, ub_naive, ub_lip, split_ax, lb_mid
+
+        pq: list[tuple[float, int, float, float, float, float, int, tuple[Fraction, Fraction], tuple[Fraction, Fraction]]] = []
+        uid = 0
+        best_cert_lower = 0.0
+        for i in range(m0):
+            a0 = -l_q + (2 * l_q * Fraction(i, m0))
+            b0 = -l_q + (2 * l_q * Fraction(i + 1, m0))
+            for j in range(m0):
+                a1 = -l_q + (2 * l_q * Fraction(j, m0))
+                b1 = -l_q + (2 * l_q * Fraction(j + 1, m0))
+                ub_t2, ub_zd, ub_zn, ub_nv, ub_lp, ax_s, lb_m = _eval_dag_on_box((a0, b0), (a1, b1))
+                best_cert_lower = max(best_cert_lower, lb_m)
+                heapq.heappush(pq, (-ub_t2, uid, ub_zd, ub_zn, ub_nv, ub_lp, ax_s, (a0, b0), (a1, b1)))
+                uid += 1
+
+        coarse_taylor2 = -pq[0][0]
+        coarse_zono_dag = max(it[2] for it in pq)
+        coarse_zono_nodag = max(it[3] for it in pq)
+        coarse_naive = max(it[4] for it in pq)
+        coarse_lip = max(it[5] for it in pq)
+
+        history: list[dict[str, float | int]] = [
+            {
+                "n_boxes": len(pq),
+                "taylor_2nd_exact_dag_upper": coarse_taylor2,
+                "zonotope_1st_exact_dag_upper": coarse_zono_dag,
+                "zonotope_1st_no_dag_upper": coarse_zono_nodag,
+                "naive_interval_upper": coarse_naive,
+                "lipschitz_upper": coarse_lip,
+            }
+        ]
+
+        while len(pq) + 1 <= max_boxes:
+            neg_ub, _, ub_zd0, ub_zn0, ub_nv0, ub_lp0, split_ax, bx0, bx1 = heapq.heappop(pq)
+            cur_ub = -neg_ub
+            if cur_ub <= best_cert_lower * (1.0 + 1e-6) or cur_ub <= 1e-15:
+                heapq.heappush(pq, (neg_ub, uid, ub_zd0, ub_zn0, ub_nv0, ub_lp0, split_ax, bx0, bx1))
+                break
+            if split_ax == 0:
+                mid = (bx0[0] + bx0[1]) / 2
+                children = [((bx0[0], mid), bx1), ((mid, bx0[1]), bx1)]
+            else:
+                mid = (bx1[0] + bx1[1]) / 2
+                children = [(bx0, (bx1[0], mid)), (bx0, (mid, bx1[1]))]
+            for c0, c1 in children:
+                ub_t2, ub_zd, ub_zn, ub_nv, ub_lp, ax_s, lb_m = _eval_dag_on_box(c0, c1)
+                best_cert_lower = max(best_cert_lower, lb_m)
+                heapq.heappush(pq, (-ub_t2, uid, ub_zd, ub_zn, ub_nv, ub_lp, ax_s, c0, c1))
+                uid += 1
+            if len(pq) in (32, 64, 96, 128, 256, max_boxes):
+                history.append(
+                    {
+                        "n_boxes": len(pq),
+                        "taylor_2nd_exact_dag_upper": -pq[0][0],
+                        "zonotope_1st_exact_dag_upper": max(it[2] for it in pq),
+                        "zonotope_1st_no_dag_upper": max(it[3] for it in pq),
+                        "naive_interval_upper": max(it[4] for it in pq),
+                        "lipschitz_upper": max(it[5] for it in pq),
+                    }
+                )
+
+        # Dense 2D grid argmax + outward-lower-rounded certified lower bound at `(x0*, x1*)`:
+        l_f = float(domain_half_width)
+        g1d = np.linspace(-l_f, l_f, int(eval_grid_per_axis))
+        gx, gy = np.meshgrid(g1d, g1d, indexing="ij")
+        pts = np.stack([gx.reshape(-1), gy.reshape(-1)], axis=-1)
+        diffs = np.abs(_eval_fn_2d_np(fn_a, pts) - _eval_fn_2d_np(fn_b, pts))
+        best_i = int(np.argmax(diffs))
+        obs_grid_sup = float(diffs[best_i])
+        x0_star = min(max(Fraction(float(pts[best_i, 0])), -l_q), l_q)
+        x1_star = min(max(Fraction(float(pts[best_i, 1])), -l_q), l_q)
+        _, _, _, _, _, _, lb_star = _eval_dag_on_box((x0_star, x0_star), (x1_star, x1_star))
+        best_cert_lower = max(best_cert_lower, lb_star)
+
+        final_taylor2 = -pq[0][0]
+        final_zono_dag = max(it[2] for it in pq)
+        final_zono_nodag = max(it[3] for it in pq)
+        final_naive = max(it[4] for it in pq)
+        final_lip = max(it[5] for it in pq)
+    finally:
+        mpmath.mp.dps = old_dps
+
+    return {
+        "rigorous_iv": True,
+        "exact_dag_collapsed_to_zero": False,
+        "total_dag_nodes_interned": total_nodes_before_cancel,
+        "surviving_diff_dag_nodes": len(topo_ids),
+        "initial_boxes": m0 * m0,
+        "final_boxes": len(pq),
+        "observed_grid_sup_lower": obs_grid_sup,
+        "certified_lower_bound": best_cert_lower,
+        "coarse_lipschitz_upper": coarse_lip,
+        "coarse_naive_interval_upper": coarse_naive,
+        "coarse_zonotope_1st_no_dag_upper": coarse_zono_nodag,
+        "coarse_zonotope_1st_exact_dag_upper": coarse_zono_dag,
+        "coarse_taylor_2nd_exact_dag_upper": coarse_taylor2,
+        "final_lipschitz_upper": final_lip,
+        "final_naive_interval_upper": final_naive,
+        "final_zonotope_1st_no_dag_upper": final_zono_nodag,
+        "final_zonotope_1st_exact_dag_upper": final_zono_dag,
+        "final_taylor_2nd_exact_dag_upper": final_taylor2,
+        "adaptive_certified_upper": min(final_taylor2, final_zono_dag),
+        "taylor_2nd_looseness_ratio": final_taylor2 / max(best_cert_lower, 1e-15),
+        "zonotope_1st_no_dag_looseness_ratio": final_zono_nodag / max(best_cert_lower, 1e-15),
+        "zonotope_1st_exact_dag_looseness_ratio": final_zono_dag / max(best_cert_lower, 1e-15),
+        "adaptive_looseness_ratio": min(final_taylor2, final_zono_dag) / max(best_cert_lower, 1e-15),
+        "refinement_history": history,
+    }
