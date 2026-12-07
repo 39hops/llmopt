@@ -1,0 +1,565 @@
+{
+  "study": "COMPLEX-REPRESENTATION-0-DECODE-GATE-AND-FOUR-CONTRACTS",
+  "date": "2026-12-07",
+  "wall_seconds": 67.59828233346343,
+  "rope_and_bf16_reversibility_audit": {
+    "rope_commutant_dimension_audit": {
+      "d_dim": 16,
+      "m_planes": 8,
+      "full_real_matrix_dim": 256,
+      "single_J_commutant_dim": 128,
+      "full_multifreq_rope_commutant_dim": 16,
+      "qwen_partial_rope_64_single_J_dim": 2048,
+      "qwen_partial_rope_64_full_rope_group_dim": 64
+    },
+    "ieee_bf16_exhaustive_65536_reversibility": {
+      "total_patterns_tested": 65536,
+      "fp32_polar_32bpw_pair_mismatches_of_65536": 46473,
+      "signed_zero_quad_polar_failures_of_4": 0,
+      "quantized_16bit_polar_gaussian_bf16_pair_failure_rate": 0.142120361328125,
+      "expsignmant_split_bit_errors": 0,
+      "wirtinger_xor_residual_bit_errors": 0,
+      "paired_monotone_int_lift_bit_errors": 0,
+      "lowrank16_xor_residual_bit_errors": 0
+    }
+  },
+  "complex_representation_experiment": {
+    "synthetic_controls": {
+      "Pos1_ExactComplexLinear_AntiMass0": {
+        "shape": [
+          512,
+          512
+        ],
+        "n_weights": 262144,
+        "anti_mass_adjacent": 0.0,
+        "anti_mass_halfsplit": 0.5009335022663959,
+        "raw_bf16_bpw": 16.0,
+        "raw_zlib9_bpw": 12.644439697265625,
+        "expsignmant_split_zlib9_bpw": 11.04638671875,
+        "wirtinger_adj_xor_zlib9_bpw": 5.5501708984375,
+        "wirtinger_halfsplit_xor_zlib9_bpw": 11.362884521484375,
+        "paired_monotone_lift_zlib9_bpw": 11.702972412109375,
+        "expsignmant_cpu_decode_MB_s": 470.26614035168006,
+        "wirtinger_cpu_decode_MB_s": 411.9735826236429,
+        "lowrank16_xor_zlib9_bpw": 12.6199951171875
+      },
+      "Pos2_ExactLowRank8_BF16": {
+        "shape": [
+          512,
+          512
+        ],
+        "n_weights": 262144,
+        "anti_mass_adjacent": 0.49918155358244737,
+        "anti_mass_halfsplit": 0.5005390939077191,
+        "raw_bf16_bpw": 16.0,
+        "raw_zlib9_bpw": 12.752899169921875,
+        "expsignmant_split_zlib9_bpw": 11.1162109375,
+        "wirtinger_adj_xor_zlib9_bpw": 11.403228759765625,
+        "wirtinger_halfsplit_xor_zlib9_bpw": 11.406463623046875,
+        "paired_monotone_lift_zlib9_bpw": 11.748016357421875,
+        "expsignmant_cpu_decode_MB_s": 483.2702823487753,
+        "wirtinger_cpu_decode_MB_s": 412.67634019671823,
+        "lowrank16_xor_zlib9_bpw": 4.3614501953125
+      },
+      "Neg1_CSPRNG_Uniform16Bit": {
+        "shape": [
+          512,
+          512
+        ],
+        "n_weights": 262144,
+        "anti_mass_adjacent": null,
+        "anti_mass_halfsplit": null,
+        "raw_bf16_bpw": 16.0,
+        "raw_zlib9_bpw": 16.00506591796875,
+        "expsignmant_split_zlib9_bpw": 16.00579833984375,
+        "wirtinger_adj_xor_zlib9_bpw": 16.00726318359375,
+        "wirtinger_halfsplit_xor_zlib9_bpw": 16.00726318359375,
+        "paired_monotone_lift_zlib9_bpw": 16.0068359375,
+        "expsignmant_cpu_decode_MB_s": 1191.902711388472,
+        "wirtinger_cpu_decode_MB_s": 881.4645095557556
+      },
+      "Neg2_IsotropicGaussian_BF16": {
+        "shape": [
+          512,
+          512
+        ],
+        "n_weights": 262144,
+        "anti_mass_adjacent": 0.5031199430537137,
+        "anti_mass_halfsplit": 0.5007390683883409,
+        "raw_bf16_bpw": 16.0,
+        "raw_zlib9_bpw": 12.71270751953125,
+        "expsignmant_split_zlib9_bpw": 11.051971435546875,
+        "wirtinger_adj_xor_zlib9_bpw": 11.37213134765625,
+        "wirtinger_halfsplit_xor_zlib9_bpw": 11.372100830078125,
+        "paired_monotone_lift_zlib9_bpw": 11.695404052734375,
+        "expsignmant_cpu_decode_MB_s": 477.5302901753294,
+        "wirtinger_cpu_decode_MB_s": 410.508757755194,
+        "lowrank16_xor_zlib9_bpw": 12.630950927734375
+      }
+    },
+    "wirtinger_anti_mass_crossover_curve": [
+      {
+        "noise_ratio_eps": 0.0,
+        "measured_anti_mass": 0.0,
+        "expsignmant_split_bpw": 11.04638671875,
+        "wirtinger_adj_xor_bpw": 5.5501708984375,
+        "wirtinger_gain_bpw": 5.4962158203125
+      },
+      {
+        "noise_ratio_eps": 0.0001,
+        "measured_anti_mass": 1.900177209924525e-10,
+        "expsignmant_split_bpw": 11.046966552734375,
+        "wirtinger_adj_xor_bpw": 5.733154296875,
+        "wirtinger_gain_bpw": 5.313812255859375
+      },
+      {
+        "noise_ratio_eps": 0.0005,
+        "measured_anti_mass": 2.350034737032146e-08,
+        "expsignmant_split_bpw": 11.0477294921875,
+        "wirtinger_adj_xor_bpw": 6.22320556640625,
+        "wirtinger_gain_bpw": 4.82452392578125
+      },
+      {
+        "noise_ratio_eps": 0.002,
+        "measured_anti_mass": 1.0157006106349246e-06,
+        "expsignmant_split_bpw": 11.047637939453125,
+        "wirtinger_adj_xor_bpw": 7.22320556640625,
+        "wirtinger_gain_bpw": 3.824432373046875
+      },
+      {
+        "noise_ratio_eps": 0.01,
+        "measured_anti_mass": 2.5680360802881168e-05,
+        "expsignmant_split_bpw": 11.048431396484375,
+        "wirtinger_adj_xor_bpw": 8.540924072265625,
+        "wirtinger_gain_bpw": 2.50750732421875
+      },
+      {
+        "noise_ratio_eps": 0.03,
+        "measured_anti_mass": 0.00022795568442642575,
+        "expsignmant_split_bpw": 11.047515869140625,
+        "wirtinger_adj_xor_bpw": 9.233306884765625,
+        "wirtinger_gain_bpw": 1.814208984375
+      },
+      {
+        "noise_ratio_eps": 0.1,
+        "measured_anti_mass": 0.002513995929841284,
+        "expsignmant_split_bpw": 11.049835205078125,
+        "wirtinger_adj_xor_bpw": 10.039764404296875,
+        "wirtinger_gain_bpw": 1.01007080078125
+      },
+      {
+        "noise_ratio_eps": 0.25,
+        "measured_anti_mass": 0.01530799661138487,
+        "expsignmant_split_bpw": 11.0504150390625,
+        "wirtinger_adj_xor_bpw": 10.644989013671875,
+        "wirtinger_gain_bpw": 0.405426025390625
+      },
+      {
+        "noise_ratio_eps": 0.5,
+        "measured_anti_mass": 0.05583250515882566,
+        "expsignmant_split_bpw": 11.057342529296875,
+        "wirtinger_adj_xor_bpw": 11.01568603515625,
+        "wirtinger_gain_bpw": 0.041656494140625
+      },
+      {
+        "noise_ratio_eps": 1.0,
+        "measured_anti_mass": 0.16849363244080467,
+        "expsignmant_split_bpw": 11.08502197265625,
+        "wirtinger_adj_xor_bpw": 11.268218994140625,
+        "wirtinger_gain_bpw": -0.183197021484375
+      }
+    ],
+    "qwen38_27b_stratified_bf16": {
+      "available": true,
+      "n_stratified_slices_evaluated": 13,
+      "any_complex_coder_beats_expsignmant_on_heldout": false,
+      "mean_heldout_anti_mass_adjacent": 0.4999579775938583,
+      "mean_expsignmant_zlib9_bpw": 11.071214724809694,
+      "mean_expsignmant_marcv2_bpw": 10.647644825470753,
+      "mean_wirtinger_adj_xor_bpw": 11.381273318559696,
+      "mean_paired_lift_bpw": 11.71859193459535,
+      "mean_lowrank16_xor_bpw": 12.831868489583334,
+      "section10_metal_decode_gate_decision": "SKIPPED_PER_SEC10_GATE: 0/13 held-out Qwen3.8 BF16 slices beat ExpSignMant_Split baseline; complex coordinate pairing is refuted as a lossless BF16 compressor on real trained weights (anti_mass = 0.4997..0.5004 vs crossover tau* ~ 0.012, + 6.97-bit uniform mantissa floor).",
+      "heldout_slices": [
+        {
+          "shape": [
+            512,
+            512
+          ],
+          "n_weights": 262144,
+          "anti_mass_adjacent": 0.4999047334324179,
+          "anti_mass_halfsplit": 0.4984536660458653,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.66876220703125,
+          "expsignmant_split_zlib9_bpw": 11.06207275390625,
+          "wirtinger_adj_xor_zlib9_bpw": 11.36004638671875,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.36944580078125,
+          "paired_monotone_lift_zlib9_bpw": 11.71026611328125,
+          "expsignmant_cpu_decode_MB_s": 461.3353144007697,
+          "wirtinger_cpu_decode_MB_s": 382.9713966509895,
+          "lowrank16_xor_zlib9_bpw": 12.7095947265625,
+          "tensor_label": "L23_Attn_q_proj_FullSlice",
+          "full_tensor_shape": [
+            12288,
+            5120
+          ],
+          "calibration_anti_mass_adjacent": 0.49854994441425404,
+          "expsignmant_split_marcv2_bpw": 10.64044189453125,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            768,
+            512
+          ],
+          "n_weights": 393216,
+          "anti_mass_adjacent": 0.5009053563128514,
+          "anti_mass_halfsplit": 0.5005456684937497,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.675882975260416,
+          "expsignmant_split_zlib9_bpw": 11.07586669921875,
+          "wirtinger_adj_xor_zlib9_bpw": 11.367390950520834,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.361836751302084,
+          "paired_monotone_lift_zlib9_bpw": 11.710306803385416,
+          "expsignmant_cpu_decode_MB_s": 401.1641827266805,
+          "wirtinger_cpu_decode_MB_s": 397.44694947384454,
+          "lowrank16_xor_zlib9_bpw": 12.66607666015625,
+          "tensor_label": "L23_Attn_q_proj_PartialRoPE_64d_Only",
+          "full_tensor_shape": [
+            12288,
+            5120
+          ],
+          "calibration_anti_mass_adjacent": 0.5003953389902126,
+          "expsignmant_split_marcv2_bpw": 10.64324951171875,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            512,
+            512
+          ],
+          "n_weights": 262144,
+          "anti_mass_adjacent": 0.4999933562100221,
+          "anti_mass_halfsplit": 0.5000926939513952,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.680999755859375,
+          "expsignmant_split_zlib9_bpw": 11.060577392578125,
+          "wirtinger_adj_xor_zlib9_bpw": 11.35498046875,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.3575439453125,
+          "paired_monotone_lift_zlib9_bpw": 11.70697021484375,
+          "expsignmant_cpu_decode_MB_s": 452.5252053395583,
+          "wirtinger_cpu_decode_MB_s": 348.35451497767485,
+          "lowrank16_xor_zlib9_bpw": 12.727264404296875,
+          "tensor_label": "L23_Attn_q_proj_Unrotated_192d_Only",
+          "full_tensor_shape": [
+            12288,
+            5120
+          ],
+          "calibration_anti_mass_adjacent": 0.5003089306183606,
+          "expsignmant_split_marcv2_bpw": 10.631622314453125,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            256,
+            512
+          ],
+          "n_weights": 131072,
+          "anti_mass_adjacent": 0.49949489832729616,
+          "anti_mass_halfsplit": 0.5007936883074167,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.6734619140625,
+          "expsignmant_split_zlib9_bpw": 11.1082763671875,
+          "wirtinger_adj_xor_zlib9_bpw": 11.45233154296875,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.447265625,
+          "paired_monotone_lift_zlib9_bpw": 11.7681884765625,
+          "expsignmant_cpu_decode_MB_s": 385.5768780025698,
+          "wirtinger_cpu_decode_MB_s": 416.6253113284143,
+          "lowrank16_xor_zlib9_bpw": 13.18756103515625,
+          "tensor_label": "L23_Attn_k_proj_PartialRoPE_64d_Only",
+          "full_tensor_shape": [
+            1024,
+            5120
+          ],
+          "calibration_anti_mass_adjacent": 0.4980205915160879,
+          "expsignmant_split_marcv2_bpw": 10.69610595703125,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            384,
+            512
+          ],
+          "n_weights": 196608,
+          "anti_mass_adjacent": 0.4999180612459392,
+          "anti_mass_halfsplit": 0.49803787764359425,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.6878662109375,
+          "expsignmant_split_zlib9_bpw": 11.084879557291666,
+          "wirtinger_adj_xor_zlib9_bpw": 11.391682942708334,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.388834635416666,
+          "paired_monotone_lift_zlib9_bpw": 11.739786783854166,
+          "expsignmant_cpu_decode_MB_s": 469.3252066059119,
+          "wirtinger_cpu_decode_MB_s": 399.62675949935874,
+          "lowrank16_xor_zlib9_bpw": 12.909016927083334,
+          "tensor_label": "L23_Attn_k_proj_Unrotated_192d_Only",
+          "full_tensor_shape": [
+            1024,
+            5120
+          ],
+          "calibration_anti_mass_adjacent": 0.5013381683692091,
+          "expsignmant_split_marcv2_bpw": 10.662516276041666,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            512,
+            512
+          ],
+          "n_weights": 262144,
+          "anti_mass_adjacent": 0.500816591541356,
+          "anti_mass_halfsplit": 0.5007490627128075,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.716644287109375,
+          "expsignmant_split_zlib9_bpw": 11.104278564453125,
+          "wirtinger_adj_xor_zlib9_bpw": 11.414154052734375,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.408843994140625,
+          "paired_monotone_lift_zlib9_bpw": 11.7496337890625,
+          "expsignmant_cpu_decode_MB_s": 454.7330394306462,
+          "wirtinger_cpu_decode_MB_s": 384.3050037965009,
+          "lowrank16_xor_zlib9_bpw": 12.858917236328125,
+          "tensor_label": "L23_Attn_v_proj",
+          "full_tensor_shape": [
+            1024,
+            5120
+          ],
+          "calibration_anti_mass_adjacent": 0.4986510255731108,
+          "expsignmant_split_marcv2_bpw": 10.6982421875,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            512,
+            512
+          ],
+          "n_weights": 262144,
+          "anti_mass_adjacent": 0.4990461035492528,
+          "anti_mass_halfsplit": 0.4974529753561542,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.67803955078125,
+          "expsignmant_split_zlib9_bpw": 11.063140869140625,
+          "wirtinger_adj_xor_zlib9_bpw": 11.362701416015625,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.358001708984375,
+          "paired_monotone_lift_zlib9_bpw": 11.708251953125,
+          "expsignmant_cpu_decode_MB_s": 487.8798767810169,
+          "wirtinger_cpu_decode_MB_s": 354.6679863975016,
+          "lowrank16_xor_zlib9_bpw": 12.76708984375,
+          "tensor_label": "L23_Attn_o_proj",
+          "full_tensor_shape": [
+            5120,
+            6144
+          ],
+          "calibration_anti_mass_adjacent": 0.49844245003197934,
+          "expsignmant_split_marcv2_bpw": 10.6356201171875,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            512,
+            512
+          ],
+          "n_weights": 262144,
+          "anti_mass_adjacent": 0.5001861497765016,
+          "anti_mass_halfsplit": 0.5005183050641308,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.67364501953125,
+          "expsignmant_split_zlib9_bpw": 11.058807373046875,
+          "wirtinger_adj_xor_zlib9_bpw": 11.351165771484375,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.35809326171875,
+          "paired_monotone_lift_zlib9_bpw": 11.70465087890625,
+          "expsignmant_cpu_decode_MB_s": 401.45846740574297,
+          "wirtinger_cpu_decode_MB_s": 338.92434838338096,
+          "lowrank16_xor_zlib9_bpw": 12.754852294921875,
+          "tensor_label": "L22_GDN_in_proj_qkv",
+          "full_tensor_shape": [
+            10240,
+            5120
+          ],
+          "calibration_anti_mass_adjacent": 0.5007749096142146,
+          "expsignmant_split_marcv2_bpw": 10.63299560546875,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            512,
+            512
+          ],
+          "n_weights": 262144,
+          "anti_mass_adjacent": 0.5004189647820989,
+          "anti_mass_halfsplit": 0.4991352895640679,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.6851806640625,
+          "expsignmant_split_zlib9_bpw": 11.069732666015625,
+          "wirtinger_adj_xor_zlib9_bpw": 11.363433837890625,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.366455078125,
+          "paired_monotone_lift_zlib9_bpw": 11.715911865234375,
+          "expsignmant_cpu_decode_MB_s": 399.6478480076614,
+          "wirtinger_cpu_decode_MB_s": 341.7968170734564,
+          "lowrank16_xor_zlib9_bpw": 12.751251220703125,
+          "tensor_label": "L22_GDN_out_proj",
+          "full_tensor_shape": [
+            5120,
+            6144
+          ],
+          "calibration_anti_mass_adjacent": 0.4983574872286941,
+          "expsignmant_split_marcv2_bpw": 10.640716552734375,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            512,
+            512
+          ],
+          "n_weights": 262144,
+          "anti_mass_adjacent": 0.49846009054180823,
+          "anti_mass_halfsplit": 0.49844240093593,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.65069580078125,
+          "expsignmant_split_zlib9_bpw": 11.056121826171875,
+          "wirtinger_adj_xor_zlib9_bpw": 11.383636474609375,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.387725830078125,
+          "paired_monotone_lift_zlib9_bpw": 11.704864501953125,
+          "expsignmant_cpu_decode_MB_s": 398.7360808346805,
+          "wirtinger_cpu_decode_MB_s": 297.77802584779704,
+          "lowrank16_xor_zlib9_bpw": 12.91619873046875,
+          "tensor_label": "L23_SwiGLU_gate_proj",
+          "full_tensor_shape": [
+            17408,
+            5120
+          ],
+          "calibration_anti_mass_adjacent": 0.5024175490725944,
+          "expsignmant_split_marcv2_bpw": 10.63262939453125,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            512,
+            512
+          ],
+          "n_weights": 262144,
+          "anti_mass_adjacent": 0.5013719962970602,
+          "anti_mass_halfsplit": 0.501867069645926,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.646484375,
+          "expsignmant_split_zlib9_bpw": 11.049407958984375,
+          "wirtinger_adj_xor_zlib9_bpw": 11.38714599609375,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.383544921875,
+          "paired_monotone_lift_zlib9_bpw": 11.703369140625,
+          "expsignmant_cpu_decode_MB_s": 496.46530556171,
+          "wirtinger_cpu_decode_MB_s": 408.7219829362003,
+          "lowrank16_xor_zlib9_bpw": 12.932281494140625,
+          "tensor_label": "L23_SwiGLU_up_proj",
+          "full_tensor_shape": [
+            17408,
+            5120
+          ],
+          "calibration_anti_mass_adjacent": 0.5000605815327759,
+          "expsignmant_split_marcv2_bpw": 10.6260986328125,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            512,
+            512
+          ],
+          "n_weights": 262144,
+          "anti_mass_adjacent": 0.4988947538899394,
+          "anti_mass_halfsplit": 0.5012371963946063,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.657257080078125,
+          "expsignmant_split_zlib9_bpw": 11.06500244140625,
+          "wirtinger_adj_xor_zlib9_bpw": 11.400726318359375,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.398773193359375,
+          "paired_monotone_lift_zlib9_bpw": 11.71112060546875,
+          "expsignmant_cpu_decode_MB_s": 486.95439039335395,
+          "wirtinger_cpu_decode_MB_s": 428.12128805337466,
+          "lowrank16_xor_zlib9_bpw": 12.9437255859375,
+          "tensor_label": "L23_SwiGLU_down_proj",
+          "full_tensor_shape": [
+            5120,
+            17408
+          ],
+          "calibration_anti_mass_adjacent": 0.5013150377655651,
+          "expsignmant_split_marcv2_bpw": 10.639495849609375,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        },
+        {
+          "shape": [
+            512,
+            512
+          ],
+          "n_weights": 262144,
+          "anti_mass_adjacent": 0.5000426528136135,
+          "anti_mass_halfsplit": 0.5016260829269208,
+          "raw_bf16_bpw": 16.0,
+          "raw_zlib9_bpw": 12.67626953125,
+          "expsignmant_split_zlib9_bpw": 11.067626953125,
+          "wirtinger_adj_xor_zlib9_bpw": 11.367156982421875,
+          "wirtinger_halfsplit_xor_zlib9_bpw": 11.3687744140625,
+          "paired_monotone_lift_zlib9_bpw": 11.7083740234375,
+          "expsignmant_cpu_decode_MB_s": 491.443456212085,
+          "wirtinger_cpu_decode_MB_s": 426.71322278329075,
+          "lowrank16_xor_zlib9_bpw": 12.690460205078125,
+          "tensor_label": "Model_lm_head",
+          "full_tensor_shape": [
+            248320,
+            5120
+          ],
+          "calibration_anti_mass_adjacent": 0.5008590928029812,
+          "expsignmant_split_marcv2_bpw": 10.6396484375,
+          "wirtinger_beats_expsignmant_on_heldout": false
+        }
+      ]
+    }
+  },
+  "four_contract_symbolic_archive": {
+    "n_networks": 128,
+    "max_function_discrepancy_orig_vs_canonical": 1.3322676295501878e-15,
+    "Contract1_Exact_Original_JSONL_Bytes": {
+      "uncompressed_bytes": 35152,
+      "zlib9_bytes": 2594,
+      "marc_v2_bytes": 2665,
+      "marb_v24_bytes": 4144,
+      "ratio_vs_own_uncompressed_marcv2": 13.190243902439024
+    },
+    "Contract2_Exact_Unreduced_Parameterization": {
+      "uncompressed_bytes": 19934,
+      "zlib9_bytes": 2086,
+      "marc_v2_bytes": 2500,
+      "marb_v24_bytes": 2604,
+      "ratio_vs_own_uncompressed_marcv2": 7.9736
+    },
+    "Contract3a_Canonical_Reduced_JSONL": {
+      "uncompressed_bytes": 14993,
+      "zlib9_bytes": 1654,
+      "marc_v2_bytes": 1380,
+      "marb_v24_bytes": 2746,
+      "ratio_vs_own_uncompressed_marcv2": 10.864492753623189
+    },
+    "Contract3b_Canonical_SharedRayCSE_WithEmbeddedDict": {
+      "uncompressed_bytes": 4209,
+      "zlib9_bytes": 1095,
+      "marc_v2_bytes": 804,
+      "marb_v24_bytes": 908,
+      "ratio_vs_own_uncompressed_marcv2": 5.235074626865671
+    },
+    "Contract4_FunctionEquivalence_EndToEnd_RawJSONL_to_CSE_MARCv2_x": 43.72139303482587,
+    "NegativeControl_CSPRNG_MatchedLength": {
+      "uncompressed_bytes": 35152,
+      "zlib9_bytes": 35173,
+      "marc_v2_bytes": 35161,
+      "marb_v24_bytes": 35265,
+      "ratio_vs_own_uncompressed_marcv2": 0.9997440345837718
+    }
+  }
+}
