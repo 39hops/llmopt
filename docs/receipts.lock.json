@@ -7283,6 +7283,34 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_06b/challenges_2a_2h_and_qwen_s16_perm.json": {
+   "bytes": 16862,
+   "exists": true,
+   "sha256": "deec243b38c6fe079ea374a266a677885b4935b33ffcabb6e4eae709838ed6ca",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_06b/dimprec2_infogeom_multilayer_and_stellar.json": {
+   "bytes": 90415,
+   "exists": true,
+   "sha256": "9097f841f62a2245305085cc01e2db58bcdb0e07fa2418d5ff7cf39434e4636f",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_06b/functional_circuit_complexity.json": {
+   "bytes": 23340,
+   "exists": true,
+   "sha256": "72e6d1a848679e0d07e3d9f8d6ae22f6c3bee3ac7e99859571a9e3ab119b7135",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_06b/learning_dynamics_and_stability.json": {
+   "bytes": 138908,
+   "exists": true,
+   "sha256": "85ae2be7aa8b2557ef4256e124e6dfa185908644e23294dec99d38ba7208ad98",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

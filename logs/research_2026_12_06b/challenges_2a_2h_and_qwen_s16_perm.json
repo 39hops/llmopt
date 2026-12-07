@@ -1,0 +1,453 @@
+{
+  "study": "CHALLENGES_2A_2H_NATIVE_ROOTSUM_AND_QWEN38_S16_PERM",
+  "elapsed_s": 51.421,
+  "axiom_git_sha": "a57f60eb53dd1d463994bc0cad60ebcbbe5b15f6",
+  "axiom_interface_version": 9,
+  "part1_challenge_2A_accounting": {
+    "committed_code_formulas_reconciled": {
+      "Task1_ExactDeg3Poly_code": "1.2*P_3(u) - 0.7*P_2(u) + 0.4*P_1(u) + 0.2",
+      "Task2_AnalyticExpCos_code": "exp(1.3*u)*cos(2.0*u)",
+      "Task3_NonsmoothKink_Spline_code": "|u + 0.35| - 0.85*|u - 0.25|",
+      "b2_quantizer_actual_behavior": "symmetric {-mx, 0, +mx} with sc = max(|arr|), since qmax = (1<<(2-1))-1 = 1 > 0"
+    },
+    "complete_serialized_accounting_for_nominal_256bit_payload": {
+      "nominal_payload_bits": 256,
+      "fp64_and_fp32_shared_scale_bits": 0,
+      "int16_int8_int4_int2_fp32_scale_bits": 32,
+      "wcrd_self_decoding_header_bits": 128,
+      "wcrd_header_breakdown_bytes": {
+        "magic_WCRD": 4,
+        "version_u8": 1,
+        "basis_and_dtype_kind_u8": 1,
+        "domain_half_width_fp32": 4,
+        "count_u16": 2,
+        "shared_scale_fp32": 4,
+        "total_header_bytes": 16
+      },
+      "total_self_contained_bits_with_256bit_payload": 384,
+      "general_nonuniform_pwlinear_32knot_wcrd_bits": 1152
+    },
+    "exact_rational_vs_binary64_non_dyadic_check": {
+      "max_coeff_binary64_rounding_err_on_non_dyadic_tenths": 4.4408920985006264e-17,
+      "exact_zero_requires": "dyadic rational coefficients (denominators 2^k) or exact rational/symbolic storage"
+    }
+  },
+  "part2_challenge_2B_associative_memory_controls": [
+    {
+      "N_constraints": 4,
+      "state_rank_cap_dk": 16,
+      "gauss_key_rank": 4,
+      "gauss_key_cond": 1.6487,
+      "orth_keys_online_beta1_fp64_rmse": 0.0,
+      "gauss_keys_online_beta1_fp64_rmse": 0.280349,
+      "gauss_keys_optimal_linear_state_fp64_rmse": 0.0,
+      "gauss_keys_optimal_linear_state_fp32_rmse": 7e-08,
+      "gauss_keys_optimal_linear_state_fp16_rmse": 0.000149,
+      "ill_cond_1e4_optimal_state_fp64_rmse": 0.0,
+      "ill_cond_1e4_optimal_state_fp16_rmse": 0.269407
+    },
+    {
+      "N_constraints": 8,
+      "state_rank_cap_dk": 16,
+      "gauss_key_rank": 8,
+      "gauss_key_cond": 3.4215,
+      "orth_keys_online_beta1_fp64_rmse": 0.0,
+      "gauss_keys_online_beta1_fp64_rmse": 0.549901,
+      "gauss_keys_optimal_linear_state_fp64_rmse": 0.0,
+      "gauss_keys_optimal_linear_state_fp32_rmse": 8e-08,
+      "gauss_keys_optimal_linear_state_fp16_rmse": 0.000307,
+      "ill_cond_1e4_optimal_state_fp64_rmse": 0.0,
+      "ill_cond_1e4_optimal_state_fp16_rmse": 0.218835
+    },
+    {
+      "N_constraints": 12,
+      "state_rank_cap_dk": 16,
+      "gauss_key_rank": 12,
+      "gauss_key_cond": 5.4826,
+      "orth_keys_online_beta1_fp64_rmse": 0.0,
+      "gauss_keys_online_beta1_fp64_rmse": 0.593552,
+      "gauss_keys_optimal_linear_state_fp64_rmse": 0.0,
+      "gauss_keys_optimal_linear_state_fp32_rmse": 9e-08,
+      "gauss_keys_optimal_linear_state_fp16_rmse": 0.000427,
+      "ill_cond_1e4_optimal_state_fp64_rmse": 0.0,
+      "ill_cond_1e4_optimal_state_fp16_rmse": 0.328127
+    },
+    {
+      "N_constraints": 16,
+      "state_rank_cap_dk": 16,
+      "gauss_key_rank": 16,
+      "gauss_key_cond": 29.7179,
+      "orth_keys_online_beta1_fp64_rmse": 0.0,
+      "gauss_keys_online_beta1_fp64_rmse": 0.679957,
+      "gauss_keys_optimal_linear_state_fp64_rmse": 0.0,
+      "gauss_keys_optimal_linear_state_fp32_rmse": 1.7e-07,
+      "gauss_keys_optimal_linear_state_fp16_rmse": 0.00095,
+      "ill_cond_1e4_optimal_state_fp64_rmse": 0.0,
+      "ill_cond_1e4_optimal_state_fp16_rmse": 0.229143
+    },
+    {
+      "N_constraints": 20,
+      "state_rank_cap_dk": 16,
+      "gauss_key_rank": 16,
+      "gauss_key_cond": 9.2333,
+      "orth_keys_online_beta1_fp64_rmse": null,
+      "gauss_keys_online_beta1_fp64_rmse": 0.826484,
+      "gauss_keys_optimal_linear_state_fp64_rmse": 0.41905751,
+      "gauss_keys_optimal_linear_state_fp32_rmse": 0.41905751,
+      "gauss_keys_optimal_linear_state_fp16_rmse": 0.419012,
+      "ill_cond_1e4_optimal_state_fp64_rmse": null,
+      "ill_cond_1e4_optimal_state_fp16_rmse": null
+    },
+    {
+      "N_constraints": 24,
+      "state_rank_cap_dk": 16,
+      "gauss_key_rank": 16,
+      "gauss_key_cond": 7.1489,
+      "orth_keys_online_beta1_fp64_rmse": null,
+      "gauss_keys_online_beta1_fp64_rmse": 0.930161,
+      "gauss_keys_optimal_linear_state_fp64_rmse": 0.5761894,
+      "gauss_keys_optimal_linear_state_fp32_rmse": 0.5761894,
+      "gauss_keys_optimal_linear_state_fp16_rmse": 0.576215,
+      "ill_cond_1e4_optimal_state_fp64_rmse": null,
+      "ill_cond_1e4_optimal_state_fp16_rmse": null
+    },
+    {
+      "N_constraints": 32,
+      "state_rank_cap_dk": 16,
+      "gauss_key_rank": 16,
+      "gauss_key_cond": 4.6053,
+      "orth_keys_online_beta1_fp64_rmse": null,
+      "gauss_keys_online_beta1_fp64_rmse": 0.985536,
+      "gauss_keys_optimal_linear_state_fp64_rmse": 0.70433479,
+      "gauss_keys_optimal_linear_state_fp32_rmse": 0.70433479,
+      "gauss_keys_optimal_linear_state_fp16_rmse": 0.704354,
+      "ill_cond_1e4_optimal_state_fp64_rmse": null,
+      "ill_cond_1e4_optimal_state_fp16_rmse": null
+    }
+  ],
+  "part3_challenge_2C_projective_sign_vs_abs_norm": {
+    "quotient_group_abs_norm": "Z_2^d x R_{>0} (coordinatewise sign hypercube, order 2^d)",
+    "quotient_group_proj_sign_norm": "{+1, -1} x R_{>0} (real projective space RP^{d-1}, order 2)",
+    "collision_1_cup_vs_cap_P0_pm_P2": {
+      "abs_norm_l2_distance": 0.0,
+      "proj_sign_norm_l2_distance": 0.816497
+    },
+    "collision_2_convex_vs_concave_P1_pm_0p6P2": {
+      "abs_norm_l2_distance": 0.0,
+      "proj_sign_norm_l2_distance": 0.842927
+    }
+  },
+  "part4_challenges_2D_2E_2F": {
+    "challenge_2D_b6_mcnemar_and_bonferroni": {
+      "actual_b6_protocol_verified": {
+        "date": "2026-07-31",
+        "script": "scratch/fourier2b_widemod.py + scratch/fourier_g9.py",
+        "model": "d=64, L=8, ffn=256 (0.53M params, 1 birth seed)",
+        "task": "Mod(n, k) for n in [10, 99999], 9 moduli k in {3..11} (NOT 15 slices)"
+      },
+      "mcnemar_two_sided_p_range_across_unlogged_discordant_pairs_k8": [
+        0.007812,
+        0.229481
+      ],
+      "bonferroni_9_moduli_on_fisher_p": 1.0,
+      "sidak_9_moduli_on_fisher_p": 0.771552,
+      "bonferroni_6_non_ceiling_moduli_on_fisher_p": 0.9078
+    },
+    "challenge_2E_exact_fraction_zero_defect_spearman": {
+      "exact_rational_jet4_max_dist": 0.0,
+      "exact_rational_jet4_spearman": 0.0,
+      "exact_p5_orthogonality_leg4_spearman": 0.0,
+      "previous_float64_ulp_noise_spearman_jet4_and_leg4": [
+        0.7459,
+        0.6872
+      ]
+    },
+    "challenge_2F_opposite_sign_qknorm_exact_gauge_laws": {
+      "uncompensated_onesided_wk_flip_max_err": 5.945654,
+      "law1_fixed_gains_counter_rotation_max_err": 1.887379141862766e-15,
+      "law2_flip_knorm_and_reflect_corotate_wk_max_err": 1.887379141862766e-15
+    }
+  },
+  "part5_native_cpp23_rootsum_lean_and_galois_audit": {
+    "total_cases_verified": 13,
+    "lean4_theorems_proved": 26,
+    "cpp_emission_elapsed_s": 4.9453,
+    "lean4_kernel_compile_elapsed_s": 3.3712,
+    "x5_plus_x_plus_1_reducible_identity_verified": true,
+    "cases": [
+      {
+        "label": "cubic_x3_x_1",
+        "integrand": "1/(x**3 + x + 1)",
+        "galois_and_radical_solvability_class": "irreducible_deg3_S3_solvable",
+        "extension_degrees": [
+          3
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "cubic_num_x",
+        "integrand": "x/(x**3 + x + 1)",
+        "galois_and_radical_solvability_class": "irreducible_deg3_S3_solvable",
+        "extension_degrees": [
+          3
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "cubic_num_quad",
+        "integrand": "(2*x**2 + 3*x + 1)/(x**3 + x + 1)",
+        "galois_and_radical_solvability_class": "irreducible_deg3_S3_solvable",
+        "extension_degrees": [
+          3
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "cubic_shifted",
+        "integrand": "1/(x**3 - 2*x - 2)",
+        "galois_and_radical_solvability_class": "irreducible_deg3_S3_solvable",
+        "extension_degrees": [
+          3
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "quartic_irred_S4",
+        "integrand": "1/(x**4 + x + 1)",
+        "galois_and_radical_solvability_class": "irreducible_deg4_S4_solvable",
+        "extension_degrees": [
+          4
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "quartic_num_x2",
+        "integrand": "(x**2 + 1)/(x**4 + x + 1)",
+        "galois_and_radical_solvability_class": "irreducible_deg4_S4_solvable",
+        "extension_degrees": [
+          4
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "quintic_reducible_1",
+        "integrand": "1/(x**5 + x + 1)",
+        "galois_and_radical_solvability_class": "reducible_(x^2+x+1)(x^3-x^2+1)_C2xS3_solvable",
+        "extension_degrees": [
+          5
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "quintic_reducible_x3",
+        "integrand": "x**3/(x**5 + x + 1)",
+        "galois_and_radical_solvability_class": "reducible_(x^2+x+1)(x^3-x^2+1)_C2xS3_solvable",
+        "extension_degrees": [
+          5
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "quintic_irred_S5_1",
+        "integrand": "1/(x**5 - x + 1)",
+        "galois_and_radical_solvability_class": "irreducible_deg5_S5_NON_RADICAL",
+        "extension_degrees": [
+          5
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "quintic_irred_S5_x2",
+        "integrand": "x**2/(x**5 - x + 1)",
+        "galois_and_radical_solvability_class": "irreducible_deg5_S5_NON_RADICAL",
+        "extension_degrees": [
+          5
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "d5_two_cubics_split",
+        "integrand": "(3*x**5 + 2*x**3 + 4*x**2 + x + 2)/((x**3 + x + 1)*(x**3 + 2*x + 1))",
+        "galois_and_radical_solvability_class": "reducible_two_cubics_solvable",
+        "extension_degrees": [
+          6
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      },
+      {
+        "label": "hermite_plus_rootsum",
+        "integrand": "(x**4 + 2*x + 1)/((x + 1)**2*(x**3 + x + 1))",
+        "galois_and_radical_solvability_class": "reducible_hermite_plus_S3_solvable",
+        "extension_degrees": [
+          1,
+          3
+        ],
+        "num_rootsum_terms": 2,
+        "num_obligations": 22,
+        "num_domain_conditions": 5
+      },
+      {
+        "label": "sextic_irred_S6",
+        "integrand": "1/(x**6 + x + 1)",
+        "galois_and_radical_solvability_class": "irreducible_deg6_S6_NON_RADICAL",
+        "extension_degrees": [
+          6
+        ],
+        "num_rootsum_terms": 1,
+        "num_obligations": 14,
+        "num_domain_conditions": 3
+      }
+    ]
+  },
+  "part6_qwen38_s16_outlier_perm_0": {
+    "available": true,
+    "probed_tensors": [
+      {
+        "name": "L22_GDN_in_proj_qkv",
+        "shape": [
+          10240,
+          5120
+        ],
+        "reenc_vs_armc_rel_diff": 0.0,
+        "block128_mean_crest_max_over_rms": 2.906,
+        "col_linf_max_over_median": 3.7391,
+        "col_linf_p99_over_median": 1.9565,
+        "weight_mse_unpermuted_armc": 2.531368e-06,
+        "weight_mse_col_linf_sorted": 2.489424e-06,
+        "weight_mse_improvement_ratio_linf": 1.0168,
+        "weight_mse_improvement_ratio_l2": 1.0106,
+        "full_dp_refit_mse_ratio": null,
+        "real_act_rel_rmse_unperm": 0.097824,
+        "real_act_rel_rmse_col_linf": 0.095964,
+        "real_act_rmse_improvement_ratio": 1.0194,
+        "operator_symmetry_constraint": "Input dim 5120 is residual stream (requires global residual perm across entire tower, breaking W4 MLPs)"
+      },
+      {
+        "name": "L22_GDN_out_proj",
+        "shape": [
+          5120,
+          6144
+        ],
+        "reenc_vs_armc_rel_diff": 0.0,
+        "block128_mean_crest_max_over_rms": 2.9217,
+        "col_linf_max_over_median": 16.2269,
+        "col_linf_p99_over_median": 4.6119,
+        "weight_mse_unpermuted_armc": 2.522878e-06,
+        "weight_mse_col_linf_sorted": 2.498525e-06,
+        "weight_mse_improvement_ratio_linf": 1.0097,
+        "weight_mse_improvement_ratio_l2": 1.0044,
+        "full_dp_refit_mse_ratio": null,
+        "real_act_rel_rmse_unperm": null,
+        "real_act_rel_rmse_col_linf": null,
+        "real_act_rmse_improvement_ratio": null,
+        "operator_symmetry_constraint": "48x128 GDN V-heads: symmetry-legal simultaneous P_v in S_128 stays strictly INSIDE each 128-block, where S16 MSE ratio is identically 1.0000x!"
+      },
+      {
+        "name": "L23_Attn_q_proj",
+        "shape": [
+          12288,
+          5120
+        ],
+        "reenc_vs_armc_rel_diff": 0.0,
+        "block128_mean_crest_max_over_rms": 2.9075,
+        "col_linf_max_over_median": 4.0563,
+        "col_linf_p99_over_median": 1.8451,
+        "weight_mse_unpermuted_armc": 2.505598e-06,
+        "weight_mse_col_linf_sorted": 2.468514e-06,
+        "weight_mse_improvement_ratio_linf": 1.015,
+        "weight_mse_improvement_ratio_l2": 1.017,
+        "full_dp_refit_mse_ratio": null,
+        "real_act_rel_rmse_unperm": null,
+        "real_act_rel_rmse_col_linf": null,
+        "real_act_rmse_improvement_ratio": null,
+        "operator_symmetry_constraint": "Input dim 5120 is residual stream (requires global residual perm across entire tower, breaking W4 MLPs)"
+      },
+      {
+        "name": "L23_Attn_k_proj",
+        "shape": [
+          1024,
+          5120
+        ],
+        "reenc_vs_armc_rel_diff": 0.0,
+        "block128_mean_crest_max_over_rms": 3.2097,
+        "col_linf_max_over_median": 7.6588,
+        "col_linf_p99_over_median": 2.33,
+        "weight_mse_unpermuted_armc": 2.912278e-06,
+        "weight_mse_col_linf_sorted": 2.582513e-06,
+        "weight_mse_improvement_ratio_linf": 1.1277,
+        "weight_mse_improvement_ratio_l2": 1.1337,
+        "full_dp_refit_mse_ratio": 1.118,
+        "real_act_rel_rmse_unperm": null,
+        "real_act_rel_rmse_col_linf": null,
+        "real_act_rmse_improvement_ratio": null,
+        "operator_symmetry_constraint": "Input dim 5120 is residual stream (requires global residual perm across entire tower, breaking W4 MLPs)"
+      },
+      {
+        "name": "L23_Attn_v_proj",
+        "shape": [
+          1024,
+          5120
+        ],
+        "reenc_vs_armc_rel_diff": 0.0,
+        "block128_mean_crest_max_over_rms": 3.0646,
+        "col_linf_max_over_median": 2.806,
+        "col_linf_p99_over_median": 1.7672,
+        "weight_mse_unpermuted_armc": 3.300268e-06,
+        "weight_mse_col_linf_sorted": 3.172889e-06,
+        "weight_mse_improvement_ratio_linf": 1.0401,
+        "weight_mse_improvement_ratio_l2": 1.029,
+        "full_dp_refit_mse_ratio": 1.0354,
+        "real_act_rel_rmse_unperm": null,
+        "real_act_rel_rmse_col_linf": null,
+        "real_act_rmse_improvement_ratio": null,
+        "operator_symmetry_constraint": "Input dim 5120 is residual stream (requires global residual perm across entire tower, breaking W4 MLPs)"
+      },
+      {
+        "name": "L23_Attn_o_proj",
+        "shape": [
+          5120,
+          6144
+        ],
+        "reenc_vs_armc_rel_diff": 0.0,
+        "block128_mean_crest_max_over_rms": 2.907,
+        "col_linf_max_over_median": 16.4638,
+        "col_linf_p99_over_median": 4.2649,
+        "weight_mse_unpermuted_armc": 2.634172e-06,
+        "weight_mse_col_linf_sorted": 2.619774e-06,
+        "weight_mse_improvement_ratio_linf": 1.0055,
+        "weight_mse_improvement_ratio_l2": 0.9837,
+        "full_dp_refit_mse_ratio": null,
+        "real_act_rel_rmse_unperm": null,
+        "real_act_rel_rmse_col_linf": null,
+        "real_act_rmse_improvement_ratio": null,
+        "operator_symmetry_constraint": "24x256 Attn V-heads: symmetry-legal monomial V/O co-permutes gate + v_proj rows"
+      }
+    ],
+    "synthetic_fixture_comparison": {
+      "synthetic_16_outlier_cols_16x_scale_ratio": 11.78,
+      "synthetic_isotropic_gaussian_ratio": 1.356
+    }
+  }
+}
