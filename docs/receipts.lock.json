@@ -7311,6 +7311,34 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_07c/complex_representation_qwen_and_marc.json": {
+   "bytes": 22203,
+   "exists": true,
+   "sha256": "452fdd8a0a183529921ca7009c633fbed44d934f68092903e5ad3a20be7e2376",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_07c/dimprec3_and_multilayer_cert_2d.json": {
+   "bytes": 46574,
+   "exists": true,
+   "sha256": "ee3dc81e66920d84f2c40862addad1760d5ec02f27e61221d828885542cf93e2",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_07c/fcc_reg0_and_functional_mdl2.json": {
+   "bytes": 119951,
+   "exists": true,
+   "sha256": "cbdb14f7f4456030b6433474cc28f1248c388caaf51184c48645c2532300fb0e",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_07c/shared_invariant2_dynamics2_slt.json": {
+   "bytes": 38657,
+   "exists": true,
+   "sha256": "6eb220880a25ad5d06567b989fb537c1231cbbe24438b7d89f2d77428f47d4de",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

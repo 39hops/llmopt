@@ -1036,6 +1036,24 @@ Freeze the mathgen generator's observable output into tests/fixtures/mathgen_pin
 - `build() -> dict`
 - `main(argv=None) -> int`
 
+### scripts/gen_phase_c_plots.py
+Generate all 12 Phase C publication-grade PNG figures (`fig_c01` .. `fig_c12`) directly from the committed strict-JSON receipts in `logs/research_2026_12_07c/`.
+
+- `_load(name: str) -> dict`
+- `plot_01_mdl_trajectories(fmdl_json: dict, out_dir: Path) -> Path`
+- `plot_02_twopart_decomposition(fmdl_json: dict, out_dir: Path) -> Path`
+- `plot_03_regularization_vs_complexity(fmdl_json: dict, out_dir: Path) -> Path`
+- `plot_04_mod17_commutativity(fmdl_json: dict, out_dir: Path) -> Path`
+- `plot_05_shared_abstraction(slt_json: dict, out_dir: Path) -> Path`
+- `plot_06_param_gauge_func_divergence(slt_json: dict, out_dir: Path) -> Path`
+- `plot_07_exact_hessian_eos(slt_json: dict, out_dir: Path) -> Path`
+- `plot_08_slt_rlct(slt_json: dict, out_dir: Path) -> Path`
+- `plot_09_dimprec3_and_bernstein(dp_json: dict, out_dir: Path) -> Path`
+- `plot_10_qwen_complex_representation(qc_json: dict, out_dir: Path) -> Path`
+- `plot_11_2d_zonotope_refinement(dp_json: dict, out_dir: Path) -> Path`
+- `plot_12_scale_transfer_matrix(out_dir: Path) -> Path`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1443,6 +1461,28 @@ Study C (2026-12-06): Complex Geometry, Operator Commutants & Historical Audit (
 - `run_part3_dimension_precision_information_and_frontiers() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_complex_representation_qwen_and_marc.py
+Phase C Study 4: `COMPLEX-REPRESENTATION-0`, Decoding Gate (§10), Multi-Frequency RoPE Commutant (§2J), and Four-Contract Symbolic Archive Accounting (§2K, §14).
+
+- `_bf16_u16_to_f32(u16: np.ndarray) -> np.ndarray`
+- `_f32_to_bf16_u16_rne(f32: np.ndarray) -> np.ndarray`
+- `_wirtinger_anti_mass_adjacent(w_f64: np.ndarray) -> dict[str, float | None]` — Compute exact Wirtinger decomposition `W = W_c + W_a` under adjacent 2D plane pairing
+- `_wirtinger_anti_mass_halfsplit(w_f64: np.ndarray) -> float | None` — Compute Wirtinger `anti_mass` under native half-split RoPE pairing `(r, r + H/2)`
+- `encode_expsignmant_split_zlib(u16_mat: np.ndarray) -> bytes` — Bit-exact `DFloat11`-style exponent / (sign+mantissa) plane split + zlib-9 container.
+- `decode_expsignmant_split_zlib(blob: bytes) -> np.ndarray`
+- `encode_wirtinger_xor_residual_zlib(u16_mat: np.ndarray, half_split: bool=False) -> bytes` — 100% bit-exact Wirtinger complex-linear predictor + exact `uint16` XOR residual container:
+- `decode_wirtinger_xor_residual_zlib(blob: bytes) -> np.ndarray`
+- `encode_paired_monotone_int_lift_zlib(u16_mat: np.ndarray) -> bytes` — 100% bit-exact reversible integer lifting on paired channels `(u, v)`:
+- `decode_paired_monotone_int_lift_zlib(blob: bytes) -> np.ndarray`
+- `encode_lowrank_bf16_plus_exact_xor_residual(u16_mat: np.ndarray, rank: int=16) -> bytes` — 100% bit-exact Low-Rank (`rank=r`) BF16 predictor + exact `uint16` XOR residual:
+- `decode_lowrank_bf16_plus_exact_xor_residual(blob: bytes) -> np.ndarray`
+- `_marc_compress_size_with_roundtrip(raw_bytes: bytes, use_marb: bool=False) -> int | None` — Invoke native C++ `axiom-marc` binary and verify bit-exact `sha256` round-trip.
+- `run_rope_commutant_and_bf16_reversibility_audit() -> dict[str, Any]` — §2J & §9.1: Multi-frequency RoPE group commutant vs single-`J`, plus exhaustive
+- `_evaluate_coders_on_bf16_block(u16_mat: np.ndarray, include_lowrank: bool=True) -> dict[str, Any]` — Run all bit-exact self-contained BF16 coders on `u16_mat`, verify 100% bit-exact
+- `run_synthetic_controls_and_qwen_bf16_study() -> dict[str, Any]` — §9 & §10: Synthetic positive/negative controls, continuous `anti_mass` crossover sweep,
+- `run_four_contract_symbolic_archive_study() -> dict[str, Any]` — §2K & §14: Separate the four reconstruction contracts on the 128-network rational
+- `main() -> None`
+
 ### scripts/study_dimprec2_infogeom_multilayer_and_stellar.py
 Dimension-Precision-Computation Smoothness Frontiers (`DIMENSION-PRECISION-INFORMATION-2`, §5 & §9), Functional Information Geometry & Coarse-Graining (§6), Certified Multilayer Zonotope & Lean 4 Pathwise Reduction (`EPSILON-REDUCTION-CERT-2`, §8), Native `axiom` C++23 `RootSum` Qualification Bridge (§11), and Classical Lane-Emden / Critical Threshold Reference Mathematics (§12).
 
@@ -1459,6 +1499,17 @@ Dimension-Precision-Computation Smoothness Frontiers (`DIMENSION-PRECISION-INFOR
 - `_run_part4_stellar_and_horizon_reference() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_dimprec3_and_multilayer_cert_2d.py
+Phase C Study 3: `DIMPREC-3`, `MULTILAYER-CERT-2D-0`, & `AXIOM-LEAN-MIXED-INT-0` Bridge (§2H, §2I, §2J, §8, §12, §13).
+
+- `_find_lean_bins() -> tuple[str, str]`
+- `_orthonormal_legendre_coeffs(fn, L: float=2.0, max_deg: int=48, n_quad: int=128) -> tuple[np.ndarray, float]`
+- `run_dimprec3_study() -> dict[str, Any]` — §2I, §2J, & §8: Packed byte-aligned `WCRD` multi-band vs uniform containers,
+- `_train_2d_mlp(target_fn, hidden_dims: list[int], seed: int, steps: int=1600) -> MultilayerTanhMLP`
+- `run_multilayer_cert_2d_and_rigorous_1d_audit() -> dict[str, Any]` — §2H & §12: Rigorous `mpmath.iv` 1D vs Phase-B `float64` audit + 2D adaptive zonotopes + 2D Lean 4.
+- `run_axiom_mixed_lean_bridge_qualification() -> dict[str, Any]` — §13: Qualify `axiom_sym` (`INTERFACE_VERSION = 10`) mixed transcendental + rational +
+- `main() -> None`
+
 ### scripts/study_epsilon_reduction_and_rootsum_lean.py
 Study A (2026-12-06): Report-Challenge Verification (§1), Certified Epsilon-Approximate Network Reduction (`EPSILON-REDUCTION-CERT-1`, §2), Lean 4 `RootSum` Algebraic-Trace Certificates (`LEAN-ROOTSUM-TRACE-0`, §9), and `MARC v2` / `MARB v2.4` Symbolic CSE (§11).
 
@@ -1472,6 +1523,20 @@ Study A (2026-12-06): Report-Challenge Verification (§1), Certified Epsilon-App
 - `run_part3_rootsum_lean_verification() -> dict[str, Any]`
 - `_build_reversible_cse_archive(nets: list[TanhMLP1D]) -> tuple[bytes, list[TanhMLP1D]]` — Reversible dictionary CSE over canonical `tanh(a*x + b)` basis atoms across a corpus
 - `run_part4_marc_marb_cse() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_fcc_reg0_and_functional_mdl2.py
+Phase C Study 1: `FCC-REG-0` & `FUNCTIONAL-MDL-2` (§2A–2D, §3, §4).
+
+- `class OneLayerTanhNet` (forward)
+- `_eval_target(task_id: str, x: np.ndarray, rng_noise: np.random.Generator | None=None) -> np.ndarray`
+- `_extract_orthonormal_legendre_coeffs(fn, domain_half_width: float=2.0, max_deg: int=48, n_quad: int=96) -> np.ndarray`
+- `_spectral_min_bytes_strict_tol(net_eval_fn, x_sel: np.ndarray, x_val: np.ndarray, *, domain_half_width: float=2.0, tol_l2: float=0.03) -> dict[str, Any]` — Select minimum-byte `legendre_int16` WCRD container meeting `D_L2 <= tol_l2` on
+- `_torch_net_to_rational_tanh1d(model: OneLayerTanhNet, denom_cap: int=2000) -> TanhMLP1D`
+- `_best_executable_twopart_wmdl(model: OneLayerTanhNet, x_tr: np.ndarray, y_tr: np.ndarray, *, domain_half_width: float=2.0, delta_y: float=0.001) -> dict[str, Any]` — Construct the minimum-byte executable two-part `WMDL` container over candidate
+- `run_fcc_reg0_study() -> dict[str, Any]` — §3 `FCC-REG-0`: Regularization arms + direct small-network births across `n = 4` seeds.
+- `run_functional_mdl2_trajectories() -> dict[str, Any]` — §2A–2C & §4 `FUNCTIONAL-MDL-2`: Executable `WMDL` two-part trajectories across 6 task families.
+- `run_mod17_commutativity_deconfounded() -> dict[str, Any]` — §2D: Deconfound `(a + b) mod 17` commutative mirror leakage from true out-of-orbit
 - `main() -> None`
 
 ### scripts/study_formal_equivalence_and_symmetries.py
@@ -1601,6 +1666,22 @@ STRUCTURAL-REDUCTION-FINGERPRINT-RD-0: - Part 1 (§3): Exact mathematical networ
 - `run_part3_combining_small_networks() -> dict`
 - `run_part4_self_contained_rate_distortion() -> dict`
 - `run_part5_axiom_rootsum_and_marb_v24() -> dict`
+- `main() -> None`
+
+### scripts/study_shared_invariant2_and_dynamics2_slt.py
+Phase C Study 2: `SHARED-INVARIANT-2`, `LEARNING-DYNAMICS-2`, & `SINGULAR-LEARNING-GEOMETRY-0` (§2E, §2F, §2G, §5, §6, §7, §11).
+
+- `_spearman_abs(a: np.ndarray, b: np.ndarray) -> float`
+- `_so2_rotational_variation(trunk_fn, radii: tuple[float, ...]=(0.5, 1.0, 1.4), n_angles: int=64) -> float` — Direct rotational non-invariance ratio:
+- `_eval_4task_targets(suite: str, x: np.ndarray) -> np.ndarray`
+- `class SharedBottleneck4Task` (latent, forward)
+- `class Independent4Task` (forward)
+- `class OracleR2Heads` (forward)
+- `run_shared_invariant2() -> dict[str, Any]` — §2F & §5: 5-seed, 5-split replication with depth/param-matched controls & negative controls.
+- `_exact_full_hessian_eigh(loss_scalar: torch.Tensor, params: list[torch.Tensor]) -> tuple[float, float, float]` — Compute exact full symmetric Hessian `H` via autograd and `torch.linalg.eigh`
+- `_power_iter_abs_top(loss_scalar: torch.Tensor, params: list[torch.Tensor], n_iter: int=25) -> float`
+- `run_learning_dynamics2() -> dict[str, Any]` — §2E, §2G, §6, & §11: Full Hessian eigh EoS, multi-task/ladder divergence, & 19M audit.
+- `run_singular_learning_geometry0() -> dict[str, Any]` — §7 `SINGULAR-LEARNING-GEOMETRY-0`: Watanabe RLCT (`lambda`) vs `d / 2`, algebraic
 - `main() -> None`
 
 ### scripts/study_wc4_qualification_generalization_2d.py

@@ -1403,6 +1403,9 @@ _KIND_WAVELET_HAAR_INT16 = 12
 _KIND_WAVELET_DB4_INT16 = 13
 _KIND_TANH1D_RAT = 14
 _KIND_TANH1D_FP16 = 15
+_KIND_SPECTRAL_MULTIBAND = 16
+
+_WMDL_MAGIC = b"WMDL"
 
 
 def _pack_svarint(val: int) -> bytes:
@@ -1896,4 +1899,302 @@ def decode_self_contained_repr(blob: bytes):
 
         return {"domain_half_width": half_w, "sym_expr": s_txt, "eval": _eval_sym}
 
+    if kind_id == _KIND_SPECTRAL_MULTIBAND:
+        basis_subkind, n_bands = struct.unpack("<BB", blob[pos : pos + 2])
+        pos += 2
+        band_specs: list[tuple[int, int, float]] = []
+        total_bits = 0
+        for _ in range(n_bands):
+            cnt, bits = struct.unpack("<BB", blob[pos : pos + 2])
+            pos += 2
+            if bits > 0:
+                (scale_f32,) = struct.unpack("<f", blob[pos : pos + 4])
+                pos += 4
+            else:
+                scale_f32 = 0.0
+            band_specs.append((int(cnt), int(bits), float(scale_f32)))
+            total_bits += int(cnt) * int(bits)
+
+        packed_bytes_len = (total_bits + 7) // 8
+        payload = blob[pos : pos + packed_bytes_len]
+        pos += packed_bytes_len
+        assert pos == len(blob), "Unconsumed trailing bytes in WCRD multiband container"
+
+        # Unpack LSB-first bit stream across active bands:
+        bit_acc = int.from_bytes(payload, "little") if packed_bytes_len > 0 else 0
+        bit_cursor = 0
+        c_list: list[float] = []
+        for cnt, bits, scale_f32 in band_specs:
+            if bits == 0:
+                c_list.extend([0.0] * cnt)
+                continue
+            qmax = (1 << (bits - 1)) - 1
+            mask = (1 << bits) - 1
+            for _ in range(cnt):
+                u_val = (bit_acc >> bit_cursor) & mask
+                bit_cursor += bits
+                q_signed = int(u_val) - qmax
+                c_list.append(float(q_signed) * scale_f32)
+
+        c_hat = np.asarray(c_list, dtype=np.float64)
+        deg = max(0, len(c_hat) - 1)
+
+        def _eval_mb_spec(x_in):
+            x_arr = np.asarray(x_in, dtype=np.float64)
+            u = np.clip(x_arr / half_w, -1.0, 1.0)
+            if basis_subkind == 0:
+                scaled_c = np.array([c_hat[m] * math.sqrt(2 * m + 1) for m in range(len(c_hat))])
+                return np.polynomial.legendre.legval(u, scaled_c)
+            if basis_subkind == 1:
+                return np.polynomial.chebyshev.chebval(u, c_hat)
+            out = np.full_like(x_arr, c_hat[0] if len(c_hat) else 0.0, dtype=np.float64)
+            n_harm = (len(c_hat) - 1) // 2
+            for m in range(1, n_harm + 1):
+                ang = (m * math.pi / half_w) * x_arr
+                out = out + c_hat[2 * m - 1] * np.cos(ang) + c_hat[2 * m] * np.sin(ang)
+            return out
+
+        return {
+            "domain_half_width": half_w,
+            "basis_subkind": basis_subkind,
+            "bands": band_specs,
+            "coeffs": c_hat,
+            "degree": deg,
+            "eval": _eval_mb_spec,
+        }
+
     raise ValueError(f"Unknown decoded WCRD kind_id {kind_id}")
+
+
+def encode_multiband_spectral_container(
+    coeffs: np.ndarray,
+    bands: list[tuple[int, int]],
+    *,
+    domain_half_width: float = 2.0,
+    basis: str = "legendre",
+) -> tuple[bytes, dict[str, Any]]:
+    """Pack a 1D spectral expansion into a byte-aligned, self-decoding `WCRD` container
+    (`_KIND_SPECTRAL_MULTIBAND = 16`) with complete accounting of header, band descriptors,
+    per-band `float32` scales, and byte-aligned bit-packed payload (`§2I`, `§8 DIMPREC-3`).
+
+    Args:
+      `coeffs`: 1D array of exact orthonormal basis coefficients `c_0, c_1, ...`.
+      `bands`: list of `(count_b, bits_b)` pairs (`0 <= bits_b <= 16`). Modes beyond
+               `sum(count_b)` are truncated; `bits_b == 0` encodes an explicit skipped
+               zero-bit band (`2 B` descriptor, `0 B` scale, `0` payload bits).
+      `basis`: `"legendre"` (orthonormal `sqrt(2m+1) P_m(u)`), `"chebyshev"`, or `"fourier"`.
+    """
+    basis_map = {"legendre": 0, "chebyshev": 1, "fourier": 2}
+    if basis not in basis_map:
+        raise ValueError(f"Unsupported multiband basis {basis!r}")
+    c_f64 = np.asarray(coeffs, dtype=np.float64).reshape(-1)
+    assert 1 <= len(bands) <= 32
+
+    hdr = bytearray(struct.pack("<4sBBfBB", _WCRD_MAGIC, 1, _KIND_SPECTRAL_MULTIBAND, float(domain_half_width), basis_map[basis], len(bands)))
+    header_bytes = len(hdr)  # 12 B
+
+    bit_acc = 0
+    bit_cursor = 0
+    mode_cursor = 0
+    desc_bytes = 0
+    active_modes = 0
+    band_audit: list[dict[str, Any]] = []
+
+    for cnt, bits in bands:
+        cnt_i = int(cnt)
+        bits_i = int(bits)
+        assert 1 <= cnt_i <= 255 and 0 <= bits_i <= 16
+        seg = np.zeros(cnt_i, dtype=np.float64)
+        avail = max(0, min(cnt_i, len(c_f64) - mode_cursor))
+        if avail > 0:
+            seg[:avail] = c_f64[mode_cursor : mode_cursor + avail]
+        mode_cursor += cnt_i
+
+        if bits_i == 0:
+            hdr.extend(struct.pack("<BB", cnt_i, 0))
+            desc_bytes += 2
+            band_audit.append({"count": cnt_i, "bits": 0, "scale_fp32": 0.0, "descriptor_bytes": 2, "payload_bits": 0})
+            continue
+
+        assert bits_i >= 2, "Signed symmetric integer band requires bits >= 2 (or 0 to skip)"
+        qmax = (1 << (bits_i - 1)) - 1
+        max_abs = float(np.max(np.abs(seg))) if cnt_i > 0 else 0.0
+        raw_scale = max(max_abs / float(qmax), 1e-12)
+        # Pin to exact stored IEEE float32 scale BEFORE quantizing so encoder & decoder agree bit-exactly:
+        scale_bytes = struct.pack("<f", float(raw_scale))
+        (scale_f32,) = struct.unpack("<f", scale_bytes)
+
+        hdr.extend(struct.pack("<BB", cnt_i, bits_i))
+        hdr.extend(scale_bytes)
+        desc_bytes += 6
+        active_modes += cnt_i
+
+        q_signed = np.clip(np.round(seg / float(scale_f32)), -qmax, qmax).astype(np.int64)
+        for qv in q_signed:
+            u_val = int(qv) + qmax  # in `[0, 2*qmax] subset [0, 2^bits - 1]`
+            bit_acc |= (u_val << bit_cursor)
+            bit_cursor += bits_i
+
+        band_audit.append(
+            {
+                "count": cnt_i,
+                "bits": bits_i,
+                "scale_fp32": float(scale_f32),
+                "descriptor_bytes": 6,
+                "payload_bits": cnt_i * bits_i,
+            }
+        )
+
+    packed_payload_bytes = (bit_cursor + 7) // 8
+    padding_bits = 8 * packed_payload_bytes - bit_cursor
+    payload = bit_acc.to_bytes(packed_payload_bytes, "little") if packed_payload_bytes > 0 else b""
+    blob = bytes(hdr) + payload
+    accounting = {
+        "header_bytes": header_bytes,
+        "band_descriptor_bytes": desc_bytes,
+        "total_metadata_bytes": header_bytes + desc_bytes,
+        "nominal_payload_bits": bit_cursor,
+        "byte_alignment_padding_bits": padding_bits,
+        "packed_payload_bytes": packed_payload_bytes,
+        "total_container_bytes": len(blob),
+        "active_modes": active_modes,
+        "total_covered_modes": mode_cursor,
+        "bands": band_audit,
+    }
+    return blob, accounting
+
+
+def encode_twopart_mdl_dataset_container(
+    x_data: np.ndarray,
+    y_data: np.ndarray,
+    model_wcrd_blob: bytes,
+    *,
+    delta_y: float = 1e-3,
+    cert_blob: bytes = b"",
+) -> tuple[bytes, dict[str, Any]]:
+    """Implement an actual executable, bit-exact two-part Minimum Description Length (MDL)
+    container (`magic = b"WMDL"`, `§2A`, `§4 FUNCTIONAL-MDL-2`):
+      1. Quantizes dataset targets `y_i` at explicit precision quantum `delta_y` (`float32`):
+           `q_y[i] = round(y_i / delta_y_f32)`.
+      2. Decodes `g_tilde = decode_self_contained_repr(model_wcrd_blob)["eval"]` (or zero
+         predictor when `model_wcrd_blob == b""` for the null zero-model data-only code!)
+         and computes discrete integer residuals RELATIVE TO THE DECODED MODEL:
+           `r[i] = q_y[i] - round(g_tilde(x_i) / delta_y_f32)`.
+      3. Encodes `r[0..N-1]` as zigzag-LEB128 signed varints and picks the shorter of raw
+         varints (`codec_id = 0`) vs `zlib(level=9)` (`codec_id = 1`), recording `codec_id`
+         in the 22-byte framing header (`"WMDL"` + `ver` + `codec_id` + `delta_y_f32` +
+         `n_pts_u32` + `model_len_u32` + `cert_len_u32`).
+    Decoding with `decode_twopart_mdl_dataset_container(container, x_data)` reconstructs
+    `q_y * delta_y_f32` with ZERO integer discrepancy!
+    """
+    import zlib
+
+    x_arr = np.asarray(x_data, dtype=np.float64).reshape(-1)
+    y_arr = np.asarray(y_data, dtype=np.float64).reshape(-1)
+    assert x_arr.shape == y_arr.shape
+    n_pts = len(y_arr)
+
+    dy_bytes = struct.pack("<f", float(delta_y))
+    (dy_f32,) = struct.unpack("<f", dy_bytes)
+    assert dy_f32 > 0.0
+
+    q_y = np.round(y_arr / float(dy_f32)).astype(np.int64)
+    if len(model_wcrd_blob) == 0:
+        q_pred = np.zeros(n_pts, dtype=np.int64)
+        y_pred = np.zeros(n_pts, dtype=np.float64)
+    else:
+        dec = decode_self_contained_repr(model_wcrd_blob)
+        y_pred = np.asarray(dec["eval"](x_arr), dtype=np.float64).reshape(-1)
+        q_pred = np.round(y_pred / float(dy_f32)).astype(np.int64)
+
+    res_int = q_y - q_pred
+    raw_varints = bytearray()
+    for rv in res_int:
+        raw_varints.extend(_pack_svarint(int(rv)))
+    raw_b = bytes(raw_varints)
+    z_b = zlib.compress(raw_b, level=9)
+    if len(z_b) < len(raw_b):
+        codec_id = 1
+        res_payload = z_b
+    else:
+        codec_id = 0
+        res_payload = raw_b
+
+    framing = struct.pack(
+        "<4sBBfIII",
+        _WMDL_MAGIC,
+        1,
+        codec_id,
+        float(dy_f32),
+        n_pts,
+        len(model_wcrd_blob),
+        len(cert_blob),
+    )
+    full_blob = framing + model_wcrd_blob + cert_blob + res_payload
+    recon_mse_vs_raw_y = float(np.mean((q_y.astype(np.float64) * float(dy_f32) - y_arr) ** 2))
+    model_only_mse = float(np.mean((y_pred - y_arr) ** 2))
+    stats = {
+        "framing_metadata_bytes": len(framing),
+        "model_wcrd_bytes": len(model_wcrd_blob),
+        "certificate_bytes": len(cert_blob),
+        "residual_bytes": len(res_payload),
+        "raw_varint_residual_bytes": len(raw_b),
+        "residual_codec": "zlib9_svarint" if codec_id == 1 else "raw_svarint",
+        "total_twopart_bytes": len(full_blob),
+        "total_twopart_bits": 8 * len(full_blob),
+        "delta_y_fp32": float(dy_f32),
+        "n_points": n_pts,
+        "decoded_model_mse": model_only_mse,
+        "twopart_reconstructed_mse": recon_mse_vs_raw_y,
+        "max_abs_int_residual": int(np.max(np.abs(res_int))) if n_pts > 0 else 0,
+        "zero_residual_fraction": float(np.mean(res_int == 0)) if n_pts > 0 else 1.0,
+    }
+    return full_blob, stats
+
+
+def decode_twopart_mdl_dataset_container(blob: bytes, x_data: np.ndarray) -> dict[str, Any]:
+    """Standalone decoder for `WMDL` two-part MDL containers; reconstructs the exact
+    quantized targets `q_y` and `y_quant = q_y * delta_y_f32` from `blob` and `x_data`."""
+    import zlib
+
+    if len(blob) < 22 or blob[:4] != _WMDL_MAGIC:
+        raise ValueError("Invalid WMDL container magic")
+    _, ver, codec_id, dy_f32, n_pts, model_len, cert_len = struct.unpack("<4sBBfIII", blob[:22])
+    if ver != 1:
+        raise ValueError(f"Unsupported WMDL version {ver}")
+    x_arr = np.asarray(x_data, dtype=np.float64).reshape(-1)
+    assert len(x_arr) == n_pts
+
+    pos = 22
+    model_blob = blob[pos : pos + model_len]
+    pos += model_len
+    cert_blob = blob[pos : pos + cert_len]
+    pos += cert_len
+    res_payload = blob[pos:]
+
+    if model_len == 0:
+        y_pred = np.zeros(n_pts, dtype=np.float64)
+        q_pred = np.zeros(n_pts, dtype=np.int64)
+    else:
+        dec = decode_self_contained_repr(model_blob)
+        y_pred = np.asarray(dec["eval"](x_arr), dtype=np.float64).reshape(-1)
+        q_pred = np.round(y_pred / float(dy_f32)).astype(np.int64)
+
+    raw_b = zlib.decompress(res_payload) if codec_id == 1 else res_payload
+    r_pos = 0
+    res_int = np.zeros(n_pts, dtype=np.int64)
+    for i in range(n_pts):
+        val, r_pos = _unpack_svarint(raw_b, r_pos)
+        res_int[i] = val
+    assert r_pos == len(raw_b), "Unconsumed residual bytes in WMDL container"
+
+    q_y = q_pred + res_int
+    y_quant = q_y.astype(np.float64) * float(dy_f32)
+    return {
+        "delta_y_fp32": float(dy_f32),
+        "q_y": q_y,
+        "y_quant": y_quant,
+        "y_model_pred": y_pred,
+        "residuals_int": res_int,
+        "certificate_bytes": cert_blob,
+    }
