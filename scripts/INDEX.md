@@ -1054,6 +1054,17 @@ Generate all 12 Phase C publication-grade PNG figures (`fig_c01` .. `fig_c12`) d
 - `plot_12_scale_transfer_matrix(out_dir: Path) -> Path`
 - `main() -> None`
 
+### scripts/gen_phase_d_addendum_krylov_plots_and_tables.py
+Generate receipt-driven Phase D Addendum figures (`fig_d13`..`fig_d16`) and programmatic Markdown summary tables from `logs/research_2026_12_07e/krylov_representation0_and_operator_cost0.json`.
+
+- `_setup_style() -> None`
+- `plot_fig_d13(rec: dict[str, Any], out_dir: Path) -> Path`
+- `plot_fig_d14(rec: dict[str, Any], out_dir: Path) -> Path`
+- `plot_fig_d15(rec: dict[str, Any], out_dir: Path) -> Path`
+- `plot_fig_d16(rec: dict[str, Any], out_dir: Path) -> Path`
+- `generate_markdown_tables(rec: dict[str, Any], out_dir: Path) -> Path`
+- `main() -> None`
+
 ### scripts/gen_phase_d_plots_and_tables.py
 Receipt-driven figure and Markdown-table generator for Phase D (`§2J`, `§18`).
 
@@ -1595,6 +1606,19 @@ Information theory (apparent randomness vs mathematical structure), recurring ra
 - `_householder_qr_lstsq_fp64(a: np.ndarray, b: np.ndarray) -> np.ndarray` — Explicit textbook Householder QR least-squares solver in IEEE-754 binary64
 - `run_part3_conditioning_qr_svd_vs_normal_eq() -> dict` — Compare rectangular Vandermonde least squares A in Q^{24 x n} (n in {6, 8, 10, 12})
 - `main() -> int`
+
+### scripts/study_krylov_representation_and_operator_calculus.py
+Phase D Addendum experimental driver: `KRYLOV-REPRESENTATION-0` & `STRUCTURED-OPERATOR-COST-0`.
+
+- `_find_lean_bins() -> tuple[str, str]`
+- `run_exact_qi_axiom_and_lean_verification() -> dict[str, Any]`
+- `_time_us(fn: Any, n_rep: int=25) -> float`
+- `run_structured_operator_cost_battery() -> dict[str, Any]`
+- `_synthetic_2d_test_field(size: int) -> np.ndarray` — Deterministic `scipy`-free 2D physical wave + localized Gaussian + circular aperture step field
+- `_build_2d_neumann_laplacian_dense(size: int) -> np.ndarray`
+- `run_krylov_dct_inpainting_deconfounding() -> dict[str, Any]` — Deconfound Claude block `S` vs Trivial Shift `J_n` vs Direct 2D DCT across `7` causal arms
+- `run_krylov_vs_mathematical_bases_benchmark() -> dict[str, Any]` — Compare `11` representation arms with COMPLETE serialized `(T, x, c)` byte accounting
+- `main() -> None`
 
 ### scripts/study_learning_basins0.py
 Phase D `§7 LEARNING-BASINS-0`: Optimization Basins, Lottery-Ticket Width Redundancy, and Invariant Symmetry Separatrices.

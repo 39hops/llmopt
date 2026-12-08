@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 212, reproduce-pinned 10, results-cited 611, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1032; library rows that are also doc-cited: 206)
+Census: library 212, reproduce-pinned 10, results-cited 613, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1034; library rows that are also doc-cited: 206)
 
 ## scratch/
 
@@ -963,6 +963,7 @@ Census: library 212, reproduce-pinned 10, results-cited 611, spec-cited 74, tool
 | gen | gen_magic_labels.py | results-cited | RESULTS, specs, TOOLING | RESULTS×3, specs×1, TOOLING×2 | — | — | — | — |
 | gen | gen_mathgen_pins.py | results-cited | RESULTS, specs | RESULTS×1, specs×2 | — | — | 1 | — |
 | gen | gen_phase_c_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| gen | gen_phase_d_addendum_krylov_plots_and_tables.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | gen | gen_phase_d_plots_and_tables.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_policy_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_prereg_adjudication_pins.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
@@ -1020,6 +1021,7 @@ Census: library 212, reproduce-pinned 10, results-cited 611, spec-cited 74, tool
 | study | study_functional_circuit_complexity.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_historical_reverify_tokenization_and_axiom_v3.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_infotheory_ratios_and_qr.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_krylov_representation_and_operator_calculus.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_learning_basins0.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_learning_dynamics_and_stability.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_math_ir_discovery_compositional_and_fmdl3.py | results-cited | RESULTS | RESULTS×8 | — | — | — | — |
