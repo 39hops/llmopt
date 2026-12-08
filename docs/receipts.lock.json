@@ -7374,6 +7374,13 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_07e/krylov_representation0_and_operator_cost0.json": {
+   "bytes": 69457,
+   "exists": true,
+   "sha256": "3b0be82b9baa173a78b3fa7f314ec9c2d6c46a9f1572bbd077809790a3e09eeb",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

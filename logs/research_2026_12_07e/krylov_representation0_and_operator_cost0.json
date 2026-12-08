@@ -1,0 +1,2089 @@
+{
+  "experiment": "KRYLOV-REPRESENTATION-0-AND-STRUCTURED-OPERATOR-COST-0",
+  "date": "2026-12-07",
+  "papers_reviewed": {
+    "lesniewski_2026": "arXiv:2612.05491v1 (From invariant subspaces to universal approximation in optimization, Dec 3, 2026)",
+    "claude_isp_2026": "hexagon:2612.00240v1 (A counterexample to the invariant subspace problem on l2, Dec 2, 2026; anthropics/formal-math/isp-hilbert-spaces)"
+  },
+  "scipy_imported": false,
+  "elapsed_seconds": 9.668718291446567,
+  "part1_exact_qi_axiom_and_lean4": {
+    "exact_qi_blocks": {
+      "rational_6x6_d2_D3": {
+        "d": 2,
+        "D": 3,
+        "n": 6,
+        "lemma31_mod_zd_holds": true,
+        "xy_commute_exact": true,
+        "y_nilpotent_D_exact": true,
+        "g_unit_upper_triangular_exact": true,
+        "k_nilpotent_d_exact": true,
+        "g_ginv_identity_exact": true,
+        "s_to_d_equals_eps_y_exact": true,
+        "s_to_n_zero_cayley_hamilton_exact": true,
+        "s_to_n_minus_1_e0_nonzero_minimal_poly_deg_n": true,
+        "proper_invariant_subspace_kernel_dims_1_to_n_minus_1": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected_kernel_dims_1_to_n_minus_1": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slot_triangular_canonical_subspace_equals_coordinate_prefix_all_m": true,
+        "nontrivial_1d_invariant_eigenvector_in_ker_s": true,
+        "s_matrix_rational_entries": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1/4",
+            "-1/16",
+            "-1/32",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/8",
+            "1/16",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/4",
+            "-1/16",
+            "-1/32",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/8",
+            "1/16",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/4",
+            "0"
+          ]
+        ]
+      },
+      "real_multiplier_impossibility_control_9x9_d3_D3": {
+        "d": 3,
+        "D": 3,
+        "lemma31_mod_zd_holds": false,
+        "y_nilpotent_D_exact": false
+      },
+      "complex_qi_12x12_d3_D4": {
+        "d": 3,
+        "D": 4,
+        "n": 12,
+        "lemma31_mod_zd_holds": true,
+        "xy_commute_exact": true,
+        "y_nilpotent_D_exact": true,
+        "g_unit_upper_triangular_exact": true,
+        "k_nilpotent_d_exact": true,
+        "g_ginv_identity_exact": true,
+        "s_to_d_equals_eps_y_exact": true,
+        "s_to_n_zero_cayley_hamilton_exact": true,
+        "s_to_n_minus_1_e0_nonzero_minimal_poly_deg_n": true,
+        "proper_invariant_subspace_kernel_dims_1_to_n_minus_1": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "expected_kernel_dims_1_to_n_minus_1": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "slot_triangular_canonical_subspace_equals_coordinate_prefix_all_m": true,
+        "nontrivial_1d_invariant_eigenvector_in_ker_s": true,
+        "s_matrix_rational_entries": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1/4",
+            "0",
+            "-1/8",
+            "0",
+            "-1/32",
+            "0",
+            "(0)+(1/128)i",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4",
+            "0",
+            "0",
+            "0",
+            "1/32",
+            "0",
+            "(1/128)+(-1/128)i",
+            "0",
+            "1/512",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2",
+            "0",
+            "1/8",
+            "0",
+            "(0)+(-1/32)i",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/4",
+            "0",
+            "(-1/8)+(1/8)i",
+            "0",
+            "(0)+(1/16)i",
+            "0",
+            "(-1/128)+(1/128)i",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/4",
+            "0",
+            "0",
+            "0",
+            "(0)+(-1/32)i",
+            "0",
+            "(0)+(-1/128)i",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/2",
+            "0",
+            "(1/8)+(-1/8)i",
+            "0",
+            "1/32",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/4",
+            "0",
+            "-1/8",
+            "0",
+            "-1/32",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/4",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/2",
+            "0",
+            "1/8",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/4",
+            "0"
+          ]
+        ]
+      },
+      "complex_qi_30x30_d3_D10_lesniewski_multipliers": {
+        "d": 3,
+        "D": 10,
+        "n": 30,
+        "lemma31_mod_zd_holds": true,
+        "xy_commute_exact": true,
+        "y_nilpotent_D_exact": true,
+        "g_unit_upper_triangular_exact": true,
+        "k_nilpotent_d_exact": true,
+        "g_ginv_identity_exact": true,
+        "s_to_d_equals_eps_y_exact": true,
+        "s_to_n_zero_cayley_hamilton_exact": true,
+        "s_to_n_minus_1_e0_nonzero_minimal_poly_deg_n": true,
+        "proper_invariant_subspace_kernel_dims_1_to_n_minus_1": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "expected_kernel_dims_1_to_n_minus_1": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "slot_triangular_canonical_subspace_equals_coordinate_prefix_all_m": true,
+        "nontrivial_1d_invariant_eigenvector_in_ker_s": true
+      }
+    },
+    "axiom_sym_iv11_operator_polynomial_checks": {
+      "lemma31_d3_D10_polynomial_congruence": {
+        "backend": "axiom_sym_cpp23_iv11",
+        "classification": "EXACT_IDENTITY",
+        "lhs_domain_conditions": [],
+        "rhs_domain_conditions": [],
+        "extra_conditions_required": [],
+        "witness_point": {},
+        "witness_abs_diff": 0.0
+      },
+      "chebyshev_t4_three_term_recurrence": {
+        "backend": "axiom_sym_cpp23_iv11",
+        "classification": "EXACT_IDENTITY",
+        "lhs_domain_conditions": [],
+        "rhs_domain_conditions": [],
+        "extra_conditions_required": [],
+        "witness_point": {},
+        "witness_abs_diff": 0.0
+      },
+      "horner_vs_monomial_degree4": {
+        "backend": "axiom_sym_cpp23_iv11",
+        "classification": "EXACT_IDENTITY",
+        "lhs_domain_conditions": [],
+        "rhs_domain_conditions": [],
+        "extra_conditions_required": [],
+        "witness_point": {},
+        "witness_abs_diff": 0.0
+      }
+    },
+    "lean4_formal_certificates": {
+      "theorems_verified": [
+        "claude_block_6x6_exact_identities",
+        "real_lemma31_multipliers_impossible_d_ge_3",
+        "plane_rotation_power_homomorphism",
+        "chebyshev_three_term_cos_calculus",
+        "eigenvector_krylov_1d_trap"
+      ],
+      "kernel_accepted_count": 5,
+      "total_emitted": 5,
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "lean_wall_seconds": 7.0819761250168085
+    }
+  },
+  "part2_structured_operator_cost0": {
+    "operators_7x_strategies": {
+      "ForwardShift_Jn": {
+        "n": 256,
+        "degree_m": 48,
+        "operator_storage_bytes": {
+          "dense_fp64": 524288,
+          "math_ir_index_rule": 18
+        },
+        "latency_us": {
+          "explicit_dense_powers": 4583.382047712803,
+          "sequential_dense_matvec": 252.41668336093426,
+          "matrix_free_horner": 60.05831528455019,
+          "closed_form_fft_toeplitz": 14.218233991414309
+        },
+        "max_abs_diff_horner_vs_powers": 1.3322676295501878e-15,
+        "max_abs_diff_fft_vs_powers": 1.7763568394002505e-15
+      },
+      "CyclicShift_Cn": {
+        "n": 256,
+        "degree_m": 48,
+        "operator_storage_bytes": {
+          "dense_fp64": 524288,
+          "math_ir_mod_index_rule": 20
+        },
+        "latency_us": {
+          "explicit_dense_powers": 4566.131935765346,
+          "matrix_free_horner": 166.31875187158585,
+          "closed_form_fft_dft": 16.85104798525572
+        },
+        "max_abs_diff_fft_vs_powers": 1.7763568394002505e-15
+      },
+      "ClaudeBlock_SparseNilpotent_n258": {
+        "n": 258,
+        "nnz": 704,
+        "degree_m": 48,
+        "operator_storage_bytes": {
+          "dense_complex128": 1065024,
+          "csr_sparse_complex128": 15116,
+          "parametric_generator_seed_spec": 24
+        },
+        "latency_us": {
+          "explicit_dense_powers": 18524.35003966093,
+          "sparse_csr_horner": 445.25332748889923,
+          "reorthogonalized_arnoldi_basis_gen": 2016.0780986770988
+        },
+        "max_abs_diff_sparse_horner_vs_dense_powers": 1.1157603309187458e-15
+      },
+      "Diagonal_GridMultiplication": {
+        "n": 256,
+        "degree_m": 48,
+        "operator_storage_bytes": {
+          "dense_fp64": 524288,
+          "diagonal_fp64": 2048,
+          "math_ir_linspace_spec": 22
+        },
+        "latency_us": {
+          "explicit_dense_powers": 4560.180784513553,
+          "matrix_free_horner": 45.66614516079426,
+          "closed_form_vectorized_horner": 31.36319573968649,
+          "chebyshev_clenshaw_3term": 76.60070744653542
+        },
+        "max_abs_diff_vectorized_vs_powers": 1.7763568394002505e-15
+      },
+      "PlaneRotations_2x2_RoPE": {
+        "n": 256,
+        "n_planes": 128,
+        "degree_m": 48,
+        "operator_storage_bytes": {
+          "dense_fp64": 524288,
+          "angles_fp64": 1024,
+          "math_ir_rope_schedule": 26
+        },
+        "peak_intermediate_workspace_bytes": {
+          "explicit_dense_powers": 1048576,
+          "matrix_free_2x2_horner": 4096,
+          "closed_form_R_k_theta": 100352,
+          "reorthogonalized_arnoldi_basis": 100352
+        },
+        "latency_us": {
+          "explicit_dense_powers": 4583.06943376859,
+          "matrix_free_2x2_horner": 142.95333996415138,
+          "closed_form_R_k_theta": 46.79271951317787
+        },
+        "max_abs_diff_closed_form_vs_powers": 2.220446049250313e-15,
+        "plane0_abs_err_vs_mpmath50": {
+          "fp64_explicit_dense_powers": 1.3877787807814457e-17,
+          "fp64_matrix_free_horner": 1.3877787807814457e-17,
+          "fp64_closed_form_R_k_theta": 0.0,
+          "fp32_matrix_free_horner": 7.986983199814723e-09,
+          "fp32_closed_form_R_k_theta": 6.914177994032933e-09
+        }
+      },
+      "Circulant_Operator": {
+        "n": 256,
+        "degree_m": 48,
+        "operator_storage_bytes": {
+          "dense_fp64": 524288,
+          "first_column_fp64": 2048
+        },
+        "latency_us": {
+          "explicit_dense_powers": 4568.520778169234,
+          "dense_horner": 250.76501071453094,
+          "closed_form_fft_spectral": 50.788011867552996
+        },
+        "max_abs_diff_fft_vs_powers": 1.1102230246251565e-15
+      },
+      "Kronecker_2D_Laplacian_16x16": {
+        "n": 256,
+        "degree_m": 48,
+        "operator_storage_bytes": {
+          "dense_fp64": 524288,
+          "kronecker_1d_factor": 2048,
+          "math_ir_2d_stencil": 32
+        },
+        "latency_us": {
+          "explicit_dense_powers": 4575.243219733238,
+          "matrix_free_2d_stencil_horner": 365.177769627836,
+          "chebyshev_3term_stencil": 412.84270118921995
+        },
+        "max_abs_diff_stencil_vs_powers": 1.1102230246251565e-15
+      }
+    },
+    "multi_size_scaling_n64_256_1024": [
+      {
+        "n": 64,
+        "degree_m": 32,
+        "dense_operator_bytes_fp64": 32768,
+        "peak_workspace_dense_powers_bytes": 65536,
+        "peak_workspace_matrix_free_horner_bytes": 1024,
+        "forward_shift_explicit_powers_us": 172.34161496162415,
+        "forward_shift_fft_us": 10.182484984397888,
+        "forward_shift_speedup": 16.92530018219468,
+        "plane_rot_explicit_powers_us": 172.2501590847969,
+        "plane_rot_closed_form_us": 10.793320834636688,
+        "plane_rot_speedup": 15.958958482178296
+      },
+      {
+        "n": 256,
+        "degree_m": 32,
+        "dense_operator_bytes_fp64": 524288,
+        "peak_workspace_dense_powers_bytes": 1048576,
+        "peak_workspace_matrix_free_horner_bytes": 4096,
+        "forward_shift_explicit_powers_us": 3051.0665848851204,
+        "forward_shift_fft_us": 14.132503420114517,
+        "forward_shift_speedup": 215.89002982603893,
+        "plane_rot_explicit_powers_us": 3059.566766023636,
+        "plane_rot_closed_form_us": 32.54249691963196,
+        "plane_rot_speedup": 94.01757872420315
+      },
+      {
+        "n": 1024,
+        "degree_m": 32,
+        "dense_operator_bytes_fp64": 8388608,
+        "peak_workspace_dense_powers_bytes": 16777216,
+        "peak_workspace_matrix_free_horner_bytes": 16384,
+        "forward_shift_explicit_powers_us": 190676.9792549312,
+        "forward_shift_fft_us": 36.98084503412247,
+        "forward_shift_speedup": 5156.101194523606,
+        "plane_rot_explicit_powers_us": 190863.95855993032,
+        "plane_rot_closed_form_us": 138.3291557431221,
+        "plane_rot_speedup": 1379.7811280968533
+      }
+    ],
+    "conditioning_quantization_target": "1 / (1 + 9 * u^2)",
+    "conditioning_and_quantization_sweep": [
+      {
+        "degree_m": 4,
+        "gram_cond_monomial_krylov": 120.99171280478959,
+        "gram_cond_chebyshev_3term": 4.436139106631549,
+        "gram_cond_arnoldi_reorth": 1.0000000000000004,
+        "monomial_fp64_rmse": 0.08003066217998772,
+        "monomial_q8_rmse": 0.08026215365734778,
+        "monomial_q16_rmse": 0.0800306638035383,
+        "chebyshev_fp64_rmse": 0.08003066217998772,
+        "chebyshev_q8_rmse": 0.0800320357233876,
+        "chebyshev_q16_rmse": 0.08003066222702071
+      },
+      {
+        "degree_m": 8,
+        "gram_cond_monomial_krylov": 87020.21911169044,
+        "gram_cond_chebyshev_3term": 6.950353485145743,
+        "gram_cond_arnoldi_reorth": 1.0000000000000007,
+        "monomial_fp64_rmse": 0.02175067811415448,
+        "monomial_q8_rmse": 0.033974394467723164,
+        "monomial_q16_rmse": 0.021750723693294092,
+        "chebyshev_fp64_rmse": 0.021750678114154515,
+        "chebyshev_q8_rmse": 0.021753050364908273,
+        "chebyshev_q16_rmse": 0.02175067900376139
+      },
+      {
+        "degree_m": 12,
+        "gram_cond_monomial_krylov": 79094173.15599339,
+        "gram_cond_chebyshev_3term": 8.484117274726273,
+        "gram_cond_arnoldi_reorth": 1.0000000000000009,
+        "monomial_fp64_rmse": 0.0058978281402780105,
+        "monomial_q8_rmse": 0.06211315940212755,
+        "monomial_q16_rmse": 0.0063436392190154844,
+        "chebyshev_fp64_rmse": 0.005897828140278291,
+        "chebyshev_q8_rmse": 0.006102911310956199,
+        "chebyshev_q16_rmse": 0.005897829082941646
+      },
+      {
+        "degree_m": 16,
+        "gram_cond_monomial_krylov": 78184058287.61525,
+        "gram_cond_chebyshev_3term": 9.143126778230162,
+        "gram_cond_arnoldi_reorth": 1.0000000000000009,
+        "monomial_fp64_rmse": 0.0015967063616715595,
+        "monomial_q8_rmse": 3.1481774747930102,
+        "monomial_q16_rmse": 0.002823931618844907,
+        "chebyshev_fp64_rmse": 0.0015967063616714038,
+        "chebyshev_q8_rmse": 0.0019641526325294622,
+        "chebyshev_q16_rmse": 0.0015967216842388133
+      },
+      {
+        "degree_m": 20,
+        "gram_cond_monomial_krylov": 80981553676845.36,
+        "gram_cond_chebyshev_3term": 9.263706654675865,
+        "gram_cond_arnoldi_reorth": 1.0000000000000007,
+        "monomial_fp64_rmse": 0.00043157618126321497,
+        "monomial_q8_rmse": 15.836828691342497,
+        "monomial_q16_rmse": 0.2076870103673913,
+        "chebyshev_fp64_rmse": 0.0004315761812663326,
+        "chebyshev_q8_rmse": 0.001618167880075524,
+        "chebyshev_q16_rmse": 0.000431611510358233
+      },
+      {
+        "degree_m": 28,
+        "gram_cond_monomial_krylov": 4.942748996139583e+17,
+        "gram_cond_chebyshev_3term": 9.755880373618783,
+        "gram_cond_arnoldi_reorth": 1.0000000000000013,
+        "monomial_fp64_rmse": 3.134960605508026e-05,
+        "monomial_q8_rmse": 253.43773470797302,
+        "monomial_q16_rmse": 7.807307529708173,
+        "chebyshev_fp64_rmse": 3.1349606136101456e-05,
+        "chebyshev_q8_rmse": 0.0016249839878056456,
+        "chebyshev_q16_rmse": 3.229560733492441e-05
+      }
+    ],
+    "claude_2304_monomial_float64_underflow_audit": {
+      "block_meta": {
+        "n": 2304,
+        "d": 3,
+        "D": 768,
+        "nnz_S": 6160,
+        "nnz_G": 3846,
+        "k3_frobenius_norm": 0.0,
+        "g_ginv_minus_eye_frobenius": 0.0,
+        "eps": 0.0232276,
+        "r_norm_upper_bound": 14.47213595499958,
+        "certified_perturbation_bound_eps_R": 0.33615298510834823,
+        "tau": 0.5,
+        "s3_minus_eps_y_rel_frobenius": 0.0
+      },
+      "exact_nilpotency_index": 2304,
+      "observed_float64_l2_norm_sq_underflow_degree": 251,
+      "observed_float64_vector_allzero_underflow_degree": 502,
+      "mechanism": "S^{i + 3j} e_0 = s^i (eps * tau)^j g_{ij} (s=0.25, tau=0.5, eps=0.0232276, eps*tau=0.0116138): unscaled Gram/L2 norm ||S^m e_0||_2^2 underflows IEEE float64 (< 5e-324) at m = 251 (max|v| = 1.54e-162), and entrywise S^m e_0 underflows to exact 0.0 at m = 502 << 2304 (4.6x premature rank death without Arnoldi!)",
+      "norm_trace": [
+        {
+          "degree_m": 1,
+          "monomial_Sm_e0_l2_norm": 0.25,
+          "monomial_Sm_e0_max_abs": 0.25
+        },
+        {
+          "degree_m": 3,
+          "monomial_Sm_e0_l2_norm": 0.01298462313854353,
+          "monomial_Sm_e0_max_abs": 0.0116138
+        },
+        {
+          "degree_m": 30,
+          "monomial_Sm_e0_l2_norm": 4.991124862839628e-20,
+          "monomial_Sm_e0_max_abs": 4.464197790999489e-20
+        },
+        {
+          "degree_m": 90,
+          "monomial_Sm_e0_l2_norm": 9.94684364278312e-59,
+          "monomial_Sm_e0_max_abs": 8.896727418729878e-59
+        },
+        {
+          "degree_m": 180,
+          "monomial_Sm_e0_l2_norm": 8.849435656656748e-117,
+          "monomial_Sm_e0_max_abs": 7.915175876317992e-117
+        },
+        {
+          "degree_m": 251,
+          "monomial_Sm_e0_l2_norm": 0.0,
+          "monomial_Sm_e0_max_abs": 1.5443668528174401e-162
+        },
+        {
+          "degree_m": 300,
+          "monomial_Sm_e0_l2_norm": 0.0,
+          "monomial_Sm_e0_max_abs": 3.143650685288222e-194
+        },
+        {
+          "degree_m": 450,
+          "monomial_Sm_e0_l2_norm": 0.0,
+          "monomial_Sm_e0_max_abs": 5.5738005421558414e-291
+        },
+        {
+          "degree_m": 502,
+          "monomial_Sm_e0_l2_norm": 0.0,
+          "monomial_Sm_e0_max_abs": 0.0
+        }
+      ]
+    }
+  },
+  "part3_krylov_dct_inpainting_deconfounding": {
+    "claude_2304_canonical_subspace_audit": [
+      {
+        "degree_m": 15,
+        "energy_outside_first_m_plus_1_coords": 0.0,
+        "orthonormality_defect_on_prefix": 0.0
+      },
+      {
+        "degree_m": 63,
+        "energy_outside_first_m_plus_1_coords": 0.0,
+        "orthonormality_defect_on_prefix": 0.0
+      },
+      {
+        "degree_m": 127,
+        "energy_outside_first_m_plus_1_coords": 0.0,
+        "orthonormality_defect_on_prefix": 0.0
+      }
+    ],
+    "block_324_meta": {
+      "n": 324,
+      "d": 3,
+      "D": 108,
+      "nnz_S": 880,
+      "nnz_G": 546,
+      "k3_frobenius_norm": 0.0,
+      "g_ginv_minus_eye_frobenius": 0.0,
+      "eps": 0.0342036587784401,
+      "r_norm_upper_bound": 14.47213595499958,
+      "certified_perturbation_bound_eps_R": 0.495,
+      "tau": 0.5,
+      "s3_minus_eps_y_rel_frobenius": 0.0
+    },
+    "full_space_tikhonov_reference_missing_rmse_mean": 0.04447068055496643,
+    "arms_7way_causal_deconfounding": {
+      "Arm1_ClaudeBlock_Canonical_e0_Arnoldi": [
+        {
+          "degree_m": 0,
+          "real_rank": 1,
+          "full_data_projection_rmse": 0.17482120199553725,
+          "missing_pixel_rmse_mean": 0.1776852184656065,
+          "missing_pixel_rmse_std": 0.0019553491820507346,
+          "max_abs_diff_vs_full_pixel_reference": 0.45594614186454985
+        },
+        {
+          "degree_m": 7,
+          "real_rank": 8,
+          "full_data_projection_rmse": 0.14956563891587737,
+          "missing_pixel_rmse_mean": 0.1566988043581739,
+          "missing_pixel_rmse_std": 0.003642195189431256,
+          "max_abs_diff_vs_full_pixel_reference": 0.46662153375432625
+        },
+        {
+          "degree_m": 15,
+          "real_rank": 16,
+          "full_data_projection_rmse": 0.08120950419242154,
+          "missing_pixel_rmse_mean": 0.08861283013317295,
+          "missing_pixel_rmse_std": 0.003062739594170254,
+          "max_abs_diff_vs_full_pixel_reference": 0.27779484065935445
+        },
+        {
+          "degree_m": 31,
+          "real_rank": 32,
+          "full_data_projection_rmse": 0.030928695056440556,
+          "missing_pixel_rmse_mean": 0.03481743116128796,
+          "missing_pixel_rmse_std": 0.0009209078464112039,
+          "max_abs_diff_vs_full_pixel_reference": 0.15194505318498586
+        },
+        {
+          "degree_m": 63,
+          "real_rank": 64,
+          "full_data_projection_rmse": 0.02024354913371741,
+          "missing_pixel_rmse_mean": 0.027957548240914815,
+          "missing_pixel_rmse_std": 0.0019016444070093217,
+          "max_abs_diff_vs_full_pixel_reference": 0.13934554134333663
+        },
+        {
+          "degree_m": 95,
+          "real_rank": 96,
+          "full_data_projection_rmse": 0.01760096764259032,
+          "missing_pixel_rmse_mean": 0.03317605446136328,
+          "missing_pixel_rmse_std": 0.005111727269450633,
+          "max_abs_diff_vs_full_pixel_reference": 0.21188614023551175
+        },
+        {
+          "degree_m": 127,
+          "real_rank": 128,
+          "full_data_projection_rmse": 0.015691133102600802,
+          "missing_pixel_rmse_mean": 0.0567741307193559,
+          "missing_pixel_rmse_std": 0.021803270089658936,
+          "max_abs_diff_vs_full_pixel_reference": 0.3217158060630948
+        },
+        {
+          "degree_m": 161,
+          "real_rank": 162,
+          "full_data_projection_rmse": 0.012643046750977176,
+          "missing_pixel_rmse_mean": 0.05648044441772698,
+          "missing_pixel_rmse_std": 0.012462719591418064,
+          "max_abs_diff_vs_full_pixel_reference": 0.3428903991284016
+        },
+        {
+          "degree_m": 239,
+          "real_rank": 240,
+          "full_data_projection_rmse": 0.008945500370945523,
+          "missing_pixel_rmse_mean": 0.04148794462331766,
+          "missing_pixel_rmse_std": 0.0045542493674655665,
+          "max_abs_diff_vs_full_pixel_reference": 0.10245580253450626
+        },
+        {
+          "degree_m": 323,
+          "real_rank": 324,
+          "full_data_projection_rmse": 8.168910262803011e-16,
+          "missing_pixel_rmse_mean": 0.04447068055495559,
+          "missing_pixel_rmse_std": 0.0027949424864550597,
+          "max_abs_diff_vs_full_pixel_reference": 1.1687317780229023e-12
+        }
+      ],
+      "Arm2_TrivialShift_Jn_Canonical_e0": [
+        {
+          "degree_m": 0,
+          "real_rank": 1,
+          "full_data_projection_rmse": 0.17482120199553725,
+          "missing_pixel_rmse_mean": 0.1776852184656065,
+          "missing_pixel_rmse_std": 0.0019553491820507346,
+          "max_abs_diff_vs_full_pixel_reference": 0.45594614186454985
+        },
+        {
+          "degree_m": 7,
+          "real_rank": 8,
+          "full_data_projection_rmse": 0.14956563891587737,
+          "missing_pixel_rmse_mean": 0.1566988043581739,
+          "missing_pixel_rmse_std": 0.003642195189431256,
+          "max_abs_diff_vs_full_pixel_reference": 0.46662153375432625
+        },
+        {
+          "degree_m": 15,
+          "real_rank": 16,
+          "full_data_projection_rmse": 0.08120950419242154,
+          "missing_pixel_rmse_mean": 0.08861283013317295,
+          "missing_pixel_rmse_std": 0.003062739594170254,
+          "max_abs_diff_vs_full_pixel_reference": 0.27779484065935445
+        },
+        {
+          "degree_m": 31,
+          "real_rank": 32,
+          "full_data_projection_rmse": 0.030928695056440556,
+          "missing_pixel_rmse_mean": 0.03481743116128796,
+          "missing_pixel_rmse_std": 0.0009209078464112039,
+          "max_abs_diff_vs_full_pixel_reference": 0.15194505318498586
+        },
+        {
+          "degree_m": 63,
+          "real_rank": 64,
+          "full_data_projection_rmse": 0.02024354913371741,
+          "missing_pixel_rmse_mean": 0.027957548240914815,
+          "missing_pixel_rmse_std": 0.0019016444070093217,
+          "max_abs_diff_vs_full_pixel_reference": 0.13934554134333663
+        },
+        {
+          "degree_m": 95,
+          "real_rank": 96,
+          "full_data_projection_rmse": 0.01760096764259032,
+          "missing_pixel_rmse_mean": 0.03317605446136328,
+          "missing_pixel_rmse_std": 0.005111727269450633,
+          "max_abs_diff_vs_full_pixel_reference": 0.21188614023551175
+        },
+        {
+          "degree_m": 127,
+          "real_rank": 128,
+          "full_data_projection_rmse": 0.015691133102600802,
+          "missing_pixel_rmse_mean": 0.0567741307193559,
+          "missing_pixel_rmse_std": 0.021803270089658936,
+          "max_abs_diff_vs_full_pixel_reference": 0.3217158060630948
+        },
+        {
+          "degree_m": 161,
+          "real_rank": 162,
+          "full_data_projection_rmse": 0.012643046750977176,
+          "missing_pixel_rmse_mean": 0.05648044441772698,
+          "missing_pixel_rmse_std": 0.012462719591418064,
+          "max_abs_diff_vs_full_pixel_reference": 0.3428903991284016
+        },
+        {
+          "degree_m": 239,
+          "real_rank": 240,
+          "full_data_projection_rmse": 0.008945500370945523,
+          "missing_pixel_rmse_mean": 0.04148794462331766,
+          "missing_pixel_rmse_std": 0.0045542493674655665,
+          "max_abs_diff_vs_full_pixel_reference": 0.10245580253450626
+        },
+        {
+          "degree_m": 323,
+          "real_rank": 324,
+          "full_data_projection_rmse": 8.168910262803011e-16,
+          "missing_pixel_rmse_mean": 0.04447068055495559,
+          "missing_pixel_rmse_std": 0.0027949424864550597,
+          "max_abs_diff_vs_full_pixel_reference": 1.1687317780229023e-12
+        }
+      ],
+      "Arm3_Direct_2D_DCT_LowPass": [
+        {
+          "degree_m": 0,
+          "real_rank": 1,
+          "full_data_projection_rmse": 0.17482120199553725,
+          "missing_pixel_rmse_mean": 0.1776852184656065,
+          "missing_pixel_rmse_std": 0.0019553491820507346,
+          "max_abs_diff_vs_full_pixel_reference": 0.45594614186454985
+        },
+        {
+          "degree_m": 7,
+          "real_rank": 8,
+          "full_data_projection_rmse": 0.14956563891587737,
+          "missing_pixel_rmse_mean": 0.1566988043581739,
+          "missing_pixel_rmse_std": 0.003642195189431256,
+          "max_abs_diff_vs_full_pixel_reference": 0.46662153375432625
+        },
+        {
+          "degree_m": 15,
+          "real_rank": 16,
+          "full_data_projection_rmse": 0.08120950419242154,
+          "missing_pixel_rmse_mean": 0.08861283013317295,
+          "missing_pixel_rmse_std": 0.003062739594170254,
+          "max_abs_diff_vs_full_pixel_reference": 0.27779484065935445
+        },
+        {
+          "degree_m": 31,
+          "real_rank": 32,
+          "full_data_projection_rmse": 0.030928695056440556,
+          "missing_pixel_rmse_mean": 0.03481743116128796,
+          "missing_pixel_rmse_std": 0.0009209078464112039,
+          "max_abs_diff_vs_full_pixel_reference": 0.15194505318498586
+        },
+        {
+          "degree_m": 63,
+          "real_rank": 64,
+          "full_data_projection_rmse": 0.02024354913371741,
+          "missing_pixel_rmse_mean": 0.027957548240914815,
+          "missing_pixel_rmse_std": 0.0019016444070093217,
+          "max_abs_diff_vs_full_pixel_reference": 0.13934554134333663
+        },
+        {
+          "degree_m": 95,
+          "real_rank": 96,
+          "full_data_projection_rmse": 0.01760096764259032,
+          "missing_pixel_rmse_mean": 0.03317605446136328,
+          "missing_pixel_rmse_std": 0.005111727269450633,
+          "max_abs_diff_vs_full_pixel_reference": 0.21188614023551175
+        },
+        {
+          "degree_m": 127,
+          "real_rank": 128,
+          "full_data_projection_rmse": 0.015691133102600802,
+          "missing_pixel_rmse_mean": 0.0567741307193559,
+          "missing_pixel_rmse_std": 0.021803270089658936,
+          "max_abs_diff_vs_full_pixel_reference": 0.3217158060630948
+        },
+        {
+          "degree_m": 161,
+          "real_rank": 162,
+          "full_data_projection_rmse": 0.012643046750977176,
+          "missing_pixel_rmse_mean": 0.05648044441772698,
+          "missing_pixel_rmse_std": 0.012462719591418064,
+          "max_abs_diff_vs_full_pixel_reference": 0.3428903991284016
+        },
+        {
+          "degree_m": 239,
+          "real_rank": 240,
+          "full_data_projection_rmse": 0.008945500370945523,
+          "missing_pixel_rmse_mean": 0.04148794462331766,
+          "missing_pixel_rmse_std": 0.0045542493674655665,
+          "max_abs_diff_vs_full_pixel_reference": 0.10245580253450626
+        },
+        {
+          "degree_m": 323,
+          "real_rank": 324,
+          "full_data_projection_rmse": 8.168910262803011e-16,
+          "missing_pixel_rmse_mean": 0.04447068055495559,
+          "missing_pixel_rmse_std": 0.0027949424864550597,
+          "max_abs_diff_vs_full_pixel_reference": 1.1687317780229023e-12
+        }
+      ],
+      "Arm4_ClaudeBlock_ComplexGaussian": [
+        {
+          "degree_m": 0,
+          "real_rank": 2,
+          "full_data_projection_rmse": 0.57625145100984,
+          "missing_pixel_rmse_mean": 0.5559686878479416,
+          "missing_pixel_rmse_std": 0.010245879438413322,
+          "max_abs_diff_vs_full_pixel_reference": 0.9996926430021944
+        },
+        {
+          "degree_m": 7,
+          "real_rank": 16,
+          "full_data_projection_rmse": 0.5749378239748248,
+          "missing_pixel_rmse_mean": 0.5347747417976368,
+          "missing_pixel_rmse_std": 0.015264913600459267,
+          "max_abs_diff_vs_full_pixel_reference": 0.9816431763542737
+        },
+        {
+          "degree_m": 15,
+          "real_rank": 32,
+          "full_data_projection_rmse": 0.5745135582539519,
+          "missing_pixel_rmse_mean": 0.526853141142485,
+          "missing_pixel_rmse_std": 0.011253547737105003,
+          "max_abs_diff_vs_full_pixel_reference": 0.9371991793431593
+        },
+        {
+          "degree_m": 31,
+          "real_rank": 64,
+          "full_data_projection_rmse": 0.5734350164051165,
+          "missing_pixel_rmse_mean": 0.5169389661710468,
+          "missing_pixel_rmse_std": 0.010180969457033718,
+          "max_abs_diff_vs_full_pixel_reference": 0.924597592704961
+        },
+        {
+          "degree_m": 63,
+          "real_rank": 128,
+          "full_data_projection_rmse": 0.5714936353080251,
+          "missing_pixel_rmse_mean": 0.5248647659527235,
+          "missing_pixel_rmse_std": 0.006796720694843184,
+          "max_abs_diff_vs_full_pixel_reference": 0.921364410719996
+        },
+        {
+          "degree_m": 95,
+          "real_rank": 192,
+          "full_data_projection_rmse": 0.5672306990122692,
+          "missing_pixel_rmse_mean": 0.5329205223581448,
+          "missing_pixel_rmse_std": 0.008023355570525872,
+          "max_abs_diff_vs_full_pixel_reference": 0.921364410719996
+        },
+        {
+          "degree_m": 127,
+          "real_rank": 256,
+          "full_data_projection_rmse": 0.5555192599187834,
+          "missing_pixel_rmse_mean": 0.5451360084756836,
+          "missing_pixel_rmse_std": 0.00829694754699234,
+          "max_abs_diff_vs_full_pixel_reference": 0.921364410719996
+        },
+        {
+          "degree_m": 143,
+          "real_rank": 288,
+          "full_data_projection_rmse": 0.5320757350006302,
+          "missing_pixel_rmse_mean": 0.5498304638627286,
+          "missing_pixel_rmse_std": 0.012660519127459703,
+          "max_abs_diff_vs_full_pixel_reference": 0.921364410719996
+        },
+        {
+          "degree_m": 155,
+          "real_rank": 312,
+          "full_data_projection_rmse": 0.4520341884320559,
+          "missing_pixel_rmse_mean": 0.504812750505107,
+          "missing_pixel_rmse_std": 0.02447122283210802,
+          "max_abs_diff_vs_full_pixel_reference": 0.907327003967542
+        },
+        {
+          "degree_m": 159,
+          "real_rank": 320,
+          "full_data_projection_rmse": 0.3158873383212525,
+          "missing_pixel_rmse_mean": 0.35172861425271973,
+          "missing_pixel_rmse_std": 0.0351193387652944,
+          "max_abs_diff_vs_full_pixel_reference": 0.7771327621261243
+        },
+        {
+          "degree_m": 161,
+          "real_rank": 324,
+          "full_data_projection_rmse": 8.794228292570771e-16,
+          "missing_pixel_rmse_mean": 0.04447068055496482,
+          "missing_pixel_rmse_std": 0.0027949424864367753,
+          "max_abs_diff_vs_full_pixel_reference": 4.837241718291807e-13
+        }
+      ],
+      "Arm5_TrivialShift_Jn_ComplexGaussian": [
+        {
+          "degree_m": 0,
+          "real_rank": 2,
+          "full_data_projection_rmse": 0.57625145100984,
+          "missing_pixel_rmse_mean": 0.5559686878479416,
+          "missing_pixel_rmse_std": 0.010245879438413322,
+          "max_abs_diff_vs_full_pixel_reference": 0.9996926430021944
+        },
+        {
+          "degree_m": 7,
+          "real_rank": 16,
+          "full_data_projection_rmse": 0.5750642012747345,
+          "missing_pixel_rmse_mean": 0.5355406921406575,
+          "missing_pixel_rmse_std": 0.013895707140406428,
+          "max_abs_diff_vs_full_pixel_reference": 0.9672386031346747
+        },
+        {
+          "degree_m": 15,
+          "real_rank": 32,
+          "full_data_projection_rmse": 0.5745211464279228,
+          "missing_pixel_rmse_mean": 0.528215130650483,
+          "missing_pixel_rmse_std": 0.010289025907478886,
+          "max_abs_diff_vs_full_pixel_reference": 0.9583222077468081
+        },
+        {
+          "degree_m": 31,
+          "real_rank": 64,
+          "full_data_projection_rmse": 0.5734107700268694,
+          "missing_pixel_rmse_mean": 0.518840713294593,
+          "missing_pixel_rmse_std": 0.009611025735742957,
+          "max_abs_diff_vs_full_pixel_reference": 0.9476682271504473
+        },
+        {
+          "degree_m": 63,
+          "real_rank": 128,
+          "full_data_projection_rmse": 0.5713063790019508,
+          "missing_pixel_rmse_mean": 0.5238713970074753,
+          "missing_pixel_rmse_std": 0.0060563376434399855,
+          "max_abs_diff_vs_full_pixel_reference": 0.921364410719996
+        },
+        {
+          "degree_m": 95,
+          "real_rank": 192,
+          "full_data_projection_rmse": 0.5673442243977646,
+          "missing_pixel_rmse_mean": 0.5330774541036336,
+          "missing_pixel_rmse_std": 0.010208840413707353,
+          "max_abs_diff_vs_full_pixel_reference": 0.921364410719996
+        },
+        {
+          "degree_m": 127,
+          "real_rank": 256,
+          "full_data_projection_rmse": 0.5574533260788257,
+          "missing_pixel_rmse_mean": 0.548733285203742,
+          "missing_pixel_rmse_std": 0.01364528809058874,
+          "max_abs_diff_vs_full_pixel_reference": 0.921364410719996
+        },
+        {
+          "degree_m": 143,
+          "real_rank": 288,
+          "full_data_projection_rmse": 0.5341252457906072,
+          "missing_pixel_rmse_mean": 0.5486528875475114,
+          "missing_pixel_rmse_std": 0.010469540438859871,
+          "max_abs_diff_vs_full_pixel_reference": 0.921364410719996
+        },
+        {
+          "degree_m": 155,
+          "real_rank": 312,
+          "full_data_projection_rmse": 0.45930052719150166,
+          "missing_pixel_rmse_mean": 0.5100983714168291,
+          "missing_pixel_rmse_std": 0.014678545175454987,
+          "max_abs_diff_vs_full_pixel_reference": 0.920506450915682
+        },
+        {
+          "degree_m": 159,
+          "real_rank": 320,
+          "full_data_projection_rmse": 0.3816085310341516,
+          "missing_pixel_rmse_mean": 0.4351701843553279,
+          "missing_pixel_rmse_std": 0.021092013840309357,
+          "max_abs_diff_vs_full_pixel_reference": 0.7918031982571084
+        },
+        {
+          "degree_m": 161,
+          "real_rank": 324,
+          "full_data_projection_rmse": 9.231507767165265e-16,
+          "missing_pixel_rmse_mean": 0.04447068055496138,
+          "missing_pixel_rmse_std": 0.0027949424864280818,
+          "max_abs_diff_vs_full_pixel_reference": 5.303535388634373e-13
+        }
+      ],
+      "Arm6_Shift_OuterSeed_MinPhase_RootAt2p0": [
+        {
+          "degree_m": 0,
+          "real_rank": 1,
+          "full_data_projection_rmse": 0.35638626861890854,
+          "missing_pixel_rmse_mean": 0.35898043176632005,
+          "missing_pixel_rmse_std": 0.003912994028170609,
+          "max_abs_diff_vs_full_pixel_reference": 0.7228060583382315
+        },
+        {
+          "degree_m": 7,
+          "real_rank": 8,
+          "full_data_projection_rmse": 0.1355111075604625,
+          "missing_pixel_rmse_mean": 0.14247813877485005,
+          "missing_pixel_rmse_std": 0.002911079597312904,
+          "max_abs_diff_vs_full_pixel_reference": 0.42374025342681276
+        },
+        {
+          "degree_m": 15,
+          "real_rank": 16,
+          "full_data_projection_rmse": 0.0811303349595288,
+          "missing_pixel_rmse_mean": 0.0879633066746079,
+          "missing_pixel_rmse_std": 0.003008358078857323,
+          "max_abs_diff_vs_full_pixel_reference": 0.27275058158461873
+        },
+        {
+          "degree_m": 31,
+          "real_rank": 32,
+          "full_data_projection_rmse": 0.03093506495332587,
+          "missing_pixel_rmse_mean": 0.03485978417051272,
+          "missing_pixel_rmse_std": 0.0009312219105243458,
+          "max_abs_diff_vs_full_pixel_reference": 0.1518173704306619
+        },
+        {
+          "degree_m": 63,
+          "real_rank": 64,
+          "full_data_projection_rmse": 0.021162678392108617,
+          "missing_pixel_rmse_mean": 0.03029143478677627,
+          "missing_pixel_rmse_std": 0.0016753152781963016,
+          "max_abs_diff_vs_full_pixel_reference": 0.1326151296165854
+        },
+        {
+          "degree_m": 95,
+          "real_rank": 96,
+          "full_data_projection_rmse": 0.01758357926520194,
+          "missing_pixel_rmse_mean": 0.03393399244062308,
+          "missing_pixel_rmse_std": 0.004843681357058105,
+          "max_abs_diff_vs_full_pixel_reference": 0.2023389205298275
+        },
+        {
+          "degree_m": 127,
+          "real_rank": 128,
+          "full_data_projection_rmse": 0.015693635628658872,
+          "missing_pixel_rmse_mean": 0.056300070373939616,
+          "missing_pixel_rmse_std": 0.02211762754520518,
+          "max_abs_diff_vs_full_pixel_reference": 0.3136368964868247
+        },
+        {
+          "degree_m": 161,
+          "real_rank": 162,
+          "full_data_projection_rmse": 0.012662665809300136,
+          "missing_pixel_rmse_mean": 0.05697014065736904,
+          "missing_pixel_rmse_std": 0.012229312428828798,
+          "max_abs_diff_vs_full_pixel_reference": 0.3357245245174746
+        },
+        {
+          "degree_m": 239,
+          "real_rank": 240,
+          "full_data_projection_rmse": 0.009007869553239957,
+          "missing_pixel_rmse_mean": 0.041565812440333846,
+          "missing_pixel_rmse_std": 0.004572994478172385,
+          "max_abs_diff_vs_full_pixel_reference": 0.10340979084432866
+        },
+        {
+          "degree_m": 307,
+          "real_rank": 308,
+          "full_data_projection_rmse": 0.0027445934645734978,
+          "missing_pixel_rmse_mean": 0.04365863875329863,
+          "missing_pixel_rmse_std": 0.003489779950894143,
+          "max_abs_diff_vs_full_pixel_reference": 0.03220206705125117
+        },
+        {
+          "degree_m": 319,
+          "real_rank": 320,
+          "full_data_projection_rmse": 0.0005684571499379184,
+          "missing_pixel_rmse_mean": 0.044209946782505796,
+          "missing_pixel_rmse_std": 0.002986214961812021,
+          "max_abs_diff_vs_full_pixel_reference": 0.01374543373420034
+        },
+        {
+          "degree_m": 323,
+          "real_rank": 324,
+          "full_data_projection_rmse": 8.061396110132658e-16,
+          "missing_pixel_rmse_mean": 0.044470680554965836,
+          "missing_pixel_rmse_std": 0.0027949424864400414,
+          "max_abs_diff_vs_full_pixel_reference": 6.493694471032541e-13
+        }
+      ],
+      "Arm7_Shift_InnerRoot2Tap_RootAt0p5": [
+        {
+          "degree_m": 0,
+          "real_rank": 1,
+          "full_data_projection_rmse": 0.5211975861276195,
+          "missing_pixel_rmse_mean": 0.45545290995077703,
+          "missing_pixel_rmse_std": 0.00818371043218384,
+          "max_abs_diff_vs_full_pixel_reference": 0.9253853647413148
+        },
+        {
+          "degree_m": 7,
+          "real_rank": 8,
+          "full_data_projection_rmse": 0.4656558253220202,
+          "missing_pixel_rmse_mean": 0.365746964949402,
+          "missing_pixel_rmse_std": 0.02164315166516483,
+          "max_abs_diff_vs_full_pixel_reference": 0.8313520296354974
+        },
+        {
+          "degree_m": 15,
+          "real_rank": 16,
+          "full_data_projection_rmse": 0.4642878303281899,
+          "missing_pixel_rmse_mean": 0.3690671446828879,
+          "missing_pixel_rmse_std": 0.020952128843958816,
+          "max_abs_diff_vs_full_pixel_reference": 0.8313520296354974
+        },
+        {
+          "degree_m": 31,
+          "real_rank": 32,
+          "full_data_projection_rmse": 0.45818495504655865,
+          "missing_pixel_rmse_mean": 0.35888245556975384,
+          "missing_pixel_rmse_std": 0.01795995183255607,
+          "max_abs_diff_vs_full_pixel_reference": 0.8091158919035865
+        },
+        {
+          "degree_m": 63,
+          "real_rank": 64,
+          "full_data_projection_rmse": 0.4575887406972335,
+          "missing_pixel_rmse_mean": 0.36456935153057846,
+          "missing_pixel_rmse_std": 0.021427780537047452,
+          "max_abs_diff_vs_full_pixel_reference": 0.8313520296354974
+        },
+        {
+          "degree_m": 95,
+          "real_rank": 96,
+          "full_data_projection_rmse": 0.4574769378537339,
+          "missing_pixel_rmse_mean": 0.33351558884144256,
+          "missing_pixel_rmse_std": 0.03616980436313384,
+          "max_abs_diff_vs_full_pixel_reference": 0.8670907514611561
+        },
+        {
+          "degree_m": 127,
+          "real_rank": 128,
+          "full_data_projection_rmse": 0.45741000814576566,
+          "missing_pixel_rmse_mean": 0.3760137074972524,
+          "missing_pixel_rmse_std": 0.054036299522685884,
+          "max_abs_diff_vs_full_pixel_reference": 0.8670907514611561
+        },
+        {
+          "degree_m": 161,
+          "real_rank": 162,
+          "full_data_projection_rmse": 0.4573157835297413,
+          "missing_pixel_rmse_mean": 0.41609478731219723,
+          "missing_pixel_rmse_std": 0.029743846315019563,
+          "max_abs_diff_vs_full_pixel_reference": 0.8670907514611561
+        },
+        {
+          "degree_m": 239,
+          "real_rank": 240,
+          "full_data_projection_rmse": 0.45722768130093333,
+          "missing_pixel_rmse_mean": 0.4419225826391367,
+          "missing_pixel_rmse_std": 0.02050577985435984,
+          "max_abs_diff_vs_full_pixel_reference": 0.8959650228194479
+        },
+        {
+          "degree_m": 307,
+          "real_rank": 308,
+          "full_data_projection_rmse": 0.4571492564718264,
+          "missing_pixel_rmse_mean": 0.4628748576857646,
+          "missing_pixel_rmse_std": 0.010908299265534846,
+          "max_abs_diff_vs_full_pixel_reference": 0.8670907514611561
+        },
+        {
+          "degree_m": 319,
+          "real_rank": 320,
+          "full_data_projection_rmse": 0.4571410889667522,
+          "missing_pixel_rmse_mean": 0.46747294375125464,
+          "missing_pixel_rmse_std": 0.013108729638270332,
+          "max_abs_diff_vs_full_pixel_reference": 0.8597292518143458
+        },
+        {
+          "degree_m": 323,
+          "real_rank": 323,
+          "full_data_projection_rmse": 0.4571410202293496,
+          "missing_pixel_rmse_mean": 0.4680397583192219,
+          "missing_pixel_rmse_std": 0.013285941137055057,
+          "max_abs_diff_vs_full_pixel_reference": 0.8670907514611561
+        }
+      ]
+    },
+    "noncyclic_invariant_subspace_trap_control": {
+      "trap_subspace": "ker(S^10) \\ ker(S^9)",
+      "requested_arnoldi_steps": 64,
+      "terminated_complex_krylov_dim": 10,
+      "realified_rank": 10,
+      "full_data_projection_rmse": 0.5796440058795794,
+      "missing_pixel_rmse_mean": 0.5551244383510646
+    },
+    "kac_gaussian_polynomial_root_audit_deg64": {
+      "num_roots": 64,
+      "roots_inside_unit_disk_count": 32,
+      "fraction_inside_unit_disk": 0.5,
+      "min_root_modulus": 0.8036263068630725,
+      "max_root_modulus": 1.5693687175460567
+    }
+  },
+  "part4_krylov_vs_mathematical_bases": {
+    "n_points": 256,
+    "targets_11way_comparison": {
+      "F1_Poly_Deg4": {
+        "Krylov_Monomial_DiagMul_M16_16b": {
+          "total_bytes": 50,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 27,
+            "total_bytes": 50
+          },
+          "rmse": 8.3144886410843e-06,
+          "gen_ms": 0.11925026774406433,
+          "eval_us": 17.651403322815895
+        },
+        "Krylov_3TermChebyshev_DiagMul_M16_16b": {
+          "total_bytes": 50,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 27,
+            "total_bytes": 50
+          },
+          "rmse": 2.2309480256289767e-05,
+          "gen_ms": 0.09358301758766174,
+          "eval_us": 29.296505575378735
+        },
+        "Krylov_Shift_Canonical_DCT_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.01887220783185629,
+          "gen_ms": 0.018209218978881836,
+          "eval_us": 22.10168167948723
+        },
+        "Krylov_Shift_OuterSeed_DCT_M16_16b": {
+          "total_bytes": 66,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 4,
+            "coeff_bytes": 39,
+            "total_bytes": 66
+          },
+          "rmse": 0.015969884785182464,
+          "gen_ms": 0.023041851818561554,
+          "eval_us": 453.09998095035553
+        },
+        "Krylov_ClaudeBlock_Gaussian_Seeded_Rank18": {
+          "total_bytes": 76,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 4,
+            "coeff_bytes": 41,
+            "total_bytes": 76
+          },
+          "rmse": 1.3646165811661823,
+          "gen_ms": 4.072667099535465,
+          "eval_us": 403.0625568702817
+        },
+        "Krylov_ClaudeBlock_ExplicitComplexVec_Rank18": {
+          "total_bytes": 2136,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 2064,
+            "coeff_bytes": 41,
+            "total_bytes": 2136
+          },
+          "rmse": 1.3646165811661823,
+          "gen_ms": 4.061957821249962,
+          "eval_us": 403.0625568702817
+        },
+        "Fourier_WCRD_H8_17coeffs": {
+          "total_bytes": 50,
+          "rmse": 0.30035005178084345,
+          "gen_ms": 0.05675014108419418,
+          "eval_us": 33.066654577851295
+        },
+        "Legendre_Multiband_WCRD_17modes": {
+          "total_bytes": 49,
+          "rmse": 1.666936411946146e-05,
+          "gen_ms": 0.39570778608322144,
+          "eval_us": 35.07999703288078
+        },
+        "Adaptive_PWLinear_Spline_WCRD_11knots": {
+          "total_bytes": 60,
+          "rmse": 0.04331256918232798,
+          "gen_ms": 0.02245791256427765,
+          "eval_us": 1.5283375978469849
+        },
+        "Pade_Rational_Cheb_4_4_16b": {
+          "total_bytes": 36,
+          "rmse": 2.2309480256294673e-05,
+          "gen_ms": 0.18562469631433487,
+          "eval_us": 13.558322098106146
+        },
+        "Executable_MathIR_DAG_WCRD": {
+          "total_bytes": 143,
+          "total_bytes_with_unamortized_primitives": 395,
+          "dag_op_count": 23,
+          "rmse": 0.0,
+          "gen_ms": 0.1315837725996971,
+          "eval_us": 47.97136643901467
+        }
+      },
+      "F2_Periodic_MultiHarmonic": {
+        "Krylov_Monomial_DiagMul_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.05236585281759942,
+          "gen_ms": 0.10124966502189636,
+          "eval_us": 17.286123087008793
+        },
+        "Krylov_3TermChebyshev_DiagMul_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.0011200511762637347,
+          "gen_ms": 0.0966247171163559,
+          "eval_us": 29.259035363793373
+        },
+        "Krylov_Shift_Canonical_DCT_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.008324263833293254,
+          "gen_ms": 0.03129243850708008,
+          "eval_us": 21.91498875617981
+        },
+        "Krylov_Shift_OuterSeed_DCT_M16_16b": {
+          "total_bytes": 66,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 4,
+            "coeff_bytes": 39,
+            "total_bytes": 66
+          },
+          "rmse": 0.008041641337034925,
+          "gen_ms": 0.039458274841308594,
+          "eval_us": 444.61389382680255
+        },
+        "Krylov_ClaudeBlock_Gaussian_Seeded_Rank18": {
+          "total_bytes": 76,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 4,
+            "coeff_bytes": 41,
+            "total_bytes": 76
+          },
+          "rmse": 0.5597167300449059,
+          "gen_ms": 4.093167372047901,
+          "eval_us": 415.04157707095146
+        },
+        "Krylov_ClaudeBlock_ExplicitComplexVec_Rank18": {
+          "total_bytes": 2136,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 2064,
+            "coeff_bytes": 41,
+            "total_bytes": 2136
+          },
+          "rmse": 0.5597167300449059,
+          "gen_ms": 4.077791236341,
+          "eval_us": 415.04157707095146
+        },
+        "Fourier_WCRD_H8_17coeffs": {
+          "total_bytes": 50,
+          "rmse": 7.530016432055823e-06,
+          "gen_ms": 0.05108397454023361,
+          "eval_us": 33.13819567362467
+        },
+        "Legendre_Multiband_WCRD_17modes": {
+          "total_bytes": 49,
+          "rmse": 0.0013035045255397084,
+          "gen_ms": 0.36574993282556534,
+          "eval_us": 35.0683368742466
+        },
+        "Adaptive_PWLinear_Spline_WCRD_11knots": {
+          "total_bytes": 60,
+          "rmse": 0.11149966154037814,
+          "gen_ms": 0.01587439328432083,
+          "eval_us": 1.5137530863285065
+        },
+        "Pade_Rational_Cheb_4_4_16b": {
+          "total_bytes": 36,
+          "rmse": 0.24754315094720755,
+          "gen_ms": 0.10070763528347015,
+          "eval_us": 14.091131743043661
+        },
+        "Executable_MathIR_DAG_WCRD": {
+          "total_bytes": 135,
+          "total_bytes_with_unamortized_primitives": 387,
+          "dag_op_count": 25,
+          "rmse": 0.0,
+          "gen_ms": 0.1505417749285698,
+          "eval_us": 48.51197591051459
+        }
+      },
+      "F3_Runge_NearbyPole": {
+        "Krylov_Monomial_DiagMul_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.0357303359733559,
+          "gen_ms": 0.09812507778406143,
+          "eval_us": 16.583331550161045
+        },
+        "Krylov_3TermChebyshev_DiagMul_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.005712106825573579,
+          "gen_ms": 0.09745918214321136,
+          "eval_us": 29.285407314697903
+        },
+        "Krylov_Shift_Canonical_DCT_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.0007498856175792995,
+          "gen_ms": 0.030124559998512268,
+          "eval_us": 22.3633274435997
+        },
+        "Krylov_Shift_OuterSeed_DCT_M16_16b": {
+          "total_bytes": 66,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 4,
+            "coeff_bytes": 39,
+            "total_bytes": 66
+          },
+          "rmse": 0.0009563610973359692,
+          "gen_ms": 0.03870949149131775,
+          "eval_us": 602.7277559041977
+        },
+        "Krylov_ClaudeBlock_Gaussian_Seeded_Rank18": {
+          "total_bytes": 76,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 4,
+            "coeff_bytes": 41,
+            "total_bytes": 76
+          },
+          "rmse": 0.4329589173543532,
+          "gen_ms": 4.082167521119118,
+          "eval_us": 418.91669388860464
+        },
+        "Krylov_ClaudeBlock_ExplicitComplexVec_Rank18": {
+          "total_bytes": 2136,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 2064,
+            "coeff_bytes": 41,
+            "total_bytes": 2136
+          },
+          "rmse": 0.4329589173543532,
+          "gen_ms": 4.071207717061043,
+          "eval_us": 418.91669388860464
+        },
+        "Fourier_WCRD_H8_17coeffs": {
+          "total_bytes": 50,
+          "rmse": 0.00076522828413177,
+          "gen_ms": 0.04545878618955612,
+          "eval_us": 32.39791840314865
+        },
+        "Legendre_Multiband_WCRD_17modes": {
+          "total_bytes": 49,
+          "rmse": 0.005716547551539014,
+          "gen_ms": 0.3511672839522362,
+          "eval_us": 34.41501408815384
+        },
+        "Adaptive_PWLinear_Spline_WCRD_11knots": {
+          "total_bytes": 60,
+          "rmse": 0.05286405133569356,
+          "gen_ms": 0.013583339750766754,
+          "eval_us": 1.4858320355415344
+        },
+        "Pade_Rational_Cheb_4_4_16b": {
+          "total_bytes": 36,
+          "rmse": 4.395121741697267e-06,
+          "gen_ms": 0.16899965703487396,
+          "eval_us": 13.65260686725378
+        },
+        "Executable_MathIR_DAG_WCRD": {
+          "total_bytes": 67,
+          "total_bytes_with_unamortized_primitives": 319,
+          "dag_op_count": 7,
+          "rmse": 0.0,
+          "gen_ms": 0.03695860505104065,
+          "eval_us": 14.743220526725054
+        }
+      },
+      "F4_Piecewise_AbsKink": {
+        "Krylov_Monomial_DiagMul_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.01122342631565047,
+          "gen_ms": 0.07400009781122208,
+          "eval_us": 16.27500168979168
+        },
+        "Krylov_3TermChebyshev_DiagMul_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.0063451833574754354,
+          "gen_ms": 0.09316671639680862,
+          "eval_us": 29.14445164302985
+        },
+        "Krylov_Shift_Canonical_DCT_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.005061783419686636,
+          "gen_ms": 0.015041790902614594,
+          "eval_us": 21.710824221372604
+        },
+        "Krylov_Shift_OuterSeed_DCT_M16_16b": {
+          "total_bytes": 66,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 4,
+            "coeff_bytes": 39,
+            "total_bytes": 66
+          },
+          "rmse": 0.00455988273380842,
+          "gen_ms": 0.03837514668703079,
+          "eval_us": 452.6222124695778
+        },
+        "Krylov_ClaudeBlock_Gaussian_Seeded_Rank18": {
+          "total_bytes": 76,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 4,
+            "coeff_bytes": 41,
+            "total_bytes": 76
+          },
+          "rmse": 0.7173111379304343,
+          "gen_ms": 4.067917354404926,
+          "eval_us": 422.2604911774397
+        },
+        "Krylov_ClaudeBlock_ExplicitComplexVec_Rank18": {
+          "total_bytes": 2136,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 2064,
+            "coeff_bytes": 41,
+            "total_bytes": 2136
+          },
+          "rmse": 0.7173111379304343,
+          "gen_ms": 4.070916213095188,
+          "eval_us": 422.2604911774397
+        },
+        "Fourier_WCRD_H8_17coeffs": {
+          "total_bytes": 50,
+          "rmse": 0.09215936708433378,
+          "gen_ms": 0.045457854866981506,
+          "eval_us": 32.84860091904799
+        },
+        "Legendre_Multiband_WCRD_17modes": {
+          "total_bytes": 49,
+          "rmse": 0.006345539759105696,
+          "gen_ms": 0.3477083519101143,
+          "eval_us": 34.289173781871796
+        },
+        "Adaptive_PWLinear_Spline_WCRD_11knots": {
+          "total_bytes": 60,
+          "rmse": 0.00024102767458901366,
+          "gen_ms": 0.01283455640077591,
+          "eval_us": 1.503322273492813
+        },
+        "Pade_Rational_Cheb_4_4_16b": {
+          "total_bytes": 36,
+          "rmse": 0.007969888671877895,
+          "gen_ms": 0.16512442380189896,
+          "eval_us": 14.02396010234952
+        },
+        "Executable_MathIR_DAG_WCRD": {
+          "total_bytes": 79,
+          "total_bytes_with_unamortized_primitives": 331,
+          "dag_op_count": 11,
+          "rmse": 0.0,
+          "gen_ms": 0.03954116255044937,
+          "eval_us": 22.334896493703127
+        }
+      },
+      "F5_Compositional_CosTanh": {
+        "Krylov_Monomial_DiagMul_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.0001665400060919325,
+          "gen_ms": 0.06854254752397537,
+          "eval_us": 16.637487957874935
+        },
+        "Krylov_3TermChebyshev_DiagMul_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 2.1338380954612892e-05,
+          "gen_ms": 0.09304191917181015,
+          "eval_us": 29.094424098730087
+        },
+        "Krylov_Shift_Canonical_DCT_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.0018547280808882283,
+          "gen_ms": 0.015624798834323883,
+          "eval_us": 21.937508136034012
+        },
+        "Krylov_Shift_OuterSeed_DCT_M16_16b": {
+          "total_bytes": 66,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 4,
+            "coeff_bytes": 39,
+            "total_bytes": 66
+          },
+          "rmse": 0.0017827299254759184,
+          "gen_ms": 0.032667070627212524,
+          "eval_us": 452.4221643805504
+        },
+        "Krylov_ClaudeBlock_Gaussian_Seeded_Rank18": {
+          "total_bytes": 76,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 4,
+            "coeff_bytes": 41,
+            "total_bytes": 76
+          },
+          "rmse": 0.622102896837965,
+          "gen_ms": 4.067542031407356,
+          "eval_us": 422.63022623956203
+        },
+        "Krylov_ClaudeBlock_ExplicitComplexVec_Rank18": {
+          "total_bytes": 2136,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 2064,
+            "coeff_bytes": 41,
+            "total_bytes": 2136
+          },
+          "rmse": 0.622102896837965,
+          "gen_ms": 4.071833565831184,
+          "eval_us": 422.63022623956203
+        },
+        "Fourier_WCRD_H8_17coeffs": {
+          "total_bytes": 50,
+          "rmse": 0.0020732645151155197,
+          "gen_ms": 0.045083463191986084,
+          "eval_us": 32.17013242344061
+        },
+        "Legendre_Multiband_WCRD_17modes": {
+          "total_bytes": 49,
+          "rmse": 9.933474720419352e-05,
+          "gen_ms": 0.3560837358236313,
+          "eval_us": 34.444164484739304
+        },
+        "Adaptive_PWLinear_Spline_WCRD_11knots": {
+          "total_bytes": 60,
+          "rmse": 0.039207096794019125,
+          "gen_ms": 0.013042241334915161,
+          "eval_us": 1.5516579151153564
+        },
+        "Pade_Rational_Cheb_4_4_16b": {
+          "total_bytes": 36,
+          "rmse": 8.799740769601626e-05,
+          "gen_ms": 0.17179083079099655,
+          "eval_us": 14.426559209823608
+        },
+        "Executable_MathIR_DAG_WCRD": {
+          "total_bytes": 67,
+          "total_bytes_with_unamortized_primitives": 319,
+          "dag_op_count": 9,
+          "rmse": 0.0,
+          "gen_ms": 0.03408361226320267,
+          "eval_us": 18.901564180850983
+        }
+      },
+      "F6_RandomGaussian_NegControl": {
+        "Krylov_Monomial_DiagMul_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.45092518681525934,
+          "gen_ms": 0.07199961692094803,
+          "eval_us": 16.696533809105556
+        },
+        "Krylov_3TermChebyshev_DiagMul_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.44710696395517213,
+          "gen_ms": 0.09704194962978363,
+          "eval_us": 29.4020709892114
+        },
+        "Krylov_Shift_Canonical_DCT_M16_16b": {
+          "total_bytes": 62,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 0,
+            "coeff_bytes": 39,
+            "total_bytes": 62
+          },
+          "rmse": 0.4524541964600118,
+          "gen_ms": 0.01508370041847229,
+          "eval_us": 21.793339401483536
+        },
+        "Krylov_Shift_OuterSeed_DCT_M16_16b": {
+          "total_bytes": 66,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 0,
+            "init_state_bytes": 4,
+            "coeff_bytes": 39,
+            "total_bytes": 66
+          },
+          "rmse": 0.4507036673161062,
+          "gen_ms": 0.0316668301820755,
+          "eval_us": 446.4000463485718
+        },
+        "Krylov_ClaudeBlock_Gaussian_Seeded_Rank18": {
+          "total_bytes": 76,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 4,
+            "coeff_bytes": 41,
+            "total_bytes": 76
+          },
+          "rmse": 0.4456347889610917,
+          "gen_ms": 4.091458395123482,
+          "eval_us": 423.67714922875166
+        },
+        "Krylov_ClaudeBlock_ExplicitComplexVec_Rank18": {
+          "total_bytes": 2136,
+          "byte_breakdown": {
+            "header_and_crc_bytes": 23,
+            "operator_bytes": 8,
+            "init_state_bytes": 2064,
+            "coeff_bytes": 41,
+            "total_bytes": 2136
+          },
+          "rmse": 0.4456347889610917,
+          "gen_ms": 4.071500152349472,
+          "eval_us": 423.67714922875166
+        },
+        "Fourier_WCRD_H8_17coeffs": {
+          "total_bytes": 50,
+          "rmse": 0.4475887019273982,
+          "gen_ms": 0.04737544804811478,
+          "eval_us": 32.562498624126114
+        },
+        "Legendre_Multiband_WCRD_17modes": {
+          "total_bytes": 49,
+          "rmse": 0.44710713619749776,
+          "gen_ms": 0.3576669842004776,
+          "eval_us": 34.95417535305023
+        },
+        "Adaptive_PWLinear_Spline_WCRD_11knots": {
+          "total_bytes": 60,
+          "rmse": 0.5400306271021725,
+          "gen_ms": 0.013374723494052887,
+          "eval_us": 1.5412457287311554
+        },
+        "Pade_Rational_Cheb_4_4_16b": {
+          "total_bytes": 36,
+          "rmse": 0.4602458418836232,
+          "gen_ms": 0.14070793986320496,
+          "eval_us": 13.904157094657421
+        },
+        "Executable_MathIR_DAG_WCRD": {
+          "total_bytes": 0,
+          "null_container_bytes_if_sent": 39,
+          "dag_op_count": 0,
+          "rmse": 0.4631049296319075,
+          "note": "MDL rightly selects 0-byte null model on incompressible i.i.d. Gaussian noise"
+        }
+      }
+    }
+  }
+}
