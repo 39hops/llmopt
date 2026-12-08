@@ -1404,8 +1404,10 @@ _KIND_WAVELET_DB4_INT16 = 13
 _KIND_TANH1D_RAT = 14
 _KIND_TANH1D_FP16 = 15
 _KIND_SPECTRAL_MULTIBAND = 16
+_KIND_MATH_IR_DAG = 17
 
 _WMDL_MAGIC = b"WMDL"
+_WXDT_MAGIC = b"WXDT"
 
 
 def _pack_svarint(val: int) -> bytes:
@@ -1539,6 +1541,7 @@ def encode_self_contained_repr(
     wavelet_grid_n: int = 256,
     wavelet_keep_k: int = 16,
     tanh_net: TanhMLP1D | None = None,
+    math_ir_prog: Any | None = None,
 ) -> bytes:
     """Pack a 1D function representation into a 100% self-contained byte container
     including magic, kind, domain [-L, L], architecture/degree/scale metadata, and payload.
@@ -1686,6 +1689,14 @@ def encode_self_contained_repr(
         raw_s = sym_expr.encode("utf-8")
         hdr.extend(struct.pack("<I", len(raw_s)))
         hdr.extend(raw_s)
+        return bytes(hdr)
+
+    if kind == "math_ir_dag":
+        assert math_ir_prog is not None
+        hdr[5] = _KIND_MATH_IR_DAG
+        pyir_b = math_ir_prog.serialize_bytecode()
+        hdr.extend(struct.pack("<I", len(pyir_b)))
+        hdr.extend(pyir_b)
         return bytes(hdr)
 
     raise ValueError(f"Unknown representation kind: {kind!r}")
@@ -1963,6 +1974,28 @@ def decode_self_contained_repr(blob: bytes):
             "eval": _eval_mb_spec,
         }
 
+    if kind_id == _KIND_MATH_IR_DAG:
+        from llmopt.weightspace.math_ir import MathIRProgram, eval_contract_5_fixed_float
+
+        (plen,) = struct.unpack("<I", blob[pos : pos + 4])
+        pos += 4
+        pyir_b = blob[pos : pos + plen]
+        pos += plen
+        assert pos == len(blob), "Unconsumed trailing bytes in WCRD math_ir_dag container"
+        prog = MathIRProgram.deserialize_bytecode(pyir_b)
+
+        def _eval_ir(x_in):
+            res = eval_contract_5_fixed_float(prog, np.asarray(x_in, dtype=np.float64))
+            if res["status"] != "OK" or res["values"] is None:
+                raise ValueError(f"MathIR fixed-float evaluation failed: {res['status']}")
+            return res["values"]
+
+        return {
+            "domain_half_width": half_w,
+            "math_ir_prog": prog,
+            "eval": _eval_ir,
+        }
+
     raise ValueError(f"Unknown decoded WCRD kind_id {kind_id}")
 
 
@@ -2089,10 +2122,15 @@ def encode_twopart_mdl_dataset_container(
     """
     import zlib
 
-    x_arr = np.asarray(x_data, dtype=np.float64).reshape(-1)
+    x_raw = np.asarray(x_data, dtype=np.float64)
     y_arr = np.asarray(y_data, dtype=np.float64).reshape(-1)
-    assert x_arr.shape == y_arr.shape
     n_pts = len(y_arr)
+    if x_raw.ndim <= 1 or (x_raw.ndim == 2 and x_raw.shape[1] == 1):
+        x_arr = x_raw.reshape(-1)
+        assert len(x_arr) == n_pts
+    else:
+        assert x_raw.shape[0] == n_pts
+        x_arr = x_raw
 
     dy_bytes = struct.pack("<f", float(delta_y))
     (dy_f32,) = struct.unpack("<f", dy_bytes)
@@ -2162,8 +2200,13 @@ def decode_twopart_mdl_dataset_container(blob: bytes, x_data: np.ndarray) -> dic
     _, ver, codec_id, dy_f32, n_pts, model_len, cert_len = struct.unpack("<4sBBfIII", blob[:22])
     if ver != 1:
         raise ValueError(f"Unsupported WMDL version {ver}")
-    x_arr = np.asarray(x_data, dtype=np.float64).reshape(-1)
-    assert len(x_arr) == n_pts
+    x_raw = np.asarray(x_data, dtype=np.float64)
+    if x_raw.ndim <= 1 or (x_raw.ndim == 2 and x_raw.shape[1] == 1):
+        x_arr = x_raw.reshape(-1)
+        assert len(x_arr) == n_pts
+    else:
+        assert x_raw.shape[0] == n_pts
+        x_arr = x_raw
 
     pos = 22
     model_blob = blob[pos : pos + model_len]
@@ -2197,4 +2240,167 @@ def decode_twopart_mdl_dataset_container(blob: bytes, x_data: np.ndarray) -> dic
         "y_model_pred": y_pred,
         "residuals_int": res_int,
         "certificate_bytes": cert_blob,
+    }
+
+
+def encode_quantized_input_container(
+    x_data: np.ndarray,
+    *,
+    delta_x: float = 1e-3,
+) -> tuple[bytes, dict[str, Any]]:
+    """Self-contained quantized input-grid container (`WXDT` v1) for explicit Joint MDL
+    contract `L(X_delta, Y_delta) = L(X_delta) + L(Y_delta | X_delta)` (`§2G`, `§10`)."""
+    import zlib
+
+    x_raw = np.asarray(x_data, dtype=np.float64)
+    if x_raw.ndim == 1:
+        n_pts, d_in = len(x_raw), 1
+        x_mat = x_raw[:, None]
+    else:
+        assert x_raw.ndim == 2
+        n_pts, d_in = x_raw.shape
+        x_mat = x_raw
+
+    dx_bytes = struct.pack("<f", float(delta_x))
+    (dx_f32,) = struct.unpack("<f", dx_bytes)
+    assert dx_f32 > 0.0
+
+    q_x = np.round(x_mat / float(dx_f32)).astype(np.int64)
+    # First-order delta-code sorted 1D inputs or row-wise varints for general grids:
+    raw_varints = bytearray()
+    for val in q_x.reshape(-1):
+        raw_varints.extend(_pack_svarint(int(val)))
+    raw_b = bytes(raw_varints)
+    z_b = zlib.compress(raw_b, level=9)
+    if len(z_b) < len(raw_b):
+        codec_id = 1
+        payload = z_b
+    else:
+        codec_id = 0
+        payload = raw_b
+
+    hdr = struct.pack("<4sBBfIH", _WXDT_MAGIC, 1, codec_id, float(dx_f32), n_pts, d_in)
+    blob = hdr + payload
+    x_quant = q_x.astype(np.float64) * float(dx_f32)
+    if x_raw.ndim == 1:
+        x_quant = x_quant[:, 0]
+    return blob, {
+        "header_bytes": len(hdr),
+        "payload_bytes": len(payload),
+        "total_x_bytes": len(blob),
+        "delta_x_fp32": float(dx_f32),
+        "n_points": n_pts,
+        "d_in": d_in,
+        "x_quant": x_quant,
+    }
+
+
+def decode_quantized_input_container(blob: bytes) -> dict[str, Any]:
+    """Standalone decoder for `WXDT` quantized input containers."""
+    import zlib
+
+    if len(blob) < 16 or blob[:4] != _WXDT_MAGIC:
+        raise ValueError("Invalid WXDT container magic")
+    _, ver, codec_id, dx_f32, n_pts, d_in = struct.unpack("<4sBBfIH", blob[:16])
+    if ver != 1:
+        raise ValueError(f"Unsupported WXDT version {ver}")
+    payload = blob[16:]
+    raw_b = zlib.decompress(payload) if codec_id == 1 else payload
+    pos = 0
+    total_vals = n_pts * d_in
+    q_flat = np.zeros(total_vals, dtype=np.int64)
+    for i in range(total_vals):
+        q_flat[i], pos = _unpack_svarint(raw_b, pos)
+    assert pos == len(raw_b), "Unconsumed bytes in WXDT container"
+    q_x = q_flat.reshape(n_pts, d_in)
+    x_quant = q_x.astype(np.float64) * float(dx_f32)
+    return {
+        "delta_x_fp32": float(dx_f32),
+        "n_points": n_pts,
+        "d_in": d_in,
+        "q_x": q_x,
+        "x_quant": x_quant[:, 0] if d_in == 1 else x_quant,
+    }
+
+
+def compute_four_contract_mdl_accounting(
+    x_data: np.ndarray,
+    y_data: np.ndarray,
+    model_wcrd_blob: bytes,
+    *,
+    orig_weights_wcrd_blob: bytes = b"",
+    shared_primitives_bytes: int = 0,
+    delta_x: float = 1e-3,
+    delta_y: float = 1e-3,
+    x_eval_dense: np.ndarray | None = None,
+    y_eval_dense: np.ndarray | None = None,
+) -> dict[str, Any]:
+    """Explicit 4-contract description-length separation (`§2G`, `§10 FUNCTIONAL-MDL-3`):
+      1. `contract_1_conditional_y_given_x_bytes`: `L(Y_delta | X) = L(f) + L(Y_delta | X, f)` (`WMDL`).
+      2. `contract_2_joint_xy_bytes`: `L(X_delta, Y_delta) = L(X_delta) + L(Y_delta | X_delta)`
+         (conditioning residuals strictly on the receiver-decoded `X_delta`, zero side-channel!).
+      3. `contract_3_standalone_function_bytes`: `L(f)` (`WCRD` bytes alone, dataset discarded),
+         plus `L(f) + L(shared_primitives)` unamortized!
+      4. `contract_4_exact_parameter_recovery_bytes`: `L(theta_orig)` (raw `WCRD` `FP32` bytes and
+         lossless `zlib9` bytes; `exact_param_recoverable` flag explicitly marks whether `model_wcrd_blob`
+         itself recovers `theta_orig` bit-identically).
+    """
+    import zlib
+
+    # Contract 1: Supervised conditional target description L(Y_delta | X)
+    c1_blob, c1_stats = encode_twopart_mdl_dataset_container(
+        x_data, y_data, model_wcrd_blob, delta_y=delta_y
+    )
+
+    # Contract 2: Joint input-output dataset description L(X_delta, Y_delta)
+    wx_blob, wx_stats = encode_quantized_input_container(x_data, delta_x=delta_x)
+    x_dec = decode_quantized_input_container(wx_blob)["x_quant"]
+    c2_y_blob, c2_y_stats = encode_twopart_mdl_dataset_container(
+        x_dec, y_data, model_wcrd_blob, delta_y=delta_y
+    )
+    # Receiver sanity check: decode Y_delta strictly from (c2_y_blob, x_dec)
+    dec_y_check = decode_twopart_mdl_dataset_container(c2_y_blob, x_dec)
+    dy_f32 = c2_y_stats["delta_y_fp32"]
+    expected_qy = np.round(np.asarray(y_data, dtype=np.float64).reshape(-1) / dy_f32).astype(np.int64)
+    assert np.array_equal(dec_y_check["q_y"], expected_qy), "Joint MDL round-trip mismatch"
+
+    # Contract 3: Standalone function deployment L(f) + held-out accuracy
+    standalone_bytes = len(model_wcrd_blob)
+    dense_rmse = 0.0
+    dense_sup = 0.0
+    if x_eval_dense is not None and y_eval_dense is not None and standalone_bytes > 0:
+        fn_eval = decode_self_contained_repr(model_wcrd_blob)["eval"]
+        yp = np.asarray(fn_eval(x_eval_dense), dtype=np.float64).reshape(-1)
+        yt = np.asarray(y_eval_dense, dtype=np.float64).reshape(-1)
+        dense_rmse = float(np.sqrt(np.mean((yp - yt) ** 2)))
+        dense_sup = float(np.max(np.abs(yp - yt)))
+
+    # Contract 4: Exact original parameter recovery L(theta_orig)
+    orig_raw_b = len(orig_weights_wcrd_blob)
+    orig_zlib_b = len(zlib.compress(orig_weights_wcrd_blob, level=9)) if orig_raw_b > 0 else 0
+    exact_param_recoverable = False
+    if orig_raw_b > 0 and standalone_bytes > 0:
+        dec_orig = decode_self_contained_repr(orig_weights_wcrd_blob)
+        dec_cur = decode_self_contained_repr(model_wcrd_blob)
+        if "weights" in dec_orig and "weights" in dec_cur and len(dec_orig["weights"]) == len(dec_cur["weights"]):
+            exact_param_recoverable = all(
+                torch.equal(t1.to(torch.float32), t2.to(torch.float32))
+                for t1, t2 in zip(dec_orig["weights"], dec_cur["weights"])
+            )
+
+    return {
+        "contract_1_conditional_y_given_x_bytes": len(c1_blob),
+        "contract_1_with_unamortized_primitives_bytes": len(c1_blob) + int(shared_primitives_bytes),
+        "contract_1_residual_only_bytes": c1_stats["residual_bytes"],
+        "contract_2_input_x_bytes": len(wx_blob),
+        "contract_2_joint_xy_bytes": len(wx_blob) + len(c2_y_blob),
+        "contract_2_with_unamortized_primitives_bytes": len(wx_blob) + len(c2_y_blob) + int(shared_primitives_bytes),
+        "contract_3_standalone_function_bytes": standalone_bytes,
+        "contract_3_with_unamortized_primitives_bytes": standalone_bytes + int(shared_primitives_bytes),
+        "contract_3_shared_primitives_bytes": int(shared_primitives_bytes),
+        "contract_3_dense_heldout_rmse": dense_rmse,
+        "contract_3_dense_heldout_sup": dense_sup,
+        "contract_4_orig_fp32_wcrd_bytes": orig_raw_b,
+        "contract_4_orig_lossless_zlib9_bytes": orig_zlib_b,
+        "contract_4_exact_param_recoverable_from_repr": exact_param_recoverable,
     }

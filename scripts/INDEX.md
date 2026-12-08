@@ -1054,6 +1054,15 @@ Generate all 12 Phase C publication-grade PNG figures (`fig_c01` .. `fig_c12`) d
 - `plot_12_scale_transfer_matrix(out_dir: Path) -> Path`
 - `main() -> None`
 
+### scripts/gen_phase_d_plots_and_tables.py
+Receipt-driven figure and Markdown-table generator for Phase D (`§2J`, `§18`).
+
+- `_set_style() -> None`
+- `_load_receipts() -> dict[str, Any]`
+- `_gen_figures(rc: dict[str, Any], out_dir: Path) -> list[str]`
+- `_gen_markdown_tables(rc: dict[str, Any], out_dir: Path) -> Path` — Emit programmatic Markdown tables directly from JSON receipts (`0` hand-typed numbers).
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1587,6 +1596,15 @@ Information theory (apparent randomness vs mathematical structure), recurring ra
 - `run_part3_conditioning_qr_svd_vs_normal_eq() -> dict` — Compare rectangular Vandermonde least squares A in Q^{24 x n} (n in {6, 8, 10, 12})
 - `main() -> int`
 
+### scripts/study_learning_basins0.py
+Phase D `§7 LEARNING-BASINS-0`: Optimization Basins, Lottery-Ticket Width Redundancy, and Invariant Symmetry Separatrices.
+
+- `_init_batched_1d_tanh(n_seeds: int, h_dim: int, sigma_init: float, base_seed: int, dtype: torch.dtype=torch.float64) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]`
+- `_batched_fwd(w1: torch.Tensor, b1: torch.Tensor, w2: torch.Tensor, b2: torch.Tensor, x_row: torch.Tensor) -> torch.Tensor`
+- `_run_batched_training(h_dim: int, *, n_seeds: int=16, sigma_init: float=0.85, optimizer_kind: str='AdamW', steps: int=2200, precision: str='FP64', base_seed: int=20261207, x_tr_np: np.ndarray, y_tr_np: np.ndarray, x_te_np: np.ndarray, y_te_np: np.ndarray, count_reduced_units: bool=False) -> dict[str, Any]`
+- `_run_2d_h2_basin_phase_portrait(x_tr_np: np.ndarray, y_tr_np: np.ndarray, x_te_np: np.ndarray, y_te_np: np.ndarray, grid_n: int=41, steps: int=2200) -> dict[str, Any]` — Exact `41 x 41` (`1,681`-trajectory) 2D initialization basin & saddle separatrix map on `H = 2`:
+- `main() -> None`
+
 ### scripts/study_learning_dynamics_and_stability.py
 Learning Dynamics, Phase-Space Portraits, Classical Dynamical Reference Systems (Logistic Map, Harmonic Oscillator, Hamiltonian Double Pendulum), Precision Horizon, Edge of Stability, and Parameter Divergence vs Functional Convergence (`LEARNING-DYNAMICS-AND-STABILITY-1`, §4A–§4E).
 
@@ -1603,6 +1621,18 @@ Learning Dynamics, Phase-Space Portraits, Classical Dynamical Reference Systems 
 - `_make_base_init(seed: int, h: int=16) -> _TwoLayerTanh`
 - `_step_stateful_momentum(net: _TwoLayerTanh, moms: list[torch.Tensor], x_b: torch.Tensor, y_b: torch.Tensor, lr: float, beta: float) -> float`
 - `_run_4cde_neural_trajectories_precision_and_eos() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_math_ir_discovery_compositional_and_fmdl3.py
+Phase D `§3 EXECUTABLE-MATH-IR-0`, `§4 FUNCTION-DISCOVERY-0`, `§5 COMPOSITIONAL-STRUCTURE-0`, `§6 LEARN-RETAIN-EXECUTE-1`, & `§10 FUNCTIONAL-MDL-3`.
+
+- `class OneLayerTanhMLP` (forward)
+- `class TwoLayerTanh1D` (forward, weight_tensors)
+- `_fit_legendre_orthonormal_coeffs(fn_1d, max_deg: int, half_w: float=2.0) -> np.ndarray` — 64-point Gauss-Legendre quadrature for orthonormal Legendre coefficients on `[-L, L]`.
+- `run_section3_executable_math_ir() -> dict[str, Any]` — §3B, §3C, §3D: 6 contracts, 2D shared radial DAG vs tree vs neural trunk, and 4 languages.
+- `run_section4_blind_function_discovery() -> dict[str, Any]` — §4A–4C: Sample-vanishing identifiability trap + 9-family blind budgeted discovery (Arm A & Arm B).
+- `run_section5_compositional_structure() -> dict[str, Any]` — §5A, §5B, §5C: Repeated squaring x^(2^L), intermediate node identifiability,
+- `run_section6_and_10_learn_retain_execute_and_fmdl3() -> dict[str, Any]` — §6 `LEARN-RETAIN-EXECUTE-1` (`n = 8` seeds) & §10 `FUNCTIONAL-MDL-3` (4 preservation contracts).
 - `main() -> None`
 
 ### scripts/study_numerical_storage_and_jet4.py
@@ -1626,6 +1656,27 @@ Bounded study of hash-addressed numerical storage, reversible delta/plane compre
 - `run_6_weight_circuit_jet4_followup() -> dict` — WEIGHT-CIRCUIT-2: Evaluate exact 4th-order Maclaurin jet contraction c4 = f^(4)(0)/24
 - `main() -> int`
 
+### scripts/study_phase_c_reconciliation_audit.py
+Programmatic Phase C receipt-to-prose reconciliation audit (`Phase D §2A–2J`).
+
+- `_lowrank_xor_with_nonfinite_guard_roundtrip(u16_mat: np.ndarray, rank: int=16) -> tuple[np.ndarray, int]` — `LowRank16_XORResidual` with explicit non-finite safe fallback (`§2H`):
+- `_audit_eos_path_length_vs_lr_sum() -> dict[str, Any]` — Replay `2 -> 10 -> 10 -> 1` (`151` params) Laminar vs EoS trajectories (`§2F`)
+- `main() -> None`
+
+### scripts/study_quotient_coverage1_and_slt_llc1.py
+Phase D `§8 QUOTIENT-COVERAGE-1` & `§9 SLT-LLC-1`: 1. Calibrates and validates the localized tempered SGLD Local Learning Coefficient    estimator (`Lau, Furman, Wang, Murfet & Wei, AISTATS 2025`) against exact known    RLCTs (`regular ax+b: lambda=1.0`, `singular abx at (1,1): lambda=0.5`,    `singular abx at (0,0): lambda=0.5`) plus a 9-cell `(gamma, eps)` sensitivity grid. 2. Sweeps disjoint unordered symmetry-orbit coverage across 9 levels on `(a+b) mod 17`    (`153` orbits, `n=5` seeds), 5 levels on `(a+b) mod 19` (`190` orbits, `n=5` seeds),    deconfounds the `113/153 = 73.86%` realized PCG64 orbit coverage under both equal    optimizer steps and equal pair exposures, and runs a non-commutative `(2a+b) mod 17`    (`289` trivial-quotient orbits, `n=5` seeds) control. 3. Tracks localized tempered SGLD `llc_hat(theta_t)` alongside train/unseen-orbit CE    and accuracy, Fourier `k_95`, raw/lossless weight bytes, and discrete two-part    functional MDL bytes across grokking vs non-grokking checkpoints. Emits `logs/research_2026_12_07d/quotient_coverage1_and_slt_llc1.json`.
+
+- `estimate_llc_tempered_sgld(loss_fn, params_star: list[torch.Tensor], n_samples: int, *, gamma: float=20.0, eps: float=0.0001, n_burn: int=120, n_draws: int=120, n_chains: int=3, beta_mult: float=1.0, seed: int=20261207) -> dict[str, Any]` — Localized tempered SGLD estimator of the Local Learning Coefficient (`Lau et al., 2025`):
+- `run_llc_analytic_validation_and_sensitivity() -> dict[str, Any]` — §9A: Validate localized tempered SGLD against exact Watanabe RLCTs BEFORE
+- `class ModSymmetricMLP` (forward, forward_functional)
+- `class ModAsymmetricMLP` (forward)
+- `_embedding_fourier_k95(emb_w: np.ndarray) -> int`
+- `_compute_discrete_modular_twopart_mdl_bytes(pred_table_flat: np.ndarray, true_table_flat: np.ndarray, p_mod: int, lossy_int8_weight_bytes: int) -> dict[str, int]` — Executable discrete two-part MDL byte length on the full `p x p` modular table (`§9B`):
+- `_train_single_quotient_split(p_mod: int, n_train_orbits: int, seed: int, *, total_steps: int=7500, weight_decay: float=2.5, symmetric_task: bool=True) -> dict[str, Any]`
+- `run_quotient_coverage1_phase_diagram() -> dict[str, Any]` — §8 `QUOTIENT-COVERAGE-1`: Dense disjoint symmetry-orbit sweep across `mod 17`,
+- `run_slt_llc1_grokking_trajectories() -> dict[str, Any]` — §9B `SLT-LLC-1`: Track localized tempered SGLD `llc_hat(theta_t)` + 6 companion
+- `main() -> None`
+
 ### scripts/study_qwen38_architecture_and_identifiability.py
 Qwen3.8-27B static operator census, exact continuous/discrete gauge symmetry verification, and training-distribution non-identifiability study (`PRE-REG QWEN38-OPERATOR-GAUGE-AND-IDENTIFIABILITY-0`).
 
@@ -1637,6 +1688,18 @@ Qwen3.8-27B static operator census, exact continuous/discrete gauge symmetry ver
 - `_solve_rational_linear_3x3(a, b)`
 - `run_section6_training_identifiability() -> dict`
 - `main() -> int`
+
+### scripts/study_qwen38_bilinear_qk0_and_cert_taylor0.py
+Phase D `§11 QWEN38-BILINEAR-QK-0` & `§12 MULTILAYER-CERT-TAYLOR-0`:
+
+- `_neox_partial_rope_matrix_64(delta_pos: float, rope_theta: float=10000000.0) -> np.ndarray` — Exact 64x64 NeoX half-split rotary matrix pairing `(r, r + 32)` for `r in 0..31`.
+- `_exact_bilinear_sv_via_qr(u_left: np.ndarray, m_core: np.ndarray, v_right: np.ndarray) -> np.ndarray` — Exact nonzero singular values of `u_left.T @ m_core @ v_right` (`5120 x 5120`)
+- `_sv_metrics(sv: np.ndarray) -> dict[str, float | int]`
+- `_plane_2x2_wirtinger_anti_mass(u_q_2xd: np.ndarray, u_k_2xd: np.ndarray) -> tuple[float, float]` — Compute O(5120)-basis-invariant `2x2` plane cross-gram `M = U_Q @ U_K.T`
+- `run_section11_qwen38_bilinear_qk() -> dict[str, Any]` — §11 `QWEN38-BILINEAR-QK-0`: Read-only Layer-23 joint QK bilinear geometry.
+- `_train_2d_mlp(target_fn, h1: int, h2: int, seed: int, domain_l: float=1.5, steps: int=2000) -> MultilayerTanhMLP`
+- `run_section12_multilayer_cert_taylor0() -> dict[str, Any]` — §12 `MULTILAYER-CERT-TAYLOR-0`: Two-stage Exact-DAG + 2nd-Order Quadratic Taylor Model
+- `main() -> None`
 
 ### scripts/study_qwen38_real_tensor_symmetries.py
 Study 1 (2026-12-05): Real Qwen3.8-27B Trained-Tensor Operator Symmetry & Numerical Qualification (`PRE-REG QWEN38-REAL-TENSOR-SYMMETRY-1`).

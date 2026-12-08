@@ -1,0 +1,228 @@
+{
+  "experiment": "PHASE-C-RECEIPT-AND-PROSE-RECONCILIATION-AUDIT-2A-2J",
+  "timestamp_utc": "2026-12-07T22:45:00Z",
+  "flipped_phase_c_verdicts": 0,
+  "section_2A_shared_invariant2": {
+    "mixed_2d_control_formula": "[exp(-0.8*r^2), sin(1.4*r^2), x_1*x_2, 0.7*x_1 - 0.5*x_2]",
+    "sufficient_statistic_dim": 2,
+    "train_design": "N_tr = 44 noiseless uniform in [-1.30, 1.30]^2; OOD annulus r in [1.85, 2.30]",
+    "mixed_2d_control_interp_heldout_rmse": {
+      "Indep_1Layer_4x_2_16_1_p260": 0.13370779247420939,
+      "Indep_2Layer_DepthParamMatched_4x_2_5_4_1_p176": 0.1294428258511742,
+      "Indep_2Layer_Wide_4x_2_8_8_1_p388": 0.12265384886400041,
+      "Shared_k1_2_16_1_heads8_p165": 0.29006672828320446,
+      "Shared_k2_2_16_2_heads8_p214": 0.13712638673100694,
+      "Shared_k4_2_16_4_heads8_p312": 0.10157121263246416,
+      "Shared_k8_2_16_8_heads8_p508": 0.09427009068909095,
+      "Shared_WideTrunk_2_64_1_lr8e3_NoWD_p357": 0.3043822969264086,
+      "Shared_WideTrunk_2_64_1_lr2e3_WD1e3_p357": 0.28022564944354195,
+      "Oracle_KnownR2_4x_1_8_1_p100": 0.4660625487490277
+    },
+    "mixed_2d_control_ood_radial_rmse": {
+      "Indep_1Layer_4x_2_16_1_p260": 0.7102010340741487,
+      "Indep_2Layer_DepthParamMatched_4x_2_5_4_1_p176": 0.5484989826543604,
+      "Indep_2Layer_Wide_4x_2_8_8_1_p388": 0.6400431596620563,
+      "Shared_k1_2_16_1_heads8_p165": 0.7889370932196602,
+      "Shared_k2_2_16_2_heads8_p214": 0.6624529094533624,
+      "Shared_k4_2_16_4_heads8_p312": 0.6669382925636647,
+      "Shared_k8_2_16_8_heads8_p508": 0.5454253295059592,
+      "Shared_WideTrunk_2_64_1_lr8e3_NoWD_p357": 0.8208780468019331,
+      "Shared_WideTrunk_2_64_1_lr2e3_WD1e3_p357": 0.8094419653664084,
+      "Oracle_KnownR2_4x_1_8_1_p100": 1.9051225355180752
+    },
+    "shared_k1_over_shared_k2_interp_rmse_ratio": 2.1153,
+    "conflicting_nonshared_interp_heldout_rmse": {
+      "Indep_1Layer_4x_2_16_1_p260": 0.029014262372431633,
+      "Indep_2Layer_DepthParamMatched_4x_2_5_4_1_p176": 0.03197055342755574,
+      "Indep_2Layer_Wide_4x_2_8_8_1_p388": 0.02359213089121019,
+      "Shared_k1_2_16_1_heads8_p165": 0.497593408441261,
+      "Shared_k2_2_16_2_heads8_p214": 0.03586646188473336,
+      "Shared_k4_2_16_4_heads8_p312": 0.040155069049773826,
+      "Shared_k8_2_16_8_heads8_p508": 0.029152896748070915,
+      "Shared_WideTrunk_2_64_1_lr8e3_NoWD_p357": 0.5226887415103758,
+      "Shared_WideTrunk_2_64_1_lr2e3_WD1e3_p357": 0.4844170389341649,
+      "Oracle_KnownR2_4x_1_8_1_p100": 0.8301367795955136
+    }
+  },
+  "section_2B_mod17_quotient_combinatorics": {
+    "total_ordered_pairs": 289,
+    "train_budget_ordered_pairs": 145,
+    "total_unordered_orbits": 153,
+    "exact_hypergeometric_expected_orbits_fraction": "1885/17",
+    "exact_hypergeometric_expected_coverage_fraction": "1885/2601",
+    "exact_hypergeometric_expected_coverage_pct": 72.4721,
+    "pcg64_realized_seed_coverage": {
+      "300": {
+        "covered_orbits": 108,
+        "total_orbits": 153,
+        "covered_pct": 70.5882
+      },
+      "301": {
+        "covered_orbits": 115,
+        "total_orbits": 153,
+        "covered_pct": 75.1634
+      },
+      "302": {
+        "covered_orbits": 116,
+        "total_orbits": 153,
+        "covered_pct": 75.817
+      }
+    },
+    "pcg64_3seed_mean_orbits": 113.0,
+    "pcg64_3seed_mean_coverage_pct": 73.8562,
+    "phase_c_greedy_145_orbit_split_counts": [
+      76,
+      76,
+      78
+    ],
+    "phase_c_greedy_145_orbit_split_mean_pct": 50.1089,
+    "phase_c_75pct_orbit_arm_step7500_unseen_acc": 0.7658908908908909
+  },
+  "section_2F_eos_and_retained_crystal": {
+    "eos_mlp_architecture": "2 -> 10 -> 10 -> 1",
+    "exact_parameter_count": 151,
+    "exact_hessian_shape": [
+      151,
+      151
+    ],
+    "phase_c_step0_lambda_max": 5.279527068862081,
+    "phase_c_step0_lambda_min": -1.1076591010458365,
+    "phase_c_laminar_step600_heldout_mse": 0.02986426597285856,
+    "phase_c_laminar_step600_lambda_max": 13.850353662071283,
+    "deconfounded_lr_sum_vs_euclidean_path_length": {
+      "GD_EoS_600st_lr0p28": {
+        "n_params": 151,
+        "hessian_shape": [
+          151,
+          151
+        ],
+        "steps": 600,
+        "lr": 0.28,
+        "sum_eta_t": 168.0,
+        "euclidean_trajectory_path_length_l2": 83.240721,
+        "wall_clock_sec": 0.07953,
+        "estimated_grad_flops": 52185600,
+        "final_train_mse": 0.02856500386853321,
+        "final_heldout_mse": 0.039879160402029365
+      },
+      "GD_Laminar_600st_lr0p08": {
+        "n_params": 151,
+        "hessian_shape": [
+          151,
+          151
+        ],
+        "steps": 600,
+        "lr": 0.08,
+        "sum_eta_t": 48.0,
+        "euclidean_trajectory_path_length_l2": 2.788373,
+        "wall_clock_sec": 0.06952,
+        "estimated_grad_flops": 52185600,
+        "final_train_mse": 0.012202013886775727,
+        "final_heldout_mse": 0.01997644545999281
+      },
+      "GD_Laminar_2100st_lr0p08": {
+        "n_params": 151,
+        "hessian_shape": [
+          151,
+          151
+        ],
+        "steps": 2100,
+        "lr": 0.08,
+        "sum_eta_t": 168.0,
+        "euclidean_trajectory_path_length_l2": 10.962091,
+        "wall_clock_sec": 0.24254,
+        "estimated_grad_flops": 182649600,
+        "final_train_mse": 0.023498904918925242,
+        "final_heldout_mse": 0.026142575394903028
+      }
+    },
+    "retained_535k_crystal_float_params_audited": 530496,
+    "retained_535k_crystal_2d_matrix_count": 42,
+    "off_diagonal_rank1_anti_mass_counterexample": {
+      "matrix": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "rank": 1,
+      "anti_mass": 0.5,
+      "interpretation": "Measures departure from matrix symmetry ||A_anti||_F^2 / ||A||_F^2, NOT complex Wirtinger pairing."
+    }
+  },
+  "section_2H_qwen_slices_and_bf16_totality": {
+    "heldout_slice_shapes": {
+      "L23_Attn_q_proj_FullSlice": [
+        512,
+        512
+      ],
+      "L23_Attn_q_proj_PartialRoPE_64d_Only": [
+        768,
+        512
+      ],
+      "L23_Attn_q_proj_Unrotated_192d_Only": [
+        512,
+        512
+      ],
+      "L23_Attn_k_proj_PartialRoPE_64d_Only": [
+        256,
+        512
+      ],
+      "L23_Attn_k_proj_Unrotated_192d_Only": [
+        384,
+        512
+      ],
+      "L23_Attn_v_proj": [
+        512,
+        512
+      ],
+      "L23_Attn_o_proj": [
+        512,
+        512
+      ],
+      "L22_GDN_in_proj_qkv": [
+        512,
+        512
+      ],
+      "L22_GDN_out_proj": [
+        512,
+        512
+      ],
+      "L23_SwiGLU_gate_proj": [
+        512,
+        512
+      ],
+      "L23_SwiGLU_up_proj": [
+        512,
+        512
+      ],
+      "L23_SwiGLU_down_proj": [
+        512,
+        512
+      ],
+      "Model_lm_head": [
+        512,
+        512
+      ]
+    },
+    "signed_zero_quad_polar_failures_of_4": 0,
+    "k_proj_rope_shared_rows_note": "L23_Attn_k_proj_PartialRoPE_64d_Only calibration ([0:256, 0:512]) and held-out ([0:256, 512:1024]) partition columns of the 1024-row k_proj tensor (256 rotated rows total across 4 KV heads).",
+    "lowrank16_xor_nonfinite_guarded_65536_bf16_patterns": {
+      "grid_shape": [
+        256,
+        256
+      ],
+      "total_bf16_patterns_tested": 65536,
+      "bit_exact_u16_failures": 0,
+      "compressed_container_bytes": 76658
+    },
+    "heldout_mean_expsignmant_cpu_decode_MB_s": 445.17,
+    "heldout_mean_wirtinger_cpu_decode_MB_s": 378.93,
+    "true_wirtinger_phase_lock_crossover_tau_star": 0.06,
+    "stale_receipt_note_reconciled": "complex_representation_qwen_and_marc.json:182 summary string carried stale tau* ~ 0.012 while wirtinger_anti_mass_crossover_curve crossed zero gain near anti_mass ~ 0.06."
+  }
+}
