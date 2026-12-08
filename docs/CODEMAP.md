@@ -771,7 +771,7 @@ Census: library 212, reproduce-pinned 10, results-cited 613, spec-cited 74, tool
 | streamwd | streamwd_complete.py | UNCITED | — | — | — | — | — | — |
 | streamwd | streamwd_v2.py | results-cited | RESULTS, specs | RESULTS×2, specs×3 | — | 1 | — | — |
 | successors | successors_acceptance.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
-| sym | sym_birth.py | library | RESULTS, specs | RESULTS×18, specs×7 | 1 | 8 | — | — |
+| sym | sym_birth.py | library | RESULTS, specs | RESULTS×20, specs×7 | 1 | 8 | — | — |
 | sym | sym_convert.py | results-cited | RESULTS, specs | RESULTS×2, specs×4 | — | — | — | — |
 | sym | sym_spectrum.py | results-cited | RESULTS, specs | RESULTS×1, specs×2 | — | — | — | — |
 | sym45 | sym45.py | spec-cited | specs | specs×1 | — | 1 | — | — |
@@ -1024,7 +1024,7 @@ Census: library 212, reproduce-pinned 10, results-cited 613, spec-cited 74, tool
 | study | study_krylov_representation_and_operator_calculus.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_learning_basins0.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_learning_dynamics_and_stability.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
-| study | study_math_ir_discovery_compositional_and_fmdl3.py | results-cited | RESULTS | RESULTS×8 | — | — | — | — |
+| study | study_math_ir_discovery_compositional_and_fmdl3.py | results-cited | RESULTS | RESULTS×10 | — | — | — | — |
 | study | study_numerical_storage_and_jet4.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_c_reconciliation_audit.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |

@@ -1147,7 +1147,10 @@ def discover_math_ir_blind(
         if not math.isfinite(val_mse) or val_mse > 1e6:
             return candidates_evaluated < max_candidates
         wcrd_blob = encode_self_contained_repr("math_ir_dag", domain_half_width=2.0, math_ir_prog=prog)
-        _, wmdl_stats = encode_twopart_mdl_dataset_container(xa, ya, wcrd_blob, delta_y=delta_y)
+        try:
+            _, wmdl_stats = encode_twopart_mdl_dataset_container(xa, ya, wcrd_blob, delta_y=delta_y)
+        except ValueError:
+            return candidates_evaluated < max_candidates
         tot_b = wmdl_stats["total_twopart_bytes"]
         candidate_trace.append(
             {
