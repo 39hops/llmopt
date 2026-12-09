@@ -64,13 +64,13 @@ def emit_lean_math_ir_taylor_suite() -> tuple[str, list[LeanTaylorCertificateSpe
       5. 2nd-order quadratic Taylor enclosure of `Real.cos (x / 2)` on `[-1, 1]`
          via `Real.cos_bound` (`|cos(x/2) - (1 - x^2/8)| <= 5/1536`).
       6. Cubic-to-quadratic remainder propagation on `Real.sin (x / 2)` on `[-1, 1]`
-         via `Real.sin_bound` (`|sin(x/2) - x/2| <= 67/3200`).
+         via `Real.sin_bound` (`|sin(x/2) - x/2| <= 203/9600`).
       7. Pure algebraic 2nd-order rational Runge enclosure `1 / (1 + x^2 / 4)` on
          `[-1, 1]` (`|1/(1 + x^2/4) - (1 - x^2/4)| <= 1/16`, `0` numerical assumptions).
       8. Cross-family `Real.tanh (x / 2)` vs linear/quadratic `MathIR` polynomial on
          `[-1/2, 1/2]` proved from `Real.tanh_eq_sinh_div_cosh` + `Real.exp_bound`
-         (`|tanh(x/2) - x/2| <= 1/128`, 32x tighter than Lipschitz `1/4`), plus
-         2D mixed `exp((x0+x1)/4) - cos((x0-x1)/4)` `TaylorModel2D` box enclosure!
+         (`|tanh(x/2) - x/2| <= 7/576`, 20.57x tighter than Lipschitz `1/4`), plus
+         2D mixed `exp((x0+x1)/4) - cos((x0-x1)/4)` `TaylorModel2D` box enclosure on `[-1, 1]^2`!
     """
     prelude = "\n".join(
         [

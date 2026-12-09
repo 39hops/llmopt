@@ -1080,6 +1080,21 @@ Generate 10 high-resolution publication figures for Phase E directly from the 6 
 - `_load(name: str) -> dict`
 - `main() -> None`
 
+### scripts/gen_phase_f_plots.py
+Receipt-derived figure generator for Phase F (`logs/research_2026_12_09/*.json`).
+
+- `_setup_style() -> None`
+- `_load_receipts(receipt_dir: Path) -> dict[str, dict]`
+- `plot_f01_reconciliation_and_lean(r1: dict, out_dir: Path) -> Path`
+- `plot_f02_shared_rational_krylov(r2: dict, out_dir: Path) -> Path`
+- `plot_f03_hankel_and_mori_zwanzig(r2: dict, out_dir: Path) -> Path`
+- `plot_f04_chaos_precision_horizon(r3: dict, out_dir: Path) -> Path`
+- `plot_f05_koopman_vs_composition_dag(r3: dict, out_dir: Path) -> Path`
+- `plot_f06_grokking_and_microlm_atlas(r4: dict, out_dir: Path) -> Path`
+- `plot_f07_belief_geometry_and_hankel(r5: dict, out_dir: Path) -> Path`
+- `plot_f08_portfolio_and_mdl_phase_diagram(r5: dict, out_dir: Path) -> Path`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1462,6 +1477,21 @@ Native `axiom` rational integration (Horowitz-Ostrogradsky + Descartes quartics)
 - `run_leg_c_router_autopsy(ax) -> dict`
 - `main() -> int`
 
+### scripts/study_belief_geometry_portfolio_learned1_and_mdl_frontier.py
+Phase F Priority 7 & Priority 8: - `§3.4` Portfolio & `MathIR` Re-Audit (`13/24` unconditional `EXACT_IDENTITY` vs `1/24`   `CONDITIONAL_IDENTITY` `G14`, `NUMERICALLY_VALIDATED_APPROX` vs real `mpmath.iv`   `CERTIFIED_TARGET_APPROX`, `N=48` vs `N=96` side-by-side, and `P08` high-frequency   deterministic analytic beating recovered above Nyquist `N=256`), - `§12 BELIEF-STATE-GEOMETRY-0` (6 controlled HMM/OOM processes incl. `Mess3` fractal belief   simplex `Shai et al. NeurIPS 2024` and `Even Process`, multi-resolution box-covering with   ground-truth 0D/1D/2D controls & bootstrap CI, prefix-suffix Hankel `H_{u,v} = P(uv)`   concentration `Denis, Gybels & Habrard JMLR 2016`, and held-out belief probing vs causal   residual belief-subspace transplantation on `Tiny_MicroLM`), - `§13 REPRESENTATION-PORTFOLIO-LEARNED-1` (16-family + `WABS` extended registry and genuine   Pre-Fit Top-K observation-feature routing `Arm E_pre_K1` / `Arm E_pre_K2` fitting only   routed candidates vs `Arm D_fit_all` across 20 held-out multi-domain tasks), - `§14 GENERATOR-DISCOVERY-DEPTH-0` & `§15 MDL-IDENTIFIABILITY-FRONTIER-1` (8 discrete   generators x 7 coders with 100% independent decoder-side causal round-trip verification,   separating compact description existence from search accessibility, plus 7-threshold 2D   phase diagrams with bootstrap uncertainty and `UNRESOLVED` regions).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `run_section_3_4_portfolio_and_g24_reaudit() -> dict[str, Any]`
+- `_train_tiny_microlm_on_hmm(proc_hmm, seed: int=20261209, n_steps: int=320) -> nn.Module`
+- `_extract_last_layer_hidden(model: nn.Module, seqs_t: torch.Tensor) -> torch.Tensor`
+- `run_belief_state_geometry_0() -> dict[str, Any]`
+- `_extract_universal_task_routing_features(task_spec: dict[str, Any]) -> np.ndarray` — Fast `O(N)` universal 12-feature task descriptor spanning continuous 1D/2D,
+- `run_representation_portfolio_learned_1() -> dict[str, Any]` — Benchmark the 16-family interoperable portfolio across 16 held-out multi-domain tasks,
+- `_generate_lfsr_seq(taps: list[int], seed_bits: list[int], length: int) -> np.ndarray`
+- `run_generator_discovery_depth_and_mdl_frontier() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_challenges_2a_2h_and_qwen_s16_perm.py
 Controlled empirical & formal verification of Report Challenges §2A–2H, Native C++23 `axiom_sym.to_lean_rootsum` parity + Lean 4 (`v4.33.0-rc2`) kernel qualification, and Bounded Read-Only `QWEN38-S16-OUTLIER-PERM-0` (`§10`).
 
@@ -1472,6 +1502,23 @@ Controlled empirical & formal verification of Report Challenges §2A–2H, Nativ
 - `_e8m0_np(wb_f32: np.ndarray) -> np.ndarray` — Exact `scratch/qwen_stream_probe.py:e8m0` on `[..., 128]` float32 blocks.
 - `_quantize_s16_frozen_levels(w_f32: np.ndarray, levels_f32: np.ndarray) -> np.ndarray` — Exact `S16` block-128 E8M0 quantization with a frozen 16-level codebook.
 - `_encode_s16_full_dp(w_f32: np.ndarray) -> tuple[bytes, np.ndarray]` — Exact full `enc_s16` (`scratch/qwen_whole0t.py:141-181`) refitting 16 DP levels.
+- `main() -> None`
+
+### scripts/study_chaos_precision_horizon_and_koopman.py
+Phase F Priority 3 & Priority 6: - `§7 CHAOS-PRECISION-HORIZON-0` (8 dynamical fixtures across regular, quasi-periodic, and   chaotic regimes; QR-renormalized Benettin Lyapunov spectra with step-halving convergence;   5-precision horizon curves `fp16 / bf16 / fp32 / fp64 / mpmath-100` vs Foundation D   conditional `ln(2)/lambda` slope & 3 breakdown regimes; 6 prediction contracts x 8 representations), - `§8 KOOPMAN-REPRESENTATION-0` (Koopman linearity & composition identities; exact 3D finite   nonlinear invariant closure `Brunton et al. 2016 arXiv:1510.03007` + rational Krylov on the   closed Koopman generator vs unclosed chaotic polynomial/Fourier/rational/EDMD/delay-DMD   spectral pollution; explicit `O(k)` `MathIR` composition DAG vs degree-`2^k` expanded   polynomial coefficient explosion and `float64` catastrophic cancellation at `k >= 6`).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_double_pendulum_rhs(state: np.ndarray, g: float=9.81) -> np.ndarray` — Exact nonlinear Lagrangian ODE for planar equal-mass, equal-length (`m1=m2=1, l1=l2=1`)
+- `_double_pendulum_energy(state: np.ndarray, g: float=9.81) -> float`
+- `_lorenz63_rhs(state: np.ndarray, sigma: float=10.0, rho: float=28.0, beta: float=8.0 / 3.0) -> np.ndarray`
+- `_lorenz63_jac(state: np.ndarray, sigma: float=10.0, rho: float=28.0, beta: float=8.0 / 3.0) -> np.ndarray`
+- `_rk4_step(rhs: Callable[[np.ndarray], np.ndarray], y: np.ndarray, dt: float) -> np.ndarray`
+- `_benettin_qr_lyapunov_ode(rhs: Callable[[np.ndarray], np.ndarray], y0: np.ndarray, dt: float, burn_steps: int, meas_steps: int, jac_fn: Callable[[np.ndarray], np.ndarray] | None=None) -> dict[str, Any]` — QR-renormalized Benettin Lyapunov spectrum estimator with transient burn-in.
+- `_cast_scalar_prec(val: float, prec: str) -> float`
+- `_logistic_step_prec(x_val: float, r_val: float, prec: str) -> float`
+- `run_chaos_precision_horizon_0() -> dict[str, Any]`
+- `run_koopman_representation_0() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_complex_commutant_codec_and_efficiency.py
@@ -1728,6 +1775,23 @@ Phase E Priority 0 & Priority 6: 1. `PHASE-D-RECONCILIATION-0` (§3): Additive c
 - `run_qwen_and_krylov_reconciliation() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_phase_f_reconciliation_and_lean_hamiltonian.py
+Phase F Priority 0 & Priority 9a (`§3.1–§3.6` Reconciliation & `§16 LEAN-HAMILTONIAN-CERT-0`):
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `class CachedNoisyObservationOracle` (query)
+- `_select_active_1d_shared_oracle(oracle: CachedNoisyObservationOracle, n_target: int, seed: int, domain_hw: float=1.5) -> np.ndarray` — 1D active candidate-disagreement sampler querying ONLY the shared noisy `oracle`
+- `_select_active_2d_genuine(oracle: CachedNoisyObservationOracle, n_target: int, seed: int, domain_hw: float=1.4) -> np.ndarray` — Genuine 2D candidate-disagreement active acquisition (fixing Phase E's nominal 2D
+- `run_section_3_1_finite_info_reconciliation() -> dict[str, Any]` — Execute all §3.1 reconciliations:
+- `_symplectic_midpoint_step(vf_fn: Callable[[np.ndarray], np.ndarray], z: np.ndarray, dt: float) -> np.ndarray` — 2nd-order implicit midpoint step `z_{k+1} = z_k + dt * F((z_k + z_{k+1})/2)` via fixed-point iteration.
+- `_rk4_step(vf_fn: Callable[[np.ndarray], np.ndarray], z: np.ndarray, dt: float) -> np.ndarray`
+- `_integrate_traj(vf_fn: Callable[[np.ndarray], np.ndarray], z0: np.ndarray, dt: float, n_steps: int, method: str) -> np.ndarray`
+- `_fit_sindy_stlsq_1dof(z_tr: np.ndarray, dz_tr: np.ndarray, threshold: float=0.04) -> tuple[np.ndarray, Callable[[np.ndarray], np.ndarray], int]` — SINDy Sequential Thresholded Least Squares (`Brunton, Proctor & Kutz 2016, arXiv:1509.03580`)
+- `run_section_3_5_compression_and_physics_reconciliation() -> dict[str, Any]` — 1. Independent decoder-side probability regeneration + exact KL vs unclipped finite-sample fluctuations.
+- `run_section_3_6_verification_and_provenance(discovered_poly_progs: dict[str, MathIRProgram]) -> dict[str, Any]` — 1. Independent numerical/Jacobian audit of the local diffeomorphism at `(0, 0, 1, -1)`
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 
@@ -1809,6 +1873,20 @@ Phase E Priority 2 (`§7 RATIONAL-KRYLOV-0`): Evaluates rational operator-genera
 - `run_shared_resolvent_amortization_experiment() -> dict[str, Any]` — Evaluate `u(t_q) = exp(-t_q * A) b` across `Q in {1, 2, 4, 8, 16, 32, 64, 128}`
 - `main() -> None`
 
+### scripts/study_rational_krylov_shared1_hankel_and_memory.py
+Phase F Priority 1, Priority 2, & Priority 4: - `§5 RATIONAL-KRYLOV-SHARED-1` (matched 8-arm shared-polynomial `WMQK` vs shared-rational   `WMRK` multi-query benchmark across diffusion, resolvents, fractional powers, block multi-RHS,   and multi-observable readouts, with fresh cold-subprocess deserialization & 4-source error split), - `§6 RATIONAL-KRYLOV-BLIND-OP-1` & `HANKEL-REALIZATION-0` (exact `Fraction` `H = O @ K`   theorems + Prony / Recurrence / Matrix-Pencil / Ho-Kalman SVD / Balanced Truncation across   6 observation interfaces, dark modes, and active vs passive input design), - `§9 PROJECTION-MEMORY-RESOLVENT-0` (exact Foundation E Mori-Zwanzig block-linear elimination   across fast bath, slow resonant bath, 6-mode multiscale bath, sufficient zero-memory control,   and unidentifiable hidden-`z0` transient control).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_cold_subprocess_decode_multiquery(blob: bytes) -> dict[str, Any]` — Decode and execute `WMQK` or `WMRK` inside a brand-new Python subprocess receiving
+- `_spectral_exact_multiquery(op: StructuredOperatorFixture, b_vec: np.ndarray, func_kind: str, q_params: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]`
+- `_chebyshev_operator_approx(op: StructuredOperatorFixture, b_vec: np.ndarray, deg: int, func_kind: str, param: float) -> np.ndarray` — Classical Chebyshev spectral-interval scalar polynomial expansion `p_deg(A) b`.
+- `run_rational_krylov_shared_1() -> dict[str, Any]`
+- `_transfer_func_grid_err(a1: np.ndarray, b1: np.ndarray, c1: np.ndarray, a2: np.ndarray, b2: np.ndarray, c2: np.ndarray) -> float` — Gauge-invariant `H_infty`-like transfer-function discrepancy on unit-circle grid
+- `run_hankel_realization_and_blind_op() -> dict[str, Any]`
+- `run_projection_memory_resolvent_0() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_reduction_fingerprints_sharing_and_rd.py
 STRUCTURAL-REDUCTION-FINGERPRINT-RD-0: - Part 1 (§3): Exact mathematical network reduction (`reduce_tanh_mlp_exact`,   `reduce_rational_linear_mlp`, polynomial cancellation, DAG CSE) certified by   `axiom_sym` + `mpmath.iv` + Lean 4 (`v4.33.0-rc2`, `0` `sorry`) + near-collinear   negative controls. - Part 2 (§4): 6 functional distance lenses across 6 controlled pair classes   (including adversarial origin-jet and degree-4 Nyquist collisions) + two-stage   fingerprint -> formal verification escalation. - Part 3 (§5): Combining small mathematical networks strictly separated across   Objective A (dual-output `(f, g)` exact shared trunk), Objective B (`f + g` exact   combination), and Objective C (approximate single-capacity Git Re-Basin vs naive   average vs L2 distillation). - Part 4 (§6): Complete self-decoding `WCRD` rate-distortion accounting L(R) vs   (D_{L^2}, D_{L^infty}, D_{H^1}) across smooth, oscillatory, nonsmooth kinked, and   narrow-spike networks + MARC v2 / MARB v2.4. - Part 5 (§7): Qualification of `axiom` PR #9 (`integrate_rational_complete`   Lazard-Rioboo-Trager `RootSum` + fork-isolated SymPy verification, and `MARB v2.4`   `--dict-mode auto` across the frozen 8-corpus panel).
 
@@ -1853,6 +1931,24 @@ Phase E Priority 3 (`§5 STRUCTURAL-GROKKING-0`): Measures mathematical relation
 - `run_modular_grokking_and_causal_suite() -> dict[str, Any]`
 - `_continuous_1d_portfolio_complexity_probe(x_1d: np.ndarray, y_pred_1d: np.ndarray) -> dict[str, Any]` — Measure polynomial degree (`<= 12`), Fourier K_95 modes, Padé [3/3] RMSE, and spline knots (`<= 17`)
 - `run_continuous_and_retained_crystal_census() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_structural_grokking_predict_and_dynamical_atlas.py
+Phase F Priority 5 & Priority 9b: - `§3.3 & §10 STRUCTURAL-GROKKING-PREDICT-1`:     * Preserves Phase E's registered 80% negative (`0/3`) and exploratory 85% positive (`3/3`) arms.     * Fixes every §3.3 probe/intervention confound: strictly orbit-disjoint Fourier probe splits,       seeded random orthogonal `128 -> 16` hidden projections + `L2` ridge (`alpha=1.0`),       explicitly defined group-shift observable Hankel matrix `[H_mod]_{a,b}` on `Z_17 x Z_17`,       BOTH dimension-matched AND L2-energy-matched causal Fourier ablations + random `O(17)`       subspace controls, and a step-0 direct `F_17` bivariate-polynomial data-discovery baseline.     * Prospective grokking onset prediction: freezes a 2-feature early indicator (`step = 250`,       while `heldout_acc < 0.20`) on a 6-run calibration cohort and evaluates untouched on 15       held-out runs (`3` fresh seeds x `{50%, 75%, 80%, 85%, 90%}` orbits, accounting for       right-censored trajectories) against `train_loss` and `weight_norm` baselines. - `§11 DYNAMICAL-REPRESENTATION-ATLAS-0`:     * Separates 4 evolution axes (training regime, matrix-free JVP depth-wise residual Jacobians,       teacher-forced vs finite-context autoregressive rollouts, and source-system dynamics) across       all 5 retained `530k`-param `L=8, d=64` `MicroLM` crystals in `checkpoints/confirmed/`       plus untrained `W_0` across 6 mathematical/chaotic/ambiguous prompt classes.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `class SymmetricModMLP` (forward_with_hidden)
+- `_build_real_dft_basis(p_mod: int=17) -> tuple[np.ndarray, list[tuple[str, int]]]` — Orthonormal `p x p` real DFT basis `[DC, cos(k=1), sin(k=1), ..., cos(k=8), sin(k=8)]`.
+- `_make_orbit_split(p_mod: int, train_orbit_frac: float, seed: int, randomize_labels: bool=False) -> dict[str, Any]` — Zero-mirror unordered orbit split of `Z_p^2 / S_2` (`153` orbits for `p = 17`).
+- `_direct_f17_bivariate_poly_discovery_from_train_data(train_pairs: np.ndarray, train_labels: np.ndarray, test_pairs: np.ndarray, test_labels: np.ndarray, p_mod: int=17) -> dict[str, Any]` — Step-0 Direct Algebraic Discovery Baseline (§3.3 & §10):
+- `_evaluate_checkpoint_diagnostics(model: SymmetricModMLP, split: dict[str, Any], q_rand_proj: np.ndarray, q_rand_o17: np.ndarray, b_dft: np.ndarray, ridge_alpha: float=1.0) -> dict[str, Any]` — Compute orbit-disjoint ridge Fourier R^2, explicit group-shift Hankel spectrum,
+- `_train_mod17_trajectory(orbit_frac: float, seed: int, checkpoints: tuple[int, ...], q_rand_proj: np.ndarray, q_rand_o17: np.ndarray, b_dft: np.ndarray, randomize_labels: bool=False) -> dict[str, Any]`
+- `run_structural_grokking_predict_1() -> dict[str, Any]`
+- `_load_retained_microlm_crystals() -> dict[str, nn.Module]`
+- `_build_6_task_token_sequences() -> dict[str, np.ndarray]` — 6 controlled length-24 token prompts in vocab `0..39` representing distinct source structures.
+- `_matrix_free_depth_jacobian_diagnostics(model: nn.Module, seq_np: np.ndarray, n_probes: int=8) -> dict[str, Any]` — Matrix-free directional perturbation propagation `delta h_{l+1} ≈ J_l delta h_l`
+- `run_dynamical_representation_atlas_0() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_wc4_qualification_generalization_2d.py

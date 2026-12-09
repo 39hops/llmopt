@@ -1,0 +1,1032 @@
+{
+  "experiment": "STRUCTURAL_GROKKING_PREDICT_1_AND_DYNAMICAL_REPRESENTATION_ATLAS_0",
+  "baseline_main_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+  "execution_head_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+  "script_relpath": "scripts/study_structural_grokking_predict_and_dynamical_atlas.py",
+  "script_sha256": "2626d7aee10b4dda0774dfae4367bf1b8586a908a8d48134b2a07059163e1786",
+  "scipy_imported": false,
+  "wall_clock_s": 49.384,
+  "structural_grokking_predict_1": {
+    "historical_phase_e_distinction": {
+      "registered_80pct_orbits_phase_e": "0 / 3 seeds crossed >= 0.85 grokking bar (honest negative preserved)",
+      "exploratory_85pct_orbits_phase_e": "3 / 3 seeds crossed >= 0.85 grokking bar (exploratory extension preserved)"
+    },
+    "frozen_calibration_threshold_step250": 0.26252,
+    "prospective_prediction_by_checkpoint_horizon": {
+      "step_150_early": {
+        "probe_step": 150,
+        "max_heldout_acc_at_probe_step": 0.09524,
+        "n_test_trajectories": 15,
+        "n_grokked_events": 6,
+        "n_right_censored_non_grokking": 9,
+        "structural_indicator": {
+          "accuracy": 0.6,
+          "tpr_sensitivity": 1.0,
+          "fpr_false_alarm_rate": 0.6667,
+          "missed_events_fn": 0,
+          "false_alarms_fp": 6,
+          "lead_time_steps_mean": 2883.3,
+          "lead_time_steps_min_max": [
+            650,
+            7350
+          ],
+          "brier_calibration_score": 0.23269
+        },
+        "train_loss_baseline_accuracy": 0.6,
+        "train_loss_baseline_fpr": 0.0,
+        "weight_norm_baseline_accuracy": 0.3333,
+        "weight_norm_baseline_fpr": 0.4444
+      },
+      "step_250_primary_frozen": {
+        "probe_step": 250,
+        "max_heldout_acc_at_probe_step": 0.44444,
+        "n_test_trajectories": 15,
+        "n_grokked_events": 6,
+        "n_right_censored_non_grokking": 9,
+        "structural_indicator": {
+          "accuracy": 0.6,
+          "tpr_sensitivity": 1.0,
+          "fpr_false_alarm_rate": 0.6667,
+          "missed_events_fn": 0,
+          "false_alarms_fp": 6,
+          "lead_time_steps_mean": 2783.3,
+          "lead_time_steps_min_max": [
+            550,
+            7250
+          ],
+          "brier_calibration_score": 0.23495
+        },
+        "train_loss_baseline_accuracy": 0.2667,
+        "train_loss_baseline_fpr": 0.7778,
+        "weight_norm_baseline_accuracy": 0.4,
+        "weight_norm_baseline_fpr": 0.3333
+      },
+      "step_400_sensitivity": {
+        "probe_step": 400,
+        "max_heldout_acc_at_probe_step": 0.51852,
+        "n_test_trajectories": 15,
+        "n_grokked_events": 6,
+        "n_right_censored_non_grokking": 9,
+        "structural_indicator": {
+          "accuracy": 0.6,
+          "tpr_sensitivity": 1.0,
+          "fpr_false_alarm_rate": 0.6667,
+          "missed_events_fn": 0,
+          "false_alarms_fp": 6,
+          "lead_time_steps_mean": 2633.3,
+          "lead_time_steps_min_max": [
+            400,
+            7100
+          ],
+          "brier_calibration_score": 0.25141
+        },
+        "train_loss_baseline_accuracy": 0.4,
+        "train_loss_baseline_fpr": 1.0,
+        "weight_norm_baseline_accuracy": 0.4,
+        "weight_norm_baseline_fpr": 0.3333
+      }
+    },
+    "cohort_summary_by_orbit_fraction": {
+      "orbits_50pct": {
+        "n_seeds_grokked_of_3": 0,
+        "step0_direct_f17_poly_heldout_acc": 1.0,
+        "step250_heldout_acc_mean": 0.0,
+        "step250_disjoint_fourier_r2_mean": -0.35373,
+        "step250_insample_fourier_r2_legacy_mean": -0.00993,
+        "step250_group_hankel_top2_share_mean": 0.59724,
+        "step7500_heldout_acc_mean": 0.01821,
+        "step7500_exclude_top3_necessity_acc": 0.0,
+        "step7500_ablate_dim3_acc": 0.01142,
+        "step7500_ablate_energy_matched_non_top3_acc": 0.05246,
+        "step7500_ablate_random_o17_energy_matched_acc": 0.00447
+      },
+      "orbits_75pct": {
+        "n_seeds_grokked_of_3": 0,
+        "step0_direct_f17_poly_heldout_acc": 1.0,
+        "step250_heldout_acc_mean": 0.00913,
+        "step250_disjoint_fourier_r2_mean": -0.10656,
+        "step250_insample_fourier_r2_legacy_mean": 0.21365,
+        "step250_group_hankel_top2_share_mean": 0.77286,
+        "step7500_heldout_acc_mean": 0.59559,
+        "step7500_exclude_top3_necessity_acc": 0.06534,
+        "step7500_ablate_dim3_acc": 0.38547,
+        "step7500_ablate_energy_matched_non_top3_acc": 0.45466,
+        "step7500_ablate_random_o17_energy_matched_acc": 0.04155
+      },
+      "orbits_80pct": {
+        "n_seeds_grokked_of_3": 1,
+        "step0_direct_f17_poly_heldout_acc": 1.0,
+        "step250_heldout_acc_mean": 0.06273,
+        "step250_disjoint_fourier_r2_mean": -0.04242,
+        "step250_insample_fourier_r2_legacy_mean": 0.2496,
+        "step250_group_hankel_top2_share_mean": 0.87159,
+        "step7500_heldout_acc_mean": 0.63092,
+        "step7500_exclude_top3_necessity_acc": 0.10842,
+        "step7500_ablate_dim3_acc": 0.41477,
+        "step7500_ablate_energy_matched_non_top3_acc": 0.43736,
+        "step7500_ablate_random_o17_energy_matched_acc": 0.0
+      },
+      "orbits_85pct": {
+        "n_seeds_grokked_of_3": 2,
+        "step0_direct_f17_poly_heldout_acc": 1.0,
+        "step250_heldout_acc_mean": 0.12551,
+        "step250_disjoint_fourier_r2_mean": -0.08526,
+        "step250_insample_fourier_r2_legacy_mean": 0.26449,
+        "step250_group_hankel_top2_share_mean": 0.87834,
+        "step7500_heldout_acc_mean": 0.77312,
+        "step7500_exclude_top3_necessity_acc": 0.12443,
+        "step7500_ablate_dim3_acc": 0.60396,
+        "step7500_ablate_energy_matched_non_top3_acc": 0.65031,
+        "step7500_ablate_random_o17_energy_matched_acc": 0.03138
+      },
+      "orbits_90pct": {
+        "n_seeds_grokked_of_3": 3,
+        "step0_direct_f17_poly_heldout_acc": 1.0,
+        "step250_heldout_acc_mean": 0.31235,
+        "step250_disjoint_fourier_r2_mean": 0.11711,
+        "step250_insample_fourier_r2_legacy_mean": 0.32036,
+        "step250_group_hankel_top2_share_mean": 0.93837,
+        "step7500_heldout_acc_mean": 1.0,
+        "step7500_exclude_top3_necessity_acc": 0.16938,
+        "step7500_ablate_dim3_acc": 0.76002,
+        "step7500_ablate_energy_matched_non_top3_acc": 0.76002,
+        "step7500_ablate_random_o17_energy_matched_acc": 0.09618
+      }
+    }
+  },
+  "dynamical_representation_atlas_0": {
+    "four_axes_separation_note": "Separates (1) optimizer/birth regime across 6 checkpoints, (2) matrix-free JVP depth-wise residual Jacobians, (3) finite-context autoregressive finite-state cycles vs teacher-forced discontinuities, and (4) source-system chaos vs high predictive token entropy.",
+    "models": {
+      "Untrained_W0_RandomInit": {
+        "mean_8layer_amplification": 1.3099,
+        "mean_predictive_entropy_bits": 5.0885,
+        "finite_context_limit_cycle_rate": 0.3333,
+        "by_task": {
+          "T1_Periodic_Cycle4": {
+            "dominant_8layer_amplification": 1.29385,
+            "finite_depth_log_rate_per_layer": 0.0322,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 6.67,
+            "logit_jvp_sensitivity_mean": 0.0816,
+            "per_layer_stretch_profile_dir0": [
+              1.0172,
+              1.0193,
+              1.0072,
+              1.0103,
+              1.0174,
+              1.0191,
+              1.0162,
+              1.0119
+            ],
+            "predictive_entropy_bits": 5.02641,
+            "top1_confidence": 0.08301,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T2_Linear_ModProgression": {
+            "dominant_8layer_amplification": 1.34283,
+            "finite_depth_log_rate_per_layer": 0.03685,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 6.5936,
+            "logit_jvp_sensitivity_mean": 0.09658,
+            "per_layer_stretch_profile_dir0": [
+              1.0213,
+              1.0228,
+              1.0276,
+              1.0228,
+              1.0249,
+              1.0174,
+              1.0251,
+              1.0097
+            ],
+            "predictive_entropy_bits": 5.00995,
+            "top1_confidence": 0.09277,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T3_Rational_PadelikePattern": {
+            "dominant_8layer_amplification": 1.28645,
+            "finite_depth_log_rate_per_layer": 0.03149,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 6.7075,
+            "logit_jvp_sensitivity_mean": 0.10325,
+            "per_layer_stretch_profile_dir0": [
+              1.0183,
+              1.0148,
+              1.0142,
+              1.0193,
+              1.0265,
+              1.0068,
+              1.0145,
+              1.0117
+            ],
+            "predictive_entropy_bits": 5.13939,
+            "top1_confidence": 0.06548,
+            "autoregressive_finite_context_cycle_detected": true,
+            "autoregressive_cycle_transient_steps": 19,
+            "autoregressive_cycle_period": 1,
+            "teacher_forced_1tok_pert_hamming_frac": 0.1
+          },
+          "T4_Nested_TreeBracketChain": {
+            "dominant_8layer_amplification": 1.28579,
+            "finite_depth_log_rate_per_layer": 0.03142,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 6.9447,
+            "logit_jvp_sensitivity_mean": 0.09164,
+            "per_layer_stretch_profile_dir0": [
+              1.0173,
+              1.0256,
+              1.0216,
+              1.0168,
+              1.0235,
+              1.0121,
+              1.0216,
+              1.0089
+            ],
+            "predictive_entropy_bits": 5.08652,
+            "top1_confidence": 0.07471,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T5_Tokenized_LogisticChaos_r4": {
+            "dominant_8layer_amplification": 1.31512,
+            "finite_depth_log_rate_per_layer": 0.03424,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 6.5193,
+            "logit_jvp_sensitivity_mean": 0.08622,
+            "per_layer_stretch_profile_dir0": [
+              1.023,
+              1.024,
+              1.0175,
+              1.0167,
+              1.0205,
+              1.0099,
+              1.0226,
+              1.0248
+            ],
+            "predictive_entropy_bits": 5.15886,
+            "top1_confidence": 0.06224,
+            "autoregressive_finite_context_cycle_detected": true,
+            "autoregressive_cycle_transient_steps": 22,
+            "autoregressive_cycle_period": 1,
+            "teacher_forced_1tok_pert_hamming_frac": 0.1
+          },
+          "T6_Ambiguous_IID_HighEntropy": {
+            "dominant_8layer_amplification": 1.33533,
+            "finite_depth_log_rate_per_layer": 0.03615,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 6.5926,
+            "logit_jvp_sensitivity_mean": 0.11124,
+            "per_layer_stretch_profile_dir0": [
+              1.0145,
+              1.0256,
+              1.0222,
+              1.0202,
+              1.0246,
+              1.0145,
+              1.0281,
+              1.0198
+            ],
+            "predictive_entropy_bits": 5.10988,
+            "top1_confidence": 0.06871,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.1
+          }
+        }
+      },
+      "Crystal_SymBirth_Dense": {
+        "mean_8layer_amplification": 17.04857,
+        "mean_predictive_entropy_bits": 1.85249,
+        "finite_context_limit_cycle_rate": 0.1667,
+        "by_task": {
+          "T1_Periodic_Cycle4": {
+            "dominant_8layer_amplification": 8.82753,
+            "finite_depth_log_rate_per_layer": 0.27223,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.3776,
+            "logit_jvp_sensitivity_mean": 0.36814,
+            "per_layer_stretch_profile_dir0": [
+              1.2336,
+              1.1996,
+              1.219,
+              1.1001,
+              1.2472,
+              1.1408,
+              1.139,
+              1.9339
+            ],
+            "predictive_entropy_bits": 2.24923,
+            "top1_confidence": 0.392,
+            "autoregressive_finite_context_cycle_detected": true,
+            "autoregressive_cycle_transient_steps": 15,
+            "autoregressive_cycle_period": 12,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T2_Linear_ModProgression": {
+            "dominant_8layer_amplification": 8.17219,
+            "finite_depth_log_rate_per_layer": 0.26259,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 3.9519,
+            "logit_jvp_sensitivity_mean": 0.28761,
+            "per_layer_stretch_profile_dir0": [
+              1.2228,
+              1.2304,
+              1.2621,
+              1.2587,
+              1.1757,
+              1.1049,
+              1.0986,
+              1.8403
+            ],
+            "predictive_entropy_bits": 1.84877,
+            "top1_confidence": 0.42486,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.3
+          },
+          "T3_Rational_PadelikePattern": {
+            "dominant_8layer_amplification": 34.59845,
+            "finite_depth_log_rate_per_layer": 0.44298,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 2.4597,
+            "logit_jvp_sensitivity_mean": 1.29532,
+            "per_layer_stretch_profile_dir0": [
+              1.304,
+              1.5594,
+              1.4211,
+              1.2341,
+              1.2815,
+              1.1218,
+              1.157,
+              2.0781
+            ],
+            "predictive_entropy_bits": 2.39815,
+            "top1_confidence": 0.60829,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.4
+          },
+          "T4_Nested_TreeBracketChain": {
+            "dominant_8layer_amplification": 4.89633,
+            "finite_depth_log_rate_per_layer": 0.19856,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.1468,
+            "logit_jvp_sensitivity_mean": 0.1814,
+            "per_layer_stretch_profile_dir0": [
+              1.1779,
+              1.115,
+              1.1111,
+              1.1018,
+              1.0653,
+              1.0581,
+              1.0535,
+              1.5456
+            ],
+            "predictive_entropy_bits": 2.89824,
+            "top1_confidence": 0.27426,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.1
+          },
+          "T5_Tokenized_LogisticChaos_r4": {
+            "dominant_8layer_amplification": 34.58472,
+            "finite_depth_log_rate_per_layer": 0.44293,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 3.1609,
+            "logit_jvp_sensitivity_mean": 1.30902,
+            "per_layer_stretch_profile_dir0": [
+              1.3233,
+              1.8965,
+              1.8243,
+              1.5586,
+              1.309,
+              1.1659,
+              1.2678,
+              1.7296
+            ],
+            "predictive_entropy_bits": 0.44169,
+            "top1_confidence": 0.94253,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.1
+          },
+          "T6_Ambiguous_IID_HighEntropy": {
+            "dominant_8layer_amplification": 11.21219,
+            "finite_depth_log_rate_per_layer": 0.30213,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 3.2468,
+            "logit_jvp_sensitivity_mean": 0.49921,
+            "per_layer_stretch_profile_dir0": [
+              1.2144,
+              1.2183,
+              1.258,
+              1.1972,
+              1.1568,
+              1.1189,
+              1.1114,
+              1.7281
+            ],
+            "predictive_entropy_bits": 1.27886,
+            "top1_confidence": 0.77548,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.1
+          }
+        }
+      },
+      "Calib_Dilute10": {
+        "mean_8layer_amplification": 8.43849,
+        "mean_predictive_entropy_bits": 2.05944,
+        "finite_context_limit_cycle_rate": 0.0,
+        "by_task": {
+          "T1_Periodic_Cycle4": {
+            "dominant_8layer_amplification": 8.17848,
+            "finite_depth_log_rate_per_layer": 0.26269,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 2.4595,
+            "logit_jvp_sensitivity_mean": 0.30064,
+            "per_layer_stretch_profile_dir0": [
+              1.2161,
+              1.1695,
+              1.2117,
+              1.1416,
+              1.1133,
+              1.1074,
+              1.11,
+              1.7739
+            ],
+            "predictive_entropy_bits": 3.94469,
+            "top1_confidence": 0.21755,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.4
+          },
+          "T2_Linear_ModProgression": {
+            "dominant_8layer_amplification": 6.77956,
+            "finite_depth_log_rate_per_layer": 0.23924,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.1854,
+            "logit_jvp_sensitivity_mean": 0.24927,
+            "per_layer_stretch_profile_dir0": [
+              1.2178,
+              1.1712,
+              1.2588,
+              1.2116,
+              1.1625,
+              1.1318,
+              1.125,
+              1.5195
+            ],
+            "predictive_entropy_bits": 2.10806,
+            "top1_confidence": 0.35448,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.4
+          },
+          "T3_Rational_PadelikePattern": {
+            "dominant_8layer_amplification": 7.93955,
+            "finite_depth_log_rate_per_layer": 0.25898,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 3.7625,
+            "logit_jvp_sensitivity_mean": 0.36445,
+            "per_layer_stretch_profile_dir0": [
+              1.2172,
+              1.2208,
+              1.2801,
+              1.2746,
+              1.1253,
+              1.1367,
+              1.1321,
+              1.3235
+            ],
+            "predictive_entropy_bits": 2.02081,
+            "top1_confidence": 0.52658,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.6
+          },
+          "T4_Nested_TreeBracketChain": {
+            "dominant_8layer_amplification": 3.74983,
+            "finite_depth_log_rate_per_layer": 0.16521,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.8441,
+            "logit_jvp_sensitivity_mean": 0.14703,
+            "per_layer_stretch_profile_dir0": [
+              1.1607,
+              1.0856,
+              1.0857,
+              1.1282,
+              1.069,
+              1.0681,
+              1.0796,
+              1.3031
+            ],
+            "predictive_entropy_bits": 0.67819,
+            "top1_confidence": 0.86694,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T5_Tokenized_LogisticChaos_r4": {
+            "dominant_8layer_amplification": 15.96489,
+            "finite_depth_log_rate_per_layer": 0.3463,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 2.586,
+            "logit_jvp_sensitivity_mean": 0.24705,
+            "per_layer_stretch_profile_dir0": [
+              1.217,
+              1.2441,
+              1.2662,
+              1.3889,
+              1.1778,
+              1.1648,
+              1.2061,
+              1.3856
+            ],
+            "predictive_entropy_bits": 0.00157,
+            "top1_confidence": 0.99991,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.3
+          },
+          "T6_Ambiguous_IID_HighEntropy": {
+            "dominant_8layer_amplification": 8.0186,
+            "finite_depth_log_rate_per_layer": 0.26022,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 3.1993,
+            "logit_jvp_sensitivity_mean": 0.37084,
+            "per_layer_stretch_profile_dir0": [
+              1.2238,
+              1.2455,
+              1.2519,
+              1.1512,
+              1.1283,
+              1.1245,
+              1.1255,
+              1.3466
+            ],
+            "predictive_entropy_bits": 3.60332,
+            "top1_confidence": 0.2668,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.2
+          }
+        }
+      },
+      "Calib_Dilute30": {
+        "mean_8layer_amplification": 8.06294,
+        "mean_predictive_entropy_bits": 1.58011,
+        "finite_context_limit_cycle_rate": 0.3333,
+        "by_task": {
+          "T1_Periodic_Cycle4": {
+            "dominant_8layer_amplification": 5.54473,
+            "finite_depth_log_rate_per_layer": 0.21411,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.4327,
+            "logit_jvp_sensitivity_mean": 0.1836,
+            "per_layer_stretch_profile_dir0": [
+              1.21,
+              1.2049,
+              1.1188,
+              1.1015,
+              1.1502,
+              1.1972,
+              1.1122,
+              1.4135
+            ],
+            "predictive_entropy_bits": 0.80496,
+            "top1_confidence": 0.89711,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.3
+          },
+          "T2_Linear_ModProgression": {
+            "dominant_8layer_amplification": 6.18015,
+            "finite_depth_log_rate_per_layer": 0.22767,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 5.1171,
+            "logit_jvp_sensitivity_mean": 0.32541,
+            "per_layer_stretch_profile_dir0": [
+              1.2205,
+              1.2092,
+              1.174,
+              1.1544,
+              1.1826,
+              1.1886,
+              1.2084,
+              1.4458
+            ],
+            "predictive_entropy_bits": 1.9664,
+            "top1_confidence": 0.34195,
+            "autoregressive_finite_context_cycle_detected": true,
+            "autoregressive_cycle_transient_steps": 17,
+            "autoregressive_cycle_period": 20,
+            "teacher_forced_1tok_pert_hamming_frac": 0.1
+          },
+          "T3_Rational_PadelikePattern": {
+            "dominant_8layer_amplification": 14.49014,
+            "finite_depth_log_rate_per_layer": 0.33418,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 2.9589,
+            "logit_jvp_sensitivity_mean": 0.61126,
+            "per_layer_stretch_profile_dir0": [
+              1.232,
+              1.3116,
+              1.3433,
+              1.1156,
+              1.1765,
+              1.2724,
+              1.166,
+              1.4293
+            ],
+            "predictive_entropy_bits": 2.00337,
+            "top1_confidence": 0.60132,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.2
+          },
+          "T4_Nested_TreeBracketChain": {
+            "dominant_8layer_amplification": 5.0307,
+            "finite_depth_log_rate_per_layer": 0.20194,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 3.5057,
+            "logit_jvp_sensitivity_mean": 0.18288,
+            "per_layer_stretch_profile_dir0": [
+              1.1419,
+              1.0813,
+              1.0852,
+              1.0602,
+              1.0781,
+              1.151,
+              1.144,
+              1.4467
+            ],
+            "predictive_entropy_bits": 2.64676,
+            "top1_confidence": 0.49354,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T5_Tokenized_LogisticChaos_r4": {
+            "dominant_8layer_amplification": 9.89121,
+            "finite_depth_log_rate_per_layer": 0.28646,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.3485,
+            "logit_jvp_sensitivity_mean": 0.36675,
+            "per_layer_stretch_profile_dir0": [
+              1.2058,
+              1.3019,
+              1.2683,
+              1.3474,
+              1.2831,
+              1.3491,
+              1.1518,
+              1.3636
+            ],
+            "predictive_entropy_bits": 0.00033,
+            "top1_confidence": 0.99998,
+            "autoregressive_finite_context_cycle_detected": true,
+            "autoregressive_cycle_transient_steps": 22,
+            "autoregressive_cycle_period": 20,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T6_Ambiguous_IID_HighEntropy": {
+            "dominant_8layer_amplification": 7.24073,
+            "finite_depth_log_rate_per_layer": 0.24747,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.3192,
+            "logit_jvp_sensitivity_mean": 0.23812,
+            "per_layer_stretch_profile_dir0": [
+              1.2966,
+              1.2093,
+              1.1808,
+              1.1086,
+              1.1107,
+              1.1666,
+              1.1977,
+              1.6265
+            ],
+            "predictive_entropy_bits": 2.05882,
+            "top1_confidence": 0.49207,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          }
+        }
+      },
+      "Grav2_Contract_Regime": {
+        "mean_8layer_amplification": 5.8532,
+        "mean_predictive_entropy_bits": 2.07476,
+        "finite_context_limit_cycle_rate": 0.3333,
+        "by_task": {
+          "T1_Periodic_Cycle4": {
+            "dominant_8layer_amplification": 2.88921,
+            "finite_depth_log_rate_per_layer": 0.13262,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.7459,
+            "logit_jvp_sensitivity_mean": 0.50585,
+            "per_layer_stretch_profile_dir0": [
+              1.0261,
+              1.0385,
+              1.0634,
+              1.0377,
+              1.0995,
+              1.0728,
+              1.1136,
+              1.3933
+            ],
+            "predictive_entropy_bits": 1.51018,
+            "top1_confidence": 0.7802,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T2_Linear_ModProgression": {
+            "dominant_8layer_amplification": 3.55108,
+            "finite_depth_log_rate_per_layer": 0.15841,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 3.2089,
+            "logit_jvp_sensitivity_mean": 0.45112,
+            "per_layer_stretch_profile_dir0": [
+              1.0115,
+              1.0348,
+              1.0421,
+              1.0641,
+              1.1205,
+              1.1098,
+              1.0881,
+              1.2489
+            ],
+            "predictive_entropy_bits": 1.84497,
+            "top1_confidence": 0.61987,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.2
+          },
+          "T3_Rational_PadelikePattern": {
+            "dominant_8layer_amplification": 7.42589,
+            "finite_depth_log_rate_per_layer": 0.25062,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 2.6788,
+            "logit_jvp_sensitivity_mean": 1.24432,
+            "per_layer_stretch_profile_dir0": [
+              1.0316,
+              1.1214,
+              1.1365,
+              1.0861,
+              1.2595,
+              1.1893,
+              1.1499,
+              1.6835
+            ],
+            "predictive_entropy_bits": 3.624,
+            "top1_confidence": 0.24977,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T4_Nested_TreeBracketChain": {
+            "dominant_8layer_amplification": 1.90876,
+            "finite_depth_log_rate_per_layer": 0.08081,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.9923,
+            "logit_jvp_sensitivity_mean": 0.32104,
+            "per_layer_stretch_profile_dir0": [
+              1.0105,
+              1.0179,
+              1.0269,
+              1.053,
+              1.0524,
+              1.0426,
+              1.0196,
+              1.1267
+            ],
+            "predictive_entropy_bits": 1.55292,
+            "top1_confidence": 0.74257,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T5_Tokenized_LogisticChaos_r4": {
+            "dominant_8layer_amplification": 13.97714,
+            "finite_depth_log_rate_per_layer": 0.32968,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 1.4683,
+            "logit_jvp_sensitivity_mean": 1.30188,
+            "per_layer_stretch_profile_dir0": [
+              0.9988,
+              1.0885,
+              1.1573,
+              1.2208,
+              1.2087,
+              1.3185,
+              1.209,
+              1.6293
+            ],
+            "predictive_entropy_bits": 0.0344,
+            "top1_confidence": 0.99711,
+            "autoregressive_finite_context_cycle_detected": true,
+            "autoregressive_cycle_transient_steps": 19,
+            "autoregressive_cycle_period": 29,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T6_Ambiguous_IID_HighEntropy": {
+            "dominant_8layer_amplification": 5.36711,
+            "finite_depth_log_rate_per_layer": 0.21004,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 2.1596,
+            "logit_jvp_sensitivity_mean": 0.48582,
+            "per_layer_stretch_profile_dir0": [
+              1.006,
+              1.0177,
+              1.0241,
+              1.101,
+              1.1131,
+              1.1456,
+              1.1369,
+              1.4207
+            ],
+            "predictive_entropy_bits": 3.88211,
+            "top1_confidence": 0.17062,
+            "autoregressive_finite_context_cycle_detected": true,
+            "autoregressive_cycle_transient_steps": 16,
+            "autoregressive_cycle_period": 29,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          }
+        }
+      },
+      "Grav2_Control_Regime": {
+        "mean_8layer_amplification": 21.7547,
+        "mean_predictive_entropy_bits": 1.27453,
+        "finite_context_limit_cycle_rate": 0.0,
+        "by_task": {
+          "T1_Periodic_Cycle4": {
+            "dominant_8layer_amplification": 8.31074,
+            "finite_depth_log_rate_per_layer": 0.26469,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 3.7496,
+            "logit_jvp_sensitivity_mean": 0.22065,
+            "per_layer_stretch_profile_dir0": [
+              1.281,
+              1.1692,
+              1.194,
+              1.1523,
+              1.1603,
+              1.1462,
+              1.1826,
+              1.5232
+            ],
+            "predictive_entropy_bits": 2.08187,
+            "top1_confidence": 0.5252,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.3
+          },
+          "T2_Linear_ModProgression": {
+            "dominant_8layer_amplification": 9.83855,
+            "finite_depth_log_rate_per_layer": 0.28579,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.0791,
+            "logit_jvp_sensitivity_mean": 0.29473,
+            "per_layer_stretch_profile_dir0": [
+              1.3031,
+              1.2188,
+              1.2461,
+              1.2262,
+              1.1417,
+              1.1425,
+              1.1533,
+              1.8122
+            ],
+            "predictive_entropy_bits": 1.13595,
+            "top1_confidence": 0.74074,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.4
+          },
+          "T3_Rational_PadelikePattern": {
+            "dominant_8layer_amplification": 24.75964,
+            "finite_depth_log_rate_per_layer": 0.40115,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 1.8702,
+            "logit_jvp_sensitivity_mean": 0.49386,
+            "per_layer_stretch_profile_dir0": [
+              1.3871,
+              1.4476,
+              1.3962,
+              1.221,
+              1.2856,
+              1.0875,
+              1.0668,
+              1.515
+            ],
+            "predictive_entropy_bits": 3.3194,
+            "top1_confidence": 0.33306,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.2
+          },
+          "T4_Nested_TreeBracketChain": {
+            "dominant_8layer_amplification": 5.37959,
+            "finite_depth_log_rate_per_layer": 0.21033,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 4.5591,
+            "logit_jvp_sensitivity_mean": 0.17298,
+            "per_layer_stretch_profile_dir0": [
+              1.2393,
+              1.1332,
+              1.1203,
+              1.1636,
+              1.0638,
+              1.1542,
+              1.1034,
+              1.5652
+            ],
+            "predictive_entropy_bits": 0.91351,
+            "top1_confidence": 0.83392,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.0
+          },
+          "T5_Tokenized_LogisticChaos_r4": {
+            "dominant_8layer_amplification": 67.7533,
+            "finite_depth_log_rate_per_layer": 0.52698,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 1.9576,
+            "logit_jvp_sensitivity_mean": 0.96855,
+            "per_layer_stretch_profile_dir0": [
+              1.4267,
+              1.6993,
+              1.6632,
+              1.5247,
+              1.4827,
+              1.3155,
+              1.2586,
+              1.7734
+            ],
+            "predictive_entropy_bits": 0.14248,
+            "top1_confidence": 0.98503,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.1
+          },
+          "T6_Ambiguous_IID_HighEntropy": {
+            "dominant_8layer_amplification": 14.48636,
+            "finite_depth_log_rate_per_layer": 0.33415,
+            "expanding_direction_frac": 1.0,
+            "subspace_stable_rank_of_8": 2.7422,
+            "logit_jvp_sensitivity_mean": 0.27954,
+            "per_layer_stretch_profile_dir0": [
+              1.3078,
+              1.2594,
+              1.3742,
+              1.2329,
+              1.1118,
+              1.1999,
+              1.1602,
+              1.8171
+            ],
+            "predictive_entropy_bits": 0.05395,
+            "top1_confidence": 0.99509,
+            "autoregressive_finite_context_cycle_detected": false,
+            "autoregressive_cycle_transient_steps": null,
+            "autoregressive_cycle_period": null,
+            "teacher_forced_1tok_pert_hamming_frac": 0.1
+          }
+        }
+      }
+    }
+  }
+}
