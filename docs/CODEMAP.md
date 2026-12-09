@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 212, reproduce-pinned 10, results-cited 613, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1034; library rows that are also doc-cited: 206)
+Census: library 212, reproduce-pinned 10, results-cited 620, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1041; library rows that are also doc-cited: 206)
 
 ## scratch/
 
@@ -965,6 +965,7 @@ Census: library 212, reproduce-pinned 10, results-cited 613, spec-cited 74, tool
 | gen | gen_phase_c_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_d_addendum_krylov_plots_and_tables.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | gen | gen_phase_d_plots_and_tables.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| gen | gen_phase_e_plots_and_tables.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_policy_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_prereg_adjudication_pins.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
 | gen | gen_proposer_data.py | results-cited | RESULTS, specs | RESULTS×1, specs×9 | — | — | 1 | — |
@@ -1017,6 +1018,7 @@ Census: library 212, reproduce-pinned 10, results-cited 613, spec-cited 74, tool
 | study | study_dimprec3_and_multilayer_cert_2d.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_epsilon_reduction_and_rootsum_lean.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_fcc_reg0_and_functional_mdl2.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
+| study | study_finite_information_learning.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_formal_equivalence_and_symmetries.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_functional_circuit_complexity.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_historical_reverify_tokenization_and_axiom_v3.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
@@ -1025,14 +1027,19 @@ Census: library 212, reproduce-pinned 10, results-cited 613, spec-cited 74, tool
 | study | study_learning_basins0.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_learning_dynamics_and_stability.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_math_ir_discovery_compositional_and_fmdl3.py | results-cited | RESULTS | RESULTS×10 | — | — | — | — |
+| study | study_math_ir_generalization_and_portfolio.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_numerical_storage_and_jet4.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_c_reconciliation_audit.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
-| study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_e_reconciliation_and_lean_taylor.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
+| study | study_physics_distill_lang_bridge_and_qwen_atlas.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |
 | study | study_qwen38_architecture_and_identifiability.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_qwen38_bilinear_qk0_and_cert_taylor0.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_qwen38_real_tensor_symmetries.py | library | RESULTS | RESULTS×4 | 1 | — | — | — |
+| study | study_rational_krylov_and_shared_resolvents.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_reduction_fingerprints_sharing_and_rd.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_shared_invariant2_and_dynamics2_slt.py | results-cited | RESULTS | RESULTS×9 | — | — | — | — |
+| study | study_structural_grokking_and_mechanisms.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_wc4_qualification_generalization_2d.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_wc5_prospective_and_budget.py | results-cited | RESULTS | RESULTS×7 | — | — | — | — |
 | study | study_wc6_rep_vs_extraction_and_adaptive_rd.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
