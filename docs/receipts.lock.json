@@ -7381,6 +7381,48 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_08/finite_information_learning0.json": {
+   "bytes": 108112,
+   "exists": true,
+   "sha256": "973fb319aa89fac74481ee99af4e35868b6ced081ea8d8e6983f76781609965b",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_08/math_ir_generalization1_and_portfolio0.json": {
+   "bytes": 37846,
+   "exists": true,
+   "sha256": "b79a02e35362f3641b45ad90fef892ebf6164347c58216dce245bb14ec2df80b",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_08/phase_e_reconciliation_and_lean_taylor0.json": {
+   "bytes": 17637,
+   "exists": true,
+   "sha256": "430ee83dee086ee9813cc7aa85cecbea30e5422fb8d9383c2b7f5a4965ac841c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_08/physics_distill1_lang_bridge0_and_qwen_atlas1.json": {
+   "bytes": 100883,
+   "exists": true,
+   "sha256": "6421a89868ebdaf624ee6638b36a5fce98ab0391d14a399a1e16f3f4be8f3490",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_08/rational_krylov0.json": {
+   "bytes": 119763,
+   "exists": true,
+   "sha256": "e01e9905afa72affd04c27394127d8db91194cdd6096f28103b43fe446b42c33",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_08/structural_grokking0.json": {
+   "bytes": 45781,
+   "exists": true,
+   "sha256": "3f57dba302ba1f5d22512146b0d3643f74ff33990bae341f05525a82d972bfb5",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

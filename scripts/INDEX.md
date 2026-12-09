@@ -1074,6 +1074,12 @@ Receipt-driven figure and Markdown-table generator for Phase D (`§2J`, `§18`).
 - `_gen_markdown_tables(rc: dict[str, Any], out_dir: Path) -> Path` — Emit programmatic Markdown tables directly from JSON receipts (`0` hand-typed numbers).
 - `main() -> None`
 
+### scripts/gen_phase_e_plots_and_tables.py
+Generate 10 high-resolution publication figures for Phase E directly from the 6 committed JSON receipts in `logs/research_2026_12_08/`.
+
+- `_load(name: str) -> dict`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1559,6 +1565,19 @@ Phase C Study 1: `FCC-REG-0` & `FUNCTIONAL-MDL-2` (§2A–2D, §3, §4).
 - `run_mod17_commutativity_deconfounded() -> dict[str, Any]` — §2D: Deconfound `(a + b) mod 17` commutative mirror leakage from true out-of-orbit
 - `main() -> None`
 
+### scripts/study_finite_information_learning.py
+Phase E Priority 1 (`§4 FINITE-INFORMATION-LEARNING-0`): Investigates how many unique, informative observations a mathematical learner requires to identify a compact executable generating law (`L_N*(eps, B)`), strictly separating:   1. Infinite domain (`R` or `R^2`),   2. Infinite observation stream (`N -> inf`),   3. Infinite information content (i.i.d. stochastic entropy rate `h > 0`),   4. Infinite computation to enumerate all outputs, and   5. Finite executable description (`MathIR` / recurrence bytecode) of an infinite object.
+
+- `_git_sha() -> str`
+- `_exact_rational_poly_interpolate(xs: list[Fraction], ys: list[Fraction], deg: int) -> list[Fraction]` — Exact Gauss-Jordan Vandermonde solve over `Q` for `sum_{k=0}^deg c_k x^k`.
+- `run_analytical_identifiability_controls() -> dict[str, Any]`
+- `_splitmix64_floats(seed: int, count: int) -> np.ndarray`
+- `_discover_exact_linear_recurrence(seq: list[Fraction], max_order: int=4) -> dict[str, Any]` — Identify shortest inhomogeneous linear recurrence `a_t = c_0 + sum_{j=1}^k c_j a_{t-j}`
+- `_fit_candidate_ensemble_1d(x_obs: np.ndarray, y_obs: np.ndarray) -> list[tuple[str, Any, int]]` — Fast hypothesis space of candidate families fitted on `(x_obs, y_obs)` ONLY
+- `_select_active_disagreement_points_1d(fn: Any, n_max: int, seed: int, domain_hw: float=1.5) -> tuple[np.ndarray, float]` — Sequentially acquire `n_max` points starting from 4 seed boundary/interior points,
+- `run_observation_growth_experiment() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_formal_equivalence_and_symmetries.py
 Formal equivalence verification (SAT/SMT/Lean 4 kernel) and weight-space gauge canonicalization + MARC/coset information-content study (`FORMAL-EQUIV-SAT-SMT-0`).
 
@@ -1659,6 +1678,17 @@ Phase D `§3 EXECUTABLE-MATH-IR-0`, `§4 FUNCTION-DISCOVERY-0`, `§5 COMPOSITION
 - `run_section6_and_10_learn_retain_execute_and_fmdl3() -> dict[str, Any]` — §6 `LEARN-RETAIN-EXECUTE-1` (`n = 8` seeds) & §10 `FUNCTIONAL-MDL-3` (4 preservation contracts).
 - `main() -> None`
 
+### scripts/study_math_ir_generalization_and_portfolio.py
+Phase E Priority 4 & Priority 5: 1. `MATH-IR-DISCOVERY-GENERALIZATION-1` (§8): Independent 24-task evaluation benchmark    across 8 held-out structural categories (full template exclusions, primitive-available    composition-unseen trees, missing-primitive controls `erf`/`floor`/`J_0`, nearby vs    distant rational poles, equivalent symbolic rewrites, insufficient-data `N=5` & noisy    ambiguity, adversarial sample-vanishing traps, and multivariate mixed compositions).    Classifies every run into the 6 disjoint §8 categories and compares equal-budget    Direct-Data vs Neural-Teacher discovery + Monolithic vs Modular Compositional DAGs. 2. `REPRESENTATION-PORTFOLIO-0` (§6): Evaluates the 10-class representation registry    (`llmopt/weightspace/portfolio.py`) across `Arms A–F` (`Arm D` deterministic MDL    Pareto selector, `Arm E` bounded CPU observation-feature learned selector with zero    family labels at inference, `Arm F` diagnostic oracle) under complete unamortized and    amortized `(C_data, C_learn, C_repr, C_exec, C_ver, error)` accounting across varying    `(N, Q_exec, noise, verification_req)` plus the Multi-Structure Composition Rung.
+
+- `_git_sha() -> str`
+- `_bessel_j0_np(z: np.ndarray) -> np.ndarray` — 22-term exact convergent Maclaurin series for Bessel `J_0(z)` (`0` scipy).
+- `_erf_vec_np(z: np.ndarray) -> np.ndarray`
+- `_classify_six_way_outcome(prog: MathIRProgram | None, gt_sym: str | None, vnames: list[str], obs_rmse: float, heldout_target_rmse: float, ood_target_rmse: float, teacher_rmse: float | None, expect_abstain: bool) -> str` — Explicit 6-way classification required by §8.
+- `run_math_ir_generalization_benchmark() -> dict[str, Any]`
+- `run_representation_portfolio_study() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_numerical_storage_and_jet4.py
 Bounded study of hash-addressed numerical storage, reversible delta/plane compression, MARB v2.1 indexed tensor lookup, Mac M3 Pro memory-bandwidth roofline, and 4th-order weight-circuit Maclaurin jet invariants (PRE-REG HASH-NUMERICAL-STORAGE-AND-ROOFLINE-0).
 
@@ -1685,6 +1715,37 @@ Programmatic Phase C receipt-to-prose reconciliation audit (`Phase D §2A–2J`)
 
 - `_lowrank_xor_with_nonfinite_guard_roundtrip(u16_mat: np.ndarray, rank: int=16) -> tuple[np.ndarray, int]` — `LowRank16_XORResidual` with explicit non-finite safe fallback (`§2H`):
 - `_audit_eos_path_length_vs_lr_sum() -> dict[str, Any]` — Replay `2 -> 10 -> 10 -> 1` (`151` params) Laminar vs EoS trajectories (`§2F`)
+- `main() -> None`
+
+### scripts/study_phase_e_reconciliation_and_lean_taylor.py
+Phase E Priority 0 & Priority 6: 1. `PHASE-D-RECONCILIATION-0` (§3): Additive code-vs-receipt qualification across all    13 Phase D & Krylov Addendum review findings (preserving all historical receipts    untouched):    - Gated 5-op `{ADD, SUB, MUL, PROJ0, PROJ1}` arithmetic selector hardened to      genuine `MathIRProgram` (`PYIR`/`WCRD` round-trip, `float64`/`Fraction`/`axiom_sym`      execution) + explicit two-part MDL/residual abstention gate tested on 4      out-of-grammar functions (`sin(x0+x1)`, `exp(-(x0^2+x1^2))`, `x0/(1+x1^2)`, noise).    - Exact decomposition of `LEARNING-BASINS-0` `0.43282865` (constant training-mean fit)      vs `0.35351401` (`37/41` single-`tanh` half-well fits + `4/41` constant cells on the      `S_2` diagonal).    - `SLT-LLC-1` two-`tanh` cancellation `(1, 1, 1, -1)` smooth codim-2 Morse-Bott      manifold (`rank(J) = 2`, local `lambda = 1.00`, `53.6:1` Hessian ratio + SGLD      `gamma` localization sweep) vs true higher-order degenerate singularity at      `(0, 0, 1, -1)` / `(0, 0, 0, 0)` (`lambda = 2/3` blowup RLCT verified by MC      free-energy slope), plus restricted 3-byte modular-affine MDL vs quadratic/Fourier      discrete modular grammars.    - `QWEN38-BILINEAR-QK-0` signed 4-basis `M_2(R)` decomposition (`alpha>0`, `alpha<0`,      `skew_rot`, `traceless_sym_antilinear` + SPD check) on retained Layer-23 `BF16`      weights and factor-only `O(5120)` vs full-tower `input_layernorm` gauge breaking.    - `KRYLOV` dissipative non-normal Heavy-Ball (`|r| = sqrt(beta) < 1`, `kappa_2 >> 1`),      Chebyshev vs Legendre weighted vs uniform-grid projections, 25-seed full degree-323      Hammersley/Shepp-Vanderbei interior-root census, Arnoldi `tol` sweep on `Arm 7`      (`1 - 2z`, `n = 324`, `nv = 2.534e-98` -> `324/324` at `tol = 0` vs true `n = 1100`      subnormal underflow and noisy `2^-53` cancellation), and complete serialized      `MathIR`/`WKRY` dependency + workspace + output materialization accounting. 2. `LEAN-MATH-IR-TAYLOR-0` (§10): End-to-end Lean 4 (`v4.33.0-rc2`, `0` `sorry`,    `0` `native_decide`, `#print axioms` verified) Taylor-model & DAG-rewrite certificates.
+
+- `_git_sha() -> str`
+- `_build_selector_math_ir(op_name: str, scale_q: Fraction, bias_q: Fraction) -> MathIRProgram` — Construct an actual hash-consed `MathIRProgram` DAG from selector `(op, scale, bias)`.
+- `run_arithmetic_selector_reconciliation() -> dict[str, Any]`
+- `run_basins_and_llc_reconciliation() -> dict[str, Any]`
+- `decompose_2x2_signed_four_basis(m: np.ndarray) -> dict[str, float | bool]` — Exact orthogonal decomposition of `M in R^{2x2}`:
+- `run_qwen_and_krylov_reconciliation() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
+Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
+
+- `_git_sha() -> str`
+- `_rk4_integrate(f_vec, z0: np.ndarray, dt: float, n_steps: int) -> np.ndarray`
+- `_symplectic_midpoint_integrate(f_ham_vec, z0: np.ndarray, dt: float, n_steps: int) -> np.ndarray` — 2nd-order implicit midpoint integrator (`z_{k+1} = z_k + dt * J nabla H((z_k + z_{k+1})/2)`),
+- `_empirical_symplectic_divergence_screen(z_obs: np.ndarray, dz_obs: np.ndarray) -> dict[str, float | bool]` — Fit a degree-3 polynomial vector-field surrogate on `(z_obs, dz_obs)` solely to measure
+- `_discover_blind_hamiltonian_math_ir(z_obs: np.ndarray, dz_obs: np.ndarray, var_names: list[str], delta_f: float=0.002) -> dict[str, Any]` — Blindly screen `(z_obs, dz_obs)` for canonical symplectic structure; if conservative,
+- `run_physics_distillation_study() -> dict[str, Any]`
+- `_roundtrip_arith_code_tokens(probs_tv: np.ndarray, tokens_t: np.ndarray) -> dict[str, Any]` — Lossless round-trip arithmetic coding via `IntArithEncoder` / `IntArithDecoder`.
+- `_generate_controlled_sources(total_len: int, seed: int=20261208) -> list[dict[str, Any]]` — 8 controlled symbolic sequence sources over alphabet `V = 12` (`0..11`) with exact
+- `_predict_ppm_ngram(train_seq: np.ndarray, eval_ctx: np.ndarray, eval_seq: np.ndarray, v_sz: int=12, max_order: int=3) -> tuple[np.ndarray, int]` — Smoothed variable-order n-gram (`order <= 3` backoff) trained on `train_seq`, predicting unseen `eval_seq`.
+- `_predict_structural_grammar_bridge(train_seq: np.ndarray, eval_ctx: np.ndarray, eval_seq: np.ndarray, v_sz: int=12) -> tuple[np.ndarray, int, str]` — Compact executable structural grammar learner testing:
+- `_predict_tiny_microlm(train_seq: np.ndarray, eval_ctx: np.ndarray, eval_seq: np.ndarray, v_sz: int=12) -> tuple[np.ndarray, int]` — Bounded CPU `MicroLM` (`d=24, layers=2, heads=4, ffn=48`, ~13k params, ~0.25s train) evaluated
+- `run_language_compression_bridge_study() -> dict[str, Any]`
+- `_vectorized_2x2_signed_stats(m_blocks: np.ndarray) -> dict[str, Any]` — Vectorized exact signed 4-basis `M_2(R)` decomposition for an array `m_blocks` of shape `[..., 2, 2]`.
+- `_extract_qk_and_ov_plane_blocks(wq_full: np.ndarray, wk_full: np.ndarray, wv_full: np.ndarray, wo_full: np.ndarray, gq: np.ndarray, gk: np.ndarray) -> dict[str, np.ndarray]` — Extract `2x2` QK and OV blocks across all 24 query heads (`g = h // 6` KV group):
+- `run_qwen38_bilinear_atlas_study() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_quotient_coverage1_and_slt_llc1.py
@@ -1739,6 +1800,15 @@ Study 1 (2026-12-05): Real Qwen3.8-27B Trained-Tensor Operator Symmetry & Numeri
 - `_permute_w4_blocks_128_lossless(orig_w4_buf: bytes, shape: tuple[int, int], blk_perm: np.ndarray, axis: int) -> bytes` — Losslessly permute 128-element blocks of a W4 payload without touching float values!
 - `main() -> None`
 
+### scripts/study_rational_krylov_and_shared_resolvents.py
+Phase E Priority 2 (`§7 RATIONAL-KRYLOV-0`): Evaluates rational operator-generated representations `q(A)^{-1} K_m(A, b)` against polynomial Krylov (`Lanczos`), 3-term `Chebyshev`, `Conjugate Gradient`, lifted scalar Padé, and fast structured direct solvers (`O(n)` Thomas tridiagonal, `O(n)` banded `LDL^T`, `O(n log n)` 2D-DST spectral) across:   - `3` matrix-function families: `exp(-t A) b`, `(A + mu I)^{-1} b`, `A^{-1/2} b`,   - `6` operator fixtures (`n = 256`): ill-conditioned diagonal (`kappa = 10^4`),     clustered-outlier diagonal, 1D discrete Laplacian, `16 x 16` 2D Laplacian,     pentadiagonal banded SPD, and nonnormal convection-diffusion `L_1D + Pe * D_1`,   - `6` pole-selection strategies (uniform, log-geometric spectral, repeated single-shift,     adaptive residual-guided greedy RKFIT-lite, perturbed misplaced negative control,     and diagnostic oracle poles) + `32`-bit vs `16`-bit pole quantization sensitivity,   - Shared-resolvent multi-query experiment `u(t_q) ≈ sum_j omega_j(t_q) (A + mu_j I)^{-1} b`     across `Q in {1, 2, 4, 8, 16, 32, 64, 128}` diffusion times, pricing cached basis     vectors vs on-demand `WRKR` regeneration vs per-query solve vs direct dense output     storage (pinning exact crossover `Q*` and `Omega(n)` materialization lower bound),   - Exact `Fraction` small-SPD resolvent verification + Prony trajectory pole recovery     vs internal `O(n)` operator similarity non-identifiability.
+
+- `_git_sha() -> str`
+- `_exact_reference_eval(op: StructuredOperatorFixture, b: np.ndarray, func_kind: str, param: float) -> np.ndarray`
+- `run_subspace_and_pole_frontier() -> dict[str, Any]`
+- `run_shared_resolvent_amortization_experiment() -> dict[str, Any]` — Evaluate `u(t_q) = exp(-t_q * A) b` across `Q in {1, 2, 4, 8, 16, 32, 64, 128}`
+- `main() -> None`
+
 ### scripts/study_reduction_fingerprints_sharing_and_rd.py
 STRUCTURAL-REDUCTION-FINGERPRINT-RD-0: - Part 1 (§3): Exact mathematical network reduction (`reduce_tanh_mlp_exact`,   `reduce_rational_linear_mlp`, polynomial cancellation, DAG CSE) certified by   `axiom_sym` + `mpmath.iv` + Lean 4 (`v4.33.0-rc2`, `0` `sorry`) + near-collinear   negative controls. - Part 2 (§4): 6 functional distance lenses across 6 controlled pair classes   (including adversarial origin-jet and degree-4 Nyquist collisions) + two-stage   fingerprint -> formal verification escalation. - Part 3 (§5): Combining small mathematical networks strictly separated across   Objective A (dual-output `(f, g)` exact shared trunk), Objective B (`f + g` exact   combination), and Objective C (approximate single-capacity Git Re-Basin vs naive   average vs L2 distillation). - Part 4 (§6): Complete self-decoding `WCRD` rate-distortion accounting L(R) vs   (D_{L^2}, D_{L^infty}, D_{H^1}) across smooth, oscillatory, nonsmooth kinked, and   narrow-spike networks + MARC v2 / MARB v2.4. - Part 5 (§7): Qualification of `axiom` PR #9 (`integrate_rational_complete`   Lazard-Rioboo-Trager `RootSum` + fork-isolated SymPy verification, and `MARB v2.4`   `--dict-mode auto` across the frozen 8-corpus panel).
 
@@ -1769,6 +1839,20 @@ Phase C Study 2: `SHARED-INVARIANT-2`, `LEARNING-DYNAMICS-2`, & `SINGULAR-LEARNI
 - `_power_iter_abs_top(loss_scalar: torch.Tensor, params: list[torch.Tensor], n_iter: int=25) -> float`
 - `run_learning_dynamics2() -> dict[str, Any]` — §2E, §2G, §6, & §11: Full Hessian eigh EoS, multi-task/ladder divergence, & 19M audit.
 - `run_singular_learning_geometry0() -> dict[str, Any]` — §7 `SINGULAR-LEARNING-GEOMETRY-0`: Watanabe RLCT (`lambda`) vs `d / 2`, algebraic
+- `main() -> None`
+
+### scripts/study_structural_grokking_and_mechanisms.py
+Phase E Priority 3 (`§5 STRUCTURAL-GROKKING-0`): Measures mathematical relationship emergence before, during, and after behavioral generalization, distinguishing:   - `t_memorize`: training-data fit (`train_acc >= 0.99` or `train_rmse <= 0.02`),   - `t_structure(R, eps)`: first checkpoint where compact representation `R` extracted     from model outputs meets frozen accuracy & post-discovery stability,   - `t_mechanism`: first checkpoint where internal causal restricted-Fourier sufficiency     exceeds `0.70` (with matched irrelevant-frequency ablation intact),   - `t_generalize`: held-out threshold crossing (`unseen_acc >= 0.85` or `test_rmse <= 0.03`),   - `t_certify`: independent `289/289` exact modular or `axiom_sym` symbolic equivalence.
+
+- `_git_sha() -> str`
+- `roundtrip_arith_encode_categorical_probs(probs_n_by_k: np.ndarray, targets_n: np.ndarray, total_quant: int=4096) -> dict[str, Any]` — Encode `targets_n` (`int` in `0..K-1`) under predictive distributions `probs_n_by_k`
+- `class ModSymmetricMLP` (forward_from_emb_matrix, forward)
+- `_real_dft_basis_p(p_mod: int) -> tuple[np.ndarray, list[list[int]]]` — Orthonormal real DFT basis `Q in R^{p x p}` grouping DC `0` and `k=1..(p-1)//2`
+- `_evaluate_modular_causal_fourier_controls(model: ModSymmetricMLP, a_te: torch.Tensor, b_te: torch.Tensor, y_te: torch.Tensor, a_all: torch.Tensor, b_all: torch.Tensor, q_dft: np.ndarray, freq_groups: list[list[int]], rng: np.random.Generator) -> dict[str, Any]` — Run all 4 causal mechanism controls on `model` at current checkpoint:
+- `_modular_portfolio_census(pred_grid_17x17: np.ndarray, true_grid_17x17: np.ndarray) -> dict[str, Any]`
+- `run_modular_grokking_and_causal_suite() -> dict[str, Any]`
+- `_continuous_1d_portfolio_complexity_probe(x_1d: np.ndarray, y_pred_1d: np.ndarray) -> dict[str, Any]` — Measure polynomial degree (`<= 12`), Fourier K_95 modes, Padé [3/3] RMSE, and spline knots (`<= 17`)
+- `run_continuous_and_retained_crystal_census() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_wc4_qualification_generalization_2d.py

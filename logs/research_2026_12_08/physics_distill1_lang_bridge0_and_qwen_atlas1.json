@@ -1,0 +1,3290 @@
+{
+  "experiment": "MATH_IR_PHYSICS_DISTILL_1_LANG_BRIDGE_0_AND_QWEN38_ATLAS_1",
+  "git_sha": "efff33b4ff3e4fd139573f28762da9f30461c582",
+  "scipy_imported": false,
+  "wall_clock_s": 43.15,
+  "substudy_wall_clock_s": {
+    "physics_distill_1": 16.255,
+    "language_compression_bridge_0": 19.266,
+    "qwen38_bilinear_atlas_1": 7.629
+  },
+  "math_ir_physics_distill_1": {
+    "systems": [
+      {
+        "system_id": "H1_HarmonicOsc_1DOF",
+        "is_true_hamiltonian": true,
+        "dof": 1,
+        "symplectic_screen": {
+          "rms_rel_divergence": 0.0,
+          "rms_rel_symplectic_curl_defect": 0.0,
+          "passes_hamiltonian_screen": true
+        },
+        "blind_hamiltonian_status": "DISCOVERED_HAMILTONIAN_MATH_IR",
+        "discovered_H_expr": "0.5*p**2 + 4*(0.5*q**2)",
+        "axiom_sym_H_verification": "EXACT_IDENTITY",
+        "blind_H_wcrd_bytes": 83,
+        "independent_component_ir_bytes": 94,
+        "independent_component_ood_vf_rmse": 0.0,
+        "blackbox_mlp_bytes": 2460,
+        "blackbox_mlp_ood_vf_rmse": 0.225801,
+        "blackbox_mlp_T100_traj_rmse": 22.244436,
+        "blackbox_mlp_T100_max_energy_drift": 2492.899048,
+        "blackbox_mlp_T100_int_ms": 323.13,
+        "known_arch_hnn_bytes": 2394,
+        "known_arch_hnn_ood_vf_rmse": 0.748803,
+        "known_arch_hnn_T100_traj_rmse": 3.404672,
+        "known_arch_hnn_T100_max_energy_drift": 14.563111,
+        "blind_H_math_ir_ood_vf_rmse": 0.0,
+        "blind_H_math_ir_T100_traj_rmse_symplectic": 0.0,
+        "blind_H_math_ir_T100_energy_drift_symplectic": 2.1e-09,
+        "blind_H_math_ir_T100_energy_drift_rk4": 1.1518e-06,
+        "blind_H_math_ir_T100_symp_int_ms": 358.43
+      },
+      {
+        "system_id": "H2_CoupledOsc_2DOF",
+        "is_true_hamiltonian": true,
+        "dof": 2,
+        "symplectic_screen": {
+          "rms_rel_divergence": 0.0,
+          "rms_rel_symplectic_curl_defect": 0.0,
+          "passes_hamiltonian_screen": true
+        },
+        "blind_hamiltonian_status": "DISCOVERED_HAMILTONIAN_MATH_IR",
+        "discovered_H_expr": "0.5*p1**2 + 0.5*p2**2 + (3/4)*(0.5*q1**2) + (3/4)*(0.5*q2**2) + (1/4)*(q1*q2) + (5/4)*(0.5*(q1 - q2)**2)",
+        "axiom_sym_H_verification": "EXACT_IDENTITY",
+        "blind_H_wcrd_bytes": 202,
+        "independent_component_ir_bytes": 0,
+        "independent_component_ood_vf_rmse": null,
+        "blackbox_mlp_bytes": 2720,
+        "blackbox_mlp_ood_vf_rmse": 0.137909,
+        "blackbox_mlp_T100_traj_rmse": 1.803164,
+        "blackbox_mlp_T100_max_energy_drift": 8.289367,
+        "blackbox_mlp_T100_int_ms": 323.38,
+        "known_arch_hnn_bytes": 2522,
+        "known_arch_hnn_ood_vf_rmse": 0.448462,
+        "known_arch_hnn_T100_traj_rmse": 1.596055,
+        "known_arch_hnn_T100_max_energy_drift": 1.297076,
+        "blind_H_math_ir_ood_vf_rmse": 0.0,
+        "blind_H_math_ir_T100_traj_rmse_symplectic": 0.0,
+        "blind_H_math_ir_T100_energy_drift_symplectic": 5e-10,
+        "blind_H_math_ir_T100_energy_drift_rk4": 3.901e-07,
+        "blind_H_math_ir_T100_symp_int_ms": 1264.27
+      },
+      {
+        "system_id": "H3_NonlinearPendulum_1DOF",
+        "is_true_hamiltonian": true,
+        "dof": 1,
+        "symplectic_screen": {
+          "rms_rel_divergence": 0.000364,
+          "rms_rel_symplectic_curl_defect": 0.000514,
+          "passes_hamiltonian_screen": true
+        },
+        "blind_hamiltonian_status": "DISCOVERED_HAMILTONIAN_MATH_IR",
+        "discovered_H_expr": "0.5*p**2 + (1 - cos(q))",
+        "axiom_sym_H_verification": "EXACT_IDENTITY",
+        "blind_H_wcrd_bytes": 74,
+        "independent_component_ir_bytes": 113,
+        "independent_component_ood_vf_rmse": 0.0,
+        "blackbox_mlp_bytes": 2460,
+        "blackbox_mlp_ood_vf_rmse": 0.04824,
+        "blackbox_mlp_T100_traj_rmse": 1.542007,
+        "blackbox_mlp_T100_max_energy_drift": 0.39637,
+        "blackbox_mlp_T100_int_ms": 316.26,
+        "known_arch_hnn_bytes": 2394,
+        "known_arch_hnn_ood_vf_rmse": 0.124667,
+        "known_arch_hnn_T100_traj_rmse": 1.810389,
+        "known_arch_hnn_T100_max_energy_drift": 0.161489,
+        "blind_H_math_ir_ood_vf_rmse": 0.0,
+        "blind_H_math_ir_T100_traj_rmse_symplectic": 0.0,
+        "blind_H_math_ir_T100_energy_drift_symplectic": 2.90777e-05,
+        "blind_H_math_ir_T100_energy_drift_rk4": 3.8e-09,
+        "blind_H_math_ir_T100_symp_int_ms": 294.24
+      },
+      {
+        "system_id": "H4_Nonseparable_1DOF",
+        "is_true_hamiltonian": true,
+        "dof": 1,
+        "symplectic_screen": {
+          "rms_rel_divergence": 0.0,
+          "rms_rel_symplectic_curl_defect": 0.0,
+          "passes_hamiltonian_screen": true
+        },
+        "blind_hamiltonian_status": "DISCOVERED_HAMILTONIAN_MATH_IR",
+        "discovered_H_expr": "0.5*p**2 + 0.5*q**2 + 0.5*(q**2)*(p**2)",
+        "axiom_sym_H_verification": "EXACT_IDENTITY",
+        "blind_H_wcrd_bytes": 85,
+        "independent_component_ir_bytes": 124,
+        "independent_component_ood_vf_rmse": 0.0,
+        "blackbox_mlp_bytes": 2460,
+        "blackbox_mlp_ood_vf_rmse": 0.458138,
+        "blackbox_mlp_T100_traj_rmse": 1.195788,
+        "blackbox_mlp_T100_max_energy_drift": 0.829726,
+        "blackbox_mlp_T100_int_ms": 321.81,
+        "known_arch_hnn_bytes": 2394,
+        "known_arch_hnn_ood_vf_rmse": 0.566371,
+        "known_arch_hnn_T100_traj_rmse": 1.407648,
+        "known_arch_hnn_T100_max_energy_drift": 0.027829,
+        "blind_H_math_ir_ood_vf_rmse": 0.0,
+        "blind_H_math_ir_T100_traj_rmse_symplectic": 0.0,
+        "blind_H_math_ir_T100_energy_drift_symplectic": 0.0001403725,
+        "blind_H_math_ir_T100_energy_drift_rk4": 2.477e-07,
+        "blind_H_math_ir_T100_symp_int_ms": 509.7
+      },
+      {
+        "system_id": "D5_DampedOsc_NegCtrl",
+        "is_true_hamiltonian": false,
+        "dof": 1,
+        "symplectic_screen": {
+          "rms_rel_divergence": 0.084583,
+          "rms_rel_symplectic_curl_defect": 0.119619,
+          "passes_hamiltonian_screen": false
+        },
+        "blind_hamiltonian_status": "REJECTED_NON_HAMILTONIAN_DISSIPATIVE",
+        "discovered_H_expr": null,
+        "axiom_sym_H_verification": "CORRECT_NON_HAMILTONIAN_REJECTION",
+        "blind_H_wcrd_bytes": 0,
+        "independent_component_ir_bytes": 107,
+        "independent_component_ood_vf_rmse": 0.0,
+        "blackbox_mlp_bytes": 2460,
+        "blackbox_mlp_ood_vf_rmse": 0.264921,
+        "blackbox_mlp_T100_traj_rmse": 0.057258,
+        "blackbox_mlp_T100_max_energy_drift": null,
+        "blackbox_mlp_T100_int_ms": 319.57,
+        "known_arch_hnn_bytes": 2394,
+        "known_arch_hnn_ood_vf_rmse": 0.952613,
+        "known_arch_hnn_T100_traj_rmse": 1.918017,
+        "known_arch_hnn_T100_max_energy_drift": null,
+        "blind_H_math_ir_ood_vf_rmse": null,
+        "blind_H_math_ir_T100_traj_rmse_symplectic": null,
+        "blind_H_math_ir_T100_energy_drift_symplectic": null,
+        "blind_H_math_ir_T100_energy_drift_rk4": null,
+        "blind_H_math_ir_T100_symp_int_ms": 0.0
+      },
+      {
+        "system_id": "D6_VanDerPol_NegCtrl",
+        "is_true_hamiltonian": false,
+        "dof": 1,
+        "symplectic_screen": {
+          "rms_rel_divergence": 0.283892,
+          "rms_rel_symplectic_curl_defect": 0.401484,
+          "passes_hamiltonian_screen": false
+        },
+        "blind_hamiltonian_status": "REJECTED_NON_HAMILTONIAN_DISSIPATIVE",
+        "discovered_H_expr": null,
+        "axiom_sym_H_verification": "CORRECT_NON_HAMILTONIAN_REJECTION",
+        "blind_H_wcrd_bytes": 0,
+        "independent_component_ir_bytes": 130,
+        "independent_component_ood_vf_rmse": 0.0,
+        "blackbox_mlp_bytes": 2460,
+        "blackbox_mlp_ood_vf_rmse": 0.215722,
+        "blackbox_mlp_T100_traj_rmse": 3.896074,
+        "blackbox_mlp_T100_max_energy_drift": null,
+        "blackbox_mlp_T100_int_ms": 326.21,
+        "known_arch_hnn_bytes": 2394,
+        "known_arch_hnn_ood_vf_rmse": 0.328402,
+        "known_arch_hnn_T100_traj_rmse": 1.931553,
+        "known_arch_hnn_T100_max_energy_drift": null,
+        "blind_H_math_ir_ood_vf_rmse": null,
+        "blind_H_math_ir_T100_traj_rmse_symplectic": null,
+        "blind_H_math_ir_T100_energy_drift_symplectic": null,
+        "blind_H_math_ir_T100_energy_drift_rk4": null,
+        "blind_H_math_ir_T100_symp_int_ms": 0.0
+      }
+    ]
+  },
+  "language_compression_bridge_0": {
+    "vocab_size": 12,
+    "sources": [
+      {
+        "source_id": "S1_Arithmetic_Mod12",
+        "is_deterministic": true,
+        "exact_entropy_rate_H_P_bits": 0.0,
+        "ideal_512tok_entropy_floor_bytes": 0.0,
+        "by_n_obs": [
+          {
+            "n_train_tokens": 64,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.5889,
+              "kl_divergence_est_bits": 3.5889
+            },
+            "ngram_ppm3": {
+              "model_bytes": 120,
+              "unseen_512_roundtrip_bytes": 15,
+              "ce_bits_per_tok": 0.2275,
+              "kl_divergence_est_bits": 0.2275
+            },
+            "executable_grammar": {
+              "discovered_structure": "mod12_affine_rule:a=1,b=5",
+              "model_bytes": 14,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0017,
+              "kl_divergence_est_bits": 0.0017
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 256,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.5851,
+              "kl_divergence_est_bits": 3.5851
+            },
+            "ngram_ppm3": {
+              "model_bytes": 126,
+              "unseen_512_roundtrip_bytes": 4,
+              "ce_bits_per_tok": 0.0588,
+              "kl_divergence_est_bits": 0.0588
+            },
+            "executable_grammar": {
+              "discovered_structure": "mod12_affine_rule:a=1,b=5",
+              "model_bytes": 14,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0017,
+              "kl_divergence_est_bits": 0.0017
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 1024,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.5849,
+              "kl_divergence_est_bits": 3.5849
+            },
+            "ngram_ppm3": {
+              "model_bytes": 126,
+              "unseen_512_roundtrip_bytes": 2,
+              "ce_bits_per_tok": 0.0148,
+              "kl_divergence_est_bits": 0.0148
+            },
+            "executable_grammar": {
+              "discovered_structure": "mod12_affine_rule:a=1,b=5",
+              "model_bytes": 14,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0017,
+              "kl_divergence_est_bits": 0.0017
+            },
+            "length_4x_2048_generalization": {
+              "grammar_4x_2048tok_ce_bits": 0.0001,
+              "microlm_4x_2048tok_ce_bits": 0.0017
+            }
+          },
+          {
+            "n_train_tokens": 4096,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.585,
+              "kl_divergence_est_bits": 3.585
+            },
+            "ngram_ppm3": {
+              "model_bytes": 123,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0037,
+              "kl_divergence_est_bits": 0.0037
+            },
+            "executable_grammar": {
+              "discovered_structure": "mod12_affine_rule:a=1,b=5",
+              "model_bytes": 14,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0018,
+              "kl_divergence_est_bits": 0.0018
+            },
+            "length_4x_2048_generalization": null
+          }
+        ]
+      },
+      {
+        "source_id": "S2_Periodic_Cycle7",
+        "is_deterministic": true,
+        "exact_entropy_rate_H_P_bits": 0.0,
+        "ideal_512tok_entropy_floor_bytes": 0.0,
+        "by_n_obs": [
+          {
+            "n_train_tokens": 64,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 184,
+              "ce_bits_per_tok": 2.8608,
+              "kl_divergence_est_bits": 2.8608
+            },
+            "ngram_ppm3": {
+              "model_bytes": 82,
+              "unseen_512_roundtrip_bytes": 9,
+              "ce_bits_per_tok": 0.1379,
+              "kl_divergence_est_bits": 0.1379
+            },
+            "executable_grammar": {
+              "discovered_structure": "exact_period_7",
+              "model_bytes": 19,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0015,
+              "kl_divergence_est_bits": 0.0015
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 256,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 181,
+              "ce_bits_per_tok": 2.8214,
+              "kl_divergence_est_bits": 2.8214
+            },
+            "ngram_ppm3": {
+              "model_bytes": 87,
+              "unseen_512_roundtrip_bytes": 3,
+              "ce_bits_per_tok": 0.0346,
+              "kl_divergence_est_bits": 0.0346
+            },
+            "executable_grammar": {
+              "discovered_structure": "exact_period_7",
+              "model_bytes": 19,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0016,
+              "kl_divergence_est_bits": 0.0016
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 1024,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 181,
+              "ce_bits_per_tok": 2.8109,
+              "kl_divergence_est_bits": 2.8109
+            },
+            "ngram_ppm3": {
+              "model_bytes": 87,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0087,
+              "kl_divergence_est_bits": 0.0087
+            },
+            "executable_grammar": {
+              "discovered_structure": "exact_period_7",
+              "model_bytes": 19,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0016,
+              "kl_divergence_est_bits": 0.0016
+            },
+            "length_4x_2048_generalization": {
+              "grammar_4x_2048tok_ce_bits": 0.0001,
+              "microlm_4x_2048tok_ce_bits": 0.0016
+            }
+          },
+          {
+            "n_train_tokens": 4096,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 180,
+              "ce_bits_per_tok": 2.8082,
+              "kl_divergence_est_bits": 2.8082
+            },
+            "ngram_ppm3": {
+              "model_bytes": 85,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0022,
+              "kl_divergence_est_bits": 0.0022
+            },
+            "executable_grammar": {
+              "discovered_structure": "exact_period_7",
+              "model_bytes": 19,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0016,
+              "kl_divergence_est_bits": 0.0016
+            },
+            "length_4x_2048_generalization": null
+          }
+        ]
+      },
+      {
+        "source_id": "S3_FiniteState_Cycle12",
+        "is_deterministic": true,
+        "exact_entropy_rate_H_P_bits": 0.0,
+        "ideal_512tok_entropy_floor_bytes": 0.0,
+        "by_n_obs": [
+          {
+            "n_train_tokens": 64,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.5889,
+              "kl_divergence_est_bits": 3.5889
+            },
+            "ngram_ppm3": {
+              "model_bytes": 120,
+              "unseen_512_roundtrip_bytes": 15,
+              "ce_bits_per_tok": 0.2275,
+              "kl_divergence_est_bits": 0.2275
+            },
+            "executable_grammar": {
+              "discovered_structure": "exact_period_12",
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0016,
+              "kl_divergence_est_bits": 0.0016
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 256,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.5851,
+              "kl_divergence_est_bits": 3.5851
+            },
+            "ngram_ppm3": {
+              "model_bytes": 125,
+              "unseen_512_roundtrip_bytes": 4,
+              "ce_bits_per_tok": 0.0588,
+              "kl_divergence_est_bits": 0.0588
+            },
+            "executable_grammar": {
+              "discovered_structure": "exact_period_12",
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0015,
+              "kl_divergence_est_bits": 0.0015
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 1024,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.5849,
+              "kl_divergence_est_bits": 3.5849
+            },
+            "ngram_ppm3": {
+              "model_bytes": 126,
+              "unseen_512_roundtrip_bytes": 2,
+              "ce_bits_per_tok": 0.0148,
+              "kl_divergence_est_bits": 0.0148
+            },
+            "executable_grammar": {
+              "discovered_structure": "exact_period_12",
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0016,
+              "kl_divergence_est_bits": 0.0016
+            },
+            "length_4x_2048_generalization": {
+              "grammar_4x_2048tok_ce_bits": 0.0001,
+              "microlm_4x_2048tok_ce_bits": 0.0016
+            }
+          },
+          {
+            "n_train_tokens": 4096,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.585,
+              "kl_divergence_est_bits": 3.585
+            },
+            "ngram_ppm3": {
+              "model_bytes": 124,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0037,
+              "kl_divergence_est_bits": 0.0037
+            },
+            "executable_grammar": {
+              "discovered_structure": "exact_period_12",
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0001,
+              "kl_divergence_est_bits": 0.0001
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 1,
+              "ce_bits_per_tok": 0.0018,
+              "kl_divergence_est_bits": 0.0018
+            },
+            "length_4x_2048_generalization": null
+          }
+        ]
+      },
+      {
+        "source_id": "S4_Recursive_Expr_ThueMorse",
+        "is_deterministic": true,
+        "exact_entropy_rate_H_P_bits": 0.0,
+        "ideal_512tok_entropy_floor_bytes": 0.0,
+        "by_n_obs": [
+          {
+            "n_train_tokens": 64,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 166,
+              "ce_bits_per_tok": 2.5931,
+              "kl_divergence_est_bits": 2.5931
+            },
+            "ngram_ppm3": {
+              "model_bytes": 125,
+              "unseen_512_roundtrip_bytes": 34,
+              "ce_bits_per_tok": 0.5239,
+              "kl_divergence_est_bits": 0.5239
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 78,
+              "ce_bits_per_tok": 1.2096,
+              "kl_divergence_est_bits": 1.2096
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 19,
+              "ce_bits_per_tok": 0.2805,
+              "kl_divergence_est_bits": 0.2805
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 256,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 163,
+              "ce_bits_per_tok": 2.5452,
+              "kl_divergence_est_bits": 2.5452
+            },
+            "ngram_ppm3": {
+              "model_bytes": 137,
+              "unseen_512_roundtrip_bytes": 20,
+              "ce_bits_per_tok": 0.3068,
+              "kl_divergence_est_bits": 0.3068
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 69,
+              "ce_bits_per_tok": 1.0718,
+              "kl_divergence_est_bits": 1.0718
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 4,
+              "ce_bits_per_tok": 0.0611,
+              "kl_divergence_est_bits": 0.0611
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 1024,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 163,
+              "ce_bits_per_tok": 2.5326,
+              "kl_divergence_est_bits": 2.5326
+            },
+            "ngram_ppm3": {
+              "model_bytes": 142,
+              "unseen_512_roundtrip_bytes": 17,
+              "ce_bits_per_tok": 0.2498,
+              "kl_divergence_est_bits": 0.2498
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 67,
+              "ce_bits_per_tok": 1.0352,
+              "kl_divergence_est_bits": 1.0352
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 10,
+              "ce_bits_per_tok": 0.1476,
+              "kl_divergence_est_bits": 0.1476
+            },
+            "length_4x_2048_generalization": {
+              "grammar_4x_2048tok_ce_bits": 1.0332,
+              "microlm_4x_2048tok_ce_bits": 0.1462
+            }
+          },
+          {
+            "n_train_tokens": 4096,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 162,
+              "ce_bits_per_tok": 2.5295,
+              "kl_divergence_est_bits": 2.5295
+            },
+            "ngram_ppm3": {
+              "model_bytes": 125,
+              "unseen_512_roundtrip_bytes": 16,
+              "ce_bits_per_tok": 0.2354,
+              "kl_divergence_est_bits": 0.2354
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 66,
+              "ce_bits_per_tok": 1.0259,
+              "kl_divergence_est_bits": 1.0259
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 5,
+              "ce_bits_per_tok": 0.0689,
+              "kl_divergence_est_bits": 0.0689
+            },
+            "length_4x_2048_generalization": null
+          }
+        ]
+      },
+      {
+        "source_id": "S5_Stochastic_Dyck2_Stack",
+        "is_deterministic": false,
+        "exact_entropy_rate_H_P_bits": 1.25,
+        "ideal_512tok_entropy_floor_bytes": 80.0,
+        "by_n_obs": [
+          {
+            "n_train_tokens": 64,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 135,
+              "ce_bits_per_tok": 2.0993,
+              "kl_divergence_est_bits": 0.8493
+            },
+            "ngram_ppm3": {
+              "model_bytes": 146,
+              "unseen_512_roundtrip_bytes": 157,
+              "ce_bits_per_tok": 2.4435,
+              "kl_divergence_est_bits": 1.1935
+            },
+            "executable_grammar": {
+              "discovered_structure": "dyck2_stack_automaton_maxd4",
+              "model_bytes": 28,
+              "unseen_512_roundtrip_bytes": 81,
+              "ce_bits_per_tok": 1.2526,
+              "kl_divergence_est_bits": 0.0026
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 214,
+              "ce_bits_per_tok": 3.3287,
+              "kl_divergence_est_bits": 2.0787
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 256,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 130,
+              "ce_bits_per_tok": 2.0227,
+              "kl_divergence_est_bits": 0.7727
+            },
+            "ngram_ppm3": {
+              "model_bytes": 267,
+              "unseen_512_roundtrip_bytes": 136,
+              "ce_bits_per_tok": 2.1103,
+              "kl_divergence_est_bits": 0.8603
+            },
+            "executable_grammar": {
+              "discovered_structure": "dyck2_stack_automaton_maxd4",
+              "model_bytes": 28,
+              "unseen_512_roundtrip_bytes": 81,
+              "ce_bits_per_tok": 1.2518,
+              "kl_divergence_est_bits": 0.0018
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 211,
+              "ce_bits_per_tok": 3.2798,
+              "kl_divergence_est_bits": 2.0298
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 1024,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 129,
+              "ce_bits_per_tok": 2.0077,
+              "kl_divergence_est_bits": 0.7577
+            },
+            "ngram_ppm3": {
+              "model_bytes": 386,
+              "unseen_512_roundtrip_bytes": 111,
+              "ce_bits_per_tok": 1.727,
+              "kl_divergence_est_bits": 0.477
+            },
+            "executable_grammar": {
+              "discovered_structure": "dyck2_stack_automaton_maxd4",
+              "model_bytes": 28,
+              "unseen_512_roundtrip_bytes": 81,
+              "ce_bits_per_tok": 1.256,
+              "kl_divergence_est_bits": 0.006
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 156,
+              "ce_bits_per_tok": 2.4216,
+              "kl_divergence_est_bits": 1.1716
+            },
+            "length_4x_2048_generalization": {
+              "grammar_4x_2048tok_ce_bits": 1.2565,
+              "microlm_4x_2048tok_ce_bits": 2.3131
+            }
+          },
+          {
+            "n_train_tokens": 4096,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 129,
+              "ce_bits_per_tok": 2.0018,
+              "kl_divergence_est_bits": 0.7518
+            },
+            "ngram_ppm3": {
+              "model_bytes": 463,
+              "unseen_512_roundtrip_bytes": 103,
+              "ce_bits_per_tok": 1.6064,
+              "kl_divergence_est_bits": 0.3564
+            },
+            "executable_grammar": {
+              "discovered_structure": "dyck2_stack_automaton_maxd4",
+              "model_bytes": 28,
+              "unseen_512_roundtrip_bytes": 80,
+              "ce_bits_per_tok": 1.2467,
+              "kl_divergence_est_bits": 0.0
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 212,
+              "ce_bits_per_tok": 3.3007,
+              "kl_divergence_est_bits": 2.0507
+            },
+            "length_4x_2048_generalization": null
+          }
+        ]
+      },
+      {
+        "source_id": "S6_MarkovOrder1_Sparse",
+        "is_deterministic": false,
+        "exact_entropy_rate_H_P_bits": 1.15678,
+        "ideal_512tok_entropy_floor_bytes": 74.03,
+        "by_n_obs": [
+          {
+            "n_train_tokens": 64,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 238,
+              "ce_bits_per_tok": 3.7021,
+              "kl_divergence_est_bits": 2.5453
+            },
+            "ngram_ppm3": {
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 116,
+              "ce_bits_per_tok": 1.7968,
+              "kl_divergence_est_bits": 0.64
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 113,
+              "ce_bits_per_tok": 1.7592,
+              "kl_divergence_est_bits": 0.6024
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 292,
+              "ce_bits_per_tok": 4.6835,
+              "kl_divergence_est_bits": 3.5267
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 256,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 231,
+              "ce_bits_per_tok": 3.605,
+              "kl_divergence_est_bits": 2.4482
+            },
+            "ngram_ppm3": {
+              "model_bytes": 389,
+              "unseen_512_roundtrip_bytes": 96,
+              "ce_bits_per_tok": 1.4889,
+              "kl_divergence_est_bits": 0.3321
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 86,
+              "ce_bits_per_tok": 1.3323,
+              "kl_divergence_est_bits": 0.1755
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 276,
+              "ce_bits_per_tok": 4.5238,
+              "kl_divergence_est_bits": 3.367
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 1024,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.5888,
+              "kl_divergence_est_bits": 2.432
+            },
+            "ngram_ppm3": {
+              "model_bytes": 662,
+              "unseen_512_roundtrip_bytes": 86,
+              "ce_bits_per_tok": 1.3421,
+              "kl_divergence_est_bits": 0.1853
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 76,
+              "ce_bits_per_tok": 1.1748,
+              "kl_divergence_est_bits": 0.018
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 265,
+              "ce_bits_per_tok": 4.5553,
+              "kl_divergence_est_bits": 3.3985
+            },
+            "length_4x_2048_generalization": {
+              "grammar_4x_2048tok_ce_bits": 1.2173,
+              "microlm_4x_2048tok_ce_bits": 4.6698
+            }
+          },
+          {
+            "n_train_tokens": 4096,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.5871,
+              "kl_divergence_est_bits": 2.4303
+            },
+            "ngram_ppm3": {
+              "model_bytes": 919,
+              "unseen_512_roundtrip_bytes": 76,
+              "ce_bits_per_tok": 1.1814,
+              "kl_divergence_est_bits": 0.0246
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 74,
+              "ce_bits_per_tok": 1.1532,
+              "kl_divergence_est_bits": 0.0
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 266,
+              "ce_bits_per_tok": 4.3749,
+              "kl_divergence_est_bits": 3.2181
+            },
+            "length_4x_2048_generalization": null
+          }
+        ]
+      },
+      {
+        "source_id": "S7_Mixed_Grammar_RandTerminals",
+        "is_deterministic": false,
+        "exact_entropy_rate_H_P_bits": 0.75,
+        "ideal_512tok_entropy_floor_bytes": 48.0,
+        "by_n_obs": [
+          {
+            "n_train_tokens": 64,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 183,
+              "ce_bits_per_tok": 2.8462,
+              "kl_divergence_est_bits": 2.0962
+            },
+            "ngram_ppm3": {
+              "model_bytes": 118,
+              "unseen_512_roundtrip_bytes": 85,
+              "ce_bits_per_tok": 1.3206,
+              "kl_divergence_est_bits": 0.5706
+            },
+            "executable_grammar": {
+              "discovered_structure": "mixed_slot_template_p4_det3",
+              "model_bytes": 32,
+              "unseen_512_roundtrip_bytes": 58,
+              "ce_bits_per_tok": 0.8906,
+              "kl_divergence_est_bits": 0.1406
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 168,
+              "ce_bits_per_tok": 2.7218,
+              "kl_divergence_est_bits": 1.9718
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 256,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 177,
+              "ce_bits_per_tok": 2.7524,
+              "kl_divergence_est_bits": 2.0024
+            },
+            "ngram_ppm3": {
+              "model_bytes": 175,
+              "unseen_512_roundtrip_bytes": 56,
+              "ce_bits_per_tok": 0.8645,
+              "kl_divergence_est_bits": 0.1145
+            },
+            "executable_grammar": {
+              "discovered_structure": "mixed_slot_template_p4_det3",
+              "model_bytes": 32,
+              "unseen_512_roundtrip_bytes": 49,
+              "ce_bits_per_tok": 0.7528,
+              "kl_divergence_est_bits": 0.0028
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 150,
+              "ce_bits_per_tok": 2.4196,
+              "kl_divergence_est_bits": 1.6696
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 1024,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 177,
+              "ce_bits_per_tok": 2.7551,
+              "kl_divergence_est_bits": 2.0051
+            },
+            "ngram_ppm3": {
+              "model_bytes": 190,
+              "unseen_512_roundtrip_bytes": 51,
+              "ce_bits_per_tok": 0.7847,
+              "kl_divergence_est_bits": 0.0347
+            },
+            "executable_grammar": {
+              "discovered_structure": "mixed_slot_template_p4_det3",
+              "model_bytes": 32,
+              "unseen_512_roundtrip_bytes": 49,
+              "ce_bits_per_tok": 0.7554,
+              "kl_divergence_est_bits": 0.0054
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 108,
+              "ce_bits_per_tok": 1.6792,
+              "kl_divergence_est_bits": 0.9292
+            },
+            "length_4x_2048_generalization": {
+              "grammar_4x_2048tok_ce_bits": 0.7589,
+              "microlm_4x_2048tok_ce_bits": 1.7212
+            }
+          },
+          {
+            "n_train_tokens": 4096,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 177,
+              "ce_bits_per_tok": 2.7522,
+              "kl_divergence_est_bits": 2.0022
+            },
+            "ngram_ppm3": {
+              "model_bytes": 192,
+              "unseen_512_roundtrip_bytes": 49,
+              "ce_bits_per_tok": 0.7596,
+              "kl_divergence_est_bits": 0.0096
+            },
+            "executable_grammar": {
+              "discovered_structure": "mixed_slot_template_p4_det3",
+              "model_bytes": 32,
+              "unseen_512_roundtrip_bytes": 49,
+              "ce_bits_per_tok": 0.7524,
+              "kl_divergence_est_bits": 0.0024
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 111,
+              "ce_bits_per_tok": 1.725,
+              "kl_divergence_est_bits": 0.975
+            },
+            "length_4x_2048_generalization": null
+          }
+        ]
+      },
+      {
+        "source_id": "S8_IID_Uniform12_Noise",
+        "is_deterministic": false,
+        "exact_entropy_rate_H_P_bits": 3.584963,
+        "ideal_512tok_entropy_floor_bytes": 229.44,
+        "by_n_obs": [
+          {
+            "n_train_tokens": 64,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 240,
+              "ce_bits_per_tok": 3.7351,
+              "kl_divergence_est_bits": 0.1501
+            },
+            "ngram_ppm3": {
+              "model_bytes": 130,
+              "unseen_512_roundtrip_bytes": 300,
+              "ce_bits_per_tok": 4.6739,
+              "kl_divergence_est_bits": 1.0889
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 279,
+              "ce_bits_per_tok": 4.3566,
+              "kl_divergence_est_bits": 0.7716
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 711,
+              "ce_bits_per_tok": 11.9164,
+              "kl_divergence_est_bits": 8.3314
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 256,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 234,
+              "ce_bits_per_tok": 3.6498,
+              "kl_divergence_est_bits": 0.0648
+            },
+            "ngram_ppm3": {
+              "model_bytes": 484,
+              "unseen_512_roundtrip_bytes": 280,
+              "ce_bits_per_tok": 4.3612,
+              "kl_divergence_est_bits": 0.7762
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 260,
+              "ce_bits_per_tok": 4.0465,
+              "kl_divergence_est_bits": 0.4615
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 729,
+              "ce_bits_per_tok": 14.0419,
+              "kl_divergence_est_bits": 10.4569
+            },
+            "length_4x_2048_generalization": null
+          },
+          {
+            "n_train_tokens": 1024,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 231,
+              "ce_bits_per_tok": 3.6015,
+              "kl_divergence_est_bits": 0.0165
+            },
+            "ngram_ppm3": {
+              "model_bytes": 1715,
+              "unseen_512_roundtrip_bytes": 305,
+              "ce_bits_per_tok": 4.7629,
+              "kl_divergence_est_bits": 1.1779
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 235,
+              "ce_bits_per_tok": 3.6594,
+              "kl_divergence_est_bits": 0.0744
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 704,
+              "ce_bits_per_tok": 15.2379,
+              "kl_divergence_est_bits": 11.6529
+            },
+            "length_4x_2048_generalization": {
+              "grammar_4x_2048tok_ce_bits": 3.6579,
+              "microlm_4x_2048tok_ce_bits": 15.4583
+            }
+          },
+          {
+            "n_train_tokens": 4096,
+            "unigram": {
+              "model_bytes": 24,
+              "unseen_512_roundtrip_bytes": 230,
+              "ce_bits_per_tok": 3.5848,
+              "kl_divergence_est_bits": 0.0
+            },
+            "ngram_ppm3": {
+              "model_bytes": 6646,
+              "unseen_512_roundtrip_bytes": 295,
+              "ce_bits_per_tok": 4.5911,
+              "kl_divergence_est_bits": 1.0061
+            },
+            "executable_grammar": {
+              "discovered_structure": "markov1_fallback",
+              "model_bytes": 164,
+              "unseen_512_roundtrip_bytes": 231,
+              "ce_bits_per_tok": 3.6038,
+              "kl_divergence_est_bits": 0.0188
+            },
+            "tiny_microlm": {
+              "model_bytes": 12248,
+              "unseen_512_roundtrip_bytes": 715,
+              "ce_bits_per_tok": 15.1092,
+              "kl_divergence_est_bits": 11.5242
+            },
+            "length_4x_2048_generalization": null
+          }
+        ]
+      }
+    ]
+  },
+  "qwen38_bilinear_atlas_1": {
+    "available": true,
+    "whole0t_arm_c_manifest_sha256": "d7e56155f5424aef1885b5e41e62951d8033e5351d9b5af8b006460df6540464",
+    "num_full_attention_layers_audited": 16,
+    "global_16layer_pooled_summary": {
+      "qk_rope_12288_planes": {
+        "energy_weighted_shares": {
+          "pos_scalar": 0.4835,
+          "neg_scalar": 0.1465,
+          "skew_rot": 0.1235,
+          "antilinear_sym": 0.2465,
+          "complex_linear_total": 0.7535
+        },
+        "unweighted_shares": {
+          "pos_scalar": 0.2487,
+          "neg_scalar": 0.2438,
+          "skew_rot": 0.1646,
+          "antilinear_sym": 0.343,
+          "complex_linear_total": 0.657,
+          "symmetric_part_pos_def_frac": 0.2799
+        },
+        "complex_linear_distribution": {
+          "mean": 0.657,
+          "std": 0.2673,
+          "min": 0.0,
+          "q25": 0.4843,
+          "median": 0.7011,
+          "q75": 0.8977,
+          "max": 1.0,
+          "iqr": 0.4135
+        },
+        "skew_rot_distribution": {
+          "mean": 0.1646,
+          "std": 0.2002,
+          "min": 0.0,
+          "q25": 0.0147,
+          "median": 0.0788,
+          "q75": 0.2461,
+          "max": 0.9827,
+          "iqr": 0.2313
+        },
+        "pos_scalar_distribution": {
+          "mean": 0.2487,
+          "std": 0.3372,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0036,
+          "q75": 0.4897,
+          "max": 0.9999,
+          "iqr": 0.4897
+        }
+      },
+      "qk_unrot_36864_pairs": {
+        "energy_weighted_shares": {
+          "pos_scalar": 0.8737,
+          "neg_scalar": 0.0426,
+          "skew_rot": 0.0028,
+          "antilinear_sym": 0.081,
+          "complex_linear_total": 0.919
+        },
+        "unweighted_shares": {
+          "pos_scalar": 0.7114,
+          "neg_scalar": 0.0855,
+          "skew_rot": 0.0234,
+          "antilinear_sym": 0.1796,
+          "complex_linear_total": 0.8204,
+          "symmetric_part_pos_def_frac": 0.7732
+        },
+        "complex_linear_distribution": {
+          "mean": 0.8204,
+          "std": 0.248,
+          "min": 0.0001,
+          "q25": 0.7626,
+          "median": 0.9358,
+          "q75": 0.985,
+          "max": 1.0,
+          "iqr": 0.2224
+        },
+        "skew_rot_distribution": {
+          "mean": 0.0234,
+          "std": 0.0721,
+          "min": 0.0,
+          "q25": 0.0004,
+          "median": 0.0026,
+          "q75": 0.0137,
+          "max": 0.9957,
+          "iqr": 0.0132
+        },
+        "pos_scalar_distribution": {
+          "mean": 0.7114,
+          "std": 0.361,
+          "min": 0.0,
+          "q25": 0.5577,
+          "median": 0.9019,
+          "q75": 0.9774,
+          "max": 1.0,
+          "iqr": 0.4197
+        }
+      },
+      "ov_low64_12288_pairs": {
+        "energy_weighted_shares": {
+          "pos_scalar": 0.384,
+          "neg_scalar": 0.4948,
+          "skew_rot": 0.0018,
+          "antilinear_sym": 0.1193,
+          "complex_linear_total": 0.8807
+        },
+        "unweighted_shares": {
+          "pos_scalar": 0.367,
+          "neg_scalar": 0.3421,
+          "skew_rot": 0.0266,
+          "antilinear_sym": 0.2643,
+          "complex_linear_total": 0.7357,
+          "symmetric_part_pos_def_frac": 0.3971
+        },
+        "complex_linear_distribution": {
+          "mean": 0.7357,
+          "std": 0.2901,
+          "min": 0.0,
+          "q25": 0.5575,
+          "median": 0.8598,
+          "q75": 0.9742,
+          "max": 1.0,
+          "iqr": 0.4167
+        },
+        "skew_rot_distribution": {
+          "mean": 0.0266,
+          "std": 0.0814,
+          "min": 0.0,
+          "q25": 0.0003,
+          "median": 0.0019,
+          "q75": 0.0123,
+          "max": 0.9795,
+          "iqr": 0.012
+        },
+        "pos_scalar_distribution": {
+          "mean": 0.367,
+          "std": 0.4156,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0436,
+          "q75": 0.8444,
+          "max": 1.0,
+          "iqr": 0.8444
+        }
+      },
+      "ov_high192_36864_pairs": {
+        "energy_weighted_shares": {
+          "pos_scalar": 0.3827,
+          "neg_scalar": 0.4982,
+          "skew_rot": 0.0019,
+          "antilinear_sym": 0.1172,
+          "complex_linear_total": 0.8828
+        },
+        "unweighted_shares": {
+          "pos_scalar": 0.3654,
+          "neg_scalar": 0.3459,
+          "skew_rot": 0.0261,
+          "antilinear_sym": 0.2626,
+          "complex_linear_total": 0.7374,
+          "symmetric_part_pos_def_frac": 0.3981
+        },
+        "complex_linear_distribution": {
+          "mean": 0.7374,
+          "std": 0.2902,
+          "min": 0.0,
+          "q25": 0.5692,
+          "median": 0.8632,
+          "q75": 0.9737,
+          "max": 1.0,
+          "iqr": 0.4045
+        },
+        "skew_rot_distribution": {
+          "mean": 0.0261,
+          "std": 0.0791,
+          "min": 0.0,
+          "q25": 0.0003,
+          "median": 0.0018,
+          "q75": 0.012,
+          "max": 0.9549,
+          "iqr": 0.0118
+        },
+        "pos_scalar_distribution": {
+          "mean": 0.3654,
+          "std": 0.4167,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0217,
+          "q75": 0.848,
+          "max": 1.0,
+          "iqr": 0.848
+        }
+      }
+    },
+    "per_layer_atlas": [
+      {
+        "layer": 3,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.3781,
+          "neg_scalar": 0.0476,
+          "skew_rot": 0.103,
+          "antilinear_sym": 0.4713,
+          "complex_linear_total": 0.5287
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.1721,
+          "neg_scalar": 0.125,
+          "skew_rot": 0.1634,
+          "antilinear_sym": 0.5395,
+          "complex_linear_total": 0.4605,
+          "symmetric_part_pos_def_frac": 0.1589
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.2605,
+          0.439,
+          0.643
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.8951,
+          "neg_scalar": 0.0523,
+          "skew_rot": 0.004,
+          "antilinear_sym": 0.0485,
+          "complex_linear_total": 0.9515
+        },
+        "qk_unrot_spd_frac": 0.27,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.3222,
+          "neg_scalar": 0.4654,
+          "skew_rot": 0.0122,
+          "antilinear_sym": 0.2001,
+          "complex_linear_total": 0.7999
+        },
+        "ov_low64_spd_frac": 0.3294
+      },
+      {
+        "layer": 7,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.6641,
+          "neg_scalar": 0.0238,
+          "skew_rot": 0.0935,
+          "antilinear_sym": 0.2186,
+          "complex_linear_total": 0.7814
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.3129,
+          "neg_scalar": 0.0892,
+          "skew_rot": 0.1706,
+          "antilinear_sym": 0.4273,
+          "complex_linear_total": 0.5727,
+          "symmetric_part_pos_def_frac": 0.3672
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.326,
+          0.593,
+          0.8336
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.9478,
+          "neg_scalar": 0.0132,
+          "skew_rot": 0.0021,
+          "antilinear_sym": 0.0369,
+          "complex_linear_total": 0.9631
+        },
+        "qk_unrot_spd_frac": 0.5829,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.2158,
+          "neg_scalar": 0.658,
+          "skew_rot": 0.0031,
+          "antilinear_sym": 0.1231,
+          "complex_linear_total": 0.8769
+        },
+        "ov_low64_spd_frac": 0.2773
+      },
+      {
+        "layer": 11,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.7215,
+          "neg_scalar": 0.0554,
+          "skew_rot": 0.0747,
+          "antilinear_sym": 0.1485,
+          "complex_linear_total": 0.8515
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.3094,
+          "neg_scalar": 0.1901,
+          "skew_rot": 0.1682,
+          "antilinear_sym": 0.3324,
+          "complex_linear_total": 0.6676,
+          "symmetric_part_pos_def_frac": 0.3529
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.4913,
+          0.7366,
+          0.9006
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.9297,
+          "neg_scalar": 0.0266,
+          "skew_rot": 0.0014,
+          "antilinear_sym": 0.0423,
+          "complex_linear_total": 0.9577
+        },
+        "qk_unrot_spd_frac": 0.7391,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.2008,
+          "neg_scalar": 0.696,
+          "skew_rot": 0.0023,
+          "antilinear_sym": 0.1009,
+          "complex_linear_total": 0.8991
+        },
+        "ov_low64_spd_frac": 0.1979
+      },
+      {
+        "layer": 15,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.6192,
+          "neg_scalar": 0.1003,
+          "skew_rot": 0.0796,
+          "antilinear_sym": 0.201,
+          "complex_linear_total": 0.799
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.248,
+          "neg_scalar": 0.2174,
+          "skew_rot": 0.1667,
+          "antilinear_sym": 0.3679,
+          "complex_linear_total": 0.6321,
+          "symmetric_part_pos_def_frac": 0.293
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.4418,
+          0.6773,
+          0.8822
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.8651,
+          "neg_scalar": 0.0568,
+          "skew_rot": 0.004,
+          "antilinear_sym": 0.0741,
+          "complex_linear_total": 0.9259
+        },
+        "qk_unrot_spd_frac": 0.7257,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.158,
+          "neg_scalar": 0.7136,
+          "skew_rot": 0.0022,
+          "antilinear_sym": 0.1262,
+          "complex_linear_total": 0.8738
+        },
+        "ov_low64_spd_frac": 0.2617
+      },
+      {
+        "layer": 19,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.5632,
+          "neg_scalar": 0.0838,
+          "skew_rot": 0.0992,
+          "antilinear_sym": 0.2538,
+          "complex_linear_total": 0.7462
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.2598,
+          "neg_scalar": 0.2058,
+          "skew_rot": 0.1637,
+          "antilinear_sym": 0.3707,
+          "complex_linear_total": 0.6293,
+          "symmetric_part_pos_def_frac": 0.293
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.4393,
+          0.6577,
+          0.8683
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.9356,
+          "neg_scalar": 0.0,
+          "skew_rot": 0.0058,
+          "antilinear_sym": 0.0585,
+          "complex_linear_total": 0.9415
+        },
+        "qk_unrot_spd_frac": 0.9184,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.4577,
+          "neg_scalar": 0.4483,
+          "skew_rot": 0.0015,
+          "antilinear_sym": 0.0926,
+          "complex_linear_total": 0.9074
+        },
+        "ov_low64_spd_frac": 0.4883
+      },
+      {
+        "layer": 23,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.6795,
+          "neg_scalar": 0.1251,
+          "skew_rot": 0.0604,
+          "antilinear_sym": 0.135,
+          "complex_linear_total": 0.865
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.2889,
+          "neg_scalar": 0.2741,
+          "skew_rot": 0.1502,
+          "antilinear_sym": 0.2868,
+          "complex_linear_total": 0.7132,
+          "symmetric_part_pos_def_frac": 0.3203
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.5274,
+          0.7832,
+          0.9307
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.8983,
+          "neg_scalar": 0.0654,
+          "skew_rot": 0.0015,
+          "antilinear_sym": 0.0347,
+          "complex_linear_total": 0.9653
+        },
+        "qk_unrot_spd_frac": 0.9049,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.4016,
+          "neg_scalar": 0.5449,
+          "skew_rot": 0.001,
+          "antilinear_sym": 0.0525,
+          "complex_linear_total": 0.9475
+        },
+        "ov_low64_spd_frac": 0.6003
+      },
+      {
+        "layer": 27,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.4509,
+          "neg_scalar": 0.1131,
+          "skew_rot": 0.1529,
+          "antilinear_sym": 0.2831,
+          "complex_linear_total": 0.7169
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.1975,
+          "neg_scalar": 0.2895,
+          "skew_rot": 0.2211,
+          "antilinear_sym": 0.2918,
+          "complex_linear_total": 0.7082,
+          "symmetric_part_pos_def_frac": 0.2305
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.5417,
+          0.7766,
+          0.9257
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.8636,
+          "neg_scalar": 0.0567,
+          "skew_rot": 0.0014,
+          "antilinear_sym": 0.0783,
+          "complex_linear_total": 0.9217
+        },
+        "qk_unrot_spd_frac": 0.7391,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.2784,
+          "neg_scalar": 0.6015,
+          "skew_rot": 0.0014,
+          "antilinear_sym": 0.1188,
+          "complex_linear_total": 0.8812
+        },
+        "ov_low64_spd_frac": 0.3255
+      },
+      {
+        "layer": 31,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.3299,
+          "neg_scalar": 0.3666,
+          "skew_rot": 0.1094,
+          "antilinear_sym": 0.1941,
+          "complex_linear_total": 0.8059
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.1373,
+          "neg_scalar": 0.4614,
+          "skew_rot": 0.1533,
+          "antilinear_sym": 0.248,
+          "complex_linear_total": 0.752,
+          "symmetric_part_pos_def_frac": 0.1549
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.5447,
+          0.8415,
+          0.9591
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.7602,
+          "neg_scalar": 0.0929,
+          "skew_rot": 0.0029,
+          "antilinear_sym": 0.1439,
+          "complex_linear_total": 0.8561
+        },
+        "qk_unrot_spd_frac": 0.602,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.3207,
+          "neg_scalar": 0.5611,
+          "skew_rot": 0.0015,
+          "antilinear_sym": 0.1167,
+          "complex_linear_total": 0.8833
+        },
+        "ov_low64_spd_frac": 0.375
+      },
+      {
+        "layer": 35,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.2698,
+          "neg_scalar": 0.2934,
+          "skew_rot": 0.1315,
+          "antilinear_sym": 0.3053,
+          "complex_linear_total": 0.6947
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.1026,
+          "neg_scalar": 0.4738,
+          "skew_rot": 0.1398,
+          "antilinear_sym": 0.2838,
+          "complex_linear_total": 0.7162,
+          "symmetric_part_pos_def_frac": 0.112
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.5131,
+          0.8015,
+          0.9382
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.8058,
+          "neg_scalar": 0.0268,
+          "skew_rot": 0.007,
+          "antilinear_sym": 0.1604,
+          "complex_linear_total": 0.8396
+        },
+        "qk_unrot_spd_frac": 0.6701,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.5124,
+          "neg_scalar": 0.4164,
+          "skew_rot": 0.0008,
+          "antilinear_sym": 0.0704,
+          "complex_linear_total": 0.9296
+        },
+        "ov_low64_spd_frac": 0.6354
+      },
+      {
+        "layer": 39,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.3462,
+          "neg_scalar": 0.2459,
+          "skew_rot": 0.1327,
+          "antilinear_sym": 0.2753,
+          "complex_linear_total": 0.7247
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.1662,
+          "neg_scalar": 0.3675,
+          "skew_rot": 0.1609,
+          "antilinear_sym": 0.3054,
+          "complex_linear_total": 0.6946,
+          "symmetric_part_pos_def_frac": 0.181
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.5023,
+          0.7758,
+          0.9201
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.9048,
+          "neg_scalar": 0.0219,
+          "skew_rot": 0.0045,
+          "antilinear_sym": 0.0688,
+          "complex_linear_total": 0.9312
+        },
+        "qk_unrot_spd_frac": 0.9071,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.5056,
+          "neg_scalar": 0.4349,
+          "skew_rot": 0.001,
+          "antilinear_sym": 0.0585,
+          "complex_linear_total": 0.9415
+        },
+        "ov_low64_spd_frac": 0.6419
+      },
+      {
+        "layer": 43,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.2144,
+          "neg_scalar": 0.3896,
+          "skew_rot": 0.14,
+          "antilinear_sym": 0.256,
+          "complex_linear_total": 0.744
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.1242,
+          "neg_scalar": 0.4292,
+          "skew_rot": 0.1521,
+          "antilinear_sym": 0.2945,
+          "complex_linear_total": 0.7055,
+          "symmetric_part_pos_def_frac": 0.1393
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.5168,
+          0.7803,
+          0.9263
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.862,
+          "neg_scalar": 0.0516,
+          "skew_rot": 0.0023,
+          "antilinear_sym": 0.0841,
+          "complex_linear_total": 0.9159
+        },
+        "qk_unrot_spd_frac": 0.7808,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.333,
+          "neg_scalar": 0.5247,
+          "skew_rot": 0.0011,
+          "antilinear_sym": 0.1412,
+          "complex_linear_total": 0.8588
+        },
+        "ov_low64_spd_frac": 0.4297
+      },
+      {
+        "layer": 47,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.3003,
+          "neg_scalar": 0.2051,
+          "skew_rot": 0.1943,
+          "antilinear_sym": 0.3002,
+          "complex_linear_total": 0.6998
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.1633,
+          "neg_scalar": 0.3664,
+          "skew_rot": 0.1538,
+          "antilinear_sym": 0.3165,
+          "complex_linear_total": 0.6835,
+          "symmetric_part_pos_def_frac": 0.1979
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.5002,
+          0.7121,
+          0.8975
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.8184,
+          "neg_scalar": 0.025,
+          "skew_rot": 0.0045,
+          "antilinear_sym": 0.1521,
+          "complex_linear_total": 0.8479
+        },
+        "qk_unrot_spd_frac": 0.8082,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.3972,
+          "neg_scalar": 0.4822,
+          "skew_rot": 0.0014,
+          "antilinear_sym": 0.1193,
+          "complex_linear_total": 0.8807
+        },
+        "ov_low64_spd_frac": 0.3763
+      },
+      {
+        "layer": 51,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.3718,
+          "neg_scalar": 0.0597,
+          "skew_rot": 0.1971,
+          "antilinear_sym": 0.3713,
+          "complex_linear_total": 0.6287
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.2276,
+          "neg_scalar": 0.2239,
+          "skew_rot": 0.1803,
+          "antilinear_sym": 0.3681,
+          "complex_linear_total": 0.6319,
+          "symmetric_part_pos_def_frac": 0.2539
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.4496,
+          0.653,
+          0.8696
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.8636,
+          "neg_scalar": 0.0023,
+          "skew_rot": 0.0056,
+          "antilinear_sym": 0.1286,
+          "complex_linear_total": 0.8714
+        },
+        "qk_unrot_spd_frac": 0.7977,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.7519,
+          "neg_scalar": 0.1251,
+          "skew_rot": 0.0018,
+          "antilinear_sym": 0.1213,
+          "complex_linear_total": 0.8787
+        },
+        "ov_low64_spd_frac": 0.3971
+      },
+      {
+        "layer": 55,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.5072,
+          "neg_scalar": 0.0065,
+          "skew_rot": 0.196,
+          "antilinear_sym": 0.2902,
+          "complex_linear_total": 0.7098
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.3823,
+          "neg_scalar": 0.0704,
+          "skew_rot": 0.1882,
+          "antilinear_sym": 0.3591,
+          "complex_linear_total": 0.6409,
+          "symmetric_part_pos_def_frac": 0.4258
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.4776,
+          0.6527,
+          0.8605
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.9107,
+          "neg_scalar": 0.0002,
+          "skew_rot": 0.0103,
+          "antilinear_sym": 0.0788,
+          "complex_linear_total": 0.9212
+        },
+        "qk_unrot_spd_frac": 0.9683,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.6939,
+          "neg_scalar": 0.1895,
+          "skew_rot": 0.0054,
+          "antilinear_sym": 0.1112,
+          "complex_linear_total": 0.8888
+        },
+        "ov_low64_spd_frac": 0.2721
+      },
+      {
+        "layer": 59,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.5261,
+          "neg_scalar": 0.0068,
+          "skew_rot": 0.1905,
+          "antilinear_sym": 0.2766,
+          "complex_linear_total": 0.7234
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.4456,
+          "neg_scalar": 0.0571,
+          "skew_rot": 0.1494,
+          "antilinear_sym": 0.3479,
+          "complex_linear_total": 0.6521,
+          "symmetric_part_pos_def_frac": 0.4909
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.4999,
+          0.6769,
+          0.8602
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.9095,
+          "neg_scalar": 0.0,
+          "skew_rot": 0.0063,
+          "antilinear_sym": 0.0842,
+          "complex_linear_total": 0.9158
+        },
+        "qk_unrot_spd_frac": 0.977,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.3314,
+          "neg_scalar": 0.3764,
+          "skew_rot": 0.0251,
+          "antilinear_sym": 0.2671,
+          "complex_linear_total": 0.7329
+        },
+        "ov_low64_spd_frac": 0.4219
+      },
+      {
+        "layer": 63,
+        "qk_rope_energy_weighted": {
+          "pos_scalar": 0.6595,
+          "neg_scalar": 0.009,
+          "skew_rot": 0.1235,
+          "antilinear_sym": 0.208,
+          "complex_linear_total": 0.792
+        },
+        "qk_rope_unweighted": {
+          "pos_scalar": 0.4407,
+          "neg_scalar": 0.0599,
+          "skew_rot": 0.1513,
+          "antilinear_sym": 0.3481,
+          "complex_linear_total": 0.6519,
+          "symmetric_part_pos_def_frac": 0.5065
+        },
+        "qk_rope_complex_linear_iqr": [
+          0.495,
+          0.6958,
+          0.8792
+        ],
+        "qk_unrot_energy_weighted": {
+          "pos_scalar": 0.9359,
+          "neg_scalar": 0.0,
+          "skew_rot": 0.0014,
+          "antilinear_sym": 0.0627,
+          "complex_linear_total": 0.9373
+        },
+        "qk_unrot_spd_frac": 0.98,
+        "ov_low64_energy_weighted": {
+          "pos_scalar": 0.262,
+          "neg_scalar": 0.4713,
+          "skew_rot": 0.0028,
+          "antilinear_sym": 0.2639,
+          "complex_linear_total": 0.7361
+        },
+        "ov_low64_spd_frac": 0.3242
+      }
+    ],
+    "per_rope_frequency_band_atlas": [
+      {
+        "rope_band_idx": 0,
+        "inv_freq_rad_per_tok": 1.0,
+        "energy_weighted": {
+          "pos_scalar": 0.1694,
+          "neg_scalar": 0.2775,
+          "skew_rot": 0.1109,
+          "antilinear_sym": 0.4422,
+          "complex_linear_total": 0.5578
+        },
+        "unweighted_spd_frac": 0.0391,
+        "complex_linear_q25_med_q75": [
+          0.485,
+          0.5,
+          0.55
+        ]
+      },
+      {
+        "rope_band_idx": 1,
+        "inv_freq_rad_per_tok": 0.6042964,
+        "energy_weighted": {
+          "pos_scalar": 0.1722,
+          "neg_scalar": 0.1153,
+          "skew_rot": 0.1914,
+          "antilinear_sym": 0.5211,
+          "complex_linear_total": 0.4789
+        },
+        "unweighted_spd_frac": 0.0443,
+        "complex_linear_q25_med_q75": [
+          0.4238,
+          0.5006,
+          0.6244
+        ]
+      },
+      {
+        "rope_band_idx": 2,
+        "inv_freq_rad_per_tok": 0.3651741,
+        "energy_weighted": {
+          "pos_scalar": 0.3432,
+          "neg_scalar": 0.09,
+          "skew_rot": 0.0994,
+          "antilinear_sym": 0.4673,
+          "complex_linear_total": 0.5327
+        },
+        "unweighted_spd_frac": 0.0651,
+        "complex_linear_q25_med_q75": [
+          0.437,
+          0.5002,
+          0.6741
+        ]
+      },
+      {
+        "rope_band_idx": 3,
+        "inv_freq_rad_per_tok": 0.2206734,
+        "energy_weighted": {
+          "pos_scalar": 0.1044,
+          "neg_scalar": 0.388,
+          "skew_rot": 0.1521,
+          "antilinear_sym": 0.3555,
+          "complex_linear_total": 0.6445
+        },
+        "unweighted_spd_frac": 0.0312,
+        "complex_linear_q25_med_q75": [
+          0.4905,
+          0.5211,
+          0.8359
+        ]
+      },
+      {
+        "rope_band_idx": 4,
+        "inv_freq_rad_per_tok": 0.1333521,
+        "energy_weighted": {
+          "pos_scalar": 0.1202,
+          "neg_scalar": 0.1962,
+          "skew_rot": 0.2032,
+          "antilinear_sym": 0.4805,
+          "complex_linear_total": 0.5195
+        },
+        "unweighted_spd_frac": 0.0443,
+        "complex_linear_q25_med_q75": [
+          0.335,
+          0.5559,
+          0.8104
+        ]
+      },
+      {
+        "rope_band_idx": 5,
+        "inv_freq_rad_per_tok": 0.08058422,
+        "energy_weighted": {
+          "pos_scalar": 0.1719,
+          "neg_scalar": 0.2024,
+          "skew_rot": 0.161,
+          "antilinear_sym": 0.4647,
+          "complex_linear_total": 0.5353
+        },
+        "unweighted_spd_frac": 0.0521,
+        "complex_linear_q25_med_q75": [
+          0.3151,
+          0.4986,
+          0.7332
+        ]
+      },
+      {
+        "rope_band_idx": 6,
+        "inv_freq_rad_per_tok": 0.04869675,
+        "energy_weighted": {
+          "pos_scalar": 0.0967,
+          "neg_scalar": 0.4478,
+          "skew_rot": 0.1935,
+          "antilinear_sym": 0.262,
+          "complex_linear_total": 0.738
+        },
+        "unweighted_spd_frac": 0.0729,
+        "complex_linear_q25_med_q75": [
+          0.4838,
+          0.7054,
+          0.898
+        ]
+      },
+      {
+        "rope_band_idx": 7,
+        "inv_freq_rad_per_tok": 0.02942727,
+        "energy_weighted": {
+          "pos_scalar": 0.1245,
+          "neg_scalar": 0.3843,
+          "skew_rot": 0.1941,
+          "antilinear_sym": 0.2971,
+          "complex_linear_total": 0.7029
+        },
+        "unweighted_spd_frac": 0.099,
+        "complex_linear_q25_med_q75": [
+          0.3659,
+          0.723,
+          0.8986
+        ]
+      },
+      {
+        "rope_band_idx": 8,
+        "inv_freq_rad_per_tok": 0.01778279,
+        "energy_weighted": {
+          "pos_scalar": 0.1539,
+          "neg_scalar": 0.3793,
+          "skew_rot": 0.1816,
+          "antilinear_sym": 0.2852,
+          "complex_linear_total": 0.7148
+        },
+        "unweighted_spd_frac": 0.099,
+        "complex_linear_q25_med_q75": [
+          0.3665,
+          0.7037,
+          0.8922
+        ]
+      },
+      {
+        "rope_band_idx": 9,
+        "inv_freq_rad_per_tok": 0.01074608,
+        "energy_weighted": {
+          "pos_scalar": 0.1871,
+          "neg_scalar": 0.3896,
+          "skew_rot": 0.1719,
+          "antilinear_sym": 0.2513,
+          "complex_linear_total": 0.7487
+        },
+        "unweighted_spd_frac": 0.125,
+        "complex_linear_q25_med_q75": [
+          0.4292,
+          0.7569,
+          0.9119
+        ]
+      },
+      {
+        "rope_band_idx": 10,
+        "inv_freq_rad_per_tok": 0.006493816,
+        "energy_weighted": {
+          "pos_scalar": 0.1934,
+          "neg_scalar": 0.4052,
+          "skew_rot": 0.17,
+          "antilinear_sym": 0.2314,
+          "complex_linear_total": 0.7686
+        },
+        "unweighted_spd_frac": 0.1224,
+        "complex_linear_q25_med_q75": [
+          0.4574,
+          0.7591,
+          0.9313
+        ]
+      },
+      {
+        "rope_band_idx": 11,
+        "inv_freq_rad_per_tok": 0.00392419,
+        "energy_weighted": {
+          "pos_scalar": 0.2126,
+          "neg_scalar": 0.4252,
+          "skew_rot": 0.1452,
+          "antilinear_sym": 0.217,
+          "complex_linear_total": 0.783
+        },
+        "unweighted_spd_frac": 0.151,
+        "complex_linear_q25_med_q75": [
+          0.5116,
+          0.7688,
+          0.9093
+        ]
+      },
+      {
+        "rope_band_idx": 12,
+        "inv_freq_rad_per_tok": 0.002371374,
+        "energy_weighted": {
+          "pos_scalar": 0.2414,
+          "neg_scalar": 0.4222,
+          "skew_rot": 0.133,
+          "antilinear_sym": 0.2034,
+          "complex_linear_total": 0.7966
+        },
+        "unweighted_spd_frac": 0.1562,
+        "complex_linear_q25_med_q75": [
+          0.5019,
+          0.7382,
+          0.9148
+        ]
+      },
+      {
+        "rope_band_idx": 13,
+        "inv_freq_rad_per_tok": 0.001433013,
+        "energy_weighted": {
+          "pos_scalar": 0.289,
+          "neg_scalar": 0.4118,
+          "skew_rot": 0.1106,
+          "antilinear_sym": 0.1886,
+          "complex_linear_total": 0.8114
+        },
+        "unweighted_spd_frac": 0.1667,
+        "complex_linear_q25_med_q75": [
+          0.447,
+          0.7181,
+          0.9043
+        ]
+      },
+      {
+        "rope_band_idx": 14,
+        "inv_freq_rad_per_tok": 0.0008659643,
+        "energy_weighted": {
+          "pos_scalar": 0.273,
+          "neg_scalar": 0.4573,
+          "skew_rot": 0.1154,
+          "antilinear_sym": 0.1543,
+          "complex_linear_total": 0.8457
+        },
+        "unweighted_spd_frac": 0.1589,
+        "complex_linear_q25_med_q75": [
+          0.5251,
+          0.7897,
+          0.9333
+        ]
+      },
+      {
+        "rope_band_idx": 15,
+        "inv_freq_rad_per_tok": 0.0005232991,
+        "energy_weighted": {
+          "pos_scalar": 0.5391,
+          "neg_scalar": 0.1519,
+          "skew_rot": 0.1257,
+          "antilinear_sym": 0.1833,
+          "complex_linear_total": 0.8167
+        },
+        "unweighted_spd_frac": 0.5234,
+        "complex_linear_q25_med_q75": [
+          0.6133,
+          0.8212,
+          0.9233
+        ]
+      },
+      {
+        "rope_band_idx": 16,
+        "inv_freq_rad_per_tok": 0.0003162278,
+        "energy_weighted": {
+          "pos_scalar": 0.2937,
+          "neg_scalar": 0.4424,
+          "skew_rot": 0.1434,
+          "antilinear_sym": 0.1205,
+          "complex_linear_total": 0.8795
+        },
+        "unweighted_spd_frac": 0.2161,
+        "complex_linear_q25_med_q75": [
+          0.5798,
+          0.8156,
+          0.9514
+        ]
+      },
+      {
+        "rope_band_idx": 17,
+        "inv_freq_rad_per_tok": 0.0001910953,
+        "energy_weighted": {
+          "pos_scalar": 0.2764,
+          "neg_scalar": 0.4373,
+          "skew_rot": 0.1309,
+          "antilinear_sym": 0.1554,
+          "complex_linear_total": 0.8446
+        },
+        "unweighted_spd_frac": 0.2135,
+        "complex_linear_q25_med_q75": [
+          0.4616,
+          0.7368,
+          0.9043
+        ]
+      },
+      {
+        "rope_band_idx": 18,
+        "inv_freq_rad_per_tok": 0.0001154782,
+        "energy_weighted": {
+          "pos_scalar": 0.3336,
+          "neg_scalar": 0.3955,
+          "skew_rot": 0.1435,
+          "antilinear_sym": 0.1274,
+          "complex_linear_total": 0.8726
+        },
+        "unweighted_spd_frac": 0.2891,
+        "complex_linear_q25_med_q75": [
+          0.567,
+          0.7686,
+          0.9334
+        ]
+      },
+      {
+        "rope_band_idx": 19,
+        "inv_freq_rad_per_tok": 6.978306e-05,
+        "energy_weighted": {
+          "pos_scalar": 0.3978,
+          "neg_scalar": 0.2035,
+          "skew_rot": 0.17,
+          "antilinear_sym": 0.2287,
+          "complex_linear_total": 0.7713
+        },
+        "unweighted_spd_frac": 0.3151,
+        "complex_linear_q25_med_q75": [
+          0.476,
+          0.6923,
+          0.8775
+        ]
+      },
+      {
+        "rope_band_idx": 20,
+        "inv_freq_rad_per_tok": 4.216965e-05,
+        "energy_weighted": {
+          "pos_scalar": 0.3949,
+          "neg_scalar": 0.274,
+          "skew_rot": 0.1628,
+          "antilinear_sym": 0.1683,
+          "complex_linear_total": 0.8317
+        },
+        "unweighted_spd_frac": 0.3151,
+        "complex_linear_q25_med_q75": [
+          0.4996,
+          0.7672,
+          0.9095
+        ]
+      },
+      {
+        "rope_band_idx": 21,
+        "inv_freq_rad_per_tok": 2.548297e-05,
+        "energy_weighted": {
+          "pos_scalar": 0.4472,
+          "neg_scalar": 0.0877,
+          "skew_rot": 0.1914,
+          "antilinear_sym": 0.2738,
+          "complex_linear_total": 0.7262
+        },
+        "unweighted_spd_frac": 0.4479,
+        "complex_linear_q25_med_q75": [
+          0.5106,
+          0.6642,
+          0.8261
+        ]
+      },
+      {
+        "rope_band_idx": 22,
+        "inv_freq_rad_per_tok": 1.539927e-05,
+        "energy_weighted": {
+          "pos_scalar": 0.547,
+          "neg_scalar": 0.1464,
+          "skew_rot": 0.1635,
+          "antilinear_sym": 0.1431,
+          "complex_linear_total": 0.8569
+        },
+        "unweighted_spd_frac": 0.5,
+        "complex_linear_q25_med_q75": [
+          0.6701,
+          0.8454,
+          0.94
+        ]
+      },
+      {
+        "rope_band_idx": 23,
+        "inv_freq_rad_per_tok": 9.30572e-06,
+        "energy_weighted": {
+          "pos_scalar": 0.5373,
+          "neg_scalar": 0.085,
+          "skew_rot": 0.1662,
+          "antilinear_sym": 0.2116,
+          "complex_linear_total": 0.7884
+        },
+        "unweighted_spd_frac": 0.4714,
+        "complex_linear_q25_med_q75": [
+          0.5291,
+          0.7443,
+          0.9259
+        ]
+      },
+      {
+        "rope_band_idx": 24,
+        "inv_freq_rad_per_tok": 5.623413e-06,
+        "energy_weighted": {
+          "pos_scalar": 0.2593,
+          "neg_scalar": 0.0179,
+          "skew_rot": 0.336,
+          "antilinear_sym": 0.3869,
+          "complex_linear_total": 0.6131
+        },
+        "unweighted_spd_frac": 0.4271,
+        "complex_linear_q25_med_q75": [
+          0.5106,
+          0.6114,
+          0.8024
+        ]
+      },
+      {
+        "rope_band_idx": 25,
+        "inv_freq_rad_per_tok": 3.398208e-06,
+        "energy_weighted": {
+          "pos_scalar": 0.3038,
+          "neg_scalar": 0.0277,
+          "skew_rot": 0.2693,
+          "antilinear_sym": 0.3992,
+          "complex_linear_total": 0.6008
+        },
+        "unweighted_spd_frac": 0.3932,
+        "complex_linear_q25_med_q75": [
+          0.4892,
+          0.5903,
+          0.7666
+        ]
+      },
+      {
+        "rope_band_idx": 26,
+        "inv_freq_rad_per_tok": 2.053525e-06,
+        "energy_weighted": {
+          "pos_scalar": 0.554,
+          "neg_scalar": 0.0187,
+          "skew_rot": 0.0997,
+          "antilinear_sym": 0.3276,
+          "complex_linear_total": 0.6724
+        },
+        "unweighted_spd_frac": 0.5,
+        "complex_linear_q25_med_q75": [
+          0.4442,
+          0.633,
+          0.8195
+        ]
+      },
+      {
+        "rope_band_idx": 27,
+        "inv_freq_rad_per_tok": 1.240938e-06,
+        "energy_weighted": {
+          "pos_scalar": 0.6918,
+          "neg_scalar": 0.0874,
+          "skew_rot": 0.046,
+          "antilinear_sym": 0.1747,
+          "complex_linear_total": 0.8253
+        },
+        "unweighted_spd_frac": 0.5755,
+        "complex_linear_q25_med_q75": [
+          0.5172,
+          0.8081,
+          0.9364
+        ]
+      },
+      {
+        "rope_band_idx": 28,
+        "inv_freq_rad_per_tok": 7.498942e-07,
+        "energy_weighted": {
+          "pos_scalar": 0.7115,
+          "neg_scalar": 0.079,
+          "skew_rot": 0.0363,
+          "antilinear_sym": 0.1732,
+          "complex_linear_total": 0.8268
+        },
+        "unweighted_spd_frac": 0.5703,
+        "complex_linear_q25_med_q75": [
+          0.4871,
+          0.8041,
+          0.9262
+        ]
+      },
+      {
+        "rope_band_idx": 29,
+        "inv_freq_rad_per_tok": 4.531584e-07,
+        "energy_weighted": {
+          "pos_scalar": 0.768,
+          "neg_scalar": 0.0909,
+          "skew_rot": 0.0251,
+          "antilinear_sym": 0.1159,
+          "complex_linear_total": 0.8841
+        },
+        "unweighted_spd_frac": 0.5599,
+        "complex_linear_q25_med_q75": [
+          0.529,
+          0.8585,
+          0.9565
+        ]
+      },
+      {
+        "rope_band_idx": 30,
+        "inv_freq_rad_per_tok": 2.73842e-07,
+        "energy_weighted": {
+          "pos_scalar": 0.6947,
+          "neg_scalar": 0.118,
+          "skew_rot": 0.0246,
+          "antilinear_sym": 0.1627,
+          "complex_linear_total": 0.8373
+        },
+        "unweighted_spd_frac": 0.5521,
+        "complex_linear_q25_med_q75": [
+          0.5551,
+          0.8289,
+          0.9461
+        ]
+      },
+      {
+        "rope_band_idx": 31,
+        "inv_freq_rad_per_tok": 1.654817e-07,
+        "energy_weighted": {
+          "pos_scalar": 0.7753,
+          "neg_scalar": 0.0922,
+          "skew_rot": 0.0168,
+          "antilinear_sym": 0.1157,
+          "complex_linear_total": 0.8843
+        },
+        "unweighted_spd_frac": 0.6589,
+        "complex_linear_q25_med_q75": [
+          0.6905,
+          0.8968,
+          0.9727
+        ]
+      }
+    ],
+    "per_query_head_atlas": [
+      {
+        "q_head": 0,
+        "kv_group": 0,
+        "energy_weighted": {
+          "pos_scalar": 0.3401,
+          "neg_scalar": 0.3108,
+          "skew_rot": 0.1186,
+          "antilinear_sym": 0.2305,
+          "complex_linear_total": 0.7695
+        },
+        "complex_linear_median": 0.7078,
+        "skew_rot_median": 0.0799,
+        "spd_frac": 0.2344
+      },
+      {
+        "q_head": 1,
+        "kv_group": 0,
+        "energy_weighted": {
+          "pos_scalar": 0.4204,
+          "neg_scalar": 0.243,
+          "skew_rot": 0.1139,
+          "antilinear_sym": 0.2227,
+          "complex_linear_total": 0.7773
+        },
+        "complex_linear_median": 0.7585,
+        "skew_rot_median": 0.0805,
+        "spd_frac": 0.2246
+      },
+      {
+        "q_head": 2,
+        "kv_group": 0,
+        "energy_weighted": {
+          "pos_scalar": 0.2959,
+          "neg_scalar": 0.2674,
+          "skew_rot": 0.1688,
+          "antilinear_sym": 0.268,
+          "complex_linear_total": 0.732
+        },
+        "complex_linear_median": 0.6922,
+        "skew_rot_median": 0.1038,
+        "spd_frac": 0.2441
+      },
+      {
+        "q_head": 3,
+        "kv_group": 0,
+        "energy_weighted": {
+          "pos_scalar": 0.394,
+          "neg_scalar": 0.269,
+          "skew_rot": 0.103,
+          "antilinear_sym": 0.2341,
+          "complex_linear_total": 0.7659
+        },
+        "complex_linear_median": 0.7817,
+        "skew_rot_median": 0.0619,
+        "spd_frac": 0.207
+      },
+      {
+        "q_head": 4,
+        "kv_group": 0,
+        "energy_weighted": {
+          "pos_scalar": 0.2714,
+          "neg_scalar": 0.2449,
+          "skew_rot": 0.1675,
+          "antilinear_sym": 0.3162,
+          "complex_linear_total": 0.6838
+        },
+        "complex_linear_median": 0.7149,
+        "skew_rot_median": 0.0918,
+        "spd_frac": 0.2012
+      },
+      {
+        "q_head": 5,
+        "kv_group": 0,
+        "energy_weighted": {
+          "pos_scalar": 0.6691,
+          "neg_scalar": 0.0548,
+          "skew_rot": 0.0928,
+          "antilinear_sym": 0.1834,
+          "complex_linear_total": 0.8166
+        },
+        "complex_linear_median": 0.7688,
+        "skew_rot_median": 0.0497,
+        "spd_frac": 0.4297
+      },
+      {
+        "q_head": 6,
+        "kv_group": 1,
+        "energy_weighted": {
+          "pos_scalar": 0.4797,
+          "neg_scalar": 0.2735,
+          "skew_rot": 0.09,
+          "antilinear_sym": 0.1568,
+          "complex_linear_total": 0.8432
+        },
+        "complex_linear_median": 0.6344,
+        "skew_rot_median": 0.0583,
+        "spd_frac": 0.2812
+      },
+      {
+        "q_head": 7,
+        "kv_group": 1,
+        "energy_weighted": {
+          "pos_scalar": 0.4792,
+          "neg_scalar": 0.1531,
+          "skew_rot": 0.1282,
+          "antilinear_sym": 0.2395,
+          "complex_linear_total": 0.7605
+        },
+        "complex_linear_median": 0.7291,
+        "skew_rot_median": 0.0742,
+        "spd_frac": 0.2402
+      },
+      {
+        "q_head": 8,
+        "kv_group": 1,
+        "energy_weighted": {
+          "pos_scalar": 0.4016,
+          "neg_scalar": 0.1347,
+          "skew_rot": 0.1412,
+          "antilinear_sym": 0.3225,
+          "complex_linear_total": 0.6775
+        },
+        "complex_linear_median": 0.6157,
+        "skew_rot_median": 0.0738,
+        "spd_frac": 0.2324
+      },
+      {
+        "q_head": 9,
+        "kv_group": 1,
+        "energy_weighted": {
+          "pos_scalar": 0.6296,
+          "neg_scalar": 0.0813,
+          "skew_rot": 0.1169,
+          "antilinear_sym": 0.1722,
+          "complex_linear_total": 0.8278
+        },
+        "complex_linear_median": 0.7578,
+        "skew_rot_median": 0.0582,
+        "spd_frac": 0.3379
+      },
+      {
+        "q_head": 10,
+        "kv_group": 1,
+        "energy_weighted": {
+          "pos_scalar": 0.4547,
+          "neg_scalar": 0.1766,
+          "skew_rot": 0.1395,
+          "antilinear_sym": 0.2292,
+          "complex_linear_total": 0.7708
+        },
+        "complex_linear_median": 0.684,
+        "skew_rot_median": 0.0908,
+        "spd_frac": 0.2246
+      },
+      {
+        "q_head": 11,
+        "kv_group": 1,
+        "energy_weighted": {
+          "pos_scalar": 0.3743,
+          "neg_scalar": 0.1613,
+          "skew_rot": 0.1794,
+          "antilinear_sym": 0.285,
+          "complex_linear_total": 0.715
+        },
+        "complex_linear_median": 0.7386,
+        "skew_rot_median": 0.0785,
+        "spd_frac": 0.2812
+      },
+      {
+        "q_head": 12,
+        "kv_group": 2,
+        "energy_weighted": {
+          "pos_scalar": 0.4281,
+          "neg_scalar": 0.1421,
+          "skew_rot": 0.1578,
+          "antilinear_sym": 0.272,
+          "complex_linear_total": 0.728
+        },
+        "complex_linear_median": 0.6593,
+        "skew_rot_median": 0.0787,
+        "spd_frac": 0.2324
+      },
+      {
+        "q_head": 13,
+        "kv_group": 2,
+        "energy_weighted": {
+          "pos_scalar": 0.3818,
+          "neg_scalar": 0.2265,
+          "skew_rot": 0.1218,
+          "antilinear_sym": 0.2699,
+          "complex_linear_total": 0.7301
+        },
+        "complex_linear_median": 0.6653,
+        "skew_rot_median": 0.0791,
+        "spd_frac": 0.2422
+      },
+      {
+        "q_head": 14,
+        "kv_group": 2,
+        "energy_weighted": {
+          "pos_scalar": 0.5496,
+          "neg_scalar": 0.15,
+          "skew_rot": 0.08,
+          "antilinear_sym": 0.2204,
+          "complex_linear_total": 0.7796
+        },
+        "complex_linear_median": 0.7423,
+        "skew_rot_median": 0.0631,
+        "spd_frac": 0.3652
+      },
+      {
+        "q_head": 15,
+        "kv_group": 2,
+        "energy_weighted": {
+          "pos_scalar": 0.4345,
+          "neg_scalar": 0.162,
+          "skew_rot": 0.125,
+          "antilinear_sym": 0.2785,
+          "complex_linear_total": 0.7215
+        },
+        "complex_linear_median": 0.7122,
+        "skew_rot_median": 0.0721,
+        "spd_frac": 0.3066
+      },
+      {
+        "q_head": 16,
+        "kv_group": 2,
+        "energy_weighted": {
+          "pos_scalar": 0.5202,
+          "neg_scalar": 0.1005,
+          "skew_rot": 0.1481,
+          "antilinear_sym": 0.2312,
+          "complex_linear_total": 0.7688
+        },
+        "complex_linear_median": 0.7,
+        "skew_rot_median": 0.1008,
+        "spd_frac": 0.3203
+      },
+      {
+        "q_head": 17,
+        "kv_group": 2,
+        "energy_weighted": {
+          "pos_scalar": 0.4751,
+          "neg_scalar": 0.1779,
+          "skew_rot": 0.0928,
+          "antilinear_sym": 0.2542,
+          "complex_linear_total": 0.7458
+        },
+        "complex_linear_median": 0.6509,
+        "skew_rot_median": 0.067,
+        "spd_frac": 0.2559
+      },
+      {
+        "q_head": 18,
+        "kv_group": 3,
+        "energy_weighted": {
+          "pos_scalar": 0.3943,
+          "neg_scalar": 0.2269,
+          "skew_rot": 0.1296,
+          "antilinear_sym": 0.2492,
+          "complex_linear_total": 0.7508
+        },
+        "complex_linear_median": 0.7045,
+        "skew_rot_median": 0.0754,
+        "spd_frac": 0.2852
+      },
+      {
+        "q_head": 19,
+        "kv_group": 3,
+        "energy_weighted": {
+          "pos_scalar": 0.4677,
+          "neg_scalar": 0.0898,
+          "skew_rot": 0.1511,
+          "antilinear_sym": 0.2914,
+          "complex_linear_total": 0.7086
+        },
+        "complex_linear_median": 0.6965,
+        "skew_rot_median": 0.0945,
+        "spd_frac": 0.3105
+      },
+      {
+        "q_head": 20,
+        "kv_group": 3,
+        "energy_weighted": {
+          "pos_scalar": 0.4938,
+          "neg_scalar": 0.0495,
+          "skew_rot": 0.1448,
+          "antilinear_sym": 0.3119,
+          "complex_linear_total": 0.6881
+        },
+        "complex_linear_median": 0.7109,
+        "skew_rot_median": 0.0752,
+        "spd_frac": 0.3379
+      },
+      {
+        "q_head": 21,
+        "kv_group": 3,
+        "energy_weighted": {
+          "pos_scalar": 0.6016,
+          "neg_scalar": 0.0389,
+          "skew_rot": 0.1028,
+          "antilinear_sym": 0.2567,
+          "complex_linear_total": 0.7433
+        },
+        "complex_linear_median": 0.7069,
+        "skew_rot_median": 0.1046,
+        "spd_frac": 0.3848
+      },
+      {
+        "q_head": 22,
+        "kv_group": 3,
+        "energy_weighted": {
+          "pos_scalar": 0.6109,
+          "neg_scalar": 0.0784,
+          "skew_rot": 0.1184,
+          "antilinear_sym": 0.1923,
+          "complex_linear_total": 0.8077
+        },
+        "complex_linear_median": 0.6945,
+        "skew_rot_median": 0.1042,
+        "spd_frac": 0.3008
+      },
+      {
+        "q_head": 23,
+        "kv_group": 3,
+        "energy_weighted": {
+          "pos_scalar": 0.5068,
+          "neg_scalar": 0.0598,
+          "skew_rot": 0.1046,
+          "antilinear_sym": 0.3288,
+          "complex_linear_total": 0.6712
+        },
+        "complex_linear_median": 0.6284,
+        "skew_rot_median": 0.1001,
+        "spd_frac": 0.2363
+      }
+    ],
+    "per_kv_group_atlas": [
+      {
+        "kv_group": 0,
+        "energy_weighted": {
+          "pos_scalar": 0.4417,
+          "neg_scalar": 0.2038,
+          "skew_rot": 0.1214,
+          "antilinear_sym": 0.2331,
+          "complex_linear_total": 0.7669
+        },
+        "spd_frac": 0.2568
+      },
+      {
+        "kv_group": 1,
+        "energy_weighted": {
+          "pos_scalar": 0.4843,
+          "neg_scalar": 0.1639,
+          "skew_rot": 0.1284,
+          "antilinear_sym": 0.2234,
+          "complex_linear_total": 0.7766
+        },
+        "spd_frac": 0.2663
+      },
+      {
+        "kv_group": 2,
+        "energy_weighted": {
+          "pos_scalar": 0.4784,
+          "neg_scalar": 0.152,
+          "skew_rot": 0.1201,
+          "antilinear_sym": 0.2494,
+          "complex_linear_total": 0.7506
+        },
+        "spd_frac": 0.2871
+      },
+      {
+        "kv_group": 3,
+        "energy_weighted": {
+          "pos_scalar": 0.5162,
+          "neg_scalar": 0.088,
+          "skew_rot": 0.1237,
+          "antilinear_sym": 0.272,
+          "complex_linear_total": 0.728
+        },
+        "spd_frac": 0.3092
+      }
+    ],
+    "vendor_bf16_exact_reference": {
+      "layer_23_vendor_bf16_qk_rope": {
+        "energy_weighted_shares": {
+          "pos_scalar": 0.6806,
+          "neg_scalar": 0.1244,
+          "skew_rot": 0.0601,
+          "antilinear_sym": 0.1349,
+          "complex_linear_total": 0.8651
+        },
+        "unweighted_shares": {
+          "pos_scalar": 0.2897,
+          "neg_scalar": 0.2733,
+          "skew_rot": 0.1494,
+          "antilinear_sym": 0.2876,
+          "complex_linear_total": 0.7124,
+          "symmetric_part_pos_def_frac": 0.3216
+        },
+        "complex_linear_distribution": {
+          "mean": 0.7124,
+          "std": 0.2517,
+          "min": 0.0058,
+          "q25": 0.5293,
+          "median": 0.7874,
+          "q75": 0.9328,
+          "max": 0.9999,
+          "iqr": 0.4035
+        },
+        "skew_rot_distribution": {
+          "mean": 0.1494,
+          "std": 0.1975,
+          "min": 0.0,
+          "q25": 0.0067,
+          "median": 0.0546,
+          "q75": 0.2135,
+          "max": 0.9675,
+          "iqr": 0.2068
+        },
+        "pos_scalar_distribution": {
+          "mean": 0.2897,
+          "std": 0.378,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.6398,
+          "max": 0.9999,
+          "iqr": 0.6398
+        }
+      },
+      "layer_23_vendor_bf16_qk_unrot": {
+        "energy_weighted_shares": {
+          "pos_scalar": 0.8988,
+          "neg_scalar": 0.0648,
+          "skew_rot": 0.0015,
+          "antilinear_sym": 0.035,
+          "complex_linear_total": 0.965
+        },
+        "unweighted_shares": {
+          "pos_scalar": 0.8663,
+          "neg_scalar": 0.0593,
+          "skew_rot": 0.0062,
+          "antilinear_sym": 0.0682,
+          "complex_linear_total": 0.9318,
+          "symmetric_part_pos_def_frac": 0.9045
+        },
+        "complex_linear_distribution": {
+          "mean": 0.9318,
+          "std": 0.1438,
+          "min": 0.0053,
+          "q25": 0.9454,
+          "median": 0.9851,
+          "q75": 0.9956,
+          "max": 1.0,
+          "iqr": 0.0502
+        },
+        "skew_rot_distribution": {
+          "mean": 0.0062,
+          "std": 0.0206,
+          "min": 0.0,
+          "q25": 0.0002,
+          "median": 0.0009,
+          "q75": 0.0036,
+          "max": 0.2785,
+          "iqr": 0.0034
+        },
+        "pos_scalar_distribution": {
+          "mean": 0.8663,
+          "std": 0.2774,
+          "min": 0.0,
+          "q25": 0.9222,
+          "median": 0.9796,
+          "q75": 0.9939,
+          "max": 0.9999,
+          "iqr": 0.0717
+        }
+      },
+      "layer_23_vendor_bf16_ov_low64": {
+        "energy_weighted_shares": {
+          "pos_scalar": 0.4019,
+          "neg_scalar": 0.5442,
+          "skew_rot": 0.001,
+          "antilinear_sym": 0.0529,
+          "complex_linear_total": 0.9471
+        },
+        "unweighted_shares": {
+          "pos_scalar": 0.5716,
+          "neg_scalar": 0.2993,
+          "skew_rot": 0.0039,
+          "antilinear_sym": 0.1252,
+          "complex_linear_total": 0.8748,
+          "symmetric_part_pos_def_frac": 0.6003
+        },
+        "complex_linear_distribution": {
+          "mean": 0.8748,
+          "std": 0.2113,
+          "min": 0.0062,
+          "q25": 0.8576,
+          "median": 0.9773,
+          "q75": 0.9961,
+          "max": 1.0,
+          "iqr": 0.1385
+        },
+        "skew_rot_distribution": {
+          "mean": 0.0039,
+          "std": 0.0118,
+          "min": 0.0,
+          "q25": 0.0001,
+          "median": 0.0005,
+          "q75": 0.0028,
+          "max": 0.2009,
+          "iqr": 0.0027
+        },
+        "pos_scalar_distribution": {
+          "mean": 0.5716,
+          "std": 0.4455,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.8301,
+          "q75": 0.9834,
+          "max": 0.9999,
+          "iqr": 0.9834
+        }
+      },
+      "layer_23_arm_c_vs_vendor_bf16_qk_rope_max_share_diff": 0.0001,
+      "mtp_layer_0_vendor_bf16_qk_rope": {
+        "energy_weighted_shares": {
+          "pos_scalar": 0.7517,
+          "neg_scalar": 0.0114,
+          "skew_rot": 0.0797,
+          "antilinear_sym": 0.1572,
+          "complex_linear_total": 0.8428
+        },
+        "unweighted_shares": {
+          "pos_scalar": 0.5272,
+          "neg_scalar": 0.0876,
+          "skew_rot": 0.1301,
+          "antilinear_sym": 0.2551,
+          "complex_linear_total": 0.7449,
+          "symmetric_part_pos_def_frac": 0.6458
+        },
+        "complex_linear_distribution": {
+          "mean": 0.7449,
+          "std": 0.2436,
+          "min": 0.0005,
+          "q25": 0.6147,
+          "median": 0.831,
+          "q75": 0.9397,
+          "max": 0.9999,
+          "iqr": 0.325
+        },
+        "skew_rot_distribution": {
+          "mean": 0.1301,
+          "std": 0.1767,
+          "min": 0.0,
+          "q25": 0.0121,
+          "median": 0.0517,
+          "q75": 0.1744,
+          "max": 0.9524,
+          "iqr": 0.1623
+        },
+        "pos_scalar_distribution": {
+          "mean": 0.5272,
+          "std": 0.3801,
+          "min": 0.0,
+          "q25": 0.0227,
+          "median": 0.6547,
+          "q75": 0.8841,
+          "max": 0.9994,
+          "iqr": 0.8614
+        }
+      },
+      "mtp_layer_0_vendor_bf16_qk_unrot": {
+        "energy_weighted_shares": {
+          "pos_scalar": 0.9178,
+          "neg_scalar": 0.0003,
+          "skew_rot": 0.0046,
+          "antilinear_sym": 0.0772,
+          "complex_linear_total": 0.9228
+        },
+        "unweighted_shares": {
+          "pos_scalar": 0.8442,
+          "neg_scalar": 0.0047,
+          "skew_rot": 0.0179,
+          "antilinear_sym": 0.1331,
+          "complex_linear_total": 0.8669,
+          "symmetric_part_pos_def_frac": 0.9154
+        },
+        "complex_linear_distribution": {
+          "mean": 0.8669,
+          "std": 0.1963,
+          "min": 0.0039,
+          "q25": 0.8348,
+          "median": 0.9556,
+          "q75": 0.9899,
+          "max": 1.0,
+          "iqr": 0.1551
+        },
+        "skew_rot_distribution": {
+          "mean": 0.0179,
+          "std": 0.0587,
+          "min": 0.0,
+          "q25": 0.0005,
+          "median": 0.003,
+          "q75": 0.0115,
+          "max": 0.8513,
+          "iqr": 0.011
+        },
+        "pos_scalar_distribution": {
+          "mean": 0.8442,
+          "std": 0.228,
+          "min": 0.0,
+          "q25": 0.8117,
+          "median": 0.9458,
+          "q75": 0.9856,
+          "max": 0.9999,
+          "iqr": 0.1739
+        }
+      },
+      "mtp_layer_0_vendor_bf16_ov_low64": {
+        "energy_weighted_shares": {
+          "pos_scalar": 0.6387,
+          "neg_scalar": 0.2567,
+          "skew_rot": 0.0007,
+          "antilinear_sym": 0.1039,
+          "complex_linear_total": 0.8961
+        },
+        "unweighted_shares": {
+          "pos_scalar": 0.3974,
+          "neg_scalar": 0.319,
+          "skew_rot": 0.0269,
+          "antilinear_sym": 0.2567,
+          "complex_linear_total": 0.7433,
+          "symmetric_part_pos_def_frac": 0.4414
+        },
+        "complex_linear_distribution": {
+          "mean": 0.7433,
+          "std": 0.2684,
+          "min": 0.0006,
+          "q25": 0.5827,
+          "median": 0.8295,
+          "q75": 0.9762,
+          "max": 1.0,
+          "iqr": 0.3935
+        },
+        "skew_rot_distribution": {
+          "mean": 0.0269,
+          "std": 0.0829,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0005,
+          "q75": 0.0074,
+          "max": 0.7943,
+          "iqr": 0.0074
+        },
+        "pos_scalar_distribution": {
+          "mean": 0.3974,
+          "std": 0.424,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.1498,
+          "q75": 0.9005,
+          "max": 1.0,
+          "iqr": 0.9005
+        }
+      }
+    },
+    "layer_23_six_controls": {
+      "C1_unit_rownorm_no_gains_qk_rope": {
+        "pos_scalar": 0.5647,
+        "neg_scalar": 0.1819,
+        "skew_rot": 0.0744,
+        "antilinear_sym": 0.179,
+        "complex_linear_total": 0.821
+      },
+      "C2_gain_ablated_gq_gk_eq_1_qk_rope": {
+        "pos_scalar": 0.6313,
+        "neg_scalar": 0.1457,
+        "skew_rot": 0.0556,
+        "antilinear_sym": 0.1674,
+        "complex_linear_total": 0.8326
+      },
+      "C3_mismatched_gqa_kv_group_qk_rope": {
+        "pos_scalar": 0.1329,
+        "neg_scalar": 0.1592,
+        "skew_rot": 0.2547,
+        "antilinear_sym": 0.4532,
+        "complex_linear_total": 0.5468
+      },
+      "C4_random_rope64_coord_pairing_qk_rope": {
+        "pos_scalar": 0.518,
+        "neg_scalar": 0.0979,
+        "skew_rot": 0.0213,
+        "antilinear_sym": 0.3628,
+        "complex_linear_total": 0.6372
+      },
+      "C5_independent_left_O64_null_qk_rope": {
+        "pos_scalar": 0.1256,
+        "neg_scalar": 0.1309,
+        "skew_rot": 0.2234,
+        "antilinear_sym": 0.5201,
+        "complex_linear_total": 0.4799
+      },
+      "C6_common_right_O5120_crossgram_max_abs_diff": 5.329070518200751e-15
+    }
+  }
+}
