@@ -1,0 +1,145 @@
+{
+  "experiment": "PHASE_H_FOUNDATIONS_LO_AND_LEAN_DOUBLE_PENDULUM_COMPLEX_SYMMETRY_0",
+  "baseline_main_sha": "86a45e2ccfd76f17400ce6729d9995c82c864192",
+  "execution_head_sha": "86a45e2ccfd76f17400ce6729d9995c82c864192",
+  "script_relpath": "scripts/study_phase_h_foundations_and_lean_double_pendulum.py",
+  "script_sha256": "95a9070e80205bc405bdbac703a6695c96211c2492b68345edfd018f5b6095d6",
+  "module_sha256s": {
+    "llmopt/weightspace/lean_double_pendulum_symmetry.py": "b1dc20a14745bf20d36e96c790a528fc28d9d3d7ce130d7a5d0bc4169724c2ed",
+    "llmopt/weightspace/lean_transcendental_symplectic.py": "bc9607f45092ec7c2374c4016d1c4c3257e2e4d0acab974d2b3e6cc79dcbf17f",
+    "llmopt/weightspace/lean_hamiltonian_cert.py": "7e5f6de03bc16e47850e437b8e3bcabc9a63b51b7019c0fccefa6305d9aed0f6",
+    "llmopt/weightspace/lean_taylor_cert.py": "0fa6cea9651d1d5fe2bace156a59cfc74a3aaf7e72c20d29f4e9b0d5953c2e55"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 14.068,
+  "foundations_lo_cross_checks": {
+    "foundations_L_to_O_present_in_ledger": true,
+    "arcosh_sqrt2_value_15dp": 0.881373587019543,
+    "arcosh_vs_log_sqrt2_plus_1_abs_diff": 1.0542197943230523e-81,
+    "max_complex_mass_pole_residual_dps80": 7.3846663621331935e-81,
+    "max_relative_energy_reduction_residual_dps80": 3.3735033418337674e-80,
+    "max_general_angle_separatrix_ray_residual_dps80": 1.0795210693868056e-78
+  },
+  "lean_verification_suites": {
+    "lean_double_pendulum_complex_symmetry_0": {
+      "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "ast_compiled_from_guarded_div_transcendental_math_ir": true,
+      "scope_qualification": "AST-compiled guarded-quotient double-pendulum H0 Fr\u00e9chet partial derivatives and explicit real/complex algebraic & analytic identities (DP_CERT_1..DP_CERT_10), not a reflective Lean verifier for arbitrary programs.",
+      "num_certificate_specs": 10,
+      "num_theorems_checked": 10,
+      "lean_verified": true,
+      "compile_wall_s": 3.0132,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "'lean_dp_cert1_mass_det_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_dp_cert2_h0_frechet_and_zero_gravity_J_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_dp_cert3_high_momentum_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_dp_cert4_relative_energy_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_dp_cert5_separatrix_vs_stationary_arm_rays' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_dp_cert6_spatial_parity_vs_time_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_dp_cert7_parity_projectors_and_koopman_commutation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_dp_cert8_complex_mass_singularity_locus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_dp_cert9_holomorphic_conjugation_equivariance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_dp_cert10_complex_step_third_order_exact_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "certificates": [
+        {
+          "cert_id": "DP_CERT_1_Mass_Matrix_Determinant_Bounds_And_Nonvanishing_Guard",
+          "category": "mass_matrix_regularity_guard",
+          "theorem_name": "lean_dp_cert1_mass_det_bounds",
+          "source_expression": "1 <= 2 - cos(q1 - q2)^2 <= 2 and 2*(2 - cos(q1 - q2)^2) != 0",
+          "claim_summary": "Proves universal real non-singularity of the double-pendulum mass matrix determinant D(Delta) in [1, 2]",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "DP_CERT_2_AST_Quotient_Frechet_And_ZeroGravity_AngularMomentum_Conservation",
+          "category": "zero_gravity_liouville_integral",
+          "theorem_name": "lean_dp_cert2_h0_frechet_and_zero_gravity_J_conservation",
+          "source_expression": "HasRealDerivAt H0 wrt (q1, q2) via guarded OP_DIV and {H0, p1 + p2} = 0",
+          "claim_summary": "Compiles double-pendulum H0 AST via guarded quotient rule and proves exact Fr\u00e9chet partials and {H0, J} = 0",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "DP_CERT_3_High_Momentum_Rescaling_Identity",
+          "category": "asymptotic_momentum_scaling",
+          "theorem_name": "lean_dp_cert3_high_momentum_scaling",
+          "source_expression": "H(q, R*P) / R^2 = H0(q, P) + V(q) / R^2 for R != 0",
+          "claim_summary": "Proves exact high-momentum Hamiltonian scaling H_R(q, P) = H0(q, P) + V(q)/R^2",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "DP_CERT_4_Relative_Coordinate_Energy_Reduction",
+          "category": "relative_coordinate_quadrature_reduction",
+          "theorem_name": "lean_dp_cert4_relative_energy_reduction",
+          "source_expression": "I(Delta)=3+2*cos(Delta) >= 1 and (D/(2*I))*Delta_dot^2 + J^2/(2*I) = H0",
+          "claim_summary": "Proves exact 1D relative-angle energy reduction E = (D/(2I)) Delta_dot^2 + J^2/(2I) for all (q, p)",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "DP_CERT_5_Separatrix_Directions_Distinct_From_Stationary_Arm_Lines",
+          "category": "separatrix_vs_kinematic_geometry",
+          "theorem_name": "lean_dp_cert5_separatrix_vs_stationary_arm_rays",
+          "source_expression": "At Delta=0: H0 = J^2/2 <-> (p2=0 or p2=4*p1), disjoint from p1=p2 and 2*p2=p1 off origin",
+          "claim_summary": "Proves exact gravity-free separatrix rays p2=0 and p2=4*p1 and strict disjointness from zero-velocity lines",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "DP_CERT_6_Spatial_Parity_Equivariance_Vs_Time_Reversal",
+          "category": "symplectic_equivariance_vs_time_reversal",
+          "theorem_name": "lean_dp_cert6_spatial_parity_vs_time_reversal",
+          "source_expression": "H(-q,-p)=H(q,p) with F(-q,-p)=-F(q,p) vs H(q,-p)=H(q,p) with F(q,-p)=(-dq,-dp_rev)",
+          "claim_summary": "Separates forward-time symplectic spatial parity equivariance from anti-symplectic time-reversal",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "DP_CERT_7_Parity_Projectors_Koopman_Commutation_And_Orthogonality",
+          "category": "symmetry_koopman_sectors",
+          "theorem_name": "lean_dp_cert7_parity_projectors_and_koopman_commutation",
+          "source_expression": "P_+ + P_- = I, P_+^2 = P_+, P_-^2 = P_-, P_+ P_- = 0, [K_Phi, P_+-] = 0, <P_+ f, P_- g>_sym = 0",
+          "claim_summary": "Proves parity projector algebra, Koopman sector commutation under odd-equivariant flow, and even/odd orthogonality",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "DP_CERT_8_Complex_Mass_Matrix_Singularity_Locus",
+          "category": "complex_singularity_locus",
+          "theorem_name": "lean_dp_cert8_complex_mass_singularity_locus",
+          "source_expression": "For all k in Z, z = k*pi +/- i*log(sqrt(2)+1) satisfies 2 - Complex.cos(z)^2 = 0",
+          "claim_summary": "Proves exact complex mass-matrix singularity locations Delta = k*pi +/- i*arcosh(sqrt(2)) over C",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "DP_CERT_9_Holomorphic_VectorField_Conjugation_Equivariance",
+          "category": "complex_conjugation_equivariance",
+          "theorem_name": "lean_dp_cert9_holomorphic_conjugation_equivariance",
+          "source_expression": "F_C(conj(z)) = conj(F_C(z)) over C^4 for real g",
+          "claim_summary": "Proves Schwarz reflection / complex conjugation equivariance of the holomorphic double-pendulum vector field",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "DP_CERT_10_Complex_Step_Cancellation_Free_Second_Order_Accuracy",
+          "category": "complex_step_variational_identity",
+          "theorem_name": "lean_dp_cert10_complex_step_third_order_exact_remainder",
+          "source_expression": "Im(f(x + i*h*v)) / h - f'(x)*v = -a3 * v^3 * h^2 (zero O(h) error)",
+          "claim_summary": "Proves exact cancellation-free O(h^2) complex-step derivative expansion on real-analytic cubic models",
+          "expected_status": "CERTIFIED_PROVED"
+        }
+      ]
+    },
+    "phase_g_transcendental_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 3.5204,
+      "only_standard_lean_axioms": true
+    },
+    "phase_f_polynomial_hamiltonian_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 2.8413,
+      "only_standard_lean_axioms": true
+    },
+    "phase_e_taylor_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 9,
+      "compile_wall_s": 4.687,
+      "only_standard_lean_axioms": true
+    },
+    "total_lean_theorems_verified_across_suites": 35
+  }
+}

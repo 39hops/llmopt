@@ -7501,6 +7501,34 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_10h/complex_phasespace0_lyapunov0_poles0_and_lie0.json": {
+   "bytes": 19862,
+   "exists": true,
+   "sha256": "967a1da57fdabc9babcab1b54fba7ba1ba0453820a8585793f37c4c8307fc8c9",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10h/fractal_return0_regime_router0_and_schwarzschild0.json": {
+   "bytes": 16923,
+   "exists": true,
+   "sha256": "d5eb8306cf05ef8b0123ba0ed62a5a238f6021a0832e9b67c120e3ca3f3003b7",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10h/pendulum_momentum0_lissajous0_and_symmetry_koopman0.json": {
+   "bytes": 82112,
+   "exists": true,
+   "sha256": "dcd74262d73142629858e9d107bebc79a876d78fb6d416aa4e24aa625022ae5b",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10h/phase_h_foundations_lo_and_lean_double_pendulum0.json": {
+   "bytes": 9224,
+   "exists": true,
+   "sha256": "b2885ec0bfce088583eec54464c9d15683694499224b2d4c23c45eef1882cb41",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

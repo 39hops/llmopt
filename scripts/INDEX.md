@@ -1110,6 +1110,13 @@ Generate all 8 Phase G publication figures strictly from committed JSON receipts
 - `plot_g08(r_sm: dict[str, Any], out_dir: Path) -> Path`
 - `main() -> None`
 
+### scripts/gen_phase_h_plots.py
+Receipt-driven figure generator for Phase H (`2026-12-10h`): Reads ONLY the 4 committed JSON receipts in `logs/research_2026_12_10h/*.json` (`0` hardcoded or re-simulated numbers) and renders 8 publication PNG figures into the requested output directory.
+
+- `_load(name: str) -> dict`
+- `generate_all_plots(out_dir: Path) -> list[Path]`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1563,6 +1570,14 @@ Study C (2026-12-06): Complex Geometry, Operator Commutants & Historical Audit (
 - `run_part3_dimension_precision_information_and_frontiers() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_complex_phasespace_lyapunov_poles_and_lie.py
+Phase H `§§7–10 COMPLEX-PHASESPACE-0-LYAPUNOV-0-POLES-0-AND-LIE-0`: 1. `COMPLEXIFIED-HAMILTONIAN-PHASESPACE-0` (§7): Evaluates holomorphic `complex128` + `mpmath`    double-pendulum and analytic single-pendulum slices across 5 initial-condition families    and 6 explicit outcome categories (`THRESHOLD_CROSSING`, `BOUNDED_TO_CUTOFF`,    `UNRESOLVED_RIGHT_CENSORED`, `NEAR_SINGULAR_MASS_MATRIX`, `INTEGRATION_TOL_FAILURE`,    `ESTABLISHED_FINITE_TIME_DIVERGENCE`), verifying Schwarz reflection `Phi_t(conj(z)) = conj(Phi_t(z))`,    complex energy conservation coexisting with unbounded escape, global boundedness of `q = i*y`,    and certified finite-time elliptic blowup of `q = pi + i*y`. 2. `COMPLEX-LYAPUNOV-BRIDGE-0` (§8): Cancellation-free `O(h^2)` complex-step tangent derivatives    vs finite-difference V-curve floor + 5-regime imaginary escape-time scaling `T_leave(h)` vs FTLE. 3. `COMPLEX-POLE-REPRESENTATION-0` (§9): Complex mass-matrix singularities `k*pi +/- i*arcosh(sqrt(2))`,    5-class singularity taxonomy, Bernstein-ellipse Chebyshev decay, and 6-representation comparison    with Froissart spurious-doublet filtering. 4. `LIE-SERIES-OPERATOR-REPRESENTATION-0` (§10): `L_F g = {g, H}`, exact 4D linear harmonic-oscillator    closure, automatic Taylor-Lie jet recursion, Padé resummation, and multi-query amortization.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `run_complexified_phasespace_study() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_complex_representation_qwen_and_marc.py
 Phase C Study 4: `COMPLEX-REPRESENTATION-0`, Decoding Gate (§10), Multi-Frequency RoPE Commutant (§2J), and Four-Contract Symbolic Archive Accounting (§2K, §14).
 
@@ -1664,6 +1679,13 @@ Formal equivalence verification (SAT/SMT/Lean 4 kernel) and weight-space gauge c
 - `_weights_to_symbolic_jsonl_line(net_id: int, weights: list[torch.Tensor], quant_q: int=256) -> str` — Serialize quantized rationalized `1 -> H -> H -> 1` MLP into a symbolic JSONL record
 - `run_symmetry_and_marc_information_experiment() -> dict` — Test byte-exact vs functional canonicalization on 64 `1->16->16->1` MLPs across:
 - `main() -> int`
+
+### scripts/study_fractal_return_map_regime_router_and_geodesic.py
+Phase H `§§11–13 FRACTAL-RETURN-0-REGIME-ROUTER-0-AND-SCHWARZSCHILD-0`: 1. `FRACTAL-RETURN-MAP-0` (§11): Holomorphic Mandelbrot & Julia positive controls (Misiurewicz    `c = i` Tan Lei asymptotic similarity + period-3 baby-Mandelbrot polynomial-like witness)    contrasted against genuine constant-energy symplectic Poincaré return maps `Sigma_E`    (`|det(DP) - 1|` verified), measuring Grebogi–McDonald–Ott–Yorke uncertainty exponents    `f(eps) ~ eps^alpha` across 3 energy surfaces (`E = -2.55, 0.50, 200.0`) and testing    sensitivity to step tolerance `dt` and cutoff horizon `T`. 2. `HAMILTONIAN-REGIME-ROUTER-0` (§12): 18-workload, 6-policy adaptive Hamiltonian execution    benchmark with hard per-plan invocation counters (`unused_plan_invocations == 0` in selective    arms), joint `(regime, precision, horizon)` planning, and verified abstention (`WABS`) vs    distributional ergodic contracts past the `float64` chaotic bit-loss horizon. 3. `SCHWARZSCHILD-SEPARATRIX-CONFLUENCE-0` (§13): Universal 1D quadratic effective-potential    saddle logarithmic residence/winding divergence `T_res(delta) ~ (1/gamma_u) * ln(1/|delta|)`    connecting the gravity-free double-pendulum separatrix `E = J^2/2` to Schwarzschild null    geodesics at the photon sphere `r_ph = 3 M, b_c = 3*sqrt(3)*M`.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `main() -> None`
 
 ### scripts/study_functional_circuit_complexity.py
 Primary Research Direction: `FUNCTIONAL-CIRCUIT-COMPLEXITY` (`FCC-1..3`, §3), Shared Mathematical Representations & J-Space Conceptual Analogy (§7), and Resource-Bounded `MARC v2` / `MARB v2.4` Minimum Description Length (§13).
@@ -1802,6 +1824,14 @@ Bounded study of hash-addressed numerical storage, reversible delta/plane compre
 - `run_6_weight_circuit_jet4_followup() -> dict` — WEIGHT-CIRCUIT-2: Evaluate exact 4th-order Maclaurin jet contraction c4 = f^(4)(0)/24
 - `main() -> int`
 
+### scripts/study_pendulum_momentum_lissajous_and_symmetry.py
+Phase H `§§3–6 PENDULUM-MOMENTUM-0-LISSAJOUS-0-AND-SYMMETRY-KOOPMAN-0`: 1. `PENDULUM-ASYMPTOTIC-MOMENTUM-0` (§3): Planar double-pendulum mass matrix, momentum vs    angular-velocity distinction, `mpmath dps=70` Hamilton/Jacobian verification, high-momentum    `O(R^{-2})` finite-rescaled-time convergence vs fixed-physical-time separatrix breakdown,    zero-gravity `J = p1 + p2` conservation & singularity-regularized elliptic quadrature vs ODE,    momentum-plane maps across `R in {4, 8, 16, 32}` and 3 angle slices (`(0,0)`, `(pi/2,0)`,    `(0.6,-0.3)`), separatrix vs stationary-arm ray attribution, and separate angular `Delta_phi(R)`    (`~ R^{-2}`) vs transverse physical `w_perp(R)` (`~ R^{-1}`) ridge-width scaling. 2. `LISSAJOUS-REPRESENTATION-EQUIVALENCE-0` (§4): 8-family trajectory representation benchmark    across 6 periodic/quasiperiodic/normal-mode/damped/nonlinear/chaotic fixtures + 2D    Lissajous–Chebyshev node sampling (`arXiv:1511.04564`). 3. `HAMILTONIAN-SYMMETRY-QUOTIENT-0` (§5) & `SYMMETRY-KOOPMAN-KRYLOV-0` (§6): Spatial parity    vs time reversal, half-grid quotient simulation savings, `O(g/R^2)` fixed-slice central    symmetry defect, and parity-separated `P_+ (+) P_-` Koopman/Krylov block-diagonalization.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `run_pendulum_asymptotic_momentum_study() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_phase_c_reconciliation_audit.py
 Programmatic Phase C receipt-to-prose reconciliation audit (`Phase D §2A–2J`).
 
@@ -1848,6 +1878,15 @@ Phase G Priority 0 & Priority 7b (`§4.1–§4.5` Phase F Independent Reconcilia
 - `_box_slope_on_pts(pts_2d: np.ndarray, grids: tuple[int, ...]=(8, 16, 32, 64)) -> tuple[float, dict[int, int]]`
 - `run_section_4_4_and_4_5_grokking_mess3_and_hinf() -> dict[str, Any]`
 - `run_section_17_lean_transcendental_and_reverification() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_phase_h_foundations_and_lean_double_pendulum.py
+Phase H `§14 PHASE-H-FOUNDATIONS-LO-AND-LEAN-DOUBLE-PENDULUM-0`: Verifies Foundations L–O ledger expansion and machine-checks all `10 / 10` Phase H double-pendulum, guarded quotient-rule Fréchet, zero-gravity `J = p1 + p2` conservation, relative-coordinate energy reduction, separatrix vs stationary-arm ray distinctness, spatial parity vs time-reversal, parity-split Koopman sector commutation, complex mass-matrix singularity locus `Delta = k*pi +/- i*log(sqrt(2)+1)`, holomorphic Schwarz conjugation equivariance, and third-order complex-step theorems in Lean 4 (`v4.33.0-rc2`, `0` `sorry`, `0` `native_decide`), alongside fresh re-verification of all `25 / 25` prior transcendental pendulum, polynomial Hamiltonian/Grönwall, and Taylor-model theorems (`35 / 35` total).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `run_foundations_lo_numerical_cross_checks() -> dict[str, Any]` — Independent high-precision (`mpmath dps = 80`) reference cross-checks
+- `run_all_lean_suites() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py

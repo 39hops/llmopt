@@ -1,0 +1,400 @@
+{
+  "experiment": "FRACTAL_RETURN_0_REGIME_ROUTER_0_AND_SCHWARZSCHILD_0",
+  "baseline_main_sha": "86a45e2ccfd76f17400ce6729d9995c82c864192",
+  "execution_head_sha": "86a45e2ccfd76f17400ce6729d9995c82c864192",
+  "script_relpath": "scripts/study_fractal_return_map_regime_router_and_geodesic.py",
+  "script_sha256": "5eab97be4ebf48ea84e1152d4a2d117c5f777e75abee3a46e900a6a4670298ef",
+  "module_sha256s": {
+    "llmopt/weightspace/fractal_and_regime_router.py": "5df2d335a9438b513e8565fed8e7d66a6b8eb5c99718605292c845e6e1441935",
+    "llmopt/weightspace/complex_hamiltonian_and_lie.py": "44a6e5f8ea18a7359b371dece6e23020cc70c6c524825292064b925fffeeacb3",
+    "llmopt/weightspace/double_pendulum_regimes.py": "11287c2aba1261189c3db87c3eec53ab817d09781a807da2317af6be1fba0da6"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 10.523,
+  "section_11_fractal_return_map": {
+    "eps_grid": [
+      0.01,
+      0.003,
+      0.001,
+      0.0003,
+      0.0001
+    ],
+    "holomorphic_mandelbrot_julia_positive_controls": {
+      "julia_c_neg0p1_0p651i_uncertainty_exponent_alpha": 0.515,
+      "julia_estimated_boundary_dim_2_minus_alpha": 1.485,
+      "julia_f_eps": [
+        0.1,
+        0.04333,
+        0.03167,
+        0.01667,
+        0.00833
+      ],
+      "misiurewicz_c_eq_i_tan_lei_rescaled_escape_corr": 0.99969,
+      "period3_baby_mandelbrot_superattracting_residual": 2.220446049250313e-16
+    },
+    "poincare_section_symplectic_area_preservation": {
+      "energy_E": -1.8,
+      "det_DP": 1.0005271326,
+      "abs_det_DP_minus_1": 0.0005271325651734493
+    },
+    "double_pendulum_poincare_uncertainty_exponents": {
+      "E1_Low_KAM_Integrable": {
+        "energy_E": -2.55,
+        "horizon_T": 6.0,
+        "sample_points_N": 2400,
+        "valid_section_fraction": 1.0,
+        "uncertainty_fractions_f_eps": [
+          0.01792,
+          0.00667,
+          0.00125,
+          0.0,
+          0.0
+        ],
+        "uncertainty_exponent_alpha": 1.151,
+        "estimated_boundary_box_dim_2_minus_alpha": 1.0
+      },
+      "E2_Mixed_Chaotic_Homoclinic_Tangle": {
+        "energy_E": 0.5,
+        "horizon_T": 16.0,
+        "sample_points_N": 480,
+        "valid_section_fraction": 1.0,
+        "uncertainty_fractions_f_eps": [
+          0.59583,
+          0.44583,
+          0.30417,
+          0.1625,
+          0.075
+        ],
+        "uncertainty_exponent_alpha": 0.447,
+        "estimated_boundary_box_dim_2_minus_alpha": 1.553
+      },
+      "E3_High_Momentum_NearIntegrable": {
+        "energy_E": 200.0,
+        "horizon_T": 1.0,
+        "sample_points_N": 1200,
+        "valid_section_fraction": 1.0,
+        "uncertainty_fractions_f_eps": [
+          0.0325,
+          0.01,
+          0.0075,
+          0.0025,
+          0.0
+        ],
+        "uncertainty_exponent_alpha": 0.6895,
+        "estimated_boundary_box_dim_2_minus_alpha": 1.3105
+      }
+    },
+    "chaotic_tangle_tolerance_and_horizon_sensitivity": [
+      {
+        "config": "Horizon_Short_T8_dt0p008",
+        "dt": 0.008,
+        "T": 8.0,
+        "alpha_est": 1.5229,
+        "f_eps": [
+          0.1111,
+          0.0111,
+          0.0001
+        ]
+      },
+      {
+        "config": "Baseline_T14_dt0p008",
+        "dt": 0.008,
+        "T": 14.0,
+        "alpha_est": 0.7559,
+        "f_eps": [
+          0.3611,
+          0.1444,
+          0.0111
+        ]
+      },
+      {
+        "config": "FineStep_T14_dt0p004",
+        "dt": 0.004,
+        "T": 14.0,
+        "alpha_est": 0.7559,
+        "f_eps": [
+          0.3611,
+          0.1444,
+          0.0111
+        ]
+      },
+      {
+        "config": "LongHorizon_T20_dt0p008",
+        "dt": 0.008,
+        "T": 20.0,
+        "alpha_est": 0.2511,
+        "f_eps": [
+          0.4944,
+          0.3389,
+          0.1556
+        ]
+      }
+    ]
+  },
+  "section_12_hamiltonian_regime_router": {
+    "num_workloads": 18,
+    "candidate_plan_count": 12,
+    "policies": {
+      "1_Always_Direct_FixedRK4_Coarse": {
+        "contracts_satisfied_of_18": 9,
+        "total_plan_invocations": 18,
+        "unused_plan_invocations": 0,
+        "total_wall_ms": 94.26,
+        "per_plan_invocation_counts": {
+          "Direct_FixedRK4_Coarse": 18
+        },
+        "selected_plans": {
+          "H01_SmallAmp_SingleQuery": "Direct_FixedRK4_Coarse",
+          "H02_SmallAmp_MultiTime_Q32": "Direct_FixedRK4_Coarse",
+          "H03_Regular_Libration": "Direct_FixedRK4_Coarse",
+          "H04_LongEnergy_Symplectic_T25": "Direct_FixedRK4_Coarse",
+          "H05_HighMom_Period_R28_Libration": "Direct_FixedRK4_Coarse",
+          "H06_HighMom_Period_R36_Rotation": "Direct_FixedRK4_Coarse",
+          "H07_HighMom_Period_R30_ZeroJ": "Direct_FixedRK4_Coarse",
+          "H08_Symmetric_Origin_Grid_64": "Direct_FixedRK4_Coarse",
+          "H09_BrokenTorque_Grid_64_Trap": "Direct_FixedRK4_Coarse",
+          "H10_ShortHorizon_LieJet_Q24": "Direct_FixedRK4_Coarse",
+          "H11_ShortHorizon_LieJet_Q32": "Direct_FixedRK4_Coarse",
+          "H12_ComplexNearPole_Wide_1p8": "Direct_FixedRK4_Coarse",
+          "H13_ComplexFarPole_Narrow_0p35": "Direct_FixedRK4_Coarse",
+          "H14_HighMom_NearSeparatrix_Trap": "Direct_FixedRK4_Coarse",
+          "H15_Moderate_NearSeparatrix": "Direct_FixedRK4_Coarse",
+          "H16_StrongChaos_Feasible_fp64": "Direct_FixedRK4_Coarse",
+          "H17_Chaos_Beyond_fp64_Pointwise_Trap": "Direct_FixedRK4_Coarse",
+          "H18_Chaos_LongHorizon_Distributional": "Direct_FixedRK4_Coarse"
+        }
+      },
+      "2_Always_Direct_FixedRK4_Fine_fp64": {
+        "contracts_satisfied_of_18": 15,
+        "total_plan_invocations": 18,
+        "unused_plan_invocations": 0,
+        "total_wall_ms": 921.793,
+        "per_plan_invocation_counts": {
+          "Direct_FixedRK4_Fine_fp64": 18
+        },
+        "selected_plans": {
+          "H01_SmallAmp_SingleQuery": "Direct_FixedRK4_Fine_fp64",
+          "H02_SmallAmp_MultiTime_Q32": "Direct_FixedRK4_Fine_fp64",
+          "H03_Regular_Libration": "Direct_FixedRK4_Fine_fp64",
+          "H04_LongEnergy_Symplectic_T25": "Direct_FixedRK4_Fine_fp64",
+          "H05_HighMom_Period_R28_Libration": "Direct_FixedRK4_Fine_fp64",
+          "H06_HighMom_Period_R36_Rotation": "Direct_FixedRK4_Fine_fp64",
+          "H07_HighMom_Period_R30_ZeroJ": "Direct_FixedRK4_Fine_fp64",
+          "H08_Symmetric_Origin_Grid_64": "Direct_FixedRK4_Fine_fp64",
+          "H09_BrokenTorque_Grid_64_Trap": "Direct_FixedRK4_Fine_fp64",
+          "H10_ShortHorizon_LieJet_Q24": "Direct_FixedRK4_Fine_fp64",
+          "H11_ShortHorizon_LieJet_Q32": "Direct_FixedRK4_Fine_fp64",
+          "H12_ComplexNearPole_Wide_1p8": "Direct_FixedRK4_Fine_fp64",
+          "H13_ComplexFarPole_Narrow_0p35": "Direct_FixedRK4_Fine_fp64",
+          "H14_HighMom_NearSeparatrix_Trap": "Direct_FixedRK4_Fine_fp64",
+          "H15_Moderate_NearSeparatrix": "Direct_FixedRK4_Fine_fp64",
+          "H16_StrongChaos_Feasible_fp64": "Direct_FixedRK4_Fine_fp64",
+          "H17_Chaos_Beyond_fp64_Pointwise_Trap": "Direct_FixedRK4_Fine_fp64",
+          "H18_Chaos_LongHorizon_Distributional": "Direct_FixedRK4_Fine_fp64"
+        }
+      },
+      "3_Fit_All_Portfolio_Oracle": {
+        "contracts_satisfied_of_18": 18,
+        "total_plan_invocations": 216,
+        "unused_plan_invocations": 198,
+        "total_wall_ms": 1794.836,
+        "per_plan_invocation_counts": {
+          "NormalMode_Linear_Analytic": 18,
+          "Direct_FixedRK4_Coarse": 18,
+          "Direct_FixedRK4_Fine_fp64": 18,
+          "NearSeparatrix_Substep_RK4_fp64": 18,
+          "Symplectic_Midpoint_Preserve": 18,
+          "Symmetry_Quotient_HalfGrid": 18,
+          "ZeroGravity_GL_Quadrature": 18,
+          "Lie_Taylor_SharedJet_K12": 18,
+          "Chebyshev_Poly_Deg6": 18,
+          "Rational_AAA_PoleAware": 18,
+          "Distributional_Ergodic_Summary": 18,
+          "Verified_Abstention_WABS": 18
+        },
+        "selected_plans": {
+          "H01_SmallAmp_SingleQuery": "NormalMode_Linear_Analytic",
+          "H02_SmallAmp_MultiTime_Q32": "NormalMode_Linear_Analytic",
+          "H03_Regular_Libration": "Direct_FixedRK4_Coarse",
+          "H04_LongEnergy_Symplectic_T25": "Direct_FixedRK4_Coarse",
+          "H05_HighMom_Period_R28_Libration": "Direct_FixedRK4_Coarse",
+          "H06_HighMom_Period_R36_Rotation": "ZeroGravity_GL_Quadrature",
+          "H07_HighMom_Period_R30_ZeroJ": "ZeroGravity_GL_Quadrature",
+          "H08_Symmetric_Origin_Grid_64": "Symmetry_Quotient_HalfGrid",
+          "H09_BrokenTorque_Grid_64_Trap": "Direct_FixedRK4_Fine_fp64",
+          "H10_ShortHorizon_LieJet_Q24": "Lie_Taylor_SharedJet_K12",
+          "H11_ShortHorizon_LieJet_Q32": "Direct_FixedRK4_Coarse",
+          "H12_ComplexNearPole_Wide_1p8": "Direct_FixedRK4_Fine_fp64",
+          "H13_ComplexFarPole_Narrow_0p35": "Direct_FixedRK4_Fine_fp64",
+          "H14_HighMom_NearSeparatrix_Trap": "NearSeparatrix_Substep_RK4_fp64",
+          "H15_Moderate_NearSeparatrix": "NearSeparatrix_Substep_RK4_fp64",
+          "H16_StrongChaos_Feasible_fp64": "Direct_FixedRK4_Fine_fp64",
+          "H17_Chaos_Beyond_fp64_Pointwise_Trap": "Verified_Abstention_WABS",
+          "H18_Chaos_LongHorizon_Distributional": "Distributional_Ergodic_Summary"
+        }
+      },
+      "4_Naive_EnergyOnly_Router": {
+        "contracts_satisfied_of_18": 11,
+        "total_plan_invocations": 18,
+        "unused_plan_invocations": 0,
+        "total_wall_ms": 112.66,
+        "per_plan_invocation_counts": {
+          "NormalMode_Linear_Analytic": 2,
+          "Direct_FixedRK4_Coarse": 8,
+          "ZeroGravity_GL_Quadrature": 3,
+          "Symmetry_Quotient_HalfGrid": 2,
+          "Chebyshev_Poly_Deg6": 2,
+          "Direct_FixedRK4_Fine_fp64": 1
+        },
+        "selected_plans": {
+          "H01_SmallAmp_SingleQuery": "NormalMode_Linear_Analytic",
+          "H02_SmallAmp_MultiTime_Q32": "NormalMode_Linear_Analytic",
+          "H03_Regular_Libration": "Direct_FixedRK4_Coarse",
+          "H04_LongEnergy_Symplectic_T25": "Direct_FixedRK4_Coarse",
+          "H05_HighMom_Period_R28_Libration": "ZeroGravity_GL_Quadrature",
+          "H06_HighMom_Period_R36_Rotation": "ZeroGravity_GL_Quadrature",
+          "H07_HighMom_Period_R30_ZeroJ": "ZeroGravity_GL_Quadrature",
+          "H08_Symmetric_Origin_Grid_64": "Symmetry_Quotient_HalfGrid",
+          "H09_BrokenTorque_Grid_64_Trap": "Symmetry_Quotient_HalfGrid",
+          "H10_ShortHorizon_LieJet_Q24": "Direct_FixedRK4_Coarse",
+          "H11_ShortHorizon_LieJet_Q32": "Direct_FixedRK4_Coarse",
+          "H12_ComplexNearPole_Wide_1p8": "Chebyshev_Poly_Deg6",
+          "H13_ComplexFarPole_Narrow_0p35": "Chebyshev_Poly_Deg6",
+          "H14_HighMom_NearSeparatrix_Trap": "Direct_FixedRK4_Coarse",
+          "H15_Moderate_NearSeparatrix": "Direct_FixedRK4_Coarse",
+          "H16_StrongChaos_Feasible_fp64": "Direct_FixedRK4_Coarse",
+          "H17_Chaos_Beyond_fp64_Pointwise_Trap": "Direct_FixedRK4_Coarse",
+          "H18_Chaos_LongHorizon_Distributional": "Direct_FixedRK4_Fine_fp64"
+        }
+      },
+      "5_Joint_Regime_Precision_Horizon_Router": {
+        "contracts_satisfied_of_18": 16,
+        "total_plan_invocations": 18,
+        "unused_plan_invocations": 0,
+        "total_wall_ms": 345.656,
+        "per_plan_invocation_counts": {
+          "NormalMode_Linear_Analytic": 2,
+          "Direct_FixedRK4_Fine_fp64": 3,
+          "Symplectic_Midpoint_Preserve": 1,
+          "ZeroGravity_GL_Quadrature": 3,
+          "Symmetry_Quotient_HalfGrid": 1,
+          "Lie_Taylor_SharedJet_K12": 2,
+          "Rational_AAA_PoleAware": 1,
+          "Chebyshev_Poly_Deg6": 1,
+          "NearSeparatrix_Substep_RK4_fp64": 2,
+          "Verified_Abstention_WABS": 1,
+          "Distributional_Ergodic_Summary": 1
+        },
+        "selected_plans": {
+          "H01_SmallAmp_SingleQuery": "NormalMode_Linear_Analytic",
+          "H02_SmallAmp_MultiTime_Q32": "NormalMode_Linear_Analytic",
+          "H03_Regular_Libration": "Direct_FixedRK4_Fine_fp64",
+          "H04_LongEnergy_Symplectic_T25": "Symplectic_Midpoint_Preserve",
+          "H05_HighMom_Period_R28_Libration": "ZeroGravity_GL_Quadrature",
+          "H06_HighMom_Period_R36_Rotation": "ZeroGravity_GL_Quadrature",
+          "H07_HighMom_Period_R30_ZeroJ": "ZeroGravity_GL_Quadrature",
+          "H08_Symmetric_Origin_Grid_64": "Symmetry_Quotient_HalfGrid",
+          "H09_BrokenTorque_Grid_64_Trap": "Direct_FixedRK4_Fine_fp64",
+          "H10_ShortHorizon_LieJet_Q24": "Lie_Taylor_SharedJet_K12",
+          "H11_ShortHorizon_LieJet_Q32": "Lie_Taylor_SharedJet_K12",
+          "H12_ComplexNearPole_Wide_1p8": "Rational_AAA_PoleAware",
+          "H13_ComplexFarPole_Narrow_0p35": "Chebyshev_Poly_Deg6",
+          "H14_HighMom_NearSeparatrix_Trap": "NearSeparatrix_Substep_RK4_fp64",
+          "H15_Moderate_NearSeparatrix": "NearSeparatrix_Substep_RK4_fp64",
+          "H16_StrongChaos_Feasible_fp64": "Direct_FixedRK4_Fine_fp64",
+          "H17_Chaos_Beyond_fp64_Pointwise_Trap": "Verified_Abstention_WABS",
+          "H18_Chaos_LongHorizon_Distributional": "Distributional_Ergodic_Summary"
+        }
+      },
+      "6_Bounded_TwoTry_Verified_Planner": {
+        "contracts_satisfied_of_18": 18,
+        "total_plan_invocations": 20,
+        "unused_plan_invocations": 0,
+        "total_wall_ms": 399.845,
+        "per_plan_invocation_counts": {
+          "NormalMode_Linear_Analytic": 2,
+          "Direct_FixedRK4_Fine_fp64": 5,
+          "Symplectic_Midpoint_Preserve": 1,
+          "ZeroGravity_GL_Quadrature": 3,
+          "Symmetry_Quotient_HalfGrid": 1,
+          "Lie_Taylor_SharedJet_K12": 2,
+          "Rational_AAA_PoleAware": 1,
+          "Chebyshev_Poly_Deg6": 1,
+          "NearSeparatrix_Substep_RK4_fp64": 2,
+          "Verified_Abstention_WABS": 1,
+          "Distributional_Ergodic_Summary": 1
+        },
+        "selected_plans": {
+          "H01_SmallAmp_SingleQuery": "NormalMode_Linear_Analytic",
+          "H02_SmallAmp_MultiTime_Q32": "NormalMode_Linear_Analytic",
+          "H03_Regular_Libration": "Direct_FixedRK4_Fine_fp64",
+          "H04_LongEnergy_Symplectic_T25": "Symplectic_Midpoint_Preserve",
+          "H05_HighMom_Period_R28_Libration": "ZeroGravity_GL_Quadrature->Direct_FixedRK4_Fine_fp64",
+          "H06_HighMom_Period_R36_Rotation": "ZeroGravity_GL_Quadrature",
+          "H07_HighMom_Period_R30_ZeroJ": "ZeroGravity_GL_Quadrature",
+          "H08_Symmetric_Origin_Grid_64": "Symmetry_Quotient_HalfGrid",
+          "H09_BrokenTorque_Grid_64_Trap": "Direct_FixedRK4_Fine_fp64",
+          "H10_ShortHorizon_LieJet_Q24": "Lie_Taylor_SharedJet_K12",
+          "H11_ShortHorizon_LieJet_Q32": "Lie_Taylor_SharedJet_K12->Direct_FixedRK4_Fine_fp64",
+          "H12_ComplexNearPole_Wide_1p8": "Rational_AAA_PoleAware",
+          "H13_ComplexFarPole_Narrow_0p35": "Chebyshev_Poly_Deg6",
+          "H14_HighMom_NearSeparatrix_Trap": "NearSeparatrix_Substep_RK4_fp64",
+          "H15_Moderate_NearSeparatrix": "NearSeparatrix_Substep_RK4_fp64",
+          "H16_StrongChaos_Feasible_fp64": "Direct_FixedRK4_Fine_fp64",
+          "H17_Chaos_Beyond_fp64_Pointwise_Trap": "Verified_Abstention_WABS",
+          "H18_Chaos_LongHorizon_Distributional": "Distributional_Ergodic_Summary"
+        }
+      }
+    },
+    "speedup_joint_vs_fit_all_x": 5.19,
+    "speedup_joint_vs_always_fine_rk4_x": 2.67
+  },
+  "section_13_schwarzschild_separatrix_confluence": {
+    "delta_ladder": [
+      0.01,
+      0.001,
+      0.0001,
+      1e-05,
+      1e-06,
+      1e-07
+    ],
+    "double_pendulum_zero_gravity_separatrix": {
+      "J": 2.0,
+      "E_sep": 2.0,
+      "theoretical_log_slope_1_over_J": 0.5,
+      "empirical_log_slope": 0.4867,
+      "log_linear_r2": 0.9978604,
+      "passage_times_s": [
+        5.295898,
+        6.460864,
+        7.613951,
+        8.763585,
+        9.970259,
+        10.805014
+      ]
+    },
+    "schwarzschild_photon_sphere_null_geodesic": {
+      "M": 1.0,
+      "r_photon_sphere": 3.0,
+      "b_critical_3sqrt3": 5.1961524227,
+      "theoretical_azimuthal_log_slope": 1.0,
+      "empirical_azimuthal_log_slope": 0.991884,
+      "log_linear_r2": 0.9999236,
+      "azimuthal_winding_rad": [
+        2.577906,
+        4.761172,
+        7.056466,
+        9.359069,
+        11.661733,
+        13.964334
+      ]
+    },
+    "shared_mathematics_vs_distinct_physics": {
+      "shared_normal_form": "1D quadratic effective-potential barrier maximum (1/2) mu * x_dot^2 - (1/2) kappa * x^2 = delta => logarithmic saddle delay (1/gamma_u) * ln(1/|delta|)",
+      "critical_differences": [
+        "Gravitational double pendulum (g > 0) is non-integrable (Melnikov homoclinic chaos), whereas Schwarzschild null geodesic motion is 100% Liouville-integrable everywhere.",
+        "Double-pendulum high-momentum separatrices form 2 linear rays (4 spokes) in canonical (p1, p2) space with Delta_phi ~ O(R^{-2}), whereas Schwarzschild photon capture forms an axisymmetric impact-parameter disk |b| <= 3*sqrt(3)*M."
+      ]
+    }
+  }
+}

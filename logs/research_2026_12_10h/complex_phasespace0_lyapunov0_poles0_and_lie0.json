@@ -1,0 +1,720 @@
+{
+  "experiment": "COMPLEX_PHASESPACE_0_LYAPUNOV_0_POLES_0_AND_LIE_0",
+  "baseline_main_sha": "86a45e2ccfd76f17400ce6729d9995c82c864192",
+  "execution_head_sha": "86a45e2ccfd76f17400ce6729d9995c82c864192",
+  "script_relpath": "scripts/study_complex_phasespace_lyapunov_poles_and_lie.py",
+  "script_sha256": "dd24c4fa79f1254ea9412c41d795301c89e810ea8b3f6d4b82fd3d3531a3f003",
+  "module_sha256s": {
+    "llmopt/weightspace/complex_hamiltonian_and_lie.py": "44a6e5f8ea18a7359b371dece6e23020cc70c6c524825292064b925fffeeacb3",
+    "llmopt/weightspace/double_pendulum_regimes.py": "11287c2aba1261189c3db87c3eec53ab817d09781a807da2317af6be1fba0da6"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 33.556,
+  "section_7_complexified_hamiltonian_phasespace": {
+    "schwarz_conjugation_equivariance": {
+      "max_conjugate_state_err": 0.0,
+      "max_conjugate_escape_time_diff": 0.0,
+      "complex128_vs_mpmath60_t1_err": 5.220364895257151e-16
+    },
+    "ic1_complex_p1_real_p2_grid": {
+      "grid_shape": [
+        6,
+        25
+      ],
+      "re_p1_axis": [
+        -2.4,
+        -2.2,
+        -2.0,
+        -1.8,
+        -1.6,
+        -1.4,
+        -1.2,
+        -1.0,
+        -0.8,
+        -0.6,
+        -0.4,
+        -0.2,
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0,
+        1.2,
+        1.4,
+        1.6,
+        1.8,
+        2.0,
+        2.2,
+        2.4
+      ],
+      "im_p1_levels": [
+        0.002,
+        0.006,
+        0.018,
+        0.054,
+        0.16,
+        0.4
+      ],
+      "outcome_counts": {
+        "BOUNDED_TO_CUTOFF": 115,
+        "THRESHOLD_CROSSING": 27,
+        "UNRESOLVED_RIGHT_CENSORED": 8
+      },
+      "leave_time_reversals_along_re_p1_by_im_level": {
+        "im_0.002": 0,
+        "im_0.006": 0,
+        "im_0.018": 0,
+        "im_0.054": 1,
+        "im_0.16": 2,
+        "im_0.4": 2
+      },
+      "leave_time_grid_s": [
+        [
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0
+        ],
+        [
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0
+        ],
+        [
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0
+        ],
+        [
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          6.788,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0
+        ],
+        [
+          4.704,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          6.996,
+          5.955,
+          5.773,
+          5.752,
+          5.902,
+          6.419,
+          6.344,
+          6.197,
+          6.055,
+          4.686
+        ],
+        [
+          3.099,
+          4.321,
+          4.332,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          6.664,
+          6.523,
+          5.241,
+          5.017,
+          4.918,
+          4.875,
+          4.871,
+          4.981,
+          5.28,
+          5.273,
+          3.627,
+          2.239
+        ]
+      ]
+    },
+    "ic2_common_phase_rotated_momenta": [
+      {
+        "phase_deg": 0.0,
+        "outcome": "BOUNDED_TO_CUTOFF",
+        "t_leave": null,
+        "min_abs_det_D": 1.000003,
+        "rel_complex_energy_drift": 7.827998011065708e-11
+      },
+      {
+        "phase_deg": 2.0,
+        "outcome": "BOUNDED_TO_CUTOFF",
+        "t_leave": null,
+        "min_abs_det_D": 0.832999,
+        "rel_complex_energy_drift": 8.687707834890545e-11
+      },
+      {
+        "phase_deg": 10.0,
+        "outcome": "THRESHOLD_CROSSING",
+        "t_leave": 2.443029,
+        "min_abs_det_D": 1.475513,
+        "rel_complex_energy_drift": 1.0787919646316129e-11
+      },
+      {
+        "phase_deg": 30.0,
+        "outcome": "THRESHOLD_CROSSING",
+        "t_leave": 0.0,
+        "min_abs_det_D": 1.868697,
+        "rel_complex_energy_drift": 1.1160673288713547e-13
+      },
+      {
+        "phase_deg": 60.0,
+        "outcome": "THRESHOLD_CROSSING",
+        "t_leave": 0.0,
+        "min_abs_det_D": 1.868697,
+        "rel_complex_energy_drift": 3.3192753742734685e-14
+      },
+      {
+        "phase_deg": 90.0,
+        "outcome": "THRESHOLD_CROSSING",
+        "t_leave": 0.0,
+        "min_abs_det_D": 1.868697,
+        "rel_complex_energy_drift": 2.4890918763219317e-14
+      }
+    ],
+    "ic3_pure_imaginary_momentum_controls": {
+      "hanging_equilibrium_small_imag_kick": {
+        "outcome": "BOUNDED_TO_CUTOFF",
+        "max_im_norm": 0.261712,
+        "min_abs_det_D": 0.863852
+      },
+      "inverted_equilibrium_imag_kick": {
+        "outcome": "NEAR_SINGULAR_MASS_MATRIX",
+        "t_leave": 1.90625,
+        "min_abs_det_D": 0.008539
+      }
+    },
+    "ic4_real_plane_zero_imaginary_control": {
+      "outcome": "BOUNDED_TO_CUTOFF",
+      "max_im_norm": 0.0,
+      "rel_complex_energy_drift": 1.344058198071707e-10
+    },
+    "ic5_single_pendulum_analytic_controls": {
+      "control_A_q_eq_iy_globally_bounded": {
+        "v0": 1.25,
+        "exact_y_max_arcosh": 1.180287371564,
+        "observed_max_im_q_T20": 1.180287370224,
+        "y_max_abs_err": 1.3397096765288552e-09,
+        "max_re_q_leakage": 0.0,
+        "complex_energy_abs_drift": 9.992007221626409e-16,
+        "outcome": "BOUNDED_TO_CUTOFF"
+      },
+      "control_B_q_eq_pi_plus_iy_finite_time_blowup": {
+        "v0": 1.25,
+        "certified_finite_blowup_time_T_star": 1.959827583799,
+        "exact_time_to_im_q_eq_10": 1.946351645192,
+        "simulated_im_q_at_t_y10": 10.0,
+        "simulated_abs_p_at_t_y10": 148.411686,
+        "im_q_arrival_err": 2.45112197205799e-09,
+        "conserved_complex_energy_value": [
+          1.21875,
+          0.0
+        ],
+        "complex_energy_rel_drift_at_y10": 5.044366937512772e-05,
+        "outcome": "ESTABLISHED_FINITE_TIME_DIVERGENCE"
+      }
+    }
+  },
+  "section_8_complex_lyapunov_bridge": {
+    "variational_ode_rel_err_vs_mpmath70": 1.3213337218207009e-15,
+    "step_size_h_ladder_fd_vs_complex_step": [
+      {
+        "h": 0.01,
+        "real_forward_fd_rel_err": 0.003993967789616748,
+        "complex_step_im_div_h_rel_err": 3.5223737705271244e-05
+      },
+      {
+        "h": 0.0001,
+        "real_forward_fd_rel_err": 4.00083157804333e-05,
+        "complex_step_im_div_h_rel_err": 3.522387123513284e-09
+      },
+      {
+        "h": 1e-06,
+        "real_forward_fd_rel_err": 3.9836114440581623e-07,
+        "complex_step_im_div_h_rel_err": 3.5232282791975306e-13
+      },
+      {
+        "h": 1e-08,
+        "real_forward_fd_rel_err": 2.4457920447079664e-07,
+        "complex_step_im_div_h_rel_err": 1.0355976481456747e-15
+      },
+      {
+        "h": 1e-10,
+        "real_forward_fd_rel_err": 3.219279976552441e-05,
+        "complex_step_im_div_h_rel_err": 5.920881551343182e-16
+      },
+      {
+        "h": 1e-12,
+        "real_forward_fd_rel_err": 0.0035336029905216515,
+        "complex_step_im_div_h_rel_err": 7.562935898515789e-16
+      },
+      {
+        "h": 1e-15,
+        "real_forward_fd_rel_err": 0.3376443564578873,
+        "complex_step_im_div_h_rel_err": 2.1179923242538822e-15
+      }
+    ],
+    "five_regime_escape_time_bridge": {
+      "R1_Stable_Small_Oscillation": {
+        "real_ftle_T6": -0.033925,
+        "real_ftle_T24": -0.000878,
+        "inferred_exp_rate_from_T_leave": null,
+        "log_linear_fit_r2": null,
+        "decade_curve": [
+          {
+            "h": 0.1,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 0.01,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 0.001,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 0.0001,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 1e-05,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 1e-06,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          }
+        ]
+      },
+      "R2_Periodic_Nonlinear_Libration_Shear": {
+        "real_ftle_T6": -0.014311,
+        "real_ftle_T24": 0.010916,
+        "inferred_exp_rate_from_T_leave": null,
+        "log_linear_fit_r2": null,
+        "decade_curve": [
+          {
+            "h": 0.1,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 0.01,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 0.001,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 0.0001,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 1e-05,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 1e-06,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          }
+        ]
+      },
+      "R3_Quasiperiodic_HighMomentum_Torus": {
+        "real_ftle_T6": 0.428575,
+        "real_ftle_T24": 0.137997,
+        "inferred_exp_rate_from_T_leave": null,
+        "log_linear_fit_r2": null,
+        "decade_curve": [
+          {
+            "h": 0.1,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 1.173708
+          },
+          {
+            "h": 0.01,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 6.805819
+          },
+          {
+            "h": 0.001,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 0.0001,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 1e-05,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 1e-06,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          }
+        ]
+      },
+      "R4_Hyperbolic_Inverted_Saddle": {
+        "real_ftle_T6": 1.67801,
+        "real_ftle_T24": 1.805317,
+        "inferred_exp_rate_from_T_leave": 1.846711,
+        "log_linear_fit_r2": 1.0,
+        "decade_curve": [
+          {
+            "h": 0.1,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 0.823387
+          },
+          {
+            "h": 0.01,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 2.105741
+          },
+          {
+            "h": 0.001,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 3.354675
+          },
+          {
+            "h": 0.0001,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 4.601229
+          },
+          {
+            "h": 1e-05,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 5.847465
+          },
+          {
+            "h": 1e-06,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 7.093634
+          }
+        ]
+      },
+      "R5_Strongly_Chaotic_Trajectory": {
+        "real_ftle_T6": 0.639649,
+        "real_ftle_T24": 0.485814,
+        "inferred_exp_rate_from_T_leave": 0.57907,
+        "log_linear_fit_r2": 0.977106,
+        "decade_curve": [
+          {
+            "h": 0.1,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 1.478631
+          },
+          {
+            "h": 0.01,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 5.820079
+          },
+          {
+            "h": 0.001,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 8.742192
+          },
+          {
+            "h": 0.0001,
+            "outcome": "THRESHOLD_CROSSING",
+            "t_leave": 13.772777
+          },
+          {
+            "h": 1e-05,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          },
+          {
+            "h": 1e-06,
+            "outcome": "BOUNDED_TO_CUTOFF",
+            "t_leave": null
+          }
+        ]
+      }
+    },
+    "heterogeneous_16ic_ensemble_vs_lyapunov": {
+      "median_leave_times_s": {
+        "h_1e-01": 4.5031,
+        "h_1e-02": 11.3973,
+        "h_1e-03": 14.0,
+        "h_1e-04": 14.0
+      },
+      "apparent_median_effective_rate": 0.72737,
+      "true_T16_ftle_min_median_max": [
+        0.04396,
+        0.33864,
+        0.64928
+      ]
+    },
+    "qwen_analytic_vs_nonanalytic_complex_step_gate": {
+      "holomorphic_z_squared_rmsnorm_cs_err": 7.850462293418876e-17,
+      "nonholomorphic_abs_z_squared_rmsnorm_cs_err": 0.06513402475014872
+    }
+  },
+  "section_9_complex_pole_representation": {
+    "true_complex_pole_imag_arcosh_sqrt2": 0.88137358702,
+    "taylor_ratio_test_convergence_radius_est": 0.88137359,
+    "taylor_radius_rel_err": 0.0,
+    "five_singularity_classes_distinguished": {
+      "1_hamiltonian_pole": "D(Delta) = 2 - cos^2(Delta) = 0 at Delta = k*pi +/- i*0.881373587 (independent of t and p != 0)",
+      "2_vector_field_pole": "D(Delta)^{-2} double pole in dH0/dDelta at the same Delta locus",
+      "3_movable_complex_time_pole": "Solution singularity t_*(z0) in C (e.g. inverted pendulum q=pi+i*y blowup at real t_* = 1.959828 s for v0=1.25)",
+      "4_fixed_horizon_complex_IC_singularity": "Initial states z0 in C^4 whose movable pole hits t_*(z0) = T",
+      "5_coordinate_chart_singularity": "Polar angle atan2(p2, p1) undefined at p=(0,0) while physical flow is entire there"
+    },
+    "domain_sweep_6family_comparison": [
+      {
+        "L_domain": 0.4,
+        "pole_ratio_beta_over_L": 2.203434,
+        "bernstein_log_rho_theory": 1.531081,
+        "empirical_even_chebyshev_decay_rate": 1.530958,
+        "max_err_monomial_deg8_equispaced": 3.0705771179029284e-06,
+        "max_err_chebyshev_deg8": 3.436357763897391e-07,
+        "max_err_fourier_5mode_on_box": 0.009507962408353499,
+        "max_err_rational_4_4_even": 8.15889578120732e-11,
+        "max_err_barycentric_aaa_m6": 6.661338147750939e-16,
+        "max_err_exact_mathir_dag_54B": 0.0,
+        "aaa_nearest_inferred_pole_imag": 0.815557
+      },
+      {
+        "L_domain": 1.0,
+        "pole_ratio_beta_over_L": 0.881374,
+        "bernstein_log_rho_theory": 0.794958,
+        "empirical_even_chebyshev_decay_rate": 0.795338,
+        "max_err_monomial_deg8_equispaced": 0.00416784556462102,
+        "max_err_chebyshev_deg8": 0.0004702095526950556,
+        "max_err_fourier_5mode_on_box": 0.013650025680605915,
+        "max_err_rational_4_4_even": 3.8023440829260124e-07,
+        "max_err_barycentric_aaa_m6": 2.8717694888769074e-11,
+        "max_err_exact_mathir_dag_54B": 0.0,
+        "aaa_nearest_inferred_pole_imag": 0.819082
+      },
+      {
+        "L_domain": 2.2,
+        "pole_ratio_beta_over_L": 0.400624,
+        "bernstein_log_rho_theory": 0.390615,
+        "empirical_even_chebyshev_decay_rate": 0.394937,
+        "max_err_monomial_deg8_equispaced": 0.17932200328572456,
+        "max_err_chebyshev_deg8": 0.022179357874252625,
+        "max_err_fourier_5mode_on_box": 0.031931523587206745,
+        "max_err_rational_4_4_even": 0.0006623683697625227,
+        "max_err_barycentric_aaa_m6": 4.98493530621813e-05,
+        "max_err_exact_mathir_dag_54B": 0.0,
+        "aaa_nearest_inferred_pole_imag": 0.849535
+      },
+      {
+        "L_domain": 3.141593,
+        "pole_ratio_beta_over_L": 0.28055,
+        "bernstein_log_rho_theory": 0.276994,
+        "empirical_even_chebyshev_decay_rate": 0.286694,
+        "max_err_monomial_deg8_equispaced": 0.48763102232322975,
+        "max_err_chebyshev_deg8": 0.06599215069002029,
+        "max_err_fourier_5mode_on_box": 0.008600890737000433,
+        "max_err_rational_4_4_even": 0.08887808451661261,
+        "max_err_barycentric_aaa_m6": 0.0002714294154522179,
+        "max_err_exact_mathir_dag_54B": 0.0,
+        "aaa_nearest_inferred_pole_imag": 0.880656
+      }
+    ],
+    "froissart_spurious_pole_rejection_control": {
+      "true_runge_pole_imag": 0.25,
+      "clean_fit_pole_count": 2,
+      "noisy_1e11_raw_poles": 9,
+      "noisy_1e11_cleaned_poles": 2,
+      "spurious_doublets_rejected": 7,
+      "recovered_imag_pole_locations": [
+        0.25,
+        0.25
+      ]
+    }
+  },
+  "section_10_lie_series_operator_representation": {
+    "linear_harmonic_oscillator_closure": {
+      "lie_derivative_span_rank_up_to_K11": 4,
+      "state_dimension": 4,
+      "exact_finite_closure": true,
+      "lie_taylor_K16_vs_expm_err_t1p5": 3.2330731894574693e-08
+    },
+    "poisson_bracket_vs_lie_generator_diff": 0.0,
+    "nonlinear_estimated_convergence_radius_tau_conv": 0.54929,
+    "horizon_and_resummation_benchmark": {
+      "Truncated_Lie_Taylor_K4": {
+        "short_t0p25_err": 0.002951627356189881,
+        "long_t1p60_post_radius_err": 8.344124320822345,
+        "stored_bytes": 176
+      },
+      "Truncated_Lie_Taylor_K8": {
+        "short_t0p25_err": 0.00026015619343827695,
+        "long_t1p60_post_radius_err": 1789.4875203641689,
+        "stored_bytes": 304
+      },
+      "Truncated_Lie_Taylor_K12": {
+        "short_t0p25_err": 6.022130930651375e-06,
+        "long_t1p60_post_radius_err": 42667.553209894424,
+        "stored_bytes": 432
+      },
+      "Truncated_Lie_Taylor_K16": {
+        "short_t0p25_err": 1.1600897633571406e-06,
+        "long_t1p60_post_radius_err": 21090125.203202467,
+        "stored_bytes": 560
+      },
+      "Lie_Pade_Resummed_8_8": {
+        "short_t0p25_err": 6.6287316350872506e-12,
+        "long_t1p60_post_radius_err": 0.06754077371253239,
+        "stored_bytes": 560
+      },
+      "Composition_8Step_Lie_Taylor_K8": {
+        "long_t1p60_err": 5.55290626865338e-05,
+        "exec_us": 785.54
+      },
+      "Direct_RK4_64steps": {
+        "long_t1p60_err": 4.564075804158414e-08,
+        "exec_us": 1570.04
+      },
+      "Symplectic_Midpoint_64steps": {
+        "long_t1p60_err": 0.00023945338072977064,
+        "rel_energy_drift": 0.00014482692033723765,
+        "exec_us": 2347.33
+      },
+      "Koopman_EDMD_16obs": {
+        "long_t1p60_err": 5.784282455486579,
+        "exec_us": 419.71
+      },
+      "Krylov_Reduced_Koopman_m8": {
+        "long_t1p60_err": 5.2276211963149875,
+        "exec_us": 85.04
+      },
+      "ZeroGravity_GL_Quadrature_HighMom_R24": {
+        "predicted_period_s": 0.423622,
+        "g1_one_period_rel_angle_err": 0.06170696620975619,
+        "exec_us": 96.46
+      }
+    },
+    "multi_query_32times_x_6obs_amortization": {
+      "shared_lie_jet_K14_total_us": 212.42,
+      "per_query_rk4_total_us": 32897.38,
+      "amortized_speedup_x": 154.87,
+      "max_6obs_discrepancy": 3.949097010502722e-05
+    }
+  }
+}
