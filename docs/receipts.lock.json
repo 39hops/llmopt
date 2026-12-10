@@ -7423,6 +7423,41 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_09/belief_geometry0_portfolio_learned1_and_mdl_frontier1.json": {
+   "bytes": 32286,
+   "exists": true,
+   "sha256": "42a8119aff07d28d2c4212e873acc92f5af2804f42eed0b7c35107aa8e888645",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_09/chaos_precision_horizon0_and_koopman0.json": {
+   "bytes": 22096,
+   "exists": true,
+   "sha256": "8a5c8f8d97b199f98d4301521d5aa32ab11f3fcc068b84b99c9b59bd505b0d45",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_09/phase_f_reconciliation_and_lean_hamiltonian0.json": {
+   "bytes": 25974,
+   "exists": true,
+   "sha256": "b8516309a8d940239bc3954700df2262a6ce887d9c93a113abf6fdb87d35df79",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_09/rational_krylov_shared1_hankel0_and_memory0.json": {
+   "bytes": 26467,
+   "exists": true,
+   "sha256": "cc4d542cac3a4b3db308c5608fcddfd7c2cd2173d0c6837718ce42fb29c59922",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_09/structural_grokking_predict1_and_dynamical_atlas0.json": {
+   "bytes": 39097,
+   "exists": true,
+   "sha256": "4ff0a3796229d6ff294bf724eb416eda59539c5840017534971250914554c947",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

@@ -1,0 +1,728 @@
+{
+  "experiment": "RATIONAL_KRYLOV_SHARED_1_HANKEL_REALIZATION_0_AND_PROJECTION_MEMORY_0",
+  "baseline_main_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+  "execution_head_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+  "script_relpath": "scripts/study_rational_krylov_shared1_hankel_and_memory.py",
+  "script_sha256": "be273baf8d153aee165591b5020c410e708dea625db25e37bf3ca9ac89b8fef5",
+  "module_sha256s": {
+    "llmopt/weightspace/hankel_realization.py": "869f3caceff12e70e0668b3685563d9e46cad8f23ed2361918026823d1b805e8",
+    "llmopt/weightspace/rational_krylov.py": "c3dcbf7aaa6bcb60131bd83f5c08eecc6d615b2300d7266a8acb6f55494ca140"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 1.959,
+  "rational_krylov_shared_1": {
+    "four_source_error_and_cold_subprocess_qualification_Q16": {
+      "phase_e_unserialized_q1_formula_bytes": 444,
+      "phase_f_cold_verified_q1_wmrk_unamortized_bytes": 404,
+      "phase_f_cold_verified_q1_wmrk_amortized_bytes": 92,
+      "cold_q1_rel_err_vs_spectral": 0.00033811,
+      "oracle_eigh_vs_analytic_sine_rel_diff": 2.9664412503589985e-16,
+      "subspace_projection_fp64_max_rel_err": 0.0003963658,
+      "max_shifted_solve_rel_residual": 5.112949605078808e-13,
+      "quantization_fp32pole_int16weight_only_rel_diff": 3.389e-05,
+      "cold_subprocess_total_e2e_rel_err_fp32poles": 0.00038792,
+      "cold_subprocess_fp16poles_overflow_degraded_rel_err": 0.00037731,
+      "q16_wmrk_breakdown": {
+        "magic": "WMRK",
+        "storage_mode": "compact_generator_regen",
+        "header_and_op_init_bytes": 18,
+        "query_params_bytes": 64,
+        "poles_bytes": 40,
+        "weights_payload_bytes": 416,
+        "cached_basis_bytes": 0,
+        "crc_bytes": 4,
+        "container_bytes_amortized": 542,
+        "dependency_bytes_unamortized": 312,
+        "total_bytes_unamortized": 854
+      },
+      "cold_subprocess_basis_regen_us": 23333.75,
+      "cold_subprocess_dense_mat_us": 6.37,
+      "peak_workspace_bytes": 50120
+    },
+    "block_multi_rhs_and_lowdim_observable_readout": {
+      "block_3rhs_shared_basis_dim": 21,
+      "block_3rhs_build_us": 3488.25,
+      "block_3rhs_frob_rel_err": 2.3e-07,
+      "lowdim_4sensor_CV_bytes_fp32": 176,
+      "full_basis_V_bytes_fp32": 11264,
+      "lowdim_4sensor_rel_err": 0.00036378
+    },
+    "equal_dimension_and_equal_error_frontiers": [
+      {
+        "operator": "F1_Diag_IllCond_1e4",
+        "func_kind": "exp_minus_t",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.99588364,
+        "shared_rational_m10_max_rel_err": 0.00684287,
+        "classical_chebyshev_deg10_max_rel_err": 0.99999457,
+        "truncated_modal_rom_m10_max_rel_err": 0.9676297,
+        "shared_poly_m10_total_us": 375.88,
+        "shared_rational_m10_total_us": 373.87,
+        "classical_chebyshev_total_us": 777.21,
+        "direct_spectral_eigh_us": 3189.33,
+        "shared_poly_dim_needed_for_1em3_err": 96,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F1_Diag_IllCond_1e4",
+        "func_kind": "resolvent",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.88871952,
+        "shared_rational_m10_max_rel_err": 0.00218306,
+        "classical_chebyshev_deg10_max_rel_err": 0.93842648,
+        "truncated_modal_rom_m10_max_rel_err": 0.96505757,
+        "shared_poly_m10_total_us": 224.88,
+        "shared_rational_m10_total_us": 260.25,
+        "classical_chebyshev_total_us": 808.29,
+        "direct_spectral_eigh_us": 3086.0,
+        "shared_poly_dim_needed_for_1em3_err": 192,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F1_Diag_IllCond_1e4",
+        "func_kind": "fractional_power",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.87230416,
+        "shared_rational_m10_max_rel_err": 0.00793035,
+        "classical_chebyshev_deg10_max_rel_err": 0.9223038,
+        "truncated_modal_rom_m10_max_rel_err": 0.94364766,
+        "shared_poly_m10_total_us": 322.54,
+        "shared_rational_m10_total_us": 362.75,
+        "classical_chebyshev_total_us": 804.92,
+        "direct_spectral_eigh_us": 3136.42,
+        "shared_poly_dim_needed_for_1em3_err": 192,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F3_Laplacian_1D_Tridiag",
+        "func_kind": "exp_minus_t",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.99998444,
+        "shared_rational_m10_max_rel_err": 0.00038686,
+        "classical_chebyshev_deg10_max_rel_err": 1.0,
+        "truncated_modal_rom_m10_max_rel_err": 0.03057945,
+        "shared_poly_m10_total_us": 348.25,
+        "shared_rational_m10_total_us": 2044.29,
+        "classical_chebyshev_total_us": 1097.46,
+        "direct_spectral_eigh_us": 3585.88,
+        "shared_poly_dim_needed_for_1em3_err": 128,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F3_Laplacian_1D_Tridiag",
+        "func_kind": "resolvent",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.80916594,
+        "shared_rational_m10_max_rel_err": 5.42e-06,
+        "classical_chebyshev_deg10_max_rel_err": 0.99045629,
+        "truncated_modal_rom_m10_max_rel_err": 0.03580194,
+        "shared_poly_m10_total_us": 263.33,
+        "shared_rational_m10_total_us": 1764.75,
+        "classical_chebyshev_total_us": 1012.42,
+        "direct_spectral_eigh_us": 3707.21,
+        "shared_poly_dim_needed_for_1em3_err": 128,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F3_Laplacian_1D_Tridiag",
+        "func_kind": "fractional_power",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.76330683,
+        "shared_rational_m10_max_rel_err": 1.65e-06,
+        "classical_chebyshev_deg10_max_rel_err": 0.98113459,
+        "truncated_modal_rom_m10_max_rel_err": 0.08340457,
+        "shared_poly_m10_total_us": 362.33,
+        "shared_rational_m10_total_us": 1951.17,
+        "classical_chebyshev_total_us": 979.17,
+        "direct_spectral_eigh_us": 4045.87,
+        "shared_poly_dim_needed_for_1em3_err": 128,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F4_Laplacian_2D_16x16",
+        "func_kind": "exp_minus_t",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.01782133,
+        "shared_rational_m10_max_rel_err": 2.6e-07,
+        "classical_chebyshev_deg10_max_rel_err": 0.92947261,
+        "truncated_modal_rom_m10_max_rel_err": 0.24995611,
+        "shared_poly_m10_total_us": 460.17,
+        "shared_rational_m10_total_us": 658.42,
+        "classical_chebyshev_total_us": 1762.04,
+        "direct_spectral_eigh_us": 3724.04,
+        "shared_poly_dim_needed_for_1em3_err": 16,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F4_Laplacian_2D_16x16",
+        "func_kind": "resolvent",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.00768795,
+        "shared_rational_m10_max_rel_err": 0.0,
+        "classical_chebyshev_deg10_max_rel_err": 0.24761462,
+        "truncated_modal_rom_m10_max_rel_err": 0.220986,
+        "shared_poly_m10_total_us": 341.75,
+        "shared_rational_m10_total_us": 522.67,
+        "classical_chebyshev_total_us": 1727.25,
+        "direct_spectral_eigh_us": 3620.37,
+        "shared_poly_dim_needed_for_1em3_err": 16,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F4_Laplacian_2D_16x16",
+        "func_kind": "fractional_power",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.00677798,
+        "shared_rational_m10_max_rel_err": 1e-08,
+        "classical_chebyshev_deg10_max_rel_err": 0.21156448,
+        "truncated_modal_rom_m10_max_rel_err": 0.23338362,
+        "shared_poly_m10_total_us": 430.79,
+        "shared_rational_m10_total_us": 635.58,
+        "classical_chebyshev_total_us": 1681.92,
+        "direct_spectral_eigh_us": 3875.17,
+        "shared_poly_dim_needed_for_1em3_err": 16,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F5_Banded_Pentadiag_SPD",
+        "func_kind": "exp_minus_t",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.09395575,
+        "shared_rational_m10_max_rel_err": 0.00033663,
+        "classical_chebyshev_deg10_max_rel_err": 0.99211547,
+        "truncated_modal_rom_m10_max_rel_err": 0.25766291,
+        "shared_poly_m10_total_us": 387.83,
+        "shared_rational_m10_total_us": 3984.92,
+        "classical_chebyshev_total_us": 1195.67,
+        "direct_spectral_eigh_us": 4372.54,
+        "shared_poly_dim_needed_for_1em3_err": 72,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F5_Banded_Pentadiag_SPD",
+        "func_kind": "resolvent",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.12971172,
+        "shared_rational_m10_max_rel_err": 0.00017945,
+        "classical_chebyshev_deg10_max_rel_err": 0.91486348,
+        "truncated_modal_rom_m10_max_rel_err": 0.25538799,
+        "shared_poly_m10_total_us": 270.96,
+        "shared_rational_m10_total_us": 3816.54,
+        "classical_chebyshev_total_us": 1225.37,
+        "direct_spectral_eigh_us": 4533.58,
+        "shared_poly_dim_needed_for_1em3_err": 128,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      },
+      {
+        "operator": "F5_Banded_Pentadiag_SPD",
+        "func_kind": "fractional_power",
+        "q_queries": 16,
+        "shared_poly_m10_max_rel_err": 0.14718128,
+        "shared_rational_m10_max_rel_err": 0.00079274,
+        "classical_chebyshev_deg10_max_rel_err": 0.90897884,
+        "truncated_modal_rom_m10_max_rel_err": 0.22816376,
+        "shared_poly_m10_total_us": 374.17,
+        "shared_rational_m10_total_us": 4150.92,
+        "classical_chebyshev_total_us": 1187.96,
+        "direct_spectral_eigh_us": 4185.08,
+        "shared_poly_dim_needed_for_1em3_err": 128,
+        "shared_poly_wm_qk_unamort_bytes": 654,
+        "shared_rational_wm_rk_unamort_bytes": 854
+      }
+    ],
+    "q_sweep_8arm_f3_diffusion": [
+      {
+        "Q": 1,
+        "direct_dense_outputs_bytes": 2048,
+        "fresh_poly_m24_us": 432.42,
+        "fresh_poly_m24_err": 0.0055752,
+        "shared_poly_m10_total_us": 165.33,
+        "shared_poly_m10_err": 0.08624136,
+        "shared_poly_m10_wmqk_unamort_bytes": 234,
+        "shared_poly_m96_total_us": 9722.42,
+        "shared_poly_m96_err": 0.0,
+        "fresh_rational_m10_us": 1834.12,
+        "fresh_rational_m10_err": 0.00033623,
+        "shared_rational_m10_total_us": 1701.08,
+        "shared_rational_m10_fp64_err": 0.00033623,
+        "shared_rational_wmrk_regen_unamort_bytes": 404,
+        "shared_rational_wmrk_cached_unamort_bytes": 11668
+      },
+      {
+        "Q": 2,
+        "direct_dense_outputs_bytes": 4096,
+        "fresh_poly_m24_us": 815.54,
+        "fresh_poly_m24_err": 0.00637383,
+        "shared_poly_m10_total_us": 176.5,
+        "shared_poly_m10_err": 0.08953838,
+        "shared_poly_m10_wmqk_unamort_bytes": 262,
+        "shared_poly_m96_total_us": 10152.58,
+        "shared_poly_m96_err": 0.0,
+        "fresh_rational_m10_us": 3638.63,
+        "fresh_rational_m10_err": 0.00033623,
+        "shared_rational_m10_total_us": 1715.0,
+        "shared_rational_m10_fp64_err": 0.00033623,
+        "shared_rational_wmrk_regen_unamort_bytes": 434,
+        "shared_rational_wmrk_cached_unamort_bytes": 11698
+      },
+      {
+        "Q": 4,
+        "direct_dense_outputs_bytes": 8192,
+        "fresh_poly_m24_us": 1619.79,
+        "fresh_poly_m24_err": 0.00822413,
+        "shared_poly_m10_total_us": 198.17,
+        "shared_poly_m10_err": 0.09624448,
+        "shared_poly_m10_wmqk_unamort_bytes": 318,
+        "shared_poly_m96_total_us": 11131.83,
+        "shared_poly_m96_err": 0.0,
+        "fresh_rational_m10_us": 7205.92,
+        "fresh_rational_m10_err": 0.00033623,
+        "shared_rational_m10_total_us": 1739.21,
+        "shared_rational_m10_fp64_err": 0.00033623,
+        "shared_rational_wmrk_regen_unamort_bytes": 494,
+        "shared_rational_wmrk_cached_unamort_bytes": 11758
+      },
+      {
+        "Q": 8,
+        "direct_dense_outputs_bytes": 16384,
+        "fresh_poly_m24_us": 3198.88,
+        "fresh_poly_m24_err": 0.01306149,
+        "shared_poly_m10_total_us": 241.17,
+        "shared_poly_m10_err": 0.11010267,
+        "shared_poly_m10_wmqk_unamort_bytes": 430,
+        "shared_poly_m96_total_us": 13033.71,
+        "shared_poly_m96_err": 0.0,
+        "fresh_rational_m10_us": 14271.5,
+        "fresh_rational_m10_err": 0.00033623,
+        "shared_rational_m10_total_us": 1787.88,
+        "shared_rational_m10_fp64_err": 0.00033623,
+        "shared_rational_wmrk_regen_unamort_bytes": 614,
+        "shared_rational_wmrk_cached_unamort_bytes": 11878
+      },
+      {
+        "Q": 16,
+        "direct_dense_outputs_bytes": 32768,
+        "fresh_poly_m24_us": 6370.75,
+        "fresh_poly_m24_err": 0.02811203,
+        "shared_poly_m10_total_us": 332.92,
+        "shared_poly_m10_err": 0.13982652,
+        "shared_poly_m10_wmqk_unamort_bytes": 654,
+        "shared_poly_m96_total_us": 16813.67,
+        "shared_poly_m96_err": 0.0,
+        "fresh_rational_m10_us": 28017.08,
+        "fresh_rational_m10_err": 0.00039637,
+        "shared_rational_m10_total_us": 1881.96,
+        "shared_rational_m10_fp64_err": 0.00039637,
+        "shared_rational_wmrk_regen_unamort_bytes": 854,
+        "shared_rational_wmrk_cached_unamort_bytes": 12118
+      },
+      {
+        "Q": 32,
+        "direct_dense_outputs_bytes": 65536,
+        "fresh_poly_m24_us": 12779.88,
+        "fresh_poly_m24_err": 0.0820039,
+        "shared_poly_m10_total_us": 515.29,
+        "shared_poly_m10_err": 0.21282177,
+        "shared_poly_m10_wmqk_unamort_bytes": 1102,
+        "shared_poly_m96_total_us": 23555.87,
+        "shared_poly_m96_err": 3.95e-06,
+        "fresh_rational_m10_us": 56194.5,
+        "fresh_rational_m10_err": 0.00039637,
+        "shared_rational_m10_total_us": 2065.88,
+        "shared_rational_m10_fp64_err": 0.00039637,
+        "shared_rational_wmrk_regen_unamort_bytes": 1334,
+        "shared_rational_wmrk_cached_unamort_bytes": 12598
+      },
+      {
+        "Q": 64,
+        "direct_dense_outputs_bytes": 131072,
+        "fresh_poly_m24_us": 25583.12,
+        "fresh_poly_m24_err": 0.25485214,
+        "shared_poly_m10_total_us": 833.46,
+        "shared_poly_m10_err": 0.50983379,
+        "shared_poly_m10_wmqk_unamort_bytes": 1998,
+        "shared_poly_m96_total_us": 38644.04,
+        "shared_poly_m96_err": 0.00737071,
+        "fresh_rational_m10_us": 112409.88,
+        "fresh_rational_m10_err": 0.00039637,
+        "shared_rational_m10_total_us": 2460.5,
+        "shared_rational_m10_fp64_err": 0.00039637,
+        "shared_rational_wmrk_regen_unamort_bytes": 2294,
+        "shared_rational_wmrk_cached_unamort_bytes": 13558
+      },
+      {
+        "Q": 128,
+        "direct_dense_outputs_bytes": 262144,
+        "fresh_poly_m24_us": 51080.42,
+        "fresh_poly_m24_err": 0.96703551,
+        "shared_poly_m10_total_us": 1557.88,
+        "shared_poly_m10_err": 0.99998444,
+        "shared_poly_m10_wmqk_unamort_bytes": 3790,
+        "shared_poly_m96_total_us": 69047.92,
+        "shared_poly_m96_err": 0.06427373,
+        "fresh_rational_m10_us": 223256.04,
+        "fresh_rational_m10_err": 0.00039637,
+        "shared_rational_m10_total_us": 3129.75,
+        "shared_rational_m10_fp64_err": 0.00039637,
+        "shared_rational_wmrk_regen_unamort_bytes": 4214,
+        "shared_rational_wmrk_cached_unamort_bytes": 15478
+      }
+    ]
+  },
+  "hankel_realization_0_and_blind_op_1": {
+    "exact_rational_hankel_foundation_suite": {
+      "distinct_3pole_minimal": {
+        "exact_H_eq_OK": true,
+        "rank_O": 3,
+        "rank_K": 3,
+        "rank_H": 3
+      },
+      "jordan_2x2_plus_1_vs_diag_repeated": {
+        "jordan_rank_H": 3,
+        "diag_repeated_rank_H": 2,
+        "jordan_exact_H_eq_OK": true
+      },
+      "nilpotent_delay4_window_counterexample": {
+        "short_window_2x2_rank_H": 0,
+        "full_window_4x4_rank_H": 4
+      },
+      "dark_4state_unreachable_and_unobservable": {
+        "n_physical": 4,
+        "rank_O": 3,
+        "rank_K": 3,
+        "rank_H_minimal": 2,
+        "exact_H_eq_OK": true
+      },
+      "gl3_similarity_gauge_invariance": {
+        "internal_A_equal": false,
+        "markov_outputs_identical_over_Q": true
+      },
+      "generating_function_resolvent_identity": {
+        "z_eval": "1/3",
+        "g_resolvent_exact_q": "27/14",
+        "series_40term_abs_err": 8.977001331856959e-32
+      }
+    },
+    "identifiability_across_6_interfaces": [
+      {
+        "interface": "1_FullState_MultiInput_MIMO",
+        "n_phys": 5,
+        "reach_dim": 5,
+        "obs_dim": 5,
+        "minimal_order": 5,
+        "recovered_hankel_rank": 5,
+        "oracle_observations_charged": 16,
+        "pole_recovery_max_err": 0.0,
+        "transfer_func_rel_err": 0.0,
+        "whkl_container_bytes": 252,
+        "whkl_unamortized_bytes": 400
+      },
+      {
+        "interface": "2a_SingleScalar_Passive_N24",
+        "n_phys": 5,
+        "reach_dim": 3,
+        "obs_dim": 4,
+        "minimal_order": 2,
+        "recovered_hankel_rank": 2,
+        "oracle_observations_charged": 24,
+        "visible_pole_recovery_max_err": 0.0,
+        "matrix_pencil_visible_pole_err": 0.0,
+        "dark_modes_unrecovered_count": 3,
+        "siso_transfer_func_rel_err": 0.0,
+        "whkl_container_bytes": 44
+      },
+      {
+        "interface": "2b_SingleScalar_Passive_Extended_N256",
+        "n_phys": 5,
+        "reach_dim": 3,
+        "obs_dim": 4,
+        "minimal_order": 2,
+        "recovered_hankel_rank": 2,
+        "oracle_observations_charged": 256,
+        "visible_pole_recovery_max_err": 0.0,
+        "matrix_pencil_visible_pole_err": 0.0,
+        "dark_modes_unrecovered_count": 3,
+        "siso_transfer_func_rel_err": 0.0,
+        "whkl_container_bytes": 44
+      },
+      {
+        "interface": "3_Active_MultiInput_SingleOutput_N16x2",
+        "n_phys": 5,
+        "reach_dim": 5,
+        "obs_dim": 4,
+        "minimal_order": 4,
+        "recovered_hankel_rank": 4,
+        "oracle_observations_charged": 32,
+        "visible_4pole_recovery_max_err": 0.0,
+        "unobservable_mode4_still_hidden": true,
+        "transfer_func_rel_err": 0.0
+      },
+      {
+        "interface": "4_Active_2Input_2Output_MIMO_N13x4",
+        "n_phys": 5,
+        "reach_dim": 5,
+        "obs_dim": 5,
+        "minimal_order": 5,
+        "recovered_hankel_rank": 5,
+        "oracle_observations_charged": 52,
+        "all_5_poles_recovery_max_err": 0.0,
+        "internal_matrix_diff_vs_a_phys": 1.8808,
+        "transfer_func_rel_err": 0.0
+      },
+      {
+        "interface": "5_Noisy_Active_MIMO_sigma_1e-06",
+        "recovered_hankel_rank": 5,
+        "hankel_cond_r": 20.368,
+        "transfer_func_rel_err": 2e-06
+      },
+      {
+        "interface": "5_Noisy_Active_MIMO_sigma_1e-03",
+        "recovered_hankel_rank": 5,
+        "hankel_cond_r": 20.14,
+        "transfer_func_rel_err": 0.000934
+      }
+    ],
+    "balanced_truncation_frontier": [
+      {
+        "retained_order_r": 2,
+        "measured_hinf_rel_err": 0.03656168,
+        "theoretical_2sum_hsv_tail_bound": 0.74183089,
+        "whkl_bytes": 44
+      },
+      {
+        "retained_order_r": 4,
+        "measured_hinf_rel_err": 0.00010402,
+        "theoretical_2sum_hsv_tail_bound": 0.00289929,
+        "whkl_bytes": 108
+      },
+      {
+        "retained_order_r": 6,
+        "measured_hinf_rel_err": 0.0,
+        "theoretical_2sum_hsv_tail_bound": 3e-08,
+        "whkl_bytes": 204
+      }
+    ]
+  },
+  "projection_memory_resolvent_0": {
+    "bibliographic_audit": {
+      "excluded_wrong_doi": "10.1016/j.jcp.2020.109398 is Wang & Qian (JCP 2020) on topology optimization, NOT Mori-Zwanzig.",
+      "excluded_inactive_pmc": "PMC5627381 does not index an active Mori-Zwanzig paper.",
+      "verified_citations": [
+        "Chorin, Hald & Kupferman (PNAS 97(7):2968-2973, 2000)",
+        "Wang, Ripamonti & Hesthaven (J. Comput. Phys. 410:109402, 2020, doi:10.1016/j.jcp.2020.109402)",
+        "Lin & Lu (J. Comput. Phys. 424:109864, 2021, doi:10.1016/j.jcp.2020.109864)"
+      ]
+    },
+    "MZ1_FastBath_ShortMemory": {
+      "nx": 2,
+      "nz": 4,
+      "bath_spectral_abscissa": -6.0,
+      "mz_variation_of_constants_euler_rmse": 0.014609,
+      "laplace_resolvent_quadrature_err": 9.844e-05,
+      "arms": {
+        "Full_Markovian": {
+          "retained_state_dim": 6,
+          "history_len": 0,
+          "repr_bytes": 160,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.0
+        },
+        "Reduced_NoMemory": {
+          "retained_state_dim": 2,
+          "history_len": 0,
+          "repr_bytes": 32,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.086362
+        },
+        "Reduced_FiniteHistory_ARX": {
+          "retained_state_dim": 2,
+          "history_len": 10,
+          "repr_bytes": 176,
+          "memory_buffer_bytes": 160,
+          "horizon_rmse": 0.192536
+        },
+        "Reduced_FIR_MemoryKernel": {
+          "retained_state_dim": 2,
+          "history_len": 25,
+          "repr_bytes": 432,
+          "memory_buffer_bytes": 400,
+          "horizon_rmse": 0.004981
+        },
+        "Reduced_RationalResolvent_AuxModes": {
+          "retained_state_dim": 4,
+          "history_len": 0,
+          "repr_bytes": 80,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.001987,
+          "bath_hsv": [
+            0.088235,
+            0.013271,
+            0.000162,
+            4e-06
+          ]
+        }
+      }
+    },
+    "MZ2_SlowResonantBath_LongMemory": {
+      "nx": 2,
+      "nz": 4,
+      "bath_spectral_abscissa": -0.22,
+      "mz_variation_of_constants_euler_rmse": 0.019112,
+      "laplace_resolvent_quadrature_err": 3.09e-05,
+      "arms": {
+        "Full_Markovian": {
+          "retained_state_dim": 6,
+          "history_len": 0,
+          "repr_bytes": 160,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.0
+        },
+        "Reduced_NoMemory": {
+          "retained_state_dim": 2,
+          "history_len": 0,
+          "repr_bytes": 32,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.465811
+        },
+        "Reduced_FiniteHistory_ARX": {
+          "retained_state_dim": 2,
+          "history_len": 10,
+          "repr_bytes": 176,
+          "memory_buffer_bytes": 160,
+          "horizon_rmse": 2.107964
+        },
+        "Reduced_FIR_MemoryKernel": {
+          "retained_state_dim": 2,
+          "history_len": 20,
+          "repr_bytes": 352,
+          "memory_buffer_bytes": 320,
+          "horizon_rmse": 0.215427
+        },
+        "Reduced_RationalResolvent_AuxModes": {
+          "retained_state_dim": 4,
+          "history_len": 0,
+          "repr_bytes": 80,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.014003,
+          "bath_hsv": [
+            2.073403,
+            2.021202,
+            0.003399,
+            3.4e-05
+          ]
+        }
+      }
+    },
+    "MZ3_SufficientObservedState_ZeroMemoryControl": {
+      "nx": 2,
+      "nz": 4,
+      "bath_spectral_abscissa": -0.22,
+      "mz_variation_of_constants_euler_rmse": 0.019616,
+      "laplace_resolvent_quadrature_err": 0.0,
+      "arms": {
+        "Full_Markovian": {
+          "retained_state_dim": 6,
+          "history_len": 0,
+          "repr_bytes": 160,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.0
+        },
+        "Reduced_NoMemory": {
+          "retained_state_dim": 2,
+          "history_len": 0,
+          "repr_bytes": 32,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.0
+        },
+        "Reduced_FiniteHistory_ARX": {
+          "retained_state_dim": 2,
+          "history_len": 10,
+          "repr_bytes": 176,
+          "memory_buffer_bytes": 160,
+          "horizon_rmse": 0.386763
+        },
+        "Reduced_FIR_MemoryKernel": {
+          "retained_state_dim": 2,
+          "history_len": 25,
+          "repr_bytes": 432,
+          "memory_buffer_bytes": 400,
+          "horizon_rmse": 0.000625
+        },
+        "Reduced_RationalResolvent_AuxModes": {
+          "retained_state_dim": 4,
+          "history_len": 0,
+          "repr_bytes": 80,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.000625,
+          "bath_hsv": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "MZ4_UnobservedHiddenInit_z0_IrreducibleTransientControl": {
+      "nx": 2,
+      "nz": 4,
+      "bath_spectral_abscissa": -0.22,
+      "mz_variation_of_constants_euler_rmse": 0.035012,
+      "laplace_resolvent_quadrature_err": 3.09e-05,
+      "arms": {
+        "Full_Markovian": {
+          "retained_state_dim": 6,
+          "history_len": 0,
+          "repr_bytes": 160,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.0
+        },
+        "Reduced_NoMemory": {
+          "retained_state_dim": 2,
+          "history_len": 0,
+          "repr_bytes": 32,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.534734
+        },
+        "Reduced_FiniteHistory_ARX": {
+          "retained_state_dim": 2,
+          "history_len": 10,
+          "repr_bytes": 176,
+          "memory_buffer_bytes": 160,
+          "horizon_rmse": 1.876068
+        },
+        "Reduced_FIR_MemoryKernel": {
+          "retained_state_dim": 2,
+          "history_len": 25,
+          "repr_bytes": 432,
+          "memory_buffer_bytes": 400,
+          "horizon_rmse": 0.409495
+        },
+        "Reduced_RationalResolvent_AuxModes": {
+          "retained_state_dim": 4,
+          "history_len": 0,
+          "repr_bytes": 80,
+          "memory_buffer_bytes": 0,
+          "horizon_rmse": 0.40007,
+          "bath_hsv": [
+            2.073403,
+            2.021202,
+            0.003399,
+            3.4e-05
+          ]
+        }
+      }
+    }
+  }
+}

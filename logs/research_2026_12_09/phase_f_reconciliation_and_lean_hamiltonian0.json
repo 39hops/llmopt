@@ -1,0 +1,689 @@
+{
+  "experiment": "PHASE_F_RECONCILIATION_0_AND_LEAN_HAMILTONIAN_CERT_0",
+  "baseline_main_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+  "execution_head_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+  "script_relpath": "scripts/study_phase_f_reconciliation_and_lean_hamiltonian.py",
+  "script_sha256": "ec0367489b70ecb642f4911c183969628b73b537a5be001b8c230bcf1d27485a",
+  "module_sha256s": {
+    "llmopt/weightspace/lean_hamiltonian_cert.py": "7e5f6de03bc16e47850e437b8e3bcabc9a63b51b7019c0fccefa6305d9aed0f6",
+    "llmopt/weightspace/lean_taylor_cert.py": "0fa6cea9651d1d5fe2bace156a59cfc74a3aaf7e72c20d29f4e9b0d5953c2e55",
+    "llmopt/weightspace/belief_and_generators.py": "26a27b3a8e7deceb04c3c43c83161d2769e07ebf103d5a8a3c448e37518ad1f2"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 34.233,
+  "section_3_1_finite_info_reconciliation": {
+    "n_mdl_lt_n_alg_counterexample": {
+      "ambient_hypothesis_class": "degree_20_polynomials_1D",
+      "ambient_N_alg": 21,
+      "true_submodel": "2 * x0 (51 B WCRD, delta_y = 1e-7)",
+      "measured_N_MDL": 16,
+      "n_mdl_strictly_less_than_n_alg": true,
+      "trace": [
+        {
+          "N": 4,
+          "null_wmdl_bytes": 38,
+          "compact_submodel_wmdl_bytes": 73,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 5,
+          "null_wmdl_bytes": 39,
+          "compact_submodel_wmdl_bytes": 74,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 6,
+          "null_wmdl_bytes": 46,
+          "compact_submodel_wmdl_bytes": 75,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 7,
+          "null_wmdl_bytes": 47,
+          "compact_submodel_wmdl_bytes": 76,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 8,
+          "null_wmdl_bytes": 54,
+          "compact_submodel_wmdl_bytes": 77,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 9,
+          "null_wmdl_bytes": 55,
+          "compact_submodel_wmdl_bytes": 78,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 10,
+          "null_wmdl_bytes": 62,
+          "compact_submodel_wmdl_bytes": 79,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 11,
+          "null_wmdl_bytes": 63,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 12,
+          "null_wmdl_bytes": 70,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 13,
+          "null_wmdl_bytes": 71,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 14,
+          "null_wmdl_bytes": 78,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 15,
+          "null_wmdl_bytes": 79,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": false,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 16,
+          "null_wmdl_bytes": 86,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": true,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 17,
+          "null_wmdl_bytes": 87,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": true,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 18,
+          "null_wmdl_bytes": 94,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": true,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 19,
+          "null_wmdl_bytes": 95,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": true,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 20,
+          "null_wmdl_bytes": 102,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": true,
+          "ambient_deg20_algebraically_identifiable": false
+        },
+        {
+          "N": 21,
+          "null_wmdl_bytes": 103,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": true,
+          "ambient_deg20_algebraically_identifiable": true
+        },
+        {
+          "N": 22,
+          "null_wmdl_bytes": 110,
+          "compact_submodel_wmdl_bytes": 80,
+          "mdl_prefers_compact_rule": true,
+          "ambient_deg20_algebraically_identifiable": true
+        }
+      ]
+    },
+    "fine_linear_grid_crossover": {
+      "F1_Poly_Deg4": {
+        "exact_fine_grid_crossover_N": 52,
+        "powers_of_two_reported_in_phase_e": 64,
+        "rows": [
+          {
+            "N": 16,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 20,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 24,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 28,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 32,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 36,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 40,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 44,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 48,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 52,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 94,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 56,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 94,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 60,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 94,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 64,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 94,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 68,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 94,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 72,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 94,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          }
+        ]
+      },
+      "F5_Nested_CosPiTanh": {
+        "exact_fine_grid_crossover_N": 40,
+        "powers_of_two_reported_in_phase_e": 64,
+        "rows": [
+          {
+            "N": 16,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 20,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 24,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 28,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 32,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 36,
+            "status": "ABSTAINED_WABS",
+            "L_N_star_eps2em2_bytes": null,
+            "wabs_container_bytes": 12,
+            "wabs_unamortized_bytes": 28
+          },
+          {
+            "N": 40,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 59,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 44,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 59,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 48,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 59,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 52,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 59,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 56,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 59,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 60,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 59,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 64,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 59,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 68,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 59,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          },
+          {
+            "N": 72,
+            "status": "DISCOVERED_EXECUTABLE",
+            "L_N_star_eps2em2_bytes": 59,
+            "ood_rmse": 0.0,
+            "symbolic_class": "EXACT_IDENTITY"
+          }
+        ]
+      }
+    },
+    "shared_cached_noisy_oracle_f10": [
+      {
+        "oracle_query_budget": 64,
+        "active_shared_noisy_unique_queries_mean": 64.0,
+        "chebyshev_passive_unique_queries_mean": 64.0,
+        "active_shared_noisy_ood_rmse_mean": 0.282761,
+        "chebyshev_passive_ood_rmse_mean": 0.282761
+      },
+      {
+        "oracle_query_budget": 128,
+        "active_shared_noisy_unique_queries_mean": 128.0,
+        "chebyshev_passive_unique_queries_mean": 128.0,
+        "active_shared_noisy_ood_rmse_mean": 0.021196,
+        "chebyshev_passive_ood_rmse_mean": 0.001442
+      },
+      {
+        "oracle_query_budget": 256,
+        "active_shared_noisy_unique_queries_mean": 256.0,
+        "chebyshev_passive_unique_queries_mean": 256.0,
+        "active_shared_noisy_ood_rmse_mean": 0.000455,
+        "chebyshev_passive_ood_rmse_mean": 0.010227
+      }
+    ],
+    "two_d_active_vs_relabeled_so2_symmetry": {
+      "phase_e_nominal_2d_arm_true_identity": "Symmetry_Paired_SO2_2D (0.0 ms active acquisition in Phase E)",
+      "asymmetric_2d_peak_N48_genuine_active_rmse": 0.055598,
+      "asymmetric_2d_peak_N48_so2_paired_rmse": 0.151965,
+      "genuine_2d_active_queries_charged": 48
+    },
+    "fixture_f4_formula_reconciliation": {
+      "phase_e_code_formula": "abs(x0 - 0.25) + 0.5 * x0",
+      "phase_e_prereg_prose_label": "abs(x - 0.37) + 0.4 * x",
+      "impact": "Documentation label reconciled to shipped code formula; discontinuity and active-vs-clustered 64 vs 128 result unchanged."
+    }
+  },
+  "section_3_5_compression_and_physics_reconciliation": {
+    "independent_decoder_arithmetic_coding": {
+      "markov1_V8_exact_H_bits_per_tok": 1.5,
+      "markov1_exact_analytical_KL_bits_per_tok": 0.038194,
+      "all_16_trials_independent_decoder_roundtrip_exact": true,
+      "mean_serialized_payload_bytes_256tok": 49.31,
+      "charged_model_wdsl_bytes": 57,
+      "runtime_dependency_bytes": 112,
+      "unclipped_sample_ce_minus_H_min": -0.052017,
+      "unclipped_sample_ce_minus_H_max": 0.070217,
+      "unclipped_sample_ce_minus_H_mean": 0.01821,
+      "n_of_16_finite_sequences_below_asymptotic_H": 4,
+      "thue_morse_bitwise_dsl_discovered": "bitwise_popcount_mask65535",
+      "thue_morse_model_bytes": 16,
+      "thue_morse_512tok_payload_bytes": 1,
+      "thue_morse_independent_decoder_roundtrip_exact": true
+    },
+    "physics_sindy_and_matched_integrators_vs_dt0p001_ref": {
+      "H3_NonlinearPendulum": {
+        "Dictionary_Hamiltonian_MathIR": {
+          "repr_bytes": 74,
+          "rk4": {
+            "traj_rmse_vs_dt0p001_ref": 3e-08,
+            "max_energy_drift_T100": 2.2e-09
+          },
+          "implicit_midpoint": {
+            "traj_rmse_vs_dt0p001_ref": 0.00080539,
+            "max_energy_drift_T100": 8.4754e-06
+          }
+        },
+        "SINDy_STLSQ_14TermLib": {
+          "repr_bytes": 26,
+          "rk4": {
+            "traj_rmse_vs_dt0p001_ref": 3e-08,
+            "max_energy_drift_T100": 2.2e-09
+          },
+          "implicit_midpoint": {
+            "traj_rmse_vs_dt0p001_ref": 0.00080539,
+            "max_energy_drift_T100": 8.4754e-06
+          }
+        },
+        "Unrestricted_Component_MathIR": {
+          "repr_bytes": 113,
+          "rk4": {
+            "traj_rmse_vs_dt0p001_ref": 3e-08,
+            "max_energy_drift_T100": 2.2e-09
+          },
+          "implicit_midpoint": {
+            "traj_rmse_vs_dt0p001_ref": 0.00080539,
+            "max_energy_drift_T100": 8.4754e-06
+          }
+        },
+        "KnownArch_HNN": {
+          "repr_bytes": 2394,
+          "rk4": {
+            "traj_rmse_vs_dt0p001_ref": 0.35002149,
+            "max_energy_drift_T100": 0.0025628838
+          },
+          "implicit_midpoint": {
+            "traj_rmse_vs_dt0p001_ref": 0.34923184,
+            "max_energy_drift_T100": 0.0025569431
+          }
+        }
+      },
+      "H4_NonseparableQuartic": {
+        "Dictionary_Hamiltonian_MathIR": {
+          "repr_bytes": 85,
+          "rk4": {
+            "traj_rmse_vs_dt0p001_ref": 6.1e-07,
+            "max_energy_drift_T100": 3.06e-08
+          },
+          "implicit_midpoint": {
+            "traj_rmse_vs_dt0p001_ref": 0.00384772,
+            "max_energy_drift_T100": 3.83219e-05
+          }
+        },
+        "SINDy_STLSQ_14TermLib": {
+          "repr_bytes": 36,
+          "rk4": {
+            "traj_rmse_vs_dt0p001_ref": 6.1e-07,
+            "max_energy_drift_T100": 3.06e-08
+          },
+          "implicit_midpoint": {
+            "traj_rmse_vs_dt0p001_ref": 0.00384772,
+            "max_energy_drift_T100": 3.83219e-05
+          }
+        },
+        "Unrestricted_Component_MathIR": {
+          "repr_bytes": 124,
+          "rk4": {
+            "traj_rmse_vs_dt0p001_ref": 6.1e-07,
+            "max_energy_drift_T100": 3.06e-08
+          },
+          "implicit_midpoint": {
+            "traj_rmse_vs_dt0p001_ref": 0.00384772,
+            "max_energy_drift_T100": 3.83219e-05
+          }
+        },
+        "KnownArch_HNN": {
+          "repr_bytes": 2394,
+          "rk4": {
+            "traj_rmse_vs_dt0p001_ref": 0.1466251,
+            "max_energy_drift_T100": 0.005432308
+          },
+          "implicit_midpoint": {
+            "traj_rmse_vs_dt0p001_ref": 0.15044124,
+            "max_energy_drift_T100": 0.0054431282
+          }
+        }
+      }
+    }
+  },
+  "section_3_6_verification_and_lean_hamiltonian": {
+    "two_tanh_rlct_diffeomorphism_and_quenching_audit": {
+      "diffeomorphism_jacobian_det_at_theta0": -1.0,
+      "normal_form_K_ratio_mean": 1.011169,
+      "normal_form_K_ratio_min_max": [
+        0.5682,
+        1.897288
+      ],
+      "exact_asymptotic_rlct_at_0_0_1_m1": "1/2 + min(1/2, 1/6) = 2/3",
+      "exact_local_morse_bott_dim_over_2_at_1_1_1_m1": 1.0,
+      "estimated_n_required_to_quench_eta2_w2_6_at_r0p15": 786611.8,
+      "honest_qualification": "Analytic local RLCT 2/3 at (0,0,1,-1) and Morse-Bott 1.0 at (1,1,1,-1) are exact asymptotic identities, whereas finite-n MC (n<=1e5) and localized SGLD remain non-asymptotic and variable because quenching eta^2 * w2^6 at radius 0.15 requires n ~ 7.9e5."
+    },
+    "phase_e_receipt_provenance_table": [
+      {
+        "receipt_relpath": "logs/research_2026_12_08/finite_information_learning0.json",
+        "size_bytes": 108112,
+        "sha256": "973fb319aa89fac74481ee99af4e35868b6ced081ea8d8e6983f76781609965b",
+        "recorded_precommit_git_sha": "efff33b4ff3e4fd139573f28762da9f30461c582",
+        "committed_in_branch_sha": "f9049cd6",
+        "merged_main_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+        "tracked_in_git": true
+      },
+      {
+        "receipt_relpath": "logs/research_2026_12_08/math_ir_generalization1_and_portfolio0.json",
+        "size_bytes": 37846,
+        "sha256": "b79a02e35362f3641b45ad90fef892ebf6164347c58216dce245bb14ec2df80b",
+        "recorded_precommit_git_sha": "efff33b4ff3e4fd139573f28762da9f30461c582",
+        "committed_in_branch_sha": "f9049cd6",
+        "merged_main_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+        "tracked_in_git": true
+      },
+      {
+        "receipt_relpath": "logs/research_2026_12_08/phase_e_reconciliation_and_lean_taylor0.json",
+        "size_bytes": 17637,
+        "sha256": "430ee83dee086ee9813cc7aa85cecbea30e5422fb8d9383c2b7f5a4965ac841c",
+        "recorded_precommit_git_sha": "efff33b4ff3e4fd139573f28762da9f30461c582",
+        "committed_in_branch_sha": "f9049cd6",
+        "merged_main_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+        "tracked_in_git": true
+      },
+      {
+        "receipt_relpath": "logs/research_2026_12_08/physics_distill1_lang_bridge0_and_qwen_atlas1.json",
+        "size_bytes": 100883,
+        "sha256": "6421a89868ebdaf624ee6638b36a5fce98ab0391d14a399a1e16f3f4be8f3490",
+        "recorded_precommit_git_sha": "efff33b4ff3e4fd139573f28762da9f30461c582",
+        "committed_in_branch_sha": "f9049cd6",
+        "merged_main_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+        "tracked_in_git": true
+      },
+      {
+        "receipt_relpath": "logs/research_2026_12_08/rational_krylov0.json",
+        "size_bytes": 119763,
+        "sha256": "e01e9905afa72affd04c27394127d8db91194cdd6096f28103b43fe446b42c33",
+        "recorded_precommit_git_sha": "efff33b4ff3e4fd139573f28762da9f30461c582",
+        "committed_in_branch_sha": "f9049cd6",
+        "merged_main_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+        "tracked_in_git": true
+      },
+      {
+        "receipt_relpath": "logs/research_2026_12_08/structural_grokking0.json",
+        "size_bytes": 45781,
+        "sha256": "3f57dba302ba1f5d22512146b0d3643f74ff33990bae341f05525a82d972bfb5",
+        "recorded_precommit_git_sha": "efff33b4ff3e4fd139573f28762da9f30461c582",
+        "committed_in_branch_sha": "f9049cd6",
+        "merged_main_sha": "b11537ae10e6b488adf7128f8c72f7c53bf4f45f",
+        "tracked_in_git": true
+      }
+    ],
+    "phase_e_lean_taylor_reverification": {
+      "scope_qualification": "Concrete emitted theorem instances (9 theorems across 8 specs), not a reflective Lean verifier for arbitrary MathIR programs.",
+      "lean_verified": true,
+      "num_theorems_checked": 9,
+      "compile_wall_s": 16.4053,
+      "only_standard_lean_axioms": true
+    },
+    "lean_hamiltonian_cert_0": {
+      "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "ast_compiled_from_math_ir": true,
+      "num_certificate_specs": 8,
+      "num_theorems_checked": 8,
+      "lean_verified": true,
+      "compile_wall_s": 3.0352,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "",
+      "certificates": [
+        {
+          "cert_id": "H_CERT_1_CanonicalDirectionalConservation",
+          "category": "canonical_skew_gradient_identity",
+          "theorem_name": "lean_ham1_directional_conservation_general",
+          "source_expression": "F = J grad H => grad H^T J grad H = 0",
+          "claim_summary": "Exact skew-orthogonality of canonical Hamiltonian vector fields along level sets",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "H_CERT_2_DiscoveredH1_MidpointSymplecticAndExactQuadraticEnergy",
+          "category": "ast_compiled_quadratic_hamiltonian",
+          "theorem_name": "lean_ham2_discovered_h1_symplectic_and_midpoint_exact",
+          "source_expression": "(((1 / 2) * (p^2)) + (2 * (q^2)))",
+          "claim_summary": "AST-compiled H1 satisfies midpoint equations, det(DM)=1 symplecticity, and exact quadratic H(z1)=H(z0) for all h",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "H_CERT_3_DiscoveredH2_Coupled2DOF_Symplectic",
+          "category": "ast_compiled_coupled_2dof_hamiltonian",
+          "theorem_name": "lean_ham3_discovered_h2_coupled_2dof_conservation",
+          "source_expression": "((((((1 / 2) * (p1^2)) + ((1 / 2) * (p2^2))) + ((1 / 2) * (q1^2))) + ((1 / 2) * (q2^2))) + ((1 / 2) * ((q1 - q2)^2)))",
+          "claim_summary": "AST-compiled 2-DOF coupled Hamiltonian has exact directional conservation and symmetric coupling forces",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "H_CERT_4_DiscoveredH4_Nonseparable_SymplecticJacobian",
+          "category": "ast_compiled_nonseparable_hamiltonian",
+          "theorem_name": "lean_ham4_discovered_h4_nonseparable_symplectic_jacobian",
+          "source_expression": "((((1 / 2) * (1 + (q^2))) * (p^2)) + ((1 / 2) * (q^2)))",
+          "claim_summary": "AST-compiled nonseparable H4 has strictly positive mass 1+q^2>=1, tr(DF)=2qp-2qp=0, and grad H^T F = 0",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "H_CERT_5_SymplecticMidpoint_DoesNotConserveNonQuadraticEnergy",
+          "category": "symplecticity_vs_energy_distinction",
+          "theorem_name": "lean_ham5_symplectic_midpoint_not_exact_energy_on_quartic",
+          "source_expression": "H(q,p) = (1/2)p^2 + (1/4)q^4, z0=(0, 5/2) -> z1=(2, 3/2) at h=1",
+          "claim_summary": "Exact implicit midpoint step on quartic H violates exact energy conservation (Delta H = 2 != 0)",
+          "expected_status": "COUNTEREXAMPLE_WITNESS_PROVED"
+        },
+        {
+          "cert_id": "H_CERT_6_QuarticMidpoint_CertifiedLocalEnergyBound",
+          "category": "certified_local_midpoint_error_bound",
+          "theorem_name": "lean_ham6_quartic_midpoint_certified_local_energy_bound",
+          "source_expression": "Delta H = (h^3 / 4) * q_mid * p_mid^3 => |Delta H| <= 1/4000 on [-1,1]^2 at h<=1/10",
+          "claim_summary": "Exact O(h^3) one-step midpoint energy residual identity and certified rational local error bound <= 1/4000",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "H_CERT_7_DissipativeD5_ImpossibilityWitness",
+          "category": "dissipative_rejection_counterexample",
+          "theorem_name": "lean_ham7_dissipative_d5_non_hamiltonian_witness",
+          "source_expression": "D5: dq/dt = p, dp/dt = -4q - (3/10)p (tr(DF) = -3/10 != 0)",
+          "claim_summary": "Nonzero phase-space divergence makes symmetric Hessian C^2 Hamiltonian realization impossible",
+          "expected_status": "REJECTED_DISSIPATIVE_PROVED"
+        },
+        {
+          "cert_id": "H_CERT_8_FoundationD_NonuniformGronwallBound",
+          "category": "foundation_d_rigorous_error_propagation",
+          "theorem_name": "lean_ham8_foundation_d_nonuniform_error_bound",
+          "source_expression": "e_{k+1} <= L_k e_k + eta_k (L_k >= 0) iterated over arbitrary horizon K",
+          "claim_summary": "Machine-checked inductive proof of Foundation D nonuniform finite-step error propagation",
+          "expected_status": "CERTIFIED_PROVED"
+        }
+      ]
+    }
+  }
+}

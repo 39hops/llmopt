@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 212, reproduce-pinned 10, results-cited 620, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1041; library rows that are also doc-cited: 206)
+Census: library 212, reproduce-pinned 10, results-cited 626, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1047; library rows that are also doc-cited: 206)
 
 ## scratch/
 
@@ -771,7 +771,7 @@ Census: library 212, reproduce-pinned 10, results-cited 620, spec-cited 74, tool
 | streamwd | streamwd_complete.py | UNCITED | — | — | — | — | — | — |
 | streamwd | streamwd_v2.py | results-cited | RESULTS, specs | RESULTS×2, specs×3 | — | 1 | — | — |
 | successors | successors_acceptance.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
-| sym | sym_birth.py | library | RESULTS, specs | RESULTS×20, specs×7 | 1 | 8 | — | — |
+| sym | sym_birth.py | library | RESULTS, specs | RESULTS×21, specs×7 | 1 | 8 | — | — |
 | sym | sym_convert.py | results-cited | RESULTS, specs | RESULTS×2, specs×4 | — | — | — | — |
 | sym | sym_spectrum.py | results-cited | RESULTS, specs | RESULTS×1, specs×2 | — | — | — | — |
 | sym45 | sym45.py | spec-cited | specs | specs×1 | — | 1 | — | — |
@@ -966,6 +966,7 @@ Census: library 212, reproduce-pinned 10, results-cited 620, spec-cited 74, tool
 | gen | gen_phase_d_addendum_krylov_plots_and_tables.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | gen | gen_phase_d_plots_and_tables.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_e_plots_and_tables.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| gen | gen_phase_f_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_policy_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_prereg_adjudication_pins.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
 | gen | gen_proposer_data.py | results-cited | RESULTS, specs | RESULTS×1, specs×9 | — | — | 1 | — |
@@ -1011,7 +1012,9 @@ Census: library 212, reproduce-pinned 10, results-cited 620, spec-cited 74, tool
 | step | step_grpo_micro.py | library | RESULTS, specs, TOOLING | RESULTS×45, specs×26, TOOLING×2 | 95 | 4 | 3 | — |
 | study | study_axiom_difficulty_replication.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | study | study_axiom_rational_int_v2.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_belief_geometry_portfolio_learned1_and_mdl_frontier.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_challenges_2a_2h_and_qwen_s16_perm.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
+| study | study_chaos_precision_horizon_and_koopman.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_complex_commutant_codec_and_efficiency.py | results-cited | RESULTS | RESULTS×9 | — | — | — | — |
 | study | study_complex_representation_qwen_and_marc.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_dimprec2_infogeom_multilayer_and_stellar.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
@@ -1031,15 +1034,18 @@ Census: library 212, reproduce-pinned 10, results-cited 620, spec-cited 74, tool
 | study | study_numerical_storage_and_jet4.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_c_reconciliation_audit.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_phase_e_reconciliation_and_lean_taylor.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
+| study | study_phase_f_reconciliation_and_lean_hamiltonian.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_physics_distill_lang_bridge_and_qwen_atlas.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |
 | study | study_qwen38_architecture_and_identifiability.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_qwen38_bilinear_qk0_and_cert_taylor0.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_qwen38_real_tensor_symmetries.py | library | RESULTS | RESULTS×4 | 1 | — | — | — |
 | study | study_rational_krylov_and_shared_resolvents.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_rational_krylov_shared1_hankel_and_memory.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_reduction_fingerprints_sharing_and_rd.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_shared_invariant2_and_dynamics2_slt.py | results-cited | RESULTS | RESULTS×9 | — | — | — | — |
 | study | study_structural_grokking_and_mechanisms.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_structural_grokking_predict_and_dynamical_atlas.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_wc4_qualification_generalization_2d.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_wc5_prospective_and_budget.py | results-cited | RESULTS | RESULTS×7 | — | — | — | — |
 | study | study_wc6_rep_vs_extraction_and_adaptive_rd.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
