@@ -1095,6 +1095,21 @@ Receipt-derived figure generator for Phase F (`logs/research_2026_12_09/*.json`)
 - `plot_f08_portfolio_and_mdl_phase_diagram(r5: dict, out_dir: Path) -> Path`
 - `main() -> None`
 
+### scripts/gen_phase_g_plots.py
+Generate all 8 Phase G publication figures strictly from committed JSON receipts in `logs/research_2026_12_10/*.json` (`0` hardcoded experimental numbers, `0` user-home paths).
+
+- `_load_json(name: str) -> dict[str, Any]`
+- `_setup_style() -> None`
+- `plot_g01(r_rec: dict[str, Any], out_dir: Path) -> Path`
+- `plot_g02(r_hilb: dict[str, Any], out_dir: Path) -> Path`
+- `plot_g03(r_hilb: dict[str, Any], out_dir: Path) -> Path`
+- `plot_g04(r_rt: dict[str, Any], r_rec: dict[str, Any], out_dir: Path) -> Path`
+- `plot_g05(r_rt: dict[str, Any], out_dir: Path) -> Path`
+- `plot_g06(r_nl: dict[str, Any], out_dir: Path) -> Path`
+- `plot_g07(r_nl: dict[str, Any], out_dir: Path) -> Path`
+- `plot_g08(r_sm: dict[str, Any], out_dir: Path) -> Path`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1452,6 +1467,20 @@ Phase 2: GRPO from birth — the math-native 19M climbs on the Mac.
 - `logp_new(model, tok, g, dev)`
 - `main(cycles: int, src_path: str | None=None, out_path: str | None=None, d: int=384, layers: int=8, ffn: int=1536, heads: int=6, groups_n: int=GROUPS) -> None`
 
+### scripts/study_adaptive_operator_runtime_search_and_stability.py
+Phase G Priority 2 & Priority 3 (`§7 ADAPTIVE-OPERATOR-RUNTIME-0`, `§18A WOBS`, `§8 MATHEMATICAL-SEARCH-EVAL-0`, & `§9 REPRESENTATION-STABILITY-FRONTIER-0`, `100%` `scipy`-free):
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_lfsr_bits(taps: tuple[int, ...], degree: int, init_state: list[int], length: int) -> np.ndarray`
+- `build_16_heldout_runtime_workloads() -> list[AdaptiveWorkloadSpec]`
+- `_train_disjoint_pure_feature_router() -> tuple[np.ndarray, list[str], float]` — Train a ridge-regularized multi-class linear router on 24 DISJOINT synthetic tasks
+- `run_adaptive_operator_runtime_suite() -> dict[str, Any]`
+- `build_10_search_and_stability_problems() -> list[MathSearchProblem]`
+- `_train_disjoint_search_value_heuristic() -> tuple[np.ndarray, float]` — Train a 4-weight linear node-ranking heuristic on 20 synthetic expression-rewrite pairs
+- `run_math_search_and_stability_frontier_suite() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_axiom_difficulty_replication.py
 Native `axiom` replication and audit of historical SymPy difficulty records.
 
@@ -1647,6 +1676,15 @@ Primary Research Direction: `FUNCTIONAL-CIRCUIT-COMPLEXITY` (`FCC-1..3`, §3), S
 - `_run_resource_bounded_marc_marb_mdl() -> dict[str, Any]` — §13 Resource-bounded description accounting (`bytes`, `decode_ms`, `eval_us`, `verify_ms`)
 - `main() -> None`
 
+### scripts/study_hilbert_predictive_projection_and_rate_distortion.py
+Phase G Priority 1 & Priority 4b (`§6 HILBERT-PREDICTIVE-PROJECTION-0` & `§11 PREDICTIVE-RATE-DISTORTION-0`, `100%` `scipy`-free):
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `run_hilbert_predictive_projection_suite() -> dict[str, Any]`
+- `run_predictive_rate_distortion_suite() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_historical_reverify_tokenization_and_axiom_v3.py
 Historical affected-rung verification (§7), `bpb`-normalized mathematical tokenization & entropy (§8), and `axiom` v3 Rothstein-Trager + `MARB v2.3` qualification & `zstd` reconciliation (§9) (`PRE-REG TOKENIZATION-ENTROPY-AND-AXIOM-V3-0`).
 
@@ -1736,6 +1774,13 @@ Phase E Priority 4 & Priority 5: 1. `MATH-IR-DISCOVERY-GENERALIZATION-1` (§8): 
 - `run_representation_portfolio_study() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_nonlinear_mz_hippo_conjugacy_and_excitation.py
+Phase G Priority 4a, Priority 4c, & Priority 5 (`§10 MORI-ZWANZIG-NONLINEAR-1`, `§12 HIPPO-MEMORY-PROJECTION-0`, `§13 DYNAMICAL-CONJUGACY-DISCOVERY-0`, & `§14 PERSISTENT-EXCITATION-LEARNING-0`, `100%` `scipy`-free):
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `main() -> None`
+
 ### scripts/study_numerical_storage_and_jet4.py
 Bounded study of hash-addressed numerical storage, reversible delta/plane compression, MARB v2.1 indexed tensor lookup, Mac M3 Pro memory-bandwidth roofline, and 4th-order weight-circuit Maclaurin jet invariants (PRE-REG HASH-NUMERICAL-STORAGE-AND-ROOFLINE-0).
 
@@ -1790,6 +1835,19 @@ Phase F Priority 0 & Priority 9a (`§3.1–§3.6` Reconciliation & `§16 LEAN-HA
 - `_fit_sindy_stlsq_1dof(z_tr: np.ndarray, dz_tr: np.ndarray, threshold: float=0.04) -> tuple[np.ndarray, Callable[[np.ndarray], np.ndarray], int]` — SINDy Sequential Thresholded Least Squares (`Brunton, Proctor & Kutz 2016, arXiv:1509.03580`)
 - `run_section_3_5_compression_and_physics_reconciliation() -> dict[str, Any]` — 1. Independent decoder-side probability regeneration + exact KL vs unclipped finite-sample fluctuations.
 - `run_section_3_6_verification_and_provenance(discovered_poly_progs: dict[str, MathIRProgram]) -> dict[str, Any]` — 1. Independent numerical/Jacobian audit of the local diffeomorphism at `(0, 0, 1, -1)`
+- `main() -> None`
+
+### scripts/study_phase_g_reconciliation_and_lean_transcendental.py
+Phase G Priority 0 & Priority 7b (`§4.1–§4.5` Phase F Independent Reconciliation & `§17 LEAN-TRANSCENDENTAL-SYMPLECTIC-1`):
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `run_section_4_1_and_4_2_routing_and_krylov() -> dict[str, Any]`
+- `_solve_vandermonde_deg2_exact_q(xs: list[Fraction], ys: list[Fraction]) -> list[Fraction]` — Exact Gauss-Jordan solver over `Q` for `c0 + c1*x + c2*x^2 = y` on 3 distinct points.
+- `run_section_4_3_chaos_and_periodic_reconciliation() -> dict[str, Any]`
+- `_box_slope_on_pts(pts_2d: np.ndarray, grids: tuple[int, ...]=(8, 16, 32, 64)) -> tuple[float, dict[int, int]]`
+- `run_section_4_4_and_4_5_grokking_mess3_and_hinf() -> dict[str, Any]`
+- `run_section_17_lean_transcendental_and_reverification() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
@@ -1949,6 +2007,28 @@ Phase F Priority 5 & Priority 9b: - `§3.3 & §10 STRUCTURAL-GROKKING-PREDICT-1`
 - `_build_6_task_token_sequences() -> dict[str, np.ndarray]` — 6 controlled length-24 token prompts in vocab `0..39` representing distinct source structures.
 - `_matrix_free_depth_jacobian_diagnostics(model: nn.Module, seq_np: np.ndarray, n_probes: int=8) -> dict[str, Any]` — Matrix-free directional perturbation propagation `delta h_{l+1} ≈ J_l delta h_l`
 - `run_dynamical_representation_atlas_0() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_structural_maturity_and_qwen38_jacobian_probe.py
+Phase G Priority 6 & Priority 7a (`§15 STRUCTURAL-MATURITY-0` & `§16 QWEN38-JACOBIAN-PROBE-0`, `100%` `scipy`-free):
+
+- `_file_sha256(path: Path) -> str`
+- `_sha256_bytes(b: bytes) -> str`
+- `_git_head() -> str`
+- `_spearman_rho_np(x: np.ndarray, y: np.ndarray) -> float` — Pure-NumPy Spearman rank correlation (`scipy`-free, average-rank tie handling).
+- `_harrell_concordance_index(event_times: np.ndarray, event_observed: np.ndarray, fast_maturity_scores: np.ndarray) -> float` — Right-censored Harrell C-index (`100%` `scipy`-free):
+- `class BilinearModularNet` (hidden, forward)
+- `_direct_f17_bivariate_deg2_solve(train_pairs: np.ndarray, train_y: np.ndarray, p_mod: int=17) -> np.ndarray` — Exact step-0 finite-field `GF(17)` interpolation of `c0 + c1 a + c2 b + c3 a^2 + c4 ab + c5 b^2 (mod 17)`
+- `_build_orbit_disjoint_split(p_mod: int, family: str, orbit_frac: float, seed: int) -> dict[str, Any]` — Partition the `153` unordered `{a, b}` symmetry orbits of `Z_17 x Z_17` cleanly into
+- `_extract_8_continuous_maturity_features(model: BilinearModularNet, split: dict[str, Any], family: str, p_mod: int=17) -> dict[str, float]` — Compute all 8 pre-registered continuous structural maturity observables at probe checkpoint.
+- `_run_single_modular_trajectory(family: str, orbit_frac: float, seed: int, probe_step: int=180, max_steps: int=2400, grok_acc_bar: float=0.85) -> dict[str, Any]`
+- `run_structural_maturity_suite() -> dict[str, Any]`
+- `_rms_norm(x: torch.Tensor, g: torch.Tensor, eps: float=1e-06) -> torch.Tensor`
+- `_l2_norm(x: torch.Tensor, eps: float=1e-06) -> torch.Tensor`
+- `_apply_partial_rope(x: torch.Tensor, positions: torch.Tensor, rotary_dim: int=64, theta: float=10000000.0) -> torch.Tensor`
+- `class ReadOnlyArmCReader` (read_fp32)
+- `_load_vendor_slice(st_path: Path, key: str) -> tuple[torch.Tensor, torch.Tensor]`
+- `run_qwen38_jacobian_probe_suite() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_wc4_qualification_generalization_2d.py

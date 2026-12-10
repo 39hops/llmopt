@@ -1,0 +1,831 @@
+{
+  "experiment": "STRUCTURAL_MATURITY_0_AND_QWEN38_JACOBIAN_PROBE_0",
+  "baseline_main_sha": "4813dc146081c9c6cbf62e5fe2707a66b4e7077e",
+  "execution_head_sha": "4813dc146081c9c6cbf62e5fe2707a66b4e7077e",
+  "script_relpath": "scripts/study_structural_maturity_and_qwen38_jacobian_probe.py",
+  "script_sha256": "9cf167152cd3890dd8ce785d703c8adb797a06309a0fc552ac8e2bdf988e2087",
+  "scipy_imported": false,
+  "wall_clock_s": 81.451,
+  "structural_maturity_0": {
+    "protocol": {
+      "n_calibration_runs": 8,
+      "n_heldout_test_runs": 24,
+      "families_evaluated": [
+        "additive_a_plus_b",
+        "quadratic_a2_plus_b2 (OOD family!)"
+      ],
+      "probe_step": 180,
+      "max_horizon_steps": 2400,
+      "n_grokked_of_24_test": 13,
+      "n_right_censored_of_24_test": 11,
+      "max_early_heldout_acc_at_step180": 1.0,
+      "step0_direct_f17_algebraic_mean_heldout_acc": 1.0
+    },
+    "pooled_24_heldout_comparison": {
+      "0_Internal_Structural_Maturity_8Feat_NoCovPrior": {
+        "final_acc_rmse": 0.53698,
+        "spearman_rho_final_acc": 0.48165,
+        "right_censored_c_index": 0.5561,
+        "event_brier_score": 0.28993
+      },
+      "0b_Combined_Coverage_Plus_Structural_Maturity": {
+        "final_acc_rmse": 0.49554,
+        "spearman_rho_final_acc": 0.57781,
+        "right_censored_c_index": 0.60488,
+        "event_brier_score": 0.24955
+      },
+      "1_Majority_Constant_Mean_Baseline": {
+        "final_acc_rmse": 0.3801,
+        "spearman_rho_final_acc": 0.0,
+        "right_censored_c_index": 0.5,
+        "event_brier_score": 0.24848
+      },
+      "2_Train_Loss_Alone_Step180": {
+        "final_acc_rmse": 0.48147,
+        "spearman_rho_final_acc": -0.12325,
+        "right_censored_c_index": 0.26341,
+        "event_brier_score": 0.30554
+      },
+      "3_Weight_Norm_Alone_Step180": {
+        "final_acc_rmse": 0.64972,
+        "spearman_rho_final_acc": 0.11419,
+        "right_censored_c_index": 0.37561,
+        "event_brier_score": 0.44838
+      },
+      "4_Dataset_Orbit_Coverage_Prior_Alone": {
+        "final_acc_rmse": 0.3577,
+        "spearman_rho_final_acc": 0.73605,
+        "right_censored_c_index": 0.76829,
+        "event_brier_score": 0.16268
+      },
+      "5_Early_Heldout_Acc_Extrapolation_Step180": {
+        "final_acc_rmse": 0.20007,
+        "spearman_rho_final_acc": 0.76116,
+        "right_censored_c_index": 0.77561,
+        "event_brier_score": 0.1785
+      }
+    },
+    "unseen_quadratic_family_ood_12_comparison": {
+      "0_Internal_Structural_Maturity_8Feat_NoCovPrior": {
+        "final_acc_rmse": 0.72251,
+        "spearman_rho_final_acc": 0.38462,
+        "right_censored_c_index": 0.64583,
+        "event_brier_score": 0.48714
+      },
+      "0b_Combined_Coverage_Plus_Structural_Maturity": {
+        "final_acc_rmse": 0.66519,
+        "spearman_rho_final_acc": 0.66434,
+        "right_censored_c_index": 0.75,
+        "event_brier_score": 0.4051
+      },
+      "1_Majority_Constant_Mean_Baseline": {
+        "final_acc_rmse": 0.34284,
+        "spearman_rho_final_acc": 0.0,
+        "right_censored_c_index": 0.5,
+        "event_brier_score": 0.22498
+      },
+      "2_Train_Loss_Alone_Step180": {
+        "final_acc_rmse": 0.5656,
+        "spearman_rho_final_acc": -0.27273,
+        "right_censored_c_index": 0.27083,
+        "event_brier_score": 0.36647
+      },
+      "3_Weight_Norm_Alone_Step180": {
+        "final_acc_rmse": 0.89535,
+        "spearman_rho_final_acc": 0.0,
+        "right_censored_c_index": 0.5,
+        "event_brier_score": 0.75
+      },
+      "4_Dataset_Orbit_Coverage_Prior_Alone": {
+        "final_acc_rmse": 0.46303,
+        "spearman_rho_final_acc": 0.73412,
+        "right_censored_c_index": 0.90625,
+        "event_brier_score": 0.15981
+      },
+      "5_Early_Heldout_Acc_Extrapolation_Step180": {
+        "final_acc_rmse": 0.12546,
+        "spearman_rho_final_acc": 0.0,
+        "right_censored_c_index": 0.5,
+        "event_brier_score": 0.25
+      }
+    },
+    "within_fixed_coverage_c70_and_c80_audit": {
+      "coverage_prior_alone_within_slice_c_index": 0.5,
+      "internal_structural_maturity_c70_c_index": 0.22222,
+      "internal_structural_maturity_c80_c_index": 0.18182,
+      "internal_structural_maturity_within_slice_mean_c_index": 0.20202
+    },
+    "heldout_trajectories": [
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.5,
+        "seed": 201,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.229359,
+          "symmetry_commutativity_defect": 0.359215,
+          "functional_mdl_bytes": 175.0,
+          "group_hankel_spectral_concentration": 0.900311,
+          "group_hankel_effective_rank": 8.329314,
+          "energy_matched_causal_intervention_gap": 0.342857,
+          "hidden_jacobian_frob_norm": 0.887783,
+          "predictive_sufficiency_kl": 0.051731,
+          "baseline_train_loss": 0.156387,
+          "baseline_weight_norm": 19.412619,
+          "baseline_early_heldout_acc": 0.0
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.0
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.5,
+        "seed": 202,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.272097,
+          "symmetry_commutativity_defect": 0.046555,
+          "functional_mdl_bytes": 170.0,
+          "group_hankel_spectral_concentration": 0.881413,
+          "group_hankel_effective_rank": 8.785704,
+          "energy_matched_causal_intervention_gap": 0.337931,
+          "hidden_jacobian_frob_norm": 0.83865,
+          "predictive_sufficiency_kl": 0.000815,
+          "baseline_train_loss": 0.130578,
+          "baseline_weight_norm": 18.889967,
+          "baseline_early_heldout_acc": 0.0
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.0
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.5,
+        "seed": 203,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.300808,
+          "symmetry_commutativity_defect": 0.061458,
+          "functional_mdl_bytes": 168.0,
+          "group_hankel_spectral_concentration": 0.862215,
+          "group_hankel_effective_rank": 9.137242,
+          "energy_matched_causal_intervention_gap": 0.489655,
+          "hidden_jacobian_frob_norm": 0.907025,
+          "predictive_sufficiency_kl": 0.001712,
+          "baseline_train_loss": 0.130731,
+          "baseline_weight_norm": 18.800425,
+          "baseline_early_heldout_acc": 0.0
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.0
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.7,
+        "seed": 201,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.128802,
+          "symmetry_commutativity_defect": 0.587917,
+          "functional_mdl_bytes": 149.0,
+          "group_hankel_spectral_concentration": 0.681657,
+          "group_hankel_effective_rank": 11.093427,
+          "energy_matched_causal_intervention_gap": 0.651741,
+          "hidden_jacobian_frob_norm": 0.877205,
+          "predictive_sufficiency_kl": 0.069086,
+          "baseline_train_loss": 0.18632,
+          "baseline_weight_norm": 20.731089,
+          "baseline_early_heldout_acc": 0.034091
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.727273
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.7,
+        "seed": 202,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.201346,
+          "symmetry_commutativity_defect": 0.120054,
+          "functional_mdl_bytes": 156.0,
+          "group_hankel_spectral_concentration": 0.686217,
+          "group_hankel_effective_rank": 11.400015,
+          "energy_matched_causal_intervention_gap": 0.421569,
+          "hidden_jacobian_frob_norm": 0.95852,
+          "predictive_sufficiency_kl": 0.003232,
+          "baseline_train_loss": 0.153657,
+          "baseline_weight_norm": 20.01391,
+          "baseline_early_heldout_acc": 0.0
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.082353
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.7,
+        "seed": 203,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.22838,
+          "symmetry_commutativity_defect": 0.146946,
+          "functional_mdl_bytes": 151.0,
+          "group_hankel_spectral_concentration": 0.699747,
+          "group_hankel_effective_rank": 10.74423,
+          "energy_matched_causal_intervention_gap": 0.557214,
+          "hidden_jacobian_frob_norm": 0.863011,
+          "predictive_sufficiency_kl": 0.005761,
+          "baseline_train_loss": 0.151464,
+          "baseline_weight_norm": 19.944696,
+          "baseline_early_heldout_acc": 0.0
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.284091
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.8,
+        "seed": 201,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.138051,
+          "symmetry_commutativity_defect": 0.627867,
+          "functional_mdl_bytes": 132.0,
+          "group_hankel_spectral_concentration": 0.595771,
+          "group_hankel_effective_rank": 11.772311,
+          "energy_matched_causal_intervention_gap": 0.53913,
+          "hidden_jacobian_frob_norm": 0.813071,
+          "predictive_sufficiency_kl": 0.059286,
+          "baseline_train_loss": 0.192498,
+          "baseline_weight_norm": 20.950342,
+          "baseline_early_heldout_acc": 0.135593
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 550,
+        "final_heldout_acc": 1.0
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.8,
+        "seed": 202,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.140939,
+          "symmetry_commutativity_defect": 0.340543,
+          "functional_mdl_bytes": 129.0,
+          "group_hankel_spectral_concentration": 0.616579,
+          "group_hankel_effective_rank": 11.728261,
+          "energy_matched_causal_intervention_gap": 0.683983,
+          "hidden_jacobian_frob_norm": 0.864319,
+          "predictive_sufficiency_kl": 0.0191,
+          "baseline_train_loss": 0.165247,
+          "baseline_weight_norm": 20.400694,
+          "baseline_early_heldout_acc": 0.103448
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.5
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.8,
+        "seed": 203,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.202602,
+          "symmetry_commutativity_defect": 0.234117,
+          "functional_mdl_bytes": 134.0,
+          "group_hankel_spectral_concentration": 0.606143,
+          "group_hankel_effective_rank": 11.723583,
+          "energy_matched_causal_intervention_gap": 0.304348,
+          "hidden_jacobian_frob_norm": 0.874917,
+          "predictive_sufficiency_kl": 0.01068,
+          "baseline_train_loss": 0.157777,
+          "baseline_weight_norm": 20.363009,
+          "baseline_early_heldout_acc": 0.050847
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.457627
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.88,
+        "seed": 201,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": 0.028476,
+          "symmetry_commutativity_defect": 0.397525,
+          "functional_mdl_bytes": 74.0,
+          "group_hankel_spectral_concentration": 0.590251,
+          "group_hankel_effective_rank": 10.823585,
+          "energy_matched_causal_intervention_gap": 0.427451,
+          "hidden_jacobian_frob_norm": 0.837329,
+          "predictive_sufficiency_kl": 0.021532,
+          "baseline_train_loss": 0.155619,
+          "baseline_weight_norm": 20.487667,
+          "baseline_early_heldout_acc": 0.823529
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 200,
+        "final_heldout_acc": 1.0
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.88,
+        "seed": 202,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.129244,
+          "symmetry_commutativity_defect": 0.557576,
+          "functional_mdl_bytes": 86.0,
+          "group_hankel_spectral_concentration": 0.570575,
+          "group_hankel_effective_rank": 12.079822,
+          "energy_matched_causal_intervention_gap": 0.683594,
+          "hidden_jacobian_frob_norm": 0.873302,
+          "predictive_sufficiency_kl": 0.042088,
+          "baseline_train_loss": 0.166523,
+          "baseline_weight_norm": 20.586798,
+          "baseline_early_heldout_acc": 0.606061
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 350,
+        "final_heldout_acc": 1.0
+      },
+      {
+        "family": "additive_a_plus_b",
+        "orbit_coverage": 0.88,
+        "seed": 203,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.143515,
+          "symmetry_commutativity_defect": 0.43012,
+          "functional_mdl_bytes": 87.0,
+          "group_hankel_spectral_concentration": 0.608206,
+          "group_hankel_effective_rank": 11.245401,
+          "energy_matched_causal_intervention_gap": 0.164706,
+          "hidden_jacobian_frob_norm": 0.919834,
+          "predictive_sufficiency_kl": 0.027929,
+          "baseline_train_loss": 0.179527,
+          "baseline_weight_norm": 20.678546,
+          "baseline_early_heldout_acc": 0.705882
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 300,
+        "final_heldout_acc": 1.0
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.5,
+        "seed": 301,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.131722,
+          "symmetry_commutativity_defect": 0.069542,
+          "functional_mdl_bytes": 150.0,
+          "group_hankel_spectral_concentration": 0.947838,
+          "group_hankel_effective_rank": 5.871711,
+          "energy_matched_causal_intervention_gap": 0.427586,
+          "hidden_jacobian_frob_norm": 0.861517,
+          "predictive_sufficiency_kl": 0.001837,
+          "baseline_train_loss": 0.084019,
+          "baseline_weight_norm": 16.803471,
+          "baseline_early_heldout_acc": 0.555556
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.784722
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.5,
+        "seed": 302,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.127239,
+          "symmetry_commutativity_defect": 0.06236,
+          "functional_mdl_bytes": 140.0,
+          "group_hankel_spectral_concentration": 0.927789,
+          "group_hankel_effective_rank": 5.919704,
+          "energy_matched_causal_intervention_gap": 0.375887,
+          "hidden_jacobian_frob_norm": 0.854656,
+          "predictive_sufficiency_kl": 0.00156,
+          "baseline_train_loss": 0.082889,
+          "baseline_weight_norm": 16.891661,
+          "baseline_early_heldout_acc": 0.716216
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 350,
+        "final_heldout_acc": 0.885135
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.5,
+        "seed": 303,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.159635,
+          "symmetry_commutativity_defect": 0.049672,
+          "functional_mdl_bytes": 150.0,
+          "group_hankel_spectral_concentration": 0.929542,
+          "group_hankel_effective_rank": 6.019296,
+          "energy_matched_causal_intervention_gap": 0.398601,
+          "hidden_jacobian_frob_norm": 0.879627,
+          "predictive_sufficiency_kl": 0.000881,
+          "baseline_train_loss": 0.081225,
+          "baseline_weight_norm": 16.774764,
+          "baseline_early_heldout_acc": 0.726027
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.835616
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.7,
+        "seed": 301,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.08937,
+          "symmetry_commutativity_defect": 0.046656,
+          "functional_mdl_bytes": 123.0,
+          "group_hankel_spectral_concentration": 0.903367,
+          "group_hankel_effective_rank": 6.078896,
+          "energy_matched_causal_intervention_gap": 0.227723,
+          "hidden_jacobian_frob_norm": 0.870058,
+          "predictive_sufficiency_kl": 0.000352,
+          "baseline_train_loss": 0.074281,
+          "baseline_weight_norm": 16.973536,
+          "baseline_early_heldout_acc": 0.804598
+        },
+        "grokked_observed": false,
+        "event_or_censor_step": 2400,
+        "final_heldout_acc": 0.804598
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.7,
+        "seed": 302,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.046855,
+          "symmetry_commutativity_defect": 0.04609,
+          "functional_mdl_bytes": 124.0,
+          "group_hankel_spectral_concentration": 0.891232,
+          "group_hankel_effective_rank": 6.125089,
+          "energy_matched_causal_intervention_gap": 0.325,
+          "hidden_jacobian_frob_norm": 0.898462,
+          "predictive_sufficiency_kl": 0.000288,
+          "baseline_train_loss": 0.073487,
+          "baseline_weight_norm": 17.069098,
+          "baseline_early_heldout_acc": 0.865169
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 150,
+        "final_heldout_acc": 0.865169
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.7,
+        "seed": 303,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.11389,
+          "symmetry_commutativity_defect": 0.038884,
+          "functional_mdl_bytes": 124.0,
+          "group_hankel_spectral_concentration": 0.898315,
+          "group_hankel_effective_rank": 6.059815,
+          "energy_matched_causal_intervention_gap": 0.220588,
+          "hidden_jacobian_frob_norm": 0.87952,
+          "predictive_sufficiency_kl": 0.000258,
+          "baseline_train_loss": 0.073982,
+          "baseline_weight_norm": 17.046439,
+          "baseline_early_heldout_acc": 0.905882
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 100,
+        "final_heldout_acc": 0.905882
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.8,
+        "seed": 301,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.007496,
+          "symmetry_commutativity_defect": 0.042712,
+          "functional_mdl_bytes": 121.0,
+          "group_hankel_spectral_concentration": 0.881124,
+          "group_hankel_effective_rank": 6.190465,
+          "energy_matched_causal_intervention_gap": 0.311688,
+          "hidden_jacobian_frob_norm": 0.870827,
+          "predictive_sufficiency_kl": 0.000274,
+          "baseline_train_loss": 0.075615,
+          "baseline_weight_norm": 17.13646,
+          "baseline_early_heldout_acc": 0.982759
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 100,
+        "final_heldout_acc": 0.982759
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.8,
+        "seed": 302,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.043934,
+          "symmetry_commutativity_defect": 0.050828,
+          "functional_mdl_bytes": 124.0,
+          "group_hankel_spectral_concentration": 0.888841,
+          "group_hankel_effective_rank": 6.055651,
+          "energy_matched_causal_intervention_gap": 0.454148,
+          "hidden_jacobian_frob_norm": 0.909162,
+          "predictive_sufficiency_kl": 0.000436,
+          "baseline_train_loss": 0.074817,
+          "baseline_weight_norm": 17.117976,
+          "baseline_early_heldout_acc": 0.866667
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 100,
+        "final_heldout_acc": 0.866667
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.8,
+        "seed": 303,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.010202,
+          "symmetry_commutativity_defect": 0.039758,
+          "functional_mdl_bytes": 124.0,
+          "group_hankel_spectral_concentration": 0.895476,
+          "group_hankel_effective_rank": 5.975275,
+          "energy_matched_causal_intervention_gap": 0.429185,
+          "hidden_jacobian_frob_norm": 0.897622,
+          "predictive_sufficiency_kl": 0.000216,
+          "baseline_train_loss": 0.075209,
+          "baseline_weight_norm": 17.260706,
+          "baseline_early_heldout_acc": 0.928571
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 100,
+        "final_heldout_acc": 0.928571
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.88,
+        "seed": 301,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.020509,
+          "symmetry_commutativity_defect": 0.044689,
+          "functional_mdl_bytes": 121.0,
+          "group_hankel_spectral_concentration": 0.886123,
+          "group_hankel_effective_rank": 6.025336,
+          "energy_matched_causal_intervention_gap": 0.396078,
+          "hidden_jacobian_frob_norm": 0.86864,
+          "predictive_sufficiency_kl": 0.000277,
+          "baseline_train_loss": 0.076155,
+          "baseline_weight_norm": 17.228327,
+          "baseline_early_heldout_acc": 0.970588
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 100,
+        "final_heldout_acc": 0.970588
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.88,
+        "seed": 302,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.055611,
+          "symmetry_commutativity_defect": 0.044601,
+          "functional_mdl_bytes": 122.0,
+          "group_hankel_spectral_concentration": 0.885526,
+          "group_hankel_effective_rank": 6.075667,
+          "energy_matched_causal_intervention_gap": 0.452756,
+          "hidden_jacobian_frob_norm": 0.90155,
+          "predictive_sufficiency_kl": 0.000222,
+          "baseline_train_loss": 0.074965,
+          "baseline_weight_norm": 17.294746,
+          "baseline_early_heldout_acc": 0.885714
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 100,
+        "final_heldout_acc": 0.885714
+      },
+      {
+        "family": "quadratic_a2_plus_b2",
+        "orbit_coverage": 0.88,
+        "seed": 303,
+        "step0_direct_f17_heldout_acc": 1.0,
+        "probe_step": 180,
+        "probe_features": {
+          "orbit_disjoint_fourier_r2": -0.05376,
+          "symmetry_commutativity_defect": 0.040429,
+          "functional_mdl_bytes": 122.0,
+          "group_hankel_spectral_concentration": 0.884562,
+          "group_hankel_effective_rank": 6.119036,
+          "energy_matched_causal_intervention_gap": 0.354086,
+          "hidden_jacobian_frob_norm": 0.875777,
+          "predictive_sufficiency_kl": 0.000189,
+          "baseline_train_loss": 0.073111,
+          "baseline_weight_norm": 17.356738,
+          "baseline_early_heldout_acc": 1.0
+        },
+        "grokked_observed": true,
+        "event_or_censor_step": 50,
+        "final_heldout_acc": 1.0
+      }
+    ]
+  },
+  "qwen38_jacobian_probe_0": {
+    "scope_qualification": "Strictly read-only isolated single-block operator sensitivity measurements on retained Qwen3.8-27B Layer 22 (Gated DeltaNet) and Layer 23 (Gated Full-Attention); NOT extrapolated to 64-layer full-model rollout or autonomous chaos.",
+    "read_only_and_zero_serving_writes_verified": true,
+    "provenance": {
+      "repo_id": "Qwen/Qwen3.8-27B",
+      "vendor_shard": "model-00007-of-00018.safetensors",
+      "arm_c_manifest_sha256": "d7e56155f5424aef1885b5e41e62951d8033e5351d9b5af8b006460df6540464",
+      "captured_activation_fixture": {
+        "source_relpath": "logs/qwen_layer_restore/dump/capture_prefix0_in22.npy",
+        "shape": [
+          1,
+          14,
+          5120
+        ],
+        "sha256": "e88ed5716f4d922bb8a05d37c0c739e61741cf8912f0af9c6761b77258f8cff9",
+        "token_rms_mean": 1.129463
+      }
+    },
+    "layer22_gated_deltanet_token_jvp_profile": [
+      {
+        "token_pos": 0,
+        "sublayer_jvp_gain_mean": 0.047103,
+        "residual_block_I_plus_J_gain_mean": 0.990641,
+        "relative_io_sensitivity_mean": 1.716223,
+        "downstream_tokens_jvp_norm_last_dir": 0.050024
+      },
+      {
+        "token_pos": 3,
+        "sublayer_jvp_gain_mean": 0.125504,
+        "residual_block_I_plus_J_gain_mean": 0.994868,
+        "relative_io_sensitivity_mean": 1.496297,
+        "downstream_tokens_jvp_norm_last_dir": 0.058032
+      },
+      {
+        "token_pos": 7,
+        "sublayer_jvp_gain_mean": 0.196333,
+        "residual_block_I_plus_J_gain_mean": 0.991824,
+        "relative_io_sensitivity_mean": 1.579486,
+        "downstream_tokens_jvp_norm_last_dir": 0.061052
+      },
+      {
+        "token_pos": 13,
+        "sublayer_jvp_gain_mean": 0.219283,
+        "residual_block_I_plus_J_gain_mean": 1.000556,
+        "relative_io_sensitivity_mean": 1.698691,
+        "downstream_tokens_jvp_norm_last_dir": 0.0
+      }
+    ],
+    "layer23_full_attention_token_jvp_profile": [
+      {
+        "token_pos": 0,
+        "sublayer_jvp_gain_mean": 0.135424,
+        "residual_block_I_plus_J_gain_mean": 0.983244,
+        "relative_io_sensitivity_mean": 1.257581,
+        "downstream_tokens_jvp_norm_last_dir": 0.140269
+      },
+      {
+        "token_pos": 3,
+        "sublayer_jvp_gain_mean": 0.14394,
+        "residual_block_I_plus_J_gain_mean": 1.014856,
+        "relative_io_sensitivity_mean": 1.306572,
+        "downstream_tokens_jvp_norm_last_dir": 0.047721
+      },
+      {
+        "token_pos": 7,
+        "sublayer_jvp_gain_mean": 0.180036,
+        "residual_block_I_plus_J_gain_mean": 0.995878,
+        "relative_io_sensitivity_mean": 0.825515,
+        "downstream_tokens_jvp_norm_last_dir": 0.069032
+      },
+      {
+        "token_pos": 13,
+        "sublayer_jvp_gain_mean": 0.154892,
+        "residual_block_I_plus_J_gain_mean": 0.986912,
+        "relative_io_sensitivity_mean": 1.320903,
+        "downstream_tokens_jvp_norm_last_dir": 0.0
+      }
+    ],
+    "layer22_gdn_singular_spectrum_t13": {
+      "top3_singular_values_jvp_vjp": [
+        6.64735,
+        3.308625,
+        2.864917
+      ],
+      "random8_directional_gain_min_median_max": [
+        0.187522,
+        0.21443,
+        0.235114
+      ],
+      "anisotropy_ratio_sigma1_over_median": 31.0
+    },
+    "layer23_attn_singular_spectrum_t13": {
+      "top3_singular_values_jvp_vjp": [
+        3.021128,
+        2.225603,
+        1.666397
+      ],
+      "random8_directional_gain_min_median_max": [
+        0.135599,
+        0.147994,
+        0.159091
+      ],
+      "anisotropy_ratio_sigma1_over_median": 20.4138
+    },
+    "layer23_architectural_subspace_jvp_gains_t13": {
+      "RoPE_64_Query_Subspace_LeadDir": 0.336959,
+      "Unrotated_192_Query_Subspace_LeadDir": 0.316855,
+      "Value_Projection_Subspace_LeadDir": 0.32128,
+      "Sigmoid_OutputGate_Subspace_LeadDir": 0.615828,
+      "Isotropic_Random_UnitDir": 0.159009
+    },
+    "layer22_deltanet_recurrent_state_sensitivity": {
+      "head0_scalar_gate_14step_product_prod_g_t": 0.302581,
+      "head0_mean_write_beta_t": 0.403292,
+      "active_key_subspace_perturbation_erased": {
+        "state_to_state_gain_dST_dS0": 0.054412,
+        "state_to_output_seq_gain_dy_dS0": 0.789071
+      },
+      "key_orthogonal_complement_perturbation_retained": {
+        "state_to_state_gain_dST_dS0": 0.302581,
+        "state_to_output_seq_gain_dy_dS0": 2.165413
+      },
+      "isotropic_random_48head_state_perturbation": {
+        "state_to_state_gain_dST_dS0": 0.36682,
+        "state_to_output_seq_gain_dy_dS0": 8.321907
+      }
+    },
+    "vendor_bf16_vs_armC_s16_and_precision_consistency": {
+      "L22_GDN_forward_vendor_vs_armC": {
+        "cosine_similarity": 0.9860514,
+        "rel_l2_diff": 0.1667206
+      },
+      "L22_GDN_jvp_vendor_vs_armC_fp64": {
+        "cosine_similarity": 0.9864947,
+        "rel_l2_diff": 0.1638231
+      },
+      "L22_GDN_jvp_fp64_vs_fp32": {
+        "cosine_similarity": 1.0,
+        "rel_l2_diff": 1.8e-06
+      },
+      "L22_GDN_jvp_fp64_vs_bf16": {
+        "cosine_similarity": 0.9999521,
+        "rel_l2_diff": 0.0126009
+      },
+      "L23_Attn_forward_vendor_vs_armC": {
+        "cosine_similarity": 0.9821066,
+        "rel_l2_diff": 0.1889122
+      },
+      "L23_Attn_jvp_vendor_vs_armC_fp64": {
+        "cosine_similarity": 0.9780232,
+        "rel_l2_diff": 0.2163961
+      },
+      "L23_Attn_jvp_fp64_vs_fp32": {
+        "cosine_similarity": 1.0,
+        "rel_l2_diff": 4e-06
+      }
+    }
+  }
+}

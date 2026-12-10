@@ -1,0 +1,1215 @@
+{
+  "experiment": "HILBERT_PREDICTIVE_PROJECTION_0_AND_PREDICTIVE_RATE_DISTORTION_0",
+  "baseline_main_sha": "4813dc146081c9c6cbf62e5fe2707a66b4e7077e",
+  "execution_head_sha": "4813dc146081c9c6cbf62e5fe2707a66b4e7077e",
+  "script_relpath": "scripts/study_hilbert_predictive_projection_and_rate_distortion.py",
+  "script_sha256": "6863cffa400c8a3488c8e633be95c17818a64a65c98665734e1e6679f21e505f",
+  "module_sha256s": {
+    "llmopt/weightspace/hilbert_projection.py": "cf63f3b9f3ccd5f46ea8839d33f3aceffc2c618232f0ed73de8198f9bde544b2",
+    "llmopt/weightspace/belief_and_generators.py": "26a27b3a8e7deceb04c3c43c83161d2769e07ebf103d5a8a3c448e37518ad1f2"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 0.081,
+  "hilbert_predictive_projection_0": {
+    "linear_gaussian_4d_horizon1": {
+      "horizon_steps": 1,
+      "interfaces_exact_predictor": {
+        "1_Complete_History_W16": {
+          "state_dim": 32,
+          "total_mse": 2.795606808,
+          "term1_unavailable_mse": 2.795606808,
+          "term2_discarded_state_mse": 0.0,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 3.743672039036028e-13
+        },
+        "2_Kalman_Filter_State_d4": {
+          "state_dim": 4,
+          "total_mse": 2.7974536689,
+          "term1_unavailable_mse": 2.795606808,
+          "term2_discarded_state_mse": 0.0018468608,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 3.552713678800501e-15
+        },
+        "3_Latest_Observation_Only": {
+          "state_dim": 2,
+          "total_mse": 3.7785881253,
+          "term1_unavailable_mse": 2.795606808,
+          "term2_discarded_state_mse": 0.9829813172,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 8.881784197001252e-16
+        },
+        "4_Window4_History": {
+          "state_dim": 8,
+          "total_mse": 3.0757395922,
+          "term1_unavailable_mse": 2.795606808,
+          "term2_discarded_state_mse": 0.2801327841,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 1.4210854715202004e-14
+        },
+        "5_Top1_Projected_Coord": {
+          "state_dim": 1,
+          "total_mse": 3.9263055915,
+          "term1_unavailable_mse": 2.795606808,
+          "term2_discarded_state_mse": 1.1306987835,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 4.440892098500626e-16
+        },
+        "6_Rational_Aux_Memory_4d": {
+          "state_dim": 4,
+          "total_mse": 2.9888180778,
+          "term1_unavailable_mse": 2.795606808,
+          "term2_discarded_state_mse": 0.1932112698,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 4.440892098500626e-15
+        },
+        "7_HiPPO_LegS_Poly_4d": {
+          "state_dim": 4,
+          "total_mse": 3.0715904465,
+          "term1_unavailable_mse": 2.795606808,
+          "term2_discarded_state_mse": 0.2759836385,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 8.881784197001252e-16
+        }
+      },
+      "interfaces_imperfect_predictor_demo": {
+        "Window4_Shrinkage0p75": {
+          "state_dim": 8,
+          "total_mse": 3.3730014055,
+          "term1_unavailable_mse": 2.795606808,
+          "term2_discarded_state_mse": 0.2801327841,
+          "term3_predictor_approx_mse": 0.2972618133,
+          "pythagoras_orthogonality_residual": 8.881784197001252e-15
+        },
+        "Rational_Aux_Shrinkage0p75": {
+          "state_dim": 4,
+          "total_mse": 3.2138673611,
+          "term1_unavailable_mse": 2.795606808,
+          "term2_discarded_state_mse": 0.1932112698,
+          "term3_predictor_approx_mse": 0.2250492833,
+          "pythagoras_orthogonality_residual": 2.6645352591003757e-15
+        }
+      },
+      "conditional_covariance_observable_selection": {
+        "max_unresolved_cond_variance": 1.079792,
+        "min_unresolved_cond_variance": 0.283227,
+        "uncond_top_dir_unresolved_variance": 1.061231,
+        "cond_vs_uncond_direction_alignment_cos": 0.978894
+      }
+    },
+    "linear_gaussian_4d_horizon5": {
+      "horizon_steps": 5,
+      "interfaces_exact_predictor": {
+        "1_Complete_History_W16": {
+          "state_dim": 32,
+          "total_mse": 4.0608117089,
+          "term1_unavailable_mse": 4.0608117089,
+          "term2_discarded_state_mse": 0.0,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 2.078337502098293e-13
+        },
+        "2_Kalman_Filter_State_d4": {
+          "state_dim": 4,
+          "total_mse": 4.061931927,
+          "term1_unavailable_mse": 4.0608117089,
+          "term2_discarded_state_mse": 0.0011202181,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 1.7763568394002505e-15
+        },
+        "3_Latest_Observation_Only": {
+          "state_dim": 2,
+          "total_mse": 4.5995514119,
+          "term1_unavailable_mse": 4.0608117089,
+          "term2_discarded_state_mse": 0.538739703,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 0.0
+        },
+        "4_Window4_History": {
+          "state_dim": 8,
+          "total_mse": 4.2217719885,
+          "term1_unavailable_mse": 4.0608117089,
+          "term2_discarded_state_mse": 0.1609602795,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 7.105427357601002e-15
+        },
+        "5_Top1_Projected_Coord": {
+          "state_dim": 1,
+          "total_mse": 4.8609784699,
+          "term1_unavailable_mse": 4.0608117089,
+          "term2_discarded_state_mse": 0.8001667609,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 8.881784197001252e-16
+        },
+        "6_Rational_Aux_Memory_4d": {
+          "state_dim": 4,
+          "total_mse": 4.1673062024,
+          "term1_unavailable_mse": 4.0608117089,
+          "term2_discarded_state_mse": 0.1064944935,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 2.6645352591003757e-15
+        },
+        "7_HiPPO_LegS_Poly_4d": {
+          "state_dim": 4,
+          "total_mse": 4.2080950478,
+          "term1_unavailable_mse": 4.0608117089,
+          "term2_discarded_state_mse": 0.1472833389,
+          "term3_predictor_approx_mse": 0.0,
+          "pythagoras_orthogonality_residual": 0.0
+        }
+      },
+      "interfaces_imperfect_predictor_demo": {
+        "Window4_Shrinkage0p75": {
+          "state_dim": 8,
+          "total_mse": 4.3811333091,
+          "term1_unavailable_mse": 4.0608117089,
+          "term2_discarded_state_mse": 0.1609602795,
+          "term3_predictor_approx_mse": 0.1593613206,
+          "pythagoras_orthogonality_residual": 4.440892098500626e-15
+        },
+        "Rational_Aux_Shrinkage0p75": {
+          "state_dim": 4,
+          "total_mse": 4.2890102601,
+          "term1_unavailable_mse": 4.0608117089,
+          "term2_discarded_state_mse": 0.1064944935,
+          "term3_predictor_approx_mse": 0.1217040576,
+          "pythagoras_orthogonality_residual": 1.7763568394002505e-15
+        }
+      },
+      "conditional_covariance_observable_selection": {
+        "max_unresolved_cond_variance": 1.449962,
+        "min_unresolved_cond_variance": 0.74032,
+        "uncond_top_dir_unresolved_variance": 1.197888,
+        "cond_vs_uncond_direction_alignment_cos": 0.621589
+      }
+    },
+    "conditional_covariance_active_sensor_selection": {
+      "baseline_2sensor_1step_state_mse": 2.775262,
+      "extra_sensor_cond_cov_top_eigvec_mse": 1.906955,
+      "extra_sensor_uncond_pca_top_eigvec_mse": 1.97877,
+      "extra_sensor_random_unit_mean_mse": 1.956283,
+      "cond_vs_uncond_uncertainty_reduction_ratio": 1.0902
+    },
+    "uncertain_ic_regular_vs_chaotic_quadrature_splits": [
+      {
+        "horizon_k": 1,
+        "regular_r2p8_exact_model": {
+          "horizon_k": 1,
+          "total_mse": 2.8e-09,
+          "term1_unavailable_sensor_mse": 0.0,
+          "term2_discarded_precision_mse": 2.7e-09,
+          "term3_imperfect_model_mse": 0.0,
+          "pythagoras_residual": 3.019209235818551e-22
+        },
+        "chaotic_r4p0_exact_model": {
+          "horizon_k": 1,
+          "total_mse": 5.6e-09,
+          "term1_unavailable_sensor_mse": 0.0,
+          "term2_discarded_precision_mse": 5.6e-09,
+          "term3_imperfect_model_mse": 0.0,
+          "pythagoras_residual": 1.017432153440224e-22
+        },
+        "chaotic_r4p0_perturbed_model_3p985": {
+          "horizon_k": 1,
+          "total_mse": 1.22309e-05,
+          "term1_unavailable_sensor_mse": 0.0,
+          "term2_discarded_precision_mse": 5.6e-09,
+          "term3_imperfect_model_mse": 1.22252e-05,
+          "pythagoras_residual": 1.7618285302889447e-19
+        }
+      },
+      {
+        "horizon_k": 2,
+        "regular_r2p8_exact_model": {
+          "horizon_k": 2,
+          "total_mse": 2e-09,
+          "term1_unavailable_sensor_mse": 0.0,
+          "term2_discarded_precision_mse": 2e-09,
+          "term3_imperfect_model_mse": 0.0,
+          "pythagoras_residual": 1.075334796318936e-22
+        },
+        "chaotic_r4p0_exact_model": {
+          "horizon_k": 2,
+          "total_mse": 6.74e-08,
+          "term1_unavailable_sensor_mse": 3e-10,
+          "term2_discarded_precision_mse": 6.71e-08,
+          "term3_imperfect_model_mse": 0.0,
+          "pythagoras_residual": 2.514629062161204e-22
+        },
+        "chaotic_r4p0_perturbed_model_3p985": {
+          "horizon_k": 2,
+          "total_mse": 0.0001222911,
+          "term1_unavailable_sensor_mse": 3e-10,
+          "term2_discarded_precision_mse": 6.71e-08,
+          "term3_imperfect_model_mse": 0.0001222237,
+          "pythagoras_residual": 8.131516293641283e-20
+        }
+      },
+      {
+        "horizon_k": 3,
+        "regular_r2p8_exact_model": {
+          "horizon_k": 3,
+          "total_mse": 1.1e-09,
+          "term1_unavailable_sensor_mse": 0.0,
+          "term2_discarded_precision_mse": 1.1e-09,
+          "term3_imperfect_model_mse": 0.0,
+          "pythagoras_residual": 2.005912985441092e-23
+        },
+        "chaotic_r4p0_exact_model": {
+          "horizon_k": 3,
+          "total_mse": 2.65e-07,
+          "term1_unavailable_sensor_mse": 1e-09,
+          "term2_discarded_precision_mse": 2.64e-07,
+          "term3_imperfect_model_mse": 0.0,
+          "pythagoras_residual": 1.164670302474663e-21
+        },
+        "chaotic_r4p0_perturbed_model_3p985": {
+          "horizon_k": 3,
+          "total_mse": 0.0003437763,
+          "term1_unavailable_sensor_mse": 1e-09,
+          "term2_discarded_precision_mse": 2.64e-07,
+          "term3_imperfect_model_mse": 0.0003435114,
+          "pythagoras_residual": 1.0842021724855044e-19
+        }
+      },
+      {
+        "horizon_k": 4,
+        "regular_r2p8_exact_model": {
+          "horizon_k": 4,
+          "total_mse": 8e-10,
+          "term1_unavailable_sensor_mse": 0.0,
+          "term2_discarded_precision_mse": 8e-10,
+          "term3_imperfect_model_mse": 0.0,
+          "pythagoras_residual": 3.5361971186641933e-23
+        },
+        "chaotic_r4p0_exact_model": {
+          "horizon_k": 4,
+          "total_mse": 1.0954e-06,
+          "term1_unavailable_sensor_mse": 4.2e-09,
+          "term2_discarded_precision_mse": 1.0911e-06,
+          "term3_imperfect_model_mse": 0.0,
+          "pythagoras_residual": 2.752857078576476e-21
+        },
+        "chaotic_r4p0_perturbed_model_3p985": {
+          "horizon_k": 4,
+          "total_mse": 0.0017354647,
+          "term1_unavailable_sensor_mse": 4.2e-09,
+          "term2_discarded_precision_mse": 1.0911e-06,
+          "term3_imperfect_model_mse": 0.0017343693,
+          "pythagoras_residual": 2.168404344971009e-18
+        }
+      },
+      {
+        "horizon_k": 6,
+        "regular_r2p8_exact_model": {
+          "horizon_k": 6,
+          "total_mse": 3e-10,
+          "term1_unavailable_sensor_mse": 0.0,
+          "term2_discarded_precision_mse": 3e-10,
+          "term3_imperfect_model_mse": 0.0,
+          "pythagoras_residual": 2.4706850921193245e-22
+        },
+        "chaotic_r4p0_exact_model": {
+          "horizon_k": 6,
+          "total_mse": 1.83057e-05,
+          "term1_unavailable_sensor_mse": 7.04e-08,
+          "term2_discarded_precision_mse": 1.82352e-05,
+          "term3_imperfect_model_mse": 1e-10,
+          "pythagoras_residual": 3.3881317890172014e-20
+        },
+        "chaotic_r4p0_perturbed_model_3p985": {
+          "horizon_k": 6,
+          "total_mse": 0.0289563061,
+          "term1_unavailable_sensor_mse": 7.04e-08,
+          "term2_discarded_precision_mse": 1.82352e-05,
+          "term3_imperfect_model_mse": 0.0289380005,
+          "pythagoras_residual": 1.0408340855860843e-17
+        }
+      },
+      {
+        "horizon_k": 8,
+        "regular_r2p8_exact_model": {
+          "horizon_k": 8,
+          "total_mse": 1e-10,
+          "term1_unavailable_sensor_mse": 0.0,
+          "term2_discarded_precision_mse": 1e-10,
+          "term3_imperfect_model_mse": 0.0,
+          "pythagoras_residual": 3.236344146613721e-23
+        },
+        "chaotic_r4p0_exact_model": {
+          "horizon_k": 8,
+          "total_mse": 0.0002502914,
+          "term1_unavailable_sensor_mse": 9.623e-07,
+          "term2_discarded_precision_mse": 0.0002492868,
+          "term3_imperfect_model_mse": 4.23e-08,
+          "pythagoras_residual": 1.0842021724855044e-19
+        },
+        "chaotic_r4p0_perturbed_model_3p985": {
+          "horizon_k": 8,
+          "total_mse": 0.258788155,
+          "term1_unavailable_sensor_mse": 9.623e-07,
+          "term2_discarded_precision_mse": 0.0002492868,
+          "term3_imperfect_model_mse": 0.258537906,
+          "pythagoras_residual": 5.551115123125783e-17
+        }
+      }
+    ]
+  },
+  "predictive_rate_distortion_0": {
+    "mess3_fractal_L1": {
+      "process": "HMM3_Mess3_FractalSimplex",
+      "history_len": 6,
+      "future_len": 1,
+      "n_valid_histories": 729,
+      "raw_history_entropy_H_H_bits": 9.443715,
+      "exact_belief_distinct_states": 729,
+      "schemes": [
+        {
+          "scheme": "Full_Raw_History",
+          "distinct_states_realized": 729,
+          "serialized_state_bytes": 6,
+          "I_H_S_bits": 9.443715,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.570936,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Exact_Predictive_Belief",
+          "distinct_states_realized": 729,
+          "serialized_state_bytes": 8,
+          "I_H_S_bits": 9.443715,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.570936,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "OneStep_Predictive_Dist",
+          "distinct_states_realized": 729,
+          "serialized_state_bytes": 8,
+          "I_H_S_bits": 9.443715,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.570936,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 2.220446049250313e-16
+        },
+        {
+          "scheme": "Quantized_Belief_2bit",
+          "distinct_states_realized": 16,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 3.834512,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 0.00096,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.571896,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Quantized_Belief_4bit",
+          "distinct_states_realized": 102,
+          "serialized_state_bytes": 2,
+          "I_H_S_bits": 6.170119,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 5.1e-05,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.570987,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 2.220446049250313e-16
+        },
+        {
+          "scheme": "Quantized_Belief_6bit",
+          "distinct_states_realized": 435,
+          "serialized_state_bytes": 3,
+          "I_H_S_bits": 8.439857,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 2e-06,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.570938,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "History_Trunc_k1",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 1.584963,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 0.003142,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.574078,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 2.220446049250313e-16
+        },
+        {
+          "scheme": "History_Trunc_k2",
+          "distinct_states_realized": 9,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 3.159041,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 0.000724,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.57166,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 2.220446049250313e-16
+        },
+        {
+          "scheme": "History_Trunc_k4",
+          "distinct_states_realized": 81,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 6.301801,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 3.6e-05,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.570972,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 2.220446049250313e-16
+        },
+        {
+          "scheme": "Exact_Belief_Tempered_q0p7",
+          "distinct_states_realized": 729,
+          "serialized_state_bytes": 8,
+          "I_H_S_bits": 9.443715,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.00127967,
+          "expected_logloss_bits": 1.572215,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Support_Mismatch_ZeroedToken_Ctrl",
+          "distinct_states_realized": 729,
+          "serialized_state_bytes": 8,
+          "I_H_S_bits": 9.443715,
+          "H_Y_given_H_bits": 1.570936,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": Infinity,
+          "expected_logloss_bits": Infinity,
+          "support_mismatch_infinite_loss": true,
+          "identity_residual": 0.0
+        }
+      ]
+    },
+    "even_process_infinite_markov_L1": {
+      "process": "HMM2_EvenProcess_InfiniteMarkov",
+      "history_len": 9,
+      "future_len": 1,
+      "n_valid_histories": 143,
+      "raw_history_entropy_H_H_bits": 6.876629,
+      "exact_belief_distinct_states": 3,
+      "schemes": [
+        {
+          "scheme": "Full_Raw_History",
+          "distinct_states_realized": 143,
+          "serialized_state_bytes": 9,
+          "I_H_S_bits": 6.876629,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.679637,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Exact_Predictive_Belief",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 4,
+          "I_H_S_bits": 1.122807,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.679637,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 1.1102230246251565e-16
+        },
+        {
+          "scheme": "OneStep_Predictive_Dist",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 4,
+          "I_H_S_bits": 1.122807,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.679637,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 1.1102230246251565e-16
+        },
+        {
+          "scheme": "Quantized_Belief_2bit",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 1.122807,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.679637,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 1.1102230246251565e-16
+        },
+        {
+          "scheme": "Quantized_Belief_4bit",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 1.122807,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.679637,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 1.1102230246251565e-16
+        },
+        {
+          "scheme": "Quantized_Belief_6bit",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 2,
+          "I_H_S_bits": 1.122807,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.679637,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 1.1102230246251565e-16
+        },
+        {
+          "scheme": "History_Trunc_k1",
+          "distinct_states_realized": 2,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 0.918296,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.194549,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.874185,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "History_Trunc_k2",
+          "distinct_states_realized": 4,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 1.792481,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.112845,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.792481,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "History_Trunc_k4",
+          "distinct_states_realized": 12,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 3.355389,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.049937,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.729574,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 1.1102230246251565e-16
+        },
+        {
+          "scheme": "Exact_Belief_Tempered_q0p7",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 4,
+          "I_H_S_bits": 1.122807,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.00064486,
+          "expected_logloss_bits": 0.680281,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Support_Mismatch_ZeroedToken_Ctrl",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 4,
+          "I_H_S_bits": 1.122807,
+          "H_Y_given_H_bits": 0.679637,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": Infinity,
+          "expected_logloss_bits": Infinity,
+          "support_mismatch_infinite_loss": true,
+          "identity_residual": 0.0
+        }
+      ]
+    },
+    "even_process_infinite_markov_L2": {
+      "process": "HMM2_EvenProcess_InfiniteMarkov",
+      "history_len": 8,
+      "future_len": 2,
+      "n_valid_histories": 88,
+      "raw_history_entropy_H_H_bits": 6.194236,
+      "exact_belief_distinct_states": 3,
+      "schemes": [
+        {
+          "scheme": "Full_Raw_History",
+          "distinct_states_realized": 88,
+          "serialized_state_bytes": 8,
+          "I_H_S_bits": 6.194236,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.36203,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 4.440892098500626e-16
+        },
+        {
+          "scheme": "Exact_Predictive_Belief",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 4,
+          "I_H_S_bits": 1.198192,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.36203,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "OneStep_Predictive_Dist",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 4,
+          "I_H_S_bits": 1.198192,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.36203,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Quantized_Belief_2bit",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 1.198192,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.36203,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Quantized_Belief_4bit",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 1.198192,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.36203,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Quantized_Belief_6bit",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 2,
+          "I_H_S_bits": 1.198192,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.36203,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "History_Trunc_k1",
+          "distinct_states_realized": 2,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 0.918296,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.304637,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.666667,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "History_Trunc_k2",
+          "distinct_states_realized": 4,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 1.792481,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.200877,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.562907,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "History_Trunc_k4",
+          "distinct_states_realized": 12,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 3.355389,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.08609,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 1.44812,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Exact_Belief_Tempered_q0p7",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 4,
+          "I_H_S_bits": 1.198192,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.00608376,
+          "expected_logloss_bits": 1.368114,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 2.220446049250313e-16
+        },
+        {
+          "scheme": "Support_Mismatch_ZeroedToken_Ctrl",
+          "distinct_states_realized": 3,
+          "serialized_state_bytes": 4,
+          "I_H_S_bits": 1.198192,
+          "H_Y_given_H_bits": 1.36203,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": Infinity,
+          "expected_logloss_bits": Infinity,
+          "support_mismatch_infinite_loss": true,
+          "identity_residual": 0.0
+        }
+      ]
+    },
+    "hmm4_lumpable_4to2_L1": {
+      "process": "HMM4_Lumpable_4State_Rank2",
+      "history_len": 8,
+      "future_len": 1,
+      "n_valid_histories": 256,
+      "raw_history_entropy_H_H_bits": 6.335645,
+      "exact_belief_distinct_states": 4,
+      "schemes": [
+        {
+          "scheme": "Full_Raw_History",
+          "distinct_states_realized": 256,
+          "serialized_state_bytes": 8,
+          "I_H_S_bits": 6.335645,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.761681,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 1.1102230246251565e-16
+        },
+        {
+          "scheme": "Exact_Predictive_Belief",
+          "distinct_states_realized": 4,
+          "serialized_state_bytes": 12,
+          "I_H_S_bits": 1.753061,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.761681,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "OneStep_Predictive_Dist",
+          "distinct_states_realized": 2,
+          "serialized_state_bytes": 4,
+          "I_H_S_bits": 0.991225,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.761681,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 1.1102230246251565e-16
+        },
+        {
+          "scheme": "Quantized_Belief_2bit",
+          "distinct_states_realized": 4,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 1.753061,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.761681,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Quantized_Belief_4bit",
+          "distinct_states_realized": 4,
+          "serialized_state_bytes": 2,
+          "I_H_S_bits": 1.753061,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.761681,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Quantized_Belief_6bit",
+          "distinct_states_realized": 4,
+          "serialized_state_bytes": 3,
+          "I_H_S_bits": 1.753061,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.761681,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "History_Trunc_k1",
+          "distinct_states_realized": 2,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 0.991225,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.761681,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 2.220446049250313e-16
+        },
+        {
+          "scheme": "History_Trunc_k2",
+          "distinct_states_realized": 4,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 1.753061,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.761681,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "History_Trunc_k4",
+          "distinct_states_realized": 16,
+          "serialized_state_bytes": 1,
+          "I_H_S_bits": 3.277334,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.0,
+          "expected_logloss_bits": 0.761681,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 0.0
+        },
+        {
+          "scheme": "Exact_Belief_Tempered_q0p7",
+          "distinct_states_realized": 4,
+          "serialized_state_bytes": 12,
+          "I_H_S_bits": 1.753061,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": 0.01888689,
+          "expected_logloss_bits": 0.780568,
+          "support_mismatch_infinite_loss": false,
+          "identity_residual": 1.1102230246251565e-16
+        },
+        {
+          "scheme": "Support_Mismatch_ZeroedToken_Ctrl",
+          "distinct_states_realized": 4,
+          "serialized_state_bytes": 12,
+          "I_H_S_bits": 1.753061,
+          "H_Y_given_H_bits": 0.761681,
+          "I_Y_H_given_S_bits": 0.0,
+          "expected_KL_bits": Infinity,
+          "expected_logloss_bits": Infinity,
+          "support_mismatch_infinite_loss": true,
+          "identity_residual": 0.0
+        }
+      ]
+    },
+    "hmm5_one_step_vs_two_step_sufficiency_contrast": {
+      "L1_target": {
+        "process": "HMM5_OneStepEqual_TwoStepDistinct",
+        "history_len": 5,
+        "future_len": 1,
+        "n_valid_histories": 112,
+        "raw_history_entropy_H_H_bits": 5.400418,
+        "exact_belief_distinct_states": 10,
+        "schemes": [
+          {
+            "scheme": "Full_Raw_History",
+            "distinct_states_realized": 112,
+            "serialized_state_bytes": 5,
+            "I_H_S_bits": 5.400418,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 0.823319,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 2.220446049250313e-16
+          },
+          {
+            "scheme": "Exact_Predictive_Belief",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 12,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 0.823319,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 0.0
+          },
+          {
+            "scheme": "OneStep_Predictive_Dist",
+            "distinct_states_realized": 6,
+            "serialized_state_bytes": 8,
+            "I_H_S_bits": 2.286062,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 0.823319,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 1.1102230246251565e-16
+          },
+          {
+            "scheme": "Quantized_Belief_2bit",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 1,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 0.823319,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 2.220446049250313e-16
+          },
+          {
+            "scheme": "Quantized_Belief_4bit",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 2,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 0.823319,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 2.220446049250313e-16
+          },
+          {
+            "scheme": "Quantized_Belief_6bit",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 3,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 0.823319,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 2.220446049250313e-16
+          },
+          {
+            "scheme": "History_Trunc_k1",
+            "distinct_states_realized": 3,
+            "serialized_state_bytes": 1,
+            "I_H_S_bits": 1.236397,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.40928,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 1.232599,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 0.0
+          },
+          {
+            "scheme": "History_Trunc_k2",
+            "distinct_states_realized": 8,
+            "serialized_state_bytes": 1,
+            "I_H_S_bits": 2.468996,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.263799,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 1.087118,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 0.0
+          },
+          {
+            "scheme": "History_Trunc_k4",
+            "distinct_states_realized": 52,
+            "serialized_state_bytes": 1,
+            "I_H_S_bits": 4.522991,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.054108,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 0.877427,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 0.0
+          },
+          {
+            "scheme": "Exact_Belief_Tempered_q0p7",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 12,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.02096532,
+            "expected_logloss_bits": 0.844284,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 1.1102230246251565e-16
+          },
+          {
+            "scheme": "Support_Mismatch_ZeroedToken_Ctrl",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 12,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 0.823319,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": Infinity,
+            "expected_logloss_bits": Infinity,
+            "support_mismatch_infinite_loss": true,
+            "identity_residual": 0.0
+          }
+        ]
+      },
+      "L2_target": {
+        "process": "HMM5_OneStepEqual_TwoStepDistinct",
+        "history_len": 5,
+        "future_len": 2,
+        "n_valid_histories": 112,
+        "raw_history_entropy_H_H_bits": 5.400418,
+        "exact_belief_distinct_states": 10,
+        "schemes": [
+          {
+            "scheme": "Full_Raw_History",
+            "distinct_states_realized": 112,
+            "serialized_state_bytes": 5,
+            "I_H_S_bits": 5.400418,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 1.62056,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 4.440892098500626e-16
+          },
+          {
+            "scheme": "Exact_Predictive_Belief",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 12,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 1.62056,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 1.1102230246251565e-15
+          },
+          {
+            "scheme": "OneStep_Predictive_Dist",
+            "distinct_states_realized": 6,
+            "serialized_state_bytes": 8,
+            "I_H_S_bits": 2.286062,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.396716,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 2.017275,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 4.440892098500626e-16
+          },
+          {
+            "scheme": "Quantized_Belief_2bit",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 1,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 1.62056,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 1.1102230246251565e-15
+          },
+          {
+            "scheme": "Quantized_Belief_4bit",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 2,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 1.62056,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 8.881784197001252e-16
+          },
+          {
+            "scheme": "Quantized_Belief_6bit",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 3,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 1.62056,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 8.881784197001252e-16
+          },
+          {
+            "scheme": "History_Trunc_k1",
+            "distinct_states_realized": 3,
+            "serialized_state_bytes": 1,
+            "I_H_S_bits": 1.236397,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.699157,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 2.319716,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 0.0
+          },
+          {
+            "scheme": "History_Trunc_k2",
+            "distinct_states_realized": 8,
+            "serialized_state_bytes": 1,
+            "I_H_S_bits": 2.468996,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.433436,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 2.053996,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 0.0
+          },
+          {
+            "scheme": "History_Trunc_k4",
+            "distinct_states_realized": 52,
+            "serialized_state_bytes": 1,
+            "I_H_S_bits": 4.522991,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.080186,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 1.700746,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 2.220446049250313e-16
+          },
+          {
+            "scheme": "Exact_Belief_Tempered_q0p7",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 12,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.03939535,
+            "expected_logloss_bits": 1.659955,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 1.1102230246251565e-15
+          },
+          {
+            "scheme": "Support_Mismatch_ZeroedToken_Ctrl",
+            "distinct_states_realized": 10,
+            "serialized_state_bytes": 12,
+            "I_H_S_bits": 2.892188,
+            "H_Y_given_H_bits": 1.62056,
+            "I_Y_H_given_S_bits": 0.0,
+            "expected_KL_bits": 0.0,
+            "expected_logloss_bits": 1.62056,
+            "support_mismatch_infinite_loss": false,
+            "identity_residual": 6.661338147750939e-16
+          }
+        ]
+      },
+      "one_step_dist_I_Y_H_given_S_at_L1_bits": 0.0,
+      "one_step_dist_I_Y_H_given_S_at_L2_bits": 0.396716,
+      "exact_belief_I_Y_H_given_S_at_L2_bits": 0.0
+    }
+  }
+}

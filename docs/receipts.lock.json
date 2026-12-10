@@ -5256,6 +5256,14 @@
    "source": "results",
    "tracked": true
   },
+  "logs/qwen_layer_restore/dump/capture_prefix0_in22.npy": {
+   "bytes": 286848,
+   "exists": true,
+   "local_only": true,
+   "sha256": "8b76005208bee95d46de6ae9e59105c3970361e572d0e5747ce132e88c748abb",
+   "source": "results",
+   "tracked": false
+  },
   "logs/qwen_layer_restore/fetch.json": {
    "bytes": 5792,
    "exists": true,
@@ -7455,6 +7463,41 @@
    "bytes": 39097,
    "exists": true,
    "sha256": "4ff0a3796229d6ff294bf724eb416eda59539c5840017534971250914554c947",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10/adaptive_runtime0_search_eval0_and_stability0.json": {
+   "bytes": 83053,
+   "exists": true,
+   "sha256": "dc3af6a0a3a599d1da92ad3a9f140f13e7b9db77a47081ff2292537afa5b8a5d",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10/hilbert_predictive_projection0_and_rate_distortion0.json": {
+   "bytes": 45058,
+   "exists": true,
+   "sha256": "3fe2aee794facc9ea63989a2d8571a026419c2c5ffa6f11ecff09651b06a884c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10/nonlinear_mz1_hippo0_conjugacy0_and_excitation0.json": {
+   "bytes": 32197,
+   "exists": true,
+   "sha256": "786e1a47bc9d12d1f5d9a80b23d965bffb6a0664d9581bf1ee6e0f4a736aeb3f",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10/phase_g_reconciliation0_and_lean_transcendental1.json": {
+   "bytes": 19862,
+   "exists": true,
+   "sha256": "c42c12bc8f6a386b0fd514fb724efeeeb5a30f56f132276397c3b72c5b7f2762",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10/structural_maturity0_and_qwen38_jacobian_probe0.json": {
+   "bytes": 30855,
+   "exists": true,
+   "sha256": "3a0db1172c568a17d7d72ee40374a0fc0e33c110964c250ac96e23ec2a75263a",
    "source": "results",
    "tracked": true
   },
