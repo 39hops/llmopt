@@ -1,6 +1,6 @@
 # SCOREBOARD — generated sample of index-curated verdicts
 
-*Generated from docs/results-index.jsonl by scripts/gen_scoreboard.py. 96 live of 104 entries carrying a hand-curated `verdict` field, out of 1691 ledger entries; the curated field reaches RESULTS line 86622. This is a PARTIAL view, not current truth: docs/FINDINGS.md is the curated public layer, and every entry resolves through docs/RESULTS.md. Full chains: scripts/results_query.py --chain. Never hand-edit this file.*
+*Generated from docs/results-index.jsonl by scripts/gen_scoreboard.py. 96 live of 104 entries carrying a hand-curated `verdict` field, out of 1699 ledger entries; the curated field reaches RESULTS line 86622. This is a PARTIAL view, not current truth: docs/FINDINGS.md is the curated public layer, and every entry resolves through docs/RESULTS.md. Full chains: scripts/results_query.py --chain. Never hand-edit this file.*
 
 ## QWEN-INFERENCE-BASELINE
 - **2026-10-25** 7 of 8 prediction bars FIRE, bar 4 NO-FIRE, NOT-REFUTED; W4 66 percent of the promoted first-token wall, its float32 GEMM 0.78 of the family at 0.90 to 0.97 of the square rate; ceilings B 0.147, A1 0.145, A2 0.112, C infeasible, D 0.055; nothing promoted  *(RESULTS L86622)*

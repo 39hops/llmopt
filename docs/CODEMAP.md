@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 212, reproduce-pinned 10, results-cited 632, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1053; library rows that are also doc-cited: 206)
+Census: library 212, reproduce-pinned 10, results-cited 637, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1058; library rows that are also doc-cited: 206)
 
 ## scratch/
 
@@ -968,6 +968,7 @@ Census: library 212, reproduce-pinned 10, results-cited 632, spec-cited 74, tool
 | gen | gen_phase_e_plots_and_tables.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_f_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_g_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| gen | gen_phase_h_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_policy_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_prereg_adjudication_pins.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
 | gen | gen_proposer_data.py | results-cited | RESULTS, specs | RESULTS×1, specs×9 | — | — | 1 | — |
@@ -1018,6 +1019,7 @@ Census: library 212, reproduce-pinned 10, results-cited 632, spec-cited 74, tool
 | study | study_challenges_2a_2h_and_qwen_s16_perm.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_chaos_precision_horizon_and_koopman.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_complex_commutant_codec_and_efficiency.py | results-cited | RESULTS | RESULTS×9 | — | — | — | — |
+| study | study_complex_phasespace_lyapunov_poles_and_lie.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_complex_representation_qwen_and_marc.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_dimprec2_infogeom_multilayer_and_stellar.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_dimprec3_and_multilayer_cert_2d.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
@@ -1025,6 +1027,7 @@ Census: library 212, reproduce-pinned 10, results-cited 632, spec-cited 74, tool
 | study | study_fcc_reg0_and_functional_mdl2.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_finite_information_learning.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_formal_equivalence_and_symmetries.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_fractal_return_map_regime_router_and_geodesic.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_functional_circuit_complexity.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_hilbert_predictive_projection_and_rate_distortion.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_historical_reverify_tokenization_and_axiom_v3.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
@@ -1036,10 +1039,12 @@ Census: library 212, reproduce-pinned 10, results-cited 632, spec-cited 74, tool
 | study | study_math_ir_generalization_and_portfolio.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_nonlinear_mz_hippo_conjugacy_and_excitation.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_numerical_storage_and_jet4.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_pendulum_momentum_lissajous_and_symmetry.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_phase_c_reconciliation_audit.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_phase_e_reconciliation_and_lean_taylor.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_f_reconciliation_and_lean_hamiltonian.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_phase_g_reconciliation_and_lean_transcendental.py | results-cited | RESULTS | RESULTS×7 | — | — | — | — |
+| study | study_phase_h_foundations_and_lean_double_pendulum.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_physics_distill_lang_bridge_and_qwen_atlas.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |
 | study | study_qwen38_architecture_and_identifiability.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
