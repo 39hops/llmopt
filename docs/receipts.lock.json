@@ -7529,6 +7529,41 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_10i/adaptive_geometry0_superposition0_and_multiview0.json": {
+   "bytes": 73640,
+   "exists": true,
+   "sha256": "a5eacbdb378c50a82c6a939277dcbe80f284e0f6803afbdfde335f3581c4a6b1",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10i/bidirectional_search0_and_tangent_adjoint0.json": {
+   "bytes": 72003,
+   "exists": true,
+   "sha256": "9129a45db06f63daa5ee6c7557ce5efd337839b6113f63ceb2120328feda80c6",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10i/grokking_capacity0_landscape0_and_lang_bridge1.json": {
+   "bytes": 68458,
+   "exists": true,
+   "sha256": "1ab4bd6155edea8af5de8687dd138d9b8df04f4667c7d90e43d82e9a8adf9b19",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10i/phase_i_foundations_ps_and_lean_adaptive_adjoint0.json": {
+   "bytes": 9835,
+   "exists": true,
+   "sha256": "3b373f85fa690e2d67f46ffdef73cd69615993b7d5fca4b9ba48b6f42a96ddb1",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_10i/shared_spectral0_complex_time0_and_gradflow0.json": {
+   "bytes": 23741,
+   "exists": true,
+   "sha256": "116b26a55dafa8a8bd7a3ed79bf48efbecb7ff90b972f30c4e7a75ef216887a5",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

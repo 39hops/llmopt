@@ -1,0 +1,156 @@
+{
+  "experiment": "PHASE_I_FOUNDATIONS_PS_AND_LEAN_ADAPTIVE_ADJOINT_SPECTRAL_0",
+  "baseline_main_sha": "209334d3f4941a49b73706b23a7f093b885892ca",
+  "execution_head_sha": "209334d3f4941a49b73706b23a7f093b885892ca",
+  "script_relpath": "scripts/study_phase_i_foundations_and_lean_adaptive_adjoint_spectral.py",
+  "script_sha256": "d0a026f8a67226806693f91104ea11cdfdb51873423356204a338cb4160ec220",
+  "module_sha256s": {
+    "llmopt/weightspace/lean_adaptive_adjoint_spectral.py": "b1cd40424b400d9c1720cca58237ba0c7c76350195dd1d11f187da700cc340b1",
+    "llmopt/weightspace/lean_double_pendulum_symmetry.py": "b1dc20a14745bf20d36e96c790a528fc28d9d3d7ce130d7a5d0bc4169724c2ed",
+    "llmopt/weightspace/lean_transcendental_symplectic.py": "bc9607f45092ec7c2374c4016d1c4c3257e2e4d0acab974d2b3e6cc79dcbf17f",
+    "llmopt/weightspace/lean_hamiltonian_cert.py": "7e5f6de03bc16e47850e437b8e3bcabc9a63b51b7019c0fccefa6305d9aed0f6",
+    "llmopt/weightspace/lean_taylor_cert.py": "0fa6cea9651d1d5fe2bace156a59cfc74a3aaf7e72c20d29f4e9b0d5953c2e55"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 16.276,
+  "foundations_ps_cross_checks": {
+    "foundations_P_to_S_present_in_ledger": true,
+    "max_laplace_resolvent_quad_residual_dps80": 0.0,
+    "dyadic_tree_cut_counts_L0_to_L5": [
+      1,
+      2,
+      5,
+      26,
+      677,
+      458330
+    ],
+    "welch_coherence_lower_bound_p24_m6": 0.361157559257
+  },
+  "lean_verification_suites": {
+    "lean_adaptive_adjoint_spectral_0": {
+      "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "scope_qualification": "Explicit machine-checked real-analytic, variational HasRealDerivAt, dyadic DP, classical frame interference, Laplace-resolvent, imaginary-time, quadratic gradient-flow, and discrete candidate-landscape theorems (PI_CERT_1..PI_CERT_10), not a general reflective verifier for arbitrary Python programs.",
+      "num_certificate_specs": 10,
+      "num_theorems_checked": 10,
+      "lean_verified": true,
+      "compile_wall_s": 2.4515,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "'lean_pi_cert1_nodal_non_identifiability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_pi_cert2_domain_guarded_backward_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_pi_cert3_continuous_tangent_adjoint_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_pi_cert4_discrete_multistep_reverse_adjoint_duality' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_pi_cert5_coifman_wickerhauser_dyadic_dp_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_pi_cert6_classical_frame_superposition_interference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_pi_cert7_laplace_resolvent_antiderivative_and_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_pi_cert8_imaginary_time_damping_vs_inverse_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_pi_cert9_gradient_flow_lyapunov_and_gd_stability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_pi_cert10_unstructured_landscape_indistinguishability' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "certificates": [
+        {
+          "cert_id": "PI_CERT_1_Finite_Sample_Nodal_Non_Identifiability",
+          "category": "foundation_p_finite_sample_non_identifiability",
+          "theorem_name": "lean_pi_cert1_nodal_non_identifiability",
+          "source_expression": "g(x) = f(x) + c * prod_{i=1}^4 (x - x_i) agrees on all x_i while g(xq) != f(xq)",
+          "claim_summary": "Proves finite-observation non-identifiability via nodal-vanishing perturbation",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "PI_CERT_2_Domain_Guarded_Relational_Backward_Preimage",
+          "category": "foundation_r_bidirectional_guarded_preimage",
+          "theorem_name": "lean_pi_cert2_domain_guarded_backward_preimage",
+          "source_expression": "sqrt((-1)^2) != -1; for y >= 0: u^2 = y <-> (u = sqrt(y) or u = -sqrt(y))",
+          "claim_summary": "Refutes unguarded sqrt(x^2)=x and proves complete 2-branch guarded backward pre-image equivalence",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "PI_CERT_3_Continuous_Tangent_Adjoint_Pairing_Conservation",
+          "category": "foundation_r_continuous_tangent_adjoint_duality",
+          "theorem_name": "lean_pi_cert3_continuous_tangent_adjoint_conservation",
+          "source_expression": "eta' = J(t) eta /\\ a' = -J(t)^T a -> HasRealDerivAt (<a, eta>) 0 t",
+          "claim_summary": "Proves continuous Fr\u00e9chet-derivative conservation d/dt <a(t), eta(t)> = 0 along variational flows",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "PI_CERT_4_Discrete_Multistep_Reverse_Adjoint_Duality",
+          "category": "foundation_r_discrete_reverse_vjp_duality",
+          "theorem_name": "lean_pi_cert4_discrete_multistep_reverse_adjoint_duality",
+          "source_expression": "<a_3, J_2 J_1 J_0 eta_0> = <J_0^T J_1^T J_2^T a_3, eta_0>",
+          "claim_summary": "Proves exact discrete multi-step reverse-mode VJP vs forward-mode JVP pairing identity",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "PI_CERT_5_Coifman_Wickerhauser_Dyadic_Best_Basis_DP_Optimality",
+          "category": "foundation_q_additive_best_basis_dp",
+          "theorem_name": "lean_pi_cert5_coifman_wickerhauser_dyadic_dp_optimality",
+          "source_expression": "dp_best = min(c_root, min(c_l, c_ll+c_lr) + min(c_r, c_rl+c_rr)) is optimal over all 5 cuts",
+          "claim_summary": "Proves Coifman-Wickerhauser bottom-up additive-cost DP realizability and global optimality over dyadic cuts",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "PI_CERT_6_Classical_Frame_Superposition_Coherence_Interference",
+          "category": "foundation_q_classical_frame_superposition",
+          "theorem_name": "lean_pi_cert6_classical_frame_superposition_interference",
+          "source_expression": "||c1 d1 + c2 d2||^2 = c1^2||d1||^2 + c2^2||d2||^2 + 2 c1 c2 <d1,d2>; crosstalk = c2 <d1,d2>",
+          "claim_summary": "Proves classical frame superposition energy decomposition and exact linear readout coherence crosstalk",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "PI_CERT_7_Laplace_Resolvent_Antiderivative_And_Finite_Horizon_Remainder",
+          "category": "foundation_s_shared_spectral_laplace_resolvent",
+          "theorem_name": "lean_pi_cert7_laplace_resolvent_antiderivative_and_horizon",
+          "source_expression": "d/dtau (-(1/(lam+mu)) exp(-(lam+mu) tau)) = exp(-mu tau) exp(-tau lam) for lam+mu > 0",
+          "claim_summary": "Proves exact Laplace-resolvent exponential antiderivative and finite-cutoff remainder 1/(lam+mu) - exp(-(lam+mu)T)/(lam+mu)",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "PI_CERT_8_Imaginary_Time_Spectral_Gap_Damping_Vs_Inverse_Blowup",
+          "category": "foundation_s_imaginary_time_filtering_vs_inversion",
+          "theorem_name": "lean_pi_cert8_imaginary_time_damping_vs_inverse_blowup",
+          "source_expression": "exp(-tau*lam2)/exp(-tau*lam1) = exp(-tau*(lam2-lam1)) < 1 and exp(tau*(lam2-lam1)) > 1",
+          "claim_summary": "Proves forward imaginary-time excited-mode contraction and exponential ill-conditioning of backward inverse filtering",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "PI_CERT_9_Quadratic_Gradient_Flow_Lyapunov_And_Discrete_GD_Stability",
+          "category": "foundation_s_gradient_flow_vs_discrete_gd",
+          "theorem_name": "lean_pi_cert9_gradient_flow_lyapunov_and_gd_stability",
+          "source_expression": "w'(t) = -lam w(t), d/dt (1/2 lam w^2) = -lam^2 w^2 <= 0, |1 - eta*lam| < 1 <-> 0 < eta < 2/lam",
+          "claim_summary": "Proves continuous quadratic gradient-flow ODE, monotone Lyapunov dissipation, and discrete GD stability interval",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "PI_CERT_10_Unstructured_Candidate_Landscape_Indistinguishability",
+          "category": "foundation_q_diagonal_operator_no_shortcut",
+          "theorem_name": "lean_pi_cert10_unstructured_landscape_indistinguishability",
+          "source_expression": "E1(k)=E2(k) for all k != k_star while E2(k_star) = e_base - delta < E1(k)",
+          "claim_summary": "Proves point-query indistinguishability on unstructured M-candidate landscapes (refuting <M-query diagonal shortcuts)",
+          "expected_status": "CERTIFIED_PROVED"
+        }
+      ]
+    },
+    "phase_h_double_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 2.9182,
+      "only_standard_lean_axioms": true
+    },
+    "phase_g_transcendental_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 3.428,
+      "only_standard_lean_axioms": true
+    },
+    "phase_f_polynomial_hamiltonian_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 2.7868,
+      "only_standard_lean_axioms": true
+    },
+    "phase_e_taylor_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 9,
+      "compile_wall_s": 4.6133,
+      "only_standard_lean_axioms": true
+    },
+    "total_lean_theorems_verified_across_suites": 45
+  }
+}

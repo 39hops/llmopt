@@ -1117,6 +1117,13 @@ Receipt-driven figure generator for Phase H (`2026-12-10h`): Reads ONLY the 4 co
 - `generate_all_plots(out_dir: Path) -> list[Path]`
 - `main() -> None`
 
+### scripts/gen_phase_i_plots.py
+Generate 8 publication-grade receipt-driven figures for Phase I (`§§2–14`) directly from the committed JSON receipts under `logs/research_2026_12_10i/`.
+
+- `_load(name: str) -> dict`
+- `generate_all_plots(out_dir: Path) -> list[Path]`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1474,6 +1481,13 @@ Phase 2: GRPO from birth — the math-native 19M climbs on the Mac.
 - `logp_new(model, tok, g, dev)`
 - `main(cycles: int, src_path: str | None=None, out_path: str | None=None, d: int=384, layers: int=8, ffn: int=1536, heads: int=6, groups_n: int=GROUPS) -> None`
 
+### scripts/study_adaptive_geometry_superposition_and_multiview.py
+Phase I `§§3, 4, 6 ADAPTIVE-GEOMETRY-0-SPARSE-SUPERPOSITION-0-AND-MULTIVIEW-0`: Driver script executing:   1. `ADAPTIVE-REPRESENTATION-GEOMETRY-0` (§3): Coifman-Wickerhauser dyadic Haar-Walsh      best-basis DP exactness check (`677/677` cuts at `N=16`) + 9-diagnostic pre-fit      geometry routing across `16` tasks and `6` dispatch arms (`0` unused fitter calls      in selective arms).   2. `SPARSE-REPRESENTATION-SUPERPOSITION-0` (§4): `7` multi-family dictionary, residual      specialist, patch, and neural arms + Elhage et al. (2022) classical frame superposition      against Welch coherence bounds with dense (`s=20`) and correlated (`rho=0.995`) negative      controls.   3. `MULTIVIEW-MATHEMATICAL-DISCOVERY-0` (§6): `V1..V5` comparison separating deterministic      transform accessibility on fixed `N=32` samples (`0` extra queries) from extra real,      derivative-jet, and complex-circle oracle queries + nodal-vanishing non-identifiability.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `main() -> None`
+
 ### scripts/study_adaptive_operator_runtime_search_and_stability.py
 Phase G Priority 2 & Priority 3 (`§7 ADAPTIVE-OPERATOR-RUNTIME-0`, `§18A WOBS`, `§8 MATHEMATICAL-SEARCH-EVAL-0`, & `§9 REPRESENTATION-STABILITY-FRONTIER-0`, `100%` `scipy`-free):
 
@@ -1526,6 +1540,13 @@ Phase F Priority 7 & Priority 8: - `§3.4` Portfolio & `MathIR` Re-Audit (`13/24
 - `run_representation_portfolio_learned_1() -> dict[str, Any]` — Benchmark the 16-family interoperable portfolio across 16 held-out multi-domain tasks,
 - `_generate_lfsr_seq(taps: list[int], seed_bits: list[int], length: int) -> np.ndarray`
 - `run_generator_discovery_depth_and_mdl_frontier() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_bidirectional_search_and_tangent_adjoint.py
+Phase I `§§7, 8 BIDIRECTIONAL-SEARCH-0-AND-TANGENT-ADJOINT-DUALITY-0`: Driver script executing:   1. `BIDIRECTIONAL-MATH-SEARCH-0` (§7): Domain-guarded relational forward & backward      rewrite search across `12` tasks (`shortest depth 2..6`, including multi-branch      non-invertible pre-images and fail-closed rejection of `sqrt(x^2) -> x` on `[-2, 2]`)      comparing `7` search strategies.   2. `TANGENT-ADJOINT-DUALITY-0` (§8): Continuous and discrete `<a(T), eta(T)> = <a(0), eta(0)>`      pairing conservation on double-pendulum regimes; `7` differentiation methods across      `(n, m)` dimension crossovers against `mpmath-70`; `sqrt(K)`-checkpointed reverse adjoint      vs catastrophic naive backward state inversion `Phi_{-T}(x(T))`; and adjoint-guided      precision allocation vs uniform 8-bit quantization.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
 - `main() -> None`
 
 ### scripts/study_challenges_2a_2h_and_qwen_s16_perm.py
@@ -1696,6 +1717,13 @@ Primary Research Direction: `FUNCTIONAL-CIRCUIT-COMPLEXITY` (`FCC-1..3`, §3), S
 - `_run_modular_addition_grokking_fcc() -> dict[str, Any]` — Modular addition `(a + b) mod 17` (`289` total pairs: `130` train / `159` held-out)
 - `_run_shared_abstraction_and_retained_ssd_analysis() -> dict[str, Any]` — §7 Shared intermediate representation `h(x) = x_1^2 + x_2^2` supporting 4 tasks
 - `_run_resource_bounded_marc_marb_mdl() -> dict[str, Any]` — §13 Resource-bounded description accounting (`bytes`, `decode_ms`, `eval_us`, `verify_ms`)
+- `main() -> None`
+
+### scripts/study_grokking_capacity_landscape_and_lang_bridge.py
+Phase I `§§5, 13, 14 GROKKING-CAPACITY-0-ENERGY-LANDSCAPE-0-AND-LANG-BRIDGE-1`: Driver script executing:   1. `GROKKING-DISCOVERY-RETENTION-0` (§5)   2. `REPRESENTATION-ENERGY-LANDSCAPE-0` (§13)   3. `LANGUAGE-REPRESENTATION-BRIDGE-1` (§14)
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
 - `main() -> None`
 
 ### scripts/study_hilbert_predictive_projection_and_rate_distortion.py
@@ -1889,6 +1917,15 @@ Phase H `§14 PHASE-H-FOUNDATIONS-LO-AND-LEAN-DOUBLE-PENDULUM-0`: Verifies Found
 - `run_all_lean_suites() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_phase_i_foundations_and_lean_adaptive_adjoint_spectral.py
+Phase I `§2..§13 PHASE-I-FOUNDATIONS-PS-AND-LEAN-ADAPTIVE-ADJOINT-SPECTRAL-0`: Verifies Foundations P–S ledger expansion (`docs/MATHEMATICAL-FOUNDATION-LEDGER.md` §§18–21) and machine-checks all `10 / 10` Phase I theorems (`PI_CERT_1..PI_CERT_10`: nodal non-identifiability, domain-guarded relational backward pre-images, continuous `HasRealDerivAt` tangent-adjoint pairing conservation, discrete 3-step reverse-mode chain-rule duality, Coifman-Wickerhauser dyadic best-basis DP optimality, classical frame superposition interference, Laplace-resolvent antiderivative & finite-horizon remainder, imaginary-time spectral-gap damping vs inverse blowup, quadratic gradient-flow ODE & discrete GD stability, and unstructured candidate-landscape indistinguishability) in Lean 4 (`v4.33.0-rc2`, `0` `sorry`, `0` `native_decide`, `#print axioms` audited), alongside fresh re-verification of all `35 / 35` prior Phase E–H Lean theorems (`45 / 45` total).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `run_foundations_ps_numerical_cross_checks() -> dict[str, Any]` — Independent high-precision (`mpmath dps = 80`) reference cross-checks
+- `run_all_lean_suites() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 
@@ -2014,6 +2051,13 @@ Phase C Study 2: `SHARED-INVARIANT-2`, `LEARNING-DYNAMICS-2`, & `SINGULAR-LEARNI
 - `_power_iter_abs_top(loss_scalar: torch.Tensor, params: list[torch.Tensor], n_iter: int=25) -> float`
 - `run_learning_dynamics2() -> dict[str, Any]` — §2E, §2G, §6, & §11: Full Hessian eigh EoS, multi-task/ladder divergence, & 19M audit.
 - `run_singular_learning_geometry0() -> dict[str, Any]` — §7 `SINGULAR-LEARNING-GEOMETRY-0`: Watanabe RLCT (`lambda`) vs `d / 2`, algebraic
+- `main() -> None`
+
+### scripts/study_shared_spectral_complex_time_and_gradflow.py
+Phase I `§§9, 10, 11, 12 SHARED-SPECTRAL-0-COMPLEX-TIME-0-IMAGINARY-PROJ-0-AND-GRADFLOW-0`: Driver script executing:   1. `COMPLEX-TIME-OPERATOR-0` & `COMPLEX-TIME-SINGULARITY-0` (§9)   2. `SHARED-SPECTRAL-CALCULUS-0` (§10)   3. `IMAGINARY-TIME-PROJECTION-0` (§11)   4. `GRADIENT-FLOW-SPECTRAL-0` (§12)
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
 - `main() -> None`
 
 ### scripts/study_structural_grokking_and_mechanisms.py
