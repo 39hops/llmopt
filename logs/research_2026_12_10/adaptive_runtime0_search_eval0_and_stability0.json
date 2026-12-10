@@ -1,0 +1,2331 @@
+{
+  "experiment": "ADAPTIVE_OPERATOR_RUNTIME_0_SEARCH_EVAL_0_AND_STABILITY_FRONTIER_0",
+  "baseline_main_sha": "4813dc146081c9c6cbf62e5fe2707a66b4e7077e",
+  "execution_head_sha": "4813dc146081c9c6cbf62e5fe2707a66b4e7077e",
+  "script_relpath": "scripts/study_adaptive_operator_runtime_search_and_stability.py",
+  "script_sha256": "f9cd9b99720e7b1731d65397a7ded956c68da4f7f0e742c96202f929bb79e96f",
+  "module_sha256s": {
+    "llmopt/weightspace/adaptive_runtime_and_search.py": "4803599bbeda0bca83ab959afd703b5b62fa55cc07c7d454cb92766aee40726d",
+    "llmopt/weightspace/hankel_realization.py": "869f3caceff12e70e0668b3685563d9e46cad8f23ed2361918026823d1b805e8"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 0.919,
+  "adaptive_operator_runtime_0": {
+    "n_workloads": 16,
+    "genuine_fit_all_supported_plans_total_us": 206953.2,
+    "genuine_fit_all_invocations_total": 211,
+    "router_disjoint_training_wall_us": 2337.17,
+    "arm_summaries": {
+      "1_Always_Direct_Baseline": {
+        "unused_fitter_invocations": 0,
+        "total_fitter_calls_across_16_workloads": 16,
+        "feasible_workloads_of_14_solvable": 1,
+        "clean_wabs_abstentions_of_2_unsolvable": 0,
+        "unhandled_contract_failures": 15,
+        "planning_overhead_total_us": 1.67,
+        "candidate_execution_total_us": 30505.23,
+        "router_disjoint_training_us_charged": 0.0,
+        "total_wall_us_excl_train": 30506.9,
+        "total_wall_us_incl_train": 30506.9,
+        "measured_speedup_vs_genuine_fit_all_excl_train": 6.784,
+        "measured_speedup_vs_genuine_fit_all_incl_train": 6.784,
+        "mean_regret_vs_oracle_us_on_feasible": 0.0
+      },
+      "2_Always_Reduced_Fixed": {
+        "unused_fitter_invocations": 0,
+        "total_fitter_calls_across_16_workloads": 16,
+        "feasible_workloads_of_14_solvable": 9,
+        "clean_wabs_abstentions_of_2_unsolvable": 0,
+        "unhandled_contract_failures": 7,
+        "planning_overhead_total_us": 5.08,
+        "candidate_execution_total_us": 13759.76,
+        "router_disjoint_training_us_charged": 0.0,
+        "total_wall_us_excl_train": 13764.84,
+        "total_wall_us_incl_train": 13764.84,
+        "measured_speedup_vs_genuine_fit_all_excl_train": 15.035,
+        "measured_speedup_vs_genuine_fit_all_incl_train": 15.035,
+        "mean_regret_vs_oracle_us_on_feasible": 385.77
+      },
+      "3_Fixed_Modality_Rule": {
+        "unused_fitter_invocations": 0,
+        "total_fitter_calls_across_16_workloads": 16,
+        "feasible_workloads_of_14_solvable": 4,
+        "clean_wabs_abstentions_of_2_unsolvable": 0,
+        "unhandled_contract_failures": 12,
+        "planning_overhead_total_us": 4.58,
+        "candidate_execution_total_us": 4016.13,
+        "router_disjoint_training_us_charged": 0.0,
+        "total_wall_us_excl_train": 4020.71,
+        "total_wall_us_incl_train": 4020.71,
+        "measured_speedup_vs_genuine_fit_all_excl_train": 51.472,
+        "measured_speedup_vs_genuine_fit_all_incl_train": 51.472,
+        "mean_regret_vs_oracle_us_on_feasible": 45.65
+      },
+      "4_Deterministic_Cost_Planner_Top1": {
+        "unused_fitter_invocations": 0,
+        "total_fitter_calls_across_16_workloads": 21,
+        "feasible_workloads_of_14_solvable": 11,
+        "clean_wabs_abstentions_of_2_unsolvable": 2,
+        "unhandled_contract_failures": 3,
+        "planning_overhead_total_us": 840.71,
+        "candidate_execution_total_us": 54487.5,
+        "router_disjoint_training_us_charged": 0.0,
+        "total_wall_us_excl_train": 55328.21,
+        "total_wall_us_incl_train": 55328.21,
+        "measured_speedup_vs_genuine_fit_all_excl_train": 3.74,
+        "measured_speedup_vs_genuine_fit_all_incl_train": 3.74,
+        "mean_regret_vs_oracle_us_on_feasible": 209.2
+      },
+      "5_Bounded_Search_Fallback_Planner": {
+        "unused_fitter_invocations": 0,
+        "total_fitter_calls_across_16_workloads": 25,
+        "feasible_workloads_of_14_solvable": 12,
+        "clean_wabs_abstentions_of_2_unsolvable": 2,
+        "unhandled_contract_failures": 2,
+        "planning_overhead_total_us": 853.71,
+        "candidate_execution_total_us": 59656.25,
+        "router_disjoint_training_us_charged": 0.0,
+        "total_wall_us_excl_train": 60509.96,
+        "total_wall_us_incl_train": 60509.96,
+        "measured_speedup_vs_genuine_fit_all_excl_train": 3.42,
+        "measured_speedup_vs_genuine_fit_all_incl_train": 3.42,
+        "mean_regret_vs_oracle_us_on_feasible": 234.19
+      },
+      "6a_Genuine_Learned_Top1_Router": {
+        "unused_fitter_invocations": 0,
+        "total_fitter_calls_across_16_workloads": 22,
+        "feasible_workloads_of_14_solvable": 10,
+        "clean_wabs_abstentions_of_2_unsolvable": 2,
+        "unhandled_contract_failures": 4,
+        "planning_overhead_total_us": 884.92,
+        "candidate_execution_total_us": 50133.48,
+        "router_disjoint_training_us_charged": 2337.17,
+        "total_wall_us_excl_train": 51018.4,
+        "total_wall_us_incl_train": 53355.56,
+        "measured_speedup_vs_genuine_fit_all_excl_train": 4.056,
+        "measured_speedup_vs_genuine_fit_all_incl_train": 3.879,
+        "mean_regret_vs_oracle_us_on_feasible": 101.51
+      },
+      "6b_Genuine_Learned_Top2_Fallback_Router": {
+        "unused_fitter_invocations": 0,
+        "total_fitter_calls_across_16_workloads": 28,
+        "feasible_workloads_of_14_solvable": 10,
+        "clean_wabs_abstentions_of_2_unsolvable": 2,
+        "unhandled_contract_failures": 4,
+        "planning_overhead_total_us": 863.29,
+        "candidate_execution_total_us": 50595.48,
+        "router_disjoint_training_us_charged": 2337.17,
+        "total_wall_us_excl_train": 51458.77,
+        "total_wall_us_incl_train": 53795.94,
+        "measured_speedup_vs_genuine_fit_all_excl_train": 4.022,
+        "measured_speedup_vs_genuine_fit_all_incl_train": 3.847,
+        "mean_regret_vs_oracle_us_on_feasible": 112.74
+      }
+    },
+    "warm_artifact_cache_qualification_top5_op_workloads": {
+      "pass1_cold_build_us": 5640.29,
+      "pass2_warm_cached_us": 1232.12,
+      "warm_vs_cold_speedup": 4.578,
+      "cache_hits": 5,
+      "cache_misses": 5
+    },
+    "oracle_best_plan_by_workload": {
+      "W01_SingleQuery_Tridiag_Resolvent": {
+        "best_plan": "Direct_Structured_Solve",
+        "wall_us": 170.42,
+        "ood_or_query_err": 0.0,
+        "storage_bytes_unamort": 2144
+      },
+      "W02_MultiQuery32_Stiff1DLap_Exp": {
+        "best_plan": "Shared_Rat_Krylov_WMRK_Regen",
+        "wall_us": 2085.46,
+        "ood_or_query_err": 0.00039627,
+        "storage_bytes_unamort": 1334
+      },
+      "W03_LowDim4Sensor_TightWorkspace_WOBS": {
+        "best_plan": "Observable_Proj_Krylov_WOBS",
+        "wall_us": 1940.96,
+        "ood_or_query_err": 0.00030767,
+        "storage_bytes_unamort": 978
+      },
+      "W04_Mild2DLap_ShortTime_SharedPoly": {
+        "best_plan": "Shared_Rat_Krylov_WMRK_Regen",
+        "wall_us": 504.08,
+        "ood_or_query_err": 6.87e-06,
+        "storage_bytes_unamort": 782
+      },
+      "W05_IllCond1e4_FractionalPower": {
+        "best_plan": "Shared_Rat_Krylov_WMRK_Regen",
+        "wall_us": 299.08,
+        "ood_or_query_err": 0.00686712,
+        "storage_bytes_unamort": 734
+      },
+      "W06_MispredictedReuse_OverEst_Qpred32_Qact1": {
+        "best_plan": "Direct_Structured_Solve",
+        "wall_us": 169.83,
+        "ood_or_query_err": 0.0,
+        "storage_bytes_unamort": 2144
+      },
+      "W07_MispredictedReuse_UnderEst_Qpred1_Qact16": {
+        "best_plan": "Shared_Rat_Krylov_WMRK_Regen",
+        "wall_us": 2010.08,
+        "ood_or_query_err": 9.4e-07,
+        "storage_bytes_unamort": 854
+      },
+      "W08_Smooth_Degree4_Polynomial": {
+        "best_plan": "Poly_Legendre_Fit",
+        "wall_us": 4311.12,
+        "ood_or_query_err": 0.0,
+        "storage_bytes_unamort": 138
+      },
+      "W09_Runge_Rational_PoleFreeReal": {
+        "best_plan": "Rational_Pade_Fit",
+        "wall_us": 32.13,
+        "ood_or_query_err": 0.0,
+        "storage_bytes_unamort": 166
+      },
+      "W10_Harmonic_Trig_Extrapolation": {
+        "best_plan": "Fourier_Trig_Fit",
+        "wall_us": 78.33,
+        "ood_or_query_err": 0.0,
+        "storage_bytes_unamort": 174
+      },
+      "W11_ExactContract_Rational_MathIR": {
+        "best_plan": "MathIR_Symbolic_DAG",
+        "wall_us": 44492.88,
+        "ood_or_query_err": 0.0,
+        "storage_bytes_unamort": 314
+      },
+      "W12_Mixed_GaussianCos_Trap": {
+        "best_plan": "Direct_Dense_Or_Spectral",
+        "wall_us": 17.29,
+        "ood_or_query_err": 0.04574041,
+        "storage_bytes_unamort": 1088
+      },
+      "W13_Unsupported_PureWhiteNoise_Abstain": {
+        "best_plan": "Verified_Abstention_WABS",
+        "wall_us": 2.0,
+        "ood_or_query_err": null,
+        "storage_bytes_unamort": 28
+      },
+      "W14_ImpulseMarkov_DarkModes_HoKalman": {
+        "best_plan": "HoKalman_Minimal_WHKL",
+        "wall_us": 175.96,
+        "ood_or_query_err": 0.0,
+        "storage_bytes_unamort": 220
+      },
+      "W15_Discrete_LFSR_Deg9_Stream": {
+        "best_plan": "BerlekampMassey_Algebraic_DSL",
+        "wall_us": 438.62,
+        "ood_or_query_err": 0.0,
+        "storage_bytes_unamort": 143
+      },
+      "W16_Infeasible_64ByteWorkspace_Guard": {
+        "best_plan": "Verified_Abstention_WABS",
+        "wall_us": 0.75,
+        "ood_or_query_err": null,
+        "storage_bytes_unamort": 28
+      }
+    },
+    "per_workload_dispatch_matrix": {
+      "W01_SingleQuery_Tridiag_Resolvent": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 3850.67,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 2208,
+          "workspace_bytes": 1050624
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Shared_Rat_Krylov_WMRK_Regen",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 5.9e-07,
+          "plan_plus_exec_us": 1905.08,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen"
+          ],
+          "storage_bytes_unamort": 404,
+          "workspace_bytes": 25544
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Shared_Poly_Krylov_WMQK",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.7421252,
+          "plan_plus_exec_us": 266.79,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK"
+          ],
+          "storage_bytes_unamort": 238,
+          "workspace_bytes": 27776
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Direct_Structured_Solve",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 204.25,
+          "fitters_invoked": [
+            "Direct_Structured_Solve"
+          ],
+          "storage_bytes_unamort": 2144,
+          "workspace_bytes": 8192
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Direct_Structured_Solve",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 192.62,
+          "fitters_invoked": [
+            "Direct_Structured_Solve"
+          ],
+          "storage_bytes_unamort": 2144,
+          "workspace_bytes": 8192
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Direct_Structured_Solve",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 218.62,
+          "fitters_invoked": [
+            "Direct_Structured_Solve"
+          ],
+          "storage_bytes_unamort": 2144,
+          "workspace_bytes": 8192
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Direct_Structured_Solve",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 198.5,
+          "fitters_invoked": [
+            "Direct_Structured_Solve"
+          ],
+          "storage_bytes_unamort": 2144,
+          "workspace_bytes": 8192
+        }
+      },
+      "W02_MultiQuery32_Stiff1DLap_Exp": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 3984.2,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 65696,
+          "workspace_bytes": 1114112
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Shared_Rat_Krylov_WMRK_Regen",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00039627,
+          "plan_plus_exec_us": 2100.33,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen"
+          ],
+          "storage_bytes_unamort": 1334,
+          "workspace_bytes": 89032
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Shared_Poly_Krylov_WMQK",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.99921177,
+          "plan_plus_exec_us": 468.42,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK"
+          ],
+          "storage_bytes_unamort": 1230,
+          "workspace_bytes": 91264
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Shared_Rat_Krylov_CachedV",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00039627,
+          "plan_plus_exec_us": 2165.84,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_CachedV"
+          ],
+          "storage_bytes_unamort": 12598,
+          "workspace_bytes": 111560
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Shared_Rat_Krylov_CachedV",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00039627,
+          "plan_plus_exec_us": 2102.63,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_CachedV"
+          ],
+          "storage_bytes_unamort": 12598,
+          "workspace_bytes": 111560
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 498.12,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 517.46,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK",
+            "Observable_Proj_Krylov_WOBS",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        }
+      },
+      "W03_LowDim4Sensor_TightWorkspace_WOBS": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 4003.16,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 1184,
+          "workspace_bytes": 1049600
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Shared_Rat_Krylov_WMRK_Regen",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.00030765,
+          "plan_plus_exec_us": 2140.46,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen"
+          ],
+          "storage_bytes_unamort": 1334,
+          "workspace_bytes": 24520
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Shared_Poly_Krylov_WMQK",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.99918707,
+          "plan_plus_exec_us": 490.42,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK"
+          ],
+          "storage_bytes_unamort": 1230,
+          "workspace_bytes": 26752
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Observable_Proj_Krylov_WOBS",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00030767,
+          "plan_plus_exec_us": 1857.13,
+          "fitters_invoked": [
+            "Observable_Proj_Krylov_WOBS"
+          ],
+          "storage_bytes_unamort": 978,
+          "workspace_bytes": 3400
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Observable_Proj_Krylov_WOBS",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00030767,
+          "plan_plus_exec_us": 1964.37,
+          "fitters_invoked": [
+            "Observable_Proj_Krylov_WOBS"
+          ],
+          "storage_bytes_unamort": 978,
+          "workspace_bytes": 3400
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Observable_Proj_Krylov_WOBS",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00030767,
+          "plan_plus_exec_us": 1938.21,
+          "fitters_invoked": [
+            "Observable_Proj_Krylov_WOBS"
+          ],
+          "storage_bytes_unamort": 978,
+          "workspace_bytes": 3400
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Observable_Proj_Krylov_WOBS",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00030767,
+          "plan_plus_exec_us": 2081.96,
+          "fitters_invoked": [
+            "Observable_Proj_Krylov_WOBS"
+          ],
+          "storage_bytes_unamort": 978,
+          "workspace_bytes": 3400
+        }
+      },
+      "W04_Mild2DLap_ShortTime_SharedPoly": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 3932.99,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 32928,
+          "workspace_bytes": 1081344
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Shared_Rat_Krylov_WMRK_Regen",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 6.87e-06,
+          "plan_plus_exec_us": 498.71,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen"
+          ],
+          "storage_bytes_unamort": 782,
+          "workspace_bytes": 51848
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Shared_Poly_Krylov_WMQK",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00015564,
+          "plan_plus_exec_us": 686.67,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK"
+          ],
+          "storage_bytes_unamort": 846,
+          "workspace_bytes": 67584
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Shared_Rat_Krylov_CachedV",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 6.87e-06,
+          "plan_plus_exec_us": 525.79,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_CachedV"
+          ],
+          "storage_bytes_unamort": 9998,
+          "workspace_bytes": 70280
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Shared_Rat_Krylov_CachedV",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 6.87e-06,
+          "plan_plus_exec_us": 528.13,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_CachedV"
+          ],
+          "storage_bytes_unamort": 9998,
+          "workspace_bytes": 70280
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Shared_Poly_Krylov_WMQK",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00015564,
+          "plan_plus_exec_us": 740.0,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK"
+          ],
+          "storage_bytes_unamort": 846,
+          "workspace_bytes": 67584
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Shared_Poly_Krylov_WMQK",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00015564,
+          "plan_plus_exec_us": 716.76,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK"
+          ],
+          "storage_bytes_unamort": 846,
+          "workspace_bytes": 67584
+        }
+      },
+      "W05_IllCond1e4_FractionalPower": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 3100.45,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 24736,
+          "workspace_bytes": 1073152
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Shared_Rat_Krylov_WMRK_Regen",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00686712,
+          "plan_plus_exec_us": 312.3,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen"
+          ],
+          "storage_bytes_unamort": 734,
+          "workspace_bytes": 48072
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Shared_Poly_Krylov_WMQK",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.81757378,
+          "plan_plus_exec_us": 304.46,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK"
+          ],
+          "storage_bytes_unamort": 590,
+          "workspace_bytes": 50304
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 308.96,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Shared_Rat_Krylov_CachedV",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00686712,
+          "plan_plus_exec_us": 668.95,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK",
+            "Shared_Rat_Krylov_CachedV"
+          ],
+          "storage_bytes_unamort": 11998,
+          "workspace_bytes": 70600
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Shared_Rat_Krylov_WMRK_Regen",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00686712,
+          "plan_plus_exec_us": 345.13,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen"
+          ],
+          "storage_bytes_unamort": 734,
+          "workspace_bytes": 48072
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Shared_Rat_Krylov_WMRK_Regen",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.00686712,
+          "plan_plus_exec_us": 318.79,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen"
+          ],
+          "storage_bytes_unamort": 734,
+          "workspace_bytes": 48072
+        }
+      },
+      "W06_MispredictedReuse_OverEst_Qpred32_Qact1": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 3827.66,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 2208,
+          "workspace_bytes": 1050624
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Shared_Rat_Krylov_WMRK_Regen",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 9.4e-07,
+          "plan_plus_exec_us": 1869.96,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen"
+          ],
+          "storage_bytes_unamort": 404,
+          "workspace_bytes": 25544
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Shared_Poly_Krylov_WMQK",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.78261378,
+          "plan_plus_exec_us": 255.95,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK"
+          ],
+          "storage_bytes_unamort": 238,
+          "workspace_bytes": 27776
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Shared_Rat_Krylov_CachedV",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 9.4e-07,
+          "plan_plus_exec_us": 1747.58,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_CachedV"
+          ],
+          "storage_bytes_unamort": 11668,
+          "workspace_bytes": 48072
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Shared_Rat_Krylov_CachedV",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 9.4e-07,
+          "plan_plus_exec_us": 1843.59,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_CachedV"
+          ],
+          "storage_bytes_unamort": 11668,
+          "workspace_bytes": 48072
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 278.71,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 279.78,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK",
+            "Observable_Proj_Krylov_WOBS",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        }
+      },
+      "W07_MispredictedReuse_UnderEst_Qpred1_Qact16": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 3904.75,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 32928,
+          "workspace_bytes": 1081344
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Shared_Rat_Krylov_WMRK_Regen",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 9.4e-07,
+          "plan_plus_exec_us": 1966.21,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen"
+          ],
+          "storage_bytes_unamort": 854,
+          "workspace_bytes": 56264
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Shared_Poly_Krylov_WMQK",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.78261378,
+          "plan_plus_exec_us": 359.12,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK"
+          ],
+          "storage_bytes_unamort": 718,
+          "workspace_bytes": 58496
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Direct_Structured_Solve",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 2503.38,
+          "fitters_invoked": [
+            "Direct_Structured_Solve"
+          ],
+          "storage_bytes_unamort": 32864,
+          "workspace_bytes": 38912
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Direct_Structured_Solve",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 2595.88,
+          "fitters_invoked": [
+            "Direct_Structured_Solve"
+          ],
+          "storage_bytes_unamort": 32864,
+          "workspace_bytes": 38912
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Direct_Structured_Solve",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 2593.17,
+          "fitters_invoked": [
+            "Direct_Structured_Solve"
+          ],
+          "storage_bytes_unamort": 32864,
+          "workspace_bytes": 38912
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Direct_Structured_Solve",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 2634.08,
+          "fitters_invoked": [
+            "Direct_Structured_Solve"
+          ],
+          "storage_bytes_unamort": 32864,
+          "workspace_bytes": 38912
+        }
+      },
+      "W08_Smooth_Degree4_Polynomial": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 1.39945066,
+          "plan_plus_exec_us": 16.33,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 1088,
+          "workspace_bytes": 8192
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 82.87,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 63.38,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 222.75,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 177.54,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 196.42,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 186.66,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        }
+      },
+      "W09_Runge_Rational_PoleFreeReal": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.02497282,
+          "plan_plus_exec_us": 8.54,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 1088,
+          "workspace_bytes": 8192
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 1.60843627,
+          "plan_plus_exec_us": 59.08,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 1.60843627,
+          "plan_plus_exec_us": 57.29,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Rational_Pade_Fit",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 126.38,
+          "fitters_invoked": [
+            "Rational_Pade_Fit"
+          ],
+          "storage_bytes_unamort": 166,
+          "workspace_bytes": 8192
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Rational_Pade_Fit",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 126.12,
+          "fitters_invoked": [
+            "Rational_Pade_Fit"
+          ],
+          "storage_bytes_unamort": 166,
+          "workspace_bytes": 8192
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Rational_Pade_Fit",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 133.96,
+          "fitters_invoked": [
+            "Rational_Pade_Fit"
+          ],
+          "storage_bytes_unamort": 166,
+          "workspace_bytes": 8192
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Rational_Pade_Fit",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 134.09,
+          "fitters_invoked": [
+            "Rational_Pade_Fit"
+          ],
+          "storage_bytes_unamort": 166,
+          "workspace_bytes": 8192
+        }
+      },
+      "W10_Harmonic_Trig_Extrapolation": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.38546436,
+          "plan_plus_exec_us": 5.87,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 1088,
+          "workspace_bytes": 8192
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 5.32587532,
+          "plan_plus_exec_us": 55.67,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 5.32587532,
+          "plan_plus_exec_us": 54.0,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 117.29,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 118.58,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "MathIR_Symbolic_DAG",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 127.55,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 130.33,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "HoKalman_Minimal_WHKL",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        }
+      },
+      "W11_ExactContract_Rational_MathIR": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.02404783,
+          "plan_plus_exec_us": 6.12,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 1088,
+          "workspace_bytes": 8192
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.33996853,
+          "plan_plus_exec_us": 54.54,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.33996853,
+          "plan_plus_exec_us": 52.67,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "MathIR_Symbolic_DAG",
+          "status": "EXACT_IDENTITY",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 42788.33,
+          "fitters_invoked": [
+            "MathIR_Symbolic_DAG"
+          ],
+          "storage_bytes_unamort": 314,
+          "workspace_bytes": 8192
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "MathIR_Symbolic_DAG",
+          "status": "EXACT_IDENTITY",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 43420.54,
+          "fitters_invoked": [
+            "MathIR_Symbolic_DAG"
+          ],
+          "storage_bytes_unamort": 314,
+          "workspace_bytes": 8192
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "MathIR_Symbolic_DAG",
+          "status": "EXACT_IDENTITY",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 42768.67,
+          "fitters_invoked": [
+            "MathIR_Symbolic_DAG"
+          ],
+          "storage_bytes_unamort": 314,
+          "workspace_bytes": 8192
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "MathIR_Symbolic_DAG",
+          "status": "EXACT_IDENTITY",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 43081.71,
+          "fitters_invoked": [
+            "MathIR_Symbolic_DAG"
+          ],
+          "storage_bytes_unamort": 314,
+          "workspace_bytes": 8192
+        }
+      },
+      "W12_Mixed_GaussianCos_Trap": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.04574041,
+          "plan_plus_exec_us": 6.38,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 1088,
+          "workspace_bytes": 8192
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 1.75062401,
+          "plan_plus_exec_us": 52.79,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 1.75062401,
+          "plan_plus_exec_us": 65.46,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 149.79,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 156.54,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "MathIR_Symbolic_DAG",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 143.21,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 196.53,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "Poly_Legendre_Fit",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        }
+      },
+      "W13_Unsupported_PureWhiteNoise_Abstain": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 1.17481382,
+          "plan_plus_exec_us": 6.12,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 1088,
+          "workspace_bytes": 8192
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 7.00440098,
+          "plan_plus_exec_us": 53.5,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Poly_Legendre_Fit",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 7.00440098,
+          "plan_plus_exec_us": 62.79,
+          "fitters_invoked": [
+            "Poly_Legendre_Fit"
+          ],
+          "storage_bytes_unamort": 138,
+          "workspace_bytes": 8192
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 116.96,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 150.67,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "MathIR_Symbolic_DAG",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 128.38,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 121.0,
+          "fitters_invoked": [
+            "Rational_Pade_Fit",
+            "HoKalman_Minimal_WHKL",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        }
+      },
+      "W14_ImpulseMarkov_DarkModes_HoKalman": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 3.76946724,
+          "plan_plus_exec_us": 12.71,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 240,
+          "workspace_bytes": 1536
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "HoKalman_Minimal_WHKL",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 148.17,
+          "fitters_invoked": [
+            "HoKalman_Minimal_WHKL"
+          ],
+          "storage_bytes_unamort": 220,
+          "workspace_bytes": 1536
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "HoKalman_Minimal_WHKL",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 133.71,
+          "fitters_invoked": [
+            "HoKalman_Minimal_WHKL"
+          ],
+          "storage_bytes_unamort": 220,
+          "workspace_bytes": 1536
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "HoKalman_Minimal_WHKL",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 138.92,
+          "fitters_invoked": [
+            "HoKalman_Minimal_WHKL"
+          ],
+          "storage_bytes_unamort": 220,
+          "workspace_bytes": 1536
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "HoKalman_Minimal_WHKL",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 168.13,
+          "fitters_invoked": [
+            "HoKalman_Minimal_WHKL"
+          ],
+          "storage_bytes_unamort": 220,
+          "workspace_bytes": 1536
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "HoKalman_Minimal_WHKL",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 147.17,
+          "fitters_invoked": [
+            "HoKalman_Minimal_WHKL"
+          ],
+          "storage_bytes_unamort": 220,
+          "workspace_bytes": 1536
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "HoKalman_Minimal_WHKL",
+          "status": "NUMERICALLY_VALIDATED_APPROX",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 144.54,
+          "fitters_invoked": [
+            "HoKalman_Minimal_WHKL"
+          ],
+          "storage_bytes_unamort": 220,
+          "workspace_bytes": 1536
+        }
+      },
+      "W15_Discrete_LFSR_Deg9_Stream": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.53125,
+          "plan_plus_exec_us": 21.41,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 81,
+          "workspace_bytes": 4096
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "BerlekampMassey_Algebraic_DSL",
+          "status": "EXACT_IDENTITY",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 447.71,
+          "fitters_invoked": [
+            "BerlekampMassey_Algebraic_DSL"
+          ],
+          "storage_bytes_unamort": 143,
+          "workspace_bytes": 4096
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "BerlekampMassey_Algebraic_DSL",
+          "status": "EXACT_IDENTITY",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 401.16,
+          "fitters_invoked": [
+            "BerlekampMassey_Algebraic_DSL"
+          ],
+          "storage_bytes_unamort": 143,
+          "workspace_bytes": 4096
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "BerlekampMassey_Algebraic_DSL",
+          "status": "EXACT_IDENTITY",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 388.95,
+          "fitters_invoked": [
+            "BerlekampMassey_Algebraic_DSL"
+          ],
+          "storage_bytes_unamort": 143,
+          "workspace_bytes": 4096
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "BerlekampMassey_Algebraic_DSL",
+          "status": "EXACT_IDENTITY",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 404.17,
+          "fitters_invoked": [
+            "BerlekampMassey_Algebraic_DSL"
+          ],
+          "storage_bytes_unamort": 143,
+          "workspace_bytes": 4096
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "BerlekampMassey_Algebraic_DSL",
+          "status": "EXACT_IDENTITY",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 433.17,
+          "fitters_invoked": [
+            "BerlekampMassey_Algebraic_DSL"
+          ],
+          "storage_bytes_unamort": 143,
+          "workspace_bytes": 4096
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "BerlekampMassey_Algebraic_DSL",
+          "status": "EXACT_IDENTITY",
+          "feasible": true,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 387.21,
+          "fitters_invoked": [
+            "BerlekampMassey_Algebraic_DSL"
+          ],
+          "storage_bytes_unamort": 143,
+          "workspace_bytes": 4096
+        }
+      },
+      "W16_Infeasible_64ByteWorkspace_Guard": {
+        "1_Always_Direct_Baseline": {
+          "selected_plan": "Direct_Dense_Or_Spectral",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.0,
+          "plan_plus_exec_us": 3819.5,
+          "fitters_invoked": [
+            "Direct_Dense_Or_Spectral"
+          ],
+          "storage_bytes_unamort": 8352,
+          "workspace_bytes": 1056768
+        },
+        "2_Always_Reduced_Fixed": {
+          "selected_plan": "Shared_Rat_Krylov_WMRK_Regen",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.00034776,
+          "plan_plus_exec_us": 2017.46,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen"
+          ],
+          "storage_bytes_unamort": 494,
+          "workspace_bytes": 31688
+        },
+        "3_Fixed_Modality_Rule": {
+          "selected_plan": "Shared_Poly_Krylov_WMQK",
+          "status": "INFEASIBLE_UNDER_CONTRACT",
+          "feasible": false,
+          "abstained": false,
+          "ood_or_query_err": 0.10687511,
+          "plan_plus_exec_us": 298.41,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK"
+          ],
+          "storage_bytes_unamort": 334,
+          "workspace_bytes": 33920
+        },
+        "4_Deterministic_Cost_Planner_Top1": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 1965.92,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "5_Bounded_Search_Fallback_Planner": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 5891.5,
+          "fitters_invoked": [
+            "Shared_Rat_Krylov_WMRK_Regen",
+            "Direct_Dense_Or_Spectral",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "6a_Genuine_Learned_Top1_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 327.92,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        },
+        "6b_Genuine_Learned_Top2_Fallback_Router": {
+          "selected_plan": "Verified_Abstention_WABS",
+          "status": "ABSTAINED_WABS",
+          "feasible": false,
+          "abstained": true,
+          "ood_or_query_err": null,
+          "plan_plus_exec_us": 329.37,
+          "fitters_invoked": [
+            "Shared_Poly_Krylov_WMQK",
+            "Direct_Structured_Solve",
+            "Verified_Abstention_WABS"
+          ],
+          "storage_bytes_unamort": 28,
+          "workspace_bytes": 12
+        }
+      }
+    }
+  },
+  "mathematical_search_and_stability_0": {
+    "learned_heuristic_disjoint_train_wall_us": 170.21,
+    "strategy_comparison_by_eval_budget": {
+      "budget_2": {
+        "Flat_Enumeration": {
+          "eval_budget_per_problem": 2,
+          "solved_of_9_solvable": 5,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 2.0,
+          "total_cache_hits": 0,
+          "mean_objective_on_solved": 33.6,
+          "search_wall_us_excl_train": 4382.79,
+          "search_wall_us_incl_train": 4382.79
+        },
+        "Breadth_First_Memo": {
+          "eval_budget_per_problem": 2,
+          "solved_of_9_solvable": 5,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 2.0,
+          "total_cache_hits": 0,
+          "mean_objective_on_solved": 33.6,
+          "search_wall_us_excl_train": 4024.59,
+          "search_wall_us_incl_train": 4024.59
+        },
+        "Best_First_DetCost": {
+          "eval_budget_per_problem": 2,
+          "solved_of_9_solvable": 7,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 2.0,
+          "total_cache_hits": 0,
+          "mean_objective_on_solved": 31.143,
+          "search_wall_us_excl_train": 4224.5,
+          "search_wall_us_incl_train": 4224.5
+        },
+        "Best_First_LearnedHeuristic": {
+          "eval_budget_per_problem": 2,
+          "solved_of_9_solvable": 6,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 2.0,
+          "total_cache_hits": 0,
+          "mean_objective_on_solved": 30.0,
+          "search_wall_us_excl_train": 4218.42,
+          "search_wall_us_incl_train": 4388.63
+        },
+        "Beam_Width2": {
+          "eval_budget_per_problem": 2,
+          "solved_of_9_solvable": 7,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 2.0,
+          "total_cache_hits": 0,
+          "mean_objective_on_solved": 31.143,
+          "search_wall_us_excl_train": 4138.55,
+          "search_wall_us_incl_train": 4138.55
+        },
+        "Iterative_Deepening": {
+          "eval_budget_per_problem": 2,
+          "solved_of_9_solvable": 7,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 2.0,
+          "total_cache_hits": 10,
+          "mean_objective_on_solved": 31.143,
+          "search_wall_us_excl_train": 4082.33,
+          "search_wall_us_incl_train": 4082.33
+        },
+        "Bounded_EqSat_FloatAware": {
+          "eval_budget_per_problem": 2,
+          "solved_of_9_solvable": 9,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 2.0,
+          "total_cache_hits": 1,
+          "mean_objective_on_solved": 29.333,
+          "search_wall_us_excl_train": 4154.71,
+          "search_wall_us_incl_train": 4154.71
+        },
+        "Specialized_Algebraic_Dispatch": {
+          "eval_budget_per_problem": 2,
+          "canonical_cancellation_direct_hits_of_9": 5,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "lfsr_deg9_berlekamp_massey_recovered_degree": 9,
+          "lfsr_deg9_berlekamp_massey_wall_us": 40.67,
+          "note": "Direct algebraic algorithms (Citardauq/expm1/log1p/Berlekamp-Massey) beat generic tree search on structured algebraic domains, while best-first search handles multi-step compositions (P05, P06, P10)."
+        }
+      },
+      "budget_6": {
+        "Flat_Enumeration": {
+          "eval_budget_per_problem": 6,
+          "solved_of_9_solvable": 9,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 3.0,
+          "total_cache_hits": 1,
+          "mean_objective_on_solved": 29.333,
+          "search_wall_us_excl_train": 4072.8,
+          "search_wall_us_incl_train": 4072.8
+        },
+        "Breadth_First_Memo": {
+          "eval_budget_per_problem": 6,
+          "solved_of_9_solvable": 9,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 3.0,
+          "total_cache_hits": 1,
+          "mean_objective_on_solved": 29.333,
+          "search_wall_us_excl_train": 4089.95,
+          "search_wall_us_incl_train": 4089.95
+        },
+        "Best_First_DetCost": {
+          "eval_budget_per_problem": 6,
+          "solved_of_9_solvable": 9,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 3.0,
+          "total_cache_hits": 1,
+          "mean_objective_on_solved": 29.333,
+          "search_wall_us_excl_train": 4284.06,
+          "search_wall_us_incl_train": 4284.06
+        },
+        "Best_First_LearnedHeuristic": {
+          "eval_budget_per_problem": 6,
+          "solved_of_9_solvable": 9,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 3.0,
+          "total_cache_hits": 1,
+          "mean_objective_on_solved": 29.333,
+          "search_wall_us_excl_train": 4322.33,
+          "search_wall_us_incl_train": 4492.54
+        },
+        "Beam_Width2": {
+          "eval_budget_per_problem": 6,
+          "solved_of_9_solvable": 9,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 2.9,
+          "total_cache_hits": 0,
+          "mean_objective_on_solved": 29.333,
+          "search_wall_us_excl_train": 4359.18,
+          "search_wall_us_incl_train": 4359.18
+        },
+        "Iterative_Deepening": {
+          "eval_budget_per_problem": 6,
+          "solved_of_9_solvable": 9,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 3.0,
+          "total_cache_hits": 99,
+          "mean_objective_on_solved": 29.333,
+          "search_wall_us_excl_train": 4570.44,
+          "search_wall_us_incl_train": 4570.44
+        },
+        "Bounded_EqSat_FloatAware": {
+          "eval_budget_per_problem": 6,
+          "solved_of_9_solvable": 9,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "mean_evals_used": 3.0,
+          "total_cache_hits": 1,
+          "mean_objective_on_solved": 29.333,
+          "search_wall_us_excl_train": 4377.7,
+          "search_wall_us_incl_train": 4377.7
+        },
+        "Specialized_Algebraic_Dispatch": {
+          "eval_budget_per_problem": 6,
+          "canonical_cancellation_direct_hits_of_9": 5,
+          "pole_straddle_p08_cleanly_rejected": true,
+          "lfsr_deg9_berlekamp_massey_recovered_degree": 9,
+          "lfsr_deg9_berlekamp_massey_wall_us": 35.88,
+          "note": "Direct algebraic algorithms (Citardauq/expm1/log1p/Berlekamp-Massey) beat generic tree search on structured algebraic domains, while best-first search handles multi-step compositions (P05, P06, P10)."
+        }
+      }
+    },
+    "representation_stability_frontiers": [
+      {
+        "problem_id": "P01_Radical_Cancellation_LargeX",
+        "title": "sqrt(x+1) - sqrt(x) on [1e8, 1e14]",
+        "intrinsic_problem_cond_max": 0.5,
+        "realizations": [
+          {
+            "expr_id": "p01_naive_sub",
+            "formula": "sqrt(x + 1) - sqrt(x)",
+            "domain_guard": "x >= 0",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 28,
+            "op_count": 4,
+            "problem_cond_max": 0.5,
+            "forward_rel_err_f64": 0.005828380584719372,
+            "backward_rel_err_f64": 0.0116567611694388,
+            "exec_wall_us": 3.417
+          },
+          {
+            "expr_id": "p01_commuted",
+            "formula": "-sqrt(x) + sqrt(x + 1)",
+            "domain_guard": "x >= 0",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 29,
+            "op_count": 4,
+            "problem_cond_max": 0.5,
+            "forward_rel_err_f64": 0.005828380584719372,
+            "backward_rel_err_f64": 0.0116567611694388,
+            "exec_wall_us": 3.166
+          },
+          {
+            "expr_id": "p01_log_rewrite",
+            "formula": "sqrt(x) * (sqrt(1 + 1/x) - 1)",
+            "domain_guard": "x > 0",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 34,
+            "op_count": 6,
+            "problem_cond_max": 0.5,
+            "forward_rel_err_f64": 0.023003738329859743,
+            "backward_rel_err_f64": 0.046007476659719715,
+            "exec_wall_us": 2.917
+          },
+          {
+            "expr_id": "p01_asymp_1term",
+            "formula": "1 / (2 * sqrt(x))",
+            "domain_guard": "x >= 1e8",
+            "semantics_tag": "APPROX_BOUNDED",
+            "repr_bytes": 22,
+            "op_count": 3,
+            "problem_cond_max": 0.5,
+            "forward_rel_err_f64": 2.4999999962604927e-09,
+            "backward_rel_err_f64": 5.000000017520986e-09,
+            "exec_wall_us": 1.417
+          },
+          {
+            "expr_id": "p01_conjugate_rational",
+            "formula": "1 / (sqrt(x + 1) + sqrt(x))",
+            "domain_guard": "x >= 0",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 30,
+            "op_count": 4,
+            "problem_cond_max": 0.5,
+            "forward_rel_err_f64": 2.1175823681362801e-16,
+            "backward_rel_err_f64": 4.2351647362746783e-16,
+            "exec_wall_us": 2.291
+          }
+        ]
+      },
+      {
+        "problem_id": "P02_Expm1_NearZero",
+        "title": "exp(x) - 1 on [1e-13, 1e-8]",
+        "intrinsic_problem_cond_max": 1.0,
+        "realizations": [
+          {
+            "expr_id": "p02_naive_exp_sub",
+            "formula": "exp(x) - 1",
+            "domain_guard": "UNCONDITIONAL",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 20,
+            "op_count": 2,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 0.0007992778374090862,
+            "backward_rel_err_f64": 0.0007992778374090463,
+            "exec_wall_us": 2.083
+          },
+          {
+            "expr_id": "p02_linear_trunc",
+            "formula": "x",
+            "domain_guard": "|x| <= 1e-8",
+            "semantics_tag": "APPROX_BOUNDED",
+            "repr_bytes": 12,
+            "op_count": 1,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 5.000000059311917e-09,
+            "backward_rel_err_f64": 5.000000034311917e-09,
+            "exec_wall_us": 1.125
+          },
+          {
+            "expr_id": "p02_half_angle_exp",
+            "formula": "2 * exp(x/2) * sinh(x/2)",
+            "domain_guard": "UNCONDITIONAL",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 28,
+            "op_count": 5,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 1.654361216834249e-16,
+            "backward_rel_err_f64": 1.6543612085624433e-16,
+            "exec_wall_us": 2.708
+          },
+          {
+            "expr_id": "p02_expm1_primitive",
+            "formula": "expm1(x)",
+            "domain_guard": "UNCONDITIONAL",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 16,
+            "op_count": 1,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 0.0,
+            "backward_rel_err_f64": 0.0,
+            "exec_wall_us": 1.0
+          }
+        ]
+      },
+      {
+        "problem_id": "P03_Log1p_NearZero",
+        "title": "log(1 + x) on [1e-13, 1e-8]",
+        "intrinsic_problem_cond_max": 1.0,
+        "realizations": [
+          {
+            "expr_id": "p03_naive_log_add",
+            "formula": "log(1 + x)",
+            "domain_guard": "x > -1",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 20,
+            "op_count": 2,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 0.0007992778373591839,
+            "backward_rel_err_f64": 0.000799277837359224,
+            "exec_wall_us": 2.042
+          },
+          {
+            "expr_id": "p03_taylor_deg2",
+            "formula": "x - x^2 / 2",
+            "domain_guard": "|x| <= 1e-8",
+            "semantics_tag": "APPROX_BOUNDED",
+            "repr_bytes": 22,
+            "op_count": 3,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 0.0,
+            "backward_rel_err_f64": 0.0,
+            "exec_wall_us": 1.918
+          },
+          {
+            "expr_id": "p03_compensated_log",
+            "formula": "log(1+x) * x / ((1+x) - 1)",
+            "domain_guard": "x > -1",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 32,
+            "op_count": 5,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 2.067951532416545e-16,
+            "backward_rel_err_f64": 2.0679515334505205e-16,
+            "exec_wall_us": 4.126
+          },
+          {
+            "expr_id": "p03_log1p_primitive",
+            "formula": "log1p(x)",
+            "domain_guard": "x > -1",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 16,
+            "op_count": 1,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 0.0,
+            "backward_rel_err_f64": 0.0,
+            "exec_wall_us": 2.542
+          }
+        ]
+      },
+      {
+        "problem_id": "P04_Citardauq_Quadratic_Root",
+        "title": "(b - sqrt(b^2 - 4))/2 for b in [1e7, 1e9]",
+        "intrinsic_problem_cond_max": 1.0,
+        "realizations": [
+          {
+            "expr_id": "p04_standard_quadratic",
+            "formula": "(b - sqrt(b^2 - 4)) / 2",
+            "domain_guard": "b >= 2",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 28,
+            "op_count": 5,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 1.0,
+            "backward_rel_err_f64": 1.0,
+            "exec_wall_us": 3.0
+          },
+          {
+            "expr_id": "p04_factored_b",
+            "formula": "b * (1 - sqrt(1 - 4/b^2)) / 2",
+            "domain_guard": "b >= 2",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 32,
+            "op_count": 6,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 1.0,
+            "backward_rel_err_f64": 1.0,
+            "exec_wall_us": 3.458
+          },
+          {
+            "expr_id": "p04_citardauq_stable",
+            "formula": "2 / (b + sqrt(b^2 - 4))",
+            "domain_guard": "b >= 2",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 28,
+            "op_count": 5,
+            "problem_cond_max": 1.0,
+            "forward_rel_err_f64": 1.7657656556322031e-16,
+            "backward_rel_err_f64": 1.7657656556322021e-16,
+            "exec_wall_us": 2.459
+          }
+        ]
+      },
+      {
+        "problem_id": "P05_Expanded_vs_Factored_Root7",
+        "title": "Expanded Horner vs Factored (x - 1)^7 on [1 + 1e-4, 1 + 1e-2]",
+        "intrinsic_problem_cond_max": 70007.0,
+        "realizations": [
+          {
+            "expr_id": "p05_expanded_horner7",
+            "formula": "x^7 - 7x^6 + 21x^5 - 35x^4 + 35x^3 - 21x^2 + 7x - 1",
+            "domain_guard": "UNCONDITIONAL",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 72,
+            "op_count": 14,
+            "problem_cond_max": 70007.0,
+            "forward_rel_err_f64": 17763568394015.2,
+            "backward_rel_err_f64": 253739888.78273952,
+            "exec_wall_us": 5.5
+          },
+          {
+            "expr_id": "p05_naive_monomial_sum7",
+            "formula": "sum_{k=0}^7 C(7,k) (-1)^{7-k} x^k",
+            "domain_guard": "UNCONDITIONAL",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 76,
+            "op_count": 21,
+            "problem_cond_max": 70007.0,
+            "forward_rel_err_f64": 17763568394015.2,
+            "backward_rel_err_f64": 253739888.78273952,
+            "exec_wall_us": 8.209
+          },
+          {
+            "expr_id": "p05_factored_power7",
+            "formula": "(x - 1)^7",
+            "domain_guard": "UNCONDITIONAL",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 18,
+            "op_count": 4,
+            "problem_cond_max": 70007.0,
+            "forward_rel_err_f64": 0.0,
+            "backward_rel_err_f64": 0.0,
+            "exec_wall_us": 1.959
+          }
+        ]
+      },
+      {
+        "problem_id": "P06_Logistic5_ExpandedDeg32_vs_DAG",
+        "title": "Expanded degree-32 Horner (coeff ~10^17 cancellation!) vs 5-step DAG & conjugacy",
+        "intrinsic_problem_cond_max": 3439.585704,
+        "realizations": [
+          {
+            "expr_id": "p06_expanded_horner_deg32",
+            "formula": "Horner_deg32(F^(5)(x))",
+            "domain_guard": "[0.1, 0.9]",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 272,
+            "op_count": 64,
+            "problem_cond_max": 3439.585704,
+            "forward_rel_err_f64": 74436789.25512825,
+            "backward_rel_err_f64": 21641.20788401772,
+            "exec_wall_us": 21.167
+          },
+          {
+            "expr_id": "p06_iterated_composition_dag5",
+            "formula": "Iterate_5(y <- 4*y*(1-y))",
+            "domain_guard": "[0.1, 0.9]",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 24,
+            "op_count": 15,
+            "problem_cond_max": 3439.585704,
+            "forward_rel_err_f64": 2.289930963625986e-13,
+            "backward_rel_err_f64": 7.268740942889599e-16,
+            "exec_wall_us": 6.083
+          },
+          {
+            "expr_id": "p06_conjugacy_sin32",
+            "formula": "sin(32 * asin(sqrt(x)))^2",
+            "domain_guard": "[0.1, 0.9]",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 28,
+            "op_count": 6,
+            "problem_cond_max": 3439.585704,
+            "forward_rel_err_f64": 3.4492533793802077e-13,
+            "backward_rel_err_f64": 2.2715047975478393e-16,
+            "exec_wall_us": 2.667
+          }
+        ]
+      },
+      {
+        "problem_id": "P07_Guarded_Rational_SafeBox",
+        "title": "(x^2 - 4)/(x - 2) on pole-free [2.5, 4.0]",
+        "intrinsic_problem_cond_max": 0.666667,
+        "realizations": [
+          {
+            "expr_id": "p07_rat_safe",
+            "formula": "(x^2 - 4) / (x - 2)",
+            "domain_guard": "x in [2.5, 4.0] (x != 2)",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 28,
+            "op_count": 4,
+            "problem_cond_max": 0.666667,
+            "forward_rel_err_f64": 1.7140285292458559e-16,
+            "backward_rel_err_f64": 2.791417890486108e-16,
+            "exec_wall_us": 2.833
+          },
+          {
+            "expr_id": "p07_lin_guarded_safe",
+            "formula": "x + 2 [GUARD: x != 2 VERIFIED]",
+            "domain_guard": "x in [2.5, 4.0] (x != 2)",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 16,
+            "op_count": 1,
+            "problem_cond_max": 0.666667,
+            "forward_rel_err_f64": 0.0,
+            "backward_rel_err_f64": 0.0,
+            "exec_wall_us": 1.458
+          }
+        ]
+      },
+      {
+        "problem_id": "P09_OneMinusCos_HalfAngle",
+        "title": "1 - cos(x) on [1e-9, 1e-5] (complete loss of significance vs 2*sin^2(x/2))",
+        "intrinsic_problem_cond_max": 2.0,
+        "realizations": [
+          {
+            "expr_id": "p09_naive_one_minus_cos",
+            "formula": "1 - cos(x)",
+            "domain_guard": "UNCONDITIONAL",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 18,
+            "op_count": 2,
+            "problem_cond_max": 2.0,
+            "forward_rel_err_f64": 1.0,
+            "backward_rel_err_f64": 0.5,
+            "exec_wall_us": 2.209
+          },
+          {
+            "expr_id": "p09_sin_sq_over_1_plus_cos",
+            "formula": "sin(x)^2 / (1 + cos(x))",
+            "domain_guard": "|x| < pi/2",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 26,
+            "op_count": 5,
+            "problem_cond_max": 2.0,
+            "forward_rel_err_f64": 1.6079420566419103e-16,
+            "backward_rel_err_f64": 8.039710283211233e-17,
+            "exec_wall_us": 3.458
+          },
+          {
+            "expr_id": "p09_half_angle_2sin2",
+            "formula": "2 * sin(x / 2)^2",
+            "domain_guard": "UNCONDITIONAL",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 20,
+            "op_count": 3,
+            "problem_cond_max": 2.0,
+            "forward_rel_err_f64": 2.48868790961246e-16,
+            "backward_rel_err_f64": 1.2443439548062303e-16,
+            "exec_wall_us": 2.25
+          }
+        ]
+      },
+      {
+        "problem_id": "P10_SharedSubexpr_CSE_Factorization",
+        "title": "Expanded degree-6 polynomial vs CSE factored DAG u*(u+1)*(u+4)",
+        "intrinsic_problem_cond_max": 5.184615,
+        "realizations": [
+          {
+            "expr_id": "p10_expanded_deg6",
+            "formula": "x^6 + 5*x^4 + 4*x^2",
+            "domain_guard": "UNCONDITIONAL",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 44,
+            "op_count": 10,
+            "problem_cond_max": 5.184615,
+            "forward_rel_err_f64": 2.103961228816652e-16,
+            "backward_rel_err_f64": 8.461446606232748e-17,
+            "exec_wall_us": 4.751
+          },
+          {
+            "expr_id": "p10_cse_shared_dag",
+            "formula": "let u = x^2 in u * (u + 1) * (u + 4)",
+            "domain_guard": "UNCONDITIONAL",
+            "semantics_tag": "EXACT_REAL",
+            "repr_bytes": 22,
+            "op_count": 5,
+            "problem_cond_max": 5.184615,
+            "forward_rel_err_f64": 2.1480917339610214e-16,
+            "backward_rel_err_f64": 7.17111124665603e-17,
+            "exec_wall_us": 2.875
+          }
+        ]
+      }
+    ]
+  }
+}

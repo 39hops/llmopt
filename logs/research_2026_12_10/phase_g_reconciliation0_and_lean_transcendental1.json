@@ -1,0 +1,439 @@
+{
+  "experiment": "PHASE_G_RECONCILIATION_0_AND_LEAN_TRANSCENDENTAL_SYMPLECTIC_1",
+  "baseline_main_sha": "4813dc146081c9c6cbf62e5fe2707a66b4e7077e",
+  "execution_head_sha": "4813dc146081c9c6cbf62e5fe2707a66b4e7077e",
+  "script_relpath": "scripts/study_phase_g_reconciliation_and_lean_transcendental.py",
+  "script_sha256": "5f0c5bdfe79f85d5cf84df45900d69b156ca95fa567b2292a9bfc072ce402fcb",
+  "module_sha256s": {
+    "llmopt/weightspace/lean_transcendental_symplectic.py": "bc9607f45092ec7c2374c4016d1c4c3257e2e4d0acab974d2b3e6cc79dcbf17f",
+    "llmopt/weightspace/adaptive_runtime_and_search.py": "4803599bbeda0bca83ab959afd703b5b62fa55cc07c7d454cb92766aee40726d",
+    "llmopt/weightspace/hankel_realization.py": "869f3caceff12e70e0668b3685563d9e46cad8f23ed2361918026823d1b805e8"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 24.229,
+  "section_4_1_routing_reclassification": {
+    "historical_receipt_preserved": "logs/research_2026_12_09/belief_geometry0_portfolio_learned1_and_mdl_frontier1.json",
+    "retained_finding": "12 / 12 native-family routing accuracy under 11-class router prior and caller-supplied modality metadata.",
+    "reclassified_ratios": {
+      "phase_f_reported_9p78x_and_7p02x": "RECLASSIFIED_MIXED_MEASURED_COMPONENT_AND_COUNTERFACTUAL_ESTIMATE",
+      "causes_audited": [
+        "Continuous 1D branch called _fit_1d_candidate_portfolio (fitting 10 families) before indexing the routed candidate and charging its component wall time.",
+        "Non-1D tasks HT07..HT12 used counterfactual fit-all multipliers (single_ms * 4.2 and single_ms * 1.8), caller-supplied modality/has_known_operator dispatch, and assigned OOD = 0.0 without competing-arm evaluation.",
+        "Router output space covered 11 macro-classes out of the 19-entry dependency registry."
+      ],
+      "phase_g_resolution": "Replaced by 7 genuinely independent selective dispatch arms with hard per-fitter invocation counters (unused_fitter_invocations == 0) in ADAPTIVE-OPERATOR-RUNTIME-0."
+    }
+  },
+  "section_4_2_cold_subprocess_4stage_timing_Q16": {
+    "dependency_allowance_qualification": "The 312 B WMRK and 132 B WOBS dependency figures are within-runtime decoder accounting allowances, NOT standalone OS/Python/NumPy executable binary sizes.",
+    "stage1_os_process_spawn_us": 127626.62,
+    "stage1b_python_and_module_import_us": 471825.5,
+    "stage2_wmrk_basis_regeneration_us": 23295.21,
+    "stage3_wobs_observable_only_proj_exec_us": 83.0,
+    "stage4_wmrk_dense_output_materialization_us": 9.0,
+    "cold_subprocess_total_wall_ms": 622.909,
+    "wmrk_q16_unamort_bytes": 854,
+    "wobs_q16_4sensor_amort_bytes": 782,
+    "wobs_q16_4sensor_unamort_bytes": 914,
+    "wobs_peak_workspace_bytes": 2888,
+    "wobs_vs_wmrk_sensor_rel_diff": 2.666e-05
+  },
+  "section_4_2_frozen_domain_equal_error_Q_sweep": [
+    {
+      "Q": 1,
+      "t_min": 0.25,
+      "t_max": 0.25,
+      "fixed_poly_m96_err": 0.06427373,
+      "fixed_poly_m96_status_at_1e3": "INFEASIBLE_UNDER_CONTRACT",
+      "equal_err_1e3_poly_m_required": 128,
+      "equal_err_1e3_poly_err": 0.0,
+      "equal_err_1e3_poly_total_us": 18413.33,
+      "equal_err_1e3_poly_wmqk_unamort_bytes": 470,
+      "shared_rational_m11_err": 3.54e-06,
+      "shared_rational_m11_total_us": 1855.83,
+      "shared_rational_m11_wmrk_unamort_bytes": 404,
+      "observable_4sensor_wobs_unamort_bytes": 854
+    },
+    {
+      "Q": 2,
+      "t_min": 0.001,
+      "t_max": 0.25,
+      "fixed_poly_m96_err": 0.06427373,
+      "fixed_poly_m96_status_at_1e3": "INFEASIBLE_UNDER_CONTRACT",
+      "equal_err_1e3_poly_m_required": 128,
+      "equal_err_1e3_poly_err": 0.0,
+      "equal_err_1e3_poly_total_us": 19289.67,
+      "equal_err_1e3_poly_wmqk_unamort_bytes": 734,
+      "shared_rational_m11_err": 0.00033623,
+      "shared_rational_m11_total_us": 1863.04,
+      "shared_rational_m11_wmrk_unamort_bytes": 434,
+      "observable_4sensor_wobs_unamort_bytes": 858
+    },
+    {
+      "Q": 4,
+      "t_min": 0.001,
+      "t_max": 0.25,
+      "fixed_poly_m96_err": 0.06427373,
+      "fixed_poly_m96_status_at_1e3": "INFEASIBLE_UNDER_CONTRACT",
+      "equal_err_1e3_poly_m_required": 128,
+      "equal_err_1e3_poly_err": 0.0,
+      "equal_err_1e3_poly_total_us": 21150.0,
+      "equal_err_1e3_poly_wmqk_unamort_bytes": 1262,
+      "shared_rational_m11_err": 0.00033623,
+      "shared_rational_m11_total_us": 1886.17,
+      "shared_rational_m11_wmrk_unamort_bytes": 494,
+      "observable_4sensor_wobs_unamort_bytes": 866
+    },
+    {
+      "Q": 8,
+      "t_min": 0.001,
+      "t_max": 0.25,
+      "fixed_poly_m96_err": 0.06427373,
+      "fixed_poly_m96_status_at_1e3": "INFEASIBLE_UNDER_CONTRACT",
+      "equal_err_1e3_poly_m_required": 128,
+      "equal_err_1e3_poly_err": 0.0,
+      "equal_err_1e3_poly_total_us": 24690.54,
+      "equal_err_1e3_poly_wmqk_unamort_bytes": 2318,
+      "shared_rational_m11_err": 0.00036637,
+      "shared_rational_m11_total_us": 1937.08,
+      "shared_rational_m11_wmrk_unamort_bytes": 614,
+      "observable_4sensor_wobs_unamort_bytes": 882
+    },
+    {
+      "Q": 16,
+      "t_min": 0.001,
+      "t_max": 0.25,
+      "fixed_poly_m96_err": 0.06427373,
+      "fixed_poly_m96_status_at_1e3": "INFEASIBLE_UNDER_CONTRACT",
+      "equal_err_1e3_poly_m_required": 128,
+      "equal_err_1e3_poly_err": 0.0,
+      "equal_err_1e3_poly_total_us": 32139.83,
+      "equal_err_1e3_poly_wmqk_unamort_bytes": 4430,
+      "shared_rational_m11_err": 0.00038686,
+      "shared_rational_m11_total_us": 2024.79,
+      "shared_rational_m11_wmrk_unamort_bytes": 854,
+      "observable_4sensor_wobs_unamort_bytes": 914
+    },
+    {
+      "Q": 32,
+      "t_min": 0.001,
+      "t_max": 0.25,
+      "fixed_poly_m96_err": 0.06427373,
+      "fixed_poly_m96_status_at_1e3": "INFEASIBLE_UNDER_CONTRACT",
+      "equal_err_1e3_poly_m_required": 128,
+      "equal_err_1e3_poly_err": 0.0,
+      "equal_err_1e3_poly_total_us": 46481.83,
+      "equal_err_1e3_poly_wmqk_unamort_bytes": 8654,
+      "shared_rational_m11_err": 0.00039252,
+      "shared_rational_m11_total_us": 2229.87,
+      "shared_rational_m11_wmrk_unamort_bytes": 1334,
+      "observable_4sensor_wobs_unamort_bytes": 978
+    },
+    {
+      "Q": 64,
+      "t_min": 0.001,
+      "t_max": 0.25,
+      "fixed_poly_m96_err": 0.06427373,
+      "fixed_poly_m96_status_at_1e3": "INFEASIBLE_UNDER_CONTRACT",
+      "equal_err_1e3_poly_m_required": 128,
+      "equal_err_1e3_poly_err": 0.0,
+      "equal_err_1e3_poly_total_us": 74406.46,
+      "equal_err_1e3_poly_wmqk_unamort_bytes": 17102,
+      "shared_rational_m11_err": 0.00039441,
+      "shared_rational_m11_total_us": 2595.21,
+      "shared_rational_m11_wmrk_unamort_bytes": 2294,
+      "observable_4sensor_wobs_unamort_bytes": 1106
+    },
+    {
+      "Q": 128,
+      "t_min": 0.001,
+      "t_max": 0.25,
+      "fixed_poly_m96_err": 0.06427373,
+      "fixed_poly_m96_status_at_1e3": "INFEASIBLE_UNDER_CONTRACT",
+      "equal_err_1e3_poly_m_required": 128,
+      "equal_err_1e3_poly_err": 0.0,
+      "equal_err_1e3_poly_total_us": 132710.0,
+      "equal_err_1e3_poly_wmqk_unamort_bytes": 33998,
+      "shared_rational_m11_err": 0.00039637,
+      "shared_rational_m11_total_us": 3370.83,
+      "shared_rational_m11_wmrk_unamort_bytes": 4214,
+      "observable_4sensor_wobs_unamort_bytes": 1362
+    }
+  ],
+  "section_4_3_chaos_and_periodic_reconciliation": {
+    "period4_r3p5_exact_quadratic_identifiability": {
+      "distinct_post_transient_points": [
+        0.382819683,
+        0.5008842103,
+        0.8269407066,
+        0.8749972636
+      ],
+      "algebraic_threshold_N_alg_P2": 3,
+      "unique_orbit_points_available": 4,
+      "exact_Q_recovered_c0_c1_c2": [
+        "0",
+        "7/2",
+        "-7/2"
+      ],
+      "exact_Q_match_to_3p5_x_1_minus_x": true,
+      "float64_96step_lstsq_coeff_l2_err": 1.4461054442655024e-14,
+      "vandermonde_deg2_sigma_min": 0.106233,
+      "vandermonde_deg4_rank_on_period4_orbit": 4,
+      "reconciled_explanation_of_phase_f_0B_WABS": "Period-4 (r=3.5) provides 4 distinct orbit points >= N_alg(P_2)=3, uniquely identifying 3.5*x*(1-x) with zero algebraic error; Phase F's single-orbit WABS abstention occurred because two-part WMDL header/quantization overhead exceeded raw-residual savings on 4 repeated values, NOT because the quadratic law is algebraically unidentifiable.",
+      "zlib_211B_scope_qualification": "Phase F's 211 B zlib figure compresses only the 1,024-symbol thresholded binary itinerary (x_t >= 0.5), not the continuous floating-point trajectory."
+    },
+    "four_source_chaotic_trajectory_error_split_r3p99": {
+      "source_a_initial_state_f32_quant_only": {
+        "k_1": 4.9e-09,
+        "k_5": 1.182e-07,
+        "k_10": 8.483e-07,
+        "k_20": 0.0004439845,
+        "k_35": 0.5657063661,
+        "k_50": 0.7661449351
+      },
+      "source_b_parameter_r_f32_round_only": {
+        "k_1": 2.2e-09,
+        "k_5": 4.31e-08,
+        "k_10": 3.038e-07,
+        "k_20": 0.0001618205,
+        "k_35": 0.0644135783,
+        "k_50": 0.2461976921
+      },
+      "source_c_stepwise_f32_arithmetic_rounding": {
+        "k_1": 3.03e-08,
+        "k_5": 6.691e-07,
+        "k_10": 4.9027e-06,
+        "k_20": 0.0030427871,
+        "k_35": 0.1170340727,
+        "k_50": 0.961611054
+      },
+      "source_d_learned_model_discrepancy_1e5_only": {
+        "k_1": 2.331e-06,
+        "k_5": 4.52119e-05,
+        "k_10": 0.0003217264,
+        "k_20": 0.8992657225,
+        "k_35": 0.3858154219,
+        "k_50": 0.1230354708
+      }
+    }
+  },
+  "section_4_4_prospective_grokking_baseline_audit": {
+    "historical_receipt": "logs/research_2026_12_09/structural_grokking_predict1_and_dynamical_atlas0.json",
+    "confusion_matrix_step250": {
+      "TP": 6,
+      "FP": 6,
+      "TN": 3,
+      "FN": 0,
+      "N": 15
+    },
+    "accuracy": 0.6,
+    "tpr_sensitivity": 1.0,
+    "tnr_specificity": 0.3333,
+    "fpr_false_alarm_rate": 0.6667,
+    "ppv_precision": 0.5,
+    "npv_negative_predictive_value": 1.0,
+    "trivial_majority_always_no_event_baseline": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 9,
+      "FN": 6,
+      "accuracy": 0.6,
+      "tpr_sensitivity": 0.0,
+      "tnr_specificity": 1.0,
+      "fpr_false_alarm_rate": 0.0
+    },
+    "qualification": "On the 15-trajectory Phase F cohort (6 grokked, 9 non-grokked), the single binary scalar threshold ties the trivial always-no-event majority classifier on raw accuracy (60.0% = 9/15), trading 100% sensitivity for 50.0% PPV and 33.3% specificity; Phase G replaces binary thresholding with continuous structural maturity regression and right-censored survival C-index across two modular task families."
+  },
+  "section_4_5_mess3_bootstrap_occupancy_bias_resolution": {
+    "scope_qualification": "Finite-grid box-counting slopes over g in {8,16,32,64} are empirical finite-resolution scaling estimates on projected beliefs, NOT certified asymptotic Hausdorff/box dimensions.",
+    "n_points_phase_f": 8801,
+    "full_sample_slope_phase_f": 1.39427,
+    "analytical_multinomial_expected_boot_slope": 1.38744,
+    "phase_f_observed_bootstrap_ci95": [
+      1.3861,
+      1.397
+    ],
+    "full_box_counts": {
+      "g_8": 33,
+      "g_16": 89,
+      "g_32": 232,
+      "g_64": 601
+    },
+    "analytical_expected_boot_box_counts": {
+      "g_8": 32.611,
+      "g_16": 87.775,
+      "g_32": 229.437,
+      "g_64": 584.071
+    },
+    "sparse_le2_box_fraction_by_grid": {
+      "g_8": 0.0303,
+      "g_16": 0.0337,
+      "g_32": 0.0345,
+      "g_64": 0.0899
+    },
+    "exact_mathematical_mechanism": "Multinomial resampling with replacement visits only ~1 - e^{-1} = 63.21% of sample indices, losing 36.8% of singleton boxes (c_b=1) and 13.5% of doubleton boxes (c_b=2) at fine grids (g=32, 64) while retaining 100% of dense coarse boxes (g=8, 16), creating a deterministic negative slope shift E[slope_boot] = 1.3915 < slope_full = 1.4018.",
+    "contiguous_block16_jackknife_trajectory_scaling": [
+      {
+        "trajectory_len_N": 4096,
+        "full_sample_finite_grid_slope": 1.40763,
+        "contiguous_block16_jackknife_se": 0.00646,
+        "contiguous_block16_ci95": [
+          1.39497,
+          1.42029
+        ],
+        "box_counts_g8_16_32_64": {
+          "g_8": 31,
+          "g_16": 86,
+          "g_32": 228,
+          "g_64": 579
+        }
+      },
+      {
+        "trajectory_len_N": 16384,
+        "full_sample_finite_grid_slope": 1.41997,
+        "contiguous_block16_jackknife_se": 0.00431,
+        "contiguous_block16_ci95": [
+          1.41153,
+          1.42841
+        ],
+        "box_counts_g8_16_32_64": {
+          "g_8": 32,
+          "g_16": 88,
+          "g_32": 231,
+          "g_64": 617
+        }
+      },
+      {
+        "trajectory_len_N": 65536,
+        "full_sample_finite_grid_slope": 1.42416,
+        "contiguous_block16_jackknife_se": 0.00338,
+        "contiguous_block16_ci95": [
+          1.41754,
+          1.43078
+        ],
+        "box_counts_g8_16_32_64": {
+          "g_8": 32,
+          "g_16": 88,
+          "g_32": 231,
+          "g_64": 623
+        }
+      }
+    ]
+  },
+  "section_4_5_hamiltonian_certified_balanced_truncation_hinf": [
+    {
+      "retained_order_r": 2,
+      "sampled_4096pt_grid_lower_bound": 0.24998894,
+      "hamiltonian_bisection_certified_hinf_upper_bound": 0.24998894,
+      "enns_glover_2sum_hsv_tail_bound": 0.29134471,
+      "enns_glover_bound_hamiltonian_certified": true
+    },
+    {
+      "retained_order_r": 4,
+      "sampled_4096pt_grid_lower_bound": 0.00027471,
+      "hamiltonian_bisection_certified_hinf_upper_bound": 0.00027471,
+      "enns_glover_2sum_hsv_tail_bound": 0.00047769,
+      "enns_glover_bound_hamiltonian_certified": true
+    }
+  ],
+  "section_17_lean_transcendental_and_reverification": {
+    "lean_transcendental_symplectic_1": {
+      "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "ast_compiled_from_transcendental_math_ir": true,
+      "scope_qualification": "AST-compiled theorem instances for transcendental MathIR pendulum H3(q,p)=p^2/2+1-cos(q) using exact first-principles \u03b5-\u03b4 Fr\u00e9chet derivative HasRealDerivAt and separable midpoint residual algebra, not a reflective Lean verifier for arbitrary programs.",
+      "num_certificate_specs": 8,
+      "num_theorems_checked": 8,
+      "lean_verified": true,
+      "compile_wall_s": 14.2379,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "'lean_tcert1_h3_hasDerivAt_q' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_tcert2_h3_hasDerivAt_p' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_tcert3_h3_continuous_flow_energy_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_tcert4_h3_vf_divfree_and_symplectic_jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_tcert5_h3_midpoint_symplectic_det_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_tcert6_h3_midpoint_not_energy_conserving' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_tcert7_h3_exact_midpoint_residual_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'lean_tcert8_h3_certified_one_step_energy_drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "certificates": [
+        {
+          "cert_id": "T_CERT_1_Pendulum_AST_HasDerivAt_q",
+          "category": "ast_compiled_transcendental_derivative",
+          "theorem_name": "lean_tcert1_h3_hasDerivAt_q",
+          "source_expression": "MathIR AST: (1/2)*p^2 + 1 - cos(q)",
+          "claim_summary": "Proves exact \u03b5-\u03b4 Fr\u00e9chet derivative wrt q of AST-compiled H3 equals AST symbolic gradient sin(q)",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "T_CERT_2_Pendulum_AST_HasDerivAt_p",
+          "category": "ast_compiled_transcendental_derivative",
+          "theorem_name": "lean_tcert2_h3_hasDerivAt_p",
+          "source_expression": "MathIR AST: (1/2)*p^2 + 1 - cos(q)",
+          "claim_summary": "Proves exact \u03b5-\u03b4 Fr\u00e9chet derivative wrt p of AST-compiled H3 equals AST symbolic gradient p",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "T_CERT_3_Pendulum_Continuous_Flow_Conservation",
+          "category": "continuous_hamiltonian_conservation",
+          "theorem_name": "lean_tcert3_h3_continuous_flow_energy_conservation",
+          "source_expression": "HasRealDerivAt (fun s => H3(q s, p s)) 0 t along q' = \u2202H3/\u2202p, p' = -\u2202H3/\u2202q",
+          "claim_summary": "Proves exact zero \u03b5-\u03b4 time-derivative of AST-compiled H3 along any differentiable pendulum solution",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "T_CERT_4_Pendulum_Symplectic_Jacobian",
+          "category": "symplectic_vector_field_jacobian",
+          "theorem_name": "lean_tcert4_h3_vf_divfree_and_symplectic_jacobian",
+          "source_expression": "DF(q, p) = [[0, 1], [-cos(q), 0]]",
+          "claim_summary": "Certifies exact \u03b5-\u03b4 Fr\u00e9chet partials, zero divergence, and (DF)^T J + J(DF) = 0 for H3",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "T_CERT_5_Pendulum_ImplicitMidpoint_DetOne",
+          "category": "discrete_midpoint_symplecticity",
+          "theorem_name": "lean_tcert5_h3_midpoint_symplectic_det_one",
+          "source_expression": "DM = (I - (h/2) DF(z_bar))^{-1} (I + (h/2) DF(z_bar))",
+          "claim_summary": "Proves discrete implicit-midpoint Jacobian determinant det(DM) = 1 for transcendental pendulum",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "T_CERT_6_Pendulum_Midpoint_NonConservation_Witness",
+          "category": "symplectic_vs_energy_non_conservation",
+          "theorem_name": "lean_tcert6_h3_midpoint_not_energy_conserving",
+          "source_expression": "(0, 2 + sin(1)/2) -> (2, 2 - sin(1)/2) at h = 1: Delta H3 = 2*sin(1)*(sin(1)-1) != 0",
+          "claim_summary": "Machine-checked witness that symplectic implicit midpoint violates exact transcendental H3 conservation",
+          "expected_status": "CERTIFIED_COUNTEREXAMPLE_PROVED"
+        },
+        {
+          "cert_id": "T_CERT_7_Pendulum_Exact_Midpoint_Residual_Identity",
+          "category": "transcendental_midpoint_residual_factorization",
+          "theorem_name": "lean_tcert7_h3_exact_midpoint_residual_identity",
+          "source_expression": "H3(q1, p1) - H3(q0, p0) = sin(q_bar) * (2*sin(h*p_bar/2) - h*p_bar)",
+          "claim_summary": "Exact trigonometric factorization of one-step implicit-midpoint energy drift for H3",
+          "expected_status": "CERTIFIED_PROVED"
+        },
+        {
+          "cert_id": "T_CERT_8_Pendulum_Certified_OneStep_Energy_Drift_Bound",
+          "category": "certified_transcendental_energy_drift",
+          "theorem_name": "lean_tcert8_h3_certified_one_step_energy_drift_bound",
+          "source_expression": "|H3(q1, p1) - H3(q0, p0)| <= 20003 / 480000000 <= 403 / 9600000 on |p_bar| <= 1, 0 <= h <= 1/10",
+          "claim_summary": "End-to-end rational O(h^3) one-step midpoint energy-drift certificate via Mathlib Real.sin_bound",
+          "expected_status": "CERTIFIED_PROVED"
+        }
+      ]
+    },
+    "phase_f_polynomial_hamiltonian_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 2.8219,
+      "only_standard_lean_axioms": true
+    },
+    "phase_e_taylor_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 9,
+      "compile_wall_s": 4.704,
+      "only_standard_lean_axioms": true
+    },
+    "total_lean_theorems_verified_across_suites": 25
+  }
+}
