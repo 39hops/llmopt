@@ -7599,6 +7599,41 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_11k/amgm_isoperimetric0_butterfly0_and_qwen38_parity_hybrid_holo1.json": {
+   "bytes": 41981,
+   "exists": true,
+   "sha256": "d0035468232e33c6e0a7e92688bf562539bb92dd3c82afd2d267401137d77074",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_11k/exact_operator_quotient0_irka1_and_commutant_discovery1.json": {
+   "bytes": 11312,
+   "exists": true,
+   "sha256": "0d9ea2fd95f708a5635c9fc5e0f524933c885ae18777b325ad33b94c5b9bbf79",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_11k/factorial_jepa1_predictive_op0_certified_search1_dag1_and_wimp1.json": {
+   "bytes": 34559,
+   "exists": true,
+   "sha256": "a3ad7912dfbf62b91b2739f7d20857895d2e2f13d895ce31188018051ef4b2b6",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_11k/periodic_width1_0_relu_rank2_1_and_width_precision_tradeoff0.json": {
+   "bytes": 46723,
+   "exists": true,
+   "sha256": "7fd5425b1bfb5204cb23eba0473ff030efad9b0ef9f5a9ad380df64c0d50971e",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_11k/phase_k_reconciliation0_puiseux_monodromy1_lie_poincare1_and_lean67.json": {
+   "bytes": 30313,
+   "exists": true,
+   "sha256": "0b123fc50cbdd45eecf8e2a2484ff04e5c755c8715c0faf75e82cf586fffc011",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

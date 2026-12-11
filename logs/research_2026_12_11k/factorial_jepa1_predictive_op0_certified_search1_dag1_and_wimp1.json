@@ -1,0 +1,875 @@
+{
+  "experiment": "FACTORIAL_JEPA_1_PREDICTIVE_OP_0_CERTIFIED_SEARCH_1_DAG_1_AND_WIMP_1",
+  "baseline_main_sha": "711078538bfdd3a3414288c2174aa241bf43c346",
+  "execution_branch": "research/2026-12-11-phase-k-puiseux-operator-algebra-amgm-search",
+  "execution_parent_head_sha": "711078538bfdd3a3414288c2174aa241bf43c346",
+  "provenance_note": "execution_parent_head_sha records the pre-commit parent HEAD at experiment execution time; script_sha256 and module_sha256s bind the exact executed source files committed in the booking commit.",
+  "script_relpath": "scripts/study_factorial_jepa_certified_search_dag_and_wimp.py",
+  "script_sha256": "7f1dc53fee961352eacc75ef36257e943743021658087e17c2ba20d6105f9824",
+  "module_sha256s": {
+    "llmopt/weightspace/factorial_jepa_certified_search_dag_and_wimp.py": "5e1c9f18b33b18b9935779a2031a6e0674c98c20c1fcd46ea8c85889e996583f",
+    "llmopt/weightspace/exact_operator_quotient_irka_and_commutant.py": "0db3cb1eb42af62a2105ef3880520e473b45b9776459524af15297f4f2aa9680",
+    "llmopt/weightspace/amgm_butterfly_and_qwen38_parity.py": "1217f7343bda62b8a035841feefea4e309bf33b3eca138dfb0c5e0f6d687f894"
+  },
+  "scipy_imported": false,
+  "wall_time_s": 3.6491,
+  "jepa_factorial_and_predictive_operator_conjugacy_1": {
+    "jepa_6x6_native_factorial_across_5_worlds": {
+      "W1_Deterministic_Rot": {
+        "encoder_true_latent_R2": {
+          "E1_Discrete_Token_Autoregressive_LogLik": 0.0327,
+          "E2_Continuous_NextObs_MSE": 0.9333,
+          "E3_Raw_Obs_Autoencoder": -0.013,
+          "E4_Unregularized_Latent_JEPA": 0.22,
+          "E5_Whitened_Variance_Cov_JEPA": 0.1057,
+          "E6_Sufficient_Latent_Oracle": 1.0
+        },
+        "two_way_anova_variance_shares": {
+          "encoder_main_effect_share": 0.7119,
+          "head_family_main_effect_share": 0.0813,
+          "encoder_x_head_interaction_share": 0.2068
+        },
+        "unsupplied_H4_BIC_mixture_discovery": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          }
+        },
+        "factorial_36cell_heldout_standardized_nll_nats": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "H1_Point_MSE_UnitIsoVar": 5.7059,
+            "H2_Single_Gaussian_LearnedVar": 5.7085,
+            "H3_Supplied_Symmetric_2Gaussian": 5.6819,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.7085,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.9995,
+            "H6_Structured_Operator_Mixture_Generator": 5.7079
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "H1_Point_MSE_UnitIsoVar": 3.9536,
+            "H2_Single_Gaussian_LearnedVar": 1.6213,
+            "H3_Supplied_Symmetric_2Gaussian": 2.317,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 1.6213,
+            "H5_Discrete_Quantized_Branch_Softmax": 4.8178,
+            "H6_Structured_Operator_Mixture_Generator": 1.5947
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "H1_Point_MSE_UnitIsoVar": 5.7675,
+            "H2_Single_Gaussian_LearnedVar": 5.7692,
+            "H3_Supplied_Symmetric_2Gaussian": 5.7733,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.7692,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.1076,
+            "H6_Structured_Operator_Mixture_Generator": 5.7546
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 5.515,
+            "H2_Single_Gaussian_LearnedVar": 5.5013,
+            "H3_Supplied_Symmetric_2Gaussian": 5.6207,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.5013,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.6456,
+            "H6_Structured_Operator_Mixture_Generator": 5.6819
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 5.6571,
+            "H2_Single_Gaussian_LearnedVar": 5.6571,
+            "H3_Supplied_Symmetric_2Gaussian": 5.712,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6571,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.0313,
+            "H6_Structured_Operator_Mixture_Generator": 5.662
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "H1_Point_MSE_UnitIsoVar": 3.6846,
+            "H2_Single_Gaussian_LearnedVar": -5.1592,
+            "H3_Supplied_Symmetric_2Gaussian": -4.2611,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": -5.1593,
+            "H5_Discrete_Quantized_Branch_Softmax": 4.4454,
+            "H6_Structured_Operator_Mixture_Generator": -4.9981
+          }
+        }
+      },
+      "W2_Symmetric_Fork_50_50": {
+        "encoder_true_latent_R2": {
+          "E1_Discrete_Token_Autoregressive_LogLik": 0.0266,
+          "E2_Continuous_NextObs_MSE": 0.4793,
+          "E3_Raw_Obs_Autoencoder": -0.013,
+          "E4_Unregularized_Latent_JEPA": 0.0797,
+          "E5_Whitened_Variance_Cov_JEPA": 0.0878,
+          "E6_Sufficient_Latent_Oracle": 1.0
+        },
+        "two_way_anova_variance_shares": {
+          "encoder_main_effect_share": 0.4585,
+          "head_family_main_effect_share": 0.1029,
+          "encoder_x_head_interaction_share": 0.4386
+        },
+        "unsupplied_H4_BIC_mixture_discovery": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.5616,
+              0.4384
+            ]
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.5538,
+              0.4462
+            ]
+          }
+        },
+        "factorial_36cell_heldout_standardized_nll_nats": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "H1_Point_MSE_UnitIsoVar": 5.679,
+            "H2_Single_Gaussian_LearnedVar": 5.6792,
+            "H3_Supplied_Symmetric_2Gaussian": 5.6853,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6792,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.027,
+            "H6_Structured_Operator_Mixture_Generator": 5.6604
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "H1_Point_MSE_UnitIsoVar": 5.6769,
+            "H2_Single_Gaussian_LearnedVar": 5.6788,
+            "H3_Supplied_Symmetric_2Gaussian": 5.5133,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6788,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.9215,
+            "H6_Structured_Operator_Mixture_Generator": 5.665
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "H1_Point_MSE_UnitIsoVar": 5.7662,
+            "H2_Single_Gaussian_LearnedVar": 5.7678,
+            "H3_Supplied_Symmetric_2Gaussian": 5.7735,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.7678,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.145,
+            "H6_Structured_Operator_Mixture_Generator": 5.7534
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 5.6907,
+            "H2_Single_Gaussian_LearnedVar": 5.6917,
+            "H3_Supplied_Symmetric_2Gaussian": 5.6882,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6747,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.7022,
+            "H6_Structured_Operator_Mixture_Generator": 5.6941
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 5.6923,
+            "H2_Single_Gaussian_LearnedVar": 5.6929,
+            "H3_Supplied_Symmetric_2Gaussian": 5.7099,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6929,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.1784,
+            "H6_Structured_Operator_Mixture_Generator": 5.6764
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "H1_Point_MSE_UnitIsoVar": 5.6953,
+            "H2_Single_Gaussian_LearnedVar": 5.6965,
+            "H3_Supplied_Symmetric_2Gaussian": -2.1979,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": -3.2573,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.6715,
+            "H6_Structured_Operator_Mixture_Generator": -3.1758
+          }
+        }
+      },
+      "W3_Asymmetric_Fork_80_20": {
+        "encoder_true_latent_R2": {
+          "E1_Discrete_Token_Autoregressive_LogLik": 0.0238,
+          "E2_Continuous_NextObs_MSE": 0.8571,
+          "E3_Raw_Obs_Autoencoder": -0.013,
+          "E4_Unregularized_Latent_JEPA": 0.1771,
+          "E5_Whitened_Variance_Cov_JEPA": 0.1095,
+          "E6_Sufficient_Latent_Oracle": 1.0
+        },
+        "two_way_anova_variance_shares": {
+          "encoder_main_effect_share": 0.5228,
+          "head_family_main_effect_share": 0.1165,
+          "encoder_x_head_interaction_share": 0.3607
+        },
+        "unsupplied_H4_BIC_mixture_discovery": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.8443,
+              0.1557
+            ]
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.5992,
+              0.4008
+            ]
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.8423,
+              0.1577
+            ]
+          }
+        },
+        "factorial_36cell_heldout_standardized_nll_nats": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "H1_Point_MSE_UnitIsoVar": 5.6869,
+            "H2_Single_Gaussian_LearnedVar": 5.6881,
+            "H3_Supplied_Symmetric_2Gaussian": 5.6876,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6881,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.0414,
+            "H6_Structured_Operator_Mixture_Generator": 5.6717
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "H1_Point_MSE_UnitIsoVar": 4.7402,
+            "H2_Single_Gaussian_LearnedVar": 4.4009,
+            "H3_Supplied_Symmetric_2Gaussian": 4.4431,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 3.5265,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.281,
+            "H6_Structured_Operator_Mixture_Generator": 3.5014
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "H1_Point_MSE_UnitIsoVar": 5.7667,
+            "H2_Single_Gaussian_LearnedVar": 5.7684,
+            "H3_Supplied_Symmetric_2Gaussian": 5.7725,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.7684,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.138,
+            "H6_Structured_Operator_Mixture_Generator": 5.7537
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 5.6249,
+            "H2_Single_Gaussian_LearnedVar": 5.6296,
+            "H3_Supplied_Symmetric_2Gaussian": 5.633,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6097,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.608,
+            "H6_Structured_Operator_Mixture_Generator": 5.6918
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 5.6293,
+            "H2_Single_Gaussian_LearnedVar": 5.6258,
+            "H3_Supplied_Symmetric_2Gaussian": 5.6738,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6258,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.0704,
+            "H6_Structured_Operator_Mixture_Generator": 5.6335
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "H1_Point_MSE_UnitIsoVar": 4.4671,
+            "H2_Single_Gaussian_LearnedVar": 3.8109,
+            "H3_Supplied_Symmetric_2Gaussian": 2.7055,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": -3.3839,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.0237,
+            "H6_Structured_Operator_Mixture_Generator": -3.3776
+          }
+        }
+      },
+      "W4_RareEvent_Fork_93_07": {
+        "encoder_true_latent_R2": {
+          "E1_Discrete_Token_Autoregressive_LogLik": 0.0179,
+          "E2_Continuous_NextObs_MSE": 0.9098,
+          "E3_Raw_Obs_Autoencoder": -0.013,
+          "E4_Unregularized_Latent_JEPA": 0.2027,
+          "E5_Whitened_Variance_Cov_JEPA": 0.0883,
+          "E6_Sufficient_Latent_Oracle": 1.0
+        },
+        "two_way_anova_variance_shares": {
+          "encoder_main_effect_share": 0.6389,
+          "head_family_main_effect_share": 0.0986,
+          "encoder_x_head_interaction_share": 0.2624
+        },
+        "unsupplied_H4_BIC_mixture_discovery": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.9308,
+              0.0692
+            ]
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.5671,
+              0.4329
+            ]
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.9308,
+              0.0692
+            ]
+          }
+        },
+        "factorial_36cell_heldout_standardized_nll_nats": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "H1_Point_MSE_UnitIsoVar": 5.6678,
+            "H2_Single_Gaussian_LearnedVar": 5.6687,
+            "H3_Supplied_Symmetric_2Gaussian": 5.6796,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6687,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.9288,
+            "H6_Structured_Operator_Mixture_Generator": 5.6617
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "H1_Point_MSE_UnitIsoVar": 4.2608,
+            "H2_Single_Gaussian_LearnedVar": 3.1819,
+            "H3_Supplied_Symmetric_2Gaussian": 3.429,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 2.5844,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.0038,
+            "H6_Structured_Operator_Mixture_Generator": 2.4093
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "H1_Point_MSE_UnitIsoVar": 5.7671,
+            "H2_Single_Gaussian_LearnedVar": 5.7688,
+            "H3_Supplied_Symmetric_2Gaussian": 5.7728,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.7688,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.1037,
+            "H6_Structured_Operator_Mixture_Generator": 5.7542
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 5.5453,
+            "H2_Single_Gaussian_LearnedVar": 5.5404,
+            "H3_Supplied_Symmetric_2Gaussian": 5.6242,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.507,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.6436,
+            "H6_Structured_Operator_Mixture_Generator": 5.6643
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 5.6742,
+            "H2_Single_Gaussian_LearnedVar": 5.673,
+            "H3_Supplied_Symmetric_2Gaussian": 5.7222,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.673,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.0744,
+            "H6_Structured_Operator_Mixture_Generator": 5.6618
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "H1_Point_MSE_UnitIsoVar": 3.9899,
+            "H2_Single_Gaussian_LearnedVar": 1.9629,
+            "H3_Supplied_Symmetric_2Gaussian": 1.0617,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": -3.6781,
+            "H5_Discrete_Quantized_Branch_Softmax": 4.7069,
+            "H6_Structured_Operator_Mixture_Generator": -3.6269
+          }
+        }
+      },
+      "W5_Heteroscedastic_PartialObs": {
+        "encoder_true_latent_R2": {
+          "E1_Discrete_Token_Autoregressive_LogLik": 0.0203,
+          "E2_Continuous_NextObs_MSE": 0.6257,
+          "E3_Raw_Obs_Autoencoder": -0.0134,
+          "E4_Unregularized_Latent_JEPA": 0.1283,
+          "E5_Whitened_Variance_Cov_JEPA": 0.0695,
+          "E6_Sufficient_Latent_Oracle": 0.7496
+        },
+        "two_way_anova_variance_shares": {
+          "encoder_main_effect_share": 0.5831,
+          "head_family_main_effect_share": 0.1413,
+          "encoder_x_head_interaction_share": 0.2756
+        },
+        "unsupplied_H4_BIC_mixture_discovery": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.7163,
+              0.2837
+            ]
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.6386,
+              0.3614
+            ]
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "discovered_K": 1,
+            "branch_weights": [
+              1.0
+            ]
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "discovered_K": 2,
+            "branch_weights": [
+              0.7243,
+              0.2757
+            ]
+          }
+        },
+        "factorial_36cell_heldout_standardized_nll_nats": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "H1_Point_MSE_UnitIsoVar": 5.6353,
+            "H2_Single_Gaussian_LearnedVar": 5.6355,
+            "H3_Supplied_Symmetric_2Gaussian": 5.6361,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6355,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.0042,
+            "H6_Structured_Operator_Mixture_Generator": 5.6311
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "H1_Point_MSE_UnitIsoVar": 5.2648,
+            "H2_Single_Gaussian_LearnedVar": 5.2052,
+            "H3_Supplied_Symmetric_2Gaussian": 5.2852,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 4.7739,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.686,
+            "H6_Structured_Operator_Mixture_Generator": 4.9719
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "H1_Point_MSE_UnitIsoVar": 5.7661,
+            "H2_Single_Gaussian_LearnedVar": 5.7678,
+            "H3_Supplied_Symmetric_2Gaussian": 5.7717,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.7678,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.1248,
+            "H6_Structured_Operator_Mixture_Generator": 5.7532
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 5.6529,
+            "H2_Single_Gaussian_LearnedVar": 5.6554,
+            "H3_Supplied_Symmetric_2Gaussian": 5.6306,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.6381,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.6271,
+            "H6_Structured_Operator_Mixture_Generator": 5.6655
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 5.7056,
+            "H2_Single_Gaussian_LearnedVar": 5.7056,
+            "H3_Supplied_Symmetric_2Gaussian": 5.7341,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 5.7056,
+            "H5_Discrete_Quantized_Branch_Softmax": 6.1085,
+            "H6_Structured_Operator_Mixture_Generator": 5.6901
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "H1_Point_MSE_UnitIsoVar": 5.0882,
+            "H2_Single_Gaussian_LearnedVar": 4.9335,
+            "H3_Supplied_Symmetric_2Gaussian": 4.4748,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 2.5298,
+            "H5_Discrete_Quantized_Branch_Softmax": 5.4634,
+            "H6_Structured_Operator_Mixture_Generator": 3.2674
+          }
+        }
+      }
+    },
+    "predictive_state_conjugacy_4level_hierarchy": {
+      "Level1_StaticPassive4D_Only": {
+        "passive_activation_fit_err": 1.0839416490361685e-14,
+        "q_vs_true_fro_rel_err": 0.816497,
+        "operator_conjugacy_defect": 0.662262,
+        "five_step_interventional_output_rel_err": 0.728503
+      },
+      "Level1b_ExactStaticQ_MismatchedHiddenTransition": {
+        "t0_readout_err": 0.0,
+        "q_vs_true_fro_rel_err": 0.0,
+        "operator_conjugacy_defect": 1.034185,
+        "five_step_interventional_output_rel_err": 0.895803
+      },
+      "Level2_StaticPassive_Plus_ReadoutJacobian": {
+        "q_vs_true_fro_rel_err": 0.46965,
+        "operator_conjugacy_defect": 0.07475,
+        "five_step_interventional_output_rel_err": 0.304122
+      },
+      "Level3_OnManifold_1Step_UnexcitedSubspace": {
+        "q_vs_true_fro_rel_err": 0.618415,
+        "operator_conjugacy_defect": 0.086995,
+        "five_step_interventional_output_rel_err": 0.356085
+      },
+      "Level4_MultiStep_Plus_Interventional_FullRank": {
+        "q_vs_true_fro_rel_err": 0.0,
+        "operator_conjugacy_defect": 0.0,
+        "five_step_interventional_output_rel_err": 0.0
+      }
+    }
+  },
+  "hierarchical_certified_search_and_epistemic_1": {
+    "ten_strategy_dynamic_rewrite_benchmark": {
+      "S01_Uniform_Cost_Dijkstra": {
+        "solvable_6_global_optimum_found": 5,
+        "certified_global_optimality_early_terminations": 0,
+        "obstructed_2_unsound_false_reductions": 0,
+        "mean_expanded_states_solvable_6": 351.33,
+        "total_wall_ms": 306.69
+      },
+      "S02_Forward_Dynamic_BFS": {
+        "solvable_6_global_optimum_found": 5,
+        "certified_global_optimality_early_terminations": 0,
+        "obstructed_2_unsound_false_reductions": 0,
+        "mean_expanded_states_solvable_6": 351.33,
+        "total_wall_ms": 332.479
+      },
+      "S03_Iterative_Deepening_IDDFS": {
+        "solvable_6_global_optimum_found": 5,
+        "certified_global_optimality_early_terminations": 0,
+        "obstructed_2_unsound_false_reductions": 0,
+        "mean_expanded_states_solvable_6": 195.5,
+        "total_wall_ms": 47.161
+      },
+      "S04_Beam_Width3_DeceptivePrune_Unsound": {
+        "solvable_6_global_optimum_found": 5,
+        "certified_global_optimality_early_terminations": 0,
+        "obstructed_2_unsound_false_reductions": 0,
+        "mean_expanded_states_solvable_6": 16.83,
+        "total_wall_ms": 19.1
+      },
+      "S05_BestFirst_12Feat_Heuristic_NoCertifiedStop": {
+        "solvable_6_global_optimum_found": 5,
+        "certified_global_optimality_early_terminations": 0,
+        "obstructed_2_unsound_false_reductions": 0,
+        "mean_expanded_states_solvable_6": 351.33,
+        "total_wall_ms": 488.189
+      },
+      "S06_Admissible_AStar_CertifiedLB_Stop": {
+        "solvable_6_global_optimum_found": 5,
+        "certified_global_optimality_early_terminations": 5,
+        "obstructed_2_unsound_false_reductions": 0,
+        "mean_expanded_states_solvable_6": 4.33,
+        "total_wall_ms": 53.723
+      },
+      "S07_Contraction_Hierarchy_Highway_AStar_CertifiedLB": {
+        "solvable_6_global_optimum_found": 6,
+        "certified_global_optimality_early_terminations": 6,
+        "obstructed_2_unsound_false_reductions": 0,
+        "mean_expanded_states_solvable_6": 2.5,
+        "total_wall_ms": 101.668
+      },
+      "S08_Bounded_Equality_Saturation_EGraph": {
+        "solvable_6_global_optimum_found": 5,
+        "certified_global_optimality_early_terminations": 0,
+        "obstructed_2_unsound_false_reductions": 0,
+        "mean_expanded_states_solvable_6": 9.83,
+        "total_wall_ms": 2.688
+      },
+      "S09_Resumable_Uncertainty_Widening_Search": {
+        "solvable_6_global_optimum_found": 6,
+        "certified_global_optimality_early_terminations": 6,
+        "obstructed_2_unsound_false_reductions": 0,
+        "mean_expanded_states_solvable_6": 2.5,
+        "total_wall_ms": 102.91
+      },
+      "S10_Bidirectional_CanonicalTarget_WhenKnown": {
+        "solvable_6_global_optimum_found": 6,
+        "certified_global_optimality_early_terminations": 0,
+        "obstructed_2_unsound_false_reductions": 0,
+        "mean_expanded_states_solvable_6": 92.17,
+        "total_wall_ms": 115.071
+      }
+    },
+    "five_way_epistemic_classification_6_cases": [
+      {
+        "case_id": "E1_Pure_IID_Gaussian_Noise",
+        "expected_outcome": "FAILED_DISCOVERY_BUDGET_EXHAUSTED",
+        "actual_outcome": "FAILED_DISCOVERY_BUDGET_EXHAUSTED",
+        "diagnostic_detail": "Fisher g-stat = 0.0584 < 0.14 threshold -> no false law emitted."
+      },
+      {
+        "case_id": "E2_Buried_2Freq_In_Heavy_Noise_N256",
+        "expected_outcome": "CERTIFIED_GLOBAL_OPTIMUM",
+        "actual_outcome": "CERTIFIED_GLOBAL_OPTIMUM",
+        "diagnostic_detail": "Recovered exact Fourier bins [7, 19] in SNR ~ -1.3 dB noise via orthogonal FFT."
+      },
+      {
+        "case_id": "E3_Delayed_Deg12_LFSR_Short14BitPrefix",
+        "expected_outcome": "INSUFFICIENT_EVIDENCE",
+        "actual_outcome": "INSUFFICIENT_EVIDENCE",
+        "diagnostic_detail": "N_obs = 14 < 2*L = 24 Massey uniqueness floor -> multiple generators match prefix."
+      },
+      {
+        "case_id": "E4_Nyquist_Aliased_Grid64_Cos2PiX_vs_Cos130PiX",
+        "expected_outcome": "INSUFFICIENT_EVIDENCE",
+        "actual_outcome": "INSUFFICIENT_EVIDENCE",
+        "diagnostic_detail": "Sample max diff = 4.95e-14 across k=1 vs k=65 on uniform grid without smoothness/bandlimit prior."
+      },
+      {
+        "case_id": "E5_Rank1_Width2_ReLU_Mod17_ExactRequest",
+        "expected_outcome": "PROVED_INFEASIBLE",
+        "actual_outcome": "PROVED_INFEASIBLE",
+        "diagnostic_detail": "Blocked unconditionally by Lean theorem PK_CERT_3 (forall p >= 3 rank-1 width-2 ReLU impossibility)."
+      },
+      {
+        "case_id": "E6_LowPriority_HighDegree_Branch_Under_TightBudget",
+        "expected_outcome": "LOW_ESTIMATED_VALUE_DEFERRED",
+        "actual_outcome": "LOW_ESTIMATED_VALUE_DEFERRED",
+        "diagnostic_detail": "Retained in resumable priority queue (never falsely labeled impossible)."
+      }
+    ],
+    "all_6_epistemic_outcomes_exact": true
+  },
+  "shared_dag_measured_cost_1": {
+    "wmob_multi_consumer_amortization_K1_to_12": [
+      {
+        "consumers_K": 1,
+        "shared_wmob12_bytes": 719,
+        "k_separate_wmob5_bytes": 243,
+        "shared_build_plus_exec_ms": 1.716,
+        "k_direct_solves_ms": 0.1259,
+        "shared_rel_l2_err": 3.505918061665736e-06,
+        "shared_beats_separate_bytes": false,
+        "shared_beats_direct_time": false
+      },
+      {
+        "consumers_K": 2,
+        "shared_wmob12_bytes": 723,
+        "k_separate_wmob5_bytes": 486,
+        "shared_build_plus_exec_ms": 1.6878,
+        "k_direct_solves_ms": 0.2518,
+        "shared_rel_l2_err": 3.0970056850236296e-06,
+        "shared_beats_separate_bytes": false,
+        "shared_beats_direct_time": false
+      },
+      {
+        "consumers_K": 3,
+        "shared_wmob12_bytes": 727,
+        "k_separate_wmob5_bytes": 729,
+        "shared_build_plus_exec_ms": 1.6817,
+        "k_direct_solves_ms": 0.3777,
+        "shared_rel_l2_err": 2.8384639430966843e-06,
+        "shared_beats_separate_bytes": true,
+        "shared_beats_direct_time": false
+      },
+      {
+        "consumers_K": 4,
+        "shared_wmob12_bytes": 731,
+        "k_separate_wmob5_bytes": 972,
+        "shared_build_plus_exec_ms": 1.6801,
+        "k_direct_solves_ms": 0.5036,
+        "shared_rel_l2_err": 2.7443512554715465e-06,
+        "shared_beats_separate_bytes": true,
+        "shared_beats_direct_time": false
+      },
+      {
+        "consumers_K": 6,
+        "shared_wmob12_bytes": 739,
+        "k_separate_wmob5_bytes": 1458,
+        "shared_build_plus_exec_ms": 1.6848,
+        "k_direct_solves_ms": 0.7554,
+        "shared_rel_l2_err": 2.6829276239548663e-06,
+        "shared_beats_separate_bytes": true,
+        "shared_beats_direct_time": false
+      },
+      {
+        "consumers_K": 8,
+        "shared_wmob12_bytes": 747,
+        "k_separate_wmob5_bytes": 1944,
+        "shared_build_plus_exec_ms": 1.6864,
+        "k_direct_solves_ms": 1.0072,
+        "shared_rel_l2_err": 2.6709817120738482e-06,
+        "shared_beats_separate_bytes": true,
+        "shared_beats_direct_time": false
+      },
+      {
+        "consumers_K": 12,
+        "shared_wmob12_bytes": 763,
+        "k_separate_wmob5_bytes": 2916,
+        "shared_build_plus_exec_ms": 1.6952,
+        "k_direct_solves_ms": 1.5108,
+        "shared_rel_l2_err": 2.6683701295138658e-06,
+        "shared_beats_separate_bytes": true,
+        "shared_beats_direct_time": false
+      }
+    ],
+    "measured_break_even_consumers_K_bytes": 3,
+    "measured_break_even_consumers_K_wall_time": -1,
+    "six_consumer_measured_dag_dp": {
+      "measured_shared_setup_composite_costs": [
+        1135.219,
+        161.385,
+        52.188,
+        17.75
+      ],
+      "exact_bitmask_dp_optimal_mask": 14,
+      "exact_bitmask_dp_optimal_cost": 1328.798,
+      "naive_independent_deduplicated_cost": 1328.798,
+      "naive_independent_unshared_duplicated_cost": 1703.756,
+      "naive_dedup_overpayment_x": 1.0,
+      "naive_unshared_overpayment_x": 1.2822
+    }
+  },
+  "wimp2_branch_certification_1": {
+    "bring_jerrard_t0p15_three_coexisting_branches": {
+      "Branch_1_Negative": {
+        "status": "CERTIFIED_UNIQUE_ISOLATED_BRANCH",
+        "serialized_bytes": 97,
+        "total_real_roots_on_R": 3,
+        "sturm_roots_in_slab": 1,
+        "certified_unique_branch": true,
+        "interval_newton_strict_contraction": true,
+        "root_float64": -0.95833768173632,
+        "exact_rational_residual_float": 1.5304722495462346e-16,
+        "certified_max_root_abs_error": 4.757828457315926e-17
+      },
+      "Branch_2_Middle": {
+        "status": "CERTIFIED_UNIQUE_ISOLATED_BRANCH",
+        "serialized_bytes": 97,
+        "total_real_roots_on_R": 3,
+        "sturm_roots_in_slab": 1,
+        "certified_unique_branch": true,
+        "interval_newton_strict_contraction": true,
+        "root_float64": -0.150076130400786,
+        "exact_rational_residual_float": 1.0738390920947796e-19,
+        "certified_max_root_abs_error": 1.0765784020924803e-19
+      },
+      "Branch_3_Positive": {
+        "status": "CERTIFIED_UNIQUE_ISOLATED_BRANCH",
+        "serialized_bytes": 97,
+        "total_real_roots_on_R": 3,
+        "sturm_roots_in_slab": 1,
+        "certified_unique_branch": true,
+        "interval_newton_strict_contraction": true,
+        "root_float64": 1.034432229553414,
+        "exact_rational_residual_float": 9.621497033138908e-17,
+        "certified_max_root_abs_error": 2.036826502856663e-17
+      },
+      "all_3_branches_uniquely_certified": true,
+      "distinct_roots_verified": [
+        -0.95833768173632,
+        -0.150076130400786,
+        1.034432229553414
+      ]
+    },
+    "bring_jerrard_t1p0_unique_real_root": {
+      "status": "CERTIFIED_UNIQUE_ISOLATED_BRANCH",
+      "serialized_bytes": 97,
+      "total_real_roots_on_R": 1,
+      "sturm_roots_in_slab": 1,
+      "certified_unique_branch": true,
+      "interval_newton_strict_contraction": true,
+      "root_float64": 1.167303978261419,
+      "exact_rational_residual_float": 4.604885926599064e-16,
+      "certified_max_root_abs_error": 5.560635389691219e-17
+    },
+    "degree7_three_branch_general_polynomial": {
+      "Branch_1": {
+        "status": "CERTIFIED_UNIQUE_ISOLATED_BRANCH",
+        "serialized_bytes": 133,
+        "total_real_roots_on_R": 3,
+        "sturm_roots_in_slab": 1,
+        "certified_unique_branch": true,
+        "interval_newton_strict_contraction": true,
+        "root_float64": -0.597256750601897,
+        "exact_rational_residual_float": 3.8192874164806204e-17,
+        "certified_max_root_abs_error": 1.3167872079136662e-17
+      },
+      "Branch_2": {
+        "status": "CERTIFIED_UNIQUE_ISOLATED_BRANCH",
+        "serialized_bytes": 133,
+        "total_real_roots_on_R": 3,
+        "sturm_roots_in_slab": 1,
+        "certified_unique_branch": true,
+        "interval_newton_strict_contraction": true,
+        "root_float64": 0.274336083904246,
+        "exact_rational_residual_float": 3.5402521993296165e-17,
+        "certified_max_root_abs_error": 1.3398238408868325e-17
+      },
+      "Branch_3": {
+        "status": "CERTIFIED_UNIQUE_ISOLATED_BRANCH",
+        "serialized_bytes": 133,
+        "total_real_roots_on_R": 3,
+        "sturm_roots_in_slab": 1,
+        "certified_unique_branch": true,
+        "interval_newton_strict_contraction": true,
+        "root_float64": 1.282944784364937,
+        "exact_rational_residual_float": 7.693559222675009e-16,
+        "certified_max_root_abs_error": 3.4193225099197674e-17
+      },
+      "all_3_certified": true
+    },
+    "non_isolating_fold_slab_negative_control": {
+      "status": "REJECTED_NON_ISOLATING_SLAB_STURM_COUNT_3",
+      "serialized_bytes": 97,
+      "total_real_roots_on_R": 3,
+      "sturm_roots_in_slab": 3,
+      "certified_unique_branch": false
+    }
+  }
+}
