@@ -1,0 +1,969 @@
+{
+  "experiment": "DYNAMIC_BIDIR_SEARCH_1_BLIND_EXTRACTION_1_DAG_DP_0_AND_CONTINUOUS_OMP_1",
+  "baseline_main_sha": "c1b702c273cda8c797ec5d2b09af0bb915e5dab5",
+  "execution_head_sha": "c1b702c273cda8c797ec5d2b09af0bb915e5dab5",
+  "script_relpath": "scripts/study_dynamic_search_blind_extraction_dag_dp_and_omp.py",
+  "script_sha256": "e7357cf3ed7df29b666f6816d312e098b8f70dbbdc02abd47c32ee5f5e859f43",
+  "module_sha256s": {
+    "llmopt/weightspace/dynamic_search_dag_dp_and_blind_extract.py": "165ffd8e8b03b70e2b411e5bc5897791b89dc0d2fbeff79eff37be626823658f"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 3.151,
+  "bidirectional_math_search_1": {
+    "dynamic_neighbor_generation_zero_preconstructed_graphs": true,
+    "frozen_grammar_rule_count": 18,
+    "mode_a_target_reaching_summary": {
+      "1_Forward_Dynamic_BFS": {
+        "valid_8_solved": 8,
+        "unsound_2_falsely_accepted": 0,
+        "mean_visited_nodes_on_valid_8": 54.88,
+        "mean_visited_nodes_composite_targets_3": 115.33,
+        "mean_visited_nodes_atom_targets_5": 18.6,
+        "total_wall_ms": 29.074
+      },
+      "2_Backward_Goal_Regression": {
+        "valid_8_solved": 1,
+        "unsound_2_falsely_accepted": 0,
+        "mean_visited_nodes_on_valid_8": 394.75,
+        "mean_visited_nodes_composite_targets_3": 450.0,
+        "mean_visited_nodes_atom_targets_5": 361.6,
+        "total_wall_ms": 110.247
+      },
+      "3_Bidirectional_MeetInMiddle": {
+        "valid_8_solved": 7,
+        "unsound_2_falsely_accepted": 0,
+        "mean_visited_nodes_on_valid_8": 80.12,
+        "mean_visited_nodes_composite_targets_3": 161.0,
+        "mean_visited_nodes_atom_targets_5": 31.6,
+        "total_wall_ms": 53.575
+      },
+      "4_Forward_Structural_BestFirst": {
+        "valid_8_solved": 8,
+        "unsound_2_falsely_accepted": 0,
+        "mean_visited_nodes_on_valid_8": 13.12,
+        "mean_visited_nodes_composite_targets_3": 20.0,
+        "mean_visited_nodes_atom_targets_5": 9.0,
+        "total_wall_ms": 7.085
+      },
+      "5_Bounded_Equality_Saturation": {
+        "valid_8_solved": 7,
+        "unsound_2_falsely_accepted": 0,
+        "mean_visited_nodes_on_valid_8": 20.5,
+        "mean_visited_nodes_composite_targets_3": 30.33,
+        "mean_visited_nodes_atom_targets_5": 14.6,
+        "total_wall_ms": 9.865
+      },
+      "6_Specialized_Exact_PolyRational": {
+        "valid_8_solved": 2,
+        "unsound_2_falsely_accepted": 0,
+        "mean_visited_nodes_on_valid_8": 1.25,
+        "mean_visited_nodes_composite_targets_3": 1.67,
+        "mean_visited_nodes_atom_targets_5": 1.0,
+        "total_wall_ms": 1.824
+      }
+    },
+    "mode_a_dynamic_bidir_vs_forward_node_reduction_x": 0.685,
+    "mode_b_target_unknown_stabilization_tasks": [
+      {
+        "task_id": "B01_Catastrophic_Radical_Diff_LargeX",
+        "source_expr": "(sqrt((x + 1)) - sqrt(x))",
+        "discovered_expr": "(1 / (sqrt((x + 1)) + sqrt(x)))",
+        "source_ast_nodes": 7,
+        "discovered_ast_nodes": 9,
+        "source_float64_max_rel_err": 2.579122131895374e-05,
+        "discovered_float64_max_rel_err": 1.8704336813008082e-16,
+        "candidates_explored": 14
+      },
+      {
+        "task_id": "B02_Tiny_Exp_Minus_One",
+        "source_expr": "(exp(x) - 1)",
+        "discovered_expr": "expm1(x)",
+        "source_ast_nodes": 4,
+        "discovered_ast_nodes": 2,
+        "source_float64_max_rel_err": 0.0007992778374090737,
+        "discovered_float64_max_rel_err": 1.370766550948334e-16,
+        "candidates_explored": 2
+      },
+      {
+        "task_id": "B03_Tiny_Log_One_Plus_X",
+        "source_expr": "log((1 + x))",
+        "discovered_expr": "log1p(x)",
+        "source_ast_nodes": 4,
+        "discovered_ast_nodes": 2,
+        "source_float64_max_rel_err": 0.0007992778373591358,
+        "discovered_float64_max_rel_err": 1.607774455398392e-16,
+        "candidates_explored": 3
+      },
+      {
+        "task_id": "B04_Tiny_OneMinusCos2_Over_Sin",
+        "source_expr": "((1 - (cos(x)^2)) / sin(x))",
+        "discovered_expr": "sin(x)",
+        "source_ast_nodes": 8,
+        "discovered_ast_nodes": 2,
+        "source_float64_max_rel_err": 1.0,
+        "discovered_float64_max_rel_err": 1.3453772845244155e-16,
+        "candidates_explored": 7
+      },
+      {
+        "task_id": "B05_Tiny_AddOneSq_Minus_One_Over_X",
+        "source_expr": "((((x + 1)^2) - 1) / x)",
+        "discovered_expr": "((x * (x + 2)) / x)",
+        "source_ast_nodes": 8,
+        "discovered_ast_nodes": 7,
+        "source_float64_max_rel_err": 8.890058184096716e-05,
+        "discovered_float64_max_rel_err": 1.0353656470743835e-16,
+        "candidates_explored": 62
+      },
+      {
+        "task_id": "B06_Redundant_Pythag_Plus_LogExp",
+        "source_expr": "(log(exp(x)) + (((sin(x)^2) + (cos(x)^2)) - 1))",
+        "discovered_expr": "x",
+        "source_ast_nodes": 13,
+        "discovered_ast_nodes": 1,
+        "source_float64_max_rel_err": 2.2931046674033675e-16,
+        "discovered_float64_max_rel_err": 4.229421046191072e-17,
+        "candidates_explored": 26
+      }
+    ]
+  },
+  "blind_neural_generator_extraction_1": {
+    "zero_target_templates_supplied": true,
+    "total_tasks": 12,
+    "cold_wgen_decode_executions_verified": 60,
+    "tasks": [
+      {
+        "task_id": "T01_Mod17_Symmetric_Add",
+        "domain": "modular_Z17",
+        "neural_teacher_bytes": 12084,
+        "neural_teacher_true_heldout_acc": 0.526316,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.526316
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WABS",
+            "bytes": 10,
+            "true_heldout_acc": null,
+            "teacher_heldout_acc": null
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.526316
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.526316
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.526316
+          }
+        }
+      },
+      {
+        "task_id": "T02_Mod17_Asymmetric_Affine",
+        "domain": "modular_Z17",
+        "neural_teacher_bytes": 13988,
+        "neural_teacher_true_heldout_acc": 1.0,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 1.0
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 1.0
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 1.0
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 1.0
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 1.0
+          }
+        }
+      },
+      {
+        "task_id": "T03_Mod17_Symmetric_Quadratic",
+        "domain": "modular_Z17",
+        "neural_teacher_bytes": 12084,
+        "neural_teacher_true_heldout_acc": 0.051282,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.051282
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WABS",
+            "bytes": 10,
+            "true_heldout_acc": null,
+            "teacher_heldout_acc": null
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.051282
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.051282
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WABS",
+            "bytes": 10,
+            "true_heldout_acc": null,
+            "teacher_heldout_acc": null
+          }
+        }
+      },
+      {
+        "task_id": "T04_Mod17_LowCov42pct_TeacherFail",
+        "domain": "modular_Z17",
+        "neural_teacher_bytes": 12084,
+        "neural_teacher_true_heldout_acc": 0.0,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.0
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WABS",
+            "bytes": 10,
+            "true_heldout_acc": null,
+            "teacher_heldout_acc": null
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.0
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.0
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WMOD_POLY2",
+            "bytes": 17,
+            "true_heldout_acc": 1.0,
+            "teacher_heldout_acc": 0.0
+          }
+        }
+      },
+      {
+        "task_id": "T12_Incompressible_SplitMix64_Control",
+        "domain": "modular_Z17",
+        "neural_teacher_bytes": 13988,
+        "neural_teacher_true_heldout_acc": 0.084746,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WABS",
+            "bytes": 10,
+            "true_heldout_acc": null,
+            "teacher_heldout_acc": null
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WABS",
+            "bytes": 10,
+            "true_heldout_acc": null,
+            "teacher_heldout_acc": null
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WABS",
+            "bytes": 10,
+            "true_heldout_acc": null,
+            "teacher_heldout_acc": null
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WABS",
+            "bytes": 10,
+            "true_heldout_acc": null,
+            "teacher_heldout_acc": null
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WABS",
+            "bytes": 10,
+            "true_heldout_acc": null,
+            "teacher_heldout_acc": null
+          }
+        }
+      },
+      {
+        "task_id": "T05_Continuous_Cubic_Poly",
+        "domain": "continuous_1D",
+        "neural_teacher_bytes": 4612,
+        "neural_teacher_true_ood_rmse": 0.013593,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.013593
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 0.003213,
+            "teacher_ood_rmse": 0.013887
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.013593
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.013593
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.013593
+          }
+        }
+      },
+      {
+        "task_id": "T06_Mixed_Rational_Plus_Cos4Pi",
+        "domain": "continuous_1D",
+        "neural_teacher_bytes": 4612,
+        "neural_teacher_true_ood_rmse": 0.133987,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WRAT_PLUS_TRIG",
+            "bytes": 44,
+            "true_ood_rmse": 0.007333,
+            "teacher_ood_rmse": 0.134837
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WRAT_PLUS_TRIG",
+            "bytes": 44,
+            "true_ood_rmse": 0.089889,
+            "teacher_ood_rmse": 0.105339
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WRAT_PLUS_TRIG",
+            "bytes": 44,
+            "true_ood_rmse": 0.007333,
+            "teacher_ood_rmse": 0.134837
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WRAT_PLUS_TRIG",
+            "bytes": 44,
+            "true_ood_rmse": 0.007333,
+            "teacher_ood_rmse": 0.134837
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 0.298864,
+            "teacher_ood_rmse": 0.270748
+          }
+        }
+      },
+      {
+        "task_id": "T07_Order2_Damped_Recurrence",
+        "domain": "sequence_1D",
+        "neural_teacher_bytes": 4612,
+        "neural_teacher_true_ood_rmse": 0.561755,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WREC_ORD2",
+            "bytes": 26,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.561755
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WREC_ORD2",
+            "bytes": 26,
+            "true_ood_rmse": 0.025687,
+            "teacher_ood_rmse": 0.558865
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WREC_ORD2",
+            "bytes": 26,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.561755
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WREC_ORD2",
+            "bytes": 26,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.561755
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 1.988824,
+            "teacher_ood_rmse": 2.444774
+          }
+        }
+      },
+      {
+        "task_id": "T08_Composition_CosPiTanh",
+        "domain": "continuous_1D",
+        "neural_teacher_bytes": 4612,
+        "neural_teacher_true_ood_rmse": 0.007306,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WCMP_1D",
+            "bytes": 20,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.007306
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WCMP_1D",
+            "bytes": 20,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.007306
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WCMP_1D",
+            "bytes": 20,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.007306
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WCMP_1D",
+            "bytes": 20,
+            "true_ood_rmse": 0.0,
+            "teacher_ood_rmse": 0.007306
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 0.278351,
+            "teacher_ood_rmse": 0.274627
+          }
+        }
+      },
+      {
+        "task_id": "T09_Nodal_Ambiguous_Sin8Pi_Vanishing",
+        "domain": "continuous_1D",
+        "neural_teacher_bytes": 4612,
+        "neural_teacher_true_ood_rmse": 0.285415,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WPOL_1D",
+            "bytes": 23,
+            "true_ood_rmse": 0.28546,
+            "teacher_ood_rmse": 0.004084
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WPOL_1D",
+            "bytes": 23,
+            "true_ood_rmse": 0.28546,
+            "teacher_ood_rmse": 0.004347
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WPOL_1D",
+            "bytes": 23,
+            "true_ood_rmse": 0.28546,
+            "teacher_ood_rmse": 0.004084
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WPOL_1D",
+            "bytes": 23,
+            "true_ood_rmse": 0.28546,
+            "teacher_ood_rmse": 0.004084
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 0.28546,
+            "teacher_ood_rmse": 0.004084
+          }
+        }
+      },
+      {
+        "task_id": "T10_Noisy_Runge_TeacherDenoising",
+        "domain": "continuous_1D",
+        "neural_teacher_bytes": 4612,
+        "neural_teacher_true_ood_rmse": 0.022012,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WRAT_PLUS_TRIG",
+            "bytes": 44,
+            "true_ood_rmse": 0.039386,
+            "teacher_ood_rmse": 0.031171
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WRAT_PLUS_TRIG",
+            "bytes": 44,
+            "true_ood_rmse": 0.025294,
+            "teacher_ood_rmse": 0.01825
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WRAT_PLUS_TRIG",
+            "bytes": 44,
+            "true_ood_rmse": 0.025294,
+            "teacher_ood_rmse": 0.01825
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WRAT_PLUS_TRIG",
+            "bytes": 44,
+            "true_ood_rmse": 0.025294,
+            "teacher_ood_rmse": 0.01825
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 0.180589,
+            "teacher_ood_rmse": 0.174708
+          }
+        }
+      },
+      {
+        "task_id": "T11_OutOfGrammar_BesselJ0",
+        "domain": "continuous_1D",
+        "neural_teacher_bytes": 4612,
+        "neural_teacher_true_ood_rmse": 0.038316,
+        "arms": {
+          "1_Direct_Observation_To_Generator": {
+            "kind": "WPOL_1D",
+            "bytes": 47,
+            "true_ood_rmse": 0.085122,
+            "teacher_ood_rmse": 0.05262
+          },
+          "2_BlackBox_Teacher_To_Generator": {
+            "kind": "WPOL_1D",
+            "bytes": 47,
+            "true_ood_rmse": 0.134249,
+            "teacher_ood_rmse": 0.098477
+          },
+          "3_HiddenProbe_Symmetry_Guided": {
+            "kind": "WPOL_1D",
+            "bytes": 47,
+            "true_ood_rmse": 0.085122,
+            "teacher_ood_rmse": 0.05262
+          },
+          "4_Combined_Data_Plus_Teacher": {
+            "kind": "WPOL_1D",
+            "bytes": 47,
+            "true_ood_rmse": 0.134249,
+            "teacher_ood_rmse": 0.098477
+          },
+          "5_Bounded_Symbolic_Enumeration": {
+            "kind": "WPOL_1D",
+            "bytes": 27,
+            "true_ood_rmse": 0.395508,
+            "teacher_ood_rmse": 0.402306
+          }
+        }
+      }
+    ]
+  },
+  "shared_dag_best_basis_0": {
+    "all_bitmask_dp_and_bb_match_exhaustive_100pct": true,
+    "workloads": [
+      {
+        "workload_id": "W1_MultiOutput_Radial_And_Dictionary_Suite",
+        "exhaustive_oracle_states": 46656,
+        "exhaustive_global_optimum_cost": 249.0,
+        "naive_independent_tree_dp_cost": 390.0,
+        "naive_tree_suboptimality_ratio_x": 1.5663,
+        "greedy_shared_heuristic_cost": 249.0,
+        "bitmask_dag_dp_cost": 249.0,
+        "bitmask_dag_dp_transitions": 312,
+        "bitmask_dp_state_reduction_vs_exhaustive_x": 149.54,
+        "branch_and_bound_cost": 249.0,
+        "branch_and_bound_visited_nodes": 253
+      },
+      {
+        "workload_id": "W2_Shared_WMOB_MultiObservable_Operator_Suite",
+        "exhaustive_oracle_states": 46656,
+        "exhaustive_global_optimum_cost": 232.0,
+        "naive_independent_tree_dp_cost": 324.0,
+        "naive_tree_suboptimality_ratio_x": 1.3966,
+        "greedy_shared_heuristic_cost": 232.0,
+        "bitmask_dag_dp_cost": 232.0,
+        "bitmask_dag_dp_transitions": 312,
+        "bitmask_dp_state_reduction_vs_exhaustive_x": 149.54,
+        "branch_and_bound_cost": 232.0,
+        "branch_and_bound_visited_nodes": 211
+      },
+      {
+        "workload_id": "W3_LowReuse_Standalone_Wins_NegativeControl",
+        "exhaustive_oracle_states": 46656,
+        "exhaustive_global_optimum_cost": 183.0,
+        "naive_independent_tree_dp_cost": 183.0,
+        "naive_tree_suboptimality_ratio_x": 1.0,
+        "greedy_shared_heuristic_cost": 183.0,
+        "bitmask_dag_dp_cost": 183.0,
+        "bitmask_dag_dp_transitions": 312,
+        "bitmask_dp_state_reduction_vs_exhaustive_x": 149.54,
+        "branch_and_bound_cost": 183.0,
+        "branch_and_bound_visited_nodes": 193
+      }
+    ]
+  },
+  "sparse_continuous_shift_omp_1": {
+    "cold_wspr_binary_container_verified": true,
+    "phase_i_s1_offgrid_step_rmse_reduction_x": 1.5045,
+    "tasks": [
+      {
+        "task_id": "C1_PhaseI_S1_OffGrid_Cubic_Plus_Step_x0137",
+        "fixed_grid_omp_bic": {
+          "bytes": 88,
+          "k_atoms": 6,
+          "ood_rmse": 0.167167
+        },
+        "post_omp_coord_refine": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.168452
+        },
+        "varpro_continuous_bic": {
+          "bytes": 36,
+          "k_atoms": 2,
+          "ood_rmse": 0.111112,
+          "discovered_atoms": [
+            [
+              1,
+              0.127,
+              0.0
+            ],
+            [
+              2,
+              1.28,
+              1.5061
+            ]
+          ]
+        },
+        "l1_ista_fixed_grid": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.23751
+        },
+        "specialized_aaa_rational": {
+          "bytes": 106,
+          "ood_rmse": 0.197066
+        }
+      },
+      {
+        "task_id": "C2_OffGrid_TwoFreq_Phase_Trig",
+        "fixed_grid_omp_bic": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.246047
+        },
+        "post_omp_coord_refine": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.171765
+        },
+        "varpro_continuous_bic": {
+          "bytes": 36,
+          "k_atoms": 2,
+          "ood_rmse": 1e-06,
+          "discovered_atoms": [
+            [
+              2,
+              4.37,
+              0.42
+            ],
+            [
+              2,
+              7.83,
+              -1.8808
+            ]
+          ]
+        },
+        "l1_ista_fixed_grid": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.29376
+        },
+        "specialized_aaa_rational": {
+          "bytes": 106,
+          "ood_rmse": 1.232043
+        }
+      },
+      {
+        "task_id": "C3_OffGrid_Damped_Oscillator",
+        "fixed_grid_omp_bic": {
+          "bytes": 88,
+          "k_atoms": 6,
+          "ood_rmse": 0.068076
+        },
+        "post_omp_coord_refine": {
+          "bytes": 49,
+          "k_atoms": 3,
+          "ood_rmse": 0.074243
+        },
+        "varpro_continuous_bic": {
+          "bytes": 23,
+          "k_atoms": 1,
+          "ood_rmse": 0.006553,
+          "discovered_atoms": [
+            [
+              3,
+              1.36,
+              5.22
+            ]
+          ]
+        },
+        "l1_ista_fixed_grid": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.080286
+        },
+        "specialized_aaa_rational": {
+          "bytes": 106,
+          "ood_rmse": 1.360834
+        }
+      },
+      {
+        "task_id": "C4_OffGrid_Lorentzian_Pole_Plus_Linear",
+        "fixed_grid_omp_bic": {
+          "bytes": 88,
+          "k_atoms": 6,
+          "ood_rmse": 0.06408
+        },
+        "post_omp_coord_refine": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.074731
+        },
+        "varpro_continuous_bic": {
+          "bytes": 49,
+          "k_atoms": 3,
+          "ood_rmse": 0.001874,
+          "discovered_atoms": [
+            [
+              4,
+              0.26,
+              0.27
+            ],
+            [
+              0,
+              1.0,
+              0.0
+            ],
+            [
+              4,
+              0.21,
+              0.25
+            ]
+          ]
+        },
+        "l1_ista_fixed_grid": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.106958
+        },
+        "specialized_aaa_rational": {
+          "bytes": 106,
+          "ood_rmse": 0.0
+        }
+      },
+      {
+        "task_id": "C5_Noisy_OffGrid_Step_Plus_Quad_Sigma002",
+        "fixed_grid_omp_bic": {
+          "bytes": 36,
+          "k_atoms": 2,
+          "ood_rmse": 0.278192
+        },
+        "post_omp_coord_refine": {
+          "bytes": 36,
+          "k_atoms": 2,
+          "ood_rmse": 0.199725
+        },
+        "varpro_continuous_bic": {
+          "bytes": 36,
+          "k_atoms": 2,
+          "ood_rmse": 0.163086,
+          "discovered_atoms": [
+            [
+              1,
+              -0.3333,
+              0.0
+            ],
+            [
+              0,
+              2.0,
+              0.0
+            ]
+          ]
+        },
+        "l1_ista_fixed_grid": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.210154
+        },
+        "specialized_aaa_rational": {
+          "bytes": 106,
+          "ood_rmse": 0.19654
+        }
+      },
+      {
+        "task_id": "C6_Dense_36Mode_NegativeControl",
+        "fixed_grid_omp_bic": {
+          "bytes": 88,
+          "k_atoms": 6,
+          "ood_rmse": 0.706333
+        },
+        "post_omp_coord_refine": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.705947
+        },
+        "varpro_continuous_bic": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.703194,
+          "discovered_atoms": [
+            [
+              2,
+              9.34,
+              2.682
+            ],
+            [
+              2,
+              5.67,
+              -0.2901
+            ],
+            [
+              1,
+              -0.0794,
+              0.0
+            ],
+            [
+              0,
+              3.0,
+              0.0
+            ],
+            [
+              2,
+              10.88,
+              0.7543
+            ]
+          ]
+        },
+        "l1_ista_fixed_grid": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.802349
+        },
+        "specialized_aaa_rational": {
+          "bytes": 106,
+          "ood_rmse": 9.453655
+        }
+      },
+      {
+        "task_id": "C7_Collinear_Rho0996_Pair_NegativeControl",
+        "fixed_grid_omp_bic": {
+          "bytes": 62,
+          "k_atoms": 4,
+          "ood_rmse": 0.059235
+        },
+        "post_omp_coord_refine": {
+          "bytes": 62,
+          "k_atoms": 4,
+          "ood_rmse": 0.039412
+        },
+        "varpro_continuous_bic": {
+          "bytes": 49,
+          "k_atoms": 3,
+          "ood_rmse": 0.012728,
+          "discovered_atoms": [
+            [
+              2,
+              2.45,
+              0.0025
+            ],
+            [
+              2,
+              3.5,
+              -3.1387
+            ],
+            [
+              2,
+              1.75,
+              -3.129
+            ]
+          ]
+        },
+        "l1_ista_fixed_grid": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.0492
+        },
+        "specialized_aaa_rational": {
+          "bytes": 106,
+          "ood_rmse": 0.427557
+        }
+      },
+      {
+        "task_id": "C8_MissingFamily_QuadraticChirp_Control",
+        "fixed_grid_omp_bic": {
+          "bytes": 23,
+          "k_atoms": 1,
+          "ood_rmse": 0.704298
+        },
+        "post_omp_coord_refine": {
+          "bytes": 23,
+          "k_atoms": 1,
+          "ood_rmse": 0.703454
+        },
+        "varpro_continuous_bic": {
+          "bytes": 23,
+          "k_atoms": 1,
+          "ood_rmse": 0.656005,
+          "discovered_atoms": [
+            [
+              4,
+              0.01,
+              0.09
+            ]
+          ]
+        },
+        "l1_ista_fixed_grid": {
+          "bytes": 75,
+          "k_atoms": 5,
+          "ood_rmse": 0.585576
+        },
+        "specialized_aaa_rational": {
+          "bytes": 106,
+          "ood_rmse": 0.933679
+        }
+      }
+    ]
+  }
+}

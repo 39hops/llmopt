@@ -1124,6 +1124,12 @@ Generate 8 publication-grade receipt-driven figures for Phase I (`§§2–14`) d
 - `generate_all_plots(out_dir: Path) -> list[Path]`
 - `main() -> None`
 
+### scripts/gen_phase_j_plots.py
+Generate all 8 publication-grade Phase J figures directly from the 5 committed JSON receipts in `logs/research_2026_12_11j/` (`0` hardcoded experimental values).
+
+- `_load(name: str) -> dict`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1648,6 +1654,13 @@ Phase C Study 3: `DIMPREC-3`, `MULTILAYER-CERT-2D-0`, & `AXIOM-LEAN-MIXED-INT-0`
 - `run_axiom_mixed_lean_bridge_qualification() -> dict[str, Any]` — §13: Qualify `axiom_sym` (`INTERFACE_VERSION = 10`) mixed transcendental + rational +
 - `main() -> None`
 
+### scripts/study_dynamic_search_blind_extraction_dag_dp_and_omp.py
+Phase J `PRE-REG DYNAMIC-BIDIR-SEARCH-1-BLIND-EXTRACTION-1-DAG-DP-0-AND-CONTINUOUS-OMP-1`: Driver script executing:   1. `BIDIRECTIONAL-MATH-SEARCH-1` (§17 — dynamic 18-rule domain-guarded AST rewriting,      `0` preconstructed graphs, Modes A & B)   2. `BLIND-NEURAL-GENERATOR-EXTRACTION-1` (§18 — strictly blind discovery across `12`      unseen laws + cold byte decoding of `WGEN\x01`)   3. `ADAPTIVE-BASIS-COMPOSITION-0` & `SHARED-DAG-BEST-BASIS-0` (§16 — shared-state      bitmask DAG-DP & Branch-and-Bound vs naive independent tree-DP)   4. `SPARSE-CONTINUOUS-SHIFT-OMP-1` (§15 — Golub-Pereyra `VarPro` continuous pursuit +      cold-decoded `WSPR\x01` payloads)
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `main() -> None`
+
 ### scripts/study_epsilon_reduction_and_rootsum_lean.py
 Study A (2026-12-06): Report-Challenge Verification (§1), Certified Epsilon-Approximate Network Reduction (`EPSILON-REDUCTION-CERT-1`, §2), Lean 4 `RootSum` Algebraic-Trace Certificates (`LEAN-ROOTSUM-TRACE-0`, §9), and `MARC v2` / `MARB v2.4` Symbolic CSE (§11).
 
@@ -1761,6 +1774,13 @@ Information theory (apparent randomness vs mathematical structure), recurring ra
 - `run_part3_conditioning_qr_svd_vs_normal_eq() -> dict` — Compare rectangular Vandermonde least squares A in Q^{24 x n} (n in {6, 8, 10, 12})
 - `main() -> int`
 
+### scripts/study_jepa_jacobian_alignment_lifts_and_monodromy.py
+Phase J `PRE-REG JEPA-PLATONIC-JACOBIAN-0-PROJECTIVE-LIFT-0-AND-MONODROMY-GALOIS-0`: Driver script executing:   1. `JEPA-SHARED-GENERATOR-0`, `PLATONIC-REPRESENTATION-ALIGNMENT-0`, &      `JACOBIAN-SPACE-ALIGNMENT-0` (§§7.1–7.6)   2. `PROJECTIVE-DYNAMICAL-LIFT-0`, `SINGULARITY-REGULARIZATION-0`, &      `COMPLEX-TIME-POLE-QUALIFICATION-1` (§§19, 20, 25)   3. `COMPLEX-CONTINUATION-MONODROMY-0`, `MONODROMY-MEMORY-0`, &      `GALOIS-REPRESENTABILITY-0` (§§21, 22)
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `main() -> None`
+
 ### scripts/study_krylov_representation_and_operator_calculus.py
 Phase D Addendum experimental driver: `KRYLOV-REPRESENTATION-0` & `STRUCTURED-OPERATOR-COST-0`.
 
@@ -1824,6 +1844,13 @@ Phase E Priority 4 & Priority 5: 1. `MATH-IR-DISCOVERY-GENERALIZATION-1` (§8): 
 - `run_representation_portfolio_study() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_modular_width_task_geometry_and_qwen38_alloc.py
+Phase J `PRE-REG MODULAR-MIN-WIDTH-0-TASK-GEOMETRY-0-QWEN38-ALLOC-0-AND-RESIDUAL-0`: Driver script executing:   1. `MODULAR-MINIMUM-WIDTH-0` (§5)   2. `TASK-INDUCED-COMPRESSION-GEOMETRY-0` & `TASK-METRIC-BASIS-QUANTIZATION-0` (§8, §10)   3. `QWEN38-ADJOINT-BIT-ALLOC-0` (§9 — strictly read-only on retained `Qwen3.8-27B`      `L22` GDN & `L23` Full-Attention + SwiGLU with disjoint real captured prefixes)   4. `SPECTRAL-RESIDUAL-ACCUMULATION-0` (§11) & `GROUP-ADAPTIVE-REPRESENTATION-0` (§23)
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `main() -> None`
+
 ### scripts/study_nonlinear_mz_hippo_conjugacy_and_excitation.py
 Phase G Priority 4a, Priority 4c, & Priority 5 (`§10 MORI-ZWANZIG-NONLINEAR-1`, `§12 HIPPO-MEMORY-PROJECTION-0`, `§13 DYNAMICAL-CONJUGACY-DISCOVERY-0`, & `§14 PERSISTENT-EXCITATION-LEARNING-0`, `100%` `scipy`-free):
 
@@ -1851,6 +1878,13 @@ Bounded study of hash-addressed numerical storage, reversible delta/plane compre
 - `run_5_memory_bandwidth_roofline_model() -> dict` — Analytical + empirically anchored memory-bandwidth & out-of-core roofline model
 - `run_6_weight_circuit_jet4_followup() -> dict` — WEIGHT-CIRCUIT-2: Evaluate exact 4th-order Maclaurin jet contraction c4 = f^(4)(0)/24
 - `main() -> int`
+
+### scripts/study_observability_krylov_and_complex_conjugate_wobs.py
+Phase J `PRE-REG OBSERVABILITY-KRYLOV-0-SENSITIVITY-SUBSPACE-0-AND-WOBS-CONJUGATE-1`: Driver script executing:   1. `OBSERVABILITY-ADAPTIVE-KRYLOV-0` (§12)   2. `SENSITIVITY-GUIDED-SHARED-SUBSPACE-0` (§13)   3. `WOBS-COMPLEX-CONJUGATE-POLES-1` (§14 — fresh cold-subprocess `WMOB\x01` execution      across both `fp32` and `fp64` containers with realified conjugate shifts fairly      counted as `2` real dimensions at `m_real = 24`)
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `main() -> None`
 
 ### scripts/study_pendulum_momentum_lissajous_and_symmetry.py
 Phase H `§§3–6 PENDULUM-MOMENTUM-0-LISSAJOUS-0-AND-SYMMETRY-KOOPMAN-0`: 1. `PENDULUM-ASYMPTOTIC-MOMENTUM-0` (§3): Planar double-pendulum mass matrix, momentum vs    angular-velocity distinction, `mpmath dps=70` Hamilton/Jacobian verification, high-momentum    `O(R^{-2})` finite-rescaled-time convergence vs fixed-physical-time separatrix breakdown,    zero-gravity `J = p1 + p2` conservation & singularity-regularized elliptic quadrature vs ODE,    momentum-plane maps across `R in {4, 8, 16, 32}` and 3 angle slices (`(0,0)`, `(pi/2,0)`,    `(0.6,-0.3)`), separatrix vs stationary-arm ray attribution, and separate angular `Delta_phi(R)`    (`~ R^{-2}`) vs transverse physical `w_perp(R)` (`~ R^{-1}`) ridge-width scaling. 2. `LISSAJOUS-REPRESENTATION-EQUIVALENCE-0` (§4): 8-family trajectory representation benchmark    across 6 periodic/quasiperiodic/normal-mode/damped/nonlinear/chaotic fixtures + 2D    Lissajous–Chebyshev node sampling (`arXiv:1511.04564`). 3. `HAMILTONIAN-SYMMETRY-QUOTIENT-0` (§5) & `SYMMETRY-KOOPMAN-KRYLOV-0` (§6): Spatial parity    vs time reversal, half-grid quotient simulation savings, `O(g/R^2)` fixed-slice central    symmetry defect, and parity-separated `P_+ (+) P_-` Koopman/Krylov block-diagonalization.
@@ -1924,6 +1958,15 @@ Phase I `§2..§13 PHASE-I-FOUNDATIONS-PS-AND-LEAN-ADAPTIVE-ADJOINT-SPECTRAL-0`:
 - `_git_head() -> str`
 - `run_foundations_ps_numerical_cross_checks() -> dict[str, Any]` — Independent high-precision (`mpmath dps = 80`) reference cross-checks
 - `run_all_lean_suites() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_phase_j_reconciliation_foundations_and_lean.py
+Phase J `PRE-REG PHASE-J-RECONCILIATION-0-FOUNDATIONS-TW-AND-LEAN-55`: Executes Priority-Zero quantitative verifications (§§4.2, 4.6, 4.7, 4.8 & §24: disjoint 3-way `(x_fit, x_val, x_ood)` routing split with strict `x_fit`-only fingerprinting and fixed discarded-second-try accounting; 4-mechanism `cosh(22*pi*0.55)` Cauchy-FFT aliasing forensics; self-contained cold-decoded `WSEQ` binary sequence predictors passing zero training tokens to the decoder + exact step-wise `KL(P_true || P_hat)`; and explicit rank-2 operator `A = I - 0.9 u u^T + 9 v v^T` ground-state complexity & high-temperature Gibbs uniformity vs disconnected-graph non-reachability), verifies Foundations T–W (`docs/MATHEMATICAL-FOUNDATION-LEDGER.md` §§22–25) and the Consolidated 76-Study Research Registry (`docs/MATHEMATICAL-RESEARCH-REGISTRY.md`), and machine-checks all `10 / 10` new Phase J theorems (`PJ_CERT_1..PJ_CERT_10`) plus fresh re-verification of all `45 / 45` prior Phase E–I Lean 4 theorems (`55 / 55` total in `leanprover/lean4:v4.33.0-rc2`, `0` `sorry`, `0` `native_decide`).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `run_foundations_tw_and_registry_cross_checks() -> dict[str, Any]` — Independent high-precision (`mpmath dps = 80`) reference cross-checks
+- `run_all_55_lean_theorems() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
