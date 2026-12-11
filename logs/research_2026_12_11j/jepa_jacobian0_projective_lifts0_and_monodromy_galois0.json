@@ -1,0 +1,335 @@
+{
+  "experiment": "JEPA_PLATONIC_JACOBIAN_0_PROJECTIVE_LIFT_0_AND_MONODROMY_GALOIS_0",
+  "baseline_main_sha": "c1b702c273cda8c797ec5d2b09af0bb915e5dab5",
+  "execution_head_sha": "c1b702c273cda8c797ec5d2b09af0bb915e5dab5",
+  "script_relpath": "scripts/study_jepa_jacobian_alignment_lifts_and_monodromy.py",
+  "script_sha256": "36e71d09b494deea42b68f4290e1c6a4481589f6c134443b060e9a4b5eaed6cc",
+  "module_sha256s": {
+    "llmopt/weightspace/jepa_alignment_and_monodromy.py": "cfaa5dbe676cc1e1b12590168f3162f7f1f1b532f7230af4c32d0b31347712b1"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 6.833,
+  "jepa_shared_generator_and_multimodal_0": {
+    "n_seeds": 3,
+    "private_nuisance_to_signal_std_ratio": 2.3846,
+    "by_sample_budget": {
+      "N_train_48": {
+        "Arm_A_NextObs_Generative_Prediction": {
+          "cross_view_pair_supervision_charged": 0,
+          "world1_shared_latent_heldout_r2_mean": 0.04576,
+          "world1_embedding_effective_rank_mean": 3.2231,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.59975
+        },
+        "Arm_B_Raw_Autoencoder_Reconstruction": {
+          "cross_view_pair_supervision_charged": 0,
+          "world1_shared_latent_heldout_r2_mean": -0.07235,
+          "world1_embedding_effective_rank_mean": 3.3588,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.58782
+        },
+        "Arm_C_Unregularized_JEPA_Collapse_Control": {
+          "cross_view_pair_supervision_charged": 48,
+          "world1_shared_latent_heldout_r2_mean": 0.2258,
+          "world1_embedding_effective_rank_mean": 2.1872,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.54031
+        },
+        "Arm_D_Whitened_GoodView_JEPA": {
+          "cross_view_pair_supervision_charged": 48,
+          "world1_shared_latent_heldout_r2_mean": 0.36265,
+          "world1_embedding_effective_rank_mean": 3.5211,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.5691
+        },
+        "Arm_E_Mismatched_Shuffled_View_JEPA": {
+          "cross_view_pair_supervision_charged": 0,
+          "world1_shared_latent_heldout_r2_mean": 0.08448,
+          "world1_embedding_effective_rank_mean": 3.6465,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.54236
+        },
+        "Arm_F_Hybrid_Whitened_JEPA_Plus_MixtureHead": {
+          "cross_view_pair_supervision_charged": 48,
+          "world1_shared_latent_heldout_r2_mean": 0.28249,
+          "world1_embedding_effective_rank_mean": 3.4197,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.31188
+        },
+        "Arm_G_Exact_Sufficient_State_Oracle": {
+          "cross_view_pair_supervision_charged": 0,
+          "world1_shared_latent_heldout_r2_mean": 1.0,
+          "world1_embedding_effective_rank_mean": 4.0,
+          "world2_multimodal_fork_heldout_nll_nats_mean": -9.44464
+        }
+      },
+      "N_train_192": {
+        "Arm_A_NextObs_Generative_Prediction": {
+          "cross_view_pair_supervision_charged": 0,
+          "world1_shared_latent_heldout_r2_mean": 0.14533,
+          "world1_embedding_effective_rank_mean": 3.2543,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.31949
+        },
+        "Arm_B_Raw_Autoencoder_Reconstruction": {
+          "cross_view_pair_supervision_charged": 0,
+          "world1_shared_latent_heldout_r2_mean": -0.01294,
+          "world1_embedding_effective_rank_mean": 3.2614,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.32987
+        },
+        "Arm_C_Unregularized_JEPA_Collapse_Control": {
+          "cross_view_pair_supervision_charged": 192,
+          "world1_shared_latent_heldout_r2_mean": 0.46222,
+          "world1_embedding_effective_rank_mean": 1.8045,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.36765
+        },
+        "Arm_D_Whitened_GoodView_JEPA": {
+          "cross_view_pair_supervision_charged": 192,
+          "world1_shared_latent_heldout_r2_mean": 0.79863,
+          "world1_embedding_effective_rank_mean": 3.3035,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.38071
+        },
+        "Arm_E_Mismatched_Shuffled_View_JEPA": {
+          "cross_view_pair_supervision_charged": 0,
+          "world1_shared_latent_heldout_r2_mean": 0.08,
+          "world1_embedding_effective_rank_mean": 3.6867,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 4.33767
+        },
+        "Arm_F_Hybrid_Whitened_JEPA_Plus_MixtureHead": {
+          "cross_view_pair_supervision_charged": 192,
+          "world1_shared_latent_heldout_r2_mean": 0.81226,
+          "world1_embedding_effective_rank_mean": 3.3144,
+          "world2_multimodal_fork_heldout_nll_nats_mean": 0.3412
+        },
+        "Arm_G_Exact_Sufficient_State_Oracle": {
+          "cross_view_pair_supervision_charged": 0,
+          "world1_shared_latent_heldout_r2_mean": 1.0,
+          "world1_embedding_effective_rank_mean": 4.0,
+          "world2_multimodal_fork_heldout_nll_nats_mean": -9.44545
+        }
+      }
+    }
+  },
+  "platonic_gram_and_jacobian_alignment_0": {
+    "centered_gram_od_vs_sod_reflection_audit": {
+      "centered_gram_frobenius_diff": 9.607527478370264e-14,
+      "procrustes_O_d_det": -1.0,
+      "procrustes_O_d_heldout_rel_err": 4.98006457123544e-16,
+      "procrustes_SO_d_det": 1.0,
+      "procrustes_SO_d_heldout_rel_err_on_reflected_view": 0.818631
+    },
+    "six_information_and_shift_regimes": {
+      "R1_bijective_shared_procrustes_r2": 1.0,
+      "R2_disjoint_partial_views_procrustes_r2": -0.991653,
+      "R3_partial_overlap_full4d_procrustes_r2": 0.410577,
+      "R3_shared_2d_intersection_linear_r2": 1.0,
+      "R3_unobserved_mode_linear_r2": -0.020482,
+      "R4_high_variance_private_nuisance_procrustes_r2": -0.616196,
+      "R5_nongaussian_skewed_procrustes_r2": 1.0,
+      "R6_nonlinear_ood_quadrant_procrustes_r2": -1.0,
+      "low_sample_N10_d8_O_d_vs_GL_d_heldout_rel_err": {
+        "orthogonal_O_d_err": 0.20189,
+        "unconstrained_GL_d_overfit_err": 0.50873
+      }
+    },
+    "jacobian_space_alignment_and_causal_steering": {
+      "model_A_heldout_task_mse": 0.204281,
+      "model_B_heldout_task_mse": 0.156774,
+      "heldout_pullback_metric_rel_err_jacobian_Q": 0.360598,
+      "heldout_pullback_metric_rel_err_activation_Q": 0.815273,
+      "causal_steering_cosine_jacobian_Q_on_model_B": 0.906208,
+      "causal_steering_cosine_activation_Q_on_model_B": 0.827003,
+      "mismatched_head_control_C_activation_r2": 1.0,
+      "mismatched_head_control_C_jacobian_mismatch_rel_err": 1.414214,
+      "mismatched_head_control_C_causal_steering_cosine": 1e-06
+    },
+    "shared_operator_transport_Q_byte_accounting_d64": {
+      "two_separate_dense_operators_bytes": 32768,
+      "shared_dense_operator_plus_dense_Q_bytes_K2": 32768,
+      "shared_diagonal_generator_plus_dense_Q_bytes_K2": 16640,
+      "five_separate_dense_operators_bytes": 81920,
+      "shared_diagonal_generator_plus_4_dense_Q_bytes_K5": 65792
+    }
+  },
+  "projective_lifts_and_singularity_regularization_0": {
+    "projective_rp1_riccati_lifts": {
+      "autonomous_u2_pole_t08_eval_t125": {
+        "direct_real_rk4_blew_up": true,
+        "projective_lift_u_at_125": -2.2222222222222223,
+        "exact_analytic_rp1_u_at_125": -2.2222222222222223,
+        "abs_err": 0.0
+      },
+      "nonautonomous_airy_riccati_eval_t160": {
+        "denominator_y_zero_crossings_detected": 1,
+        "movable_pole_t_star_est": 0.930565,
+        "projective_lift_rk4_u_at_160": -1.161244806615626,
+        "mpmath70_reference_u_at_160": -1.1612448066148617,
+        "abs_err_vs_mpmath70": 7.642775301519578e-13
+      },
+      "scope_fence": "Homogeneous RP^1 continuation tracks the projective integral curve [x(t):y(t)] across y(t*)=0; the original real-valued scalar IVP terminates at finite-time blowup t*."
+    },
+    "singularity_regularization_and_diagnostics": {
+      "kepler_e0999_levi_civita": {
+        "pre_switch_max_jacobian_stiffness": 1552.02,
+        "unregularized_physical_rk4_energy_err": 2313.0877932762455,
+        "levi_civita_rk4_energy_err": 1.9817480989559044e-14,
+        "levi_civita_period_return_pos_err": 5.623659888723928e-13,
+        "energy_error_reduction_x": 1.1671956665405202e+17
+      },
+      "schwarzschild_horizon_vs_curvature_singularity": {
+        "horizon_r_2M_kretschmann_invariant": 0.75,
+        "horizon_schwarzschild_dt_dtau_at_2p0001M": 20001.0,
+        "horizon_eddington_finkelstein_dv_dtau_at_2M": 0.5,
+        "near_origin_r_0p05M_kretschmann_invariant": 3071999999.999999,
+        "horizon_classified_removable_coordinate_singularity": true,
+        "origin_classified_intrinsic_curvature_blowup": true
+      }
+    }
+  },
+  "double_pendulum_complex_time_pole_qualification_1": {
+    "singularity_type_discovered": "Off-axis complex-conjugate algebraic square-root branch pair (2 - cos^2 Delta) ~ C*(tau - tau_*)^{1/2}",
+    "gravity_free_limit_rescaled_tau_star_modulus_mpmath50": 1.14428013,
+    "r3_mpmath50_cross_check_tau_star_modulus": 0.66913138,
+    "r3_f64_vs_mpmath50_modulus_abs_diff": 0.001893618199580116,
+    "r3_im_delta_at_0p998_tau_star_vs_arcosh_sqrt2": 0.06742,
+    "arcosh_sqrt2_theoretical_angle_threshold": 0.88137359,
+    "qualified_poles_across_R": [
+      {
+        "momentum_scale_R": 1.0,
+        "qualified_rescaled_tau_star_real": 0.328033,
+        "qualified_rescaled_tau_star_imag": 0.159274,
+        "qualified_rescaled_tau_star_modulus": 0.364656,
+        "qualified_physical_t_star_modulus": 0.364656,
+        "is_off_both_real_and_imag_axes": true,
+        "denom_abs_at_0p998_tau_star": 0.403507,
+        "pade_6_6_nearest_modulus_tau": 0.356811,
+        "pade_8_8_nearest_modulus_tau": 0.354753,
+        "pade_66_vs_88_rel_diff": 0.005644,
+        "pade88_vs_direct_ode_rel_diff": 0.027158,
+        "taylor_conjugate_envelope_radius_est": 0.379034
+      },
+      {
+        "momentum_scale_R": 2.0,
+        "qualified_rescaled_tau_star_real": -0.409126,
+        "qualified_rescaled_tau_star_imag": 0.305317,
+        "qualified_rescaled_tau_star_modulus": 0.510492,
+        "qualified_physical_t_star_modulus": 0.255246,
+        "is_off_both_real_and_imag_axes": true,
+        "denom_abs_at_0p998_tau_star": 0.30275,
+        "pade_6_6_nearest_modulus_tau": 0.497988,
+        "pade_8_8_nearest_modulus_tau": 0.497881,
+        "pade_66_vs_88_rel_diff": 0.000208,
+        "pade88_vs_direct_ode_rel_diff": 0.024704,
+        "taylor_conjugate_envelope_radius_est": 0.525789
+      },
+      {
+        "momentum_scale_R": 3.0,
+        "qualified_rescaled_tau_star_real": -0.51816,
+        "qualified_rescaled_tau_star_imag": 0.426362,
+        "qualified_rescaled_tau_star_modulus": 0.671025,
+        "qualified_physical_t_star_modulus": 0.223675,
+        "is_off_both_real_and_imag_axes": true,
+        "denom_abs_at_0p998_tau_star": 0.271414,
+        "pade_6_6_nearest_modulus_tau": 0.655062,
+        "pade_8_8_nearest_modulus_tau": 0.655145,
+        "pade_66_vs_88_rel_diff": 0.000123,
+        "pade88_vs_direct_ode_rel_diff": 0.023665,
+        "taylor_conjugate_envelope_radius_est": 0.693453
+      },
+      {
+        "momentum_scale_R": 8.0,
+        "qualified_rescaled_tau_star_real": -0.695492,
+        "qualified_rescaled_tau_star_imag": 0.724253,
+        "qualified_rescaled_tau_star_modulus": 1.004117,
+        "qualified_physical_t_star_modulus": 0.125515,
+        "is_off_both_real_and_imag_axes": true,
+        "denom_abs_at_0p998_tau_star": 0.195391,
+        "pade_6_6_nearest_modulus_tau": 0.984183,
+        "pade_8_8_nearest_modulus_tau": 0.993312,
+        "pade_66_vs_88_rel_diff": 0.009091,
+        "pade88_vs_direct_ode_rel_diff": 0.01076,
+        "taylor_conjugate_envelope_radius_est": 1.026169
+      },
+      {
+        "momentum_scale_R": 16.0,
+        "qualified_rescaled_tau_star_real": -0.730295,
+        "qualified_rescaled_tau_star_imag": 0.827607,
+        "qualified_rescaled_tau_star_modulus": 1.10375,
+        "qualified_physical_t_star_modulus": 0.068984,
+        "is_off_both_real_and_imag_axes": true,
+        "denom_abs_at_0p998_tau_star": 0.175961,
+        "pade_6_6_nearest_modulus_tau": 1.084167,
+        "pade_8_8_nearest_modulus_tau": 1.094455,
+        "pade_66_vs_88_rel_diff": 0.009321,
+        "pade88_vs_direct_ode_rel_diff": 0.008421,
+        "taylor_conjugate_envelope_radius_est": 1.126965
+      }
+    ],
+    "high_R_physical_t_star_loglog_slope": -0.69515
+  },
+  "monodromy_memory_and_galois_0": {
+    "monodromy_continuation_memory": {
+      "max_windings_tested": 20,
+      "full_path_history_fp64_bytes": 20480,
+      "meromorphic_pole_required_bits": 0,
+      "sqrt_z2_minus_1_1bit_max_err": 7.22880615162108e-15,
+      "z_quarter_2bit_max_err": 4.797675133761055e-14,
+      "z_quarter_0bit_sheet_error": 2.378414,
+      "log_z_3bit_pigeonhole_collision_error": 100.530965,
+      "log_z_exact_two_pi_times_8_theoretical_collision": 50.265482
+    },
+    "galois_monodromy_prescreening": [
+      {
+        "family_id": "F1_Cyclic_Quartic_z4_minus_t",
+        "degree": 4,
+        "monodromy_group_order": 4,
+        "derived_commutator_series_orders": [
+          4,
+          1
+        ],
+        "solvable_by_radicals": true,
+        "prescreen_wall_ms": 8.434,
+        "routed_representation": "RADICAL_DAG",
+        "exact_radical_equation_max_residual": 6.661338147750939e-16
+      },
+      {
+        "family_id": "F2_Generic_S4_Quartic_z4_minus_z_minus_t",
+        "degree": 4,
+        "monodromy_group_order": 24,
+        "derived_commutator_series_orders": [
+          24,
+          12,
+          4,
+          1
+        ],
+        "solvable_by_radicals": true,
+        "prescreen_wall_ms": 32.5214,
+        "routed_representation": "FERRARI_RADICAL_DAG",
+        "exact_radical_equation_max_residual": 2.886579864025407e-15
+      },
+      {
+        "family_id": "F3_Solvable_Quintic_z5_minus_t_minus_2",
+        "degree": 5,
+        "monodromy_group_order": 5,
+        "derived_commutator_series_orders": [
+          5,
+          1
+        ],
+        "solvable_by_radicals": true,
+        "prescreen_wall_ms": 10.7252,
+        "routed_representation": "RADICAL_DAG",
+        "exact_radical_equation_max_residual": 1.3322676295501878e-15
+      },
+      {
+        "family_id": "F4_BringJerrard_Unsolvable_Quintic_z5_minus_z_minus_t",
+        "degree": 5,
+        "monodromy_group_order": 120,
+        "derived_commutator_series_orders": [
+          120,
+          60,
+          60
+        ],
+        "solvable_by_radicals": false,
+        "prescreen_wall_ms": 917.4959,
+        "routed_representation": "CERTIFIED_IMPLICIT_ALGEBRAIC_ROOT_WIMP",
+        "wimp_serialized_bytes": 16,
+        "wimp_equation_max_residual": 1.1102230246251565e-15,
+        "unscreened_675_radical_search_floor_rmse": 0.017372,
+        "unscreened_radical_search_wasted_ms": 2.9297
+      }
+    ]
+  }
+}

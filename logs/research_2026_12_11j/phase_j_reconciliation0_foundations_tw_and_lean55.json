@@ -1,0 +1,716 @@
+{
+  "experiment": "PHASE_J_RECONCILIATION_0_FOUNDATIONS_TW_AND_LEAN_55",
+  "baseline_main_sha": "c1b702c273cda8c797ec5d2b09af0bb915e5dab5",
+  "execution_head_sha": "c1b702c273cda8c797ec5d2b09af0bb915e5dab5",
+  "script_relpath": "scripts/study_phase_j_reconciliation_foundations_and_lean.py",
+  "script_sha256": "603cc785d882e8fcc441421fe48850a781453f8b5b2210bbcdf1471d12028b45",
+  "module_sha256s": {
+    "llmopt/weightspace/lean_generators_width_jepa_lifts.py": "b4082575dc774bb5c54d53203ce26ccc461273e0d20912ee690adfe9cde80a08",
+    "llmopt/weightspace/lean_adaptive_adjoint_spectral.py": "b1cd40424b400d9c1720cca58237ba0c7c76350195dd1d11f187da700cc340b1",
+    "llmopt/weightspace/lean_double_pendulum_symmetry.py": "b1dc20a14745bf20d36e96c790a528fc28d9d3d7ce130d7a5d0bc4169724c2ed",
+    "llmopt/weightspace/lean_transcendental_symplectic.py": "bc9607f45092ec7c2374c4016d1c4c3257e2e4d0acab974d2b3e6cc79dcbf17f",
+    "llmopt/weightspace/lean_hamiltonian_cert.py": "7e5f6de03bc16e47850e437b8e3bcabc9a63b51b7019c0fccefa6305d9aed0f6",
+    "llmopt/weightspace/lean_taylor_cert.py": "0fa6cea9651d1d5fe2bace156a59cfc74a3aaf7e72c20d29f4e9b0d5953c2e55"
+  },
+  "scipy_imported": false,
+  "wall_clock_s": 21.141,
+  "foundations_tw_and_registry_checks": {
+    "foundations_T_to_W_present_in_ledger": true,
+    "registry_present": true,
+    "registry_table_rows_count": 71,
+    "registry_distinct_study_ids_count": 82,
+    "registry_banked_followups_count": 7,
+    "prior_december_receipts_count": 62,
+    "prior_december_receipts_modified_count": 0,
+    "prior_december_receipts_bit_identical": true,
+    "conjugate_resolvent_residual_dps80": 0.0,
+    "projective_riccati_residual_dps80": 0.0,
+    "schwarzschild_horizon_kretschmann_residual_dps80": 0.0
+  },
+  "priority_zero_reconciliations": {
+    "adaptive_geometry_disjoint_3way_split": {
+      "shipped_source_thresholds_reconciled": {
+        "first_try_accept_val_rmse": 0.08,
+        "abstain_val_rmse": 0.35
+      },
+      "fingerprint_uses_fit_points_only": true,
+      "n_fit_points": 36,
+      "n_val_points_disjoint": 14,
+      "n_ood_points_disjoint": 97,
+      "second_specialist_invocation_audit": {
+        "invoked": 7,
+        "improved_and_retained": 5,
+        "discarded_no_gain": 0,
+        "abstained_both_discarded": 2
+      },
+      "arm_summaries": {
+        "Always_Chebyshev": {
+          "total_fitter_calls": 16,
+          "unused_discarded_calls_strict": 0,
+          "total_wall_ms": 8.265,
+          "clean_12_pass_le_008": 7,
+          "clean_12_mean_ood_rmse": 0.099071,
+          "unsupported_2_abstained": 0
+        },
+        "Always_Fourier": {
+          "total_fitter_calls": 16,
+          "unused_discarded_calls_strict": 0,
+          "total_wall_ms": 3.684,
+          "clean_12_pass_le_008": 8,
+          "clean_12_mean_ood_rmse": 0.075471,
+          "unsupported_2_abstained": 0
+        },
+        "PreFit_9Diag_Top1_Disjoint": {
+          "total_fitter_calls": 16,
+          "unused_discarded_calls_strict": 0,
+          "total_wall_ms": 18.286,
+          "clean_12_pass_le_008": 7,
+          "clean_12_mean_ood_rmse": 0.060144,
+          "unsupported_2_abstained": 0
+        },
+        "PreFit_9Diag_TwoTry_SelfChecked_Disjoint": {
+          "total_fitter_calls": 23,
+          "unused_discarded_calls_strict": 4,
+          "total_wall_ms": 19.63,
+          "clean_12_pass_le_008": 10,
+          "clean_12_mean_ood_rmse": 0.045673,
+          "unsupported_2_abstained": 2
+        },
+        "Genuine_Fit_All_Portfolio_Disjoint": {
+          "total_fitter_calls": 128,
+          "unused_discarded_calls_strict": 114,
+          "total_wall_ms": 68.822,
+          "clean_12_pass_le_008": 9,
+          "clean_12_mean_ood_rmse": 0.033392,
+          "unsupported_2_abstained": 2
+        }
+      },
+      "phase_i_matched_48fit_16val_97ood_companion": {
+        "shipped_source_thresholds_reconciled": {
+          "first_try_accept_val_rmse": 0.08,
+          "abstain_val_rmse": 0.35
+        },
+        "fingerprint_uses_fit_points_only": true,
+        "n_fit_points": 48,
+        "n_val_points_disjoint": 16,
+        "n_ood_points_disjoint": 97,
+        "second_specialist_invocation_audit": {
+          "invoked": 6,
+          "improved_and_retained": 3,
+          "discarded_no_gain": 1,
+          "abstained_both_discarded": 2
+        },
+        "arm_summaries": {
+          "Always_Chebyshev": {
+            "total_fitter_calls": 16,
+            "unused_discarded_calls_strict": 0,
+            "total_wall_ms": 8.515,
+            "clean_12_pass_le_008": 8,
+            "clean_12_mean_ood_rmse": 0.083411,
+            "unsupported_2_abstained": 0
+          },
+          "Always_Fourier": {
+            "total_fitter_calls": 16,
+            "unused_discarded_calls_strict": 0,
+            "total_wall_ms": 3.804,
+            "clean_12_pass_le_008": 8,
+            "clean_12_mean_ood_rmse": 0.067669,
+            "unsupported_2_abstained": 0
+          },
+          "PreFit_9Diag_Top1_Disjoint": {
+            "total_fitter_calls": 16,
+            "unused_discarded_calls_strict": 0,
+            "total_wall_ms": 15.882,
+            "clean_12_pass_le_008": 7,
+            "clean_12_mean_ood_rmse": 0.108494,
+            "unsupported_2_abstained": 0
+          },
+          "PreFit_9Diag_TwoTry_SelfChecked_Disjoint": {
+            "total_fitter_calls": 22,
+            "unused_discarded_calls_strict": 5,
+            "total_wall_ms": 21.136,
+            "clean_12_pass_le_008": 8,
+            "clean_12_mean_ood_rmse": 0.056077,
+            "unsupported_2_abstained": 2
+          },
+          "Genuine_Fit_All_Portfolio_Disjoint": {
+            "total_fitter_calls": 128,
+            "unused_discarded_calls_strict": 114,
+            "total_wall_ms": 69.871,
+            "clean_12_pass_le_008": 9,
+            "clean_12_mean_ood_rmse": 0.035282,
+            "unsupported_2_abstained": 2
+          }
+        }
+      }
+    },
+    "cosh_22pi_055_cauchy_fft_aliasing_forensics": {
+      "cosh_22pi_055_float64": 1.6140756501530934e+16,
+      "cosh_22pi_055_is_finite_in_float64": true,
+      "float64_ulp_at_cosh_22pi_055": 2.0,
+      "dominant_taylor_degree_at_r055": 38,
+      "dominant_scaled_taylor_term_at_r055": 2084580949828295.5,
+      "fft32_aliased_a0_vs_true_1": 1374299360461882.0,
+      "outward_extrapolation_factor_deg14": 21085.0514,
+      "exact_unaliased_deg14_truncation_rmse": 458946873938756.06,
+      "phase_i_v5_aliased32_deg14_rmse": 1.9693752523638362e+18,
+      "cauchy_integral_r120_n256_mp50_max_err": 9.09074269900937e-09,
+      "cauchy_integral_r120_n256_float64_cancellation_rmse": 1.9003033466533343e+19
+    },
+    "cold_serialized_wseq_sequence_bridge": {
+      "zero_raw_training_tokens_sent_to_decoder": true,
+      "total_pairs_tested": 30,
+      "cold_wseq_exact_roundtrips": 30,
+      "best_by_source": {
+        "S1_Periodic_FSM": {
+          "lowest_complete_bytes_winner": "Executable_Stack_Rule_DSL",
+          "lowest_complete_bytes": 25,
+          "lowest_wseq_model_bytes": 24,
+          "lowest_exact_kl_winner": "Executable_Stack_Rule_DSL",
+          "lowest_exact_kl_bpt": 0.001608
+        },
+        "S2_EvenProcess_HMM": {
+          "lowest_complete_bytes_winner": "Predictive_Belief_Automaton",
+          "lowest_complete_bytes": 36,
+          "lowest_wseq_model_bytes": 20,
+          "lowest_exact_kl_winner": "Predictive_Belief_Automaton",
+          "lowest_exact_kl_bpt": 0.001461
+        },
+        "S3_ThueMorse_Substitutive": {
+          "lowest_complete_bytes_winner": "Executable_Stack_Rule_DSL",
+          "lowest_complete_bytes": 17,
+          "lowest_wseq_model_bytes": 16,
+          "lowest_exact_kl_winner": "Executable_Stack_Rule_DSL",
+          "lowest_exact_kl_bpt": 0.001608
+        },
+        "S4_Dyck2_BoundedStack": {
+          "lowest_complete_bytes_winner": "Predictive_Belief_Automaton",
+          "lowest_complete_bytes": 77,
+          "lowest_wseq_model_bytes": 28,
+          "lowest_exact_kl_winner": "Executable_Stack_Rule_DSL",
+          "lowest_exact_kl_bpt": 0.026687
+        },
+        "S5_Mixed_Grammar_Plus_Noise": {
+          "lowest_complete_bytes_winner": "Executable_Stack_Rule_DSL",
+          "lowest_complete_bytes": 35,
+          "lowest_wseq_model_bytes": 24,
+          "lowest_exact_kl_winner": "Executable_Stack_Rule_DSL",
+          "lowest_exact_kl_bpt": 0.001901
+        }
+      },
+      "all_30_rows": [
+        {
+          "source_id": "S1_Periodic_FSM",
+          "predictor": "Explicit_kGram_Markov",
+          "wseq_model_bytes": 80,
+          "arith_payload_bytes": 1,
+          "complete_two_part_bytes": 81,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.012825,
+          "unclipped_empirical_ce_minus_h_bpt": 0.012825,
+          "exact_stepwise_kl_bpt": 0.012825,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S1_Periodic_FSM",
+          "predictor": "Predictive_Belief_Automaton",
+          "wseq_model_bytes": 20,
+          "arith_payload_bytes": 23,
+          "complete_two_part_bytes": 43,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.951224,
+          "unclipped_empirical_ce_minus_h_bpt": 0.951224,
+          "exact_stepwise_kl_bpt": 0.951224,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S1_Periodic_FSM",
+          "predictor": "Sparse_Feature_LogLinear_Mixture",
+          "wseq_model_bytes": 89,
+          "arith_payload_bytes": 2,
+          "complete_two_part_bytes": 91,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.074255,
+          "unclipped_empirical_ce_minus_h_bpt": 0.074255,
+          "exact_stepwise_kl_bpt": 0.074255,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S1_Periodic_FSM",
+          "predictor": "Hankel_Linear_WFA",
+          "wseq_model_bytes": 56,
+          "arith_payload_bytes": 13,
+          "complete_two_part_bytes": 69,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.503148,
+          "unclipped_empirical_ce_minus_h_bpt": 0.503148,
+          "exact_stepwise_kl_bpt": 0.503148,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S1_Periodic_FSM",
+          "predictor": "Executable_Stack_Rule_DSL",
+          "wseq_model_bytes": 24,
+          "arith_payload_bytes": 1,
+          "complete_two_part_bytes": 25,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.001608,
+          "unclipped_empirical_ce_minus_h_bpt": 0.001608,
+          "exact_stepwise_kl_bpt": 0.001608,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S1_Periodic_FSM",
+          "predictor": "Tiny_Neural_Sequence_MLP",
+          "wseq_model_bytes": 383,
+          "arith_payload_bytes": 1,
+          "complete_two_part_bytes": 384,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.029077,
+          "unclipped_empirical_ce_minus_h_bpt": 0.029077,
+          "exact_stepwise_kl_bpt": 0.029077,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S2_EvenProcess_HMM",
+          "predictor": "Explicit_kGram_Markov",
+          "wseq_model_bytes": 80,
+          "arith_payload_bytes": 18,
+          "complete_two_part_bytes": 98,
+          "true_trajectory_entropy_bpt": 0.65625,
+          "empirical_ce_bpt": 0.720425,
+          "unclipped_empirical_ce_minus_h_bpt": 0.064175,
+          "exact_stepwise_kl_bpt": 0.079981,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S2_EvenProcess_HMM",
+          "predictor": "Predictive_Belief_Automaton",
+          "wseq_model_bytes": 20,
+          "arith_payload_bytes": 16,
+          "complete_two_part_bytes": 36,
+          "true_trajectory_entropy_bpt": 0.65625,
+          "empirical_ce_bpt": 0.655479,
+          "unclipped_empirical_ce_minus_h_bpt": -0.000771,
+          "exact_stepwise_kl_bpt": 0.001461,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S2_EvenProcess_HMM",
+          "predictor": "Sparse_Feature_LogLinear_Mixture",
+          "wseq_model_bytes": 89,
+          "arith_payload_bytes": 18,
+          "complete_two_part_bytes": 107,
+          "true_trajectory_entropy_bpt": 0.65625,
+          "empirical_ce_bpt": 0.74298,
+          "unclipped_empirical_ce_minus_h_bpt": 0.08673,
+          "exact_stepwise_kl_bpt": 0.141537,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S2_EvenProcess_HMM",
+          "predictor": "Hankel_Linear_WFA",
+          "wseq_model_bytes": 56,
+          "arith_payload_bytes": 18,
+          "complete_two_part_bytes": 74,
+          "true_trajectory_entropy_bpt": 0.65625,
+          "empirical_ce_bpt": 0.741749,
+          "unclipped_empirical_ce_minus_h_bpt": 0.085499,
+          "exact_stepwise_kl_bpt": 0.109384,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S2_EvenProcess_HMM",
+          "predictor": "Executable_Stack_Rule_DSL",
+          "wseq_model_bytes": 18,
+          "arith_payload_bytes": 22,
+          "complete_two_part_bytes": 40,
+          "true_trajectory_entropy_bpt": 0.65625,
+          "empirical_ce_bpt": 0.890363,
+          "unclipped_empirical_ce_minus_h_bpt": 0.234113,
+          "exact_stepwise_kl_bpt": 0.257131,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S2_EvenProcess_HMM",
+          "predictor": "Tiny_Neural_Sequence_MLP",
+          "wseq_model_bytes": 383,
+          "arith_payload_bytes": 19,
+          "complete_two_part_bytes": 402,
+          "true_trajectory_entropy_bpt": 0.65625,
+          "empirical_ce_bpt": 0.778496,
+          "unclipped_empirical_ce_minus_h_bpt": 0.122246,
+          "exact_stepwise_kl_bpt": 0.150396,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S3_ThueMorse_Substitutive",
+          "predictor": "Explicit_kGram_Markov",
+          "wseq_model_bytes": 80,
+          "arith_payload_bytes": 9,
+          "complete_two_part_bytes": 89,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.346068,
+          "unclipped_empirical_ce_minus_h_bpt": 0.346068,
+          "exact_stepwise_kl_bpt": 0.346068,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S3_ThueMorse_Substitutive",
+          "predictor": "Predictive_Belief_Automaton",
+          "wseq_model_bytes": 20,
+          "arith_payload_bytes": 25,
+          "complete_two_part_bytes": 45,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 1.000016,
+          "unclipped_empirical_ce_minus_h_bpt": 1.000016,
+          "exact_stepwise_kl_bpt": 1.000016,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S3_ThueMorse_Substitutive",
+          "predictor": "Sparse_Feature_LogLinear_Mixture",
+          "wseq_model_bytes": 89,
+          "arith_payload_bytes": 9,
+          "complete_two_part_bytes": 98,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.361306,
+          "unclipped_empirical_ce_minus_h_bpt": 0.361306,
+          "exact_stepwise_kl_bpt": 0.361306,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S3_ThueMorse_Substitutive",
+          "predictor": "Hankel_Linear_WFA",
+          "wseq_model_bytes": 56,
+          "arith_payload_bytes": 17,
+          "complete_two_part_bytes": 73,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.668247,
+          "unclipped_empirical_ce_minus_h_bpt": 0.668247,
+          "exact_stepwise_kl_bpt": 0.668247,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S3_ThueMorse_Substitutive",
+          "predictor": "Executable_Stack_Rule_DSL",
+          "wseq_model_bytes": 16,
+          "arith_payload_bytes": 1,
+          "complete_two_part_bytes": 17,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.001608,
+          "unclipped_empirical_ce_minus_h_bpt": 0.001608,
+          "exact_stepwise_kl_bpt": 0.001608,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S3_ThueMorse_Substitutive",
+          "predictor": "Tiny_Neural_Sequence_MLP",
+          "wseq_model_bytes": 383,
+          "arith_payload_bytes": 12,
+          "complete_two_part_bytes": 395,
+          "true_trajectory_entropy_bpt": 0.0,
+          "empirical_ce_bpt": 0.476893,
+          "unclipped_empirical_ce_minus_h_bpt": 0.476893,
+          "exact_stepwise_kl_bpt": 0.476893,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S4_Dyck2_BoundedStack",
+          "predictor": "Explicit_kGram_Markov",
+          "wseq_model_bytes": 2064,
+          "arith_payload_bytes": 50,
+          "complete_two_part_bytes": 2114,
+          "true_trajectory_entropy_bpt": 1.354167,
+          "empirical_ce_bpt": 2.051972,
+          "unclipped_empirical_ce_minus_h_bpt": 0.697805,
+          "exact_stepwise_kl_bpt": 0.618477,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S4_Dyck2_BoundedStack",
+          "predictor": "Predictive_Belief_Automaton",
+          "wseq_model_bytes": 28,
+          "arith_payload_bytes": 49,
+          "complete_two_part_bytes": 77,
+          "true_trajectory_entropy_bpt": 1.354167,
+          "empirical_ce_bpt": 2.003088,
+          "unclipped_empirical_ce_minus_h_bpt": 0.648921,
+          "exact_stepwise_kl_bpt": 0.646421,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S4_Dyck2_BoundedStack",
+          "predictor": "Sparse_Feature_LogLinear_Mixture",
+          "wseq_model_bytes": 285,
+          "arith_payload_bytes": 44,
+          "complete_two_part_bytes": 329,
+          "true_trajectory_entropy_bpt": 1.354167,
+          "empirical_ce_bpt": 1.814616,
+          "unclipped_empirical_ce_minus_h_bpt": 0.460449,
+          "exact_stepwise_kl_bpt": 0.417376,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S4_Dyck2_BoundedStack",
+          "predictor": "Hankel_Linear_WFA",
+          "wseq_model_bytes": 424,
+          "arith_payload_bytes": 46,
+          "complete_two_part_bytes": 470,
+          "true_trajectory_entropy_bpt": 1.354167,
+          "empirical_ce_bpt": 1.890672,
+          "unclipped_empirical_ce_minus_h_bpt": 0.536505,
+          "exact_stepwise_kl_bpt": 0.496851,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S4_Dyck2_BoundedStack",
+          "predictor": "Executable_Stack_Rule_DSL",
+          "wseq_model_bytes": 57,
+          "arith_payload_bytes": 33,
+          "complete_two_part_bytes": 90,
+          "true_trajectory_entropy_bpt": 1.354167,
+          "empirical_ce_bpt": 1.362724,
+          "unclipped_empirical_ce_minus_h_bpt": 0.008557,
+          "exact_stepwise_kl_bpt": 0.026687,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S4_Dyck2_BoundedStack",
+          "predictor": "Tiny_Neural_Sequence_MLP",
+          "wseq_model_bytes": 723,
+          "arith_payload_bytes": 45,
+          "complete_two_part_bytes": 768,
+          "true_trajectory_entropy_bpt": 1.354167,
+          "empirical_ce_bpt": 1.82925,
+          "unclipped_empirical_ce_minus_h_bpt": 0.475083,
+          "exact_stepwise_kl_bpt": 0.419676,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S5_Mixed_Grammar_Plus_Noise",
+          "predictor": "Explicit_kGram_Markov",
+          "wseq_model_bytes": 80,
+          "arith_payload_bytes": 15,
+          "complete_two_part_bytes": 95,
+          "true_trajectory_entropy_bpt": 0.402179,
+          "empirical_ce_bpt": 0.623942,
+          "unclipped_empirical_ce_minus_h_bpt": 0.221763,
+          "exact_stepwise_kl_bpt": 0.193507,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S5_Mixed_Grammar_Plus_Noise",
+          "predictor": "Predictive_Belief_Automaton",
+          "wseq_model_bytes": 20,
+          "arith_payload_bytes": 24,
+          "complete_two_part_bytes": 44,
+          "true_trajectory_entropy_bpt": 0.402179,
+          "empirical_ce_bpt": 0.97818,
+          "unclipped_empirical_ce_minus_h_bpt": 0.576001,
+          "exact_stepwise_kl_bpt": 0.572742,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S5_Mixed_Grammar_Plus_Noise",
+          "predictor": "Sparse_Feature_LogLinear_Mixture",
+          "wseq_model_bytes": 89,
+          "arith_payload_bytes": 13,
+          "complete_two_part_bytes": 102,
+          "true_trajectory_entropy_bpt": 0.402179,
+          "empirical_ce_bpt": 0.540003,
+          "unclipped_empirical_ce_minus_h_bpt": 0.137824,
+          "exact_stepwise_kl_bpt": 0.099985,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S5_Mixed_Grammar_Plus_Noise",
+          "predictor": "Hankel_Linear_WFA",
+          "wseq_model_bytes": 56,
+          "arith_payload_bytes": 20,
+          "complete_two_part_bytes": 76,
+          "true_trajectory_entropy_bpt": 0.402179,
+          "empirical_ce_bpt": 0.81613,
+          "unclipped_empirical_ce_minus_h_bpt": 0.413951,
+          "exact_stepwise_kl_bpt": 0.414787,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S5_Mixed_Grammar_Plus_Noise",
+          "predictor": "Executable_Stack_Rule_DSL",
+          "wseq_model_bytes": 24,
+          "arith_payload_bytes": 11,
+          "complete_two_part_bytes": 35,
+          "true_trajectory_entropy_bpt": 0.402179,
+          "empirical_ce_bpt": 0.431905,
+          "unclipped_empirical_ce_minus_h_bpt": 0.029726,
+          "exact_stepwise_kl_bpt": 0.001901,
+          "cold_roundtrip_exact": true
+        },
+        {
+          "source_id": "S5_Mixed_Grammar_Plus_Noise",
+          "predictor": "Tiny_Neural_Sequence_MLP",
+          "wseq_model_bytes": 383,
+          "arith_payload_bytes": 15,
+          "complete_two_part_bytes": 398,
+          "true_trajectory_entropy_bpt": 0.402179,
+          "empirical_ce_bpt": 0.602849,
+          "unclipped_empirical_ce_minus_h_bpt": 0.20067,
+          "exact_stepwise_kl_bpt": 0.179472,
+          "cold_roundtrip_exact": true
+        }
+      ]
+    },
+    "explicit_ground_state_operator_and_gibbs_reachability": {
+      "dimension_n": 128,
+      "ground_eigenvalue": 0.1,
+      "top_eigenvalue": 10.0,
+      "bulk_126_eigenvalues_max_dev_from_1": 3.1086244689504383e-15,
+      "au_minus_01u_l2_residual": 5.170560643688741e-16,
+      "av_minus_10v_l2_residual": 1.5895974606912448e-15,
+      "ground_state_u_float32_zlib_bytes": 523,
+      "highest_state_v_float32_zlib_bytes": 17,
+      "dense_operator_A_float32_zlib_bytes": 49147,
+      "rank2_factored_operator_float32_zlib_bytes": 564,
+      "high_temp_gibbs_tv_distance_to_uniform": 1.528e-05,
+      "local_metropolis_500step_mass_on_disconnected_global_min_island": 0.0,
+      "scope_note": "zlib DEFLATE measures practical dictionary compressibility, not uncomputable Kolmogorov complexity."
+    }
+  },
+  "lean_verification_suites": {
+    "lean_phase_j_generators_width_jepa_lifts_0": {
+      "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "scope_qualification": "Explicit machine-checked universal p >= 2 modular-addition 3-neuron exactness & width-1 impossibility, purely-linear barycenter invariance, centered 2D Gram O(2)/SO(2) separation, Jacobian pullback & softmax Fisher PSD/nullspace, all-horizon Sigma-Delta error-feedback telescoping, complex-conjugate resolvent realification, shared-DAG substructure counterexample, HasRealDerivAt projective Riccati lift, and pigeonhole monodromy / A_5 non-abelian commutator theorems (PJ_CERT_1..PJ_CERT_10).",
+      "num_certificate_specs": 10,
+      "num_theorems_checked": 10,
+      "lean_verified": true,
+      "compile_wall_s": 3.2504,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "'pj_cert_1_mod_add_three_neuron_relu_bias_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pj_cert_2_mod_add_width1_monotone_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pj_cert_3_purely_linear_barycenter_impossibility' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pj_cert_4_gram_orthogonal_and_so2_reflection_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pj_cert_5_jacobian_pullback_and_softmax_fisher_psd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pj_cert_6_sigma_delta_error_feedback_telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pj_cert_7_conjugate_resolvent_realification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pj_cert_8_shared_dag_breaks_independent_tree_dp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pj_cert_9_projective_riccati_linear_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pj_cert_10_monodromy_pigeonhole_and_a5_nonabelian' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "certificates": [
+        {
+          "cert_id": "PJ_CERT_1",
+          "category": "mod_add_3neuron_relu_bias",
+          "theorem_name": "pj_cert_1_mod_add_three_neuron_relu_bias_exact",
+          "source_expression": "h1 = max(0, a+b), h2 = max(0, a+b-(p-1)), h3 = max(0, a+b-p); logit_c = 2c*h1 - 2pc*h2 + 2pc*h3 - c^2",
+          "claim_summary": "For ALL moduli p >= 2 and integers 0 <= a, b, c < p, the 3-neuron ReLU circuit with output bias -c^2 reconstructs r = (a+b) mod p identically and achieves strict logit margin (r - c)^2 >= 1 for all c != r.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PJ_CERT_2",
+          "category": "mod_add_width1_impossibility",
+          "theorem_name": "pj_cert_2_mod_add_width1_monotone_impossible",
+          "source_expression": "forall p >= 2, u v : Fin p -> R, Monotone sigma, w beta : Fin p -> R -> impossible",
+          "claim_summary": "For EVERY modulus p >= 2, NO single hidden unit h(a,b) = sigma(u(a) + v(b) + gamma) with separate embeddings u, v, monotone non-decreasing activation sigma, and biased affine readout w_c * h + beta_c can strictly classify (a + b) mod p on (Fin p)^2.",
+          "expected_status": "PROVED_IMPOSSIBILITY"
+        },
+        {
+          "cert_id": "PJ_CERT_3",
+          "category": "purely_linear_barycenter_impossibility",
+          "theorem_name": "pj_cert_3_purely_linear_barycenter_impossibility",
+          "source_expression": "sum_{a in Z_3} (u(a) + v(c - a))_j == sum u_j + sum v_j -> affine separation impossible for ANY width d",
+          "claim_summary": "For ANY embedding dimension / hidden width d (formalized as arbitrary linear projection phi : E -> R), purely linear additive representations z(a,b) = u(a) + v(b) + gamma have identical class sums across residue classes, making strict affine classification impossible without hidden nonlinearity.",
+          "expected_status": "PROVED_IMPOSSIBILITY"
+        },
+        {
+          "cert_id": "PJ_CERT_4",
+          "category": "gram_orthogonal_rotation_vs_reflection",
+          "theorem_name": "pj_cert_4_gram_orthogonal_and_so2_reflection_obstruction",
+          "source_expression": "Q^T Q = I_2 -> (A Q)(A Q)^T = A A^T /\\ det(Q)^2 = 1 /\\ full-rank reflection has no SO(2) match",
+          "claim_summary": "Any 2x2 orthogonal matrix Q preserves pairwise Gram inner products <Q u, Q v> = <u, v> and satisfies (det Q)^2 = 1, while a full-rank reflected embedding B = diag(1, -1) cannot equal R for any proper rotation R in SO(2) (det R = +1).",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PJ_CERT_5",
+          "category": "jacobian_pullback_and_softmax_fisher",
+          "theorem_name": "pj_cert_5_jacobian_pullback_and_softmax_fisher_psd",
+          "source_expression": "J_A = J_B Q -> (Q d)^T G_B (Q d) = d^T G_A d /\\ W_KL(p) = diag(p) - p p^T >= 0 /\\ W_KL(p) 1 = 0",
+          "claim_summary": "Under J_A = J_B Q, the quadratic task-sensitivity form delta^T G_A delta equals (Q delta)^T G_B (Q delta), and for any 3-class simplex distribution p_i >= 0, sum p_i = 1, the softmax local KL Fisher matrix W_KL(p) = diag(p) - p p^T is positive semidefinite with exact shift nullspace W_KL(p) * (c, c, c) = 0.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PJ_CERT_6",
+          "category": "sigma_delta_residual_telescoping",
+          "theorem_name": "pj_cert_6_sigma_delta_error_feedback_telescoping",
+          "source_expression": "w_{k+1} = Q(w_k + delta_k + r_k), r_{k+1} = w_k + delta_k + r_k - w_{k+1} -> w_K - w_0 + r_K = sum_{k<K} delta_k",
+          "claim_summary": "For ALL step horizons K : Nat and any quantizer Q, Sigma-Delta error-feedback accumulation satisfies the exact telescoping identity w_K - w_0 + r_K = sum_{k < K} delta_k, bounding cumulative drift by |r_K|.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PJ_CERT_7",
+          "category": "conjugate_resolvent_realification",
+          "theorem_name": "pj_cert_7_conjugate_resolvent_realification",
+          "source_expression": "(A - (sigma + i*omega) I)(x + i*y) = b <-> (A - (sigma - i*omega) I)(x - i*y) = b",
+          "claim_summary": "For any real 2x2 operator A, real vector b, and complex shift xi = sigma + i*omega, solving one complex resolvent system (A - xi I)(x + i y) = b simultaneously solves the conjugate-shift system (A - conj(xi) I)(x - i y) = b.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PJ_CERT_8",
+          "category": "shared_dag_substructure_breakdown",
+          "theorem_name": "pj_cert_8_shared_dag_breaks_independent_tree_dp",
+          "source_expression": "0 < c_alt - c_loc < S < 2*(c_alt - c_loc) -> c_alt < c_loc + S /\\ 2*c_loc + S < 2*c_alt",
+          "claim_summary": "Whenever a shared dictionary/operator overhead S satisfies c_alt - c_loc < S < 2*(c_alt - c_loc), each child independently prefers the unshared representation (c_alt < c_loc + S), yet joint shared selection achieves strictly lower global DAG cost (2*c_loc + S < 2*c_alt).",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PJ_CERT_9",
+          "category": "projective_riccati_linear_lift",
+          "theorem_name": "pj_cert_9_projective_riccati_linear_lift",
+          "source_expression": "x' = (b/2)x + a y, y' = -c x - (b/2)y, y(t) != 0 -> HasRealDerivAt (x/y) (a + b(x/y) + c(x/y)^2) t",
+          "claim_summary": "First-principles HasRealDerivAt quotient-rule theorem: any regular 2D linear state trajectory x' = (b/2)x + a y, y' = -c x - (b/2)y at y(t) != 0 projects via u = x / y to an exact solution of the nonlinear Riccati equation u' = a + b u + c u^2.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PJ_CERT_10",
+          "category": "monodromy_pigeonhole_and_a5_commutator",
+          "theorem_name": "pj_cert_10_monodromy_pigeonhole_and_a5_nonabelian",
+          "source_expression": "Z_n periodic vs Fin (M+1) -> Fin M non-injective on Z /\\ [sigma, tau] != id in A_5",
+          "claim_summary": "Finite n-th root monodromy state wraps modulo n, whereas NO finite M-state encoder enc : Z -> Fin M is injective across M+1 logarithmic windings (pigeonhole), and explicit 3-cycles sigma, tau in A_5 satisfy sigma^3 = id, tau^3 = id yet have non-trivial commutator [sigma, tau](0) = 1 != 0.",
+          "expected_status": "PROVED_EXACT"
+        }
+      ]
+    },
+    "phase_i_adaptive_adjoint_spectral_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 2.5548,
+      "only_standard_lean_axioms": true
+    },
+    "phase_h_double_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 3.1705,
+      "only_standard_lean_axioms": true
+    },
+    "phase_g_transcendental_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 3.6927,
+      "only_standard_lean_axioms": true
+    },
+    "phase_f_polynomial_hamiltonian_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 2.9348,
+      "only_standard_lean_axioms": true
+    },
+    "phase_e_taylor_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 9,
+      "compile_wall_s": 4.9159,
+      "only_standard_lean_axioms": true
+    },
+    "all_suites_zero_sorry": true,
+    "all_suites_zero_native_decide": true,
+    "all_suites_only_standard_lean_axioms": true,
+    "total_lean_theorems_verified_across_suites": 55
+  }
+}

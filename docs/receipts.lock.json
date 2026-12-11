@@ -7564,6 +7564,41 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_11j/dynamic_search1_blind_extract1_dag_dp0_and_cont_omp1.json": {
+   "bytes": 28856,
+   "exists": true,
+   "sha256": "88a8def58d7deb51297a38a970405b9950908c2a0613719445c264e7881e32b2",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_11j/jepa_jacobian0_projective_lifts0_and_monodromy_galois0.json": {
+   "bytes": 14761,
+   "exists": true,
+   "sha256": "e9825319e0cef60026342ae4f574b51b863b70531b62d86ac8f479097515b790",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_11j/modular_width0_task_geometry0_qwen38_alloc0_and_residual0.json": {
+   "bytes": 38151,
+   "exists": true,
+   "sha256": "7641f3c8efccc58415b72f16433c610a848b9dc5cab0a1699a3b2ec1d9edfb2c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_11j/observability_krylov0_sensitivity_subspace0_and_wobs_conj1.json": {
+   "bytes": 18913,
+   "exists": true,
+   "sha256": "8fcfc4ae1e03b088d023a2d06cda2f747c7c309fda3dd8d1c9c8e96d9e951b04",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_11j/phase_j_reconciliation0_foundations_tw_and_lean55.json": {
+   "bytes": 32949,
+   "exists": true,
+   "sha256": "fdb4c58737757f0c74d7443a3313472ce7cc76248067bbf84617dfac5823c7c0",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,
