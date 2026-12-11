@@ -2,18 +2,18 @@
 <rect width="880" height="369" fill="#0f0f0e"/>
 <text x="34" y="44" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#ffffff">Nulls and retractions are published beside the wins</text>
 <text x="34" y="74" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#c3c2b7">One maturity tag per claim; nulls and retractions published beside the wins at the same prominence.</text>
-<rect x="34.0" y="105" width="98.3" height="30" rx="4" fill="#3987e5"/>
-<rect x="134.3" y="105" width="240.6" height="30" rx="4" fill="#199e70"/>
-<rect x="376.9" y="105" width="358.7" height="30" rx="4" fill="#c98500"/>
-<rect x="737.6" y="105" width="95.1" height="30" rx="4" fill="#d55181"/>
-<rect x="834.7" y="105" width="9.3" height="30" rx="4" fill="#e66767"/>
+<rect x="34.0" y="105" width="98.9" height="30" rx="4" fill="#3987e5"/>
+<rect x="134.9" y="105" width="244.6" height="30" rx="4" fill="#199e70"/>
+<rect x="381.5" y="105" width="355.2" height="30" rx="4" fill="#c98500"/>
+<rect x="738.7" y="105" width="94.1" height="30" rx="4" fill="#d55181"/>
+<rect x="834.8" y="105" width="9.2" height="30" rx="4" fill="#e66767"/>
 <rect x="34" y="166" width="10" height="10" rx="3" fill="#3987e5"/>
 <text x="54" y="175" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#ffffff">Replicated</text>
-<text x="264" y="175" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#ffffff">62<tspan fill="#898781">  12%</tspan></text>
+<text x="264" y="175" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#ffffff">63<tspan fill="#898781">  12%</tspan></text>
 <text x="364" y="175" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#898781">holds at n≥3 paired seeds</text>
 <rect x="34" y="192" width="10" height="10" rx="3" fill="#199e70"/>
 <text x="54" y="201" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#ffffff">Mechanism confirmed</text>
-<text x="264" y="201" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#ffffff">150<tspan fill="#898781">  30%</tspan></text>
+<text x="264" y="201" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#ffffff">154<tspan fill="#898781">  30%</tspan></text>
 <text x="364" y="201" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#898781">the cause was isolated</text>
 <rect x="34" y="218" width="10" height="10" rx="3" fill="#c98500"/>
 <text x="54" y="227" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#ffffff">Single seed</text>
@@ -28,5 +28,5 @@
 <text x="264" y="279" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#ffffff">7<tspan fill="#898781">  1%</tspan></text>
 <text x="364" y="279" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#898781">withdrawn in writing</text>
 <line x1="34" y1="329" x2="846" y2="329" stroke="#232321" stroke-width="1"/>
-<text x="34" y="349" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#898781">docs/FINDINGS.md · 502 curated claims · recounted from the source at build time</text>
+<text x="34" y="349" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#898781">docs/FINDINGS.md · 507 curated claims · recounted from the source at build time</text>
 </svg>

@@ -1130,6 +1130,12 @@ Generate all 8 publication-grade Phase J figures directly from the 5 committed J
 - `_load(name: str) -> dict`
 - `main() -> None`
 
+### scripts/gen_phase_k_plots.py
+Generate all 8 publication-grade Phase K figures directly from the 5 committed JSON receipts in `logs/research_2026_12_11k/` (`0` hardcoded experimental values).
+
+- `_load(name: str) -> dict`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1508,6 +1514,14 @@ Phase G Priority 2 & Priority 3 (`§7 ADAPTIVE-OPERATOR-RUNTIME-0`, `§18A WOBS`
 - `run_math_search_and_stability_frontier_suite() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_amgm_isoperimetric_butterfly_and_qwen38_parity.py
+Phase K `PRE-REG AMGM-ISOPERIMETRIC-0-BUTTERFLY-0-AND-QWEN38-PARITY-HYBRID-HOLO-1`: Executes:   1. `AMGM-ISOPERIMETRIC-RESOURCE-GEOMETRY-0`, `CONSTRAINT-ELIMINATING-COORDINATES-0`,      `SPECTRAL-RESOURCE-ISOTROPY-0`, & `SENSITIVITY-HETEROGENEITY-ROUTER-0` (`§7` & Addendum `§§1-3`).   2. `STRUCTURED-BASIS-ECONOMY-0` & `SIGN-BUTTERFLY-OPERATOR-0` (`§6`, `QuaRot` `arXiv:2404.00456`).   3. Read-Only `Qwen3.8-27B` Full-Layer 454-Token Vendor Parity, Cold `WQPK\x01` Bit-Packing,      Fair Component & Un-Interleaved Semantic-Slice Allocation (`prefix3..5` 46 tokens AND `corpus`      356 tokens), `QWEN38-HYBRID-PAIR-JACOBIAN-1`, & `QWEN38-HOLOMORPHIC-COMPLEX-STEP-0` (`§8`).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_axiom_difficulty_replication.py
 Native `axiom` replication and audit of historical SymPy difficulty records.
 
@@ -1674,6 +1688,22 @@ Study A (2026-12-06): Report-Challenge Verification (§1), Certified Epsilon-App
 - `run_part3_rootsum_lean_verification() -> dict[str, Any]`
 - `_build_reversible_cse_archive(nets: list[TanhMLP1D]) -> tuple[bytes, list[TanhMLP1D]]` — Reversible dictionary CSE over canonical `tanh(a*x + b)` basis atoms across a corpus
 - `run_part4_marc_marb_cse() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_exact_operator_quotient_irka_and_commutant.py
+Phase K `PRE-REG EXACT-OPERATOR-QUOTIENT-0-IRKA-TANGENTIAL-1-AND-COMMUTANT-DISCOVERY-1`: Executes:   1. `EXACT-OBSERVABLE-OPERATOR-ALGEBRA-0` & `SPECTRAL-RATIONAL-QUOTIENT-0` (`§§9, 10`):      exact `Fraction`, `Q(sqrt(2))`, symbolic exponential, & outward `mpmath.iv` interval      operator evaluation + cold-decoded `WQOT\x01` canonical observable-specific minimal-      polynomial quotient algebra `F[t]/(m_{A,C,b}(t))` across `n = 64 -> d = 6` and      confluent Hermite Jordan blocks `J_3(1.2) (+) J_2(2.8)`.   2. `WOBS-IRKA-TANGENTIAL-1` (`§11`): output-weighted Tangential IRKA across `n = 256`      and `n = 1024` SPD & banded non-normal PDE operators (`WMOB\x01` cold subprocess).   3. `COMMUTANT-DISCOVERY-0` & `GROUP-ADAPTIVE-REPRESENTATION-1` (`§12`): autonomous      commutant & symmetry-group discovery (`Z_12`, `D_4` 36-param Schur multiplicity blocks,      asymmetric control, nonlinear `SO(2)` Lie generator, & symmetry-breaking crossover).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
+### scripts/study_factorial_jepa_certified_search_dag_and_wimp.py
+Phase K `PRE-REG FACTORIAL-JEPA-1-PREDICTIVE-OP-0-CERTIFIED-SEARCH-1-DAG-1-AND-WIMP-1`: Executes:   1. `JEPA-FACTORIAL-PREDICTIVE-HEAD-1` (`§13`) & `PREDICTIVE-STATE-OPERATOR-ALGEBRA-0` (`§14`):      full `6 Encoders x 6 Prediction Heads = 36-cell` native-training factorial across `5`      worlds (`n = 3` seeds, two-way ANOVA variance decomposition, unsupplied BIC EM/MDN      mixture discovery) + 4-level progressive predictive-state operator conjugacy hierarchy.   2. `MATH-EQSAT-VALUE-SEARCH-1`, `HIERARCHICAL-MATH-SEARCH-0`, & `CERTIFIED-OPTIMALITY-SEARCH-0`      (`§15` & Addendum `§4`): `10` search strategies across `8` dynamic rewrite/allocation tasks      (Mechanism A certified lower bounds + instant optimality termination vs Mechanism B      12-feature priority heuristic + Contraction-Hierarchy highway macros) + 5-way epistemic      outcome classification across `6` noise/aliasing/buried-signal/OOG cases.   3. `SHARED-DAG-MEASURED-COST-1` (`§16`): real measured container bytes (`len(blob)`),      measured build wall times (`ms`), measured execution latencies, and errors across      `K in {1, 2, 3, 4, 6, 8, 12}` consumers + 6-consumer multi-resource Bitmask DP.   4. `IMPLICIT-ROOT-BRANCH-CERTIFICATION-0` (`§17`): cold-decoded `WIMP\x02` sparse rational      polynomial container with exact `Fraction` Sturm real-root counting, Interval-Newton      contraction, and certified root-error bounds isolating all 3 coexisting real branches      of `z^5 - z - 3/20 = 0` and degree-7 general polynomials.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
 - `main() -> None`
 
 ### scripts/study_fcc_reg0_and_functional_mdl2.py
@@ -1894,6 +1924,14 @@ Phase H `§§3–6 PENDULUM-MOMENTUM-0-LISSAJOUS-0-AND-SYMMETRY-KOOPMAN-0`: 1. `
 - `run_pendulum_asymptotic_momentum_study() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_periodic_width1_relu_rank2_and_width_precision_tradeoff.py
+Phase K `PRE-REG PERIODIC-WIDTH1-0-RELU-RANK2-1-AND-WIDTH-PRECISION-TRADEOFF-0`: Executes:   1. `PERIODIC-MINIMUM-ROBUST-WIDTH-0` (`§3`): exact `mpmath-80` verification of      `Delta_min(p) = 4 * sin^2(pi/p) * sin^2(pi/(2p)) = Theta(p^-4)` across `7` moduli,      multi-precision frozen-scale robustness matrix across `FP64, FP32, FP16, BF16, INT16, INT8`,      and multi-seed gradient discoverability vs expressibility sweep on `p = 17`.   2. `MODULAR-RANK1-LOWER-BOUND-REPAIR-1` & `MOD17-WIDTH2-RANK2-SMT-PROOF-1` (`§4`):      1,000-trial constructive continuous rank-1 obstruction extractor (matching Lean      `PK_CERT_2` + `PK_CERT_3`), exact-`Fraction` convex-hull endpoint Bellman-Ford 2-cycle + 3-cycle      `S^1 x S^1` branch-and-bound investigation of all 34 remaining bilinearly-coupled 1-layer      rank-2 orbits on `p = 3`, and multi-depth (`1L, 2L, 3L`) width-2 ReLU sweeps with cold-decoded      `WRLU\x01` exact-`Fraction` witness verification.   3. `WIDTH-PRECISION-OPERATOR-TRADEOFF-0` (`§5` & Addendum `§5`): 6-axis frontiers across      `(a + b) mod 257`, projective Riccati lifts, and polynomial+jump representation trade-offs.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_phase_c_reconciliation_audit.py
 Programmatic Phase C receipt-to-prose reconciliation audit (`Phase D §2A–2J`).
 
@@ -1967,6 +2005,16 @@ Phase J `PRE-REG PHASE-J-RECONCILIATION-0-FOUNDATIONS-TW-AND-LEAN-55`: Executes 
 - `_git_head() -> str`
 - `run_foundations_tw_and_registry_cross_checks() -> dict[str, Any]` — Independent high-precision (`mpmath dps = 80`) reference cross-checks
 - `run_all_55_lean_theorems() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_phase_k_reconciliation_puiseux_lie_poincare_and_lean.py
+Phase K `PRE-REG PHASE-K-RECONCILIATION-0-PUISEUX-MONODROMY-1-LIE-POINCARE-1-AND-LEAN-67`: Executes:   1. Priority-Zero reconciliation checks (`§1`): preservation audit of all `67 / 67`      prior December JSON receipts (`logs/research_2026_12_02` through `logs/research_2026_12_11j`),      strictly disjoint `WREC_ORD2` recurrence fit/val verification (`0` index overlap),      and Foundations X–AA (`docs/MATHEMATICAL-FOUNDATION-LEDGER.md` §§26–29) cross-checks.   2. `PENDULUM-PUISEUX-MONODROMY-1` (`§2`): exact polynomial cancellation proof,      70-digit `mpmath` complex quadrature (`|tau_*(g=0)| = 1.14766045787703059266`),      exponent test (`1/2` vs `2/3` vs odd-sheet codimension-1 holomorphic `1`),      unbiased logarithmic-derivative Cauchy-Padé exponent recovery (`alpha = 2/3`),      covering-chart `w = (tau - tau_*)^{1/3}` regularization, and explicit 1-, 2-, 3-loop      complex ODE `Z_3` monodromy of the full 4D state `(q1, q2, p1, p2)` for BOTH      `g = 0` and nonzero gravity `g > 0` (`R in {1, 2, 3, 8, 16}`).   3. `ADAPTIVE-LIE-PADE-STEPPER-0` & `POINCARE-MULTI-RETURN-TANGLE-1` (`§18`).   4. `LEAN-PHASE-K-PUISEUX-WIDTH-AMGM-QUOTIENT-0`: `12 / 12` new machine-checked Lean 4      theorems (`PK_CERT_1..PK_CERT_12`) + fresh re-verification of all `55 / 55` prior      Phase E–J Lean 4 theorems = `67 / 67` total (`0` `sorry`, `0` `native_decide`).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `run_foundations_x_to_aa_and_receipt_preservation_audit() -> dict[str, Any]` — Audit all `67 / 67` historical December JSON receipts against `BASELINE_MAIN_SHA`
+- `run_all_67_lean_theorems() -> dict[str, Any]`
 - `main() -> None`
 
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py

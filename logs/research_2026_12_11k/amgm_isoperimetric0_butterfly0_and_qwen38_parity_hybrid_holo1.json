@@ -1,0 +1,1089 @@
+{
+  "experiment": "AMGM_ISOPERIMETRIC_0_BUTTERFLY_0_AND_QWEN38_PARITY_HYBRID_HOLO_1",
+  "baseline_main_sha": "711078538bfdd3a3414288c2174aa241bf43c346",
+  "execution_branch": "research/2026-12-11-phase-k-puiseux-operator-algebra-amgm-search",
+  "execution_parent_head_sha": "711078538bfdd3a3414288c2174aa241bf43c346",
+  "provenance_note": "execution_parent_head_sha records the pre-commit parent HEAD at experiment execution time; script_sha256 and module_sha256s bind the exact executed source files committed in the booking commit.",
+  "script_relpath": "scripts/study_amgm_isoperimetric_butterfly_and_qwen38_parity.py",
+  "script_sha256": "5eddce9e6db2c5fb6f47228c657d22cad06db8dd04a53a958b1bbe7e6ed1cd41",
+  "module_sha256s": {
+    "llmopt/weightspace/amgm_butterfly_and_qwen38_parity.py": "1217f7343bda62b8a035841feefea4e309bf33b3eca138dfb0c5e0f6d687f894"
+  },
+  "scipy_imported": false,
+  "wall_time_s": 303.3039,
+  "amgm_isoperimetric_and_coordinates_0": {
+    "weighted_amgm_precision_profiles": [
+      {
+        "profile_id": "P1_Exact_Isotropic",
+        "total_weights": 8192,
+        "charged_metadata_bytes": 48,
+        "exact_AM_over_GM_ratio": 1.0,
+        "continuous_residual_distortion_max_rel_spread": 0.0,
+        "realized_net_empirical_MSE_gain_incl_metadata": 0.8704,
+        "realized_net_empirical_L2_gain_incl_metadata": 0.93295,
+        "allocated_bits_min_max": [
+          3,
+          4
+        ],
+        "router_diagnostics": {
+          "weighted_AM_over_GM_mse_ceiling": 1.0,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.0,
+          "weighted_gini": 0.0,
+          "normalized_mass_entropy": 1.0,
+          "max_over_min_per_weight_sens": 1.0,
+          "metadata_bits_per_weight": 0.046875,
+          "predicted_net_L2_gain_after_meta_and_rounding": 0.928503,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_UNIFORM_ABSTAIN"
+        },
+        "router_matched_empirical_worthwhile": true
+      },
+      {
+        "profile_id": "P2_Mild_1p68x_Band_GDN_Bulk",
+        "total_weights": 8192,
+        "charged_metadata_bytes": 48,
+        "exact_AM_over_GM_ratio": 1.01167617,
+        "continuous_residual_distortion_max_rel_spread": 1.0809611342556083e-15,
+        "realized_net_empirical_MSE_gain_incl_metadata": 0.8611,
+        "realized_net_empirical_L2_gain_incl_metadata": 0.92795,
+        "allocated_bits_min_max": [
+          3,
+          4
+        ],
+        "router_diagnostics": {
+          "weighted_AM_over_GM_mse_ceiling": 1.011676,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.005821,
+          "weighted_gini": 0.087014,
+          "normalized_mass_entropy": 0.996697,
+          "max_over_min_per_weight_sens": 1.6779,
+          "metadata_bits_per_weight": 0.046875,
+          "predicted_net_L2_gain_after_meta_and_rounding": 0.933908,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_UNIFORM_ABSTAIN"
+        },
+        "router_matched_empirical_worthwhile": true
+      },
+      {
+        "profile_id": "P3_Bimodal_99p5pct_Flat_0p5pct_Spike_L22_Like",
+        "total_weights": 8094,
+        "charged_metadata_bytes": 48,
+        "exact_AM_over_GM_ratio": 1.00446589,
+        "continuous_residual_distortion_max_rel_spread": 3.5351672818257957e-16,
+        "realized_net_empirical_MSE_gain_incl_metadata": 0.80363,
+        "realized_net_empirical_L2_gain_incl_metadata": 0.89645,
+        "allocated_bits_min_max": [
+          3,
+          8
+        ],
+        "router_diagnostics": {
+          "weighted_AM_over_GM_mse_ceiling": 1.004466,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.00223,
+          "weighted_gini": 0.009324,
+          "normalized_mass_entropy": 0.998107,
+          "max_over_min_per_weight_sens": 3.25,
+          "metadata_bits_per_weight": 0.047443,
+          "predicted_net_L2_gain_after_meta_and_rounding": 0.930208,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_UNIFORM_ABSTAIN"
+        },
+        "router_matched_empirical_worthwhile": true
+      },
+      {
+        "profile_id": "P4_Moderate_LogNormal_6x",
+        "total_weights": 8192,
+        "charged_metadata_bytes": 48,
+        "exact_AM_over_GM_ratio": 1.15002557,
+        "continuous_residual_distortion_max_rel_spread": 1.2212453270876722e-15,
+        "realized_net_empirical_MSE_gain_incl_metadata": 0.88874,
+        "realized_net_empirical_L2_gain_incl_metadata": 0.94273,
+        "allocated_bits_min_max": [
+          3,
+          5
+        ],
+        "router_diagnostics": {
+          "weighted_AM_over_GM_mse_ceiling": 1.150026,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.072392,
+          "weighted_gini": 0.292905,
+          "normalized_mass_entropy": 0.961817,
+          "max_over_min_per_weight_sens": 6.0496,
+          "metadata_bits_per_weight": 0.046875,
+          "predicted_net_L2_gain_after_meta_and_rounding": 0.995719,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_UNIFORM_ABSTAIN"
+        },
+        "router_matched_empirical_worthwhile": true
+      },
+      {
+        "profile_id": "P5_Attention_SwiGLU_35x_Skew",
+        "total_weights": 8192,
+        "charged_metadata_bytes": 48,
+        "exact_AM_over_GM_ratio": 1.66041078,
+        "continuous_residual_distortion_max_rel_spread": 1.1383284543025383e-15,
+        "realized_net_empirical_MSE_gain_incl_metadata": 1.34132,
+        "realized_net_empirical_L2_gain_incl_metadata": 1.15816,
+        "allocated_bits_min_max": [
+          3,
+          5
+        ],
+        "router_diagnostics": {
+          "weighted_AM_over_GM_mse_ceiling": 1.660411,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.288569,
+          "weighted_gini": 0.506209,
+          "normalized_mass_entropy": 0.878686,
+          "max_over_min_per_weight_sens": 34.8133,
+          "metadata_bits_per_weight": 0.046875,
+          "predicted_net_L2_gain_after_meta_and_rounding": 1.19644,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_VARIABLE_BIT_WATERFILL"
+        },
+        "router_matched_empirical_worthwhile": true
+      },
+      {
+        "profile_id": "P6_PowerLaw_Zipf_250x",
+        "total_weights": 8192,
+        "charged_metadata_bytes": 48,
+        "exact_AM_over_GM_ratio": 5.03991057,
+        "continuous_residual_distortion_max_rel_spread": 1.6902990214381069e-15,
+        "realized_net_empirical_MSE_gain_incl_metadata": 4.85825,
+        "realized_net_empirical_L2_gain_incl_metadata": 2.20414,
+        "allocated_bits_min_max": [
+          3,
+          7
+        ],
+        "router_diagnostics": {
+          "weighted_AM_over_GM_mse_ceiling": 5.039911,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 2.244975,
+          "weighted_gini": 0.826443,
+          "normalized_mass_entropy": 0.515864,
+          "max_over_min_per_weight_sens": 430.539,
+          "metadata_bits_per_weight": 0.046875,
+          "predicted_net_L2_gain_after_meta_and_rounding": 2.084465,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_VARIABLE_BIT_WATERFILL"
+        },
+        "router_matched_empirical_worthwhile": true
+      },
+      {
+        "profile_id": "P7_Extreme_Outlier_1000x_Clamped",
+        "total_weights": 8192,
+        "charged_metadata_bytes": 48,
+        "exact_AM_over_GM_ratio": 36.50757068,
+        "continuous_residual_distortion_max_rel_spread": 1.2074564381949714e-15,
+        "realized_net_empirical_MSE_gain_incl_metadata": 30.2777,
+        "realized_net_empirical_L2_gain_incl_metadata": 5.50252,
+        "allocated_bits_min_max": [
+          3,
+          8
+        ],
+        "router_diagnostics": {
+          "weighted_AM_over_GM_mse_ceiling": 36.507571,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 6.04215,
+          "weighted_gini": 0.895049,
+          "normalized_mass_entropy": 0.392458,
+          "max_over_min_per_weight_sens": 1000.0,
+          "metadata_bits_per_weight": 0.046875,
+          "predicted_net_L2_gain_after_meta_and_rounding": 5.610152,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_VARIABLE_BIT_WATERFILL"
+        },
+        "router_matched_empirical_worthwhile": true
+      },
+      {
+        "profile_id": "P8_SmallTensor_MetadataOverhead_Trap",
+        "total_weights": 256,
+        "charged_metadata_bytes": 64,
+        "exact_AM_over_GM_ratio": 1.22891529,
+        "continuous_residual_distortion_max_rel_spread": 1.1102230246251567e-15,
+        "realized_net_empirical_MSE_gain_incl_metadata": 0.04283,
+        "realized_net_empirical_L2_gain_incl_metadata": 0.20695,
+        "allocated_bits_min_max": [
+          2,
+          2
+        ],
+        "router_diagnostics": {
+          "weighted_AM_over_GM_mse_ceiling": 1.228915,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.108565,
+          "weighted_gini": 0.349131,
+          "normalized_mass_entropy": 0.945091,
+          "max_over_min_per_weight_sens": 9.025,
+          "metadata_bits_per_weight": 2.0,
+          "predicted_net_L2_gain_after_meta_and_rounding": 0.265824,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_UNIFORM_ABSTAIN"
+        },
+        "router_matched_empirical_worthwhile": true
+      }
+    ],
+    "heterogeneity_router_accuracy_8_of_8": "8/8",
+    "constraint_eliminating_coordinates": {
+      "hyperbolic_0step_perimeter": 12.0,
+      "hyperbolic_area_defect": 0.0,
+      "projected_gd_steps_to_1e10": 599,
+      "quadratic_penalty_mu50_residual_area_defect": 0.005569,
+      "nonconvex_symmetry_breaking_counterexample": {
+        "objective": "2*(x + y) - 1.5*(x - y)^2 on x*y = 9, x,y in [1, 9]",
+        "symmetric_stationary_point_3_3_value": 12.0,
+        "symmetric_second_deriv_d2F_dt2_at_0": -96.0,
+        "asymmetric_corner_9_1_global_min_value": -76.0,
+        "symmetry_gives_global_optimum": false
+      }
+    },
+    "schur_horn_spectral_isotropy_64x64": {
+      "spectral_eigenbasis_AM_over_GM_ceiling": 4.105125,
+      "random_rotated_original_diag_AM_over_GM": 1.040782,
+      "walsh_hadamard_rademacher_diag_AM_over_GM": 1.017495,
+      "schur_horn_majorization_verified": true,
+      "rank24_psd_pseudo_det_spectral_AM_over_GM": 1.899007
+    }
+  },
+  "structured_basis_and_butterfly_economy_0": {
+    "role_A_direct_operator_approximation_64x64": [
+      {
+        "target": "T1_TwoStage_HadamardDiag",
+        "Signed_Perm_72B_err": 0.41172,
+        "HadamardDiag_1Stage_128B_err": 0.992236,
+        "HadamardDiag_2Stage_256B_err": 0.01015,
+        "HadamardDiag_4Stage_512B_err": 0.963174,
+        "Circulant_FFT_256B_err": 0.998813,
+        "Kronecker_8x8_256B_err": 0.802044,
+        "Radix2_Butterfly_384B_err": 0.609112,
+        "LowRank4_Sparse64_1280B_err": 0.395414,
+        "Dense_FP16_8192B_err": 0.000393
+      },
+      {
+        "target": "T2_Circulant_Operator",
+        "Signed_Perm_72B_err": 0.966996,
+        "HadamardDiag_1Stage_128B_err": 0.990377,
+        "HadamardDiag_2Stage_256B_err": 0.907476,
+        "HadamardDiag_4Stage_512B_err": 0.92806,
+        "Circulant_FFT_256B_err": 1.483705,
+        "Kronecker_8x8_256B_err": 0.822982,
+        "Radix2_Butterfly_384B_err": 0.964618,
+        "LowRank4_Sparse64_1280B_err": 0.831383,
+        "Dense_FP16_8192B_err": 0.000193
+      },
+      {
+        "target": "T3_Kronecker_8x8",
+        "Signed_Perm_72B_err": 0.975394,
+        "HadamardDiag_1Stage_128B_err": 0.98898,
+        "HadamardDiag_2Stage_256B_err": 0.932971,
+        "HadamardDiag_4Stage_512B_err": 0.796519,
+        "Circulant_FFT_256B_err": 1.000647,
+        "Kronecker_8x8_256B_err": 0.000325,
+        "Radix2_Butterfly_384B_err": 0.95697,
+        "LowRank4_Sparse64_1280B_err": 0.680434,
+        "Dense_FP16_8192B_err": 0.000197
+      },
+      {
+        "target": "T4_HaarRandom_Orthogonal_NegCtrl",
+        "Signed_Perm_72B_err": 1.175594,
+        "HadamardDiag_1Stage_128B_err": 0.993537,
+        "HadamardDiag_2Stage_256B_err": 0.978496,
+        "HadamardDiag_4Stage_512B_err": 0.986028,
+        "Circulant_FFT_256B_err": 1.006472,
+        "Kronecker_8x8_256B_err": 0.968822,
+        "Radix2_Butterfly_384B_err": 1.121269,
+        "LowRank4_Sparse64_1280B_err": 0.909171,
+        "Dense_FP16_8192B_err": 0.000207
+      }
+    ],
+    "role_B_quarot_outlier_equalization_128x128": {
+      "unrotated_weight_crest_factor": 40.1413,
+      "quarot_2sided_hadamard_weight_crest_factor": 3.7455,
+      "Unrotated_Uniform4Bit_8448B": {
+        "total_bytes": 8448,
+        "w4_fp_act_rel_l2_err": 0.064293,
+        "w4a4_rel_l2_err": 0.099205
+      },
+      "QuaRot_Right_HD_4ByteSeed_8452B": {
+        "total_bytes": 8452,
+        "extra_runtime_flops_per_token": 1792,
+        "w4_fp_act_rel_l2_err": 0.023682,
+        "w4a4_rel_l2_err": 0.033117,
+        "w4a4_gain_vs_unrotated_x": 2.9956
+      },
+      "QuaRot_TwoSided_HD_W_DH_8ByteSeed_8456B": {
+        "total_bytes": 8456,
+        "extra_runtime_flops_per_token": 1792,
+        "w4_fp_act_rel_l2_err": 0.024066,
+        "w4_gain_vs_unrotated_x": 2.6715,
+        "w4a4_rel_l2_err": 0.033226,
+        "w4a4_gain_vs_unrotated_x": 2.9858
+      },
+      "Dense_FP16_Basis_Q_ChargedAccounting": {
+        "basis_Q_bytes_alone": 32768,
+        "exceeds_entire_8448B_layer_budget_by_x": 3.8788,
+        "uncharged_counterfactual_w4_rel_l2_err": 0.067003,
+        "charged_total_bytes_if_4bit_weights": 41216
+      },
+      "closed_bf16_complex_codec_status": "REMAINS_CLOSED_NOT_REOPENED"
+    }
+  },
+  "qwen38_parity_fair_alloc_hybrid_jacobian_and_holomorphic_1": {
+    "readonly_provenance": {
+      "vendor_shard_basename": "model-00007-of-00018.safetensors",
+      "vendor_shard_sha256": "80b0c49033e9a0d5762562aa12f4acdb7f54da586f3d0110f28c48d91cf07892",
+      "production_weights_modified": false,
+      "scale_overhead_accounting": "2 B float16 per 128 weights = 0.125 bits/weight (4.0 payload + 0.125 scale = 4.125 bpw)"
+    },
+    "full_layer_454token_vendor_parity": {
+      "total_contexts_verified": 7,
+      "total_real_tokens_verified": 454,
+      "l22_max_rel_l2_vs_mlx_vendor_oracle": 5.858518839866917e-07,
+      "l23_max_rel_l2_vs_mlx_vendor_oracle": 5.889674509339514e-07,
+      "parity_under_1e5_all_454_tokens": true,
+      "per_context_rows": [
+        {
+          "context": "corpus",
+          "tokens": 356,
+          "l22_full_vs_mlx_vendor_oracle_rel_l2": 3.1194528018129016e-07,
+          "l22_full_vs_mlx_vendor_oracle_max_abs": 7.62939453125e-06,
+          "l23_full_vs_mlx_vendor_oracle_rel_l2": 4.363323022227949e-07,
+          "l23_full_vs_mlx_vendor_oracle_max_abs": 1.1444091796875e-05
+        },
+        {
+          "context": "prefix0",
+          "tokens": 14,
+          "l22_full_vs_mlx_vendor_oracle_rel_l2": 5.294426628834483e-07,
+          "l22_full_vs_mlx_vendor_oracle_max_abs": 1.9073486328125e-05,
+          "l23_full_vs_mlx_vendor_oracle_rel_l2": 5.439088274237584e-07,
+          "l23_full_vs_mlx_vendor_oracle_max_abs": 2.6702880859375e-05
+        },
+        {
+          "context": "prefix1",
+          "tokens": 9,
+          "l22_full_vs_mlx_vendor_oracle_rel_l2": 4.2359462437976276e-07,
+          "l22_full_vs_mlx_vendor_oracle_max_abs": 7.62939453125e-06,
+          "l23_full_vs_mlx_vendor_oracle_rel_l2": 4.747666340830092e-07,
+          "l23_full_vs_mlx_vendor_oracle_max_abs": 1.9073486328125e-05
+        },
+        {
+          "context": "prefix2",
+          "tokens": 29,
+          "l22_full_vs_mlx_vendor_oracle_rel_l2": 5.858518839866917e-07,
+          "l22_full_vs_mlx_vendor_oracle_max_abs": 3.4332275390625e-05,
+          "l23_full_vs_mlx_vendor_oracle_rel_l2": 5.889674509339514e-07,
+          "l23_full_vs_mlx_vendor_oracle_max_abs": 1.52587890625e-05
+        },
+        {
+          "context": "prefix3",
+          "tokens": 13,
+          "l22_full_vs_mlx_vendor_oracle_rel_l2": 4.3575013006281926e-07,
+          "l22_full_vs_mlx_vendor_oracle_max_abs": 7.62939453125e-06,
+          "l23_full_vs_mlx_vendor_oracle_rel_l2": 5.241644117896474e-07,
+          "l23_full_vs_mlx_vendor_oracle_max_abs": 1.52587890625e-05
+        },
+        {
+          "context": "prefix4",
+          "tokens": 17,
+          "l22_full_vs_mlx_vendor_oracle_rel_l2": 4.5280604730168206e-07,
+          "l22_full_vs_mlx_vendor_oracle_max_abs": 3.814697265625e-05,
+          "l23_full_vs_mlx_vendor_oracle_rel_l2": 4.63379528089497e-07,
+          "l23_full_vs_mlx_vendor_oracle_max_abs": 2.288818359375e-05
+        },
+        {
+          "context": "prefix5",
+          "tokens": 16,
+          "l22_full_vs_mlx_vendor_oracle_rel_l2": 4.3124457639932677e-07,
+          "l22_full_vs_mlx_vendor_oracle_max_abs": 2.288818359375e-05,
+          "l23_full_vs_mlx_vendor_oracle_rel_l2": 4.163728106040924e-07,
+          "l23_full_vs_mlx_vendor_oracle_max_abs": 7.62939453125e-06
+        }
+      ]
+    },
+    "cold_wqpk_bitpacked_slice_verification": {
+      "v_proj_6bit_5p24M_weights_packed_bytes": 4014098,
+      "v_proj_6bit_analytical_payload_plus_scale_bytes": 4014080,
+      "v_proj_cold_unpack_vs_fp32_sim_max_abs_diff": 0.0,
+      "q_gate_3bit_5p24M_weights_packed_bytes": 2048018,
+      "q_gate_3bit_analytical_payload_plus_scale_bytes": 2048000,
+      "q_gate_cold_unpack_vs_fp32_sim_max_abs_diff": 0.0,
+      "exact_packed_execution_parity": true
+    },
+    "fair_component_and_semantic512_allocations": [
+      {
+        "boundary_id": "B1_L22_GDN_Only_5Proj",
+        "total_quantized_weights": 115834880,
+        "semantic_512row_groups": 44,
+        "router_precheck": {
+          "weighted_AM_over_GM_mse_ceiling": 1.215956,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.102704,
+          "weighted_gini": 0.319839,
+          "normalized_mass_entropy": 0.9462,
+          "max_over_min_per_weight_sens": 21.6588,
+          "metadata_bits_per_weight": 4e-06,
+          "predicted_net_L2_gain_after_meta_and_rounding": 1.057673,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_UNIFORM_ABSTAIN"
+        },
+        "semantic_role_profiles": {
+          "gdn_k": {
+            "weights": 10485760,
+            "mean_vjp_sens_per_1m": 5.4975,
+            "mean_adjoint_bits": 3.25
+          },
+          "gdn_q": {
+            "weights": 10485760,
+            "mean_vjp_sens_per_1m": 8.4166,
+            "mean_adjoint_bits": 3.75
+          },
+          "gdn_v": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 22.5708,
+            "mean_adjoint_bits": 4.1667
+          },
+          "in_proj_a": {
+            "weights": 245760,
+            "mean_vjp_sens_per_1m": 34.4602,
+            "mean_adjoint_bits": 8.0
+          },
+          "in_proj_b": {
+            "weights": 245760,
+            "mean_vjp_sens_per_1m": 65.1725,
+            "mean_adjoint_bits": 8.0
+          },
+          "in_proj_z": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 20.4462,
+            "mean_adjoint_bits": 4.0
+          },
+          "out_proj": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 25.9298,
+            "mean_adjoint_bits": 4.1
+          }
+        },
+        "arms": {
+          "1_Uniform_4Bit_Block128": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 59727376,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.164772,
+            "heldout_corpus_356tok_rel_l2_err": 0.177121
+          },
+          "2_Activation_Aware_TrueColEnergy": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 59645500,
+            "effective_total_bits_per_weight": 4.11935,
+            "bits_min_max": [
+              2,
+              8
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.526412,
+            "heldout_corpus_356tok_rel_l2_err": 0.539701
+          },
+          "3_Adjoint_VJP_Semantic512_WaterFill": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 59711036,
+            "effective_total_bits_per_weight": 4.12387,
+            "bits_min_max": [
+              3,
+              8
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.177048,
+            "heldout_corpus_356tok_rel_l2_err": 0.183301
+          },
+          "4_QuaRot_Block128_HadamardSign_Uniform4Bit": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 59727380,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.15842,
+            "heldout_corpus_356tok_rel_l2_err": 0.16989
+          },
+          "5_AMGM_Heterogeneity_Routed": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 59727376,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.164772,
+            "heldout_corpus_356tok_rel_l2_err": 0.177121
+          }
+        },
+        "adjoint_vs_uniform_gain_46tok_x": 0.9307,
+        "adjoint_vs_uniform_gain_corpus356_x": 0.9663
+      },
+      {
+        "boundary_id": "B2_L22_SwiGLU_Only_3Proj",
+        "total_quantized_weights": 267386880,
+        "semantic_512row_groups": 78,
+        "router_precheck": {
+          "weighted_AM_over_GM_mse_ceiling": 1.056845,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.02803,
+          "weighted_gini": 0.181824,
+          "normalized_mass_entropy": 0.910652,
+          "max_over_min_per_weight_sens": 2.6539,
+          "metadata_bits_per_weight": 3e-06,
+          "predicted_net_L2_gain_after_meta_and_rounding": 0.986049,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_UNIFORM_ABSTAIN"
+        },
+        "semantic_role_profiles": {
+          "down_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 19.2007,
+            "mean_adjoint_bits": 4.0
+          },
+          "gate_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 9.578,
+            "mean_adjoint_bits": 4.0
+          },
+          "up_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 10.3343,
+            "mean_adjoint_bits": 4.0
+          }
+        },
+        "arms": {
+          "1_Uniform_4Bit_Block128": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 137871376,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.161056,
+            "heldout_corpus_356tok_rel_l2_err": 0.149675
+          },
+          "2_Activation_Aware_TrueColEnergy": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 137674846,
+            "effective_total_bits_per_weight": 4.11912,
+            "bits_min_max": [
+              2,
+              5
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.522112,
+            "heldout_corpus_356tok_rel_l2_err": 0.522716
+          },
+          "3_Adjoint_VJP_Semantic512_WaterFill": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 137871454,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.161056,
+            "heldout_corpus_356tok_rel_l2_err": 0.149675
+          },
+          "4_QuaRot_Block128_HadamardSign_Uniform4Bit": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 137871380,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.153389,
+            "heldout_corpus_356tok_rel_l2_err": 0.143051
+          },
+          "5_AMGM_Heterogeneity_Routed": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 137871376,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.161056,
+            "heldout_corpus_356tok_rel_l2_err": 0.149675
+          }
+        },
+        "adjoint_vs_uniform_gain_46tok_x": 1.0,
+        "adjoint_vs_uniform_gain_corpus356_x": 1.0
+      },
+      {
+        "boundary_id": "B3_L22_Complete_Layer_8Proj",
+        "total_quantized_weights": 383221760,
+        "semantic_512row_groups": 122,
+        "router_precheck": {
+          "weighted_AM_over_GM_mse_ceiling": 1.122774,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.059611,
+          "weighted_gini": 0.260529,
+          "normalized_mass_entropy": 0.93418,
+          "max_over_min_per_weight_sens": 24.5823,
+          "metadata_bits_per_weight": 3e-06,
+          "predicted_net_L2_gain_after_meta_and_rounding": 1.016341,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_UNIFORM_ABSTAIN"
+        },
+        "semantic_role_profiles": {
+          "down_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 19.2027,
+            "mean_adjoint_bits": 4.0
+          },
+          "gate_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 9.7051,
+            "mean_adjoint_bits": 4.0
+          },
+          "gdn_k": {
+            "weights": 10485760,
+            "mean_vjp_sens_per_1m": 4.7553,
+            "mean_adjoint_bits": 3.25
+          },
+          "gdn_q": {
+            "weights": 10485760,
+            "mean_vjp_sens_per_1m": 6.4748,
+            "mean_adjoint_bits": 3.25
+          },
+          "gdn_v": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 20.6945,
+            "mean_adjoint_bits": 4.1667
+          },
+          "in_proj_a": {
+            "weights": 245760,
+            "mean_vjp_sens_per_1m": 37.3865,
+            "mean_adjoint_bits": 8.0
+          },
+          "in_proj_b": {
+            "weights": 245760,
+            "mean_vjp_sens_per_1m": 61.2197,
+            "mean_adjoint_bits": 8.0
+          },
+          "in_proj_z": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 20.6198,
+            "mean_adjoint_bits": 4.1667
+          },
+          "out_proj": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 24.7594,
+            "mean_adjoint_bits": 4.1
+          },
+          "up_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 10.2547,
+            "mean_adjoint_bits": 4.0
+          }
+        },
+        "arms": {
+          "1_Uniform_4Bit_Block128": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 197598736,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.033091,
+            "heldout_corpus_356tok_rel_l2_err": 0.040104
+          },
+          "2_Activation_Aware_TrueColEnergy": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 197516938,
+            "effective_total_bits_per_weight": 4.12329,
+            "bits_min_max": [
+              2,
+              8
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.091491,
+            "heldout_corpus_356tok_rel_l2_err": 0.126237
+          },
+          "3_Adjoint_VJP_Semantic512_WaterFill": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 197582474,
+            "effective_total_bits_per_weight": 4.12466,
+            "bits_min_max": [
+              3,
+              8
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.033511,
+            "heldout_corpus_356tok_rel_l2_err": 0.039964
+          },
+          "4_QuaRot_Block128_HadamardSign_Uniform4Bit": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 197598740,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.03149,
+            "heldout_corpus_356tok_rel_l2_err": 0.03774
+          },
+          "5_AMGM_Heterogeneity_Routed": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 197598736,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.033091,
+            "heldout_corpus_356tok_rel_l2_err": 0.040104
+          }
+        },
+        "adjoint_vs_uniform_gain_46tok_x": 0.9875,
+        "adjoint_vs_uniform_gain_corpus356_x": 1.0035
+      },
+      {
+        "boundary_id": "B4_L23_Attention_Only_4Proj_UninterleavedQGate",
+        "total_quantized_weights": 104857600,
+        "semantic_512row_groups": 38,
+        "router_precheck": {
+          "weighted_AM_over_GM_mse_ceiling": 2.453792,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.566458,
+          "weighted_gini": 0.664982,
+          "normalized_mass_entropy": 0.7051,
+          "max_over_min_per_weight_sens": 185.7395,
+          "metadata_bits_per_weight": 4e-06,
+          "predicted_net_L2_gain_after_meta_and_rounding": 1.50249,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_VARIABLE_BIT_WATERFILL"
+        },
+        "semantic_role_profiles": {
+          "k_proj": {
+            "weights": 5242880,
+            "mean_vjp_sens_per_1m": 17.1673,
+            "mean_adjoint_bits": 4.5
+          },
+          "o_proj": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 18.6292,
+            "mean_adjoint_bits": 4.5
+          },
+          "q_gate": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 8.449,
+            "mean_adjoint_bits": 3.8333
+          },
+          "q_raw": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 4.1027,
+            "mean_adjoint_bits": 3.25
+          },
+          "v_proj": {
+            "weights": 5242880,
+            "mean_vjp_sens_per_1m": 238.6222,
+            "mean_adjoint_bits": 6.0
+          }
+        },
+        "arms": {
+          "1_Uniform_4Bit_Block128": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 54067216,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.234171,
+            "heldout_corpus_356tok_rel_l2_err": 0.253885
+          },
+          "2_Activation_Aware_TrueColEnergy": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 54067254,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              2,
+              5
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.509659,
+            "heldout_corpus_356tok_rel_l2_err": 0.559412
+          },
+          "3_Adjoint_VJP_Semantic512_WaterFill": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 54067254,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              3,
+              6
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.13227,
+            "heldout_corpus_356tok_rel_l2_err": 0.168922
+          },
+          "4_QuaRot_Block128_HadamardSign_Uniform4Bit": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 54067220,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.176334,
+            "heldout_corpus_356tok_rel_l2_err": 0.198336
+          },
+          "5_AMGM_Heterogeneity_Routed": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 54067254,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              3,
+              6
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.13227,
+            "heldout_corpus_356tok_rel_l2_err": 0.168922
+          }
+        },
+        "adjoint_vs_uniform_gain_46tok_x": 1.7704,
+        "adjoint_vs_uniform_gain_corpus356_x": 1.503
+      },
+      {
+        "boundary_id": "B5_L23_SwiGLU_Only_3Proj",
+        "total_quantized_weights": 267386880,
+        "semantic_512row_groups": 78,
+        "router_precheck": {
+          "weighted_AM_over_GM_mse_ceiling": 1.02153,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.010708,
+          "weighted_gini": 0.114442,
+          "normalized_mass_entropy": 0.936184,
+          "max_over_min_per_weight_sens": 1.8356,
+          "metadata_bits_per_weight": 3e-06,
+          "predicted_net_L2_gain_after_meta_and_rounding": 0.969435,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_UNIFORM_ABSTAIN"
+        },
+        "semantic_role_profiles": {
+          "down_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 17.3657,
+            "mean_adjoint_bits": 4.0
+          },
+          "gate_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 11.1075,
+            "mean_adjoint_bits": 4.0
+          },
+          "up_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 12.0338,
+            "mean_adjoint_bits": 4.0
+          }
+        },
+        "arms": {
+          "1_Uniform_4Bit_Block128": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 137871376,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.162958,
+            "heldout_corpus_356tok_rel_l2_err": 0.151133
+          },
+          "2_Activation_Aware_TrueColEnergy": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 137871454,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              2,
+              5
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.524078,
+            "heldout_corpus_356tok_rel_l2_err": 0.51568
+          },
+          "3_Adjoint_VJP_Semantic512_WaterFill": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 137871454,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.162958,
+            "heldout_corpus_356tok_rel_l2_err": 0.151133
+          },
+          "4_QuaRot_Block128_HadamardSign_Uniform4Bit": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 137871380,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.161145,
+            "heldout_corpus_356tok_rel_l2_err": 0.149168
+          },
+          "5_AMGM_Heterogeneity_Routed": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 137871376,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.162958,
+            "heldout_corpus_356tok_rel_l2_err": 0.151133
+          }
+        },
+        "adjoint_vs_uniform_gain_46tok_x": 1.0,
+        "adjoint_vs_uniform_gain_corpus356_x": 1.0
+      },
+      {
+        "boundary_id": "B6_L23_Complete_Layer_7Proj_UninterleavedQGate",
+        "total_quantized_weights": 372244480,
+        "semantic_512row_groups": 116,
+        "router_precheck": {
+          "weighted_AM_over_GM_mse_ceiling": 1.333204,
+          "ideal_L2_gain_ceiling_sqrt_AM_GM": 1.154644,
+          "weighted_gini": 0.354124,
+          "normalized_mass_entropy": 0.878278,
+          "max_over_min_per_weight_sens": 180.2431,
+          "metadata_bits_per_weight": 3e-06,
+          "predicted_net_L2_gain_after_meta_and_rounding": 1.107494,
+          "target_mean_bits": 4.0,
+          "router_decision": "ROUTE_VARIABLE_BIT_WATERFILL"
+        },
+        "semantic_role_profiles": {
+          "down_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 17.3623,
+            "mean_adjoint_bits": 4.0
+          },
+          "gate_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 10.9537,
+            "mean_adjoint_bits": 4.0
+          },
+          "k_proj": {
+            "weights": 5242880,
+            "mean_vjp_sens_per_1m": 23.7185,
+            "mean_adjoint_bits": 4.5
+          },
+          "o_proj": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 17.9867,
+            "mean_adjoint_bits": 4.4
+          },
+          "q_gate": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 8.5159,
+            "mean_adjoint_bits": 3.8333
+          },
+          "q_raw": {
+            "weights": 31457280,
+            "mean_vjp_sens_per_1m": 5.4765,
+            "mean_adjoint_bits": 3.3333
+          },
+          "up_proj": {
+            "weights": 89128960,
+            "mean_vjp_sens_per_1m": 11.948,
+            "mean_adjoint_bits": 4.0
+          },
+          "v_proj": {
+            "weights": 5242880,
+            "mean_vjp_sens_per_1m": 227.8109,
+            "mean_adjoint_bits": 6.0
+          }
+        },
+        "arms": {
+          "1_Uniform_4Bit_Block128": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 191938576,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.037692,
+            "heldout_corpus_356tok_rel_l2_err": 0.048977
+          },
+          "2_Activation_Aware_TrueColEnergy": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 191676548,
+            "effective_total_bits_per_weight": 4.11937,
+            "bits_min_max": [
+              2,
+              6
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.100236,
+            "heldout_corpus_356tok_rel_l2_err": 0.136694
+          },
+          "3_Adjoint_VJP_Semantic512_WaterFill": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 191873156,
+            "effective_total_bits_per_weight": 4.12359,
+            "bits_min_max": [
+              3,
+              6
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.03059,
+            "heldout_corpus_356tok_rel_l2_err": 0.041529
+          },
+          "4_QuaRot_Block128_HadamardSign_Uniform4Bit": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 191938580,
+            "effective_total_bits_per_weight": 4.125,
+            "bits_min_max": [
+              4,
+              4
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.032826,
+            "heldout_corpus_356tok_rel_l2_err": 0.043072
+          },
+          "5_AMGM_Heterogeneity_Routed": {
+            "total_serialized_bytes_incl_0p125bpw_fp16_scales": 191873156,
+            "effective_total_bits_per_weight": 4.12359,
+            "bits_min_max": [
+              3,
+              6
+            ],
+            "heldout_prefix345_46tok_rel_l2_err": 0.03059,
+            "heldout_corpus_356tok_rel_l2_err": 0.041529
+          }
+        },
+        "adjoint_vs_uniform_gain_46tok_x": 1.2322,
+        "adjoint_vs_uniform_gain_corpus356_x": 1.1793
+      }
+    ],
+    "hybrid_pair_l22_to_l23_jacobian": {
+      "l22_complete_top3_singular_values": [
+        6.777528,
+        3.734964,
+        4.151345
+      ],
+      "l22_complete_random_median_gain": 0.957915,
+      "l22_complete_anisotropy_x": 7.0753,
+      "l23_complete_top3_singular_values": [
+        2.552555,
+        2.257914,
+        2.292468
+      ],
+      "l23_complete_random_median_gain": 0.923843,
+      "l23_complete_anisotropy_x": 2.763,
+      "composed_l22_to_l23_top3_singular_values": [
+        6.597651,
+        4.494021,
+        3.584368
+      ],
+      "composed_l22_to_l23_random_median_gain": 0.881524,
+      "composed_l22_to_l23_anisotropy_x": 7.4844,
+      "l23_gain_on_l22_top3_output_directions": [
+        0.968553,
+        0.950443,
+        0.982024
+      ],
+      "submultiplicative_ratio_sigma1_pair_over_prod": 0.381367
+    },
+    "holomorphic_complex_step_qualification": {
+      "l22_jvp_vs_vjp_adjoint_pairing_abs_diff_fp64": 4.163336342344337e-17,
+      "l23_jvp_vs_vjp_adjoint_pairing_abs_diff_fp64": 0.0,
+      "step_sweep_rows": [
+        {
+          "step_h": 0.0001,
+          "l22_real_central_fd_rel_err": 5.307086247385879e-10,
+          "l22_holomorphic_sum_z2_rel_err": 1.4073629902759082e-12,
+          "l22_naive_nonholomorphic_abs2_rel_err": 0.027868543155684485,
+          "l23_real_central_fd_rel_err": 5.019492718591973e-10,
+          "l23_holomorphic_sum_z2_rel_err": 1.316969147755843e-12,
+          "l23_naive_nonholomorphic_abs2_rel_err": 0.01766377337739767
+        },
+        {
+          "step_h": 1e-08,
+          "l22_real_central_fd_rel_err": 5.258811031490032e-06,
+          "l22_holomorphic_sum_z2_rel_err": 2.0742833617393575e-15,
+          "l22_naive_nonholomorphic_abs2_rel_err": 0.027868543155661046,
+          "l23_real_central_fd_rel_err": 4.874723624669794e-06,
+          "l23_holomorphic_sum_z2_rel_err": 2.0251647819114434e-15,
+          "l23_naive_nonholomorphic_abs2_rel_err": 0.017663773377429935
+        },
+        {
+          "step_h": 1e-12,
+          "l22_real_central_fd_rel_err": 0.05253598746496993,
+          "l22_holomorphic_sum_z2_rel_err": 2.084736777424995e-15,
+          "l22_naive_nonholomorphic_abs2_rel_err": 0.027868543155661046,
+          "l23_real_central_fd_rel_err": 0.04696530844691524,
+          "l23_holomorphic_sum_z2_rel_err": 2.027364098439166e-15,
+          "l23_naive_nonholomorphic_abs2_rel_err": 0.01766377337742992
+        },
+        {
+          "step_h": 1e-15,
+          "l22_real_central_fd_rel_err": 15.304133152225345,
+          "l22_holomorphic_sum_z2_rel_err": 2.0690720210900527e-15,
+          "l22_naive_nonholomorphic_abs2_rel_err": 0.027868543155661053,
+          "l23_real_central_fd_rel_err": 15.049756630223436,
+          "l23_holomorphic_sum_z2_rel_err": 2.0258347438521336e-15,
+          "l23_naive_nonholomorphic_abs2_rel_err": 0.017663773377429942
+        }
+      ]
+    }
+  }
+}

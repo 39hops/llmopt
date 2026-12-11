@@ -1,0 +1,591 @@
+{
+  "experiment": "PHASE_K_RECONCILIATION_0_PUISEUX_MONODROMY_1_LIE_POINCARE_1_AND_LEAN_67",
+  "baseline_main_sha": "711078538bfdd3a3414288c2174aa241bf43c346",
+  "execution_branch": "research/2026-12-11-phase-k-puiseux-operator-algebra-amgm-search",
+  "execution_parent_head_sha": "711078538bfdd3a3414288c2174aa241bf43c346",
+  "provenance_note": "execution_parent_head_sha records the pre-commit parent HEAD at experiment execution time; script_sha256 and module_sha256s bind the exact executed source files committed in the booking commit.",
+  "script_relpath": "scripts/study_phase_k_reconciliation_puiseux_lie_poincare_and_lean.py",
+  "script_sha256": "9018da88c42379b9a45bafbc8ce5aa056ecb2d5713468949b28e9bcc4579933a",
+  "module_sha256s": {
+    "llmopt/weightspace/puiseux_pendulum_and_lean_k.py": "bd1c299bb0e6f0eb4388b9952274d4559bd83bd37acca4262f25f202d6613a76",
+    "llmopt/weightspace/lean_generators_width_jepa_lifts.py": "b4082575dc774bb5c54d53203ce26ccc461273e0d20912ee690adfe9cde80a08",
+    "llmopt/weightspace/lean_adaptive_adjoint_spectral.py": "b1cd40424b400d9c1720cca58237ba0c7c76350195dd1d11f187da700cc340b1",
+    "llmopt/weightspace/lean_double_pendulum_symmetry.py": "b1dc20a14745bf20d36e96c790a528fc28d9d3d7ce130d7a5d0bc4169724c2ed",
+    "llmopt/weightspace/lean_transcendental_symplectic.py": "bc9607f45092ec7c2374c4016d1c4c3257e2e4d0acab974d2b3e6cc79dcbf17f",
+    "llmopt/weightspace/lean_hamiltonian_cert.py": "7e5f6de03bc16e47850e437b8e3bcabc9a63b51b7019c0fccefa6305d9aed0f6",
+    "llmopt/weightspace/lean_taylor_cert.py": "0fa6cea9651d1d5fe2bace156a59cfc74a3aaf7e72c20d29f4e9b0d5953c2e55"
+  },
+  "scipy_imported": false,
+  "wall_time_s": 34.3711,
+  "foundations_x_to_aa_and_receipt_preservation": {
+    "foundations_X_to_AA_present_in_ledger": true,
+    "prior_december_receipts_count": 67,
+    "prior_december_receipts_modified_count": 0,
+    "prior_december_receipts_bit_identical": true,
+    "foundation_X_polynomial_cancellation_residual_dps80": 8.26508318749273e-81,
+    "foundation_Y_phase_cosine_margin_residual_dps80": 1.0912822089672221e-82,
+    "foundation_Z_amgm_distortion_ratio_residual_dps80": 8.433758354584419e-81
+  },
+  "priority_zero_disjoint_wrec_ord2_split": {
+    "fit_target_indices_count": 32,
+    "val_target_indices_count": 14,
+    "fit_val_target_index_overlap": 0,
+    "undamped_2cos_true_vs_fit_max_err": 3.8347103270552907e-13,
+    "undamped_disjoint_val_rollout_rmse": 8.715673759330375e-15,
+    "damped_true_vs_fit_max_err": 4.904965322793942e-13,
+    "damped_disjoint_val_rollout_rmse": 1.1217841220114867e-16,
+    "nonrecurrence_runge_disjoint_val_rollout_rmse": 0.35776258239020386,
+    "runge_cleanly_rejected_by_disjoint_val": true
+  },
+  "pendulum_puiseux_monodromy_1": {
+    "exact_g0_fixture": {
+      "Delta_0": 0.5,
+      "P1_0": 1.0,
+      "P2_0": 0.4,
+      "J": 1.4,
+      "E_exact_25digits": "0.2512235352994462012724292",
+      "two_E_I_star_minus_J2_even_sheet": "0.968476135027848432000698",
+      "real_libration_turning_point_Delta_tp": 1.103522314232,
+      "time_to_real_turning_point_tau_tp": 2.146162338156,
+      "principal_sheet_tau_star_exact": "-0.7287040060850806133069868 + 0.8866312638803519586898976i",
+      "principal_sheet_tau_star_modulus_22digits": "1.147660457877030592659",
+      "reflected_after_tp_tau_modulus": 5.0987100356,
+      "odd_sheet_k1_tau_modulus": 4.1946483167,
+      "finite_cusp_momenta_at_singularity": {
+        "p1_star_exact_formula": "(2 - sqrt(2)) * J",
+        "p2_star_exact_formula": "(sqrt(2) - 1) * J",
+        "p1_star_expected": 0.820101012678,
+        "p2_star_expected": 0.579898987322,
+        "p1_near_w0_covering_ode": 0.855304,
+        "p2_near_w0_covering_ode": 0.544696
+      }
+    },
+    "puiseux_exponent_and_extrapolation_comparison": {
+      "true_puiseux_exponent_Delta": "2/3",
+      "true_puiseux_exponent_D": "2/3",
+      "true_puiseux_exponent_p1_cusp": "1/3",
+      "measured_ray_loglog_slope_Delta": 0.666804,
+      "measured_ray_loglog_slope_D": 0.640809,
+      "measured_ray_loglog_slope_p1_cusp": 0.325324,
+      "phase_j_reported_g0_modulus": 1.14428013,
+      "reproduced_d2_linear_secant_modulus_92_95": 1.13908364,
+      "corrected_d32_linear_secant_modulus_92_95": 1.16020381,
+      "corrected_d32_linear_secant_modulus_fine": 1.1477348508,
+      "exact_quadrature_modulus": 1.1476604579,
+      "phase_j_undershoot_pct": -0.29454,
+      "corrected_d32_fine_abs_err": 7.439292749178428e-05,
+      "unbiased_logderiv_pade_g0": {
+        "nearest_modulus": 1.1440086515394345,
+        "nearest_tau_star_uhp": [
+          -0.7230928178,
+          0.8865058216
+        ],
+        "estimated_puiseux_exponent_alpha_re": 0.5939715,
+        "estimated_puiseux_exponent_alpha_im": -0.05134385,
+        "retained_non_froissart_poles_count": 6,
+        "d_taylor_deg0_to_4": [
+          1.2298488471,
+          0.4971101579,
+          0.0559247595,
+          -0.2229550033,
+          0.1003348939
+        ],
+        "shifted_local_logderiv_pade_5_5": {
+          "center_tau": [
+            -0.45,
+            0.55
+          ],
+          "recovered_tau_star": [
+            -0.7280345063,
+            0.8864097393
+          ],
+          "recovered_modulus": 1.1470642825,
+          "recovered_alpha_re": 0.63296765,
+          "recovered_alpha_im": -0.01828531,
+          "alpha_abs_err_vs_2_div_3": 0.03369901666666664
+        }
+      }
+    },
+    "covering_chart_w_cube_root_regularization": {
+      "min_abs_u_visited": 0.0,
+      "tau_at_u0_vs_exact_tau_star_err": 1.2525539558847533e-12,
+      "covering_u_vs_tau_3half_loop_sheet_err": 5.010502050809477e-12,
+      "regularized_through_branch_point": true
+    },
+    "exceptional_codimension1_holomorphic_cancellation": {
+      "even_sheets_k_even_impossible_from_real_ic": true,
+      "even_sheet_reason": "For real Delta_0, I(Delta_0) = 3 + 2*cos(Delta_0) <= 5 < 3 + 2*sqrt(2) = I(Delta_{*,even}), so 2*E*I(Delta_{*,even}) - J^2 > 0 for all nonzero real states.",
+      "odd_sheet_k1_target": "pi + i*arcosh(sqrt(2)) (cos = -sqrt(2), I = 3 - 2*sqrt(2))",
+      "real_ic_P1_exc": 2.5347984742,
+      "real_ic_P2_exc": -1.1347984742,
+      "E_exc_over_J2": 2.9142135624,
+      "tau_exc_k1_re": 0.6829001388,
+      "tau_exc_k1_im": 0.2942973824,
+      "direct_rk4_Delta_err_at_0p999999_tau_exc": 2.1134712468384265e-06,
+      "one_loop_monodromy_return_err_l2": 5.331941310935509e-11,
+      "holomorphic_single_sheet_verified": true
+    },
+    "z3_monodromy_across_zero_and_nonzero_gravity": [
+      {
+        "regime": "g0_Exact_Integrable_Limit",
+        "g_over_R2": 0.0,
+        "logderiv_pade_modulus": 1.14400865,
+        "logderiv_pade_alpha_re": 0.5939715,
+        "logderiv_pade_alpha_im": -0.05134385,
+        "refined_tau_star_re": -0.7395809194,
+        "refined_tau_star_im": 0.8893542099,
+        "refined_tau_star_modulus": 1.1566896071,
+        "loop1_4d_state_diff_l2": 0.3677155186608512,
+        "loop2_4d_state_diff_l2": 0.3744201412687083,
+        "loop1_vs_loop2_4d_diff_l2": 0.34816922992616506,
+        "loop3_4d_state_return_err_l2": 8.858397687413377e-12,
+        "z3_three_sheet_monodromy_verified": true
+      },
+      {
+        "regime": "g1_R16_HighMomentum",
+        "g_over_R2": 0.00390625,
+        "logderiv_pade_modulus": 1.13934197,
+        "logderiv_pade_alpha_re": 0.59351105,
+        "logderiv_pade_alpha_im": -0.05188379,
+        "refined_tau_star_re": -0.7381289276,
+        "refined_tau_star_im": 0.8845140485,
+        "refined_tau_star_modulus": 1.1520414124,
+        "loop1_4d_state_diff_l2": 0.37087505715621916,
+        "loop2_4d_state_diff_l2": 0.3778222868375124,
+        "loop1_vs_loop2_4d_diff_l2": 0.3512781588232382,
+        "loop3_4d_state_return_err_l2": 8.952144629345771e-12,
+        "z3_three_sheet_monodromy_verified": true
+      },
+      {
+        "regime": "g1_R8_HighMomentum",
+        "g_over_R2": 0.015625,
+        "logderiv_pade_modulus": 1.12577838,
+        "logderiv_pade_alpha_re": 0.59221669,
+        "logderiv_pade_alpha_im": -0.05345763,
+        "refined_tau_star_re": -0.7338031033,
+        "refined_tau_star_im": 0.8704929528,
+        "refined_tau_star_modulus": 1.1385187636,
+        "loop1_4d_state_diff_l2": 0.3801822788690626,
+        "loop2_4d_state_diff_l2": 0.3878453317605971,
+        "loop1_vs_loop2_4d_diff_l2": 0.36041282227439203,
+        "loop3_4d_state_return_err_l2": 9.217169100343655e-12,
+        "z3_three_sheet_monodromy_verified": true
+      },
+      {
+        "regime": "g1_R3_Intermediate",
+        "g_over_R2": 0.1111111111,
+        "logderiv_pade_modulus": 1.03421329,
+        "logderiv_pade_alpha_re": 0.58469557,
+        "logderiv_pade_alpha_im": -0.06518117,
+        "refined_tau_star_re": -0.700656852,
+        "refined_tau_star_im": 0.7776862739,
+        "refined_tau_star_modulus": 1.0467645222,
+        "loop1_4d_state_diff_l2": 0.44851655032438037,
+        "loop2_4d_state_diff_l2": 0.4614773355369476,
+        "loop1_vs_loop2_4d_diff_l2": 0.42667409391341804,
+        "loop3_4d_state_return_err_l2": 1.117727848375085e-11,
+        "z3_three_sheet_monodromy_verified": true
+      },
+      {
+        "regime": "g1_R2_Moderate",
+        "g_over_R2": 0.25,
+        "logderiv_pade_modulus": 0.93897524,
+        "logderiv_pade_alpha_re": 0.57895828,
+        "logderiv_pade_alpha_im": -0.07569784,
+        "refined_tau_star_re": -0.6594018468,
+        "refined_tau_star_im": 0.6850368476,
+        "refined_tau_star_modulus": 0.9508345166,
+        "loop1_4d_state_diff_l2": 0.5317853735633041,
+        "loop2_4d_state_diff_l2": 0.5513367577774945,
+        "loop1_vs_loop2_4d_diff_l2": 0.5063588141888518,
+        "loop3_4d_state_return_err_l2": 1.3482118076146164e-11,
+        "z3_three_sheet_monodromy_verified": true
+      },
+      {
+        "regime": "g1_R1_UnitGravity",
+        "g_over_R2": 1.0,
+        "logderiv_pade_modulus": 0.68515588,
+        "logderiv_pade_alpha_re": 0.52847814,
+        "logderiv_pade_alpha_im": -0.09288104,
+        "refined_tau_star_re": -0.5249553142,
+        "refined_tau_star_im": 0.461927414,
+        "refined_tau_star_modulus": 0.6992531857,
+        "loop1_4d_state_diff_l2": 0.8455618411644462,
+        "loop2_4d_state_diff_l2": 0.8882909576103841,
+        "loop1_vs_loop2_4d_diff_l2": 0.8023826410222356,
+        "loop3_4d_state_return_err_l2": 2.198698060358569e-11,
+        "z3_three_sheet_monodromy_verified": true
+      }
+    ],
+    "all_6_regimes_z3_verified": true
+  },
+  "adaptive_lie_pade_stepper_0": {
+    "real_trajectory_regimes_pole_overhead_charged": [
+      {
+        "regime_id": "R1_Regular_LowEnergy_T6",
+        "Fixed_RK4": {
+          "state_l2_err": 1.3496543688080909e-06,
+          "energy_abs_err": 2.9310527338566317e-08,
+          "rhs_evals": 480,
+          "wall_ms": 1.2612
+        },
+        "Symplectic_Yoshida4": {
+          "state_l2_err": 7.078717084930616e-06,
+          "energy_abs_err": 5.683484394225502e-08,
+          "rhs_evals": 2160,
+          "wall_ms": 3.5278
+        },
+        "Adaptive_RK45": {
+          "state_l2_err": 1.0981609731014518e-08,
+          "energy_abs_err": 3.113266533461001e-09,
+          "rhs_evals": 868,
+          "wall_ms": 3.3781
+        },
+        "PoleGuided_LiePade_3_3_Charged": {
+          "state_l2_err": 0.0003094614532310013,
+          "energy_abs_err": 4.870650235044849e-05,
+          "macro_steps": 31,
+          "rhs_evals_including_pole_probe": 3968,
+          "wall_ms_including_pole_probe": 14.5136
+        }
+      },
+      {
+        "regime_id": "R2_HighMomentum_NearPole_T0p8",
+        "Fixed_RK4": {
+          "state_l2_err": 1.6170413795836537e-07,
+          "energy_abs_err": 5.253275965344528e-07,
+          "rhs_evals": 320,
+          "wall_ms": 0.8452
+        },
+        "Symplectic_Yoshida4": {
+          "state_l2_err": 1.4051248262268413e-06,
+          "energy_abs_err": 1.976643559942204e-08,
+          "rhs_evals": 1440,
+          "wall_ms": 2.4622
+        },
+        "Adaptive_RK45": {
+          "state_l2_err": 1.0569203786471642e-08,
+          "energy_abs_err": 2.0697683567050262e-08,
+          "rhs_evals": 301,
+          "wall_ms": 1.2061
+        },
+        "PoleGuided_LiePade_3_3_Charged": {
+          "state_l2_err": 0.03765293457340823,
+          "energy_abs_err": 0.11658725036794415,
+          "macro_steps": 11,
+          "rhs_evals_including_pole_probe": 1408,
+          "wall_ms_including_pole_probe": 5.2149
+        }
+      },
+      {
+        "regime_id": "R3_Chaotic_MediumEnergy_T4",
+        "Fixed_RK4": {
+          "state_l2_err": 5.033601800294653e-07,
+          "energy_abs_err": 6.94750128427124e-07,
+          "rhs_evals": 800,
+          "wall_ms": 2.036
+        },
+        "Symplectic_Yoshida4": {
+          "state_l2_err": 6.3434368778824745e-06,
+          "energy_abs_err": 2.5660569114016596e-08,
+          "rhs_evals": 3600,
+          "wall_ms": 5.9727
+        },
+        "Adaptive_RK45": {
+          "state_l2_err": 1.8832975165262338e-08,
+          "energy_abs_err": 1.734032317735057e-08,
+          "rhs_evals": 602,
+          "wall_ms": 2.3603
+        },
+        "PoleGuided_LiePade_3_3_Charged": {
+          "state_l2_err": 0.003876951589660144,
+          "energy_abs_err": 0.004715442597588937,
+          "macro_steps": 23,
+          "rhs_evals_including_pole_probe": 2944,
+          "wall_ms_including_pole_probe": 10.5864
+        }
+      }
+    ],
+    "honest_overhead_finding": "On single real trajectories (R1-R3), Adaptive_RK45 achieves lower wall time than per-step Cauchy pole-probing Lie-Pade because 16 complex probe points per macro-step outweigh adaptive Runge-Kutta step control, whereas amortized [6/6] Lie-Pade shines on near-singularity complex ray queries where degree-12 Taylor diverges.",
+    "amortized_32query_complex_nearpole_ray": {
+      "taylor_deg12_max_4d_err": 0.009824282859720364,
+      "lie_pade_6_6_max_4d_err": 0.0018872322753819616,
+      "lie_pade_vs_taylor_accuracy_gain_x": 5.206,
+      "lie_pade_build_plus_32eval_ms": 20.8469,
+      "separate_32x_rk4_max_4d_err": 4.6083881911049576e-07,
+      "separate_32x_rk4_ms": 13.187
+    }
+  },
+  "poincare_multi_return_tangle_1": {
+    "poincare_energy_regimes": [
+      {
+        "regime_id": "E1_LowEnergy_KAM_Tori",
+        "energy_E": -2.35,
+        "poincare_1return_symplectic_det_DP": 1.0,
+        "multi_return_curve_evolution": {
+          "m_1": {
+            "surviving_points": 24,
+            "section_arc_length": 0.653063,
+            "sharp_fold_reversals": 0
+          },
+          "m_2": {
+            "surviving_points": 24,
+            "section_arc_length": 0.473068,
+            "sharp_fold_reversals": 0
+          },
+          "m_4": {
+            "surviving_points": 24,
+            "section_arc_length": 0.415885,
+            "sharp_fold_reversals": 0
+          },
+          "m_8": {
+            "surviving_points": 24,
+            "section_arc_length": 0.628219,
+            "sharp_fold_reversals": 0
+          },
+          "m_12": {
+            "surviving_points": 24,
+            "section_arc_length": 0.73975,
+            "sharp_fold_reversals": 0
+          }
+        }
+      },
+      {
+        "regime_id": "E2_Mixed_Resonance_And_Tangle",
+        "energy_E": -0.45,
+        "poincare_1return_symplectic_det_DP": 0.999997,
+        "multi_return_curve_evolution": {
+          "m_1": {
+            "surviving_points": 24,
+            "section_arc_length": 8.680669,
+            "sharp_fold_reversals": 2
+          },
+          "m_2": {
+            "surviving_points": 24,
+            "section_arc_length": 15.59497,
+            "sharp_fold_reversals": 3
+          },
+          "m_4": {
+            "surviving_points": 24,
+            "section_arc_length": 50.44805,
+            "sharp_fold_reversals": 15
+          },
+          "m_8": {
+            "surviving_points": 24,
+            "section_arc_length": 44.412297,
+            "sharp_fold_reversals": 16
+          },
+          "m_12": {
+            "surviving_points": 24,
+            "section_arc_length": 58.432164,
+            "sharp_fold_reversals": 16
+          }
+        }
+      },
+      {
+        "regime_id": "E3_HighMomentum_NearIntegrable",
+        "energy_E": 35.0,
+        "poincare_1return_symplectic_det_DP": 1.0,
+        "multi_return_curve_evolution": {
+          "m_1": {
+            "surviving_points": 24,
+            "section_arc_length": 1.599043,
+            "sharp_fold_reversals": 0
+          },
+          "m_2": {
+            "surviving_points": 24,
+            "section_arc_length": 2.797958,
+            "sharp_fold_reversals": 0
+          },
+          "m_4": {
+            "surviving_points": 24,
+            "section_arc_length": 2.801559,
+            "sharp_fold_reversals": 0
+          },
+          "m_8": {
+            "surviving_points": 24,
+            "section_arc_length": 3.488448,
+            "sharp_fold_reversals": 0
+          },
+          "m_12": {
+            "surviving_points": 24,
+            "section_arc_length": 2.392466,
+            "sharp_fold_reversals": 1
+          }
+        }
+      }
+    ],
+    "parity_split_section_koopman": {
+      "total_section_transitions": 96,
+      "unsplit_10feat_params": 20,
+      "odd_sector_6feat_params": 12,
+      "unsplit_gram_cond": 155305.123,
+      "odd_sector_gram_cond": 5254.276,
+      "conditioning_improvement_x": 29.558,
+      "oriented_section_unsplit_heldout_qp_rmse": 0.0023433926691220153,
+      "oriented_section_odd_only_heldout_qp_rmse": 0.5093103222053796,
+      "exact_parity_stroboscopic_unsplit_heldout_qp_rmse": 0.3678341666238263,
+      "exact_parity_stroboscopic_odd_only_heldout_qp_rmse": 0.36783416662382623,
+      "symmetry_mechanism_note": "Oriented Poincare section dq1/dt > 0 breaks spatial inversion z -> -z (which flips dq1/dt < 0), causing odd-only readout to fail (0.509 vs 0.00234), whereas exact inversion-equivariant stroboscopic flow Phi_T(-z) = -Phi_T(z) matches/beats unsplit RMSE in the 12-param odd sector alone."
+    },
+    "projection_artifact_qualification": "On Sigma_E = {q1 = 0, dq1/dt > 0}, smooth KAM tori at E = -2.35 maintain 0 sharp fold reversals and bounded arc length across m = 1..12 returns, whereas mixed/tangle E = -0.45 exhibits rapid arc-length stretching and homoclinic fold reversals as m increases."
+  },
+  "lean_67_formal_verification": {
+    "lean_phase_k_puiseux_width_amgm_quotient_0": {
+      "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "scope_qualification": "Machine-checked double-pendulum Puiseux numerator cancellation & cusp momenta (PK_CERT_1), universal two-ReLU no-alternating-quadruple & forall p >= 3 rank-1 width-2 ReLU modular-addition impossibility (PK_CERT_2, PK_CERT_3), width-1 phase-shifted cosine parity injectivity (PK_CERT_4), AM-GM isoperimetric rectangle, precision equalization, hyperbolic coordinates, & 2x2 Schur-Horn hierarchy (PK_CERT_5..PK_CERT_7), certified search lower-bound termination (PK_CERT_8), minimal-polynomial quotient resolvent (PK_CERT_9), A_5 perfection across all 60 elements (PK_CERT_10), HasRealDerivAt Bring-Jerrard quintic root-error bound (PK_CERT_11), and k-step dynamical conjugacy (PK_CERT_12).",
+      "num_certificate_specs": 12,
+      "num_theorems_checked": 12,
+      "lean_verified": true,
+      "compile_wall_s": 9.6883,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "'pk_cert_1_double_pendulum_numerator_cancellation_and_puiseux_ode' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'pk_cert_2_two_relu_no_alternating_quadruple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pk_cert_3_mod_add_width2_rank1_relu_impossible_all_p_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pk_cert_4_periodic_width1_parity_injectivity_and_margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pk_cert_5_amgm_isoperimetric_and_precision_equalization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pk_cert_6_hyperbolic_constraint_eliminating_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pk_cert_7_spd_2x2_schur_horn_trace_det_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pk_cert_8_certified_lower_bound_global_optimality_termination' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'pk_cert_9_minimal_polynomial_quotient_resolvent_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pk_cert_10_a5_perfection_all_60_elements_vs_abelian_v4' depends on axioms: [propext]\n'pk_cert_11_bring_jerrard_quintic_deriv_and_root_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pk_cert_12_dynamical_conjugacy_kstep_and_static_nonidentifiability' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "certificates": [
+        {
+          "cert_id": "PK_CERT_1",
+          "category": "double_pendulum_puiseux_cancellation",
+          "theorem_name": "pk_cert_1_double_pendulum_numerator_cancellation_and_puiseux_ode",
+          "source_expression": "((1+c)p1 - (2+c)p2)^2 + (2-c^2)(p1+p2)^2 = (3+2c)(p1^2 - 2c*p1*p2 + 2*p2^2); (dDelta/dtau)^2 = (2*E*I - J^2)/D",
+          "claim_summary": "Proves the universal algebraic identity cancelling one power of D = 2 - c^2 in (dDelta/dtau)^2 = (2 E I - J^2) / D (yielding the 2/3 Puiseux branch exponent) and proves finite cusp momenta p1 = (2 - c) J, p2 = (c - 1) J at c^2 = 2.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PK_CERT_2",
+          "category": "two_relu_no_alternating_quadruple",
+          "theorem_name": "pk_cert_2_two_relu_no_alternating_quadruple",
+          "source_expression": "g(s) = delta0 + v1*max(0, eta1*s + xi1) + v2*max(0, eta2*s + xi2); s1 < s2 < s3 < s4 -> not (g(s1)>0 & g(s2)<0 & g(s3)>0 & g(s4)<0)",
+          "claim_summary": "Universal real-analytic theorem proving NO affine combination of 2 ReLU units plus bias (without an extra linear bypass) can alternate signs (+, -, +, -) across four ordered points s1 < s2 < s3 < s4.",
+          "expected_status": "PROVED_IMPOSSIBILITY"
+        },
+        {
+          "cert_id": "PK_CERT_3",
+          "category": "mod_add_width2_rank1_relu_universal_impossibility",
+          "theorem_name": "pk_cert_3_mod_add_width2_rank1_relu_impossible_all_p_ge_3",
+          "source_expression": "forall m : Nat (p = m + 3 >= 3), alpha beta : Fin p -> R, 2-ReLU readout on s = alpha(a) + beta(b) -> impossible",
+          "claim_summary": "Proves unconditionally for ALL moduli p = m + 3 >= 3 and ALL continuous real embeddings alpha, beta : Fin p -> R that NO 1-layer width-2 rank-1 ReLU classifier can realize (a + b) mod p (zero finite integer grid sampling, repairing Phase J's 7^6 enumeration).",
+          "expected_status": "PROVED_IMPOSSIBILITY"
+        },
+        {
+          "cert_id": "PK_CERT_4",
+          "category": "periodic_width1_parity_injectivity",
+          "theorem_name": "pk_cert_4_periodic_width1_parity_injectivity_and_margin",
+          "source_expression": "2*(c1 + c2) + 1 != 2*p*k; 2*(c1 - c2) != 2*p*k (0 <= c1 != c2 < p); logit_r - logit_c = (v_r - v_c)^2",
+          "claim_summary": "Proves the odd-vs-even parity non-degeneracy behind GPT's d=1 phase-shifted cosine construction cos(2*pi*(a+b)/p + pi/(2p)) for all moduli p >= 1 and distinct residues c1 != c2, plus the exact quadratic margin identity (2 v_r h - v_r^2) - (2 v_c h - v_c^2) = (v_r - v_c)^2.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PK_CERT_5",
+          "category": "amgm_isoperimetric_and_precision_equalization",
+          "theorem_name": "pk_cert_5_amgm_isoperimetric_and_precision_equalization",
+          "source_expression": "x*y = sA^2 -> 4*sA <= 2*(x+y) (= iff x=y=sA); (s1^2 q1 + s2^2 q2)^2 - 4 s1^2 s2^2 q1 q2 = (s1^2 q1 - s2^2 q2)^2",
+          "claim_summary": "Proves the classical AM-GM rectangle isoperimetric minimum 2*(x + y) >= 4*sqrt(A) with unique equality x = y = sqrt(A), and proves equalized per-coordinate residual distortion s1^2 q1 = s2^2 q2 globally minimizes total weighted quantization distortion under fixed bit-sum product q1 * q2.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PK_CERT_6",
+          "category": "hyperbolic_constraint_eliminating_coordinates",
+          "theorem_name": "pk_cert_6_hyperbolic_constraint_eliminating_coordinates",
+          "source_expression": "x = sA * e_t, y = sA * e_neg_t (e_t * e_neg_t = 1) -> x*y = sA^2 & 2*(x+y) - 4*sA = 2*sA*(e_t - 1)^2 / e_t >= 0",
+          "claim_summary": "Proves hyperbolic reparameterization x = sqrt(A) e^t, y = sqrt(A) e^(-t) eliminates the nonlinear constraint x*y = A identically and reduces perimeter excess to 2*sqrt(A)*(e^t - 1)^2 / e^t >= 0, uniquely attaining 0 at e^t = 1.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PK_CERT_7",
+          "category": "spd_2x2_schur_horn_hierarchy",
+          "theorem_name": "pk_cert_7_spd_2x2_schur_horn_trace_det_hierarchy",
+          "source_expression": "4*(g11*g22 - g12^2) <= 4*(g11*g22) <= (g11 + g22)^2, with strict off-diagonal gap iff g12 != 0",
+          "claim_summary": "Proves the 2x2 SPD Schur-Horn trace-determinant hierarchy: diagonal AM/GM lies between 1 and spectral AM/GM = (tr G / 2)^2 / det(G), with strict gap whenever off-diagonal coupling g12 != 0.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PK_CERT_8",
+          "category": "certified_search_termination_vs_heuristic",
+          "theorem_name": "pk_cert_8_certified_lower_bound_global_optimality_termination",
+          "source_expression": "(forall r, Feas r -> L <= J r) -> Feas r* -> J r* <= L + eps -> forall r, Feas r -> J r* <= J r + eps",
+          "claim_summary": "Proves sound instant termination of branch-and-bound / mathematical search whenever a feasible representation attains (or comes within eps of) a certified lower bound L, and exhibits an inadmissible heuristic counterexample where uncertified pruning deletes the unique global optimum.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PK_CERT_9",
+          "category": "minimal_polynomial_quotient_resolvent",
+          "theorem_name": "pk_cert_9_minimal_polynomial_quotient_resolvent_exact",
+          "source_expression": "A = [[2,1],[1,2]]: A^2 - 4*A + 3*I = 0 & (A + I) * ((1/8)*(5*I - A)) = I = [[1,0],[0,1]]",
+          "claim_summary": "Certifies in exact rational arithmetic that A = [[2, 1], [1, 2]] satisfies minimal polynomial m_A(t) = t^2 - 4t + 3 = 0, polynomial quotient inverse (t + 1)(5 - t) + m_A(t) = 8, and exact resolvent (A + I)^(-1) = (1/8)(5I - A) = [[3/8, -1/8], [-1/8, 3/8]].",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PK_CERT_10",
+          "category": "a5_perfection_all_60_elements",
+          "theorem_name": "pk_cert_10_a5_perfection_all_60_elements_vs_abelian_v4",
+          "source_expression": "|A_5| = 60 & forall g in A_5, exists x y in A_5, [x, y] = g ([A_5, A_5] = A_5) & forall a b in V_4, a*b = b*a",
+          "claim_summary": "Upgrades PJ_CERT_10 to a full group-perfection theorem checked in Lean's kernel (pure decide): every single one of the 60 even permutations of Fin 5 is expressed as a commutator [x, y] with x, y in A_5 ([A_5, A_5] = A_5, proving non-solvability of the derived series), contrasted with abelian V_4.",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PK_CERT_11",
+          "category": "bring_jerrard_quintic_interval_error_bound",
+          "theorem_name": "pk_cert_11_bring_jerrard_quintic_deriv_and_root_error_bound",
+          "source_expression": "HasRealDerivAt (z^5 - z - t) (5*z0^4 - 1) z0 & (1 <= z, z* & z*^5 - z* - t = 0 -> |z - z*| <= |z^5 - z - t| / 4)",
+          "claim_summary": "Proves first-principles HasRealDerivAt derivative 5*z^4 - 1 of the Bring-Jerrard quintic P(z) = z^5 - z - t and establishes the exact global contraction / root-isolation bound |z - z*| <= |P(z)| / 4 on [1, inf).",
+          "expected_status": "PROVED_EXACT"
+        },
+        {
+          "cert_id": "PK_CERT_12",
+          "category": "predictive_dynamical_conjugacy_vs_static",
+          "theorem_name": "pk_cert_12_dynamical_conjugacy_kstep_and_static_nonidentifiability",
+          "source_expression": "F_B = Q o F_A o Q^(-1) -> F_B^[k] (Q x) = Q (F_A^[k] x); exists Q, F_A != F_B with h_B(0) = Q h_A(0) & F_B(h_B(0)) != Q(F_A(h_A(0)))",
+          "claim_summary": "Proves by induction on k : Nat that conjugacy F_B = Q o F_A o Q^(-1) intertwines all multi-step iterates F_B^[k] o Q = Q o F_A^[k], while exhibiting an explicit static alignment witness h_B(0) = Q h_A(0) where distinct transition operators diverge after 1 step.",
+          "expected_status": "PROVED_EXACT"
+        }
+      ]
+    },
+    "phase_j_generators_width_jepa_lifts_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 3.1912,
+      "only_standard_lean_axioms": true
+    },
+    "phase_i_adaptive_adjoint_spectral_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 2.5684,
+      "only_standard_lean_axioms": true
+    },
+    "phase_h_double_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 3.0579,
+      "only_standard_lean_axioms": true
+    },
+    "phase_g_transcendental_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 3.8543,
+      "only_standard_lean_axioms": true
+    },
+    "phase_f_polynomial_hamiltonian_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 2.844,
+      "only_standard_lean_axioms": true
+    },
+    "phase_e_taylor_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 9,
+      "compile_wall_s": 4.7601,
+      "only_standard_lean_axioms": true
+    },
+    "all_suites_zero_sorry": true,
+    "all_suites_zero_native_decide": true,
+    "all_suites_only_standard_lean_axioms": true,
+    "total_lean_theorems_verified_across_suites": 67
+  }
+}
