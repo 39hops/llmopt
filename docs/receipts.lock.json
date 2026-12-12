@@ -7634,6 +7634,41 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_12l/cad_mod3_2_robust_embed0_exact_quotient0_large_irka0_and_bounds0.json": {
+   "bytes": 27767,
+   "exists": true,
+   "sha256": "6f57efc0808230425dc5675ce06c2611916aff66781ae3826e2fecf343645ba3",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_12l/law_geometry0_port_hamiltonian0_active_id0_jepa2_and_scaling0.json": {
+   "bytes": 31590,
+   "exists": true,
+   "sha256": "12555dbb479d5abacd3fbe03bfaa073ec29831b0eb11f84a10fc06ad9d9d1da4",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_12l/phase_l_reconciliation0_kl_alloc0_puiseux_class0_and_lean80.json": {
+   "bytes": 28360,
+   "exists": true,
+   "sha256": "ab18ccd64649bf44c79391da9c64731247c3b1f2dba9350eb8c14d938e86de26",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_12l/qwen38_multilayer_kl_atlas0_subspace_transport0_and_holo_atlas1.json": {
+   "bytes": 46205,
+   "exists": true,
+   "sha256": "a76d58dfbabc009e193ecaa67a53b5e983483f2197ab1d29538de11aa99e2739",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_12l/structural_recovery0_task_repair0_sym_decomp0_and_portfolio0.json": {
+   "bytes": 16109,
+   "exists": true,
+   "sha256": "c706ad99cd5c6ed8803ce537137e82bc02ae48654d96c7374c31e5ef4d5e4f0c",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

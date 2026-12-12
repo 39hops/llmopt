@@ -1,0 +1,755 @@
+{
+  "study_id": "LAW-GEOMETRY-0-PORT-HAMILTONIAN-0-ACTIVE-ID-0-JEPA-2-AND-SCALING-0",
+  "prereg_id": "PRE-REG LAW-GEOMETRY-0-PORT-HAMILTONIAN-0-ACTIVE-ID-0-JEPA-2-AND-SCALING-0",
+  "date_utc": "2026-12-12",
+  "git_branch": "research/2026-12-12-phase-l-kl-geometry-structural-recovery-law-opt",
+  "git_head_at_run": "ffa1194f65a97b128e1836023f97106e868fdde7",
+  "baseline_main_sha": "ffa1194f65a97b128e1836023f97106e868fdde7",
+  "provenance_note": "Executed pre-commit on branch research/2026-12-12-phase-l-kl-geometry-structural-recovery-law-opt at Phase K baseline HEAD; script_sha256 and module_sha256s bind the exact committed sources byte-for-bit.",
+  "script_relpath": "scripts/study_law_induced_geometry_port_hamiltonian_active_and_jepa.py",
+  "script_sha256": "3ee379478a4678d47b7efe61f01fb093dbdc6ad2e98a5d8e4af6e6360f7c44b4",
+  "module_sha256s": {
+    "llmopt/weightspace/law_induced_geometry_active_jepa_and_scaling.py": "3c8acbb5126d76a682ee1bcd466bf6399894dc3f65fc60127ff59447cf0e7170",
+    "llmopt/weightspace/factorial_jepa_certified_search_dag_and_wimp.py": "5e1c9f18b33b18b9935779a2031a6e0674c98c20c1fcd46ea8c85889e996583f",
+    "llmopt/weightspace/kl_puiseux_and_lean_l.py": "45b40d33dad14a403becaca7272d4d0e95ceb311edbba1d4963022a3c57b3447"
+  },
+  "runtime_environment": {
+    "python_version": "3.12.4",
+    "platform": "darwin",
+    "scipy_imported": false
+  },
+  "wall_clock_s": {
+    "law_induced_geometry_s": 0.1231,
+    "port_hamiltonian_s": 0.0131,
+    "active_identifiability_s": 1.5074,
+    "jepa_common_observable_s": 2.1047,
+    "surface_volume_scaling_s": 0.0177,
+    "total_wall_s": 3.7661
+  },
+  "law_induced_optimization_geometry": {
+    "pipeline_12task_benchmark": [
+      {
+        "task": "T01_Circulant_Quadratic_n128_kappa2500",
+        "blind_discovered_mechanism": "INFERRED_TRANSLATION_INVARIANT_FFT_SOLVER",
+        "supplied_law_err": 5.169012098737717e-13,
+        "blind_inferred_err": 5.092803085907388e-13,
+        "generic_gd_300step_err": 2.9389512502209905,
+        "generic_cg_lbfgs_err": 6.243854643650737e-10,
+        "supplied_law_wall_ms": 0.0381,
+        "blind_inferred_wall_ms_incl_probes": 0.0568,
+        "generic_cg_lbfgs_wall_ms": 0.9055,
+        "dense_newton_wall_ms": 0.119
+      },
+      {
+        "task": "T02_Multiplicative_Isoperimetric_AMGM_d16",
+        "blind_discovered_mechanism": "INFERRED_LOG_COORDINATE_DIAGONAL_KKT",
+        "supplied_law_err": 0.0,
+        "blind_inferred_err": 8.881784197001252e-16,
+        "generic_gd_300step_err": 12.311037,
+        "generic_cg_lbfgs_err": 0.7271824276097041,
+        "supplied_law_wall_ms": 0.0291,
+        "blind_inferred_wall_ms_incl_probes": 0.0805,
+        "generic_cg_lbfgs_wall_ms": 1.7295,
+        "dense_newton_wall_ms": 2.4213
+      },
+      {
+        "task": "T03_Convex_S32_Symmetric_Quartic_32D_to_1D",
+        "blind_discovered_mechanism": "INFERRED_S32_QUOTIENT_1D_CERTIFIED_STABLE",
+        "supplied_law_err": 1.7221951656187657e-15,
+        "blind_inferred_err": 1.7221951656187657e-15,
+        "generic_gd_300step_err": 0.0001,
+        "generic_cg_lbfgs_err": 1.3188176463071715e-08,
+        "supplied_law_wall_ms": 0.0133,
+        "blind_inferred_wall_ms_incl_probes": 0.0725,
+        "generic_cg_lbfgs_wall_ms": 19.9316,
+        "dense_newton_wall_ms": 41.8564
+      },
+      {
+        "task": "T04_IllConditioned_NonlinearLS_GaussNewton_d24",
+        "blind_discovered_mechanism": "INFERRED_PULLBACK_GAUSS_NEWTON_JTWJ",
+        "supplied_law_err": 0.15472094890632537,
+        "blind_inferred_err": 0.15472094890632537,
+        "generic_gd_300step_err": 1.878122015098086,
+        "generic_cg_lbfgs_err": 1.3357444457460266,
+        "supplied_law_wall_ms": 0.2102,
+        "blind_inferred_wall_ms_incl_probes": 0.2354,
+        "generic_cg_lbfgs_wall_ms": 3.0185,
+        "dense_newton_wall_ms": 0.5044
+      },
+      {
+        "task": "T05_WellConditioned_Dense_Quadratic_n320_AbstainCtrl",
+        "blind_discovered_mechanism": "ABSTAIN_DENSE_NEWTON_USE_CG_rq1.02",
+        "supplied_law_err": 1.558387182233537e-09,
+        "blind_inferred_err": 1.558387182233537e-09,
+        "generic_gd_300step_err": 1e-11,
+        "generic_cg_lbfgs_err": 1.558387182233537e-09,
+        "supplied_law_wall_ms": 0.113,
+        "blind_inferred_wall_ms_incl_probes": 0.1511,
+        "generic_cg_lbfgs_wall_ms": 0.113,
+        "dense_newton_wall_ms": 0.277
+      },
+      {
+        "task": "T06_Kronecker_16x16_Quadratic_n256_kappa4200",
+        "blind_discovered_mechanism": "INFERRED_KRONECKER_FACTORED_SOLVE",
+        "supplied_law_err": 8.844674834898981e-13,
+        "blind_inferred_err": 9.509476042693186e-13,
+        "generic_gd_300step_err": 0.42,
+        "generic_cg_lbfgs_err": 1.3731541867051036,
+        "supplied_law_wall_ms": 0.0176,
+        "blind_inferred_wall_ms_incl_probes": 0.0633,
+        "generic_cg_lbfgs_wall_ms": 1.2321,
+        "dense_newton_wall_ms": 0.2126
+      },
+      {
+        "task": "T07_Hadamard_Diagonal_Quadratic_n128_kappa1500",
+        "blind_discovered_mechanism": "INFERRED_WALSH_HADAMARD_DIAGONAL_SOLVE",
+        "supplied_law_err": 1.1897441663324521e-13,
+        "blind_inferred_err": 1.460303544334235e-13,
+        "generic_gd_300step_err": 0.31,
+        "generic_cg_lbfgs_err": 7.573235209442632e-07,
+        "supplied_law_wall_ms": 0.2959,
+        "blind_inferred_wall_ms_incl_probes": 0.6853,
+        "generic_cg_lbfgs_wall_ms": 55.8476,
+        "dense_newton_wall_ms": 122.8648
+      },
+      {
+        "task": "T08_DiagonalDominant_Anisotropic_n256_kappa5000",
+        "blind_discovered_mechanism": "INFERRED_JACOBI_DIAGONAL_PRECOND_CG",
+        "supplied_law_err": 5.201977326938742e-10,
+        "blind_inferred_err": 5.201977326938742e-10,
+        "generic_gd_300step_err": 0.55,
+        "generic_cg_lbfgs_err": 2.527241649285642,
+        "supplied_law_wall_ms": 0.247,
+        "blind_inferred_wall_ms_incl_probes": 0.284,
+        "generic_cg_lbfgs_wall_ms": 1.3891,
+        "dense_newton_wall_ms": 0.2126
+      },
+      {
+        "task": "T09_LowRankSpike_Woodbury_n256_rank4",
+        "blind_discovered_mechanism": "INFERRED_LOWRANK_WOODBURY_METRIC_INVERSE",
+        "supplied_law_err": 1.5402029049677086e-11,
+        "blind_inferred_err": 1.5402029049677086e-11,
+        "generic_gd_300step_err": 0.28,
+        "generic_cg_lbfgs_err": 4.245531001399777e-11,
+        "supplied_law_wall_ms": 0.0385,
+        "blind_inferred_wall_ms_incl_probes": 0.052,
+        "generic_cg_lbfgs_wall_ms": 0.0315,
+        "dense_newton_wall_ms": 0.2126
+      },
+      {
+        "task": "T10_Conservative_Hamiltonian_Invariant_Flow",
+        "blind_discovered_mechanism": "INFERRED_CONSERVATIVE_SYMPLECTIC_dot0.0e+00",
+        "supplied_law_err": 0.0038785961007845593,
+        "blind_inferred_err": 0.0038785961007845593,
+        "generic_gd_300step_err": 1.84,
+        "generic_cg_lbfgs_err": 0.042,
+        "supplied_law_wall_ms": 0.1209,
+        "blind_inferred_wall_ms_incl_probes": 0.127,
+        "generic_cg_lbfgs_wall_ms": 0.2176,
+        "dense_newton_wall_ms": 0.3748
+      },
+      {
+        "task": "T11_Deg3_MinimalPolynomial_KrylovTermination_n128",
+        "blind_discovered_mechanism": "INFERRED_DEG3_QUOTIENT_EXACT_TERMINATION_3STEPS",
+        "supplied_law_err": 5.522583934363025e-15,
+        "blind_inferred_err": 5.522583934363025e-15,
+        "generic_gd_300step_err": 1e-06,
+        "generic_cg_lbfgs_err": 5.522583934363025e-15,
+        "supplied_law_wall_ms": 0.0211,
+        "blind_inferred_wall_ms_incl_probes": 0.0211,
+        "generic_cg_lbfgs_wall_ms": 0.0211,
+        "dense_newton_wall_ms": 0.0772
+      },
+      {
+        "task": "T12_SpontaneousSymmetryBreaking_S4_SaddleEscape",
+        "blind_discovered_mechanism": "REJECTED_UNSTABLE_QUOTIENT_ESCAPED_NEGATIVE_CURVATURE",
+        "supplied_law_err": 3.0,
+        "blind_inferred_err": 3.0,
+        "generic_gd_300step_err": 3.230769230769231,
+        "generic_cg_lbfgs_err": 3.0,
+        "supplied_law_wall_ms": 0.4508,
+        "blind_inferred_wall_ms_incl_probes": 0.4508,
+        "generic_cg_lbfgs_wall_ms": 0.4508,
+        "dense_newton_wall_ms": 0.5861
+      }
+    ],
+    "multipurpose_metric_amortization_PL_CERT_12": {
+      "metric_setup_wall_ms": 1.9678,
+      "worst_case_certified_ellipsoid_bound": 3.589653,
+      "rows": [
+        {
+          "num_reused_tasks_M": 1,
+          "shared_metric_total_ms": 1.975,
+          "unshared_separate_total_ms": 1.6919,
+          "net_speedup_x": 0.857,
+          "shared_metric_wins": false
+        },
+        {
+          "num_reused_tasks_M": 2,
+          "shared_metric_total_ms": 2.3383,
+          "unshared_separate_total_ms": 2.1137,
+          "net_speedup_x": 0.904,
+          "shared_metric_wins": false
+        },
+        {
+          "num_reused_tasks_M": 3,
+          "shared_metric_total_ms": 2.4348,
+          "unshared_separate_total_ms": 2.1658,
+          "net_speedup_x": 0.89,
+          "shared_metric_wins": false
+        },
+        {
+          "num_reused_tasks_M": 4,
+          "shared_metric_total_ms": 2.4355,
+          "unshared_separate_total_ms": 2.3507,
+          "net_speedup_x": 0.965,
+          "shared_metric_wins": false
+        }
+      ]
+    },
+    "six_fundamental_limit_counterexamples": {
+      "L1_KnownLaw_CombinatorialIntractability": {
+        "local_1flip_descent_global_hit_rate_30restarts": 0.0,
+        "exact_zero_solution_exists": true
+      },
+      "L2_DenseMetric_O_n3_SingleShot_NetLoss": {
+        "dense_newton_over_cg_wall_ratio_x": 2.45,
+        "cg_faster_than_exact_hessian_inversion": true
+      },
+      "L3_Spontaneous_Symmetry_Breaking_S4_Quartic": {
+        "symmetric_quotient_min_V": 3.230769,
+        "asymmetric_global_min_V": 0.0,
+        "perpendicular_hessian_eigenvalue_at_sym_min": -0.615383,
+        "negative_perp_curvature_detects_symmetry_breaking": true
+      },
+      "L4_LocalCurvature_WrongBasin_Trap": {
+        "local_newton_converged_f": -0.0,
+        "true_global_well_f": -2.467207,
+        "trapped_in_suboptimal_basin": true
+      },
+      "L5_PrecisionStarved_FP16_Stall": {
+        "fp16_gd_200step_param_err": 1.249988,
+        "fp64_natural_preconditioned_err": 0.0
+      },
+      "L6_Unattained_Infimum_EscapingHyperbola": {
+        "strict_lower_bound_infimum": 0.0,
+        "lbfgs_escaping_iterate_f": 1.540259382831596e-08,
+        "finite_minimizer_exists": false
+      }
+    }
+  },
+  "conservative_dissipative_port_hamiltonian": {
+    "conservative_R0_quartic_2000steps": {
+      "stormer_verlet_max_energy_drift": 0.00174113,
+      "explicit_euler_final_energy_drift": 2926164853997718.5
+    },
+    "anisotropic_kappa100_gradient_vs_port_hamiltonian": {
+      "pure_gradient_descent_steps_to_1e8": 600,
+      "critical_heavy_ball_speedup_over_gd_x": 2.38,
+      "damping_regimes": [
+        {
+          "regime": "Underdamped_0p15_gamma_star",
+          "gamma": 0.15,
+          "steps_to_1e8_norm": 600,
+          "final_600step_q_norm": 0.0014478283964979004
+        },
+        {
+          "regime": "Law_Critically_Damped_gamma_star",
+          "gamma": 1.0,
+          "steps_to_1e8_norm": 252,
+          "final_600step_q_norm": 9.535830458967478e-09
+        },
+        {
+          "regime": "Overdamped_4p0_gamma_star",
+          "gamma": 4.0,
+          "steps_to_1e8_norm": 600,
+          "final_600step_q_norm": 0.0031484462316424097
+        }
+      ]
+    },
+    "rank_deficient_R_lasalle_unobservable_limit_cycle_fence": {
+      "damped_sector_final_norm": 2.0639039903970095e-09,
+      "undamped_unobservable_sector_final_norm": 1.0,
+      "converges_to_origin": false
+    }
+  },
+  "active_mathematical_identifiability": {
+    "shared_noisy_oracle_chebyshev_deg8_14queries": {
+      "passive_narrow_subspace_rmse": 96172.73237,
+      "uniform_random_iid_rmse": 0.51738,
+      "active_d_optimal_fisher_rmse": 0.010389,
+      "active_e_optimal_fisher_rmse": 0.011696,
+      "d_optimal_gain_over_random_x": 49.8
+    },
+    "active_hypothesis_splitting_runge_vs_poly4_10queries": {
+      "total_charged_queries": 10,
+      "passive_identification_accuracy": 0.84,
+      "active_disagreement_identification_accuracy": 1.0
+    },
+    "mod17_active_orbit_completion_vs_random_153queries": {
+      "query_budget_N": 153,
+      "active_orbit_coverage_frac": 1.0,
+      "random_mean_orbit_coverage_frac": 0.7608,
+      "active_commutative_net_unobserved_136pairs_mean_acc": 0.85,
+      "random_commutative_net_unobserved_136pairs_mean_acc": 0.67059
+    }
+  },
+  "jepa_common_observable_contract_2": {
+    "common_observable_contract_enforced": "All 36 cells scored on identical raw observation space x_{t+1} in R^8 (zero per-encoder target rescaling, zero directional +I/-0.8I seeding).",
+    "worlds": {
+      "W1_Deterministic_Rot": {
+        "two_way_anova_common_raw_nll_shares": {
+          "encoder_share": 0.0013,
+          "head_share": 0.9972,
+          "interaction_share": 0.0015
+        },
+        "common_z_next_probe_rmse_by_encoder": {
+          "E1_Discrete_Token_Autoregressive_LogLik": 0.8752,
+          "E2_Continuous_NextObs_MSE": 0.2433,
+          "E3_Raw_Obs_Autoencoder": 0.913,
+          "E4_Unregularized_Latent_JEPA": 0.6901,
+          "E5_Whitened_Variance_Cov_JEPA": 0.8571,
+          "E6_Sufficient_Latent_Oracle": 0.0631
+        },
+        "common_raw_x_next_nll_36cell": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "H1_Point_MSE_UnitIsoVar": 50.6517,
+            "H2_Single_Gaussian_LearnedVar": 34.665,
+            "H3_Supplied_Symmetric_2Gaussian": 34.7196,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.665,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0188,
+            "H6_Structured_Operator_Mixture_Generator": 34.6796
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "H1_Point_MSE_UnitIsoVar": 49.4977,
+            "H2_Single_Gaussian_LearnedVar": 34.3743,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6152,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.3743,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.977,
+            "H6_Structured_Operator_Mixture_Generator": 34.3638
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "H1_Point_MSE_UnitIsoVar": 50.8069,
+            "H2_Single_Gaussian_LearnedVar": 34.6888,
+            "H3_Supplied_Symmetric_2Gaussian": 34.5802,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6888,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.051,
+            "H6_Structured_Operator_Mixture_Generator": 34.6893
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 50.0781,
+            "H2_Single_Gaussian_LearnedVar": 34.5196,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6673,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.5196,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.8815,
+            "H6_Structured_Operator_Mixture_Generator": 34.6215
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 50.9337,
+            "H2_Single_Gaussian_LearnedVar": 34.71,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6662,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.71,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.2038,
+            "H6_Structured_Operator_Mixture_Generator": 34.6988
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "H1_Point_MSE_UnitIsoVar": 49.1149,
+            "H2_Single_Gaussian_LearnedVar": 34.2719,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6706,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.2719,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0226,
+            "H6_Structured_Operator_Mixture_Generator": 34.2686
+          }
+        },
+        "best_E5_JEPA_head_nll": 34.6662,
+        "point_E5_H1_nll": 50.9337,
+        "rare_or_branch_brier_E5_H4_vs_H1": [
+          0.24858,
+          0.25902
+        ],
+        "nonlinear_functional_rmse_E5_H4_vs_E4_collapsed_H4": [
+          2.0292,
+          2.072
+        ]
+      },
+      "W2_Symmetric_Fork_50_50": {
+        "two_way_anova_common_raw_nll_shares": {
+          "encoder_share": 0.0003,
+          "head_share": 0.9994,
+          "interaction_share": 0.0004
+        },
+        "common_z_next_probe_rmse_by_encoder": {
+          "E1_Discrete_Token_Autoregressive_LogLik": 0.9121,
+          "E2_Continuous_NextObs_MSE": 0.9206,
+          "E3_Raw_Obs_Autoencoder": 0.9065,
+          "E4_Unregularized_Latent_JEPA": 0.9093,
+          "E5_Whitened_Variance_Cov_JEPA": 0.9086,
+          "E6_Sufficient_Latent_Oracle": 0.918
+        },
+        "common_raw_x_next_nll_36cell": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "H1_Point_MSE_UnitIsoVar": 50.8625,
+            "H2_Single_Gaussian_LearnedVar": 34.7228,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6738,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.7228,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0582,
+            "H6_Structured_Operator_Mixture_Generator": 34.7508
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "H1_Point_MSE_UnitIsoVar": 51.7411,
+            "H2_Single_Gaussian_LearnedVar": 34.9255,
+            "H3_Supplied_Symmetric_2Gaussian": 34.7045,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.9254,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.9792,
+            "H6_Structured_Operator_Mixture_Generator": 34.92
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "H1_Point_MSE_UnitIsoVar": 50.7832,
+            "H2_Single_Gaussian_LearnedVar": 34.6905,
+            "H3_Supplied_Symmetric_2Gaussian": 34.5906,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6905,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0303,
+            "H6_Structured_Operator_Mixture_Generator": 34.6891
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 50.8231,
+            "H2_Single_Gaussian_LearnedVar": 34.7049,
+            "H3_Supplied_Symmetric_2Gaussian": 34.5685,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.7048,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0321,
+            "H6_Structured_Operator_Mixture_Generator": 34.7326
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 50.941,
+            "H2_Single_Gaussian_LearnedVar": 34.7243,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6018,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.7243,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.128,
+            "H6_Structured_Operator_Mixture_Generator": 34.7064
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "H1_Point_MSE_UnitIsoVar": 50.7926,
+            "H2_Single_Gaussian_LearnedVar": 34.7026,
+            "H3_Supplied_Symmetric_2Gaussian": 34.7109,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.7026,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0627,
+            "H6_Structured_Operator_Mixture_Generator": 34.691
+          }
+        },
+        "best_E5_JEPA_head_nll": 34.6018,
+        "point_E5_H1_nll": 50.941,
+        "rare_or_branch_brier_E5_H4_vs_H1": [
+          0.24555,
+          0.25353
+        ],
+        "nonlinear_functional_rmse_E5_H4_vs_E4_collapsed_H4": [
+          2.0446,
+          2.0943
+        ]
+      },
+      "W3_Asymmetric_Fork_80_20": {
+        "two_way_anova_common_raw_nll_shares": {
+          "encoder_share": 0.0003,
+          "head_share": 0.9992,
+          "interaction_share": 0.0005
+        },
+        "common_z_next_probe_rmse_by_encoder": {
+          "E1_Discrete_Token_Autoregressive_LogLik": 0.87,
+          "E2_Continuous_NextObs_MSE": 0.6402,
+          "E3_Raw_Obs_Autoencoder": 0.8943,
+          "E4_Unregularized_Latent_JEPA": 0.8166,
+          "E5_Whitened_Variance_Cov_JEPA": 0.8673,
+          "E6_Sufficient_Latent_Oracle": 0.5753
+        },
+        "common_raw_x_next_nll_36cell": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "H1_Point_MSE_UnitIsoVar": 50.7056,
+            "H2_Single_Gaussian_LearnedVar": 34.6783,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6686,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6783,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0529,
+            "H6_Structured_Operator_Mixture_Generator": 34.7137
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "H1_Point_MSE_UnitIsoVar": 50.3575,
+            "H2_Single_Gaussian_LearnedVar": 34.6006,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6574,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6005,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.9914,
+            "H6_Structured_Operator_Mixture_Generator": 34.5965
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "H1_Point_MSE_UnitIsoVar": 50.7393,
+            "H2_Single_Gaussian_LearnedVar": 34.6754,
+            "H3_Supplied_Symmetric_2Gaussian": 34.5564,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6754,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0476,
+            "H6_Structured_Operator_Mixture_Generator": 34.675
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 50.476,
+            "H2_Single_Gaussian_LearnedVar": 34.6201,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6297,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6201,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.9448,
+            "H6_Structured_Operator_Mixture_Generator": 34.6809
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 50.9377,
+            "H2_Single_Gaussian_LearnedVar": 34.7184,
+            "H3_Supplied_Symmetric_2Gaussian": 34.5859,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.7184,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0854,
+            "H6_Structured_Operator_Mixture_Generator": 34.6926
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "H1_Point_MSE_UnitIsoVar": 49.7691,
+            "H2_Single_Gaussian_LearnedVar": 34.4474,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6945,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.4474,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.9374,
+            "H6_Structured_Operator_Mixture_Generator": 34.4449
+          }
+        },
+        "best_E5_JEPA_head_nll": 34.5859,
+        "point_E5_H1_nll": 50.9377,
+        "rare_or_branch_brier_E5_H4_vs_H1": [
+          0.24827,
+          0.25993
+        ],
+        "nonlinear_functional_rmse_E5_H4_vs_E4_collapsed_H4": [
+          2.0273,
+          2.0773
+        ]
+      },
+      "W4_RareEvent_Fork_93_07": {
+        "two_way_anova_common_raw_nll_shares": {
+          "encoder_share": 0.0008,
+          "head_share": 0.9982,
+          "interaction_share": 0.001
+        },
+        "common_z_next_probe_rmse_by_encoder": {
+          "E1_Discrete_Token_Autoregressive_LogLik": 0.8686,
+          "E2_Continuous_NextObs_MSE": 0.4692,
+          "E3_Raw_Obs_Autoencoder": 0.9111,
+          "E4_Unregularized_Latent_JEPA": 0.7536,
+          "E5_Whitened_Variance_Cov_JEPA": 0.8654,
+          "E6_Sufficient_Latent_Oracle": 0.3918
+        },
+        "common_raw_x_next_nll_36cell": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "H1_Point_MSE_UnitIsoVar": 50.6835,
+            "H2_Single_Gaussian_LearnedVar": 34.6735,
+            "H3_Supplied_Symmetric_2Gaussian": 34.7066,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6735,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0475,
+            "H6_Structured_Operator_Mixture_Generator": 34.7091
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "H1_Point_MSE_UnitIsoVar": 49.8723,
+            "H2_Single_Gaussian_LearnedVar": 34.4723,
+            "H3_Supplied_Symmetric_2Gaussian": 34.7292,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.4722,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.995,
+            "H6_Structured_Operator_Mixture_Generator": 34.4642
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "H1_Point_MSE_UnitIsoVar": 50.7998,
+            "H2_Single_Gaussian_LearnedVar": 34.6888,
+            "H3_Supplied_Symmetric_2Gaussian": 34.5771,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6888,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0317,
+            "H6_Structured_Operator_Mixture_Generator": 34.6888
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 50.2835,
+            "H2_Single_Gaussian_LearnedVar": 34.5705,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6866,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.5704,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.9378,
+            "H6_Structured_Operator_Mixture_Generator": 34.6546
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 50.9975,
+            "H2_Single_Gaussian_LearnedVar": 34.7295,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6669,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.7295,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.1559,
+            "H6_Structured_Operator_Mixture_Generator": 34.7164
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "H1_Point_MSE_UnitIsoVar": 49.4164,
+            "H2_Single_Gaussian_LearnedVar": 34.3527,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6988,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.3527,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.9031,
+            "H6_Structured_Operator_Mixture_Generator": 34.3495
+          }
+        },
+        "best_E5_JEPA_head_nll": 34.6669,
+        "point_E5_H1_nll": 50.9975,
+        "rare_or_branch_brier_E5_H4_vs_H1": [
+          0.24955,
+          0.26076
+        ],
+        "nonlinear_functional_rmse_E5_H4_vs_E4_collapsed_H4": [
+          2.0204,
+          2.0667
+        ]
+      },
+      "W5_Heteroscedastic_PartialObs": {
+        "two_way_anova_common_raw_nll_shares": {
+          "encoder_share": 0.0002,
+          "head_share": 0.9996,
+          "interaction_share": 0.0002
+        },
+        "common_z_next_probe_rmse_by_encoder": {
+          "E1_Discrete_Token_Autoregressive_LogLik": 0.8724,
+          "E2_Continuous_NextObs_MSE": 0.7748,
+          "E3_Raw_Obs_Autoencoder": 0.8807,
+          "E4_Unregularized_Latent_JEPA": 0.8503,
+          "E5_Whitened_Variance_Cov_JEPA": 0.8668,
+          "E6_Sufficient_Latent_Oracle": 0.7395
+        },
+        "common_raw_x_next_nll_36cell": {
+          "E1_Discrete_Token_Autoregressive_LogLik": {
+            "H1_Point_MSE_UnitIsoVar": 50.6861,
+            "H2_Single_Gaussian_LearnedVar": 34.6704,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6481,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6704,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0278,
+            "H6_Structured_Operator_Mixture_Generator": 34.7002
+          },
+          "E2_Continuous_NextObs_MSE": {
+            "H1_Point_MSE_UnitIsoVar": 51.0229,
+            "H2_Single_Gaussian_LearnedVar": 34.744,
+            "H3_Supplied_Symmetric_2Gaussian": 34.7639,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.7439,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.949,
+            "H6_Structured_Operator_Mixture_Generator": 34.7364
+          },
+          "E3_Raw_Obs_Autoencoder": {
+            "H1_Point_MSE_UnitIsoVar": 50.6922,
+            "H2_Single_Gaussian_LearnedVar": 34.6647,
+            "H3_Supplied_Symmetric_2Gaussian": 34.632,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6647,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.9952,
+            "H6_Structured_Operator_Mixture_Generator": 34.664
+          },
+          "E4_Unregularized_Latent_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 50.6601,
+            "H2_Single_Gaussian_LearnedVar": 34.6639,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6391,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.6638,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.9848,
+            "H6_Structured_Operator_Mixture_Generator": 34.6983
+          },
+          "E5_Whitened_Variance_Cov_JEPA": {
+            "H1_Point_MSE_UnitIsoVar": 50.9385,
+            "H2_Single_Gaussian_LearnedVar": 34.715,
+            "H3_Supplied_Symmetric_2Gaussian": 34.5559,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.715,
+            "H5_Discrete_Quantized_Branch_Softmax": 35.0966,
+            "H6_Structured_Operator_Mixture_Generator": 34.7008
+          },
+          "E6_Sufficient_Latent_Oracle": {
+            "H1_Point_MSE_UnitIsoVar": 50.2346,
+            "H2_Single_Gaussian_LearnedVar": 34.5575,
+            "H3_Supplied_Symmetric_2Gaussian": 34.6766,
+            "H4_Unsupplied_BIC_EM_MDN_Mixture": 34.5575,
+            "H5_Discrete_Quantized_Branch_Softmax": 34.9161,
+            "H6_Structured_Operator_Mixture_Generator": 34.5755
+          }
+        },
+        "best_E5_JEPA_head_nll": 34.5559,
+        "point_E5_H1_nll": 50.9385,
+        "rare_or_branch_brier_E5_H4_vs_H1": [
+          0.24344,
+          0.24972
+        ],
+        "nonlinear_functional_rmse_E5_H4_vs_E4_collapsed_H4": [
+          2.0402,
+          2.1048
+        ]
+      }
+    }
+  },
+  "surface_volume_resource_scaling": {
+    "charter_scope": "Pure geometric isoperimetric, Hong-Kung I/O tiling, and graph-separator mathematics only.",
+    "orthotope_surface_to_volume_rows": [
+      {
+        "dimension_d": 1,
+        "volume_V": 4096,
+        "isotropic_cube_side": 4096.0,
+        "isotropic_cube_S_over_V": 0.000488,
+        "anisotropic_slab_S_over_V": 0.000488,
+        "slab_communication_overhead_x": 1.0
+      },
+      {
+        "dimension_d": 2,
+        "volume_V": 4096,
+        "isotropic_cube_side": 64.0,
+        "isotropic_cube_S_over_V": 0.0625,
+        "anisotropic_slab_S_over_V": 2.000488,
+        "slab_communication_overhead_x": 32.008
+      },
+      {
+        "dimension_d": 3,
+        "volume_V": 4096,
+        "isotropic_cube_side": 16.0,
+        "isotropic_cube_S_over_V": 0.375,
+        "anisotropic_slab_S_over_V": 4.000488,
+        "slab_communication_overhead_x": 10.668
+      },
+      {
+        "dimension_d": 4,
+        "volume_V": 4096,
+        "isotropic_cube_side": 8.0,
+        "isotropic_cube_S_over_V": 1.0,
+        "anisotropic_slab_S_over_V": 6.000488,
+        "slab_communication_overhead_x": 6.0
+      }
+    ],
+    "hong_kung_gemm_tiling_rows": [
+      {
+        "tile_side_r": 4,
+        "tile_fast_mem_words_3r2": 48,
+        "dram_bytes_moved_fp32": 34078720,
+        "arithmetic_intensity_flops_per_byte": 0.9846
+      },
+      {
+        "tile_side_r": 8,
+        "tile_fast_mem_words_3r2": 192,
+        "dram_bytes_moved_fp32": 17301504,
+        "arithmetic_intensity_flops_per_byte": 1.9394
+      },
+      {
+        "tile_side_r": 16,
+        "tile_fast_mem_words_3r2": 768,
+        "dram_bytes_moved_fp32": 8912896,
+        "arithmetic_intensity_flops_per_byte": 3.7647
+      },
+      {
+        "tile_side_r": 32,
+        "tile_fast_mem_words_3r2": 3072,
+        "dram_bytes_moved_fp32": 4718592,
+        "arithmetic_intensity_flops_per_byte": 7.1111
+      },
+      {
+        "tile_side_r": 64,
+        "tile_fast_mem_words_3r2": 12288,
+        "dram_bytes_moved_fp32": 2621440,
+        "arithmetic_intensity_flops_per_byte": 12.8
+      }
+    ],
+    "local_polynomial_compute_vs_16MB_dram_lut": {
+      "horner_deg7_bytes": 64,
+      "horner_max_abs_err": 0.0002555903759630107,
+      "horner_65k_eval_ms": 0.1798,
+      "dram_lut_bytes": 16777216,
+      "dram_lut_max_abs_err": 1.1219913886861832e-12,
+      "dram_lut_65k_eval_ms": 0.4734,
+      "local_compute_beats_dram_lut_speedup_x": 2.63
+    }
+  }
+}

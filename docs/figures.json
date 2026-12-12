@@ -244,7 +244,7 @@
       },
       {
         "label": "Mechanism confirmed",
-        "value": 154,
+        "value": 159,
         "entity": "shared",
         "note": "the cause was isolated"
       },
@@ -267,7 +267,7 @@
         "note": "withdrawn in writing"
       }
     ],
-    "fence": "docs/FINDINGS.md · 507 curated claims · recounted from the source at build time",
+    "fence": "docs/FINDINGS.md · 512 curated claims · recounted from the source at build time",
     "fence_ids": []
   }
 }
