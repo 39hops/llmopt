@@ -1,0 +1,760 @@
+{
+  "study_id": "CAD-MOD3-2-ROBUST-EMBED-0-EXACT-QUOTIENT-0-LARGE-IRKA-0-AND-BOUNDS-0",
+  "prereg_id": "PRE-REG CAD-MOD3-2-ROBUST-EMBED-0-EXACT-QUOTIENT-0-LARGE-IRKA-0-AND-BOUNDS-0",
+  "date_utc": "2026-12-12",
+  "git_branch": "research/2026-12-12-phase-l-kl-geometry-structural-recovery-law-opt",
+  "git_head_at_run": "ffa1194f65a97b128e1836023f97106e868fdde7",
+  "baseline_main_sha": "ffa1194f65a97b128e1836023f97106e868fdde7",
+  "provenance_note": "Executed pre-commit on branch research/2026-12-12-phase-l-kl-geometry-structural-recovery-law-opt at Phase K baseline HEAD; script_sha256 and module_sha256s bind the exact committed sources byte-for-bit.",
+  "script_relpath": "scripts/study_cad_mod3_exact_quotient_large_irka_and_auto_bounds.py",
+  "script_sha256": "cb345d716d121d92536fa3fb5335f0ae35d8752829e6b0f948329eb6e59a6f29",
+  "module_sha256s": {
+    "llmopt/weightspace/cad_mod3_quotient_irka_and_bounds.py": "7bf8abe6e0020babedeec68ddb36c6812fd81575fe1feb1c2222c2c056d0adf1",
+    "llmopt/weightspace/exact_operator_quotient_irka_and_commutant.py": "0db3cb1eb42af62a2105ef3880520e473b45b9776459524af15297f4f2aa9680",
+    "llmopt/weightspace/periodic_width_relu_rank2_and_tradeoff.py": "0da4d94a380b5a9b6733f5cd3189ed224669bfff12efd2b97847ba6caefa8ce2",
+    "llmopt/weightspace/factorial_jepa_certified_search_dag_and_wimp.py": "5e1c9f18b33b18b9935779a2031a6e0674c98c20c1fcd46ea8c85889e996583f"
+  },
+  "runtime_environment": {
+    "python_version": "3.12.4",
+    "platform": "darwin",
+    "scipy_imported": false
+  },
+  "wall_clock_s": {
+    "cad_mod3_closure_s": 236.2338,
+    "robust_embedding_s": 3.1659,
+    "exact_quotient_multiplicity_s": 0.0219,
+    "sparse_irka_n8192_s": 0.0975,
+    "autonomous_certified_bounds_s": 0.2411,
+    "total_wall_s": 239.7602
+  },
+  "cad_weak_tie_mod3_closure": {
+    "scope_fence": "Exact Fraction Simplicial CAD + Bernstein-Farkas certificate applies strictly to 1-layer width-2 unrestricted rank-2 ReLU on p = 3 (certifying 26,268+ / 26,565 cones in exact Fraction arithmetic and isolating the projective blow-up corner locus w_1=0, w_2=0, w_1=w_2, det[w_1,w_2]=0 where dual margin == 0); 2-layer shared-embedding width-2 ReLU succeeds on p = 3 (120 B cold WRLU witness), and p >= 5 remains fenced.",
+    "projective_blowup_corner_anatomy": "Remaining unclosed triangles concentrate exclusively around the 3 projective singular corners w_1=0, w_2=0, and w_1=w_2 (plus the rank-1 collinear diagonal det[w_1,w_2]=0 on shared neuron rays h_1=h_2), where all nonpositive Farkas rows vanish identically (z_opt == 0 weak tie, strict margin infeasible; polar blow-up Bl_{(0,0)} required to factor out r > 0).",
+    "single_neuron_realizable_patterns": 230,
+    "total_unordered_cone_pairs": 26565,
+    "stage0_zero_collision_cones": 17026,
+    "stage12_eliminated_orbits": 291,
+    "stage12_eliminated_cones": 8750,
+    "stage3_bilinear_orbits_total": 34,
+    "stage3_bilinear_orbits_certified": 19,
+    "stage3_bilinear_cones_certified": 492,
+    "total_cones_certified_infeasible_exact_q": 26268,
+    "exact_closure_percentage": 98.881988,
+    "complete_100pct_p3_1layer_impossibility_proved": false,
+    "orbit_3_and_orbit_20_explicitly_closed": false,
+    "total_const_y_boxes_certified": 2366,
+    "total_bernstein_farkas_triangles_certified": 1749,
+    "wall_s": 236.2335,
+    "depth2_shared_120B_cold_witness_reverified": {
+      "modulus_p": 3,
+      "depth_L": 2,
+      "shared_embeddings": true,
+      "serialized_bytes": 120,
+      "exact_fraction_correct": 9,
+      "total_pairs": 9,
+      "exact_100pct_verified": true,
+      "min_logit_margin_float": 1.9466118279289786
+    },
+    "stage3_orbit_details": [
+      {
+        "orbit_index": 0,
+        "s1": "000011011",
+        "s2": "011111111",
+        "cones": 9,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 74,
+        "bernstein_triangles_certified": 80,
+        "remaining_triangles": 796
+      },
+      {
+        "orbit_index": 1,
+        "s1": "000011011",
+        "s2": "111101111",
+        "cones": 18,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 38,
+        "bernstein_triangles_certified": 81,
+        "remaining_triangles": 795
+      },
+      {
+        "orbit_index": 2,
+        "s1": "000011011",
+        "s2": "111111111",
+        "cones": 9,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 74,
+        "bernstein_triangles_certified": 79,
+        "remaining_triangles": 797
+      },
+      {
+        "orbit_index": 3,
+        "s1": "000011111",
+        "s2": "011111111",
+        "cones": 36,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 74,
+        "bernstein_triangles_certified": 76,
+        "remaining_triangles": 800
+      },
+      {
+        "orbit_index": 4,
+        "s1": "000011111",
+        "s2": "101101100",
+        "cones": 18,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 77,
+        "bernstein_farkas_triangles_certified": 32,
+        "triangle_bisections": 0
+      },
+      {
+        "orbit_index": 5,
+        "s1": "000011111",
+        "s2": "101101101",
+        "cones": 36,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 63,
+        "bernstein_farkas_triangles_certified": 270,
+        "triangle_bisections": 14
+      },
+      {
+        "orbit_index": 6,
+        "s1": "000011111",
+        "s2": "111101100",
+        "cones": 36,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 77,
+        "bernstein_farkas_triangles_certified": 32,
+        "triangle_bisections": 0
+      },
+      {
+        "orbit_index": 7,
+        "s1": "000011111",
+        "s2": "111101101",
+        "cones": 36,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 70,
+        "bernstein_farkas_triangles_certified": 158,
+        "triangle_bisections": 14
+      },
+      {
+        "orbit_index": 8,
+        "s1": "000011111",
+        "s2": "111111100",
+        "cones": 36,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 93,
+        "bernstein_farkas_triangles_certified": 103,
+        "triangle_bisections": 3
+      },
+      {
+        "orbit_index": 9,
+        "s1": "000011111",
+        "s2": "111111101",
+        "cones": 36,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 70,
+        "bernstein_farkas_triangles_certified": 144,
+        "triangle_bisections": 0
+      },
+      {
+        "orbit_index": 10,
+        "s1": "000011111",
+        "s2": "111111110",
+        "cones": 36,
+        "certified_on": "EXHAUSTIVE_AXIS_ORDER_SUBCONES_1",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 77,
+        "bernstein_farkas_triangles_certified": 32
+      },
+      {
+        "orbit_index": 11,
+        "s1": "000011111",
+        "s2": "111111111",
+        "cones": 36,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 66,
+        "bernstein_triangles_certified": 196,
+        "remaining_triangles": 748
+      },
+      {
+        "orbit_index": 12,
+        "s1": "000111111",
+        "s2": "011011011",
+        "cones": 9,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 43,
+        "bernstein_triangles_certified": 299,
+        "remaining_triangles": 757
+      },
+      {
+        "orbit_index": 13,
+        "s1": "000111111",
+        "s2": "011111111",
+        "cones": 18,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 64,
+        "bernstein_farkas_triangles_certified": 0,
+        "triangle_bisections": 0
+      },
+      {
+        "orbit_index": 14,
+        "s1": "000111111",
+        "s2": "111001101",
+        "cones": 36,
+        "certified_on": "EXHAUSTIVE_AXIS_ORDER_SUBCONES_1",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 90,
+        "bernstein_farkas_triangles_certified": 66
+      },
+      {
+        "orbit_index": 15,
+        "s1": "000111111",
+        "s2": "111001111",
+        "cones": 36,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 30,
+        "bernstein_triangles_certified": 155,
+        "remaining_triangles": 789
+      },
+      {
+        "orbit_index": 16,
+        "s1": "000111111",
+        "s2": "111011011",
+        "cones": 18,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 50,
+        "bernstein_triangles_certified": 162,
+        "remaining_triangles": 782
+      },
+      {
+        "orbit_index": 17,
+        "s1": "000111111",
+        "s2": "111011111",
+        "cones": 36,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 11,
+        "bernstein_triangles_certified": 185,
+        "remaining_triangles": 803
+      },
+      {
+        "orbit_index": 18,
+        "s1": "000111111",
+        "s2": "111111111",
+        "cones": 6,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 64,
+        "bernstein_farkas_triangles_certified": 0,
+        "triangle_bisections": 0
+      },
+      {
+        "orbit_index": 19,
+        "s1": "001001111",
+        "s2": "111111111",
+        "cones": 9,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 10,
+        "bernstein_triangles_certified": 181,
+        "remaining_triangles": 1131
+      },
+      {
+        "orbit_index": 20,
+        "s1": "001011111",
+        "s2": "011111111",
+        "cones": 18,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 74,
+        "bernstein_triangles_certified": 72,
+        "remaining_triangles": 804
+      },
+      {
+        "orbit_index": 21,
+        "s1": "001011111",
+        "s2": "111111110",
+        "cones": 18,
+        "certified_on": "EXHAUSTIVE_AXIS_ORDER_SUBCONES_3",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 231,
+        "bernstein_farkas_triangles_certified": 96
+      },
+      {
+        "orbit_index": 22,
+        "s1": "001011111",
+        "s2": "111111111",
+        "cones": 18,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 66,
+        "bernstein_triangles_certified": 104,
+        "remaining_triangles": 840
+      },
+      {
+        "orbit_index": 23,
+        "s1": "001101111",
+        "s2": "101111111",
+        "cones": 18,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 64,
+        "bernstein_farkas_triangles_certified": 0,
+        "triangle_bisections": 0
+      },
+      {
+        "orbit_index": 24,
+        "s1": "001101111",
+        "s2": "111110010",
+        "cones": 9,
+        "certified_on": "EXHAUSTIVE_AXIS_ORDER_SUBCONES_2",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 167,
+        "bernstein_farkas_triangles_certified": 96
+      },
+      {
+        "orbit_index": 25,
+        "s1": "001101111",
+        "s2": "111110110",
+        "cones": 36,
+        "certified_on": "EXHAUSTIVE_AXIS_ORDER_SUBCONES_6",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 501,
+        "bernstein_farkas_triangles_certified": 288
+      },
+      {
+        "orbit_index": 26,
+        "s1": "001101111",
+        "s2": "111111110",
+        "cones": 18,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 17,
+        "bernstein_triangles_certified": 86,
+        "remaining_triangles": 746
+      },
+      {
+        "orbit_index": 27,
+        "s1": "001101111",
+        "s2": "111111111",
+        "cones": 18,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 64,
+        "bernstein_farkas_triangles_certified": 0,
+        "triangle_bisections": 0
+      },
+      {
+        "orbit_index": 28,
+        "s1": "001111111",
+        "s2": "011111111",
+        "cones": 36,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 64,
+        "bernstein_farkas_triangles_certified": 0,
+        "triangle_bisections": 0
+      },
+      {
+        "orbit_index": 29,
+        "s1": "001111111",
+        "s2": "111100111",
+        "cones": 18,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 30,
+        "bernstein_triangles_certified": 207,
+        "remaining_triangles": 737
+      },
+      {
+        "orbit_index": 30,
+        "s1": "001111111",
+        "s2": "111110110",
+        "cones": 9,
+        "status": "BUDGET_EXCEEDED",
+        "const_y_boxes": 17,
+        "bernstein_triangles_certified": 34,
+        "remaining_triangles": 798
+      },
+      {
+        "orbit_index": 31,
+        "s1": "001111111",
+        "s2": "111110111",
+        "cones": 36,
+        "certified_on": "EXHAUSTIVE_AXIS_ORDER_SUBCONES_6",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 402,
+        "bernstein_farkas_triangles_certified": 432
+      },
+      {
+        "orbit_index": 32,
+        "s1": "001111111",
+        "s2": "111111111",
+        "cones": 18,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 64,
+        "bernstein_farkas_triangles_certified": 0,
+        "triangle_bisections": 0
+      },
+      {
+        "orbit_index": 33,
+        "s1": "011111111",
+        "s2": "111101111",
+        "cones": 9,
+        "certified_on": "UNCONSTRAINED_CONE_DIRECT",
+        "status": "CERTIFIED_INFEASIBLE_EXACT_CAD_BERNSTEIN_FARKAS_Q",
+        "const_y_boxes_certified": 64,
+        "bernstein_farkas_triangles_certified": 0,
+        "triangle_bisections": 0
+      }
+    ]
+  },
+  "robust_representation_embedding": {
+    "modulus_p": 17,
+    "expressive_vs_robust_vs_learnable_separation_verified": true,
+    "families": [
+      {
+        "family": "F1_1D_Scalar_Phase_Cos",
+        "dimension_d": 1,
+        "num_parameters": 68,
+        "fp64_min_logit_margin": 0.00115,
+        "feature_gram_cond_kappa": 29.365,
+        "accuracy_by_quant_bits": {
+          "3bit": 0.1176,
+          "4bit": 0.173,
+          "6bit": 0.4948,
+          "8bit": 0.7647,
+          "16bit": 1.0
+        },
+        "noisy_sigma0p05_6bit_acc": 0.6367,
+        "full_table_gradient_discoverability_rate": 0.0,
+        "min_quant_bits_for_100pct": 16,
+        "economical_100pct_total_bytes_B_econ": 148
+      },
+      {
+        "family": "F2_2D_Circular_CosSin",
+        "dimension_d": 2,
+        "num_parameters": 68,
+        "fp64_min_logit_margin": 0.067528,
+        "feature_gram_cond_kappa": 1.0,
+        "accuracy_by_quant_bits": {
+          "3bit": 0.1903,
+          "4bit": 0.3875,
+          "6bit": 0.9862,
+          "8bit": 1.0,
+          "16bit": 1.0
+        },
+        "noisy_sigma0p05_6bit_acc": 0.9343,
+        "full_table_gradient_discoverability_rate": 1.0,
+        "min_quant_bits_for_100pct": 8,
+        "economical_100pct_total_bytes_B_econ": 80
+      },
+      {
+        "family": "F3_4D_TwoFreq_Fourier",
+        "dimension_d": 4,
+        "num_parameters": 136,
+        "fp64_min_logit_margin": 0.328519,
+        "feature_gram_cond_kappa": 1.0,
+        "accuracy_by_quant_bits": {
+          "3bit": 0.1972,
+          "4bit": 0.4083,
+          "6bit": 0.9965,
+          "8bit": 1.0,
+          "16bit": 1.0
+        },
+        "noisy_sigma0p05_6bit_acc": 0.9758,
+        "full_table_gradient_discoverability_rate": 1.0,
+        "min_quant_bits_for_100pct": 8,
+        "economical_100pct_total_bytes_B_econ": 148
+      },
+      {
+        "family": "F4_6D_MultiFreq_Redundant_Fourier",
+        "dimension_d": 6,
+        "num_parameters": 204,
+        "fp64_min_logit_margin": 1.23625,
+        "feature_gram_cond_kappa": 1.0,
+        "accuracy_by_quant_bits": {
+          "3bit": 0.2007,
+          "4bit": 0.4083,
+          "6bit": 0.9965,
+          "8bit": 1.0,
+          "16bit": 1.0
+        },
+        "noisy_sigma0p05_6bit_acc": 0.9931,
+        "full_table_gradient_discoverability_rate": 1.0,
+        "min_quant_bits_for_100pct": 8,
+        "economical_100pct_total_bytes_B_econ": 216
+      },
+      {
+        "family": "F4b_16D_Hadamard_Simplex_ErrorCorrecting",
+        "dimension_d": 16,
+        "num_parameters": 544,
+        "fp64_min_logit_margin": 8.5,
+        "feature_gram_cond_kappa": 1.0,
+        "accuracy_by_quant_bits": {
+          "3bit": 0.2007,
+          "4bit": 0.4083,
+          "6bit": 1.0,
+          "8bit": 1.0,
+          "16bit": 1.0
+        },
+        "noisy_sigma0p05_6bit_acc": 1.0,
+        "full_table_gradient_discoverability_rate": 1.0,
+        "min_quant_bits_for_100pct": 6,
+        "economical_100pct_total_bytes_B_econ": 420
+      },
+      {
+        "family": "F5_3D_Width3_ReLU_Piecewise",
+        "dimension_d": 3,
+        "num_parameters": 173,
+        "fp64_min_logit_margin": 1.0,
+        "feature_gram_cond_kappa": 26636.347,
+        "accuracy_by_quant_bits": {
+          "3bit": 0.0588,
+          "4bit": 0.0588,
+          "6bit": 0.0588,
+          "8bit": 0.173,
+          "16bit": 1.0
+        },
+        "noisy_sigma0p05_6bit_acc": 0.0623,
+        "full_table_gradient_discoverability_rate": 0.0,
+        "min_quant_bits_for_100pct": 16,
+        "economical_100pct_total_bytes_B_econ": 358
+      },
+      {
+        "family": "F6_Exact_Zp_Integer_Generator",
+        "dimension_d": 1,
+        "num_parameters": 3,
+        "fp64_min_logit_margin": 1.0,
+        "feature_gram_cond_kappa": 1.0,
+        "accuracy_by_quant_bits": {
+          "3bit": 0.1246,
+          "4bit": 0.4706,
+          "6bit": 1.0,
+          "8bit": 1.0,
+          "16bit": 1.0
+        },
+        "noisy_sigma0p05_6bit_acc": 1.0,
+        "full_table_gradient_discoverability_rate": 1.0,
+        "min_quant_bits_for_100pct": 6,
+        "economical_100pct_total_bytes_B_econ": 3
+      }
+    ]
+  },
+  "exact_quotient_multiplicity": {
+    "yun_exact_rational_squarefree_factorization_verified": true,
+    "companion_mpmath_iv_jordan_max_width": 1.9149742861513378e-32,
+    "fair_active_mode_byte_accounting": {
+      "d_eff": 6,
+      "p_sensors": 4,
+      "active_mode_raw_payload_fp64_bytes": 240,
+      "active_mode_framed_container_fp64_bytes": 254,
+      "wqot_v2_companion_container_fp64_bytes": 254,
+      "size_ratio_vs_active_mode_spectral": 1.0,
+      "structural_advantage_of_wqot_v2": "Matches active-mode spectral factors byte-for-byte (254 B framed / 240 B raw) on distinct spectra while remaining nonsingular, root-finding-free, and machine-exact across clustered and defective Jordan coalescences where eigenvector conditioning blows up (> 1e8)."
+    },
+    "clustered_and_defective_spectral_sweep": [
+      {
+        "regime": "D1_WellSeparated_1e-1",
+        "eigenvalue_gap_delta": 0.1,
+        "wqot_v1_bytes": 174,
+        "wqot_v2_bytes": 174,
+        "wqot_v1_rootcluster_fp64_exp_max_err": 3.0253577421035516e-15,
+        "wqot_v2_rootfree_companion_fp64_exp_max_err": 6.161737786669619e-15,
+        "wqot_v1_fp32_wilkinson_exp_max_err": 3.136614008247829e-07,
+        "wqot_v2_fp32_companion_exp_max_err": 3.1366139709165797e-07,
+        "naive_eigenvector_cond": 1.82
+      },
+      {
+        "regime": "D2_Moderate_1e-2",
+        "eigenvalue_gap_delta": 0.01,
+        "wqot_v1_bytes": 174,
+        "wqot_v2_bytes": 174,
+        "wqot_v1_rootcluster_fp64_exp_max_err": 2.192690473634684e-15,
+        "wqot_v2_rootfree_companion_fp64_exp_max_err": 2.6367796834847468e-15,
+        "wqot_v1_fp32_wilkinson_exp_max_err": 7.955287208982753e-07,
+        "wqot_v2_fp32_companion_exp_max_err": 7.955287237848552e-07,
+        "naive_eigenvector_cond": 1.82
+      },
+      {
+        "regime": "D3_SubThreshold_ClusterTrap_4e-4",
+        "eigenvalue_gap_delta": 0.0004,
+        "wqot_v1_bytes": 174,
+        "wqot_v2_bytes": 174,
+        "wqot_v1_rootcluster_fp64_exp_max_err": 1.7156079473723551e-09,
+        "wqot_v2_rootfree_companion_fp64_exp_max_err": 1.3405943022348765e-14,
+        "wqot_v1_fp32_wilkinson_exp_max_err": 3.4434362992941114e-07,
+        "wqot_v2_fp32_companion_exp_max_err": 3.4434364371005444e-07,
+        "naive_eigenvector_cond": 1.82
+      },
+      {
+        "regime": "D4_Tight_1e-5",
+        "eigenvalue_gap_delta": 1e-05,
+        "wqot_v1_bytes": 174,
+        "wqot_v2_bytes": 174,
+        "wqot_v1_rootcluster_fp64_exp_max_err": 1.0737938316296436e-12,
+        "wqot_v2_rootfree_companion_fp64_exp_max_err": 1.3600232051658168e-14,
+        "wqot_v1_fp32_wilkinson_exp_max_err": 4.813120097896251e-07,
+        "wqot_v2_fp32_companion_exp_max_err": 4.819388122051516e-07,
+        "naive_eigenvector_cond": 1.82
+      },
+      {
+        "regime": "D5_NearCoalescent_1e-8",
+        "eigenvalue_gap_delta": 1e-08,
+        "wqot_v1_bytes": 174,
+        "wqot_v2_bytes": 174,
+        "wqot_v1_rootcluster_fp64_exp_max_err": 1.8318679906315083e-15,
+        "wqot_v2_rootfree_companion_fp64_exp_max_err": 1.1171619185290638e-14,
+        "wqot_v1_fp32_wilkinson_exp_max_err": 2.939114060879211e-07,
+        "wqot_v2_fp32_companion_exp_max_err": 2.945382137214958e-07,
+        "naive_eigenvector_cond": 1.82
+      },
+      {
+        "regime": "D6_ExactDefective_Jordan_0",
+        "eigenvalue_gap_delta": 0.0,
+        "wqot_v1_bytes": 174,
+        "wqot_v2_bytes": 174,
+        "wqot_v1_rootcluster_fp64_exp_max_err": 1.6653345369377348e-15,
+        "wqot_v2_rootfree_companion_fp64_exp_max_err": 6.50868248186498e-15,
+        "wqot_v1_fp32_wilkinson_exp_max_err": 7.494132102658924e-07,
+        "wqot_v2_fp32_companion_exp_max_err": 7.493594208485277e-07,
+        "naive_eigenvector_cond": 3.45010793632443e+31
+      }
+    ]
+  },
+  "sparse_preconditioned_irka_n8192": {
+    "ambient_dim_n": 8192,
+    "reduced_dim_m": 6,
+    "sparse_storage_bytes_pentadiag": 327680,
+    "wmob_cold_container_bytes": 863,
+    "byte_compression_vs_sparse_bands_x": 379.7,
+    "prebuild_direction_dispatch": {
+      "effective_observability_rank_r_obs": 3,
+      "dispatched_mode": "DUAL_ADJOINT_OUTPUT_IRKA"
+    },
+    "preconditioned_bicgstab_qualification": {
+      "total_bicgstab_iters_across_24_irka_solves": 48,
+      "mean_iters_per_shifted_solve": 2.0,
+      "bicgstab_vs_exact_pentadiag_lu_rel_diff": 6.017052973043926e-12
+    },
+    "accuracy_and_cold_verification": {
+      "primal_input_only_rk_24shift_weighted_rel_err": 0.039623,
+      "adjoint_tangential_irka_24shift_weighted_rel_err": 0.026902,
+      "irka_gain_over_primal_rk_x": 1.47,
+      "cold_subprocess_vs_inproc_max_abs_diff": 0.0
+    },
+    "wall_clock_amortization_n8192": {
+      "irka_build_wall_ms": 21.159,
+      "primal_build_wall_ms": 3.145,
+      "direct_sparse_bicgstab_per_query_ms": 0.5039,
+      "wmob_reduced_per_query_ms": 0.00517,
+      "per_query_speedup_after_build_x": 97.4,
+      "finite_breakeven_queries_Q_star_wall": 43,
+      "finite_breakeven_consumers_8q_K_star_wall": 6
+    },
+    "accretivity_vs_hurwitz_audit_PL_CERT_8": {
+      "n8192_full_operator_sym_gershgorin_lb": 0.33,
+      "n8192_reduced_galerkin_min_sym_eig": 0.357992,
+      "accretivity_inherited_strictly_positive": true,
+      "accretive_reduced_max_exp_2norm": 0.930905,
+      "hurwitz_nonaccretive_control_min_re_eig": 1.0,
+      "hurwitz_nonaccretive_control_min_sym_eig": -2.007016,
+      "hurwitz_nonaccretive_transient_exp_2norm_growth": 17.1583
+    }
+  },
+  "autonomous_certified_math_bounds": {
+    "adversarial_guard_soundness_traps": {
+      "intergrid_pole_24x_minus_25_on_0_2": {
+        "sturm_exact_root_count_on_0_2": 1,
+        "sampled_25pt_grid_falsely_cancels_pole": true,
+        "exact_sturm_guard_soundly_blocks_pole": true
+      },
+      "degree25_vanishing_nodal_polynomial_alias": {
+        "vanishes_identically_on_all_25_grid_points": true,
+        "max_float_grid_val": 5.513960808552543e+21,
+        "nonzero_exact_offgrid_at_1_over_24": true
+      }
+    },
+    "autonomous_certified_search_5tasks": {
+      "zero_manual_lb_tables_used": true,
+      "all_autonomous_lbs_admissible": true,
+      "all_rewrites_bivariate_sturm_certified": true,
+      "mean_expansion_reduction_vs_dijkstra_x": 11.67,
+      "mean_wall_clock_speedup_vs_dijkstra_incl_sturm_x": 4.71,
+      "rows": [
+        {
+          "task": "A1_DiffOfSquares_Quotient",
+          "initial_cost": 18,
+          "autonomous_derived_lb": 4,
+          "lb_method": "EXACT_COPRIME_POLYNOMIAL_DEGREE_INVARIANT",
+          "dijkstra_best_cost": 4,
+          "dijkstra_expansions": 420,
+          "dijkstra_wall_ms": 30.409,
+          "autonomous_sturm_best_cost": 4,
+          "autonomous_sturm_expansions": 2,
+          "autonomous_sturm_wall_ms_incl_gcd_sturm": 0.789,
+          "certified_global_optimum_hit_lb": true,
+          "exact_bivariate_sturm_equivalence_verified": true
+        },
+        {
+          "task": "A2_CommonFactor_Bivariate_Rat",
+          "initial_cost": 35,
+          "autonomous_derived_lb": 14,
+          "lb_method": "EXACT_COPRIME_RATIONAL_GCD_DEGREE_INVARIANT",
+          "dijkstra_best_cost": 14,
+          "dijkstra_expansions": 420,
+          "dijkstra_wall_ms": 56.523,
+          "autonomous_sturm_best_cost": 14,
+          "autonomous_sturm_expansions": 2,
+          "autonomous_sturm_wall_ms_incl_gcd_sturm": 1.243,
+          "certified_global_optimum_hit_lb": true,
+          "exact_bivariate_sturm_equivalence_verified": true
+        },
+        {
+          "task": "A3_Distribute_Cancel_Sub",
+          "initial_cost": 22,
+          "autonomous_derived_lb": 1,
+          "lb_method": "EXACT_COPRIME_POLYNOMIAL_DEGREE_INVARIANT",
+          "dijkstra_best_cost": 1,
+          "dijkstra_expansions": 420,
+          "dijkstra_wall_ms": 29.599,
+          "autonomous_sturm_best_cost": 1,
+          "autonomous_sturm_expansions": 106,
+          "autonomous_sturm_wall_ms_incl_gcd_sturm": 19.924,
+          "certified_global_optimum_hit_lb": true,
+          "exact_bivariate_sturm_equivalence_verified": true
+        },
+        {
+          "task": "A4_Factored_Zero_Collapse",
+          "initial_cost": 20,
+          "autonomous_derived_lb": 1,
+          "lb_method": "EXACT_ZERO_CONSTANT_1",
+          "dijkstra_best_cost": 1,
+          "dijkstra_expansions": 420,
+          "dijkstra_wall_ms": 24.466,
+          "autonomous_sturm_best_cost": 1,
+          "autonomous_sturm_expansions": 68,
+          "autonomous_sturm_wall_ms_incl_gcd_sturm": 18.58,
+          "certified_global_optimum_hit_lb": true,
+          "exact_bivariate_sturm_equivalence_verified": true
+        },
+        {
+          "task": "A5_Safe_Denom_Irreducible_Rat",
+          "initial_cost": 35,
+          "autonomous_derived_lb": 14,
+          "lb_method": "EXACT_COPRIME_RATIONAL_GCD_DEGREE_INVARIANT",
+          "dijkstra_best_cost": 14,
+          "dijkstra_expansions": 420,
+          "dijkstra_wall_ms": 56.297,
+          "autonomous_sturm_best_cost": 14,
+          "autonomous_sturm_expansions": 2,
+          "autonomous_sturm_wall_ms_incl_gcd_sturm": 1.328,
+          "certified_global_optimum_hit_lb": true,
+          "exact_bivariate_sturm_equivalence_verified": true
+        }
+      ]
+    }
+  }
+}

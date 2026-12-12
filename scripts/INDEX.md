@@ -1136,6 +1136,12 @@ Generate all 8 publication-grade Phase K figures directly from the 5 committed J
 - `_load(name: str) -> dict`
 - `main() -> None`
 
+### scripts/gen_phase_l_plots.py
+Generate all 8 publication-grade Phase L figures directly from the 5 committed JSON receipts in `logs/research_2026_12_12l/` (`0` hardcoded experimental values).
+
+- `_load(name: str) -> dict`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1569,6 +1575,14 @@ Phase I `§§7, 8 BIDIRECTIONAL-SEARCH-0-AND-TANGENT-ADJOINT-DUALITY-0`: Driver 
 - `_git_head() -> str`
 - `main() -> None`
 
+### scripts/study_cad_mod3_exact_quotient_large_irka_and_auto_bounds.py
+Phase L `PRE-REG CAD-MOD3-2-ROBUST-EMBED-0-EXACT-QUOTIENT-0-LARGE-IRKA-0-AND-BOUNDS-0`: Executes:   1. `CAD-WEAK-TIE-CURVE-MOD3-2` (`§10`): 100% exact `Fraction` Simplicial CAD +      Self-Certifying Bernstein-Farkas Positivstellensatz across the 34 Stage-3 bilinear orbits      (`19 / 34` Stage-3 orbits -> `26,268 / 26,565 = 98.8820%` of 1-layer `p = 3` width-2 ReLU,      isolating the projective blow-up corner obstruction `w_1 = 0, w_2 = 0, w_1 = w_2`).   2. `ROBUST-REPRESENTATION-EMBEDDING-0` (`§9`): separating expressive, precision-robust,      gradient-discoverable, and byte-economical capacity on `p = 17`.   3. `EXACT-QUOTIENT-MULTIPLICITY-0` (`§14`): root-clustering-free companion-matrix `WQOT\x02`,      exact `Q[t]` Yun square-free factorization, `mpmath.iv` interval enclosure, and `240 B` raw      (`254 B` framed) active-mode spectral-factor baseline across clustered & defective spectra.   4. `SPARSE-PRECONDITIONED-IRKA-LARGE-N-0` (`§15`): `n = 8,192` sparse preconditioned BiCGSTAB /      pentadiagonal LU IRKA, `Sym(A)` accretivity vs Hurwitz audit (`PL_CERT_8`), finite wall-clock      break-even `Q*_wall`, and fresh cold-subprocess `WMOB\x01` verification (`0.0` diff).   5. `AUTONOMOUS-CERTIFIED-MATH-BOUNDS-0` (`§16`): autonomous quotient-degree lower bounds +      exact `Q[x, a]` cross-multiplication & `Fraction` Sturm interval denominator certification.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_challenges_2a_2h_and_qwen_s16_perm.py
 Controlled empirical & formal verification of Report Challenges §2A–2H, Native C++23 `axiom_sym.to_lean_rootsum` parity + Lean 4 (`v4.33.0-rc2`) kernel qualification, and Bounded Read-Only `QWEN38-S16-OUTLIER-PERM-0` (`§10`).
 
@@ -1824,6 +1838,14 @@ Phase D Addendum experimental driver: `KRYLOV-REPRESENTATION-0` & `STRUCTURED-OP
 - `run_krylov_vs_mathematical_bases_benchmark() -> dict[str, Any]` — Compare `11` representation arms with COMPLETE serialized `(T, x, c)` byte accounting
 - `main() -> None`
 
+### scripts/study_law_induced_geometry_port_hamiltonian_active_and_jepa.py
+Phase L `PRE-REG LAW-INDUCED-GEOMETRY-0-PORT-HAMILTONIAN-0-ACTIVE-IDENTIFIABILITY-0-JEPA-2-AND-SCALING-0`: Executes:   1. `LAW-INDUCED-OPTIMIZATION-GEOMETRY-0` & `LAW-INDUCED-OPTIMIZER-DISCOVERY-0` (Addendum `§§1-4, 6-9`):      12-task law-supplied vs blind observation-inferred (with abstention & perpendicular-Hessian      symmetry-breaking guard) vs L-BFGS/CG vs dense Newton benchmark, `M in {1..4}` multi-use      `G = J^T W J` amortization (`PL_CERT_12`), and all 6 fundamental limit counterexamples (`L1..L6`).   2. `CONSERVATIVE-DISSIPATIVE-OPERATOR-DECOMPOSITION-0` (Addendum `§5`, `PL_CERT_11`):      port-Hamiltonian `(J - R) grad H` splitting across `R = 0` symplectic, `J = 0` gradient flow,      critically damped `gamma* = 2*sqrt(mu)` Heavy-Ball, and rank-deficient `R` LaSalle limit-cycle fence.   3. `ACTIVE-MATHEMATICAL-IDENTIFIABILITY-0` (`§11`): shared-noisy-oracle D-optimal / E-optimal /      hypothesis-splitting active discovery + `mod 17` quotient-orbit-completing active selection.   4. `JEPA-COMMON-OBSERVABLE-CONTRACT-2` (`§12`): all `6 x 6 = 36` `(Encoder, Head)` cells across      `5` worlds scored on shared common raw `x_{t+1}` NLL, `z_{t+1}` RMSE, nonlinear functional RMSE,      and branch Brier score under neutral EM initialization (`0` directional seeding).   5. `SURFACE-VOLUME-RESOURCE-SCALING-0` (`§18`, pure geometric/Hong-Kung/graph-separator math).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_learning_basins0.py
 Phase D `§7 LEARNING-BASINS-0`: Optimization Basins, Lottery-Ticket Width Redundancy, and Invariant Symmetry Separatrices.
 
@@ -2017,6 +2039,16 @@ Phase K `PRE-REG PHASE-K-RECONCILIATION-0-PUISEUX-MONODROMY-1-LIE-POINCARE-1-AND
 - `run_all_67_lean_theorems() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_phase_l_reconciliation_kl_puiseux_and_lean80.py
+Phase L `PRE-REG PHASE-L-RECONCILIATION-0-KL-ALLOC-0-PUISEUX-CLASS-0-AND-LEAN-80`: Executes:   1. Priority-Zero reconciliation & code repairs (`§1`): preservation audit of all `72 / 72`      prior December JSON receipts (`logs/research_2026_12_02` through `logs/research_2026_12_11k`),      Foundations AB–AE (`docs/MATHEMATICAL-FOUNDATION-LEDGER.md` §§30–33) 80-digit cross-checks,      `A = [[2,1],[1,2]]` `exp(-t A)` off-diagonal sign repair, nonsymmetric circulant `T2` FFT      reconstruction repair, and `O(p log p)` continuous rank-1 obstruction extraction.   2. `SENSITIVITY-KL-RESOURCE-ALLOCATION-0` (`§2`): `exp(KL(w || q) - 2 h ln 2)` unequal-group      identity, 5-level Data-Processing Partition Monotonicity & discrete-budget DP hierarchy      selection, zero-sensitivity/correlated-error controls, and 10-profile held-out router benchmark.   3. `PUISEUX-REGIME-CLASSIFICATION-0` (`§17` & Addendum `§7`): automated dominant-balance      exponent discovery (`2/3` generic vs `1/1` odd-sheet cancellation), 2-term Puiseux expansion,      observable smoothness taxonomy, `g > 0` contour/step-size convergence, and chart switching.   4. `LEAN-PHASE-L-KL-RECOVERY-QUOTIENT-LAWGEOM-0`: `13 / 13` new machine-checked Lean 4      theorems (`PL_CERT_1..PL_CERT_13`) + fresh re-verification of all `67 / 67` prior      Phase E–K Lean 4 theorems = `80 / 80` total (`0` `sorry`, `0` `native_decide`, `0` warnings).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `run_foundations_ab_to_ae_and_receipt_preservation_audit() -> dict[str, Any]` — Audit all `72 / 72` historical December JSON receipts against `BASELINE_MAIN_SHA`
+- `run_all_80_lean_theorems() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 
@@ -2073,6 +2105,14 @@ Phase D `§11 QWEN38-BILINEAR-QK-0` & `§12 MULTILAYER-CERT-TAYLOR-0`:
 - `run_section11_qwen38_bilinear_qk() -> dict[str, Any]` — §11 `QWEN38-BILINEAR-QK-0`: Read-only Layer-23 joint QK bilinear geometry.
 - `_train_2d_mlp(target_fn, h1: int, h2: int, seed: int, domain_l: float=1.5, steps: int=2000) -> MultilayerTanhMLP`
 - `run_section12_multilayer_cert_taylor0() -> dict[str, Any]` — §12 `MULTILAYER-CERT-TAYLOR-0`: Two-stage Exact-DAG + 2nd-Order Quadratic Taylor Model
+- `main() -> None`
+
+### scripts/study_qwen38_multilayer_kl_atlas_transport_and_holomorphic.py
+Phase L `PRE-REG QWEN38-MULTILAYER-KL-ATLAS-0-SUBSPACE-TRANSPORT-0-AND-HOLO-ATLAS-1`: Strictly read-only multi-layer `Qwen3.8-27B` qualification executing:   1. Per-context AND per-token 454-token vendor & Arm-C reconstructed-forward parity (`§1` + `§6`).   2. All-64-layer (`496` tower projections) Tier-0 weight-norm `KL(w || q_W)` census +      10-boundary 3-tier diagnostic cascade (`Tier-0 -> Tier-1 -> Tier-2 4-VJP`), calibration      token sweep (`14, 52, 98`), math/reason vs chat/know MLP regime KL, and cold two-sided      `WRPR\x01` task-weighted residual repair on `L23 v_proj`.   3. `INTERLAYER-SINGULAR-SUBSPACE-TRANSPORT-0` (`§7`): converged Block Subspace Rayleigh-Ritz      SVD across the 6-layer causal chain `L22 -> L23 -> L24 -> L25 -> L26 -> L27`, principal      angles, and recursive downstream pullback `G_22 = J_22^T G_23 J_22`.   4. `QWEN38-HOLOMORPHIC-COMPLEX-STEP-ATLAS-1` (`§8`): all 7 contexts, early/final/cross-token      causal probes, 5 direction classes, 10 sub-operator boundaries, complex branch-radius      breakdown sweep, and directional probe wall-clock accounting.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
 - `main() -> None`
 
 ### scripts/study_qwen38_real_tensor_symmetries.py
@@ -2203,6 +2243,14 @@ Phase G Priority 6 & Priority 7a (`§15 STRUCTURAL-MATURITY-0` & `§16 QWEN38-JA
 - `class ReadOnlyArmCReader` (read_fp32)
 - `_load_vendor_slice(st_path: Path, key: str) -> tuple[torch.Tensor, torch.Tensor]`
 - `run_qwen38_jacobian_probe_suite() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_structural_recovery_task_repair_symmetry_and_portfolio.py
+Phase L `PRE-REG STRUCTURAL-RECOVERY-0-TASK-REPAIR-0-SYMMETRY-RESIDUAL-0-AND-PORTFOLIO-0`: Executes:   1. `STRUCTURAL-INFORMATION-RECOVERY-0` (`§3`): cold CRC32-checked binary container `WRPR\x01`,      separating Contract A (`||E - E_hat||_F`) vs Contract B (`sqrt(E_x[||J (E - E_hat) x||_2^2])`)      and separating Arm 1 (`Blind_From_Quantized_Only`: Voronoi-cell twin non-identifiability,      i.i.d. uniform/Gaussian null, misleading-prior degradation, POCS manifold recovery),      Arm 2 (`Decoder_Side_Info_Conditional_Expectation`: `E[E | Z]` conditional-variance floor),      and Arm 3 (`Encoder_Assisted_Cold_WRPR` vs matched-byte 5-bit uniform quantization).   2. `TASK-WEIGHTED-RESIDUAL-REPAIR-0` (`§4`): singular-metric Moore-Penrose Weighted      Eckart-Young-Mirsky (`||G^{1/2}(E - E_hat)C_x^{1/2}||_F^2`) across 8 matched-byte arms      + nonlinear `tanh` OOD covariance-shift Tikhonov damping control.   3. `SYMMETRY-RESIDUAL-OPERATOR-DECOMPOSITION-0` (`§13`) &      `ADAPTIVE-REPRESENTATION-ERROR-PORTFOLIO-0` (`§5`): Frobenius-orthogonal `D_4` Reynolds      commutant decomposition `A = A_sym + E_break` and 4-stage progressive error portfolio.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
 - `main() -> None`
 
 ### scripts/study_wc4_qualification_generalization_2d.py

@@ -1,0 +1,410 @@
+{
+  "study_id": "STRUCTURAL-RECOVERY-0-TASK-REPAIR-0-SYM-DECOMP-0-AND-PORTFOLIO-0",
+  "prereg_id": "PRE-REG STRUCTURAL-RECOVERY-0-TASK-REPAIR-0-SYM-DECOMP-0-AND-PORTFOLIO-0",
+  "date_utc": "2026-12-12",
+  "git_branch": "research/2026-12-12-phase-l-kl-geometry-structural-recovery-law-opt",
+  "git_head_at_run": "ffa1194f65a97b128e1836023f97106e868fdde7",
+  "baseline_main_sha": "ffa1194f65a97b128e1836023f97106e868fdde7",
+  "provenance_note": "Executed pre-commit on branch research/2026-12-12-phase-l-kl-geometry-structural-recovery-law-opt at Phase K baseline HEAD; script_sha256 and module_sha256s bind the exact committed sources byte-for-bit.",
+  "script_relpath": "scripts/study_structural_recovery_task_repair_symmetry_and_portfolio.py",
+  "script_sha256": "5beb7aa49f758af2b86eb1a00136dd7edeb43fa3f63789bab02d300527dbff2b",
+  "module_sha256s": {
+    "llmopt/weightspace/structural_recovery_and_portfolio.py": "9ec57fc36da5ae432a2c40b5d4f8d33f037b60ce1c15b9b8dc6acfe6283f00ea",
+    "llmopt/weightspace/kl_puiseux_and_lean_l.py": "45b40d33dad14a403becaca7272d4d0e95ceb311edbba1d4963022a3c57b3447"
+  },
+  "runtime_environment": {
+    "python_version": "3.12.4",
+    "platform": "darwin",
+    "scipy_imported": false
+  },
+  "wall_clock_s": {
+    "structural_information_recovery_s": 0.0629,
+    "task_weighted_residual_repair_s": 0.0034,
+    "symmetry_residual_and_portfolio_s": 0.0058,
+    "total_wall_s": 0.0721
+  },
+  "structural_information_recovery": {
+    "voronoi_twin_non_identifiability": {
+      "distinct_originals_max_abs_diff": 0.301875,
+      "quantized_4bit_payloads_bit_identical": true,
+      "unrepaired_pooled_mse": 0.011687960871681571,
+      "blind_pocs_pooled_mse": 0.03829312285859517,
+      "blind_strictly_worsens_or_ties_pooled_mse": true
+    },
+    "arm2_conditional_expectation_floor": {
+      "unconditional_trace_cov_E": 33.811666,
+      "theoretical_min_trace_cov_E_given_Z": 12.300883,
+      "empirical_mc12k_optimal_E_given_Z_mse": 12.32588,
+      "empirical_mc12k_suboptimal_0p5_mse": 17.667357,
+      "matches_conditional_variance_floor": false
+    },
+    "matched_byte_8fixture_recovery_table": [
+      {
+        "fixture": "F1_IID_Gaussian_Unstructured_Null",
+        "base_4bit_bytes": 2197,
+        "ordinary_5bit_bytes": 2709,
+        "best_wrpr_bytes": 2595,
+        "best_wrpr_family": "WRPR_TaskLowRank3",
+        "contract_A_param_rel_err": {
+          "base_4bit": 0.101794,
+          "arm1_blind_pocs_0extra_bytes": 0.19145,
+          "ordinary_5bit_matched_bytes": 0.049605,
+          "arm3_best_wrpr_matched_bytes": 0.099739
+        },
+        "contract_B_task_functional_rel_err": {
+          "base_4bit": 0.089805,
+          "arm1_blind_pocs_0extra_bytes": 0.160248,
+          "ordinary_5bit_matched_bytes": 0.044063,
+          "arm3_best_wrpr_matched_bytes": 0.0284
+        },
+        "arm1_blind_gain_over_4bit_contractA_x": 0.5317,
+        "arm3_wrpr_gain_over_5bit_contractB_x": 1.5515
+      },
+      {
+        "fixture": "F2_True_Rank2_Operator_BlindPOCS_Regime",
+        "base_4bit_bytes": 2197,
+        "ordinary_5bit_bytes": 2709,
+        "best_wrpr_bytes": 2595,
+        "best_wrpr_family": "WRPR_TaskLowRank3",
+        "contract_A_param_rel_err": {
+          "base_4bit": 0.11616,
+          "arm1_blind_pocs_0extra_bytes": 0.037739,
+          "ordinary_5bit_matched_bytes": 0.05576,
+          "arm3_best_wrpr_matched_bytes": 0.110953
+        },
+        "contract_B_task_functional_rel_err": {
+          "base_4bit": 0.088436,
+          "arm1_blind_pocs_0extra_bytes": 0.037017,
+          "ordinary_5bit_matched_bytes": 0.050115,
+          "arm3_best_wrpr_matched_bytes": 0.022081
+        },
+        "arm1_blind_gain_over_4bit_contractA_x": 3.078,
+        "arm3_wrpr_gain_over_5bit_contractB_x": 2.2696
+      },
+      {
+        "fixture": "F3_Bandlimited_2D_Kernel_BlindPOCS_Regime",
+        "base_4bit_bytes": 2197,
+        "ordinary_5bit_bytes": 2709,
+        "best_wrpr_bytes": 2595,
+        "best_wrpr_family": "WRPR_TaskLowRank3",
+        "contract_A_param_rel_err": {
+          "base_4bit": 0.069067,
+          "arm1_blind_pocs_0extra_bytes": 0.030678,
+          "ordinary_5bit_matched_bytes": 0.033565,
+          "arm3_best_wrpr_matched_bytes": 0.067685
+        },
+        "contract_B_task_functional_rel_err": {
+          "base_4bit": 0.063858,
+          "arm1_blind_pocs_0extra_bytes": 0.037964,
+          "ordinary_5bit_matched_bytes": 0.031421,
+          "arm3_best_wrpr_matched_bytes": 0.021618
+        },
+        "arm1_blind_gain_over_4bit_contractA_x": 2.2513,
+        "arm3_wrpr_gain_over_5bit_contractB_x": 1.4534
+      },
+      {
+        "fixture": "F4_HighFreq_Checkerboard_MisleadingSmoothPrior",
+        "base_4bit_bytes": 2197,
+        "ordinary_5bit_bytes": 2709,
+        "best_wrpr_bytes": 2595,
+        "best_wrpr_family": "WRPR_TaskLowRank3",
+        "contract_A_param_rel_err": {
+          "base_4bit": 0.059029,
+          "arm1_blind_pocs_0extra_bytes": 0.118921,
+          "ordinary_5bit_matched_bytes": 0.028297,
+          "arm3_best_wrpr_matched_bytes": 0.057796
+        },
+        "contract_B_task_functional_rel_err": {
+          "base_4bit": 0.072682,
+          "arm1_blind_pocs_0extra_bytes": 0.130844,
+          "ordinary_5bit_matched_bytes": 0.033404,
+          "arm3_best_wrpr_matched_bytes": 0.017536
+        },
+        "arm1_blind_gain_over_4bit_contractA_x": 0.4964,
+        "arm3_wrpr_gain_over_5bit_contractB_x": 1.9049
+      },
+      {
+        "fixture": "F5_Heavy_Sparse_Outliers_90Spikes",
+        "base_4bit_bytes": 2197,
+        "ordinary_5bit_bytes": 2709,
+        "best_wrpr_bytes": 2595,
+        "best_wrpr_family": "WRPR_TaskLowRank3",
+        "contract_A_param_rel_err": {
+          "base_4bit": 0.225532,
+          "arm1_blind_pocs_0extra_bytes": 0.233661,
+          "ordinary_5bit_matched_bytes": 0.1023,
+          "arm3_best_wrpr_matched_bytes": 0.221675
+        },
+        "contract_B_task_functional_rel_err": {
+          "base_4bit": 0.216182,
+          "arm1_blind_pocs_0extra_bytes": 0.209897,
+          "ordinary_5bit_matched_bytes": 0.086068,
+          "arm3_best_wrpr_matched_bytes": 0.061201
+        },
+        "arm1_blind_gain_over_4bit_contractA_x": 0.9652,
+        "arm3_wrpr_gain_over_5bit_contractB_x": 1.4063
+      },
+      {
+        "fixture": "F6_SubQuant_TaskAligned_LowRank3_Residual",
+        "base_4bit_bytes": 2197,
+        "ordinary_5bit_bytes": 2709,
+        "best_wrpr_bytes": 2595,
+        "best_wrpr_family": "WRPR_TaskLowRank3",
+        "contract_A_param_rel_err": {
+          "base_4bit": 0.044568,
+          "arm1_blind_pocs_0extra_bytes": 0.171012,
+          "ordinary_5bit_matched_bytes": 0.060549,
+          "arm3_best_wrpr_matched_bytes": 0.039719
+        },
+        "contract_B_task_functional_rel_err": {
+          "base_4bit": 0.07172,
+          "arm1_blind_pocs_0extra_bytes": 0.158095,
+          "ordinary_5bit_matched_bytes": 0.030786,
+          "arm3_best_wrpr_matched_bytes": 0.009115
+        },
+        "arm1_blind_gain_over_4bit_contractA_x": 0.2606,
+        "arm3_wrpr_gain_over_5bit_contractB_x": 3.3775
+      },
+      {
+        "fixture": "F7_Oscillatory_2DFourier_Residual",
+        "base_4bit_bytes": 2197,
+        "ordinary_5bit_bytes": 2709,
+        "best_wrpr_bytes": 2595,
+        "best_wrpr_family": "WRPR_TaskLowRank3",
+        "contract_A_param_rel_err": {
+          "base_4bit": 0.08229,
+          "arm1_blind_pocs_0extra_bytes": 0.183181,
+          "ordinary_5bit_matched_bytes": 0.050705,
+          "arm3_best_wrpr_matched_bytes": 0.079352
+        },
+        "contract_B_task_functional_rel_err": {
+          "base_4bit": 0.059314,
+          "arm1_blind_pocs_0extra_bytes": 0.174566,
+          "ordinary_5bit_matched_bytes": 0.036406,
+          "arm3_best_wrpr_matched_bytes": 0.013726
+        },
+        "arm1_blind_gain_over_4bit_contractA_x": 0.4492,
+        "arm3_wrpr_gain_over_5bit_contractB_x": 2.6523
+      },
+      {
+        "fixture": "F8_Mixed_LowRank_Plus_Sparse_Spikes",
+        "base_4bit_bytes": 2197,
+        "ordinary_5bit_bytes": 2709,
+        "best_wrpr_bytes": 2595,
+        "best_wrpr_family": "WRPR_TaskLowRank3",
+        "contract_A_param_rel_err": {
+          "base_4bit": 0.045341,
+          "arm1_blind_pocs_0extra_bytes": 0.171231,
+          "ordinary_5bit_matched_bytes": 0.060425,
+          "arm3_best_wrpr_matched_bytes": 0.040661
+        },
+        "contract_B_task_functional_rel_err": {
+          "base_4bit": 0.070599,
+          "arm1_blind_pocs_0extra_bytes": 0.157754,
+          "ordinary_5bit_matched_bytes": 0.031218,
+          "arm3_best_wrpr_matched_bytes": 0.009123
+        },
+        "arm1_blind_gain_over_4bit_contractA_x": 0.2648,
+        "arm3_wrpr_gain_over_5bit_contractB_x": 3.4219
+      }
+    ]
+  },
+  "task_weighted_residual_repair": {
+    "budget_ceiling_bytes": 2709,
+    "twosided_eym_gain_over_uniform5b_x": 4.9507,
+    "hybrid_kl_plus_svd_gain_over_uniform5b_x": 4.5849,
+    "matched_budget_7arm_rows": [
+      {
+        "arm": "0_Base_Uniform_4Bit",
+        "total_bytes": 2197,
+        "contract_A_param_frob_rel_err": 0.097758,
+        "contract_B_heldout_task_rel_err": 0.08369,
+        "analytical_weighted_eym_rel_err": 0.082978
+      },
+      {
+        "arm": "1_Ordinary_Uniform_5Bit_Matched",
+        "total_bytes": 2709,
+        "contract_A_param_frob_rel_err": 0.047042,
+        "contract_B_heldout_task_rel_err": 0.054547,
+        "analytical_weighted_eym_rel_err": 0.052563
+      },
+      {
+        "arm": "2_Frobenius_SVD_Rank3_WRPR",
+        "total_bytes": 2595,
+        "contract_A_param_frob_rel_err": 0.073028,
+        "contract_B_heldout_task_rel_err": 0.052892,
+        "analytical_weighted_eym_rel_err": 0.052622
+      },
+      {
+        "arm": "3_Activation_Weighted_SVD_Rank3_WRPR",
+        "total_bytes": 2595,
+        "contract_A_param_frob_rel_err": 0.093545,
+        "contract_B_heldout_task_rel_err": 0.03887,
+        "analytical_weighted_eym_rel_err": 0.0394
+      },
+      {
+        "arm": "4_Adjoint_Weighted_SVD_Rank3_WRPR",
+        "total_bytes": 2595,
+        "contract_A_param_frob_rel_err": 0.094067,
+        "contract_B_heldout_task_rel_err": 0.014416,
+        "analytical_weighted_eym_rel_err": 0.014076
+      },
+      {
+        "arm": "5_TwoSided_TaskWeighted_EckartYoung_WRPR",
+        "total_bytes": 2595,
+        "contract_A_param_frob_rel_err": 0.097248,
+        "contract_B_heldout_task_rel_err": 0.011018,
+        "analytical_weighted_eym_rel_err": 0.010686
+      },
+      {
+        "arm": "6_Direct_KL_MixedPrecision_5Bit",
+        "total_bytes": 2648,
+        "contract_A_param_frob_rel_err": 0.029231,
+        "contract_B_heldout_task_rel_err": 0.021439,
+        "analytical_weighted_eym_rel_err": 0.021488
+      },
+      {
+        "arm": "7_Hybrid_KL_MixedPrecision_Plus_TaskSVD2",
+        "total_bytes": 2532,
+        "contract_A_param_frob_rel_err": 0.053415,
+        "contract_B_heldout_task_rel_err": 0.011897,
+        "analytical_weighted_eym_rel_err": 0.011538
+      }
+    ],
+    "nonlinear_ood_shift_control": {
+      "nonlinear_tanh_ood_undamped_twosided_err": 0.278691,
+      "nonlinear_tanh_ood_tikhonov_damped_err": 0.182628,
+      "nonlinear_tanh_ood_frobenius_svd_err": 0.255533,
+      "damping_improves_ood_robustness": true
+    }
+  },
+  "symmetry_residual_and_progressive_portfolio": {
+    "symmetry_residual_decomposition_0": {
+      "reynolds_frobenius_inner_product_orthogonality_err": 8.881784197001252e-16,
+      "reynolds_pythagorean_norm_sq_err": 5.684341886080802e-14,
+      "rows": [
+        {
+          "case": "S1_Exact_D4_eps0p00",
+          "commutant_energy_share": 1.0,
+          "pure_d4_108B_rel_err": 0.000194,
+          "d4_plus_sparse12_158B_rel_err": 0.000145,
+          "dense_4bit_162B_rel_err": 0.100648,
+          "router_choice": "D4_Plus_Sparse12_158B",
+          "routed_rel_err": 0.000145
+        },
+        {
+          "case": "S2_Broken_D4_Sparse_eps0p05",
+          "commutant_energy_share": 0.997782,
+          "pure_d4_108B_rel_err": 0.047097,
+          "d4_plus_sparse12_158B_rel_err": 0.014367,
+          "dense_4bit_162B_rel_err": 0.101137,
+          "router_choice": "D4_Plus_Sparse12_158B",
+          "routed_rel_err": 0.014367
+        },
+        {
+          "case": "S3_Broken_D4_Sparse_eps0p15",
+          "commutant_energy_share": 0.980343,
+          "pure_d4_108B_rel_err": 0.140203,
+          "d4_plus_sparse12_158B_rel_err": 0.04286,
+          "dense_4bit_162B_rel_err": 0.100217,
+          "router_choice": "D4_Plus_Sparse12_158B",
+          "routed_rel_err": 0.04286
+        },
+        {
+          "case": "S4_Broken_D4_Sparse_eps0p35",
+          "commutant_energy_share": 0.901792,
+          "pure_d4_108B_rel_err": 0.313382,
+          "d4_plus_sparse12_158B_rel_err": 0.095743,
+          "dense_4bit_162B_rel_err": 0.097178,
+          "router_choice": "D4_Plus_Sparse12_158B",
+          "routed_rel_err": 0.095743
+        },
+        {
+          "case": "S5_Haar_Random_Dense_MisleadingSymCtrl",
+          "commutant_energy_share": 0.176333,
+          "pure_d4_108B_rel_err": 0.907561,
+          "d4_plus_sparse12_158B_rel_err": 0.779583,
+          "dense_4bit_162B_rel_err": 0.083391,
+          "router_choice": "Dense_4Bit_162B_AbstainSym",
+          "routed_rel_err": 0.083391
+        }
+      ]
+    },
+    "adaptive_error_portfolio_progressive_0": {
+      "feasible_tasks_byte_reduction_vs_6bit_x": 1.176,
+      "discovery_wall_speedup_vs_fitall_x": 1.2174,
+      "rows": [
+        {
+          "task": "P1_Easy_WellScaled_Operator",
+          "target_tol": 0.06,
+          "stage1_empirical_indicator": 0.223788,
+          "stage1_certified_upper_bound": 1.741048,
+          "stage_outcome": "STAGE4_ABSTAIN_BYTE_CAP_2800B",
+          "candidate_encodes_invoked": 2,
+          "progressive_bytes": 32,
+          "always_6bit_bytes": 3221,
+          "progressive_true_err": null,
+          "always_6bit_err": 0.023962,
+          "progressive_wall_ms": 0.533,
+          "fitall_wall_ms": 0.5908
+        },
+        {
+          "task": "P2_Sparse_Spike_Operator",
+          "target_tol": 0.025,
+          "stage1_empirical_indicator": 0.64587,
+          "stage1_certified_upper_bound": 5.383942,
+          "stage_outcome": "STAGE4_ABSTAIN_BYTE_CAP_2800B",
+          "candidate_encodes_invoked": 2,
+          "progressive_bytes": 32,
+          "always_6bit_bytes": 3221,
+          "progressive_true_err": null,
+          "always_6bit_err": 0.055201,
+          "progressive_wall_ms": 0.5099,
+          "fitall_wall_ms": 0.6223
+        },
+        {
+          "task": "P3_LowRank_Drift_Operator",
+          "target_tol": 0.025,
+          "stage1_empirical_indicator": 0.181616,
+          "stage1_certified_upper_bound": 1.557484,
+          "stage_outcome": "STAGE4_ABSTAIN_BYTE_CAP_2800B",
+          "candidate_encodes_invoked": 2,
+          "progressive_bytes": 32,
+          "always_6bit_bytes": 3221,
+          "progressive_true_err": null,
+          "always_6bit_err": 0.021492,
+          "progressive_wall_ms": 0.5095,
+          "fitall_wall_ms": 0.5897
+        },
+        {
+          "task": "P4_Oscillatory_2D_Operator",
+          "target_tol": 0.025,
+          "stage1_empirical_indicator": 0.118544,
+          "stage1_certified_upper_bound": 1.175662,
+          "stage_outcome": "STAGE3_REPAIRED_WRPR_Fourier84",
+          "candidate_encodes_invoked": 2,
+          "progressive_bytes": 2739,
+          "always_6bit_bytes": 3221,
+          "progressive_true_err": 0.013536,
+          "always_6bit_err": 0.015253,
+          "progressive_wall_ms": 0.2473,
+          "fitall_wall_ms": 0.3957
+        },
+        {
+          "task": "P5_Infeasible_IID_TightTol_AbstainCtrl",
+          "target_tol": 0.005,
+          "stage1_empirical_indicator": 0.221149,
+          "stage1_certified_upper_bound": 1.721078,
+          "stage_outcome": "STAGE4_ABSTAIN_BYTE_CAP_2800B",
+          "candidate_encodes_invoked": 2,
+          "progressive_bytes": 32,
+          "always_6bit_bytes": 3221,
+          "progressive_true_err": null,
+          "always_6bit_err": 0.023716,
+          "progressive_wall_ms": 0.5198,
+          "fitall_wall_ms": 0.6252
+        }
+      ]
+    }
+  }
+}

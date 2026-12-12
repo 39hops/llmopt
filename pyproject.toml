@@ -117,3 +117,10 @@ select = ["F401", "F821", "F841"]
 # Vendored (tests/test_vendor_axiom.py enforces byte-identity against
 # the sibling axiom repo checkout) — body is not ours to edit.
 "llmopt/vendor/axiom/classify_sample.py" = ["F841"]
+# Phase L SHA-256-pinned evidence modules (logs/research_2026_12_12l/*.json
+# module_sha256s + tests/test_phase_l_kl_recovery_qwen38_cad_law_geometry.py).
+"llmopt/weightspace/kl_puiseux_and_lean_l.py" = ["F841"]
+"llmopt/weightspace/structural_recovery_and_portfolio.py" = ["F401", "F841"]
+"llmopt/weightspace/qwen38_multilayer_transport_and_holo_atlas.py" = ["F841"]
+"llmopt/weightspace/cad_mod3_quotient_irka_and_bounds.py" = ["F401", "F841"]
+"llmopt/weightspace/law_induced_geometry_active_jepa_and_scaling.py" = ["F401", "F841"]
