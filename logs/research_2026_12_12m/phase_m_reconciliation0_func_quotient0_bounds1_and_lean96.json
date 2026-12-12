@@ -1,0 +1,887 @@
+{
+  "experiment": "PHASE_M_RECONCILIATION_0_FUNC_QUOTIENT_0_BOUNDS_1_AND_LEAN_96",
+  "prereg_id": "PRE-REG PHASE-M-RECONCILIATION-0-FUNC-QUOTIENT-0-BOUNDS-1-AND-LEAN-96",
+  "baseline_main_sha": "35748d3671815b1592e59c89c8d64c7fbb5e7b0a",
+  "execution_branch": "research/2026-12-12-phase-m-functional-quotients-kl-chain-blind-laws",
+  "execution_parent_head_sha": "35748d3671815b1592e59c89c8d64c7fbb5e7b0a",
+  "provenance_note": "execution_parent_head_sha records the pre-commit parent HEAD at experiment execution time; script_sha256 and module_sha256s bind the exact executed source files committed in the booking commit.",
+  "script_relpath": "scripts/study_phase_m_reconciliation_quotient_bounds_and_lean96.py",
+  "script_sha256": "0ef82a874c20e9bc68465f9e42666fa5cfd0c2ec73973512e73bc0c9671662d3",
+  "module_sha256s": {
+    "llmopt/weightspace/functional_quotient_bounds_and_lean_m.py": "9ce2590d7f1ac6914e0225a005903a68970ba9d3cf83880d52c289ddd8c29767",
+    "llmopt/weightspace/kl_puiseux_and_lean_l.py": "45b40d33dad14a403becaca7272d4d0e95ceb311edbba1d4963022a3c57b3447",
+    "llmopt/weightspace/puiseux_pendulum_and_lean_k.py": "bd1c299bb0e6f0eb4388b9952274d4559bd83bd37acca4262f25f202d6613a76",
+    "llmopt/weightspace/lean_generators_width_jepa_lifts.py": "b4082575dc774bb5c54d53203ce26ccc461273e0d20912ee690adfe9cde80a08",
+    "llmopt/weightspace/lean_adaptive_adjoint_spectral.py": "b1cd40424b400d9c1720cca58237ba0c7c76350195dd1d11f187da700cc340b1",
+    "llmopt/weightspace/lean_double_pendulum_symmetry.py": "b1dc20a14745bf20d36e96c790a528fc28d9d3d7ce130d7a5d0bc4169724c2ed",
+    "llmopt/weightspace/lean_transcendental_symplectic.py": "bc9607f45092ec7c2374c4016d1c4c3257e2e4d0acab974d2b3e6cc79dcbf17f",
+    "llmopt/weightspace/lean_hamiltonian_cert.py": "7e5f6de03bc16e47850e437b8e3bcabc9a63b51b7019c0fccefa6305d9aed0f6",
+    "llmopt/weightspace/lean_taylor_cert.py": "0fa6cea9651d1d5fe2bace156a59cfc74a3aaf7e72c20d29f4e9b0d5953c2e55"
+  },
+  "scipy_imported": false,
+  "wall_time_s": 117.68,
+  "foundations_af_to_ai_and_receipt_preservation": {
+    "foundations_AF_to_AI_present_in_ledger": true,
+    "prior_december_receipts_count": 77,
+    "prior_december_receipts_modified_count": 0,
+    "prior_december_receipts_bit_identical": true,
+    "foundation_AF_injective_ranking_reversal_verified": true,
+    "foundation_AG_kl_partition_chain_rule_residual_dps80": 1.3177747429038154e-81,
+    "foundation_AH_z17_fourier_simplex_residual_dps80": 3.3735033418337674e-80,
+    "foundation_AI_amortization_crossover_residual_dps80": 0.0
+  },
+  "priority_zero_reconciliation_and_lut_frontier": {
+    "ast_lower_bound_counterexamples": [
+      {
+        "case": "1_minus_x",
+        "expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',))))",
+        "actual_ast_cost": 4,
+        "phase_l_lb": 7,
+        "phase_l_was_admissible": false,
+        "repaired_v2_lb": 4,
+        "repaired_v2_admissible": true
+      },
+      {
+        "case": "1_minus_x_over_x",
+        "expr": "AlgExpr(op='div', args=(AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',)))), AlgExpr(op='var', args=('x',))))",
+        "actual_ast_cost": 11,
+        "phase_l_lb": 14,
+        "phase_l_was_admissible": false,
+        "repaired_v2_lb": 11,
+        "repaired_v2_admissible": true
+      },
+      {
+        "case": "2_plus_1_over_x",
+        "expr": "AlgExpr(op='add', args=(AlgExpr(op='const', args=(2,)), AlgExpr(op='div', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',))))))",
+        "actual_ast_cost": 11,
+        "phase_l_lb": 14,
+        "phase_l_was_admissible": false,
+        "repaired_v2_lb": 11,
+        "repaired_v2_admissible": true
+      },
+      {
+        "case": "x_plus_1_over_x",
+        "expr": "AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='div', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',))))))",
+        "actual_ast_cost": 11,
+        "phase_l_lb": 15,
+        "phase_l_was_admissible": false,
+        "repaired_v2_lb": 11,
+        "repaired_v2_admissible": true
+      }
+    ],
+    "all_four_counterexamples_repaired": true,
+    "phase_l_failed_on_1_minus_x": true,
+    "unequal_group_greedy_suboptimality_witness": {
+      "feasible": true,
+      "solver_used": "EXACT_INTEGER_DP",
+      "exact_optimal_guaranteed": true,
+      "equal_group_sizes": false,
+      "bits": [
+        0,
+        1
+      ],
+      "b_min": 0,
+      "b_max": 4,
+      "dp_cell_count": 6,
+      "dp_max_cells_threshold": 250000,
+      "stranded_payload_bits": 0,
+      "distortion": 13.0,
+      "uniform_distortion": 9.5760561963,
+      "l2_gain_vs_uniform": 0.858266,
+      "continuous_ideal_l2_gain": 1.003031,
+      "integer_rounding_and_box_loss_x": 1.168672,
+      "greedy_bits": [
+        1,
+        0
+      ],
+      "greedy_distortion": 14.5,
+      "greedy_vs_exact_dp_distortion_ratio": 1.115385
+    },
+    "equal_group_greedy_exactness_control": {
+      "feasible": true,
+      "solver_used": "EXACT_INTEGER_DP",
+      "exact_optimal_guaranteed": true,
+      "equal_group_sizes": true,
+      "bits": [
+        4,
+        4,
+        3,
+        1
+      ],
+      "b_min": 1,
+      "b_max": 6,
+      "dp_cell_count": 32,
+      "dp_max_cells_threshold": 250000,
+      "stranded_payload_bits": 0,
+      "distortion": 0.90625,
+      "uniform_distortion": 1.28125,
+      "l2_gain_vs_uniform": 1.18903,
+      "continuous_ideal_l2_gain": 1.309063,
+      "integer_rounding_and_box_loss_x": 1.10095,
+      "greedy_bits": [
+        4,
+        4,
+        3,
+        1
+      ],
+      "greedy_distortion": 0.90625,
+      "greedy_vs_exact_dp_distortion_ratio": 1.0
+    },
+    "equal_error_polynomial_vs_lut_frontier": [
+      {
+        "target_max_err_tol": 0.01,
+        "horner_min_degree": 4,
+        "horner_bytes": 40,
+        "horner_achieved_max_err": 0.00846078674708,
+        "horner_65k_eval_ms": 0.1954,
+        "linear_lut_entries_for_equal_tol": 17,
+        "linear_lut_bytes": 136,
+        "linear_lut_achieved_max_err": 0.00456229820073,
+        "linear_lut_65k_eval_ms": 0.456,
+        "lut_exceeds_32MB_cap": false,
+        "byte_saving_horner_vs_equal_err_lut_x": 3.4,
+        "faster_method_at_equal_err": "LOCAL_HORNER_POLYNOMIAL"
+      },
+      {
+        "target_max_err_tol": 0.0001,
+        "horner_min_degree": 7,
+        "horner_bytes": 64,
+        "horner_achieved_max_err": 3.326341567e-05,
+        "horner_65k_eval_ms": 0.2295,
+        "linear_lut_entries_for_equal_tol": 129,
+        "linear_lut_bytes": 1032,
+        "linear_lut_achieved_max_err": 8.893996308e-05,
+        "linear_lut_65k_eval_ms": 0.292,
+        "lut_exceeds_32MB_cap": false,
+        "byte_saving_horner_vs_equal_err_lut_x": 16.12,
+        "faster_method_at_equal_err": "LOCAL_HORNER_POLYNOMIAL"
+      },
+      {
+        "target_max_err_tol": 1e-07,
+        "horner_min_degree": 10,
+        "horner_bytes": 88,
+        "horner_achieved_max_err": 4.261203e-08,
+        "horner_65k_eval_ms": 0.3176,
+        "linear_lut_entries_for_equal_tol": 4097,
+        "linear_lut_bytes": 32776,
+        "linear_lut_achieved_max_err": 8.916023e-08,
+        "linear_lut_65k_eval_ms": 0.2777,
+        "lut_exceeds_32MB_cap": false,
+        "byte_saving_horner_vs_equal_err_lut_x": 372.45,
+        "faster_method_at_equal_err": "LINEAR_L1_CACHE_LUT"
+      },
+      {
+        "target_max_err_tol": 1e-12,
+        "horner_min_degree": 15,
+        "horner_bytes": 128,
+        "horner_achieved_max_err": 2.1e-13,
+        "horner_65k_eval_ms": 0.449,
+        "linear_lut_entries_for_equal_tol": 8193,
+        "linear_lut_bytes": 65544,
+        "linear_lut_achieved_max_err": 2.224177e-08,
+        "linear_lut_65k_eval_ms": 0.2865,
+        "lut_exceeds_32MB_cap": false,
+        "byte_saving_horner_vs_equal_err_lut_x": 512.06,
+        "faster_method_at_equal_err": "LINEAR_L1_CACHE_LUT"
+      }
+    ]
+  },
+  "functional_information_quotient_0": {
+    "singular_ranking_reversal": {
+      "ambient_dim": 24,
+      "task_rank": 6,
+      "ker_J_dim": 18,
+      "ker_pullback_G_dim": 18,
+      "nullspaces_match_exactly": true,
+      "param_sq_e1": 0.0625,
+      "param_sq_e2": 16.0,
+      "task_sq_e1": 5.34228363,
+      "task_sq_e2": 6.3e-15,
+      "strict_reversal_verified": false
+    },
+    "injective_anisotropic_ranking_reversal": {
+      "operator_full_rank": 8,
+      "sigma_max": 20.0,
+      "sigma_min": 0.2,
+      "param_norm_e1": 0.5,
+      "param_norm_e2": 5.0,
+      "task_norm_e1": 10.0,
+      "task_norm_e2": 1.0,
+      "strict_injective_reversal_verified": true
+    },
+    "quotient_vs_full_parameter_storage": {
+      "quotient_fp32_bytes": 24,
+      "quotient_param_rel_err": 0.888596,
+      "quotient_task_rel_err": 1.88e-08,
+      "full_param_int8_bytes": 32,
+      "full_param_int8_param_rel_err": 0.004069,
+      "full_param_int8_task_rel_err": 0.002866,
+      "quotient_beats_int8_on_task_in_fewer_bytes_despite_88pct_param_err": true
+    },
+    "task_factorization_and_eps_nontransitivity": {
+      "domain_cardinality": 16,
+      "distinct_task_outputs_min_code_card": 3,
+      "exact_quotient_encoder_kernel_inclusion": true,
+      "coarse_4bin_encoder_kernel_inclusion": false,
+      "eps_tolerance": 0.05,
+      "single_hop_dist": 0.04,
+      "three_hop_dist": 0.12,
+      "eps_similarity_transitive": false
+    },
+    "shannon_information_separation": {
+      "total_parameter_entropy_bits": 5.0,
+      "task_entropy_bits": 1.0,
+      "q1_param_mutual_info_bits": 1.0,
+      "q1_task_mutual_info_bits": 1.0,
+      "q2_param_mutual_info_bits": 4.0,
+      "q2_task_mutual_info_bits": 0.0,
+      "less_param_info_yet_more_task_info_verified": true
+    },
+    "local_nullspace_vs_global_equivalence_fence": {
+      "linearized_directional_derivative": 0.0,
+      "nonlinear_drift_at_step_1e-3": 0.0,
+      "nonlinear_drift_at_step_0p5": 0.0,
+      "quadratic_scaling_confirms_local_not_global": false
+    }
+  },
+  "autonomous_bound_soundness_repair_1": {
+    "exhaustive_small_grammar_enumeration": {
+      "max_enumerated_ast_cost": 11,
+      "total_enumerated_ast_trees": 423968,
+      "repaired_v2_admissibility_violations_count": 0,
+      "repaired_v2_100pct_sound_across_enumeration": true,
+      "repaired_v2_violation_examples": [],
+      "repaired_v2_tight_exact_match_count": 1328,
+      "phase_l_detected_violation_count_cost_le_9": 25,
+      "phase_l_violation_examples": [
+        {
+          "expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',))))",
+          "actual_cost": 4,
+          "phase_l_lb": 7
+        },
+        {
+          "expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(-1,)), AlgExpr(op='var', args=('x',))))",
+          "actual_cost": 4,
+          "phase_l_lb": 7
+        },
+        {
+          "expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(2,)), AlgExpr(op='var', args=('x',))))",
+          "actual_cost": 4,
+          "phase_l_lb": 7
+        },
+        {
+          "expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(-2,)), AlgExpr(op='var', args=('x',))))",
+          "actual_cost": 4,
+          "phase_l_lb": 7
+        },
+        {
+          "expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(3,)), AlgExpr(op='var', args=('x',))))",
+          "actual_cost": 4,
+          "phase_l_lb": 7
+        },
+        {
+          "expr": "AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='div', args=(AlgExpr(op='var', args=('a',)), AlgExpr(op='var', args=('x',))))))",
+          "actual_cost": 11,
+          "phase_l_lb": 15
+        },
+        {
+          "expr": "AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='div', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',))))))",
+          "actual_cost": 11,
+          "phase_l_lb": 15
+        },
+        {
+          "expr": "AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='div', args=(AlgExpr(op='const', args=(-1,)), AlgExpr(op='var', args=('x',))))))",
+          "actual_cost": 11,
+          "phase_l_lb": 15
+        }
+      ]
+    },
+    "joint_2d_domain_guard_traps": [
+      {
+        "case": "ParameterMovingPole_x_minus_a_plus_1",
+        "mathematically_valid_on_2d_box": false,
+        "sampled_25pt_allowed_cancel": true,
+        "fixed_a2_sturm_allowed_cancel": true,
+        "joint_2d_bernstein_sturm_allowed_cancel": false,
+        "joint_2d_matches_exact_truth": true
+      },
+      {
+        "case": "EndpointRoot_2x_minus_3",
+        "mathematically_valid_on_2d_box": false,
+        "sampled_25pt_allowed_cancel": false,
+        "fixed_a2_sturm_allowed_cancel": false,
+        "joint_2d_bernstein_sturm_allowed_cancel": false,
+        "joint_2d_matches_exact_truth": true
+      },
+      {
+        "case": "InterGridRepeatedSquareRoot_(24x-49)^2",
+        "mathematically_valid_on_2d_box": false,
+        "sampled_25pt_allowed_cancel": true,
+        "fixed_a2_sturm_allowed_cancel": false,
+        "joint_2d_bernstein_sturm_allowed_cancel": false,
+        "joint_2d_matches_exact_truth": true
+      },
+      {
+        "case": "SafeBivariate_(1-x)(x+a)/(x+a)",
+        "mathematically_valid_on_2d_box": true,
+        "sampled_25pt_allowed_cancel": true,
+        "fixed_a2_sturm_allowed_cancel": true,
+        "joint_2d_bernstein_sturm_allowed_cancel": true,
+        "joint_2d_matches_exact_truth": true
+      }
+    ],
+    "all_joint_2d_traps_certified_accurately": true,
+    "fixed_a2_sturm_missed_parameter_moving_pole": true,
+    "search_6task_benchmark": [
+      {
+        "task": "S1_NonmonicLinear_1_minus_x",
+        "initial_cost": 24,
+        "arms": {
+          "Uninformed_BreadthFirst_BFS": {
+            "best_expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',))))",
+            "best_cost": 4,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 60.3754
+          },
+          "Uniform_EdgeCost_Dijkstra": {
+            "best_expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',))))",
+            "best_cost": 4,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 60.2407
+          },
+          "Iterative_Deepening_Step_DFS": {
+            "best_expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',))))",
+            "best_cost": 4,
+            "derived_lb": 1,
+            "expansions": 271,
+            "certified_global_opt_stop": false,
+            "wall_ms": 30.689
+          },
+          "Structural_BestFirst_NoCertifiedStop": {
+            "best_expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',))))",
+            "best_cost": 4,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 31.0545
+          },
+          "Sound_Admissible_V2_Certified": {
+            "best_expr": "AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',))))",
+            "best_cost": 4,
+            "derived_lb": 4,
+            "expansions": 2,
+            "certified_global_opt_stop": true,
+            "wall_ms": 1.4002
+          }
+        }
+      },
+      {
+        "task": "S2_DifferenceOfSquares_Cancel",
+        "initial_cost": 18,
+        "arms": {
+          "Uninformed_BreadthFirst_BFS": {
+            "best_expr": "AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='const', args=(1,))))",
+            "best_cost": 4,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 56.9714
+          },
+          "Uniform_EdgeCost_Dijkstra": {
+            "best_expr": "AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='const', args=(1,))))",
+            "best_cost": 4,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 59.2146
+          },
+          "Iterative_Deepening_Step_DFS": {
+            "best_expr": "AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='const', args=(1,))))",
+            "best_cost": 4,
+            "derived_lb": 1,
+            "expansions": 180,
+            "certified_global_opt_stop": false,
+            "wall_ms": 12.9531
+          },
+          "Structural_BestFirst_NoCertifiedStop": {
+            "best_expr": "AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='const', args=(1,))))",
+            "best_cost": 4,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 25.1523
+          },
+          "Sound_Admissible_V2_Certified": {
+            "best_expr": "AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='const', args=(1,))))",
+            "best_cost": 4,
+            "derived_lb": 4,
+            "expansions": 3,
+            "certified_global_opt_stop": true,
+            "wall_ms": 0.9972
+          }
+        }
+      },
+      {
+        "task": "S3_IrreducibleRational_1mx_over_x",
+        "initial_cost": 25,
+        "arms": {
+          "Uninformed_BreadthFirst_BFS": {
+            "best_expr": "AlgExpr(op='div', args=(AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',)))), AlgExpr(op='var', args=('x',))))",
+            "best_cost": 11,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 88.2852
+          },
+          "Uniform_EdgeCost_Dijkstra": {
+            "best_expr": "AlgExpr(op='div', args=(AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',)))), AlgExpr(op='var', args=('x',))))",
+            "best_cost": 11,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 89.0091
+          },
+          "Iterative_Deepening_Step_DFS": {
+            "best_expr": "AlgExpr(op='div', args=(AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',)))), AlgExpr(op='var', args=('x',))))",
+            "best_cost": 11,
+            "derived_lb": 1,
+            "expansions": 191,
+            "certified_global_opt_stop": false,
+            "wall_ms": 42.7842
+          },
+          "Structural_BestFirst_NoCertifiedStop": {
+            "best_expr": "AlgExpr(op='div', args=(AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',)))), AlgExpr(op='var', args=('x',))))",
+            "best_cost": 11,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 69.1593
+          },
+          "Sound_Admissible_V2_Certified": {
+            "best_expr": "AlgExpr(op='div', args=(AlgExpr(op='sub', args=(AlgExpr(op='const', args=(1,)), AlgExpr(op='var', args=('x',)))), AlgExpr(op='var', args=('x',))))",
+            "best_cost": 11,
+            "derived_lb": 11,
+            "expansions": 1,
+            "certified_global_opt_stop": true,
+            "wall_ms": 1.872
+          }
+        }
+      },
+      {
+        "task": "S4_BivariateCancellation_to_x",
+        "initial_cost": 24,
+        "arms": {
+          "Uninformed_BreadthFirst_BFS": {
+            "best_expr": "AlgExpr(op='var', args=('x',))",
+            "best_cost": 1,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 83.352
+          },
+          "Uniform_EdgeCost_Dijkstra": {
+            "best_expr": "AlgExpr(op='var', args=('x',))",
+            "best_cost": 1,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 83.9417
+          },
+          "Iterative_Deepening_Step_DFS": {
+            "best_expr": "AlgExpr(op='var', args=('x',))",
+            "best_cost": 1,
+            "derived_lb": 1,
+            "expansions": 278,
+            "certified_global_opt_stop": false,
+            "wall_ms": 29.4935
+          },
+          "Structural_BestFirst_NoCertifiedStop": {
+            "best_expr": "AlgExpr(op='var', args=('x',))",
+            "best_cost": 1,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 23.7606
+          },
+          "Sound_Admissible_V2_Certified": {
+            "best_expr": "AlgExpr(op='var', args=('x',))",
+            "best_cost": 1,
+            "derived_lb": 1,
+            "expansions": 2,
+            "certified_global_opt_stop": true,
+            "wall_ms": 1.4203
+          }
+        }
+      },
+      {
+        "task": "S5_UnitCancellation_to_1",
+        "initial_cost": 18,
+        "arms": {
+          "Uninformed_BreadthFirst_BFS": {
+            "best_expr": "AlgExpr(op='const', args=(1,))",
+            "best_cost": 1,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 97.274
+          },
+          "Uniform_EdgeCost_Dijkstra": {
+            "best_expr": "AlgExpr(op='const', args=(1,))",
+            "best_cost": 1,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 98.5025
+          },
+          "Iterative_Deepening_Step_DFS": {
+            "best_expr": "AlgExpr(op='const', args=(1,))",
+            "best_cost": 1,
+            "derived_lb": 1,
+            "expansions": 305,
+            "certified_global_opt_stop": false,
+            "wall_ms": 33.1719
+          },
+          "Structural_BestFirst_NoCertifiedStop": {
+            "best_expr": "AlgExpr(op='const', args=(1,))",
+            "best_cost": 1,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 26.7598
+          },
+          "Sound_Admissible_V2_Certified": {
+            "best_expr": "AlgExpr(op='const', args=(1,))",
+            "best_cost": 1,
+            "derived_lb": 1,
+            "expansions": 2,
+            "certified_global_opt_stop": true,
+            "wall_ms": 1.2256
+          }
+        }
+      },
+      {
+        "task": "S6_SumOfReciprocal_2_plus_1_over_x",
+        "initial_cost": 21,
+        "arms": {
+          "Uninformed_BreadthFirst_BFS": {
+            "best_expr": "AlgExpr(op='add', args=(AlgExpr(op='const', args=(2,)), AlgExpr(op='div', args=(AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='var', args=('a',)))), AlgExpr(op='mul', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='var', args=('a',))))))))))",
+            "best_cost": 21,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 172.795
+          },
+          "Uniform_EdgeCost_Dijkstra": {
+            "best_expr": "AlgExpr(op='add', args=(AlgExpr(op='const', args=(2,)), AlgExpr(op='div', args=(AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='var', args=('a',)))), AlgExpr(op='mul', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='var', args=('a',))))))))))",
+            "best_cost": 21,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 174.0965
+          },
+          "Iterative_Deepening_Step_DFS": {
+            "best_expr": "AlgExpr(op='add', args=(AlgExpr(op='const', args=(2,)), AlgExpr(op='div', args=(AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='var', args=('a',)))), AlgExpr(op='mul', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='var', args=('a',))))))))))",
+            "best_cost": 21,
+            "derived_lb": 1,
+            "expansions": 346,
+            "certified_global_opt_stop": false,
+            "wall_ms": 61.8609
+          },
+          "Structural_BestFirst_NoCertifiedStop": {
+            "best_expr": "AlgExpr(op='add', args=(AlgExpr(op='const', args=(2,)), AlgExpr(op='div', args=(AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='var', args=('a',)))), AlgExpr(op='mul', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='var', args=('a',))))))))))",
+            "best_cost": 21,
+            "derived_lb": 1,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 173.7844
+          },
+          "Sound_Admissible_V2_Certified": {
+            "best_expr": "AlgExpr(op='add', args=(AlgExpr(op='const', args=(2,)), AlgExpr(op='div', args=(AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='var', args=('a',)))), AlgExpr(op='mul', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='add', args=(AlgExpr(op='var', args=('x',)), AlgExpr(op='var', args=('a',))))))))))",
+            "best_cost": 21,
+            "derived_lb": 11,
+            "expansions": 360,
+            "certified_global_opt_stop": false,
+            "wall_ms": 174.3425
+          }
+        }
+      }
+    ],
+    "strategy_summary": {
+      "Uninformed_BreadthFirst_BFS": {
+        "mean_expansions": 360.0,
+        "mean_wall_ms": 93.1755,
+        "certified_stops": "0/6",
+        "found_costs": [
+          4,
+          4,
+          11,
+          1,
+          1,
+          21
+        ]
+      },
+      "Uniform_EdgeCost_Dijkstra": {
+        "mean_expansions": 360.0,
+        "mean_wall_ms": 94.1675,
+        "certified_stops": "0/6",
+        "found_costs": [
+          4,
+          4,
+          11,
+          1,
+          1,
+          21
+        ]
+      },
+      "Iterative_Deepening_Step_DFS": {
+        "mean_expansions": 261.83,
+        "mean_wall_ms": 35.1588,
+        "certified_stops": "0/6",
+        "found_costs": [
+          4,
+          4,
+          11,
+          1,
+          1,
+          21
+        ]
+      },
+      "Structural_BestFirst_NoCertifiedStop": {
+        "mean_expansions": 360.0,
+        "mean_wall_ms": 58.2785,
+        "certified_stops": "0/6",
+        "found_costs": [
+          4,
+          4,
+          11,
+          1,
+          1,
+          21
+        ]
+      },
+      "Sound_Admissible_V2_Certified": {
+        "mean_expansions": 61.67,
+        "mean_wall_ms": 30.2096,
+        "certified_stops": "5/6",
+        "found_costs": [
+          4,
+          4,
+          11,
+          1,
+          1,
+          21
+        ]
+      }
+    },
+    "net_wall_speedup_vs_uninformed_bfs_x": 3.08,
+    "net_wall_speedup_vs_uncertified_bestfirst_x": 1.93
+  },
+  "lean_96_formal_verification": {
+    "lean_phase_m_foundations_0": {
+      "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "scope_qualification": "Machine-checked universal Type-level task factorization (PM_CERT_1), singular & injective parameter-vs-task ranking reversals (PM_CERT_2), pullback seminorm nullspace & quotient invariance (PM_CERT_3), finite code pigeonhole & eps-non-transitivity (PM_CERT_4), weighted KL partition chain rule (PM_CERT_5), equivalent-bit split break-even (PM_CERT_6), equal-group marginal greedy optimality (PM_CERT_7), unequal-group greedy suboptimality counterexample (PM_CERT_8), rank-truncation marginal distortion (PM_CERT_9), Fourier regular-simplex Gram & cosine margin (PM_CERT_10), exact linear operator identifiability (PM_CERT_11), equivariant convex fixed-point optimum vs symmetry breaking (PM_CERT_12), structural AST tree-cost formula & repaired 1-x lower-bound admissibility (PM_CERT_13), polar corner blow-up directional Farkas separation (PM_CERT_14), operator amortization scaling law (PM_CERT_15), and odd-cycle holonomy & ergodic T^2-alternation obstruction (PM_CERT_16).",
+      "num_certificate_specs": 16,
+      "num_theorems_checked": 16,
+      "lean_verified": true,
+      "compile_wall_s": 14.6653,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "zero_compiler_warnings": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "oice, Quot.sound]\n'pm_cert_5_weighted_kl_partition_chain_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pm_cert_6_equivalent_bit_incremental_split_breakeven' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pm_cert_7_equal_group_marginal_greedy_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pm_cert_8_unequal_group_greedy_suboptimality_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pm_cert_9_rank_truncation_marginal_distortion_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pm_cert_10_fourier_regular_simplex_gram_and_margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pm_cert_11_linear_operator_identifiability_iff_full_excitation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'pm_cert_12_equivariant_convex_fixed_point_vs_symmetry_breaking' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'pm_cert_13_ast_tree_cost_formula_and_1_minus_x_admissibility' depends on axioms: [propext, Quot.sound]\n'pm_cert_14_polar_blowup_directional_farkas_separation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pm_cert_15_operator_amortization_scaling_breakeven_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'pm_cert_16_odd_cycle_holonomy_and_ergodic_t2_alternation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "certificates": [
+        {
+          "cert_id": "PM_CERT_1",
+          "category": "universal_task_factorization_iff_kernel_inclusion",
+          "theorem_name": "pm_cert_1_task_factorization_iff_kernel_inclusion",
+          "source_expression": "(exists D : Z -> Y, forall x, D (Q x) = T x) <-> (forall x1 x2, Q x1 = Q x2 -> T x1 = T x2)",
+          "claim_summary": "For arbitrary types X, Z, inhabited codomain Y, encoder Q : X -> Z, and computation T : X -> Y, a total decoder D : Z -> Y satisfies D(Q(x)) = T(x) for all x iff Q(x1) = Q(x2) implies T(x1) = T(x2).",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_2",
+          "category": "param_vs_task_ranking_strict_reversal",
+          "theorem_name": "pm_cert_2_param_vs_task_ranking_strict_reversal",
+          "source_expression": "(||e1||^2 < ||e2||^2 /\\ ||J e1||^2 > ||J e2||^2 = 0) /\\ (injective sigma1 > sigma2 > 0 reversal)",
+          "claim_summary": "Both singular operators with nontrivial kernel and strictly injective anisotropic operators (sigma1 > sigma2 > 0) admit perturbations e1, e2 with ||e1||^2 < ||e2||^2 yet ||J e1||^2 > ||J e2||^2.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_3",
+          "category": "pullback_nullspace_quotient_invariance",
+          "theorem_name": "pm_cert_3_pullback_nullspace_quotient_invariance",
+          "source_expression": "W > 0 -> (e^T J^T W J e = 0 <-> J e = 0) and (J e = 0 -> J(x + e) = J x)",
+          "claim_summary": "For strictly positive task weights w1, w2 > 0, pullback quadratic form e^T (J^T W J) e vanishes iff J e = 0, and J(x + e) = J x holds identically across every ker(J) coset.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_4",
+          "category": "finite_code_pigeonhole_and_eps_nontransitivity",
+          "theorem_name": "pm_cert_4_finite_code_pigeonhole_and_eps_nontransitivity",
+          "source_expression": "(forall Q : Fin 3 -> Bool, not exists D, D o Q = id) /\\ eps-closeness non-transitive",
+          "claim_summary": "No 2-state Bool code can factor a 3-output task on Fin 3 (pigeonhole lower bound |Z| >= |Im T|), and epsilon-behavioral closeness is non-transitive for every eps > 0.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_5",
+          "category": "weighted_kl_partition_chain_rule",
+          "theorem_name": "pm_cert_5_weighted_kl_partition_chain_rule",
+          "source_expression": "(AM_fine / GM_fine)^4 = (AM_coarse / GM_coarse)^4 * (AM_g / GM_g)^2 and AM_g >= GM_g",
+          "claim_summary": "Refining macro-group g = {1, 2} (weight W_g = 1/2, mean S_g = (a1+a2)/2) inside (1/4, 1/4, 1/2) factors exp(4 * KL_fine) = exp(4 * KL_coarse) * exp(4 * W_g * KL_within_g) with within-group AM_g^2 >= GM_g^2.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_6",
+          "category": "equivalent_bit_incremental_split_breakeven",
+          "theorem_name": "pm_cert_6_equivalent_bit_incremental_split_breakeven",
+          "source_expression": "(D_coarse / gain_split) * rho_dh < D_coarse <-> rho_dh < gain_split",
+          "claim_summary": "Refining a partition group with distortion factor gain_split = exp(W_g * KL_g) and incremental metadata penalty rho_dh = 2^(2 * Delta_h) strictly reduces total distortion iff gain_split > rho_dh (equivalently Delta_KL / (2 ln 2) > Delta_h).",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_7",
+          "category": "equal_group_marginal_greedy_optimality",
+          "theorem_name": "pm_cert_7_equal_group_marginal_greedy_optimality",
+          "source_expression": "(3/4)*d1 >= (3/4)*d2 <-> (1/4)*d1 + d2 <= d1 + (1/4)*d2",
+          "claim_summary": "For equal-sized separable quantization groups with current distortions d1, d2 >= 0, allocating the next group bit to argmax_i (3/4)*d_i achieves the exact 1-step global minimum distortion, and 2-step greedy dominates balanced/reversed splits when (1/4)*d1 >= d2.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_8",
+          "category": "unequal_group_greedy_suboptimality_counterexample",
+          "theorem_name": "pm_cert_8_unequal_group_greedy_suboptimality_counterexample",
+          "source_expression": "n=(2,3), a=(10,12), B=3: ((3/4)*10)/2 > ((3/4)*12)/3 yet D_dp = 13 < 29/2 = D_greedy",
+          "claim_summary": "With B = 3 payload bits and unequal group sizes n1 = 2 (a1 = 10), n2 = 3 (a2 = 12), Group 1 has strictly higher marginal distortion reduction per payload bit (15/4 > 3), so greedy allocates 1 bit to Group 1 (2 payload bits, leaving 1 stranded bit, distortion 29/2 = 14.5), whereas exact integer DP allocates 1 bit to Group 2 (3 payload bits, distortion 13 < 14.5).",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_9",
+          "category": "rank_truncation_marginal_distortion_identity",
+          "theorem_name": "pm_cert_9_rank_truncation_marginal_distortion_identity",
+          "source_expression": "D_r - D_{r+1} = sigma_{r+1}^2 >= 0 and D_0 - D_2 = sigma_1^2 + sigma_2^2",
+          "claim_summary": "For task-weighted singular values (sigma1, sigma2, sigma3), rank-r residual distortion D_r = sum_{j>r} sigma_j^2 satisfies exact marginal rank-(r+1) benefit D_r - D_{r+1} = sigma_{r+1}^2 >= 0.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_10",
+          "category": "fourier_regular_simplex_gram_and_margin",
+          "theorem_name": "pm_cert_10_fourier_regular_simplex_gram_and_margin",
+          "source_expression": "||v_c||^2 = (p-1)/2, <v_a,v_b> = -1/2 -> ||v_a-v_b||^2 = p and margin = p/(p-1)",
+          "claim_summary": "For every odd modulus p >= 3, any regular-simplex code with self-norm (p-1)/2 and off-diagonal inner product -1/2 has pairwise squared distance p and normalized cosine margin p/(p-1), explicitly realized by the p = 3 real Fourier simplex.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_11",
+          "category": "linear_operator_identifiability_iff_full_excitation",
+          "theorem_name": "pm_cert_11_linear_operator_identifiability_iff_full_excitation",
+          "source_expression": "(X R = I /\\ W1 X = W2 X -> W1 = W2) /\\ (rank-deficient X non-identifiability)",
+          "claim_summary": "Right-invertible excitation X R = I guarantees unique operator recovery W1 = W2 from Y = W X, whereas rank-deficient excitation leaves ker(X^T) unidentifiable while preserving exact computational agreement on span(X).",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_12",
+          "category": "equivariant_convex_fixed_point_vs_symmetry_breaking",
+          "theorem_name": "pm_cert_12_equivariant_convex_fixed_point_vs_symmetry_breaking",
+          "source_expression": "f(x,y)=f(y,x): (alpha>0, beta>0 -> unique min at x=y=c) /\\ (beta<0 -> f(c+d,c-d) < f(c,c))",
+          "claim_summary": "An S_2-invariant objective f(x, y) attains its unique global minimum on Fix(S_2) when transverse curvature beta > 0, whereas beta < 0 makes the symmetric point (c, c) a strict saddle beaten by asymmetric (c + d, c - d).",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_13",
+          "category": "ast_tree_cost_formula_and_1_minus_x_admissibility",
+          "theorem_name": "pm_cert_13_ast_tree_cost_formula_and_1_minus_x_admissibility",
+          "source_expression": "forall e : RatAST, cost(e) = 1 + 3*N_pm + 4*N_mul + 7*N_div /\\ repairedLinearLB(1,-1) = 4 <= cost(1-x)",
+          "claim_summary": "Every rational AST satisfies exact tree cost 1 + 3*N_addsub + 4*N_mul + 7*N_div by structural induction, and 1 - x has exact AST cost 4 (< 7 Phase L bug), certified admissible by the repaired |c1| = 1 linear lower bound.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_14",
+          "category": "polar_blowup_directional_farkas_separation",
+          "theorem_name": "pm_cert_14_polar_blowup_directional_farkas_separation",
+          "source_expression": "(no constant y >= 0 certifies both rays) /\\ (polar y(s)=(1-s, s) gives y^T G(r, rs) <= -r/2 < 0)",
+          "claim_summary": "At a degenerate weak-tie corner G(0, 0) = 0 where no single constant y >= 0 can certify both rays (1, 1/4) and (1/4, 1), polar sector blow-up (u, v) = (r, r*s) with slope-linear witness y(s) = (1 - s, s) certifies y(s)^T G(r, r*s) <= -r/2 < 0 across the entire sector r > 0, s in [0, 1].",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_15",
+          "category": "operator_amortization_scaling_breakeven_law",
+          "theorem_name": "pm_cert_15_operator_amortization_scaling_breakeven_law",
+          "source_expression": "(c_red < c_dir -> (C_build + Q*c_red < Q*c_dir <-> C_build/(c_dir-c_red) < Q)) /\\ non-amortizable",
+          "claim_summary": "Preprocessing build cost C_build > 0 breaks even at Q > C_build / (c_dir - c_red) when c_red < c_dir, and can never amortize for any Q >= 0 when c_dir <= c_red.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PM_CERT_16",
+          "category": "odd_cycle_holonomy_and_ergodic_t2_alternation",
+          "theorem_name": "pm_cert_16_odd_cycle_holonomy_and_ergodic_t2_alternation",
+          "source_expression": "(odd cycle C_3 +/-1 alternation impossible) /\\ (c(T x) = -c(x) -> c(T^2 x) = c(x) -> ergodic obstruction)",
+          "claim_summary": "No +/-1 vertex assignment satisfies local alternation around an odd cycle, and for any transformation T : X -> X, every alternating map c(T x) = -c(x) is strictly T^2-invariant (forcing c = 0 whenever T^2-invariant maps are constant).",
+          "expected_status": "PROVED"
+        }
+      ]
+    },
+    "phase_l_kl_recovery_quotient_lawgeom_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 13,
+      "compile_wall_s": 3.9271,
+      "only_standard_lean_axioms": true
+    },
+    "phase_k_puiseux_width_amgm_quotient_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 12,
+      "compile_wall_s": 9.7102,
+      "only_standard_lean_axioms": true
+    },
+    "phase_j_generators_width_jepa_lifts_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 3.1868,
+      "only_standard_lean_axioms": true
+    },
+    "phase_i_adaptive_adjoint_spectral_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 3.7146,
+      "only_standard_lean_axioms": true
+    },
+    "phase_h_double_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 3.3374,
+      "only_standard_lean_axioms": true
+    },
+    "phase_g_transcendental_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 3.436,
+      "only_standard_lean_axioms": true
+    },
+    "phase_f_polynomial_hamiltonian_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 2.7701,
+      "only_standard_lean_axioms": true
+    },
+    "phase_e_taylor_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 9,
+      "compile_wall_s": 4.5911,
+      "only_standard_lean_axioms": true
+    },
+    "phase_m_zero_warnings": true,
+    "all_suites_zero_sorry": true,
+    "all_suites_zero_native_decide": true,
+    "all_suites_only_standard_lean_axioms": true,
+    "total_lean_theorems_verified_across_suites": 96
+  }
+}
