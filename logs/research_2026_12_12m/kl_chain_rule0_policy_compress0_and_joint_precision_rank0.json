@@ -1,0 +1,727 @@
+{
+  "experiment": "KL_CHAIN_RULE_0_POLICY_COMPRESS_0_AND_JOINT_PRECISION_RANK_0",
+  "prereg_id": "PRE-REG KL-CHAIN-RULE-0-POLICY-COMPRESS-0-AND-JOINT-PRECISION-RANK-0",
+  "baseline_main_sha": "35748d3671815b1592e59c89c8d64c7fbb5e7b0a",
+  "execution_branch": "research/2026-12-12-phase-m-functional-quotients-kl-chain-blind-laws",
+  "execution_parent_head_sha": "35748d3671815b1592e59c89c8d64c7fbb5e7b0a",
+  "provenance_note": "execution_parent_head_sha records the pre-commit parent HEAD at experiment execution time; script_sha256 and module_sha256s bind the exact executed source files committed in the booking commit.",
+  "script_relpath": "scripts/study_kl_chain_rule_policy_compression_and_joint_rank_alloc.py",
+  "script_sha256": "a2c2e8644a07881407574741b7c2bddf06fc2e51294f3b6726b650297011a67b",
+  "module_sha256s": {
+    "llmopt/weightspace/kl_chain_policy_and_joint_rank.py": "4bfb847eda9269416ba4b1e318e7224d35a9c8f658323f09535d6a5a4540a0c9",
+    "llmopt/weightspace/functional_quotient_bounds_and_lean_m.py": "9ce2590d7f1ac6914e0225a005903a68970ba9d3cf83880d52c289ddd8c29767"
+  },
+  "scipy_imported": false,
+  "wall_time_s": 10.4404,
+  "kl_chain_rule_partition_optimization_0": {
+    "chain_rule_verification": {
+      "kl_fine_nats": 1.5546296996499507,
+      "kl_macro_nats": 1.5509185400679486,
+      "weighted_within_kl_nats": 0.003711159582002358,
+      "chain_rule_abs_residual": 2.220446049250313e-16,
+      "macro_b_equiv_bits": 1.1187512432893902,
+      "fine_b_equiv_bits": 1.1214282790518413
+    },
+    "exhaustive_677_dyadic_tree_benchmark": {
+      "num_trees_enumerated": 677,
+      "exhaustive_continuous_global_opt": {
+        "num_leaves": 4,
+        "meta_bits": 54.0,
+        "continuous_net_b_equiv": 1.076564,
+        "discrete_total_distortion": 38.5625,
+        "solver_used": "EXACT_INTEGER_DP",
+        "exact_optimal_guaranteed": true
+      },
+      "exhaustive_discrete_global_opt": {
+        "num_leaves": 6,
+        "meta_bits": 82.0,
+        "continuous_net_b_equiv": 1.054764,
+        "discrete_total_distortion": 35.384375,
+        "solver_used": "EXACT_INTEGER_DP",
+        "exact_optimal_guaranteed": true
+      },
+      "bottom_up_bellman_tree_dp": {
+        "num_leaves": 4,
+        "meta_bits": 54.0,
+        "continuous_net_b_equiv": 1.076564,
+        "discrete_total_distortion": 38.5625,
+        "solver_used": "EXACT_INTEGER_DP",
+        "exact_optimal_guaranteed": true
+      },
+      "myopic_1step_topdown_greedy": {
+        "num_leaves": 1,
+        "meta_bits": 12.0,
+        "continuous_net_b_equiv": -0.009375,
+        "discrete_total_distortion": 496.4,
+        "solver_used": "EXACT_INTEGER_DP",
+        "exact_optimal_guaranteed": true
+      },
+      "lookahead_2step_beam_tree": {
+        "num_leaves": 4,
+        "meta_bits": 54.0,
+        "continuous_net_b_equiv": 1.076564,
+        "discrete_total_distortion": 38.5625,
+        "solver_used": "EXACT_INTEGER_DP",
+        "exact_optimal_guaranteed": true
+      },
+      "shared_template_dag_policy": {
+        "num_leaves": 4,
+        "meta_bits": 32.0,
+        "continuous_net_b_equiv": 1.093751,
+        "discrete_total_distortion": 38.5625,
+        "solver_used": "EXACT_INTEGER_DP",
+        "exact_optimal_guaranteed": true
+      },
+      "tree_dp_matches_exhaustive_continuous_opt_exact": true,
+      "tree_dp_strictly_beats_myopic_greedy_on_symmetric_bimodal": true,
+      "shared_template_dag_beats_tree_via_metadata_amortization": false
+    },
+    "zero_bit_dead_leaf_pruning": {
+      "num_leaves_selected": 4,
+      "zero_bit_pruned_leaves": 2,
+      "allocated_bits": [
+        0,
+        8,
+        0,
+        8
+      ],
+      "achieved_distortion": 0.197266
+    },
+    "correlated_error_sweep": [
+      {
+        "rho_intergroup_corr": 0.0,
+        "uniform_4b_correlated_distortion": 124.1,
+        "kl_tree_dp_correlated_distortion": 35.3844,
+        "improvement_ratio_x": 3.5072
+      },
+      {
+        "rho_intergroup_corr": 0.3,
+        "uniform_4b_correlated_distortion": 196.2945,
+        "kl_tree_dp_correlated_distortion": 60.2019,
+        "improvement_ratio_x": 3.2606
+      },
+      {
+        "rho_intergroup_corr": 0.6,
+        "uniform_4b_correlated_distortion": 330.3228,
+        "kl_tree_dp_correlated_distortion": 115.606,
+        "improvement_ratio_x": 2.8573
+      },
+      {
+        "rho_intergroup_corr": 0.9,
+        "uniform_4b_correlated_distortion": 782.8199,
+        "kl_tree_dp_correlated_distortion": 311.8363,
+        "improvement_ratio_x": 2.5104
+      }
+    ],
+    "lcb95_calibration_stopping_sweep": [
+      {
+        "scenario": "Isotropic_Null_Noise_Trap",
+        "n_cal_probes": 4,
+        "plugin_mean_splits": 0.05,
+        "lcb95_mean_splits": 0.0,
+        "uniform_4b_ood_distortion": 0.75,
+        "plugin_ood_distortion": 2.9578,
+        "lcb95_ood_distortion": 3.0
+      },
+      {
+        "scenario": "Isotropic_Null_Noise_Trap",
+        "n_cal_probes": 8,
+        "plugin_mean_splits": 0.0,
+        "lcb95_mean_splits": 0.0,
+        "uniform_4b_ood_distortion": 0.75,
+        "plugin_ood_distortion": 3.0,
+        "lcb95_ood_distortion": 3.0
+      },
+      {
+        "scenario": "Isotropic_Null_Noise_Trap",
+        "n_cal_probes": 16,
+        "plugin_mean_splits": 0.0,
+        "lcb95_mean_splits": 0.0,
+        "uniform_4b_ood_distortion": 0.75,
+        "plugin_ood_distortion": 3.0,
+        "lcb95_ood_distortion": 3.0
+      },
+      {
+        "scenario": "Isotropic_Null_Noise_Trap",
+        "n_cal_probes": 64,
+        "plugin_mean_splits": 0.0,
+        "lcb95_mean_splits": 0.0,
+        "uniform_4b_ood_distortion": 0.75,
+        "plugin_ood_distortion": 3.0,
+        "lcb95_ood_distortion": 3.0
+      },
+      {
+        "scenario": "True_Multiscale_With_Mild_OOD_Drift",
+        "n_cal_probes": 4,
+        "plugin_mean_splits": 2.15,
+        "lcb95_mean_splits": 1.325,
+        "uniform_4b_ood_distortion": 5.2313,
+        "plugin_ood_distortion": 3.3841,
+        "lcb95_ood_distortion": 7.4584
+      },
+      {
+        "scenario": "True_Multiscale_With_Mild_OOD_Drift",
+        "n_cal_probes": 8,
+        "plugin_mean_splits": 2.0,
+        "lcb95_mean_splits": 2.0,
+        "uniform_4b_ood_distortion": 5.2313,
+        "plugin_ood_distortion": 3.2062,
+        "lcb95_ood_distortion": 3.2062
+      },
+      {
+        "scenario": "True_Multiscale_With_Mild_OOD_Drift",
+        "n_cal_probes": 16,
+        "plugin_mean_splits": 2.0,
+        "lcb95_mean_splits": 2.0,
+        "uniform_4b_ood_distortion": 5.2313,
+        "plugin_ood_distortion": 3.2062,
+        "lcb95_ood_distortion": 3.2062
+      },
+      {
+        "scenario": "True_Multiscale_With_Mild_OOD_Drift",
+        "n_cal_probes": 64,
+        "plugin_mean_splits": 2.0,
+        "lcb95_mean_splits": 2.0,
+        "uniform_4b_ood_distortion": 5.2313,
+        "plugin_ood_distortion": 3.2062,
+        "lcb95_ood_distortion": 3.2062
+      }
+    ]
+  },
+  "structural_policy_compression_0": {
+    "qwen38_64layer_3968subslice_benchmark": {
+      "atlas_name": "Qwen38_64Layer_496Proj_3968Subslice_RealAtlas",
+      "n_groups": 3968,
+      "total_parameters": 24350556160,
+      "budget_avg_bits": 4.0,
+      "zero_overhead_unachievable_oracle_distortion": 37310.481075,
+      "cold_subprocess_decode_exact": true,
+      "best_metadata_charged_policy": "P08_RLE_Deflate_BlockMap",
+      "best_metadata_charged_policy_bytes": 290,
+      "best_metadata_charged_reduction_vs_uniform_x": 1.0129,
+      "policies": [
+        {
+          "policy": "P01_Uniform_Scalar",
+          "policy_bytes": 17,
+          "policy_overhead_pct_of_budget": 0.0,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 37792.468406,
+          "distortion_reduction_vs_uniform_x": 1.0,
+          "gap_to_zero_overhead_oracle_pct": 1.292,
+          "decode_latency_us": 41.58
+        },
+        {
+          "policy": "P02_Arch_Family",
+          "policy_bytes": 20,
+          "policy_overhead_pct_of_budget": 0.0,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 37754.761559,
+          "distortion_reduction_vs_uniform_x": 1.001,
+          "gap_to_zero_overhead_oracle_pct": 1.191,
+          "decode_latency_us": 14.17
+        },
+        {
+          "policy": "P03_Chebyshev_Spectral_Deg4",
+          "policy_bytes": 48,
+          "policy_overhead_pct_of_budget": 0.0,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 37381.45363,
+          "distortion_reduction_vs_uniform_x": 1.011,
+          "gap_to_zero_overhead_oracle_pct": 0.19,
+          "decode_latency_us": 248.5
+        },
+        {
+          "policy": "P04_Semantic_Role",
+          "policy_bytes": 28,
+          "policy_overhead_pct_of_budget": 0.0,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 37666.414206,
+          "distortion_reduction_vs_uniform_x": 1.0033,
+          "gap_to_zero_overhead_oracle_pct": 0.954,
+          "decode_latency_us": 10.75
+        },
+        {
+          "policy": "P05_Shared_Role_x_Band_Template",
+          "policy_bytes": 50,
+          "policy_overhead_pct_of_budget": 0.0,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 39333.347443,
+          "distortion_reduction_vs_uniform_x": 0.9608,
+          "gap_to_zero_overhead_oracle_pct": 5.422,
+          "decode_latency_us": 9.17
+        },
+        {
+          "policy": "P06_Pruned_Partition_Tree",
+          "policy_bytes": 4705,
+          "policy_overhead_pct_of_budget": 0.0,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 37310.557379,
+          "distortion_reduction_vs_uniform_x": 1.0129,
+          "gap_to_zero_overhead_oracle_pct": 0.0,
+          "decode_latency_us": 1655.25
+        },
+        {
+          "policy": "P07_Default_Plus_Sparse_Exceptions",
+          "policy_bytes": 163,
+          "policy_overhead_pct_of_budget": 0.0,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 37342.160328,
+          "distortion_reduction_vs_uniform_x": 1.0121,
+          "gap_to_zero_overhead_oracle_pct": 0.085,
+          "decode_latency_us": 89.04
+        },
+        {
+          "policy": "P08_RLE_Deflate_BlockMap",
+          "policy_bytes": 290,
+          "policy_overhead_pct_of_budget": 0.0,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 37310.481075,
+          "distortion_reduction_vs_uniform_x": 1.0129,
+          "gap_to_zero_overhead_oracle_pct": 0.0,
+          "decode_latency_us": 25.42
+        },
+        {
+          "policy": "P09_Symmetry_Orbit_Policy",
+          "policy_bytes": 418,
+          "policy_overhead_pct_of_budget": 0.0,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 37388.544427,
+          "distortion_reduction_vs_uniform_x": 1.0108,
+          "gap_to_zero_overhead_oracle_pct": 0.209,
+          "decode_latency_us": 11.92
+        },
+        {
+          "policy": "P10_Explicit_CoordMap_NegControl",
+          "policy_bytes": 3984,
+          "policy_overhead_pct_of_budget": 0.0,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 37310.557379,
+          "distortion_reduction_vs_uniform_x": 1.0129,
+          "gap_to_zero_overhead_oracle_pct": 0.0,
+          "decode_latency_us": 7.58
+        }
+      ],
+      "readonly_header_census_wall_s": 7.8237
+    },
+    "operator2d_4096block_d4_symmetric_benchmark": {
+      "atlas_name": "Operator2D_4096Block_D4Symmetric_Radial",
+      "n_groups": 4096,
+      "total_parameters": 65536,
+      "budget_avg_bits": 4.0,
+      "zero_overhead_unachievable_oracle_distortion": 417.857439,
+      "cold_subprocess_decode_exact": true,
+      "best_metadata_charged_policy": "P03_Chebyshev_Spectral_Deg4",
+      "best_metadata_charged_policy_bytes": 48,
+      "best_metadata_charged_reduction_vs_uniform_x": 1.9046,
+      "policies": [
+        {
+          "policy": "P01_Uniform_Scalar",
+          "policy_bytes": 17,
+          "policy_overhead_pct_of_budget": 0.0519,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 802.620708,
+          "distortion_reduction_vs_uniform_x": 0.9992,
+          "gap_to_zero_overhead_oracle_pct": 92.08,
+          "decode_latency_us": 15.25
+        },
+        {
+          "policy": "P02_Arch_Family",
+          "policy_bytes": 20,
+          "policy_overhead_pct_of_budget": 0.061,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 460.727092,
+          "distortion_reduction_vs_uniform_x": 1.7406,
+          "gap_to_zero_overhead_oracle_pct": 10.259,
+          "decode_latency_us": 11.25
+        },
+        {
+          "policy": "P03_Chebyshev_Spectral_Deg4",
+          "policy_bytes": 48,
+          "policy_overhead_pct_of_budget": 0.1465,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 421.052173,
+          "distortion_reduction_vs_uniform_x": 1.9046,
+          "gap_to_zero_overhead_oracle_pct": 0.765,
+          "decode_latency_us": 275.5
+        },
+        {
+          "policy": "P04_Semantic_Role",
+          "policy_bytes": 25,
+          "policy_overhead_pct_of_budget": 0.0763,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 540.203309,
+          "distortion_reduction_vs_uniform_x": 1.4845,
+          "gap_to_zero_overhead_oracle_pct": 29.279,
+          "decode_latency_us": 9.08
+        },
+        {
+          "policy": "P05_Shared_Role_x_Band_Template",
+          "policy_bytes": 33,
+          "policy_overhead_pct_of_budget": 0.1007,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 456.237888,
+          "distortion_reduction_vs_uniform_x": 1.7577,
+          "gap_to_zero_overhead_oracle_pct": 9.185,
+          "decode_latency_us": 7.88
+        },
+        {
+          "policy": "P06_Pruned_Partition_Tree",
+          "policy_bytes": 375,
+          "policy_overhead_pct_of_budget": 1.1444,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 466.169693,
+          "distortion_reduction_vs_uniform_x": 1.7203,
+          "gap_to_zero_overhead_oracle_pct": 11.562,
+          "decode_latency_us": 129.96
+        },
+        {
+          "policy": "P07_Default_Plus_Sparse_Exceptions",
+          "policy_bytes": 163,
+          "policy_overhead_pct_of_budget": 0.4974,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 765.604593,
+          "distortion_reduction_vs_uniform_x": 1.0475,
+          "gap_to_zero_overhead_oracle_pct": 83.221,
+          "decode_latency_us": 12.92
+        },
+        {
+          "policy": "P08_RLE_Deflate_BlockMap",
+          "policy_bytes": 213,
+          "policy_overhead_pct_of_budget": 0.65,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 432.30855,
+          "distortion_reduction_vs_uniform_x": 1.855,
+          "gap_to_zero_overhead_oracle_pct": 3.458,
+          "decode_latency_us": 15.37
+        },
+        {
+          "policy": "P09_Symmetry_Orbit_Policy",
+          "policy_bytes": 306,
+          "policy_overhead_pct_of_budget": 0.9338,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 439.471315,
+          "distortion_reduction_vs_uniform_x": 1.8248,
+          "gap_to_zero_overhead_oracle_pct": 5.173,
+          "decode_latency_us": 8.21
+        },
+        {
+          "policy": "P10_Explicit_CoordMap_NegControl",
+          "policy_bytes": 4112,
+          "policy_overhead_pct_of_budget": 12.5488,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 855.582818,
+          "distortion_reduction_vs_uniform_x": 0.9373,
+          "gap_to_zero_overhead_oracle_pct": 104.755,
+          "decode_latency_us": 6.37
+        }
+      ]
+    },
+    "operator2d_4096block_broken_sym_spikes_benchmark": {
+      "atlas_name": "Operator2D_4096Block_Radial_Plus_12_BrokenSym_Spikes",
+      "n_groups": 4096,
+      "total_parameters": 65536,
+      "budget_avg_bits": 4.0,
+      "zero_overhead_unachievable_oracle_distortion": 423.67371,
+      "cold_subprocess_decode_exact": true,
+      "best_metadata_charged_policy": "P03_Chebyshev_Spectral_Deg4",
+      "best_metadata_charged_policy_bytes": 48,
+      "best_metadata_charged_reduction_vs_uniform_x": 2.1708,
+      "policies": [
+        {
+          "policy": "P01_Uniform_Scalar",
+          "policy_bytes": 17,
+          "policy_overhead_pct_of_budget": 0.0519,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 932.831793,
+          "distortion_reduction_vs_uniform_x": 0.9993,
+          "gap_to_zero_overhead_oracle_pct": 120.177,
+          "decode_latency_us": 15.0
+        },
+        {
+          "policy": "P02_Arch_Family",
+          "policy_bytes": 20,
+          "policy_overhead_pct_of_budget": 0.061,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 469.968383,
+          "distortion_reduction_vs_uniform_x": 1.9834,
+          "gap_to_zero_overhead_oracle_pct": 10.927,
+          "decode_latency_us": 10.17
+        },
+        {
+          "policy": "P03_Chebyshev_Spectral_Deg4",
+          "policy_bytes": 48,
+          "policy_overhead_pct_of_budget": 0.1465,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 429.39943,
+          "distortion_reduction_vs_uniform_x": 2.1708,
+          "gap_to_zero_overhead_oracle_pct": 1.351,
+          "decode_latency_us": 253.33
+        },
+        {
+          "policy": "P04_Semantic_Role",
+          "policy_bytes": 25,
+          "policy_overhead_pct_of_budget": 0.0763,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 582.030245,
+          "distortion_reduction_vs_uniform_x": 1.6016,
+          "gap_to_zero_overhead_oracle_pct": 37.377,
+          "decode_latency_us": 8.87
+        },
+        {
+          "policy": "P05_Shared_Role_x_Band_Template",
+          "policy_bytes": 33,
+          "policy_overhead_pct_of_budget": 0.1007,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 509.42048,
+          "distortion_reduction_vs_uniform_x": 1.8298,
+          "gap_to_zero_overhead_oracle_pct": 20.239,
+          "decode_latency_us": 8.75
+        },
+        {
+          "policy": "P06_Pruned_Partition_Tree",
+          "policy_bytes": 425,
+          "policy_overhead_pct_of_budget": 1.297,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 475.065514,
+          "distortion_reduction_vs_uniform_x": 1.9622,
+          "gap_to_zero_overhead_oracle_pct": 12.13,
+          "decode_latency_us": 151.46
+        },
+        {
+          "policy": "P07_Default_Plus_Sparse_Exceptions",
+          "policy_bytes": 163,
+          "policy_overhead_pct_of_budget": 0.4974,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 776.232059,
+          "distortion_reduction_vs_uniform_x": 1.2009,
+          "gap_to_zero_overhead_oracle_pct": 83.215,
+          "decode_latency_us": 14.54
+        },
+        {
+          "policy": "P08_RLE_Deflate_BlockMap",
+          "policy_bytes": 222,
+          "policy_overhead_pct_of_budget": 0.6775,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 438.904281,
+          "distortion_reduction_vs_uniform_x": 2.1238,
+          "gap_to_zero_overhead_oracle_pct": 3.595,
+          "decode_latency_us": 19.83
+        },
+        {
+          "policy": "P09_Symmetry_Orbit_Policy",
+          "policy_bytes": 306,
+          "policy_overhead_pct_of_budget": 0.9338,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 449.18864,
+          "distortion_reduction_vs_uniform_x": 2.0752,
+          "gap_to_zero_overhead_oracle_pct": 6.022,
+          "decode_latency_us": 9.83
+        },
+        {
+          "policy": "P10_Explicit_CoordMap_NegControl",
+          "policy_bytes": 4112,
+          "policy_overhead_pct_of_budget": 12.5488,
+          "total_bits_within_budget": true,
+          "achieved_distortion": 868.374128,
+          "distortion_reduction_vs_uniform_x": 1.0734,
+          "gap_to_zero_overhead_oracle_pct": 104.963,
+          "decode_latency_us": 6.46
+        }
+      ]
+    },
+    "compact_policy_beats_uncompressed_coord_map_on_fine_blocks": false,
+    "synthetic_32group_optimum_differs_from_qwen_and_4096block_optima": true
+  },
+  "joint_precision_rank_resource_allocation_0": {
+    "cold_wrpr_v2_subprocess_max_abs_diff": 0.0,
+    "cold_wrpr_v2_bit_exact": true,
+    "non_separable_spectrum_coupling": {
+      "uniform_4b_top4_task_sv_energy_share": 0.415213,
+      "kl_3346_top4_task_sv_energy_share": 0.487019,
+      "spectrum_shift_abs": 0.071805
+    },
+    "byte_budget_cap": 4450,
+    "exhaustive_candidates_evaluated": 3509,
+    "exhaustive_optimal_config": {
+      "group_bits": [
+        3,
+        3,
+        4,
+        6
+      ],
+      "rank_r": 0,
+      "factor_bits": 8,
+      "top_k_sparse": 0,
+      "task_functional_error": 42.268087
+    },
+    "alternating_solver_selected_config": {
+      "group_bits": [
+        3,
+        3,
+        4,
+        6
+      ],
+      "rank_r": 0,
+      "factor_bits": 4,
+      "top_k_sparse": 0,
+      "dp_provenance": "EXACT_INTEGER_DP"
+    },
+    "alternating_vs_exhaustive_gap_pct": 0.0,
+    "arms": [
+      {
+        "arm": "1_Uniform_4bit_NoRepair",
+        "serialized_bytes": 4434,
+        "within_byte_budget": true,
+        "group_bits": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank_r": 0,
+        "task_functional_error": 95.001102,
+        "parameter_frobenius_error": 13.630525,
+        "task_error_reduction_vs_u4_x": 1.0,
+        "solver_used": "DIRECT_UNIFORM",
+        "exact_optimal_guaranteed": true
+      },
+      {
+        "arm": "2_KL_MixedPrecision_Only_r0",
+        "serialized_bytes": 4434,
+        "within_byte_budget": true,
+        "group_bits": [
+          3,
+          3,
+          4,
+          6
+        ],
+        "rank_r": 0,
+        "task_functional_error": 42.268087,
+        "parameter_frobenius_error": 15.958572,
+        "task_error_reduction_vs_u4_x": 2.2476,
+        "solver_used": "EXACT_INTEGER_DP",
+        "exact_optimal_guaranteed": true
+      },
+      {
+        "arm": "3_Uniform3b_Plus_TaskLowRank5_WRPRv1Style",
+        "serialized_bytes": 4390,
+        "within_byte_budget": true,
+        "group_bits": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank_r": 5,
+        "task_functional_error": 146.387138,
+        "parameter_frobenius_error": 26.792675,
+        "task_error_reduction_vs_u4_x": 0.649,
+        "solver_used": "FIXED_BASE_SVD",
+        "exact_optimal_guaranteed": false
+      },
+      {
+        "arm": "4_Frobenius_Unweighted_Joint_Control",
+        "serialized_bytes": 4450,
+        "within_byte_budget": true,
+        "group_bits": [
+          3,
+          3,
+          3,
+          4
+        ],
+        "rank_r": 4,
+        "task_functional_error": 94.171356,
+        "parameter_frobenius_error": 16.680134,
+        "task_error_reduction_vs_u4_x": 1.0088,
+        "solver_used": "FROB_ALTERNATING",
+        "exact_optimal_guaranteed": false
+      },
+      {
+        "arm": "5_Alternating_EqualMarginal_Joint_WRPRv2",
+        "serialized_bytes": 4434,
+        "within_byte_budget": true,
+        "group_bits": [
+          3,
+          3,
+          4,
+          6
+        ],
+        "rank_r": 0,
+        "task_functional_error": 42.268087,
+        "parameter_frobenius_error": 15.958572,
+        "task_error_reduction_vs_u4_x": 2.2476,
+        "solver_used": "ALTERNATING_DP_X_TASK_SVD",
+        "exact_optimal_guaranteed": false
+      },
+      {
+        "arm": "6_Exact_Exhaustive_Joint_Global_Optimum",
+        "serialized_bytes": 4434,
+        "within_byte_budget": true,
+        "group_bits": [
+          3,
+          3,
+          4,
+          6
+        ],
+        "rank_r": 0,
+        "task_functional_error": 42.268087,
+        "parameter_frobenius_error": 15.958572,
+        "task_error_reduction_vs_u4_x": 2.2476,
+        "solver_used": "EXHAUSTIVE_DISCRETE_ENUMERATION",
+        "exact_optimal_guaranteed": true
+      }
+    ],
+    "factorized_vs_materialized_execution_2048x2048_r16": {
+      "factorized_apply_ms": 0.6994,
+      "rematerialize_plus_dense_apply_ms": 2.5339,
+      "factorized_speedup_vs_rematerialize_x": 3.623,
+      "extra_factor_weight_traffic_bytes": 262144,
+      "rematerialized_fp32_buffer_bytes": 16777216,
+      "max_output_diff_fp32": 0.001953125
+    }
+  },
+  "observable_operator_identifiability_0": {
+    "full_rank_noiseless_recovery_fro_err": 3.9110615725031405e-14,
+    "rank_deficient_subspace_identifiability": {
+      "input_dim_n": 32,
+      "excitation_rank_k": 12,
+      "error_on_excited_row_subspace_fro": 1.8684529541102358e-14,
+      "unidentifiable_full_parameter_gap_fro": 22.133972,
+      "nullspace_twin_in_sample_output_diff": 1.7930036916194232e-13,
+      "nullspace_twin_orthogonal_ood_output_diff": 738.9637
+    },
+    "bilinear_task_projected_observability_err_fro": 8.44052977542154e-15,
+    "noisy_cramer_rao_vs_tikhonov_sweep": [
+      {
+        "conditioning_kappa_X": 1.0,
+        "cramer_rao_analytical_mse_floor": 0.96,
+        "empirical_ols_blue_mse": 0.965054,
+        "tikhonov_ridge_mse": 0.96499,
+        "ols_matches_cramer_rao_within_6pct": true
+      },
+      {
+        "conditioning_kappa_X": 10.0,
+        "cramer_rao_analytical_mse_floor": 21.5445,
+        "empirical_ols_blue_mse": 21.406419,
+        "tikhonov_ridge_mse": 21.320034,
+        "ols_matches_cramer_rao_within_6pct": true
+      },
+      {
+        "conditioning_kappa_X": 500.0,
+        "cramer_rao_analytical_mse_floor": 22705.78551,
+        "empirical_ols_blue_mse": 22498.918396,
+        "tikhonov_ridge_mse": 2025.564053,
+        "ols_matches_cramer_rao_within_6pct": true
+      }
+    ],
+    "readonly_qwen38_l23_vproj_256x256_token_identifiability": {
+      "cal_tokens": 52,
+      "eval_tokens": 46,
+      "excited_subspace_rank": 52,
+      "in_subspace_cal_output_rel_l2": 1.8204946660245687e-15,
+      "full_weight_parameter_gap_rel_fro": 0.891212,
+      "heldout_token_output_rel_l2": 0.823216,
+      "non_identifiable_in_256d_from_52_tokens": true
+    }
+  }
+}

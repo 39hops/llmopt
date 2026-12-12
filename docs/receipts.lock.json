@@ -7669,6 +7669,41 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_12m/blind_law_opt1_port_ham1_amort_scaling0_versionspace0_and_local_global0.json": {
+   "bytes": 41804,
+   "exists": true,
+   "sha256": "ee5ae56e49f38fe8ce8c0158ac6c135f5a4c4a31e999af01ae5f8e6c21567d26",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_12m/kl_chain_rule0_policy_compress0_and_joint_precision_rank0.json": {
+   "bytes": 26092,
+   "exists": true,
+   "sha256": "a63687f6c596b2c9cc59656331088b794d4a8b1863a5bb79643ff4b6fa05d9dc",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_12m/phase_m_reconciliation0_func_quotient0_bounds1_and_lean96.json": {
+   "bytes": 41573,
+   "exists": true,
+   "sha256": "2796fcdfadbb00d6e2da8d9906a840a55476e85cef6601a1e6c12886ed0eeb5a",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_12m/polar_blowup_mod3_3_blind_singularity0_fourier_simplex0_and_walsh0.json": {
+   "bytes": 30083,
+   "exists": true,
+   "sha256": "8d9ae36459f1a3f84593f2622333b5449fb628c62763cabee6ad926bfda37263",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_12m/qwen38_forced_router1_late_wrpr1_and_multilayer_interference0.json": {
+   "bytes": 50671,
+   "exists": true,
+   "sha256": "59e81318ef76004f42d920f0e5e787795057651503845642e6aa2dcafed436a5",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

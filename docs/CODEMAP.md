@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 212, reproduce-pinned 10, results-cited 661, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1082; library rows that are also doc-cited: 206)
+Census: library 212, reproduce-pinned 10, results-cited 667, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1088; library rows that are also doc-cited: 206)
 
 ## scratch/
 
@@ -973,6 +973,7 @@ Census: library 212, reproduce-pinned 10, results-cited 661, spec-cited 74, tool
 | gen | gen_phase_j_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_k_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_l_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| gen | gen_phase_m_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_policy_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_prereg_adjudication_pins.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
 | gen | gen_proposer_data.py | results-cited | RESULTS, specs | RESULTS×1, specs×9 | — | — | 1 | — |
@@ -1023,6 +1024,7 @@ Census: library 212, reproduce-pinned 10, results-cited 661, spec-cited 74, tool
 | study | study_axiom_rational_int_v2.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_belief_geometry_portfolio_learned1_and_mdl_frontier.py | results-cited | RESULTS | RESULTS×5 | — | — | 1 | — |
 | study | study_bidirectional_search_and_tangent_adjoint.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_blind_law_optimizer_port_ham_scaling_versionspace_and_meta.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_cad_mod3_exact_quotient_large_irka_and_auto_bounds.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_challenges_2a_2h_and_qwen_s16_perm.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_chaos_precision_horizon_and_koopman.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
@@ -1045,6 +1047,7 @@ Census: library 212, reproduce-pinned 10, results-cited 661, spec-cited 74, tool
 | study | study_historical_reverify_tokenization_and_axiom_v3.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_infotheory_ratios_and_qr.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_jepa_jacobian_alignment_lifts_and_monodromy.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_kl_chain_rule_policy_compression_and_joint_rank_alloc.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_krylov_representation_and_operator_calculus.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_law_induced_geometry_port_hamiltonian_active_and_jepa.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_learning_basins0.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
@@ -1066,10 +1069,13 @@ Census: library 212, reproduce-pinned 10, results-cited 661, spec-cited 74, tool
 | study | study_phase_j_reconciliation_foundations_and_lean.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_k_reconciliation_puiseux_lie_poincare_and_lean.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_l_reconciliation_kl_puiseux_and_lean80.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
+| study | study_phase_m_reconciliation_quotient_bounds_and_lean96.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_physics_distill_lang_bridge_and_qwen_atlas.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_polar_blowup_mod3_blind_singularity_fourier_and_walsh.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |
 | study | study_qwen38_architecture_and_identifiability.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_qwen38_bilinear_qk0_and_cert_taylor0.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_qwen38_forced_router_late_wrpr_and_interference.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_qwen38_multilayer_kl_atlas_transport_and_holomorphic.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_qwen38_real_tensor_symmetries.py | library | RESULTS | RESULTS×4 | 1 | — | — | — |
 | study | study_rational_krylov_and_shared_resolvents.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |

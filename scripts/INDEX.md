@@ -1142,6 +1142,12 @@ Generate all 8 publication-grade Phase L figures directly from the 5 committed J
 - `_load(name: str) -> dict`
 - `main() -> None`
 
+### scripts/gen_phase_m_plots.py
+Generate all 8 publication-grade Phase M figures directly from the 5 committed JSON receipts in `logs/research_2026_12_12m/` (`0` hardcoded experimental values).
+
+- `_load(name: str) -> dict`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1575,6 +1581,14 @@ Phase I `§§7, 8 BIDIRECTIONAL-SEARCH-0-AND-TANGENT-ADJOINT-DUALITY-0`: Driver 
 - `_git_head() -> str`
 - `main() -> None`
 
+### scripts/study_blind_law_optimizer_port_ham_scaling_versionspace_and_meta.py
+Phase M `PRE-REG BLIND-LAW-OPT-1-PORT-HAM-1-AMORT-SCALING-0-VERSIONSPACE-0-AND-LOCAL-GLOBAL-0`: Executes:   1. `BLIND-LAW-OPTIMIZER-QUALIFICATION-1` (`§16` & `§3.5`): 100% live-timed (`0` modeled multipliers),      zero-fixture-ID black-box `(f, grad, hv)` oracle pipeline across `14` tasks incl. adversarial      `eps`-broken symmetries, `S_n` projected-oracle Newton vs spontaneous symmetry-breaking saddles,      and stationary indefinite saddle escape.   2. `PORT-HAMILTONIAN-NATURAL-PRECOND-1` (`§17`): `4 Geometries x 3 Dynamics = 12-Cell` factorial +      nonlinear MLP function discovery + `M = 1..16` multi-purpose amortization crossover.   3. `OPERATOR-AMORTIZATION-SCALING-LAWS-0` (`§18` & Foundation AI): `Q^*(n, r, eps)` across      `n = 512..8192`, 2D Kronecker Sylvester baseline, non-amortizable controls, and `WQOT\x02`      `d = 4..24` companion vs orthonormal Arnoldi-Hessenberg conditioning cliff.   4. `INFORMATION-GAIN-VERSION-SPACE-SEARCH-0` (`§19` & `§3.5`), `LOCAL-GLOBAL-CONSTRUCTIBILITY-0` (`§20`),      and `BOUNDED-META-REPRESENTATION-SELECTION-0` (`§21`, `physics/0004057`).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_cad_mod3_exact_quotient_large_irka_and_auto_bounds.py
 Phase L `PRE-REG CAD-MOD3-2-ROBUST-EMBED-0-EXACT-QUOTIENT-0-LARGE-IRKA-0-AND-BOUNDS-0`: Executes:   1. `CAD-WEAK-TIE-CURVE-MOD3-2` (`§10`): 100% exact `Fraction` Simplicial CAD +      Self-Certifying Bernstein-Farkas Positivstellensatz across the 34 Stage-3 bilinear orbits      (`19 / 34` Stage-3 orbits -> `26,268 / 26,565 = 98.8820%` of 1-layer `p = 3` width-2 ReLU,      isolating the projective blow-up corner obstruction `w_1 = 0, w_2 = 0, w_1 = w_2`).   2. `ROBUST-REPRESENTATION-EMBEDDING-0` (`§9`): separating expressive, precision-robust,      gradient-discoverable, and byte-economical capacity on `p = 17`.   3. `EXACT-QUOTIENT-MULTIPLICITY-0` (`§14`): root-clustering-free companion-matrix `WQOT\x02`,      exact `Q[t]` Yun square-free factorization, `mpmath.iv` interval enclosure, and `240 B` raw      (`254 B` framed) active-mode spectral-factor baseline across clustered & defective spectra.   4. `SPARSE-PRECONDITIONED-IRKA-LARGE-N-0` (`§15`): `n = 8,192` sparse preconditioned BiCGSTAB /      pentadiagonal LU IRKA, `Sym(A)` accretivity vs Hurwitz audit (`PL_CERT_8`), finite wall-clock      break-even `Q*_wall`, and fresh cold-subprocess `WMOB\x01` verification (`0.0` diff).   5. `AUTONOMOUS-CERTIFIED-MATH-BOUNDS-0` (`§16`): autonomous quotient-degree lower bounds +      exact `Q[x, a]` cross-multiplication & `Fraction` Sturm interval denominator certification.
 
@@ -1825,6 +1839,14 @@ Phase J `PRE-REG JEPA-PLATONIC-JACOBIAN-0-PROJECTIVE-LIFT-0-AND-MONODROMY-GALOIS
 - `_git_head() -> str`
 - `main() -> None`
 
+### scripts/study_kl_chain_rule_policy_compression_and_joint_rank_alloc.py
+Phase M `PRE-REG KL-CHAIN-RULE-0-POLICY-COMPRESS-0-AND-JOINT-PRECISION-RANK-0`: Executes:   1. `KL-CHAIN-RULE-PARTITION-OPTIMIZATION-0` (`§6` & Foundation AG): weighted KL partition chain rule      verification, exhaustive `677`-tree variable-depth dyadic partition benchmark vs Bottom-Up Bellman      Tree-DP, Top-Down Greedy, Lookahead Beam-2, and Shared-Template DAG, `[0, 8]` 0-bit dead-leaf      pruning, correlated-error sweep, and 95% LCB finite-sample split stopping.   2. `STRUCTURAL-POLICY-COMPRESSION-0` (`§5`): cold-subprocess-verified `WPOL\x01` container across      10 policy representations evaluated on BOTH the real 64-layer (`496`-projection / `3,968`-subslice)      `Qwen3.8-27B` sensitivity atlas and `64 x 64 = 4,096`-block 2D multi-scale operators.   3. `JOINT-PRECISION-RANK-RESOURCE-ALLOCATION-0` (`§7`): cold-subprocess-verified `WRPR\x02`      container (`variable per-group bit-widths + embedded WPOL\x01 + quantized task-weighted low-rank      factors + pre-SVD sparse outliers`), non-separable spectrum coupling audit, exact small-budget      exhaustive frontier vs alternating joint solver, and dense-vs-factorized runtime latency/traffic.   4. `OBSERVABLE-OPERATOR-IDENTIFIABILITY-0` (`§11`): full-rank exact `W = Y X^+`, rank-deficient      subspace recovery vs orthogonal nullspace twins, bilinear `Z = C W X` observability, noisy      Cramer-Rao vs Tikhonov floors, and read-only `Qwen3.8-27B` `L23 v_proj` token identifiability.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_krylov_representation_and_operator_calculus.py
 Phase D Addendum experimental driver: `KRYLOV-REPRESENTATION-0` & `STRUCTURED-OPERATOR-COST-0`.
 
@@ -2049,6 +2071,16 @@ Phase L `PRE-REG PHASE-L-RECONCILIATION-0-KL-ALLOC-0-PUISEUX-CLASS-0-AND-LEAN-80
 - `run_all_80_lean_theorems() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_phase_m_reconciliation_quotient_bounds_and_lean96.py
+Phase M `PRE-REG PHASE-M-RECONCILIATION-0-FUNC-QUOTIENT-0-BOUNDS-1-AND-LEAN-96`: Executes:   1. Priority-Zero verification & repairs (`§§2–3`): preservation audit of all `77 / 77`      prior December JSON receipts (`logs/research_2026_12_02` through `logs/research_2026_12_12l`),      Foundations AF–AI (`docs/MATHEMATICAL-FOUNDATION-LEDGER.md` §§34–37) 80-digit `mpmath`      cross-checks, direct reproduction and repair of the `1 - x` (`cost 4` vs Phase L `LB 7` -> `4`),      `2 + 1/x` (`cost 11` vs `14` -> `11`), and `x + 1/x` (`cost 11` vs `15` -> `11`) AST lower-bound      counterexamples, unequal-group `[n=(2,3), s^2=(5,4), B_rem=3]` marginal-greedy suboptimality      witness (`14.5` vs `13.0` exact DP), and equal-error polynomial-vs-LUT latency/memory frontiers.   2. `FUNCTIONAL-INFORMATION-QUOTIENT-0` (`§4`, Foundation AF): singular-kernel and strictly      injective anisotropic parameter-vs-task ranking reversals, pullback nullspace `ker(J^T W J) = ker J`,      task factorization `T = D o Q <-> ker_eq(Q) <= ker_eq(T)` & `|Z_min| = |Im(T)|` vs      `epsilon`-similarity non-transitivity, and finite Shannon `I(Theta; Q_1) < I(Theta; Q_2)` with      `I(T(Theta); Q_1) > I(T(Theta); Q_2) = 0`.   3. `AUTONOMOUS-BOUND-SOUNDNESS-REPAIR-1` (`§3.2`): exhaustive small-grammar AST enumeration      (`cost <= 11`, `0` violations), joint 2D bivariate Bernstein/Sturm/resultant domain-safety      certification over `[x_lo, x_hi] x [a_lo, a_hi]`, and 6-task search benchmark against      Uninformed BFS, Uniform-Cost Dijkstra, Iterative-Deepening DFS, and Structural Best-First.   4. `LEAN-PHASE-M-FOUNDATIONS-0`: `16 / 16` new machine-checked Lean 4 theorems (`PM_CERT_1..PM_CERT_16`)      + fresh re-verification of all `80 / 80` prior Phase E–L Lean 4 theorems = `96 / 96` total      (`0` `sorry`, `0` `native_decide`, `0` warnings).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `run_foundations_af_to_ai_and_receipt_preservation_audit() -> dict[str, Any]` — Audit all `77 / 77` historical December JSON receipts against `BASELINE_MAIN_SHA`
+- `run_all_96_lean_theorems() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 
@@ -2067,6 +2099,14 @@ Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRE
 - `_vectorized_2x2_signed_stats(m_blocks: np.ndarray) -> dict[str, Any]` — Vectorized exact signed 4-basis `M_2(R)` decomposition for an array `m_blocks` of shape `[..., 2, 2]`.
 - `_extract_qk_and_ov_plane_blocks(wq_full: np.ndarray, wk_full: np.ndarray, wv_full: np.ndarray, wo_full: np.ndarray, gq: np.ndarray, gk: np.ndarray) -> dict[str, np.ndarray]` — Extract `2x2` QK and OV blocks across all 24 query heads (`g = h // 6` KV group):
 - `run_qwen38_bilinear_atlas_study() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_polar_blowup_mod3_blind_singularity_fourier_and_walsh.py
+Phase M `PRE-REG POLAR-BLOWUP-MOD3-3-BLIND-SINGULARITY-0-FOURIER-SIMPLEX-0-AND-WALSH-0`: Executes:   1. `POLAR-BLOWUP-MOD3-CORNER-3` (`§13`): exact `Fraction` real projective / polar corner sector      & 1D edge-normal blow-up Positivstellensatz across all `15` previously unclosed Stage-3      bilinear orbits (`297` cones) and all `26,565` cones of 1-layer `p = 3` width-2 ReLU.   2. `BLIND-SINGULARITY-ATLAS-DISCOVERY-0` (`§12`): 14-system genuinely blinded black-box ODE/coupled-ODE      singularity & logarithmic-resonance analyzer + automated conditioning-gated chart switching.   3. `GROUP-FOURIER-SIMPLEX-ROBUSTNESS-0` (`§14` & Foundation AH): 80-digit `mpmath` regular-simplex      identities and cold `WMOD\x01` 8-family modular benchmark (`p in {17, 31}`) scored on true      output-logit Fisher conditioning `kappa_2(I_logit)`, low-bit/noise robustness, and discoverability.   4. `WALSH-BOOLEAN-STRUCTURAL-DISCOVERY-0` (`§15`): fast `O(n 2^n)` FWHT vs flat-spectrum bent      functions (`1,024 / 1,024` equal Walsh modes vs `24 B` bilinear DAG!) + `64 x 64` blind      structured operator discovery.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
 - `main() -> None`
 
 ### scripts/study_quotient_coverage1_and_slt_llc1.py
@@ -2105,6 +2145,14 @@ Phase D `§11 QWEN38-BILINEAR-QK-0` & `§12 MULTILAYER-CERT-TAYLOR-0`:
 - `run_section11_qwen38_bilinear_qk() -> dict[str, Any]` — §11 `QWEN38-BILINEAR-QK-0`: Read-only Layer-23 joint QK bilinear geometry.
 - `_train_2d_mlp(target_fn, h1: int, h2: int, seed: int, domain_l: float=1.5, steps: int=2000) -> MultilayerTanhMLP`
 - `run_section12_multilayer_cert_taylor0() -> dict[str, Any]` — §12 `MULTILAYER-CERT-TAYLOR-0`: Two-stage Exact-DAG + 2nd-Order Quadratic Taylor Model
+- `main() -> None`
+
+### scripts/study_qwen38_forced_router_late_wrpr_and_interference.py
+Phase M `PRE-REG QWEN38-FORCED-ROUTER-1-LATE-WRPR-1-AND-MULTILAYER-INTERFERENCE-0`: Executes strictly read-only on local retained `Qwen3.8-27B` artifacts:   1. `SENSITIVITY-ROUTER-FORCED-PROBE-ATLAS-1` (`§8` & `§3.4`): native Shard-18 `mtp.fc` pre-fusion      self-certification vs raw `h_63` bypass, forced-VJP counterfactuals across `14` GDN/SwiGLU/Attn      boundaries, and `7`-gate disjoint router benchmark charging 100% of forward + backward diagnostics.   2. `QWEN38-LATE-ATTN-WRPR-READONLY-1` (`§9`): cold `WRPR\x01` & `WRPR\x02` residual repair across      `L23` Vendor, late Full-Attention peak band `L51, L55, L59, L63` Arm C, and native `MTP0` Vendor,      factorized execution traffic/latency, and downstream `L59..L63 -> final_norm -> lm_head` logit KL.   3. `MULTILAYER-RESIDUAL-INTERFERENCE-0` (`§10` & `§3.5`): Two-Sided Golub-Kahan Block Lanczos SVD      verifying both left & right residuals across homogeneous all-Arm-C chains, contexts, and token      positions, 5-layer cross-layer interference decomposition, and 6-arm joint/shared-subspace repair.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
 - `main() -> None`
 
 ### scripts/study_qwen38_multilayer_kl_atlas_transport_and_holomorphic.py
