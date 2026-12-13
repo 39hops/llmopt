@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 212, reproduce-pinned 10, results-cited 667, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1088; library rows that are also doc-cited: 206)
+Census: library 212, reproduce-pinned 10, results-cited 673, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1094; library rows that are also doc-cited: 206)
 
 ## scratch/
 
@@ -974,6 +974,7 @@ Census: library 212, reproduce-pinned 10, results-cited 667, spec-cited 74, tool
 | gen | gen_phase_k_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_l_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_m_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| gen | gen_phase_n_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_policy_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_prereg_adjudication_pins.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
 | gen | gen_proposer_data.py | results-cited | RESULTS, specs | RESULTS×1, specs×9 | — | — | 1 | — |
@@ -1022,6 +1023,7 @@ Census: library 212, reproduce-pinned 10, results-cited 667, spec-cited 74, tool
 | study | study_amgm_isoperimetric_butterfly_and_qwen38_parity.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_axiom_difficulty_replication.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | study | study_axiom_rational_int_v2.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_basis_comp_blind_chart_coupled_ode_curv_and_gen.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_belief_geometry_portfolio_learned1_and_mdl_frontier.py | results-cited | RESULTS | RESULTS×5 | — | — | 1 | — |
 | study | study_bidirectional_search_and_tangent_adjoint.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_blind_law_optimizer_port_ham_scaling_versionspace_and_meta.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
@@ -1031,6 +1033,8 @@ Census: library 212, reproduce-pinned 10, results-cited 667, spec-cited 74, tool
 | study | study_complex_commutant_codec_and_efficiency.py | results-cited | RESULTS | RESULTS×9 | — | — | — | — |
 | study | study_complex_phasespace_lyapunov_poles_and_lie.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_complex_representation_qwen_and_marc.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_compositional_gauge_input_geom_error_gram_and_qwen_prov.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_cross_arch_kimi_k3_k31_experts_and_provenance.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_dimprec2_infogeom_multilayer_and_stellar.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_dimprec3_and_multilayer_cert_2d.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_dynamic_search_blind_extraction_dag_dp_and_omp.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
@@ -1070,6 +1074,7 @@ Census: library 212, reproduce-pinned 10, results-cited 667, spec-cited 74, tool
 | study | study_phase_k_reconciliation_puiseux_lie_poincare_and_lean.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_l_reconciliation_kl_puiseux_and_lean80.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_m_reconciliation_quotient_bounds_and_lean96.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_phase_n_reconciliation_mod3_replay_func_rd_and_lean112.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_physics_distill_lang_bridge_and_qwen_atlas.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_polar_blowup_mod3_blind_singularity_fourier_and_walsh.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |
@@ -1092,6 +1097,7 @@ Census: library 212, reproduce-pinned 10, results-cited 667, spec-cited 74, tool
 | study | study_wc6_rep_vs_extraction_and_adaptive_rd.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_weight_circuit_v3_spectral.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_weight_space_circuits.py | library | RESULTS | RESULTS×4 | 6 | — | — | — |
+| study | study_wpol_v2_learned_search_kl_uncertainty_and_live_meta.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | sweep | sweep_lookup.py | UNCITED | — | — | — | — | 1 | — |
 | sweep | sweep_lookup_mlx.py | UNCITED | — | — | — | — | — | — |
 | tabula | tabula_rasa_r0.py | UNCITED | — | — | — | — | — | — |

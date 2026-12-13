@@ -2,9 +2,10 @@
  "_doc": "sha256 of every receipt path cited by docs/RESULTS.md. A booked receipt is evidence; changing one silently rewrites the record. Regenerate with scripts/gen_receipt_lock.py.",
  "_last_accept": {
   "paths": [
-   "logs/qmetal/prefill_head/study.log"
+   "logs/research_2026_12_13n/compositional_gauge0_input_geom0_error_gram0_and_qwen_prov2.json",
+   "logs/research_2026_12_13n/cross_arch_atlas0_kimi_k3_k31_experts0_and_provenance0.json"
   ],
-  "reason": "logs/qmetal/prefill_head/study.log is the rerun chain's log (liverun -3 at 7f464353); the first two chains' log is preserved as study_1.log; both named in OBSERVATION QWEN-METAL-PREFILL-STUDY-0"
+  "reason": "Phase N PR #25 pre-merge lazy safetensors import fix for core-deps CI"
  },
  "receipts": {
   "logs/archive/ceiling_probe.log": {
@@ -7701,6 +7702,41 @@
    "bytes": 50671,
    "exists": true,
    "sha256": "59e81318ef76004f42d920f0e5e787795057651503845642e6aa2dcafed436a5",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n/basis_vs_comp0_blind_chart1_coupled_ode1_curv_track0_and_gen0.json": {
+   "bytes": 37900,
+   "exists": true,
+   "sha256": "559f3907d4411034d0024af1b4028fceaa51ca1bde09e0c367b0c72fc6050cc2",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n/compositional_gauge0_input_geom0_error_gram0_and_qwen_prov2.json": {
+   "bytes": 31254,
+   "exists": true,
+   "sha256": "938937009c05f2058be5a03c69d6aef94a1b4225c335b50638cfffb103f83623",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n/cross_arch_atlas0_kimi_k3_k31_experts0_and_provenance0.json": {
+   "bytes": 55584,
+   "exists": true,
+   "sha256": "b10c3a4cde763fe887732de9885e65bdfba2d627c2db2e012aac2e5359ec8e13",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n/phase_n_reconciliation0_mod3_replay1_func_rd0_and_lean112.json": {
+   "bytes": 30383,
+   "exists": true,
+   "sha256": "0b7724bc8b8e11b65844028f62932fb368eba2d53b3300ebc665177d0353cc6c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n/wpol_cold_parity1_learned_search0_kl_uncert1_and_meta1.json": {
+   "bytes": 72413,
+   "exists": true,
+   "sha256": "8a0409d7a29225ab153bd5eca08cb1eccb34d6e5565f246a23097614efa3dd3f",
    "source": "results",
    "tracked": true
   },
