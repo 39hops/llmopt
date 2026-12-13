@@ -7740,6 +7740,20 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_13n_addendum/extended_precision_oracle0_exact_dyadic0_and_lean124.json": {
+   "bytes": 35749,
+   "exists": true,
+   "sha256": "cc97f25ea06362caac13a5a4a847f720014d4269297f3fe1d3cb1e1dbda80b14",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n_addendum/info_loss_decomp0_and_arbprec_complex_step_atlas2.json": {
+   "bytes": 29343,
+   "exists": true,
+   "sha256": "8767d754249cd27c5db14695129aa4845ef241dbd9533f3415286252aa66684f",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

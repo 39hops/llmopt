@@ -1,0 +1,804 @@
+{
+  "experiment": "EXTENDED_PRECISION_ORACLE_0_EXACT_DYADIC_0_AND_LEAN_124",
+  "prereg_id": "PRE-REG EXTENDED-PRECISION-ORACLE-0-EXACT-DYADIC-0-AND-LEAN-124",
+  "baseline_main_sha": "c74e4c0a7fedf85f9d2f79d5d8a05327e644bff7",
+  "execution_branch": "research/2026-12-13-phase-n-addendum-extended-precision-dyadic",
+  "execution_parent_head_sha": "c74e4c0a7fedf85f9d2f79d5d8a05327e644bff7",
+  "provenance_note": "execution_parent_head_sha records the pre-commit parent HEAD at experiment execution time; script_sha256 and module_sha256s bind the exact executed source files committed in the booking commit.",
+  "script_relpath": "scripts/study_extended_precision_oracle_exact_dyadic_and_lean124.py",
+  "script_sha256": "48a2a52f87587d7748eba188af83611bbf232c1ac9ca92b2b3d18f735670e3b5",
+  "module_sha256s": {
+    "llmopt/weightspace/extended_precision_oracle_exact_dyadic_and_lean_na.py": "14412f284f3659db2a9a4275dd02b00742c1b4a45ca81f61b514472526c9aa88",
+    "llmopt/weightspace/cross_arch_kimi_k3_k31_experts_and_provenance.py": "a979529cd53ff0b0cce9b1d47ace27ff56d06daf73a2b57536dee8d773de4794",
+    "llmopt/weightspace/qwen38_multilayer_transport_and_holo_atlas.py": "47ed92a097e783f904a3dce2ae763c8131d9c530f547a0124cb6115103f49a7f",
+    "llmopt/weightspace/mod3_replay_functional_rd_fisher_and_lean_n.py": "da6fc563ff8d76c005447340d1ff21c93113ac13823129abb490b76c99770c73",
+    "llmopt/weightspace/functional_quotient_bounds_and_lean_m.py": "9ce2590d7f1ac6914e0225a005903a68970ba9d3cf83880d52c289ddd8c29767",
+    "llmopt/weightspace/kl_puiseux_and_lean_l.py": "45b40d33dad14a403becaca7272d4d0e95ceb311edbba1d4963022a3c57b3447",
+    "llmopt/weightspace/puiseux_pendulum_and_lean_k.py": "bd1c299bb0e6f0eb4388b9952274d4559bd83bd37acca4262f25f202d6613a76",
+    "llmopt/weightspace/lean_generators_width_jepa_lifts.py": "b4082575dc774bb5c54d53203ce26ccc461273e0d20912ee690adfe9cde80a08",
+    "llmopt/weightspace/lean_adaptive_adjoint_spectral.py": "b1cd40424b400d9c1720cca58237ba0c7c76350195dd1d11f187da700cc340b1",
+    "llmopt/weightspace/lean_double_pendulum_symmetry.py": "b1dc20a14745bf20d36e96c790a528fc28d9d3d7ce130d7a5d0bc4169724c2ed",
+    "llmopt/weightspace/lean_transcendental_symplectic.py": "bc9607f45092ec7c2374c4016d1c4c3257e2e4d0acab974d2b3e6cc79dcbf17f",
+    "llmopt/weightspace/lean_hamiltonian_cert.py": "7e5f6de03bc16e47850e437b8e3bcabc9a63b51b7019c0fccefa6305d9aed0f6",
+    "llmopt/weightspace/lean_taylor_cert.py": "0fa6cea9651d1d5fe2bace156a59cfc74a3aaf7e72c20d29f4e9b0d5953c2e55"
+  },
+  "scipy_imported": false,
+  "wall_time_s": 60.3485,
+  "foundations_an_to_ap_and_receipt_preservation": {
+    "foundations_AN_to_AP_present_in_ledger": true,
+    "prior_december_receipts_count": 87,
+    "prior_december_receipts_modified_count": 0,
+    "prior_december_receipts_bit_identical": true,
+    "foundation_AN_rope_so2_residual_dps100": 0.0,
+    "foundation_AO_dyadic_alignment_residual_dps100": 0.0,
+    "foundation_AP_cauchy_4root_d2_residual_dps100": 2.020363819505448e-61
+  },
+  "lean_124_formal_verification": {
+    "phase_n_addendum_foundations_suite": {
+      "lean_suite_id": "LEAN-PHASE-N-ADDENDUM-FOUNDATIONS-0",
+      "toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "num_certificate_specs": 12,
+      "num_theorems_checked": 12,
+      "lean_verified": true,
+      "compile_wall_s": 3.4232,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "zero_compiler_warnings": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "",
+      "certificates": [
+        {
+          "cert_id": "PNA_CERT_1",
+          "category": "dyadic_dot_exact_common_exponent_alignment",
+          "theorem_name": "pna_cert_1_dyadic_dot_exact_common_exp",
+          "source_expression": "(mw1*2^ew1)*(mx1*2^ex1) + (mw2*2^ew2)*(mx2*2^ex2) = (mw1*mx1*2^d1 + mw2*mx2*2^d2)*2^emin",
+          "claim_summary": "Every finite sum of products of dyadic rationals w_j = m_{w,j} * 2^{e_{w,j}} and x_j = m_{x,j} * 2^{e_{x,j}} equals an exact integer linear combination shifted by common exponent e_min = min_j(e_{w,j} + e_{x,j}), requiring zero GCD reductions.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_2",
+          "category": "bf16_product_exact_in_fp32_mantissa",
+          "theorem_name": "pna_cert_2_bf16_mul_exact_in_fp32_mantissa",
+          "source_expression": "|mw| <= 255 /\\ |mx| <= 255 -> |mw * mx| <= 65025 < 2^24",
+          "claim_summary": "Any two signed 8-bit BF16 significands |m_w|, |m_x| <= 255 have exact integer product |m_w * m_x| <= 65,025 < 2^16 < 2^24 (the 24-bit IEEE FP32 significand capacity), proving elementary BF16 * BF16 -> FP32 product rounding error E_prod is identically zero.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_3",
+          "category": "kulisch_superaccumulator_width_headroom_bound",
+          "theorem_name": "pna_cert_3_kulisch_superacc_headroom_bound",
+          "source_expression": "forall L, (forall (mw,mx,d) in L, |mw|<=Mw /\\ |mx|<=Mx /\\ d<=dmax) -> |dyadicAcc L| <= |L|*Mw*Mx*2^dmax",
+          "claim_summary": "Proves by structural induction for ALL inner-product lengths K = |L| that an aligned integer superaccumulator summing m_{w,j} * m_{x,j} * 2^{d_j} is strictly bounded in magnitude by K * M_w * M_x * 2^{d_max}, certifying exact overflow-free accumulator width.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_4",
+          "category": "sequential_float_absorption_catastrophic_stall",
+          "theorem_name": "pna_cert_4_float_absorption_catastrophic_stall",
+          "source_expression": "1 < (u/2)*M -> seqFlSum u M (replicate k 1) - M = 0 != k = (M + k) - M",
+          "claim_summary": "Whenever a running accumulator M exceeds 2/u relative to unit increments 1, sequential left-to-right floating-point addition absorbs every single increment for arbitrarily large k ((M (+) 1 ... (+) 1) - M = 0, 100% signal loss), whereas exact accumulation yields k.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_5",
+          "category": "normal_equation_gram_squaring_blind_band",
+          "theorem_name": "pna_cert_5_gram_squaring_precision_collapse",
+          "source_expression": "u/2 <= eps /\\ eps^2 < u/2 -> flAdd u 1 eps = 1 + eps != 1 /\\ flAdd u 1 (eps^2) = 1",
+          "claim_summary": "For any singular value ratio eps in the blind band [u/2, sqrt(u/2)) (with concrete non-vacuity witness u = 1/100, eps = 1/20), direct-space representation preserves flAdd u 1 eps = 1 + eps > 1 whereas Gram squaring 1 + eps^2 rounds identically to 1.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_6",
+          "category": "repr_vs_exec_hilbert_and_5stage_telescoping",
+          "theorem_name": "pna_cert_6_repr_exec_hilbert_and_telescoping",
+          "source_expression": "||E_tot||_G^2 = ||E_repr||_G^2 + ||E_exec||_G^2 + 2<E_repr, E_exec>_G /\\ sum_{i=0}^4 (a_i - a_{i+1}) = a_0 - a_5",
+          "claim_summary": "Under any symmetric bilinear task metric G, total numerical error E_tot = f_W - f_tilde decomposes into E_repr = f_W - f_{QW} plus E_exec = f_{QW} - f_tilde with exact cross-term identity ||E_tot||_G^2 = ||E_repr||_G^2 + ||E_exec||_G^2 + 2<E_repr, E_exec>_G, and 5-stage execution errors (act, prod, acc, nonlin, rec) telescope identically.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_7",
+          "category": "repr_floor_vs_exec_starvation_dominance",
+          "theorem_name": "pna_cert_7_repr_floor_and_exec_bottleneck",
+          "source_expression": "| ||E_tot|| - ||E_repr|| | <= ||E_exec|| /\\ (2*||E_repr|| < ||E_exec|| -> ||E_repr|| < ||E_tot||)",
+          "claim_summary": "In any seminormed task space, | ||E_tot|| - ||E_repr|| | <= ||E_exec|| (so infinite execution precision ||E_exec|| -> 0 converges strictly to nonzero ||E_repr|| without recovering checkpoint quantization loss), whereas accumulator starvation ||E_exec|| > 2||E_repr|| forces ||E_tot|| > ||E_repr||.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_8",
+          "category": "outward_rounded_dyadic_interval_containment",
+          "theorem_name": "pna_cert_8_outward_dyadic_interval_containment",
+          "source_expression": "x1 in [l1*s, u1*s] /\\ x2 in [l2*s, u2*s] -> x1+x2 in [l_out*s*K, u_out*s*K] /\\ x1*x2 in [l1*l2*s^2, u1*u2*s^2]",
+          "claim_summary": "Certifies outward-rounded dyadic interval soundness (axiom ax::dyi / mpmath.iv): if x_1 in [l_1 s, u_1 s] and x_2 in [l_2 s, u_2 s] (s > 0) and outward truncation satisfies l_out * K <= l_1 + l_2 <= u_1 + u_2 <= u_out * K (K > 0), then x_1 + x_2 lies inside [l_out s K, u_out s K], and non-negative multiplication stays enclosed.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_9",
+          "category": "complex_step_first_order_cancellation_free_identity",
+          "theorem_name": "pna_cert_9_complex_step_quartic_cancellation_free",
+          "source_expression": "Im(p(x + i*h)) / h = p'(x) - (h^2 / 6) * p'''(x)",
+          "claim_summary": "For any degree-4 real polynomial p(z) = a_0 + a_1 z + a_2 z^2 + a_3 z^3 + a_4 z^4 and h != 0, Im(p(x + i h)) / h equals p'(x) - (h^2 / 6) p'''(x) identically with zero a_0 dependence and zero f(x) subtraction.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_10",
+          "category": "cauchy_4th_roots_second_deriv_and_roundoff_wall",
+          "theorem_name": "pna_cert_10_cauchy_4th_roots_second_deriv_exact",
+          "source_expression": "(Re p(x+h) - Re p(x+ih) + Re p(x-h) - Re p(x-ih))/(2 h^2) = p''(x) /\\ +delta -> +delta/(2 h^2)",
+          "claim_summary": "Proves that the 4-point Cauchy root-of-unity contour filter recovers p''(x) with identically ZERO truncation error across all polynomials of degree <= 5, while amplifying an evaluation roundoff perturbation delta by delta / (2 h^2).",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_11",
+          "category": "nonholomorphic_abs_sq_radial_cauchy_riemann_defect",
+          "theorem_name": "pna_cert_11_nonholomorphic_abs_sq_radial_defect",
+          "source_expression": "holo_im / h = 0 = true_radial_deriv != naive_im / h (with (naive_im/h)^2 > 1/2 for 0 < h < 1)",
+          "claim_summary": "Along radial perturbation v = x (x > 0, 0 < h < 1), true derivative D(x/||x||)[x] = 0 and holomorphic z / sqrt(z^2) complex-step yields exact 0, whereas naive non-holomorphic z / sqrt(|z|^2) yields Im/h = 1/r with (1/r)^2 = 1/(1+h^2) > 1/2 regardless of precision.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNA_CERT_12",
+          "category": "recurrent_state_rounding_horizon_accumulation",
+          "theorem_name": "pna_cert_12_recurrent_error_accumulation_horizon",
+          "source_expression": "recErr 1 T delta = T * delta /\\ (1 - alpha) * recErr alpha T delta = delta * (1 - alpha^T)",
+          "claim_summary": "Proves by induction on sequence horizon T that per-step recurrent rounding bias delta in S_t = alpha * S_{t-1} + u_t + delta accumulates linearly as T * delta at unit retention alpha = 1 and geometrically as delta * (1 - alpha^T) / (1 - alpha) for all alpha.",
+          "status": "PROVED"
+        }
+      ]
+    },
+    "historical_suites_reverified": {
+      "phase_n": 16,
+      "phase_m": 16,
+      "phase_l": 13,
+      "phase_k": 12,
+      "phase_j": 10,
+      "phase_i": 10,
+      "phase_h": 10,
+      "phase_g": 8,
+      "phase_f": 8,
+      "phase_e": 9
+    },
+    "phase_na_zero_warnings": true,
+    "all_suites_zero_sorry": true,
+    "all_suites_zero_native_decide": true,
+    "all_suites_only_standard_lean_axioms": true,
+    "total_lean_theorems_verified_across_suites": 124
+  },
+  "extended_precision_neural_oracle_0": {
+    "multi_precision_operator_convergence": [
+      {
+        "operator": "Qwen3.8_27B_Vendor_L23_q_proj_32x5120",
+        "inner_dim_K": 5120,
+        "bf16_seq_rel_l2": 0.050112329258123804,
+        "fp16_seq_rel_l2": 0.009344809116205088,
+        "fp32_blas_rel_l2": 1.178478531010994e-07,
+        "fp64_rel_l2": 4.606294928958346e-17,
+        "complex128_rel_l2": 4.89410071635891e-17,
+        "prec_113b_rel_l2": 0.0,
+        "prec_256b_rel_l2": 0.0,
+        "prec_512b_rel_l2": 0.0,
+        "prec_1024b_rel_l2": 0.0,
+        "exact_dyadic_rel_l2": 0.0,
+        "max_kulisch_accumulator_bits": 60
+      },
+      {
+        "operator": "Qwen3.8_27B_Vendor_L23_v_proj_32x5120",
+        "inner_dim_K": 5120,
+        "bf16_seq_rel_l2": 0.04656584686463032,
+        "fp16_seq_rel_l2": 0.009054637133621176,
+        "fp32_blas_rel_l2": 1.6505081765494264e-07,
+        "fp64_rel_l2": 2.3863420326123697e-17,
+        "complex128_rel_l2": 2.3863420326123697e-17,
+        "prec_113b_rel_l2": 0.0,
+        "prec_256b_rel_l2": 0.0,
+        "prec_512b_rel_l2": 0.0,
+        "prec_1024b_rel_l2": 0.0,
+        "exact_dyadic_rel_l2": 0.0,
+        "max_kulisch_accumulator_bits": 59
+      },
+      {
+        "operator": "Kimi_K3_2.8T_L43_LatentMoE_Down_32x7168",
+        "inner_dim_K": 7168,
+        "bf16_seq_rel_l2": 0.10100263488850389,
+        "fp16_seq_rel_l2": 0.011443185843943245,
+        "fp32_blas_rel_l2": 1.9215381401577758e-07,
+        "fp64_rel_l2": 5.728830608386754e-17,
+        "complex128_rel_l2": 5.728830608386754e-17,
+        "prec_113b_rel_l2": 0.0,
+        "prec_256b_rel_l2": 0.0,
+        "prec_512b_rel_l2": 0.0,
+        "prec_1024b_rel_l2": 0.0,
+        "exact_dyadic_rel_l2": 0.0,
+        "max_kulisch_accumulator_bits": 59
+      },
+      {
+        "operator": "Kimi_K31_Pro_2.8T_L43_DSA_weights_proj_32x7168",
+        "inner_dim_K": 7168,
+        "bf16_seq_rel_l2": 0.08006270047758626,
+        "fp16_seq_rel_l2": 0.012620971012969046,
+        "fp32_blas_rel_l2": 2.521307926479295e-07,
+        "fp64_rel_l2": 4.981522578443376e-17,
+        "complex128_rel_l2": 4.981522578443376e-17,
+        "prec_113b_rel_l2": 0.0,
+        "prec_256b_rel_l2": 0.0,
+        "prec_512b_rel_l2": 0.0,
+        "prec_1024b_rel_l2": 0.0,
+        "exact_dyadic_rel_l2": 0.0,
+        "max_kulisch_accumulator_bits": 60
+      },
+      {
+        "operator": "Kimi_K3_2.8T_L43_MXFP4_Expert0_w1_32x3584",
+        "inner_dim_K": 3584,
+        "bf16_seq_rel_l2": 0.05991704737976884,
+        "fp16_seq_rel_l2": 0.009282297679811896,
+        "fp32_blas_rel_l2": 1.619751479972414e-07,
+        "fp64_rel_l2": 0.0,
+        "complex128_rel_l2": 0.0,
+        "prec_113b_rel_l2": 0.0,
+        "prec_256b_rel_l2": 0.0,
+        "prec_512b_rel_l2": 0.0,
+        "prec_1024b_rel_l2": 0.0,
+        "exact_dyadic_rel_l2": 0.0,
+        "max_kulisch_accumulator_bits": 49
+      },
+      {
+        "operator": "SmolLM2_135M_L15_q_proj_32x576",
+        "inner_dim_K": 576,
+        "bf16_seq_rel_l2": 0.050740278247656395,
+        "fp16_seq_rel_l2": 0.004776346500751124,
+        "fp32_blas_rel_l2": 1.6462815004384192e-07,
+        "fp64_rel_l2": 9.183780504071531e-18,
+        "complex128_rel_l2": 9.183780504071531e-18,
+        "prec_113b_rel_l2": 0.0,
+        "prec_256b_rel_l2": 0.0,
+        "prec_512b_rel_l2": 0.0,
+        "prec_1024b_rel_l2": 0.0,
+        "exact_dyadic_rel_l2": 0.0,
+        "max_kulisch_accumulator_bits": 56
+      }
+    ],
+    "gram_squaring_vs_direct_svd_and_nullspace": {
+      "kimi_k3_l44_kda_factorized_24x24_exact_rank": 8,
+      "kda_sigma8_last_active": 0.004143471911388715,
+      "kda_sigma9_nullspace_ghost_fp32_direct": 2.0143713086451243e-10,
+      "kda_sigma9_nullspace_ghost_fp32_gram_sqrt": 4.764134728610801e-06,
+      "kda_sigma9_nullspace_ghost_fp64_direct": 3.2512016174116826e-18,
+      "kda_sigma9_nullspace_ghost_fp64_gram_sqrt": 3.146704770126086e-10,
+      "kda_sigma9_nullspace_128b_jacobi": 3.710555472701055e-48,
+      "kda_sigma9_nullspace_256b_jacobi": 1.2514084502006766e-86,
+      "kda_sigma9_nullspace_512b_jacobi": 1.0266523302286452e-163,
+      "qwen38_l23_unfactorized_24x24_sigma24_fp64": 0.00013893979715052818,
+      "qwen38_l23_unfactorized_24x24_sigma24_128b": 0.00013893979715052688,
+      "qwen38_l23_unfactorized_24x24_sigma24_256b": 0.00013893979715052688,
+      "multiscale_12mode_1_to_1e22_resolved_count": {
+        "fp32_gram_wtw": 2,
+        "fp32_direct_svd": 4,
+        "fp64_gram_wtw": 4,
+        "fp64_direct_svd": 9,
+        "prec256_one_sided_jacobi_svd": 12
+      },
+      "pre_checkpoint_unobserved_weight_negative_control": {
+        "fp64_eval_err_vs_pre_bf16_true_weights": 0.0020999893100440026,
+        "exact_1024b_dyadic_err_vs_pre_bf16_true_weights": 0.0020999893100439662,
+        "unobserved_bits_recovered_by_1024b": 0.0,
+        "higher_precision_recovers_absent_checkpoint_info": false
+      }
+    },
+    "near_degenerate_eigenspace_sweep": [
+      {
+        "eigenvalue_gap_delta": "1e-4",
+        "fp32_subspace_sin_theta_err": 0.00010589192017314156,
+        "fp64_subspace_sin_theta_err": 0.0,
+        "prec128_subspace_sin_theta_err": 3.403583487221643e-20,
+        "prec256_subspace_sin_theta_err": 0.0
+      },
+      {
+        "eigenvalue_gap_delta": "1e-8",
+        "fp32_subspace_sin_theta_err": 0.2109485862668638,
+        "fp64_subspace_sin_theta_err": 2.6824551586441626e-08,
+        "prec128_subspace_sin_theta_err": 3.403583487221643e-20,
+        "prec256_subspace_sin_theta_err": 0.0
+      },
+      {
+        "eigenvalue_gap_delta": "1e-14",
+        "fp32_subspace_sin_theta_err": 0.2988006879878835,
+        "fp64_subspace_sin_theta_err": 0.016904716164502752,
+        "prec128_subspace_sin_theta_err": 4.938580463428464e-20,
+        "prec256_subspace_sin_theta_err": 0.0
+      },
+      {
+        "eigenvalue_gap_delta": "1e-24",
+        "fp32_subspace_sin_theta_err": 0.2988006879878835,
+        "fp64_subspace_sin_theta_err": 0.8864080033854793,
+        "prec128_subspace_sin_theta_err": 0.0,
+        "prec256_subspace_sin_theta_err": 0.0
+      }
+    ],
+    "irrational_rope_symmetry_vs_broken_plateau": [
+      {
+        "precision": "BF16",
+        "significand_bits": 8,
+        "exact_rope_so2_symmetry_rel_defect": 0.0003752607780212699,
+        "broken_1e5_anisotropic_rel_defect": 0.0003752607780212699
+      },
+      {
+        "precision": "FP16",
+        "significand_bits": 11,
+        "exact_rope_so2_symmetry_rel_defect": 0.001726105020213133,
+        "broken_1e5_anisotropic_rel_defect": 0.001726105020213133
+      },
+      {
+        "precision": "FP32",
+        "significand_bits": 24,
+        "exact_rope_so2_symmetry_rel_defect": 3.5427300129200205e-08,
+        "broken_1e5_anisotropic_rel_defect": 7.220083766331002e-06
+      },
+      {
+        "precision": "FP64",
+        "significand_bits": 53,
+        "exact_rope_so2_symmetry_rel_defect": 0.0,
+        "broken_1e5_anisotropic_rel_defect": 7.199694100929526e-06
+      },
+      {
+        "precision": "Binary128",
+        "significand_bits": 113,
+        "exact_rope_so2_symmetry_rel_defect": 0.0,
+        "broken_1e5_anisotropic_rel_defect": 7.199694100445871e-06
+      },
+      {
+        "precision": "Arb256",
+        "significand_bits": 256,
+        "exact_rope_so2_symmetry_rel_defect": 0.0,
+        "broken_1e5_anisotropic_rel_defect": 7.199694100445871e-06
+      },
+      {
+        "precision": "Arb512",
+        "significand_bits": 512,
+        "exact_rope_so2_symmetry_rel_defect": 0.0,
+        "broken_1e5_anisotropic_rel_defect": 7.199694100445871e-06
+      },
+      {
+        "precision": "Arb1024",
+        "significand_bits": 1024,
+        "exact_rope_so2_symmetry_rel_defect": 0.0,
+        "broken_1e5_anisotropic_rel_defect": 7.199694100445871e-06
+      }
+    ],
+    "qwen38_lm_head_248k_vocab_near_tie_audit": {
+      "tokens_scanned": 402,
+      "vocab_size": 248320,
+      "min_observed_top1_top2_margin": 0.002252531184002038,
+      "top24_tightest_tokens_bf16_argmax_flips_vs_exact": 16,
+      "top24_tightest_tokens_fp16_argmax_flips_vs_exact": 5,
+      "top24_tightest_tokens_fp32_argmax_flips_vs_exact": 0,
+      "top24_tightest_tokens_fp64_argmax_flips_vs_exact": 0,
+      "six_tightest_token_rows": [
+        {
+          "token_pos": 382,
+          "exact_dyadic_logit_margin": 0.002252531183999096,
+          "bf16_agrees_with_exact": false,
+          "fp16_agrees_with_exact": false,
+          "fp32_agrees_with_exact": true,
+          "fp64_agrees_with_exact": true
+        },
+        {
+          "token_pos": 386,
+          "exact_dyadic_logit_margin": 0.004077629025034724,
+          "bf16_agrees_with_exact": false,
+          "fp16_agrees_with_exact": true,
+          "fp32_agrees_with_exact": true,
+          "fp64_agrees_with_exact": true
+        },
+        {
+          "token_pos": 217,
+          "exact_dyadic_logit_margin": 0.005564331755114393,
+          "bf16_agrees_with_exact": true,
+          "fp16_agrees_with_exact": true,
+          "fp32_agrees_with_exact": true,
+          "fp64_agrees_with_exact": true
+        },
+        {
+          "token_pos": 52,
+          "exact_dyadic_logit_margin": 0.013575033160241778,
+          "bf16_agrees_with_exact": false,
+          "fp16_agrees_with_exact": true,
+          "fp32_agrees_with_exact": true,
+          "fp64_agrees_with_exact": true
+        },
+        {
+          "token_pos": 105,
+          "exact_dyadic_logit_margin": 0.014075266080469717,
+          "bf16_agrees_with_exact": false,
+          "fp16_agrees_with_exact": false,
+          "fp32_agrees_with_exact": true,
+          "fp64_agrees_with_exact": true
+        },
+        {
+          "token_pos": 25,
+          "exact_dyadic_logit_margin": 0.016027837976391623,
+          "bf16_agrees_with_exact": false,
+          "fp16_agrees_with_exact": false,
+          "fp32_agrees_with_exact": true,
+          "fp64_agrees_with_exact": true
+        }
+      ]
+    }
+  },
+  "exact_dyadic_neural_arithmetic_0": {
+    "seven_method_dot_product_benchmark": [
+      {
+        "fixture": "Qwen3.8_L23_v_proj_row0_K5120",
+        "length_K": 5120,
+        "exact_dyadic_vs_fraction_abs_diff": 0.0,
+        "kulisch_peak_accumulator_bits": 53,
+        "kulisch_accumulator_bytes": 7,
+        "exponent_spread_bits": 27,
+        "fraction_peak_numerator_bits": 52,
+        "fraction_peak_denominator_bits": 52,
+        "dyadic_superacc_wall_ms": 1.0398,
+        "fraction_gcd_wall_ms": 8.1602,
+        "dyadic_speedup_over_fraction_gcd_x": 7.85,
+        "seq_fp32_python_loop_ms": 1.639,
+        "nonfinite_overflow_methods": [],
+        "rel_err_seq_bf16": 0.0822222017280163,
+        "rel_err_seq_fp16": 0.015042293197547189,
+        "rel_err_pairwise_fp16": 7.852474746049875e-05,
+        "rel_err_seq_fp32": 1.6539887193104084e-06,
+        "rel_err_pairwise_fp32": 5.568581479065069e-08,
+        "rel_err_neumaier_fp32": 5.568581479065069e-08,
+        "rel_err_dot2_compensated_fp32": 2.0924557240512774e-13,
+        "rel_err_seq_fp64": 0.0,
+        "rel_err_pairwise_fp64": 0.0,
+        "rel_err_ozaki_int64_k2": 3.545170498564472e-05,
+        "rel_err_ozaki_int64_k3": 3.2744789157234146e-08,
+        "rel_err_ozaki_int64_k4": 3.5252151632428544e-09,
+        "rel_err_exact_dyadic": 0.0
+      },
+      {
+        "fixture": "Kimi_K3_L43_LatentMoE_row0_K7168",
+        "length_K": 7168,
+        "exact_dyadic_vs_fraction_abs_diff": 0.0,
+        "kulisch_peak_accumulator_bits": 56,
+        "kulisch_accumulator_bytes": 7,
+        "exponent_spread_bits": 30,
+        "fraction_peak_numerator_bits": 55,
+        "fraction_peak_denominator_bits": 53,
+        "dyadic_superacc_wall_ms": 1.5447,
+        "fraction_gcd_wall_ms": 11.3914,
+        "dyadic_speedup_over_fraction_gcd_x": 7.37,
+        "seq_fp32_python_loop_ms": 2.3612,
+        "nonfinite_overflow_methods": [],
+        "rel_err_seq_bf16": 0.0896980127423082,
+        "rel_err_seq_fp16": 0.012874302843975463,
+        "rel_err_pairwise_fp16": 0.00020207330893223455,
+        "rel_err_seq_fp32": 1.4469497952717355e-06,
+        "rel_err_pairwise_fp32": 1.626775113517249e-08,
+        "rel_err_neumaier_fp32": 1.626775113517249e-08,
+        "rel_err_dot2_compensated_fp32": 7.984344497486036e-14,
+        "rel_err_seq_fp64": 1.858264817103034e-16,
+        "rel_err_pairwise_fp64": 6.194216057010113e-17,
+        "rel_err_ozaki_int64_k2": 1.920341254742889e-05,
+        "rel_err_ozaki_int64_k3": 7.806058365060468e-08,
+        "rel_err_ozaki_int64_k4": 1.901754408039302e-11,
+        "rel_err_exact_dyadic": 0.0
+      },
+      {
+        "fixture": "Kimi_K3_L43_MXFP4_Expert0_w2_row0_K3072",
+        "length_K": 3072,
+        "exact_dyadic_vs_fraction_abs_diff": 0.0,
+        "kulisch_peak_accumulator_bits": 46,
+        "kulisch_accumulator_bytes": 6,
+        "exponent_spread_bits": 23,
+        "fraction_peak_numerator_bits": 45,
+        "fraction_peak_denominator_bits": 44,
+        "dyadic_superacc_wall_ms": 0.4542,
+        "fraction_gcd_wall_ms": 4.491,
+        "dyadic_speedup_over_fraction_gcd_x": 9.89,
+        "seq_fp32_python_loop_ms": 1.0091,
+        "nonfinite_overflow_methods": [],
+        "rel_err_seq_bf16": 0.5501600781649639,
+        "rel_err_seq_fp16": 0.015852318796585368,
+        "rel_err_pairwise_fp16": 0.003468521179666013,
+        "rel_err_seq_fp32": 2.861886807000864e-06,
+        "rel_err_pairwise_fp32": 1.6150128306733762e-07,
+        "rel_err_neumaier_fp32": 7.257810394768462e-08,
+        "rel_err_dot2_compensated_fp32": 3.3921500823842237e-13,
+        "rel_err_seq_fp64": 0.0,
+        "rel_err_pairwise_fp64": 0.0,
+        "rel_err_ozaki_int64_k2": 1.904590540677771e-05,
+        "rel_err_ozaki_int64_k3": 1.1082595298659969e-07,
+        "rel_err_ozaki_int64_k4": 1.2177818795759364e-10,
+        "rel_err_exact_dyadic": 0.0
+      },
+      {
+        "fixture": "SmolLM2_135M_L15_q_proj_row0_K576",
+        "length_K": 576,
+        "exact_dyadic_vs_fraction_abs_diff": 0.0,
+        "kulisch_peak_accumulator_bits": 51,
+        "kulisch_accumulator_bytes": 7,
+        "exponent_spread_bits": 26,
+        "fraction_peak_numerator_bits": 50,
+        "fraction_peak_denominator_bits": 49,
+        "dyadic_superacc_wall_ms": 0.1057,
+        "fraction_gcd_wall_ms": 0.9067,
+        "dyadic_speedup_over_fraction_gcd_x": 8.57,
+        "seq_fp32_python_loop_ms": 0.2122,
+        "nonfinite_overflow_methods": [],
+        "rel_err_seq_bf16": 0.019136422458407878,
+        "rel_err_seq_fp16": 0.0020955863428089535,
+        "rel_err_pairwise_fp16": 0.0014430817907271848,
+        "rel_err_seq_fp32": 3.142655793939215e-07,
+        "rel_err_pairwise_fp32": 3.3368390794790075e-07,
+        "rel_err_neumaier_fp32": 9.709164276989652e-09,
+        "rel_err_dot2_compensated_fp32": 1.6091999593919074e-15,
+        "rel_err_seq_fp64": 0.0,
+        "rel_err_pairwise_fp64": 0.0,
+        "rel_err_ozaki_int64_k2": 2.1757493686306572e-06,
+        "rel_err_ozaki_int64_k3": 9.366336938320886e-08,
+        "rel_err_ozaki_int64_k4": 1.941338831010397e-11,
+        "rel_err_exact_dyadic": 0.0
+      },
+      {
+        "fixture": "Adversarial_FP32_Absorption_2pow28_K1024",
+        "length_K": 1024,
+        "exact_dyadic_vs_fraction_abs_diff": 0.0,
+        "kulisch_peak_accumulator_bits": 39,
+        "kulisch_accumulator_bytes": 5,
+        "exponent_spread_bits": 37,
+        "fraction_peak_numerator_bits": 38,
+        "fraction_peak_denominator_bits": 10,
+        "dyadic_superacc_wall_ms": 0.0838,
+        "fraction_gcd_wall_ms": 1.2697,
+        "dyadic_speedup_over_fraction_gcd_x": 15.16,
+        "seq_fp32_python_loop_ms": 0.3412,
+        "nonfinite_overflow_methods": [
+          "seq_fp16",
+          "pairwise_fp16"
+        ],
+        "rel_err_seq_bf16": 1.0,
+        "rel_err_seq_fp16": null,
+        "rel_err_pairwise_fp16": null,
+        "rel_err_seq_fp32": 1.0,
+        "rel_err_pairwise_fp32": 1.0,
+        "rel_err_neumaier_fp32": 0.0,
+        "rel_err_dot2_compensated_fp32": 0.0,
+        "rel_err_seq_fp64": 0.0,
+        "rel_err_pairwise_fp64": 0.0,
+        "rel_err_ozaki_int64_k2": 0.0625,
+        "rel_err_ozaki_int64_k3": 0.0625,
+        "rel_err_ozaki_int64_k4": 0.0625,
+        "rel_err_exact_dyadic": 0.0
+      },
+      {
+        "fixture": "Adversarial_FP64_Cancellation_2pow60_K1024",
+        "length_K": 1024,
+        "exact_dyadic_vs_fraction_abs_diff": 0.0,
+        "kulisch_peak_accumulator_bits": 71,
+        "kulisch_accumulator_bytes": 9,
+        "exponent_spread_bits": 69,
+        "fraction_peak_numerator_bits": 70,
+        "fraction_peak_denominator_bits": 10,
+        "dyadic_superacc_wall_ms": 0.0821,
+        "fraction_gcd_wall_ms": 1.2535,
+        "dyadic_speedup_over_fraction_gcd_x": 15.26,
+        "seq_fp32_python_loop_ms": 0.3401,
+        "nonfinite_overflow_methods": [
+          "seq_fp16",
+          "pairwise_fp16"
+        ],
+        "rel_err_seq_bf16": 1.0,
+        "rel_err_seq_fp16": null,
+        "rel_err_pairwise_fp16": null,
+        "rel_err_seq_fp32": 1.0,
+        "rel_err_pairwise_fp32": 1.0,
+        "rel_err_neumaier_fp32": 0.0,
+        "rel_err_dot2_compensated_fp32": 0.0,
+        "rel_err_seq_fp64": 1.0,
+        "rel_err_pairwise_fp64": 1.0,
+        "rel_err_ozaki_int64_k2": 1.0,
+        "rel_err_ozaki_int64_k3": 1.0,
+        "rel_err_ozaki_int64_k4": 1.0,
+        "rel_err_exact_dyadic": 0.0
+      }
+    ],
+    "mxfp4_block32_native_int32_exact_tile_check": {
+      "int32_accumulator_value": -772,
+      "int32_bits_used": 11,
+      "abs_diff_vs_kulisch_superaccumulator": 0.0
+    },
+    "readonly_axiom_cpp23_differential_verification": {
+      "axiom_available_locally": true,
+      "axiom_interface_version": 11,
+      "axiom_git_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+      "axiom_files_modified": 0,
+      "axiom_sym_rational_dot_checks": 6,
+      "axiom_sym_rational_dot_matches": 6,
+      "axiom_cpp23_bigint_dyadic_exec_wall_ms": 426.537,
+      "all_bigint_dyadic_dots_bit_exact": true,
+      "all_ax_dyi_outward_intervals_contain_exact": true,
+      "fixture_rows": [
+        {
+          "fixture": "Qwen3.8_L23_v_proj_row0_K5120",
+          "axiom_bigint_canonical_mantissa_bits": 51,
+          "axiom_vs_python_zero_bit_mismatch": true,
+          "ax_dyi_outward_intervals": {
+            "prec_128": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_256": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_512": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_1024": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            }
+          }
+        },
+        {
+          "fixture": "Kimi_K3_L43_LatentMoE_row0_K7168",
+          "axiom_bigint_canonical_mantissa_bits": 54,
+          "axiom_vs_python_zero_bit_mismatch": true,
+          "ax_dyi_outward_intervals": {
+            "prec_128": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_256": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_512": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_1024": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            }
+          }
+        },
+        {
+          "fixture": "Kimi_K3_L43_MXFP4_Expert0_w2_row0_K3072",
+          "axiom_bigint_canonical_mantissa_bits": 42,
+          "axiom_vs_python_zero_bit_mismatch": true,
+          "ax_dyi_outward_intervals": {
+            "prec_128": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_256": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_512": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_1024": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            }
+          }
+        },
+        {
+          "fixture": "SmolLM2_135M_L15_q_proj_row0_K576",
+          "axiom_bigint_canonical_mantissa_bits": 50,
+          "axiom_vs_python_zero_bit_mismatch": true,
+          "ax_dyi_outward_intervals": {
+            "prec_128": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_256": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_512": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_1024": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            }
+          }
+        },
+        {
+          "fixture": "Adversarial_FP32_Absorption_2pow28_K1024",
+          "axiom_bigint_canonical_mantissa_bits": 1,
+          "axiom_vs_python_zero_bit_mismatch": true,
+          "ax_dyi_outward_intervals": {
+            "prec_128": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_256": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_512": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_1024": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            }
+          }
+        },
+        {
+          "fixture": "Adversarial_FP64_Cancellation_2pow60_K1024",
+          "axiom_bigint_canonical_mantissa_bits": 1,
+          "axiom_vs_python_zero_bit_mismatch": true,
+          "ax_dyi_outward_intervals": {
+            "prec_128": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_256": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_512": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            },
+            "prec_1024": {
+              "exact_contained": true,
+              "interval_width": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "certified_outward_interval_nonlinear_enclosures": {
+      "dimension_d": 16,
+      "all_precisions_contain_exact_reference": true,
+      "rows": [
+        {
+          "interval_prec_bits": 53,
+          "all_four_ops_contain_1024b_reference": true,
+          "rmsnorm_max_interval_width": 2.220446049250313e-15,
+          "silu_max_interval_width": 1.1102230246251565e-16,
+          "softmax_max_interval_width": 1.942890293094024e-16,
+          "rope_max_interval_width": 8.326672684688674e-17
+        },
+        {
+          "interval_prec_bits": 113,
+          "all_four_ops_contain_1024b_reference": true,
+          "rmsnorm_max_interval_width": 1.5407439555097887e-33,
+          "silu_max_interval_width": 9.62964972193618e-35,
+          "softmax_max_interval_width": 1.4444474582904269e-34,
+          "rope_max_interval_width": 7.222237291452134e-35
+        },
+        {
+          "interval_prec_bits": 256,
+          "all_four_ops_contain_1024b_reference": true,
+          "rmsnorm_max_interval_width": 1.0363402266113334e-76,
+          "silu_max_interval_width": 8.636168555094445e-78,
+          "softmax_max_interval_width": 1.5113294971415278e-77,
+          "rope_max_interval_width": 6.477126416320833e-78
+        },
+        {
+          "interval_prec_bits": 512,
+          "all_four_ops_contain_1024b_reference": true,
+          "rmsnorm_max_interval_width": 1.1933345169920331e-153,
+          "silu_max_interval_width": 7.458340731200207e-155,
+          "softmax_max_interval_width": 1.118751109680031e-154,
+          "rope_max_interval_width": 5.593755548400155e-155
+        }
+      ]
+    }
+  }
+}

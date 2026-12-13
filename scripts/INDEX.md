@@ -1148,6 +1148,14 @@ Generate all 8 publication-grade Phase M figures directly from the 5 committed J
 - `_load(name: str) -> dict`
 - `main() -> None`
 
+### scripts/gen_phase_n_addendum_plots.py
+Generate all 4 Phase N Addendum publication figures directly from the committed JSON receipts under `logs/research_2026_12_13n_addendum/*.json` (`0` hardcoded experimental numbers, `0` machine-local paths).
+
+- `_load_json(name: str) -> dict`
+- `_style_rc() -> None`
+- `build_all_figures(out_dir: Path) -> list[Path]`
+- `main() -> None`
+
 ### scripts/gen_phase_n_plots.py
 Generate all 8 Phase N publication figures directly from the committed JSON receipts under `logs/research_2026_12_13n/*.json` (`0` hardcoded experimental numbers).
 
@@ -1758,6 +1766,16 @@ Phase K `PRE-REG EXACT-OPERATOR-QUOTIENT-0-IRKA-TANGENTIAL-1-AND-COMMUTANT-DISCO
 - `_git_branch() -> str`
 - `main() -> None`
 
+### scripts/study_extended_precision_oracle_exact_dyadic_and_lean124.py
+Phase N Addendum `PRE-REG EXTENDED-PRECISION-ORACLE-0-EXACT-DYADIC-0-AND-LEAN-124`: Executes:   1. Preservation audit of all `87 / 87` prior December JSON receipts (`logs/research_2026_12_02`      through `logs/research_2026_12_13n`) bit-identical against `c74e4c0a7fedf85f9d2f79d5d8a05327e644bff7`,      plus 100-digit (`~332`-bit) `mpmath` cross-checks of Foundations AN–AP (`§§42–44`).   2. `LEAN-PHASE-N-ADDENDUM-FOUNDATIONS-0`: `12 / 12` new machine-checked Lean 4 (`v4.33.0-rc2`,      `0` `sorry`, `0` `native_decide`, `0` warnings) theorems (`PNA_CERT_1..PNA_CERT_12`) +      fresh re-verification of all `112 / 112` prior Phase E–N Lean 4 theorems = `124 / 124` total.   3. `EXTENDED-PRECISION-NEURAL-ORACLE-0` (Foundation AN): multi-precision convergence sweeps      (`BF16 -> FP16 -> FP32 -> FP64 -> Complex128 -> 113b/Binary128 -> 256b -> 512b -> 1024b -> Exact Dyadic`)      across retained `Qwen3.8-27B`, `Kimi-K3` (`2.8T`), `Kimi-K3.1-Pro` (`DSA Indexer`), and      `SmolLM2-135M` operators; normal-equation Gram `W^T W` squaring collapse vs direct one-sided      Jacobi SVD; factorized algebraic nullspace (`KDA f_b @ f_a`) vs full-rank quantization-lattice      floor & pre-checkpoint unrecoverability control; near-degenerate eigenspace conditioning;      irrational `RoPE SO(2)` symmetry-defect decay vs broken-symmetry plateau; and `Qwen3.8-27B`      `248,077`-vocab `lm_head` near-tie argmax flips vs exact dyadic ground truth.   4. `EXACT-DYADIC-NEURAL-ARITHMETIC-0` (Foundation AO): 7-method inner-product benchmark (`Exact      Fraction Q`, `Exact Dyadic Kulisch Superaccumulator`, `Sequential Float`, `Pairwise Tree`,      `Compensated Neumaier / Ogita-Rump-Oishi Dot2`, `Ozaki Aligned Int64 Slices`, & `OCP MXFP4`      block-32 native `int32` tile exactness), read-only `axiom` C++23 (`ax::bigint`, `ax::dyi`,      `axiom_sym`, `IV = 11`) differential verification, and certified outward-rounded interval      arithmetic (`mpmath.iv` + `ax::dyi`) across nonlinear `RMSNorm`, `SiLU`, `Softmax`, and `RoPE`.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `run_foundations_an_to_ap_and_receipt_preservation_audit() -> dict[str, Any]` — Verify all `87 / 87` prior December JSON receipts bit-identical against `BASELINE_MAIN_SHA`
+- `run_all_124_lean_theorems() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_factorial_jepa_certified_search_dag_and_wimp.py
 Phase K `PRE-REG FACTORIAL-JEPA-1-PREDICTIVE-OP-0-CERTIFIED-SEARCH-1-DAG-1-AND-WIMP-1`: Executes:   1. `JEPA-FACTORIAL-PREDICTIVE-HEAD-1` (`§13`) & `PREDICTIVE-STATE-OPERATOR-ALGEBRA-0` (`§14`):      full `6 Encoders x 6 Prediction Heads = 36-cell` native-training factorial across `5`      worlds (`n = 3` seeds, two-way ANOVA variance decomposition, unsupplied BIC EM/MDN      mixture discovery) + 4-level progressive predictive-state operator conjugacy hierarchy.   2. `MATH-EQSAT-VALUE-SEARCH-1`, `HIERARCHICAL-MATH-SEARCH-0`, & `CERTIFIED-OPTIMALITY-SEARCH-0`      (`§15` & Addendum `§4`): `10` search strategies across `8` dynamic rewrite/allocation tasks      (Mechanism A certified lower bounds + instant optimality termination vs Mechanism B      12-feature priority heuristic + Contraction-Hierarchy highway macros) + 5-way epistemic      outcome classification across `6` noise/aliasing/buried-signal/OOG cases.   3. `SHARED-DAG-MEASURED-COST-1` (`§16`): real measured container bytes (`len(blob)`),      measured build wall times (`ms`), measured execution latencies, and errors across      `K in {1, 2, 3, 4, 6, 8, 12}` consumers + 6-consumer multi-resource Bitmask DP.   4. `IMPLICIT-ROOT-BRANCH-CERTIFICATION-0` (`§17`): cold-decoded `WIMP\x02` sparse rational      polynomial container with exact `Fraction` Sturm real-root counting, Interval-Newton      contraction, and certified root-error bounds isolating all 3 coexisting real branches      of `z^5 - z - 3/20 = 0` and degree-7 general polynomials.
 
@@ -1849,6 +1867,14 @@ Historical affected-rung verification (§7), `bpb`-normalized mathematical token
 - `run_section8_math_tokenization_bpb() -> dict`
 - `run_section9_axiom_v3_marb_v23_and_zstd() -> dict`
 - `main() -> int`
+
+### scripts/study_info_loss_decomp_and_arbprec_complex_step.py
+Phase N Addendum `PRE-REG NUMERICAL-INFO-LOSS-DECOMP-0-AND-ARBPREC-COMPLEX-STEP-ATLAS-2`: Executes:   1. `NUMERICAL-INFORMATION-LOSS-DECOMPOSITION-0` (Foundation AO):      - Exact Hilbert-metric decomposition `||E_tot||_G^2 == ||E_repr||_G^2 + ||E_exec||_G^2        + 2 <E_repr, E_exec>_G` separating checkpoint representation loss from arithmetic        execution loss on retained `Qwen3.8-27B` Vendor `L23`.      - Exact 5-stage telescoping execution breakdown `E_exec = E_act + E_prod + E_acc + E_nonlin        + E_crosslayer` (verifying `E_prod === 0` for `BF16 * BF16 -> FP32`) plus `Qwen3.8 L22`        `GatedDeltaNet` recurrent horizon state accumulation across `T in {4, 16, 64, 256}`.      - Independent 2D `(Weight Format x Execution/Accumulator Precision)` frontier intersected        with `Sensitivity-KL` water-filling and cold `WRPR` task-weighted low-rank repair.   2. `ARBITRARY-PRECISION-COMPLEX-STEP-ATLAS-2` (Foundation AP):      - Perturbation-size (`h = 1e-1..1e-400`) x precision (`FP64 Central-FD`, `FP64 Autograd JVP`,        `complex64`, `complex128`, `mpc-113b/Binary128`, `mpc-256b`, `mpc-512b`, `mpc-1024b`)        sweep on retained `Qwen3.8-27B L23` holomorphic `RMSNorm + SwiGLU` block.      - Higher-order derivatives (`k = 1, 2, 3, 4, 6, 8, 10`) via `m`-point Cauchy root-of-unity        contour filters verified against symbolic `SymPy` + `axiom_sym` analytical derivatives,        plus Darboux singularity-radius extraction (`R_* = 1.0`).      - Near-singularity probing (`S06` complex-time double-pendulum `C^{0, 1/3}` Puiseux branch        exponent as `t -> t_*` and near-zero `RMSNorm` branch disk) + 4 locally non-analytic        Cauchy-Riemann negative controls tested up to `1,024`-bit precision.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
 
 ### scripts/study_infotheory_ratios_and_qr.py
 Information theory (apparent randomness vs mathematical structure), recurring ratios `[0.60, 0.72]` look-elsewhere null analysis, and Householder QR / SVD vs Normal-Equations conditioning study (`INFO-THEORY-RATIOS-AND-QR-0`).

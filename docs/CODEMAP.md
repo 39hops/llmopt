@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 212, reproduce-pinned 10, results-cited 673, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1094; library rows that are also doc-cited: 206)
+Census: library 212, reproduce-pinned 10, results-cited 676, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1097; library rows that are also doc-cited: 206)
 
 ## scratch/
 
@@ -974,6 +974,7 @@ Census: library 212, reproduce-pinned 10, results-cited 673, spec-cited 74, tool
 | gen | gen_phase_k_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_l_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_m_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| gen | gen_phase_n_addendum_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_n_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_policy_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_prereg_adjudication_pins.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
@@ -1040,6 +1041,7 @@ Census: library 212, reproduce-pinned 10, results-cited 673, spec-cited 74, tool
 | study | study_dynamic_search_blind_extraction_dag_dp_and_omp.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_epsilon_reduction_and_rootsum_lean.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_exact_operator_quotient_irka_and_commutant.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_extended_precision_oracle_exact_dyadic_and_lean124.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_factorial_jepa_certified_search_dag_and_wimp.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_fcc_reg0_and_functional_mdl2.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_finite_information_learning.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
@@ -1049,6 +1051,7 @@ Census: library 212, reproduce-pinned 10, results-cited 673, spec-cited 74, tool
 | study | study_grokking_capacity_landscape_and_lang_bridge.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_hilbert_predictive_projection_and_rate_distortion.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_historical_reverify_tokenization_and_axiom_v3.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_info_loss_decomp_and_arbprec_complex_step.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_infotheory_ratios_and_qr.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_jepa_jacobian_alignment_lifts_and_monodromy.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_kl_chain_rule_policy_compression_and_joint_rank_alloc.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
