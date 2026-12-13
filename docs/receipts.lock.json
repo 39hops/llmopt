@@ -7704,6 +7704,41 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_13n/basis_vs_comp0_blind_chart1_coupled_ode1_curv_track0_and_gen0.json": {
+   "bytes": 37900,
+   "exists": true,
+   "sha256": "559f3907d4411034d0024af1b4028fceaa51ca1bde09e0c367b0c72fc6050cc2",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n/compositional_gauge0_input_geom0_error_gram0_and_qwen_prov2.json": {
+   "bytes": 31253,
+   "exists": true,
+   "sha256": "373f9447ab879ff99499b53a5c30b0020f46a510c7f8567307f5c9a5c340c7b4",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n/cross_arch_atlas0_kimi_k3_k31_experts0_and_provenance0.json": {
+   "bytes": 55584,
+   "exists": true,
+   "sha256": "cfae35e1e614c8a245d9db39afbc28bb4b9eecb5f684495c82e80f07bb69b08d",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n/phase_n_reconciliation0_mod3_replay1_func_rd0_and_lean112.json": {
+   "bytes": 30383,
+   "exists": true,
+   "sha256": "0b7724bc8b8e11b65844028f62932fb368eba2d53b3300ebc665177d0353cc6c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n/wpol_cold_parity1_learned_search0_kl_uncert1_and_meta1.json": {
+   "bytes": 72413,
+   "exists": true,
+   "sha256": "8a0409d7a29225ab153bd5eca08cb1eccb34d6e5565f246a23097614efa3dd3f",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

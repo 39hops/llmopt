@@ -1148,6 +1148,14 @@ Generate all 8 publication-grade Phase M figures directly from the 5 committed J
 - `_load(name: str) -> dict`
 - `main() -> None`
 
+### scripts/gen_phase_n_plots.py
+Generate all 8 Phase N publication figures directly from the committed JSON receipts under `logs/research_2026_12_13n/*.json` (`0` hardcoded experimental numbers).
+
+- `_load_json(name: str) -> dict`
+- `_style_rc() -> None`
+- `build_all_figures(out_dir: Path) -> list[Path]`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1559,6 +1567,14 @@ Native `axiom` rational integration (Horowitz-Ostrogradsky + Descartes quartics)
 - `run_leg_c_router_autopsy(ax) -> dict`
 - `main() -> int`
 
+### scripts/study_basis_comp_blind_chart_coupled_ode_curv_and_gen.py
+Phase N `PRE-REG BASIS-VS-COMP-0-BLIND-CHART-1-COUPLED-ODE-1-CURV-TRACK-0-AND-GEN-0`: Executes:   1. `BASIS-INCOMPRESSIBILITY-VS-COMPOSITIONAL-COMPLEXITY-0` (`§16`) &      `GENERATOR-UNDERSTANDING-VS-INFORMATION-RETENTION-0` (`§27`):      6 cross-basis archetypes across 10 cold-serialized executable representations + raw table      fallback + blind unsupplied-family discovery, and exact mutual-information chain-rule      decomposition `I(Theta; Z) = I(T(Theta); Z) + I(Theta; Z | T(Theta))` across 5 representation      contracts evaluated on in-domain, OOD domain extrapolation, and counterfactual parameter edits.   2. `BLIND-EXECUTABLE-CHART-SWITCH-1` (`§17 & §3.3`) &      `BLIND-COUPLED-ODE-LOG-RESONANCE-1` (`§18` — Banked Study Executed):      100% zero-analytical-init, zero-fixture-RHS autonomous chain-rule chart-switching integrator      tested across 8 ODEs (including wrong-exponent proposals and regular no-benefit controls),      and 18-system blinded ODE singularity discovery (`S01..S18`) resolving Phase M's `S06`, `S11`,      and `S13` alongside autonomous 2D polynomial log-resonances and misleading regular peaks.   3. `DYNAMIC-CURVATURE-SUBSPACE-TRACKING-0` (`§24`) &      `PROBE-COMPLETE-LAW-CERTIFICATION-0` (`§25 & §3.5`):      6 live-timed curvature-refresh policies across slow rotation, Davis–Kahan spectral-gap closure,      and abrupt regime shocks; `B05` balanced `0.0` global vs `0.2493` local minimum, `B14` Lanczos      negative-curvature escape, and randomly permuted unique IDs in `LOCAL` cycle coloring; and      exact probe completeness `k_min(F)` across 8 linear operator families vs invisible nullspace twins.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_belief_geometry_portfolio_learned1_and_mdl_frontier.py
 Phase F Priority 7 & Priority 8: - `§3.4` Portfolio & `MathIR` Re-Audit (`13/24` unconditional `EXACT_IDENTITY` vs `1/24`   `CONDITIONAL_IDENTITY` `G14`, `NUMERICALLY_VALIDATED_APPROX` vs real `mpmath.iv`   `CERTIFIED_TARGET_APPROX`, `N=48` vs `N=96` side-by-side, and `P08` high-frequency   deterministic analytic beating recovered above Nyquist `N=256`), - `§12 BELIEF-STATE-GEOMETRY-0` (6 controlled HMM/OOM processes incl. `Mess3` fractal belief   simplex `Shai et al. NeurIPS 2024` and `Even Process`, multi-resolution box-covering with   ground-truth 0D/1D/2D controls & bootstrap CI, prefix-suffix Hankel `H_{u,v} = P(uv)`   concentration `Denis, Gybels & Habrard JMLR 2016`, and held-out belief probing vs causal   residual belief-subspace transplantation on `Tiny_MicroLM`), - `§13 REPRESENTATION-PORTFOLIO-LEARNED-1` (16-family + `WABS` extended registry and genuine   Pre-Fit Top-K observation-feature routing `Arm E_pre_K1` / `Arm E_pre_K2` fitting only   routed candidates vs `Arm D_fit_all` across 20 held-out multi-domain tasks), - `§14 GENERATOR-DISCOVERY-DEPTH-0` & `§15 MDL-IDENTIFIABILITY-FRONTIER-1` (8 discrete   generators x 7 coders with 100% independent decoder-side causal round-trip verification,   separating compact description existence from search accessibility, plus 7-threshold 2D   phase diagrams with bootstrap uncertainty and `UNRESOLVED` regions).
 
@@ -1667,6 +1683,22 @@ Phase C Study 4: `COMPLEX-REPRESENTATION-0`, Decoding Gate (§10), Multi-Frequen
 - `_evaluate_coders_on_bf16_block(u16_mat: np.ndarray, include_lowrank: bool=True) -> dict[str, Any]` — Run all bit-exact self-contained BF16 coders on `u16_mat`, verify 100% bit-exact
 - `run_synthetic_controls_and_qwen_bf16_study() -> dict[str, Any]` — §9 & §10: Synthetic positive/negative controls, continuous `anti_mass` crossover sweep,
 - `run_four_contract_symbolic_archive_study() -> dict[str, Any]` — §2K & §14: Separate the four reconstruction contracts on the 128-network rational
+- `main() -> None`
+
+### scripts/study_compositional_gauge_input_geom_error_gram_and_qwen_prov.py
+Phase N `PRE-REG COMPOSITIONAL-GAUGE-0-INPUT-GEOM-0-ERROR-GRAM-0-AND-QWEN-PROV-2`: Executes:   1. `COMPOSITIONAL-GAUGE-REPRESENTATION-0` (`§10`) & `SHARED-COMPOSITIONAL-OPERATOR-STRUCTURE-0` (`§11`):      8 gauge representations of `f(x) = B A x = (B S^-1)(S A) x`, local-compression collapse      counterexamples vs zero-runtime-overhead offline gauge balancing, exact nonlinear transformer      gauge admissibility (`RMSNorm`, `RoPE` planar `SO(2)`, `SwiGLU`/`SiTU-GLU`, `GQA`), and shared      operator generators `W_i = U C_i V^T + R_i` (`100%` bytes charged) across shared-core cohorts,      permuted twins, parameter-close Jacobian-opposite traps, and Haar-random negative controls.   2. `INPUT-CONDITIONAL-TASK-GEOMETRY-0` (`§12`):      end-to-end 24-layer next-token Fisher VJP pullback across 4 benign input families + outlier      stress on complete locally cached `Qwen2.5-0.5B-Instruct` (`0` network bytes) + retained      `Qwen3.8-27B` `L23`, testing `G_k ~ G_shared + dG_k` and `Global-Mean`, `Single-Family`,      `Shared + Low-Rank`, and `Minimax Worst-Family DRO` static bit allocations.   3. `ERROR-GRAM-SPARSITY-AND-JOINT-REPAIR-0` (`§13 & §3.5`) &      `FACTORIZED-REPAIR-EXECUTION-QUALIFICATION-1` (`§14 & §3.5`):      closed `(S, S+1)` Two-Sided Golub–Kahan Lanczos (`forward & adjoint residuals ~ 1e-14`),      complete `5 x 5` unnormalized transported-error Gram matrix `K_{ij} = <v_i, v_j>` across      `Qwen3.8 L59..L63` + `PN_CERT_8` cut-error bounds + 5-way multi-layer joint/blockwise repair,      and isolated 5-way execution benchmark (`Packed 4b`, `Packed 5b`, `KL Mixed`, `4b + Dense`,      `4b + Factorized`) across `T in {1, 8, 64, 356}`.   4. `QWEN38-VENDOR-BF16-LATE-ATTN-WRPR-2` (`§15 & §3.4` — Banked Study Executed Within Local Shards):      identical-layer, identical-projection provenance control across `L23` (`v_proj, k_proj, q_proj,      o_proj`) & `L22` (`out_proj`) comparing pristine Vendor `BF16` (`Shard 7`), `WHOLE-0T` Arm `C`,      and pre-quantized `W4` counterfactuals, plus uniform `1.0 + w` `Qwen3NextRMSNorm` reconciliation      across all 3 Shard-18 `mtp.*` norms (`Vendor L51..L63` kept explicitly banked).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
+### scripts/study_cross_arch_kimi_k3_k31_experts_and_provenance.py
+Phase N `PRE-REG CROSS-ARCH-ATLAS-0-KIMI-K3-K31-EXPERTS-0-AND-PROVENANCE-0`: Executes:   1. Bounded `< 2.0 GiB` Selective HTTP-`Range` Tensor Slice Acquisition & SHA-256 Provenance (`§20`):      acquires predeclared early/middle/late operator slices from pinned revisions of `moonshotai/Kimi-K3`      (`2.8T / 104B` active) and `moonshotai/Kimi-K3.1-Pro` (`2.8T / 104B` active + `DSA Indexer`), plus      one small native-`BF16` Level-B model (`HuggingFaceTB/SmolLM2-135M-Instruct`), stored outside Git      under gitignored `checkpoints/kimi_phase_n_2026_12_13/` (`0` complete Kimi shards, `0` remote code      execution) alongside locally cached `Qwen2.5-0.5B-Instruct-4bit`, `Qwen3.8-27B`, and      `Qwen3-30B-A3B-4bit`.   2. `CROSS-ARCHITECTURE-GEOMETRY-ATLAS-0` (`§20`):      uniform normalized singular-spectrum, stable/effective rank, Tier-0 sensitivity-KL, Hadamard      crest-equalization, architectural factorization (`KDA` `f_b @ f_a`, `MLA` `kv_b @ kv_a`,      `DSA Indexer`, `LatentMoE`), and matched-byte `WRPR\x02` evaluation across Levels A, B, and C.   3. `KIMI-K3-EXPERT-STRUCTURE-CENSUS-0` (`§21`):      OCP `MXFP4` (`E2M1` + block-32 `E8M0`) routed expert anatomy (`w1` `SiTU` gate vs `w3` up vs `w2`      down), inter-expert principal-angle subspace sharing inside the `3584`-D `LatentMoE` bottleneck vs      Gaussian/shuffled controls & `Qwen3-30B-A3B` experts, and byte-charged shared-factor economy.   4. `KIMI-K3-K31-PAIRED-STRUCTURE-0` (`§22`) & `QUANTIZATION-PROVENANCE-CONTROL-0` (`§23`):      paired `K3` vs `K3.1-Pro` operator drift, `DSA Indexer` spectral anatomy, and 6-tier quantization      provenance control (`Native BF16`, `FP32 Copy`, `PTQ 4-bit`, `Native QAT MXFP4`,      `Double-Requantized Low-Bit`, `Cold WRPR\x02`).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
 - `main() -> None`
 
 ### scripts/study_dimprec2_infogeom_multilayer_and_stellar.py
@@ -2081,6 +2113,16 @@ Phase M `PRE-REG PHASE-M-RECONCILIATION-0-FUNC-QUOTIENT-0-BOUNDS-1-AND-LEAN-96`:
 - `run_all_96_lean_theorems() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_phase_n_reconciliation_mod3_replay_func_rd_and_lean112.py
+Phase N `PRE-REG PHASE-N-RECONCILIATION-0-MOD3-REPLAY-1-FUNC-RD-0-AND-LEAN-112`: Executes:   1. Priority-Zero verification & Foundation AJ–AM 80-digit `mpmath` cross-checks (`§§2–3`):      preservation audit of all `82 / 82` historical December JSON receipts (`logs/research_2026_12_02`      through `logs/research_2026_12_12m`) bit-identical against `BASELINE_MAIN_SHA`, plus      80-digit `mpmath` cross-checks of Foundations AJ–AM (`docs/MATHEMATICAL-FOUNDATION-LEDGER.md` §§38–41).   2. `INDEPENDENT-MOD3-CERT-REPLAY-1` (`§3.1`, Foundation AM): complete exact-rational witness      container `WCRT` covering all `26,565` unordered cone pairs (`325` `G_72` orbits + `17,026`      Stage-0 collisions + `(0,0)` / 1D axis / `16`-face `S^1_inf x S^1_inf` area-`4` dyadic/simplicial      partitions) replayed in a standalone cold-subprocess pure-`Fraction`/integer verifier      (`0` `numpy`, `0` `float`, `0` LP calls) + `8 / 8` adversarial mutation/omission fail-closed      rejection tests, establishing `d_min(3) = 3` for `h(a,b) = ReLU(u_a + v_b) in R^2` + affine readout.   3. `MOD5-WIDTH2-RANK2-POLAR-CAD-0` (`§19` — Banked Study Executed): exact `5 x 5` monotone additive      ReLU pattern enumeration, dihedral `G_400` orbit reduction, exact Stage-0/Stage-1/axis Farkas      elimination, and multi-start width-2 margin ceiling (`k_max / 25`).   4. `APPROXIMATE-FUNCTIONAL-QUOTIENT-RATE-DISTORTION-0` (`§4`) &      `FUNCTIONAL-QUOTIENT-EXECUTION-AMORTIZATION-0` (`§5`, Foundation AJ): Chebyshev fiber radius,      `2*eps` impossibility, punctured non-attainment vs Jung attainment, `L^2` Pythagoras,      distributional predictive KL `min_q E_X[KL(p||q)] = I(Y; X | Z)`, cold `WFQT` basis-charged vs      fixed-query precomputed observable output `y = J theta`, and multi-step invariant-subspace quotient      operator composition.   5. `GROUP-INDUCED-FISHER-ISOTROPY-0` (`§6`, Foundation AK): 80-digit `mpmath` verification of      `G_bar = [1 - (alpha - beta)^2]/(p - 1) * I` (`kappa_2 == 1`), finite-group Schur irreducibility      across real/complex/quaternionic division-algebra types, multiplicity `m >= 2` anisotropy,      nonuniform class priors, and supported-subspace isotropy vs full-space nullspace `kappa_2 = inf`.   6. `LEAN-PHASE-N-FOUNDATIONS-0` (`§29`): `16 / 16` new machine-checked Lean 4 theorems (`PN_CERT_1..16`)      + fresh re-verification of all `96 / 96` prior Phase E–M Lean 4 theorems = `112 / 112` total      (`0` `sorry`, `0` `native_decide`, `0` warnings).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `run_foundations_aj_to_am_and_receipt_preservation_audit() -> dict[str, Any]` — Audit all `82 / 82` historical December JSON receipts against `BASELINE_MAIN_SHA`
+- `run_all_112_lean_theorems() -> dict[str, Any]`
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 
@@ -2368,6 +2410,14 @@ WEIGHT-CIRCUIT-1 & EXACT-OPT-HILBERT-0 constructive mathematical studies.
 - `run_weight_circuit_study() -> dict`
 - `exact_rational_gaussian_elim(a_in: list[list[fractions.Fraction]], b_in: list[fractions.Fraction]) -> tuple[list[fractions.Fraction], int]`
 - `run_exact_opt_hilbert_study() -> dict`
+- `main() -> None`
+
+### scripts/study_wpol_v2_learned_search_kl_uncertainty_and_live_meta.py
+Phase N `PRE-REG WPOL-COLD-PARITY-1-LEARNED-SEARCH-0-KL-UNCERT-1-AND-LIVE-META-1`: Executes:   1. `WPOL-FINAL-ALLOCATION-COLD-PARITY-1` (`§3.2`) & `WRPR` Screening Soundness Audit (`§3.5`):      cold-subprocess elementwise verification (`0` `s2`, `0` post-decode edits) of all 30 (`3 x 10`)      `WPOL` policy containers (`120,960` individual group assignments across `Qwen3.8-27B` and      `4,096`-block 2D `D_4`/spiky operators) + `100%` unscreened brute-force verification of      Eckart–Young–Mirsky lower-bound pruning in `WRPR`.   2. `LEARNED-MATHEMATICAL-SEARCH-EVALUATOR-0` (`§7`) & `EXHAUSTIVE-COVERAGE-VS-ENUMERATION-0` (`§8`):      AlphaZero-style 2-layer policy + value evaluator trained on disjoint univariate Family A (`0`      fixture IDs, `100%` of training + inference wall time charged), benchmarked across 10 search      arms (`BFS`, `Exhaustive`, `Dijkstra`, `Best-First`, `A*`, `Beam-8`, `PUCT/MCTS`, `Shared-DAG`,      `Learned Policy+Value`, `Learned + Certified B&B` with anytime `[L, U]` gaps) on 12 held-out      bivariate, rational, and deceptive local-simplification trap tasks, plus exact generating-function      AST counts up to `cost <= 18` and exact bottom-up Tree-DP coverage of `210,066,388,901` trees.   3. `UNCERTAINTY-AWARE-KL-TREE-SEARCH-1` (`§9`) & `LIVE-CHARGED-META-SELECTION-1` (`§26 & §3.5`):      `[LCB, UCB]` confidence-interval dyadic KL tree discovery across `N_cal in {2..64}` with      concealed bimodal parents, adaptive variance-weighted calibration allocation, and 3-way epistemic      classification, plus `100%` live-timed (`perf_counter`) and cold-byte-charged meta-selection      across 6 selectors and 6 representation families on frozen ID + shifted OOD worlds.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
 - `main() -> None`
 
 ### scripts/sweep_lookup.py

@@ -1,0 +1,588 @@
+{
+  "experiment": "PHASE_N_RECONCILIATION_0_MOD3_REPLAY_1_FUNC_RD_0_AND_LEAN_112",
+  "prereg_id": "PRE-REG PHASE-N-RECONCILIATION-0-MOD3-REPLAY-1-FUNC-RD-0-AND-LEAN-112",
+  "baseline_main_sha": "d67da7c7f27269a32416b447013967107354a94a",
+  "execution_branch": "research/2026-12-13-phase-n-functional-rd-learned-search-cross-arch",
+  "execution_parent_head_sha": "d67da7c7f27269a32416b447013967107354a94a",
+  "provenance_note": "execution_parent_head_sha records the pre-commit parent HEAD at experiment execution time; script_sha256 and module_sha256s bind the exact executed source files committed in the booking commit.",
+  "script_relpath": "scripts/study_phase_n_reconciliation_mod3_replay_func_rd_and_lean112.py",
+  "script_sha256": "23e9780f79489808ec604551e80f7507da8aad2c86e7a0f067e818ecb1fef9ba",
+  "module_sha256s": {
+    "llmopt/weightspace/mod3_replay_functional_rd_fisher_and_lean_n.py": "da6fc563ff8d76c005447340d1ff21c93113ac13823129abb490b76c99770c73",
+    "llmopt/weightspace/polar_blowup_singularity_fourier_and_walsh.py": "3886a34c35d3c9b2c632fab6f4474c6d069e5b958b12edd576efed4b364d764f",
+    "llmopt/weightspace/cad_mod3_quotient_irka_and_bounds.py": "7bf8abe6e0020babedeec68ddb36c6812fd81575fe1feb1c2222c2c056d0adf1",
+    "llmopt/weightspace/periodic_width_relu_rank2_and_tradeoff.py": "0da4d94a380b5a9b6733f5cd3189ed224669bfff12efd2b97847ba6caefa8ce2",
+    "llmopt/weightspace/functional_quotient_bounds_and_lean_m.py": "9ce2590d7f1ac6914e0225a005903a68970ba9d3cf83880d52c289ddd8c29767",
+    "llmopt/weightspace/kl_puiseux_and_lean_l.py": "45b40d33dad14a403becaca7272d4d0e95ceb311edbba1d4963022a3c57b3447",
+    "llmopt/weightspace/puiseux_pendulum_and_lean_k.py": "bd1c299bb0e6f0eb4388b9952274d4559bd83bd37acca4262f25f202d6613a76",
+    "llmopt/weightspace/lean_generators_width_jepa_lifts.py": "b4082575dc774bb5c54d53203ce26ccc461273e0d20912ee690adfe9cde80a08",
+    "llmopt/weightspace/lean_adaptive_adjoint_spectral.py": "b1cd40424b400d9c1720cca58237ba0c7c76350195dd1d11f187da700cc340b1",
+    "llmopt/weightspace/lean_double_pendulum_symmetry.py": "b1dc20a14745bf20d36e96c790a528fc28d9d3d7ce130d7a5d0bc4169724c2ed",
+    "llmopt/weightspace/lean_transcendental_symplectic.py": "bc9607f45092ec7c2374c4016d1c4c3257e2e4d0acab974d2b3e6cc79dcbf17f",
+    "llmopt/weightspace/lean_hamiltonian_cert.py": "7e5f6de03bc16e47850e437b8e3bcabc9a63b51b7019c0fccefa6305d9aed0f6",
+    "llmopt/weightspace/lean_taylor_cert.py": "0fa6cea9651d1d5fe2bace156a59cfc74a3aaf7e72c20d29f4e9b0d5953c2e55"
+  },
+  "scipy_imported": false,
+  "wall_time_s": 585.9597,
+  "foundations_aj_to_am_and_receipt_preservation": {
+    "foundations_AJ_to_AM_present_in_ledger": true,
+    "prior_december_receipts_count": 82,
+    "prior_december_receipts_modified_count": 0,
+    "prior_december_receipts_bit_identical": true,
+    "foundation_AJ_predictive_kl_cmi_residual_dps80": 2.635549485807631e-82,
+    "foundation_AJ_simplex_fisher_trace_residual_dps80": 1.0542197943230523e-81,
+    "foundation_AK_gram_identity_residual_dps80": 0.0,
+    "foundation_AK_unit_ratio_nonorthogonal_cancellation_verified": true,
+    "foundation_AL_dyadic_tree_dp_recurrence_residual": 0,
+    "foundation_AM_chart_switch_chain_rule_residual_dps80": 2.5301275063753256e-80
+  },
+  "independent_mod3_cert_replay_1": {
+    "study_id": "INDEPENDENT-MOD3-CERT-REPLAY-1",
+    "architectural_contract": "h(a,b) = ReLU(u_a + v_b) in R^2 + affine 3-class readout W h + b under strict margins",
+    "wcrt_container_bytes": 58418,
+    "wcrt_container_sha256": "6a3d6c2193fea416a9ae424d9e95fbe052d1061bcca25944911b201bd329213e",
+    "certificate_generation_wall_s": 41.4225,
+    "standalone_cold_replay_wall_s": 32.3792,
+    "standalone_cold_replay": {
+      "verified": true,
+      "numpy_imported_in_verifier": false,
+      "total_realizable_patterns": 230,
+      "total_cones_verified": 26565,
+      "stage0_zero_collision_cones": 17026,
+      "orbit_mapped_cones": 9539,
+      "total_orbits_verified": 325,
+      "stage1_orbits": 264,
+      "stage2_orbits": 27,
+      "stage3_orbits": 34,
+      "stage3_const_boxes_verified": 22254,
+      "stage3_euclid_bernstein_tris_verified": 403,
+      "stage3_polar_blowup_tris_verified": 693,
+      "established_minimum_width_d_min_3": 3
+    },
+    "adversarial_mutation_tests": [
+      {
+        "mutation_id": "M1_corrupted_crc32_payload",
+        "rejected_fail_closed": true,
+        "exit_code": 1
+      },
+      {
+        "mutation_id": "M2_dropped_one_cone_pair_26564",
+        "rejected_fail_closed": true,
+        "exit_code": 1
+      },
+      {
+        "mutation_id": "M3_dropped_one_orbit_324",
+        "rejected_fail_closed": true,
+        "exit_code": 1
+      },
+      {
+        "mutation_id": "M4_wrong_g72_symmetry_element",
+        "rejected_fail_closed": true,
+        "exit_code": 1
+      },
+      {
+        "mutation_id": "M5_negative_farkas_multiplier",
+        "rejected_fail_closed": true,
+        "exit_code": 1
+      },
+      {
+        "mutation_id": "M6_invalid_farkas_inequality_witness",
+        "rejected_fail_closed": true,
+        "exit_code": 1
+      },
+      {
+        "mutation_id": "M7_missing_origin_0D_stratum",
+        "rejected_fail_closed": true,
+        "exit_code": 1
+      },
+      {
+        "mutation_id": "M8_corrupted_polar_exceptional_divisor_witness",
+        "rejected_fail_closed": true,
+        "exit_code": 1
+      }
+    ],
+    "all_8_mutations_rejected_fail_closed": true,
+    "established_sharp_minimum_width_d_min_3": 3,
+    "scope_fences": {
+      "two_layer_width2_mod3_succeeds_9_of_9": true,
+      "periodic_cosine_width1_succeeds_all_p": true,
+      "extrapolated_to_p_ge_5": false
+    }
+  },
+  "mod5_width2_rank2_polar_cad_0": {
+    "study_id": "MOD5-WIDTH2-RANK2-POLAR-CAD-0",
+    "modulus_p": 5,
+    "monotone_staircase_base_grids": 252,
+    "realizable_5x5_single_neuron_patterns": 329462,
+    "total_unordered_cone_pairs": 54272769453,
+    "stage0_zero_collision_eliminated_cones": 52244574011,
+    "stage0_elimination_pct": 96.263,
+    "surviving_post_stage0_cones": 2028195442,
+    "dihedral_g400_symmetry_orbits": 10148453,
+    "degenerate_constant_or_linear_bypass_orbits_proved_impossible": 1743,
+    "degenerate_constant_or_linear_bypass_cones": 329487,
+    "remaining_unresolved_rank2_interior_orbits": 10146710,
+    "multistart_48seed_1layer_width2_best_cells_of_25": 19,
+    "multistart_48seed_1layer_width2_best_accuracy": 0.76,
+    "multistart_48seed_1layer_width2_min_margin": -0.231096,
+    "counterexample_found_at_width2": false,
+    "rank1_width2_proved_impossible_all_p_ge_3_via_PK_CERT_3": true,
+    "width3_biased_relu_proved_exact_all_p_ge_2_via_PJ_CERT_1": true,
+    "epistemic_status": "BOUNDARY_NARROWED_UNRESOLVED_2_LE_DMIN5_LE_3",
+    "wall_s": 365.0486
+  },
+  "approximate_functional_quotient_rate_distortion_and_execution_0": {
+    "chebyshev_jung_and_covering": {
+      "equilateral_triangle_2d_diameter": 2.0,
+      "half_diameter_lower_bound": 1.0,
+      "jung_chebyshev_circumradius": 1.15470054,
+      "chebyshev_exceeds_half_diameter_in_2d": true,
+      "covering_frontier_12state": [
+        {
+          "eps_tolerance": 0.01,
+          "minimal_covering_code_cardinality_K": 12,
+          "achieved_worst_case_err": 0.01,
+          "satisfies_eps_contract": true,
+          "charged_codebook_plus_indices_bytes": 58,
+          "raw_12x_fp32_bytes": 48,
+          "net_byte_saving_on_12_states": false
+        },
+        {
+          "eps_tolerance": 0.1,
+          "minimal_covering_code_cardinality_K": 6,
+          "achieved_worst_case_err": 0.1,
+          "satisfies_eps_contract": true,
+          "charged_codebook_plus_indices_bytes": 33,
+          "raw_12x_fp32_bytes": 48,
+          "net_byte_saving_on_12_states": true
+        },
+        {
+          "eps_tolerance": 0.2,
+          "minimal_covering_code_cardinality_K": 4,
+          "achieved_worst_case_err": 0.2,
+          "satisfies_eps_contract": true,
+          "charged_codebook_plus_indices_bytes": 23,
+          "raw_12x_fp32_bytes": 48,
+          "net_byte_saving_on_12_states": true
+        },
+        {
+          "eps_tolerance": 1.0,
+          "minimal_covering_code_cardinality_K": 2,
+          "achieved_worst_case_err": 1.0,
+          "satisfies_eps_contract": true,
+          "charged_codebook_plus_indices_bytes": 14,
+          "raw_12x_fp32_bytes": 48,
+          "net_byte_saving_on_12_states": true
+        },
+        {
+          "eps_tolerance": 2.5,
+          "minimal_covering_code_cardinality_K": 1,
+          "achieved_worst_case_err": 2.5,
+          "satisfies_eps_contract": true,
+          "charged_codebook_plus_indices_bytes": 8,
+          "raw_12x_fp32_bytes": 48,
+          "net_byte_saving_on_12_states": true
+        }
+      ]
+    },
+    "predictive_kl_conditional_mutual_information": {
+      "total_predictive_mutual_info_I_Y_X_nats": 0.43129525,
+      "max_identity_residual_mp80": 5.271098971615262e-82,
+      "exact_identity_verified_to_1e_75": true,
+      "encodings": [
+        {
+          "encoding": "Z_exact_quotient_5state",
+          "num_code_states": 5,
+          "expected_forward_kl_qstar_nats": 2.698802673467014e-82,
+          "conditional_mutual_info_I_Y_X_given_Z_nats": 5.271098971615262e-82,
+          "retained_predictive_info_I_Y_Z_nats": 0.4312952481188555,
+          "identity_residual_mp80": 2.5722962981482476e-82,
+          "suboptimal_decoder_kl_nats": 0.012954178818565965,
+          "posterior_strictly_beats_suboptimal": true,
+          "l2_conditional_variance_mse": 5.334620998764186e-162
+        },
+        {
+          "encoding": "Z_task_aligned_3state",
+          "num_code_states": 3,
+          "expected_forward_kl_qstar_nats": 0.0012435584950211645,
+          "conditional_mutual_info_I_Y_X_given_Z_nats": 0.0012435584950211645,
+          "retained_predictive_info_I_Y_Z_nats": 0.4300516896238344,
+          "identity_residual_mp80": 2.3884667215131654e-82,
+          "suboptimal_decoder_kl_nats": 0.01414206128327,
+          "posterior_strictly_beats_suboptimal": true,
+          "l2_conditional_variance_mse": 0.00042
+        },
+        {
+          "encoding": "Z_misaligned_3state_same_rate",
+          "num_code_states": 3,
+          "expected_forward_kl_qstar_nats": 0.29068021520432286,
+          "conditional_mutual_info_I_Y_X_given_Z_nats": 0.29068021520432286,
+          "retained_predictive_info_I_Y_Z_nats": 0.14061503291453264,
+          "identity_residual_mp80": 5.271098971615262e-82,
+          "suboptimal_decoder_kl_nats": 0.29675610557744914,
+          "posterior_strictly_beats_suboptimal": true,
+          "l2_conditional_variance_mse": 0.48887444444444444
+        }
+      ]
+    },
+    "wfqt_execution_and_amortization": {
+      "cold_wfqt_subprocess_max_abs_diff": 0.0,
+      "k_sweep": [
+        {
+          "num_parameter_instances_K": 1,
+          "full_fp32_param_bytes": 1024,
+          "full_fp32_exec_ms": 0.00265,
+          "int8_param_bytes": 260,
+          "int8_exec_ms": 0.00245,
+          "int8_task_rel_err": 0.006651,
+          "precomputed_fixed_output_wfqt_bytes": 157,
+          "precomputed_fixed_output_rel_err": 2.41e-08,
+          "explicit_basis_charged_wfqt_bytes": 825,
+          "explicit_basis_charged_rel_err": 4.59e-08,
+          "generated_basis_wfqt_bytes": 77,
+          "generated_basis_rel_err": 3.81e-08,
+          "quotient_exec_ms": 0.00053,
+          "quotient_exec_speedup_vs_ambient_x": 5.0,
+          "precomputed_output_smaller_than_explicit_basis_quotient": true,
+          "explicit_basis_quotient_amortizes_vs_precomputed_at_K": false
+        },
+        {
+          "num_parameter_instances_K": 4,
+          "full_fp32_param_bytes": 4096,
+          "full_fp32_exec_ms": 0.00454,
+          "int8_param_bytes": 1040,
+          "int8_exec_ms": 0.00441,
+          "int8_task_rel_err": 0.004058,
+          "precomputed_fixed_output_wfqt_bytes": 541,
+          "precomputed_fixed_output_rel_err": 2.85e-08,
+          "explicit_basis_charged_wfqt_bytes": 897,
+          "explicit_basis_charged_rel_err": 2.82e-08,
+          "generated_basis_wfqt_bytes": 149,
+          "generated_basis_rel_err": 2.19e-08,
+          "quotient_exec_ms": 0.00073,
+          "quotient_exec_speedup_vs_ambient_x": 6.21,
+          "precomputed_output_smaller_than_explicit_basis_quotient": true,
+          "explicit_basis_quotient_amortizes_vs_precomputed_at_K": false
+        },
+        {
+          "num_parameter_instances_K": 16,
+          "full_fp32_param_bytes": 16384,
+          "full_fp32_exec_ms": 0.00405,
+          "int8_param_bytes": 4160,
+          "int8_exec_ms": 0.0054,
+          "int8_task_rel_err": 0.007811,
+          "precomputed_fixed_output_wfqt_bytes": 2077,
+          "precomputed_fixed_output_rel_err": 2.64e-08,
+          "explicit_basis_charged_wfqt_bytes": 1185,
+          "explicit_basis_charged_rel_err": 3.43e-08,
+          "generated_basis_wfqt_bytes": 437,
+          "generated_basis_rel_err": 2.55e-08,
+          "quotient_exec_ms": 0.00104,
+          "quotient_exec_speedup_vs_ambient_x": 3.9,
+          "precomputed_output_smaller_than_explicit_basis_quotient": false,
+          "explicit_basis_quotient_amortizes_vs_precomputed_at_K": true
+        },
+        {
+          "num_parameter_instances_K": 64,
+          "full_fp32_param_bytes": 65536,
+          "full_fp32_exec_ms": 0.01474,
+          "int8_param_bytes": 16640,
+          "int8_exec_ms": 0.01084,
+          "int8_task_rel_err": 0.008081,
+          "precomputed_fixed_output_wfqt_bytes": 8221,
+          "precomputed_fixed_output_rel_err": 2.53e-08,
+          "explicit_basis_charged_wfqt_bytes": 2337,
+          "explicit_basis_charged_rel_err": 3.56e-08,
+          "generated_basis_wfqt_bytes": 1589,
+          "generated_basis_rel_err": 3.05e-08,
+          "quotient_exec_ms": 0.00124,
+          "quotient_exec_speedup_vs_ambient_x": 11.84,
+          "precomputed_output_smaller_than_explicit_basis_quotient": false,
+          "explicit_basis_quotient_amortizes_vs_precomputed_at_K": true
+        }
+      ],
+      "single_fixed_query_precomputed_beats_explicit_basis": true,
+      "explicit_basis_amortizes_at_k64": true
+    },
+    "multistep_quotient_operator_composition": {
+      "ambient_dim": 128,
+      "quotient_dim": 8,
+      "chain_depth": 4,
+      "invariant_subspace_chain_rel_err": 1.7616123400438137e-13,
+      "noninvariant_leakage_control_rel_err": 0.94526,
+      "ambient_chain_ms": 0.05766,
+      "quotient_chain_ms": 0.00398,
+      "quotient_chain_speedup_x": 14.49
+    }
+  },
+  "group_induced_fisher_isotropy_0": {
+    "simplex_analytical_verification": [
+      {
+        "p": 3,
+        "ambient_dim": 2,
+        "alpha": 0.74,
+        "theoretical_eigenvalue": 0.31395,
+        "mpmath80_max_entry_residual": 5.271098971615262e-82,
+        "positive_spectrum_kappa2": 1.0
+      },
+      {
+        "p": 5,
+        "ambient_dim": 4,
+        "alpha": 0.74,
+        "theoretical_eigenvalue": 0.13609375,
+        "mpmath80_max_entry_residual": 5.271098971615262e-82,
+        "positive_spectrum_kappa2": 1.0
+      },
+      {
+        "p": 17,
+        "ambient_dim": 16,
+        "alpha": 0.74,
+        "theoretical_eigenvalue": 0.0297616211,
+        "mpmath80_max_entry_residual": 4.2633888741005793e-82,
+        "positive_spectrum_kappa2": 1.0
+      },
+      {
+        "p": 31,
+        "ambient_dim": 30,
+        "alpha": 0.74,
+        "theoretical_eigenvalue": 0.0155050519,
+        "mpmath80_max_entry_residual": 5.600542657341215e-82,
+        "positive_spectrum_kappa2": 1.0
+      }
+    ],
+    "mpmath80_max_formula_residual": 5.600542657341215e-82,
+    "exact_analytical_isotropy_verified": true,
+    "schur_division_algebra_and_multiplicity_tests": {
+      "real_type_D4_m1_kappa2": 1.0,
+      "complex_type_Z5_m1_kappa2": 1.0,
+      "quaternionic_type_Q8_m1_kappa2": 1.0,
+      "multiplicity_m2_D4x2_anisotropic_kappa2": 1.149442,
+      "multiplicity_one_all_three_types_isotropic": true,
+      "multiplicity_two_breaks_automatic_isotropy": true
+    },
+    "subspace_nullspace_and_nonuniform_prior_fences": {
+      "ambient_dim": 10,
+      "supported_rank": 6,
+      "nullspace_dim": 4,
+      "uniform_prior_positive_spectrum_kappa2": 1.0,
+      "uniform_prior_min_ambient_eigenvalue": 0.0,
+      "uniform_prior_full_space_invertible": false,
+      "skewed_prior_positive_spectrum_kappa2": 2.023767,
+      "nonuniform_prior_breaks_isotropy": true,
+      "partial_fourier_3col_character_subspace_rank": 3,
+      "partial_fourier_3col_missing_class_dims": 3,
+      "partial_fourier_3col_subspace_kappa2": 1.0,
+      "off_lattice_broken_frequency_3col_kappa2": 20.484146
+    }
+  },
+  "lean_112_formal_verification": {
+    "lean_phase_n_foundations_0": {
+      "lean_suite_id": "LEAN-PHASE-N-FOUNDATIONS-0",
+      "toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "num_certificate_specs": 16,
+      "num_theorems_checked": 16,
+      "lean_verified": true,
+      "compile_wall_s": 12.9447,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "zero_compiler_warnings": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "",
+      "certificates": [
+        {
+          "cert_id": "PN_CERT_1",
+          "category": "approximate_quotient_fiber_diameter_2eps_impossibility",
+          "theorem_name": "pn_cert_1_fiber_diameter_2eps_impossibility",
+          "source_expression": "Q x1 = Q x2 /\\ 2 * eps < dist (T x1) (T x2) -> \u00ac exists D, forall x, dist (T x) (D (Q x)) <= eps",
+          "claim_summary": "For any types X, Y, Z, symmetric triangle-inequality distance dist on Y, encoder Q : X -> Z, and task T : X -> Y, if Q(x1) = Q(x2) while dist(T(x1), T(x2)) > 2*eps, no deterministic decoder D : Z -> Y can guarantee dist(T(x), D(Q(x))) <= eps across X.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_2",
+          "category": "finite_eps_covering_and_punctured_infimum_nonattainment",
+          "theorem_name": "pn_cert_2_finite_eps_covering_and_nonattainment",
+          "source_expression": "(\u00ac exists Q : Fin 3 -> Bool, exists D, forall i, |3*i - D(Q i)| <= 1) /\\ (forall y != 0, 1 < max |-1 - y| |1 - y|)",
+          "claim_summary": "No 2-codeword Bool code covers {0, 3, 6} within eps = 1 (by pigeonhole + 2*eps bound), whereas 2 codewords cover {0, 3, 6} within eps = 3/2; moreover on punctured Y = R \\ {0} the fiber {-1, +1} has Chebyshev radius inf = 1 strictly unattained by any y != 0.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_3",
+          "category": "conditional_mean_l2_pythagorean_optimality",
+          "theorem_name": "pn_cert_3_conditional_mean_l2_pythagoras",
+          "source_expression": "w1*(t1 - d)^2 + w2*(t2 - d)^2 = w1*(t1 - mu)^2 + w2*(t2 - mu)^2 + (w1+w2)*(mu - d)^2",
+          "claim_summary": "On any weighted encoder fiber with positive probabilities w1, w2 > 0 and conditional mean mu = (w1*t1 + w2*t2)/(w1 + w2), expected squared task error decomposes orthogonally into irreducible conditional variance plus (w1 + w2)*(mu - d)^2 >= 0, uniquely minimized at d = mu.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_4",
+          "category": "predictive_kl_fiber_mixture_decomposition",
+          "theorem_name": "pn_cert_4_predictive_kl_fiber_mixture_identity",
+          "source_expression": "(p1 / q) * (p2 / q) = (p1 / q_star) * (p2 / q_star) * (q_star / q)^2 /\\ q_star = (p1 + p2)/2 minimizes KL",
+          "claim_summary": "For distribution-valued fiber outputs p1, p2 > 0 with equal prior weights and fiber-mixture posterior q_star = (p1 + p2)/2, the likelihood ratio factors identically as (p1/q)*(p2/q) = (p1/q_star)*(p2/q_star)*(q_star/q)^2, and across binary distributions (q, 1-q) vs (q_star, 1-q_star) the excess divergence factor (q_star/q)^q_star * ((1-q_star)/(1-q))^(1-q_star) in quadratic-surrogate / exact ratio form satisfies q_star/q + (1-q_star)/(1-q) >= 2 (strictly > 2 for q != q_star).",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_5",
+          "category": "quotient_coordinate_operator_composition",
+          "theorem_name": "pn_cert_5_quotient_invariant_subspace_composition",
+          "source_expression": "(forall x y, pi x = pi y -> pi (A_i x) = pi (A_i y)) /\\ ker_eq(pi) <= ker_eq(C) -> exists A1_b A2_b C_b, C_b(A2_b(A1_b(pi x))) = C(A2(A1 x))",
+          "claim_summary": "If quotient map pi : X -> Z respects operators A1, A2 (pi x = pi y -> pi(Ai x) = pi(Ai y)) and refines observable readout C (pi x = pi y -> C x = C y), then reduced operators A1_bar, A2_bar : Z -> Z and C_bar : Z -> Y exist and compute C(A2(A1(x))) directly in Z.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_6",
+          "category": "regular_simplex_group_induced_fisher_isotropy",
+          "theorem_name": "pn_cert_6_simplex_group_fisher_isotropy",
+          "source_expression": "(1/p) * sum_c E^T (diag(p^(c)) - p^(c) p^(c)^T) E = ((1 - (alpha - beta)^2) / (p - 1)) * I",
+          "claim_summary": "For any centered regular-simplex embedding E whose columns are orthogonal to 1_3 with E^T E = (3/2) I_2, and any symmetric 3-class softmax distribution (alpha, beta, beta) with alpha + 2*beta = 1, the uniform-prior pulled-back Fisher metric equals ((1 - (alpha - beta)^2) / 2) * I_2 identically (condition number 1).",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_7",
+          "category": "compositional_gauge_invariance_and_local_collapse_witness",
+          "theorem_name": "pn_cert_7_compositional_gauge_and_local_trap",
+          "source_expression": "(B * S_inv) * (S * A) = B * A /\\ Q_int(diag(1/4,4))*Q_int(diag(4,1/4)) = 0 != I = Q_int(B')*Q_int(A')",
+          "claim_summary": "Invertible gauge insertion A' = S A, B' = B S^-1 preserves B' A' = B A identically; furthermore on A = diag(4, 1/4), B = diag(1/4, 4) (B A = I_2), integer quantization collapses Q(B) Q(A) = 0 (error 1), while balanced diagonal gauge S = diag(1/4, 4) gives A' = B' = I_2 with Q(B') Q(A') = I_2 (zero error).",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_8",
+          "category": "transported_error_gram_neglected_coupling_bound",
+          "theorem_name": "pn_cert_8_error_gram_neglected_coupling_bound",
+          "source_expression": "|(v1 + v2 + v3)^2 - (v1^2 + v2^2 + v3^2)| <= 2*(|k12| + |k13| + |k23|)",
+          "claim_summary": "For any symmetric Gram matrix K (with K_ij = K_ji), the difference between joint quadratic distortion 1^T K 1 and the additive diagonal approximation tr(K) is bounded in magnitude by the sum of absolute off-diagonal entries 2*(|K_12| + |K_13| + |K_23|), and when partitioned into block {1,2} union {3} is bounded by 2*(|K_13| + |K_23|).",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_9",
+          "category": "unit_aggregate_ratio_nonorthogonality_counterexample",
+          "theorem_name": "pn_cert_9_unit_aggregate_ratio_nonorthogonal_witness",
+          "source_expression": "exists v1 v2 v3, ||v1+v2+v3||^2 = ||v1||^2+||v2||^2+||v3||^2 /\\ <v1, v2> != 0",
+          "claim_summary": "Constructs explicit 2D perturbation vectors v1=(1,0), v2=(1,1), v3=(-1,1) whose joint squared norm equals the exact sum of individual squared norms (||v1+v2+v3||^2 = 5 = 1 + 2 + 2, ratio 1), while pairwise inner products <v1,v2> = 1 != 0 and <v1,v3> = -1 != 0 cancel each other.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_10",
+          "category": "additive_tree_dp_coverage_and_anytime_certified_gap",
+          "theorem_name": "pn_cert_10_additive_tree_dp_and_anytime_gap",
+          "source_expression": "max(0, s + max_L + max_R) >= J(t) forall t /\\ (L <= J_star /\\ J_star <= U -> U - J_star <= U - L)",
+          "claim_summary": "Proves by inductive tree structure that bottom-up recurrence V(node) = max(0, s + V_L + V_R) upper-bounds and attains the maximum over every rooted subtree choice without enumerating all 1 + |T_L|*|T_R| combinations, and proves the anytime certified gap bound J_inc - J_star <= U - L.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_11",
+          "category": "structured_probe_completeness_vs_unrestricted_nullspace",
+          "theorem_name": "pn_cert_11_structured_probe_completeness_vs_nullspace",
+          "source_expression": "(diag(d1)*(1,1) = diag(d2)*(1,1) -> d1 = d2) /\\ (forall x1 x2, exists dA != 0, dA * x = 0)",
+          "claim_summary": "Within the diagonal family, 1 probe (1, 1) identifies A uniquely, and within 2x2 circulants 1 probe (1, 0) identifies A uniquely; yet over unrestricted 2x2 matrices, EVERY single probe (x1, x2) admits a nonzero invisible perturbation dA != 0 with dA * x = 0.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_12",
+          "category": "unbounded_divfree_ast_degree_cost_admissibility",
+          "theorem_name": "pn_cert_12_unbounded_divfree_ast_degree_cost_lb",
+          "source_expression": "forall e : DivFreeAST, ast_deg e <= ast_nmul e + 1 /\\ 4 * ast_deg e <= ast_cost e + 3",
+          "claim_summary": "Proves by structural induction across ALL arbitrarily large division-free ASTs (extending beyond bounded cost<=11 enumeration) that polynomial degree satisfies deg(e) <= N_mul(e) + 1 and tree cost satisfies 4 * deg(e) <= cost(e) + 3 (i.e. cost(e) >= 4*deg(e) - 3).",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_13",
+          "category": "understanding_vs_retention_mutual_information_chain_rule",
+          "theorem_name": "pn_cert_13_understanding_vs_retention_chain_rule",
+          "source_expression": "I(Theta; Z) = I(T(Theta); Z) + I(Theta; Z | T(Theta))",
+          "claim_summary": "For any joint entropy variables (H_Th, H_T, H_Z, H_ThZ, H_TZ) where T = T(Theta) is a deterministic task of Theta (so H(Theta, T) = H(Theta) and H(Theta, T, Z) = H(Theta, Z)), the mutual information I(Theta; Z) equals task-understanding I(T; Z) plus excess retention I(Theta; Z | T), and I(T; Z) <= I(Theta; Z) whenever conditional MI >= 0.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_14",
+          "category": "mod3_minimum_width_dmin3_sandwich",
+          "theorem_name": "pn_cert_14_mod3_minimum_width_sandwich",
+          "source_expression": "\u00ac Achievable 0 /\\ \u00ac Achievable 1 /\\ \u00ac Achievable 2 /\\ Achievable 3 -> Achievable 3 /\\ forall d, Achievable d -> 3 <= d",
+          "claim_summary": "Combines width-0 trivial impossibility, PJ_CERT_2 width-1 monotone impossibility, standalone-verified width-2 ReLU impossibility, and PJ_CERT_1 width-3 ReLU constructibility to deduce d_min = 3 as the sharp minimum width.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_15",
+          "category": "chain_rule_ode_chart_regularization_identity",
+          "theorem_name": "pn_cert_15_chain_rule_chart_regularization",
+          "source_expression": "y != 0 /\\ dy = c * y^(q + 1) /\\ w = y^(-q) -> (-q * y^(-q - 1)) * dy = -q * c",
+          "claim_summary": "For algebraic blowup dy/dt = c * y^(q + 1) (exponent alpha = -1/q) on any non-vanishing trajectory y != 0, the chain-rule derivative of w = y^(-q) cancels the singular factor y^(q + 1) identically to the regular constant -q * c.",
+          "expected_status": "PROVED"
+        },
+        {
+          "cert_id": "PN_CERT_16",
+          "category": "three_class_cycle_farkas_strict_margin_equivalence",
+          "theorem_name": "pn_cert_16_three_class_cycle_farkas_equivalence",
+          "source_expression": "(exists b0 b1 b2, all 6 pairwise margins > 0) <-> (3 two-cycles > 0 /\\ 2 three-cycles > 0)",
+          "claim_summary": "Proves over R that free output biases (b0, b1, b2) exist satisfying all strict 3-class margin inequalities (b_r - b_c + d_{rc} > 0 for r != c) if and only if all three directed 2-cycles (d01+d10, d12+d21, d20+d02) and both directed 3-cycles (d01+d12+d20, d02+d21+d10) are strictly positive \u2014 formally justifying the 81-row Cycle-Farkas matrix G(alpha, beta).",
+          "expected_status": "PROVED"
+        }
+      ]
+    },
+    "phase_m_quotient_bounds_fourier_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 16,
+      "compile_wall_s": 5.1037,
+      "only_standard_lean_axioms": true
+    },
+    "phase_l_kl_recovery_quotient_lawgeom_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 13,
+      "compile_wall_s": 3.9424,
+      "only_standard_lean_axioms": true
+    },
+    "phase_k_puiseux_width_amgm_quotient_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 12,
+      "compile_wall_s": 9.6775,
+      "only_standard_lean_axioms": true
+    },
+    "phase_j_generators_width_jepa_lifts_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 3.3006,
+      "only_standard_lean_axioms": true
+    },
+    "phase_i_adaptive_adjoint_spectral_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 3.636,
+      "only_standard_lean_axioms": true
+    },
+    "phase_h_double_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 10,
+      "compile_wall_s": 2.9195,
+      "only_standard_lean_axioms": true
+    },
+    "phase_g_transcendental_pendulum_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 3.5471,
+      "only_standard_lean_axioms": true
+    },
+    "phase_f_polynomial_hamiltonian_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 8,
+      "compile_wall_s": 2.8255,
+      "only_standard_lean_axioms": true
+    },
+    "phase_e_taylor_reverification": {
+      "lean_verified": true,
+      "num_theorems_checked": 9,
+      "compile_wall_s": 4.6576,
+      "only_standard_lean_axioms": true
+    },
+    "phase_n_zero_warnings": true,
+    "all_suites_zero_sorry": true,
+    "all_suites_zero_native_decide": true,
+    "all_suites_only_standard_lean_axioms": true,
+    "total_lean_theorems_verified_across_suites": 112
+  }
+}
