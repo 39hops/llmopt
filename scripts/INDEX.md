@@ -1148,6 +1148,16 @@ Generate all 8 publication-grade Phase M figures directly from the 5 committed J
 - `_load(name: str) -> dict`
 - `main() -> None`
 
+### scripts/gen_phase_n_addendum2_figures.py
+Generate the four publication-grade 3-panel figures for Phase N Precision Addendum II directly from the committed JSON receipts under `logs/research_2026_12_13n_addendum2/`.
+
+- `_setup_style() -> None`
+- `render_fig_nb01(sa: dict, out_dir: Path) -> Path`
+- `render_fig_nb02(sa: dict, out_dir: Path) -> Path`
+- `render_fig_nb03(sb: dict, out_dir: Path) -> Path`
+- `render_fig_nb04(sb: dict, out_dir: Path) -> Path`
+- `main() -> int`
+
 ### scripts/gen_phase_n_addendum_plots.py
 Generate all 4 Phase N Addendum publication figures directly from the committed JSON receipts under `logs/research_2026_12_13n_addendum/*.json` (`0` hardcoded experimental numbers, `0` machine-local paths).
 
@@ -1866,6 +1876,24 @@ Historical affected-rung verification (§7), `bpb`-normalized mathematical token
 - `_token_stream_bpb_metrics(tok_ids: list[int], raw_byte_len: int, vocab_size: int, dict_overhead_bytes: int=0) -> dict` — Compute unigram, conditional bigram, and conditional trigram entropies (both plug-in
 - `run_section8_math_tokenization_bpb() -> dict`
 - `run_section9_axiom_v3_marb_v23_and_zstd() -> dict`
+- `main() -> int`
+
+### scripts/study_homological_perturbation_schur_hodge_mobius_and_runtime.py
+Phase N Precision Addendum II — Suite B Driver: `PRE-REG HOMOLOGICAL-PERTURBATION-0-SCHUR-BRIDGE-0-HODGE-MORSE-0-MOBIUS-0-AND-RUNTIME-0`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> int`
+
+### scripts/study_hyperdual_cauchy_fft_singularity_multialgebra_and_lean138.py
+Phase N Precision Addendum II — Suite A Driver: `PRE-REG HYPERDUAL-0-CAUCHY-FFT-0-SINGULARITY-ATLAS-0-MULTIALGEBRA-0-AND-LEAN-138`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `run_foundations_aq_to_at_and_receipt_preservation_audit() -> dict[str, Any]` — Verify all `89 / 89` prior December JSON receipts bit-identical against `BASELINE_MAIN_SHA`
+- `run_all_138_lean_theorems() -> dict[str, Any]`
 - `main() -> int`
 
 ### scripts/study_info_loss_decomp_and_arbprec_complex_step.py

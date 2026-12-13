@@ -1,0 +1,401 @@
+{
+  "experiment_id": "HOMOLOGICAL-PERTURBATION-0-SCHUR-BRIDGE-0-HODGE-MORSE-0-MOBIUS-0-AND-RUNTIME-0",
+  "phase": "N-Addendum-II",
+  "date": "2026-12-13",
+  "baseline_main_sha": "1bac9b63062579252d7c0f65650da07e5c13501e",
+  "git_head_at_run": "1bac9b63062579252d7c0f65650da07e5c13501e",
+  "git_branch": "feat/phase-n-addendum2-algebraic-lifts-hpt",
+  "source_script": "scripts/study_homological_perturbation_schur_hodge_mobius_and_runtime.py",
+  "source_module": "llmopt/weightspace/homological_perturbation_schur_hodge_mobius_and_runtime_nb.py",
+  "source_module_sha256": "14fc7973ef6866cca2fca30cc58c57c3250339705a1509cb32c971e1727d3049",
+  "scipy_imported": false,
+  "wall_time_s": 0.5818,
+  "homological_perturbation_reduced_model_0": {
+    "complex_38_to_5_qualification": {
+      "ambient_dims": [
+        9,
+        14,
+        10,
+        6
+      ],
+      "reduced_dims": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "total_ambient_dim": 39,
+      "total_reduced_dim": 5,
+      "unperturbed_sdr_checks": {
+        "d_squared_zero": true,
+        "d_H_squared_zero": true,
+        "d_intertwines_i": true,
+        "p_intertwines_d": true,
+        "p_i_equals_I_H": true,
+        "I_C_minus_i_p_equals_dh_plus_hd": true,
+        "side_conditions_hi_ph_hh_zero": true,
+        "all_sdr_laws_exact": true
+      },
+      "unperturbed_betti_ambient_vs_reduced": [
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "nilpotent_perturbation_steps": 3,
+      "nilpotent_series_equals_direct_inverse_over_q": true,
+      "nilpotent_perturbed_sdr_checks": {
+        "d_squared_zero": true,
+        "d_H_squared_zero": true,
+        "d_intertwines_i": true,
+        "p_intertwines_d": true,
+        "p_i_equals_I_H": true,
+        "I_C_minus_i_p_equals_dh_plus_hd": true,
+        "side_conditions_hi_ph_hh_zero": true,
+        "all_sdr_laws_exact": true
+      },
+      "nilpotent_perturbed_betti_ambient_vs_reduced": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "non_nilpotent_perturbed_sdr_all_exact": true,
+      "nilpotent_series_wall_ms": 12.569,
+      "direct_inverse_wall_ms": 11.069,
+      "ambient_storage": {
+        "total_matrix_entries": 326,
+        "nonzero_entries": 251,
+        "max_numerator_bits": 13,
+        "max_denominator_bits": 5,
+        "serialized_sparse_rational_bytes": 1085
+      },
+      "reduced_storage": {
+        "total_matrix_entries": 5,
+        "nonzero_entries": 2,
+        "max_numerator_bits": 2,
+        "max_denominator_bits": 1,
+        "serialized_sparse_rational_bytes": 28
+      },
+      "byte_compression_ratio_x": 38.75
+    },
+    "complex_92_to_8_amortization": {
+      "ambient_dims": [
+        23,
+        34,
+        23,
+        12
+      ],
+      "reduced_dims": [
+        2,
+        3,
+        2,
+        1
+      ],
+      "one_time_sdr_build_ms": 42.357,
+      "num_perturbation_queries": 32,
+      "exact_betti_matches": 32,
+      "full_ambient_rref_24queries_ms": 205.018,
+      "bpl_reduced_transfer_24queries_ms": 0.331,
+      "per_query_speedup_x": 618.84
+    },
+    "negative_controls": {
+      "invalid_maurer_cartan_perturbation_rejected": true,
+      "singular_I_plus_h_delta_rejected": true,
+      "spectral_radius_gt_1_rho": 1.35,
+      "spectral_radius_gt_1_neumann20_diverged_norm": 20037.684125128537,
+      "spectral_radius_gt_1_direct_inverse_bpl_still_exact": true
+    }
+  },
+  "homological_resolvent_schur_bridge_0": {
+    "two_term_block_exact_identities": {
+      "h0_delta_two_step_nilpotent_exact": true,
+      "bpl_equals_schur_complement_over_q": true,
+      "bpl_resolvent_equals_woodbury_over_q": true,
+      "kernel_dim_full_vs_schur_equal": [
+        0,
+        0
+      ]
+    },
+    "non_preserved_metric_observables_fence": {
+      "top_singular_value_full_D": 9.81517081406641,
+      "top_singular_value_reduced_dH": 9.063636257822834,
+      "singular_value_rel_discrepancy": 0.0765686680833439,
+      "frobenius_norm_full_D": 22.715633383201094,
+      "frobenius_norm_reduced_dH": 10.836332359191116,
+      "frobenius_norm_rel_discrepancy": 0.5229570676552248,
+      "homology_preserves_euclidean_singular_values": false
+    },
+    "parametric_rational_krylov_schur_transfer": {
+      "contractible_dim": 128,
+      "reduced_krylov_dim": 12,
+      "num_shifts_Q": 32,
+      "max_rel_err_vs_exact_schur": 0.001964116036137955,
+      "dense_32_solves_ms": 2.116,
+      "rational_krylov_32_solves_ms": 0.216,
+      "query_speedup_x": 9.8
+    }
+  },
+  "hodge_morse_spectral_reduction_0": {
+    "cell_complex_dims": [
+      35,
+      58,
+      22
+    ],
+    "euler_characteristic": -1,
+    "exact_betti_numbers": [
+      1,
+      2,
+      0
+    ],
+    "hodge_L1_kernel_dim": 2,
+    "hodge_L1_spectral_gap": 0.1980622641951626,
+    "three_way_hodge_orthogonality_max_defect": 6.661338147750939e-16,
+    "reduction_methods_comparison": {
+      "Algebraic_Discrete_Morse_HPT_ExactQ": {
+        "reduced_dims": [
+          1,
+          2,
+          0
+        ],
+        "preserved_betti_numbers": [
+          1,
+          2,
+          0
+        ],
+        "betti_exact_match": true,
+        "reduced_differentials_identically_zero": true
+      },
+      "Low_Spectrum_Hodge_6Modes": {
+        "retained_harmonic_betti1": 2,
+        "harmonic_component_rel_err": 1.1848855656591907e-15,
+        "hole_circulation_period_rel_err": 0.6877833631342404,
+        "full_cochain_l2_rel_err": 0.9401546170713949
+      },
+      "Top_Singular_Value_SVD_of_L1_6Modes": {
+        "retained_harmonic_betti1": 0,
+        "harmonic_component_rel_err": 1.000000000000001,
+        "hole_circulation_period_rel_err": 0.9862523035403478,
+        "full_cochain_l2_rel_err": 0.8942499457044187
+      },
+      "Topology_Blind_Pinching_Coarsening": {
+        "pinched_betti_numbers": [
+          1,
+          1,
+          0
+        ],
+        "destroyed_hole_count": 1
+      }
+    },
+    "neural_non_chain_complex_fence": {
+      "qwen38_W23_times_W22_normalized_frobenius": 0.12523582823525303,
+      "satisfies_d_squared_zero": false,
+      "artificial_neural_chain_complex_rejected": true
+    }
+  },
+  "combinatorial_perturbation_interaction_0": {
+    "smooth_vs_nonsmooth_mobius": {
+      "smooth_zeta_reconstruction_residual": 0.0,
+      "smooth_I12_over_h2_vs_hyperdual_abs_diff": 0.0,
+      "smooth_I123_over_h3": 0.5000000000000003,
+      "nonsmooth_relu3_all_order_le2_zero": true,
+      "nonsmooth_relu3_local_taylor_k10_max": 0.0,
+      "nonsmooth_relu3_finite_3way_mobius": 0.10000000000000009
+    },
+    "fput_n12_sublinear_clique_recovery": {
+      "total_boolean_subsets": 4096,
+      "active_interaction_subsets_count": 32,
+      "clique_sieve_queries_charged": 33,
+      "query_reduction_factor_x": 124.12,
+      "max_reconstruction_err_across_all_4096_subsets": 4.440892098500626e-16,
+      "hyperdual_pairwise_graph_sieve": {
+        "hyperdual_pairwise_probes": 66,
+        "discovered_edges_count": 16,
+        "primal_clique_queries": 33,
+        "total_oracle_calls_charged": 99,
+        "query_reduction_factor_x": 41.37,
+        "max_reconstruction_err": 3.885780586188048e-16
+      },
+      "active_downward_closed_sieve": {
+        "primal_queries_charged": 83,
+        "discovered_edges_count": 16,
+        "discovered_triangles_count": 4,
+        "query_reduction_factor_x": 49.35,
+        "max_reconstruction_err": 3.885780586188048e-16
+      },
+      "planted_degree6_order_le5_probe_count": 1586,
+      "planted_degree6_all_order_le5_probes_zero": true,
+      "planted_degree6_true_I_Sstar": 0.75
+    },
+    "qwen38_l23_32subset_4bit_mobius_spectrum": {
+      "total_5block_w4_distortion": 0.02265545798588453,
+      "order1_main_effects_sum": 0.024520828144708507,
+      "order2_pairwise_sum": -0.001857346067083873,
+      "order3_to_5_higher_order_sum": -8.024091740103629e-06,
+      "mobius_sum_equals_F_all_abs_diff": 0.0,
+      "pairwise_vs_error_gram": [
+        {
+          "pair": "q_proj_x_k_proj",
+          "mobius_I_ab": -3.74636403028372e-07,
+          "linear_error_gram_2vavb": -5.474061903440393e-07,
+          "nonlinear_interaction_excess": 1.7276978731566731e-07
+        },
+        {
+          "pair": "q_proj_x_v_proj",
+          "mobius_I_ab": -1.1007163745038016e-05,
+          "linear_error_gram_2vavb": -1.1941793779429949e-05,
+          "nonlinear_interaction_excess": 9.34630034391933e-07
+        },
+        {
+          "pair": "q_proj_x_o_proj",
+          "mobius_I_ab": 9.915569066838744e-06,
+          "linear_error_gram_2vavb": 9.281787548129197e-06,
+          "nonlinear_interaction_excess": 6.337815187095466e-07
+        },
+        {
+          "pair": "q_proj_x_SwiGLU",
+          "mobius_I_ab": -2.5817671098408026e-07,
+          "linear_error_gram_2vavb": -2.5703011080930175e-07,
+          "nonlinear_interaction_excess": -1.1466001747785073e-09
+        },
+        {
+          "pair": "k_proj_x_v_proj",
+          "mobius_I_ab": 1.5993540879646218e-05,
+          "linear_error_gram_2vavb": 1.3944922568261832e-05,
+          "nonlinear_interaction_excess": 2.0486183113843855e-06
+        },
+        {
+          "pair": "k_proj_x_o_proj",
+          "mobius_I_ab": -5.326099531241842e-06,
+          "linear_error_gram_2vavb": -7.512881993394527e-06,
+          "nonlinear_interaction_excess": 2.1867824621526846e-06
+        },
+        {
+          "pair": "k_proj_x_SwiGLU",
+          "mobius_I_ab": -6.983105788163625e-07,
+          "linear_error_gram_2vavb": -6.991564567094244e-07,
+          "nonlinear_interaction_excess": 8.458778930619189e-10
+        },
+        {
+          "pair": "v_proj_x_o_proj",
+          "mobius_I_ab": -0.0020258305648125727,
+          "linear_error_gram_2vavb": -0.0019213279833362336,
+          "nonlinear_interaction_excess": -0.00010450258147633911
+        },
+        {
+          "pair": "v_proj_x_SwiGLU",
+          "mobius_I_ab": 9.689185620735848e-05,
+          "linear_error_gram_2vavb": 9.742410359410767e-05,
+          "nonlinear_interaction_excess": -5.322473867491891e-07
+        },
+        {
+          "pair": "o_proj_x_SwiGLU",
+          "mobius_I_ab": 6.33479185439649e-05,
+          "linear_error_gram_2vavb": 6.422954108208238e-05,
+          "nonlinear_interaction_excess": -8.81622538117472e-07
+        }
+      ]
+    }
+  },
+  "perturbation_aware_representation_runtime_0": {
+    "tolerance_bar": 0.0001,
+    "num_workloads": 21,
+    "policies": {
+      "stale_retain": {
+        "pass_count": 3,
+        "total_workloads": 21,
+        "pass_rate": 0.14285714285714285,
+        "max_rel_err": 6.392152852549668,
+        "total_wall_ms": 5.5766,
+        "structural_6regimes_wall_ms": 0.0375,
+        "per_regime_wall_ms": {
+          "nullspace_invariant": 0.0007,
+          "small_smooth_shift": 0.0006,
+          "low_rank_update": 0.0006,
+          "homological_schur_subblock": 0.0003,
+          "singularity_approach": 0.0344,
+          "precision_escalation": 5.5391,
+          "out_of_radius_shock": 0.0007
+        },
+        "total_update_bytes": 48,
+        "expected_action_matches": 3
+      },
+      "unchecked_taylor": {
+        "pass_count": 6,
+        "total_workloads": 21,
+        "pass_rate": 0.2857142857142857,
+        "max_rel_err": 26.64553385089667,
+        "total_wall_ms": 5.6353,
+        "structural_6regimes_wall_ms": 0.1104,
+        "per_regime_wall_ms": {
+          "nullspace_invariant": 0.0004,
+          "small_smooth_shift": 0.0033,
+          "low_rank_update": 0.0128,
+          "homological_schur_subblock": 0.0122,
+          "singularity_approach": 0.0319,
+          "precision_escalation": 5.5249,
+          "out_of_radius_shock": 0.0497
+        },
+        "total_update_bytes": 528,
+        "expected_action_matches": 3
+      },
+      "always_rebuild": {
+        "pass_count": 21,
+        "total_workloads": 21,
+        "pass_rate": 1.0,
+        "max_rel_err": 2.826301612297061e-10,
+        "total_wall_ms": 3.3516,
+        "structural_6regimes_wall_ms": 3.3408,
+        "per_regime_wall_ms": {
+          "nullspace_invariant": 0.0941,
+          "small_smooth_shift": 0.0881,
+          "low_rank_update": 0.0947,
+          "homological_schur_subblock": 0.0866,
+          "singularity_approach": 2.8509,
+          "precision_escalation": 0.0108,
+          "out_of_radius_shock": 0.1265
+        },
+        "total_update_bytes": 804864,
+        "expected_action_matches": 3
+      },
+      "certified_runtime": {
+        "pass_count": 21,
+        "total_workloads": 21,
+        "pass_rate": 1.0,
+        "max_rel_err": 2.8401688123634244e-05,
+        "total_wall_ms": 13.1316,
+        "structural_6regimes_wall_ms": 0.2508,
+        "per_regime_wall_ms": {
+          "nullspace_invariant": 0.0123,
+          "small_smooth_shift": 0.003,
+          "low_rank_update": 0.0421,
+          "homological_schur_subblock": 0.0366,
+          "singularity_approach": 0.0374,
+          "precision_escalation": 12.8809,
+          "out_of_radius_shock": 0.1193
+        },
+        "total_update_bytes": 158808,
+        "expected_action_matches": 21
+      }
+    },
+    "runtime_speedup_over_always_rebuild_x": 0.26,
+    "structural_6regimes_speedup_over_always_rebuild_x": 13.32,
+    "runtime_byte_reduction_over_always_rebuild_x": 5.07
+  }
+}

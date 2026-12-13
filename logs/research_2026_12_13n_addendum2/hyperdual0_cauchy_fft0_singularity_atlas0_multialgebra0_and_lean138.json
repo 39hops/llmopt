@@ -1,0 +1,491 @@
+{
+  "experiment_id": "HYPERDUAL-0-CAUCHY-FFT-0-SINGULARITY-ATLAS-0-MULTIALGEBRA-0-AND-LEAN-138",
+  "phase": "N-Addendum-II",
+  "date": "2026-12-13",
+  "baseline_main_sha": "1bac9b63062579252d7c0f65650da07e5c13501e",
+  "git_head_at_run": "1bac9b63062579252d7c0f65650da07e5c13501e",
+  "git_branch": "feat/phase-n-addendum2-algebraic-lifts-hpt",
+  "source_script": "scripts/study_hyperdual_cauchy_fft_singularity_multialgebra_and_lean138.py",
+  "source_module": "llmopt/weightspace/hyperdual_cauchy_fft_singularity_multialgebra_and_lean_nb.py",
+  "source_module_sha256": "8ef9664a71c9b560f81db0322848242176f5e2700f23ab802e5d0c0b89d223ca",
+  "scipy_imported": false,
+  "wall_time_s": 64.3226,
+  "preservation_and_foundation_audit": {
+    "foundations_AQ_to_AT_present_in_ledger": true,
+    "prior_december_receipts_count": 89,
+    "prior_december_receipts_modified_count": 0,
+    "prior_december_receipts_bit_identical": true,
+    "foundation_AQ_hyperdual_inv_residual_dps100": 7.143671195514219e-102,
+    "foundation_AR_rmsnorm_modulus_residual_dps100": 2.8574684782056875e-101,
+    "foundation_AS_schur_bpl_residual_dps100": 0.0,
+    "foundation_AT_mobius_inversion_residual_dps100": 0.0
+  },
+  "lean_138_verification": {
+    "cumulative_theorems_checked": 138,
+    "all_suites_verified": true,
+    "all_zero_sorry": true,
+    "all_zero_native_decide": true,
+    "all_only_standard_axioms": true,
+    "phase_nb_new_suite": {
+      "lean_suite_id": "LEAN-PHASE-N-ADDENDUM2-FOUNDATIONS-0",
+      "toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "num_certificate_specs": 14,
+      "num_theorems_checked": 14,
+      "lean_verified": true,
+      "compile_wall_s": 3.0838,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "zero_compiler_warnings": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "",
+      "certificates": [
+        {
+          "cert_id": "PNB_CERT_1",
+          "category": "hyperdual_ring_comm_assoc_and_step_free_mixed_curvature",
+          "theorem_name": "pnb_cert_1_hyperdual_ring_comm_assoc_and_cubic_mixed",
+          "source_expression": "hdMul a b = hdMul b a /\\ hdMul (hdMul a b) c = hdMul a (hdMul b c) /\\ (p(x + e1 u + e2 v)).v12 = u^T H_p(x) v",
+          "claim_summary": "Proves commutativity and associativity of the hyper-dual quotient ring R[eps_1, eps_2]/(eps_1^2, eps_2^2) and proves that lifting a bivariate cubic polynomial to (x + eps_1 u_1 + eps_2 v_1, y + eps_1 u_2 + eps_2 v_2) extracts the exact bilinear mixed Hessian u^T H v in the eps_1*eps_2 slot with zero step h.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_2",
+          "category": "hyperdual_multiplicative_inverse_exactness",
+          "theorem_name": "pnb_cert_2_hyperdual_reciprocal_exact_inverse",
+          "source_expression": "b.v0 != 0 -> hdMul b (hdInv b) = <1, 0, 0, 0>",
+          "claim_summary": "Proves that for any hyper-dual element b with invertible real part b.v0 != 0, the algebraic reciprocal rule (-b_12/b_0^2 + 2*b_1*b_2/b_0^3 in eps_1*eps_2) satisfies b * b^(-1) = (1, 0, 0, 0) identically without approximation.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_3",
+          "category": "scalar_hessian_vs_gauss_newton_error_gram_separation",
+          "theorem_name": "pnb_cert_3_scalar_hessian_vs_gauss_newton_gram",
+          "source_expression": "H_L(u,v) = G_GN(u,v) + <grad_phi, D2F(u,v)> (equal when grad_phi=0, strictly distinct when G_GN=0 & <grad_phi, D2F>!=0)",
+          "claim_summary": "Formalizes the exact chain-rule second-variation decomposition of L = phi(F(theta)) along two perturbations u, v via hyper-dual composition, proving both zero-gradient equality H_L = G_GN and an explicit cross-layer bilinear counterexample where G_GN = 0 != H_L.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_4",
+          "category": "truncated_jet_product_and_cauchy_fft_aliasing_law",
+          "theorem_name": "pnb_cert_4_truncated_jet_cauchy_product_and_4pt_fft_aliasing",
+          "source_expression": "jet2Mul (jet2Mul a b) c = jet2Mul a (jet2Mul b c) /\\ dft4_c1(p5, r) = c1 + c5 * r^4",
+          "claim_summary": "Proves associativity of the truncated power-series ring R[t]/(t^3) and proves the exact 4-point Cauchy-FFT root-of-unity aliasing formula c_hat_1 = c_1 + c_5 * r^4 on degree-5 polynomials (c_2, c_3, c_4 cancel identically while mode 1+4=5 aliases).",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_5",
+          "category": "rmsnorm_complex_branch_modulus_direction_invariance",
+          "theorem_name": "pnb_cert_5_rmsnorm_complex_branch_modulus_invariance",
+          "source_expression": "A > 0 /\\ s^2 = A*C - B^2 -> (-B/A)^2 + (s/A)^2 = C / A",
+          "claim_summary": "Proves that for complexified RMSNorm denominator A z^2 + 2 B z + C = 0 (A = ||v||^2 > 0, B = <x, v>, C = ||x||^2 + d*eps), the squared branch-point modulus |z_+-|^2 = C / A is strictly independent of inner-product alignment B = <x, v>.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_6",
+          "category": "composed_primitive_pole_removable_cancellation",
+          "theorem_name": "pnb_cert_6_composed_pole_removable_cancellation",
+          "source_expression": "z != 1 /\\ z != 2 -> 1 / (1 + 1 / (1 - z)) = (1 - z) / (2 - z) /\\ eval_at(1) = 0",
+          "claim_summary": "Proves that composing p_1(z) = 1/(1-z) (pole at z=1) into p_2(u) = 1/(1+u) simplifies on C \\ {1, 2} to (1-z)/(2-z), canceling the apparent singularity at z = 1 (removable limit 0) and shifting the true singularity to z = 2.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_7",
+          "category": "chain_complex_maurer_cartan_perturbation_and_counterexample",
+          "theorem_name": "pnb_cert_7_chain_complex_perturbation_maurer_cartan",
+          "source_expression": "d^2 = 0 -> ((d + del)^2 = 0 <-> d*del + del*d + del^2 = 0) /\\ exists d, del with d^2=0, del^2=0, (d+del)^2 != 0",
+          "claim_summary": "Proves over any associative ring R that d^2 = 0 implies (d + delta)^2 = 0 iff d*delta + delta*d + delta^2 = 0, and proves an explicit 2x2 matrix counterexample where d^2 = 0 and delta^2 = 0 yet (d + delta)^2 = I_2 != 0.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_8",
+          "category": "basic_perturbation_lemma_noncommutative_ring_sdr",
+          "theorem_name": "pnb_cert_8_bpl_2step_nilpotent_perturbed_sdr",
+          "source_expression": "(I+h*del)*(I-h*del)=I /\\ p'*i'=I /\\ (d'_H)^2=0 /\\ (d+del)*i'=i'*d'_H /\\ I-i'*p'=(d+del)*h'+h'*(d+del)",
+          "claim_summary": "Machine-checks the full Basic Perturbation Lemma (BPL) over ANY noncommutative associative unital ring R under 2-step nilpotency (h*del)^2 = 0 & (del*h)^2 = 0: proves perturbed retraction p'*i' = 1, side conditions, square-zero (d'_H)^2 = 0, chain-map intertwining (d+del)*i' = i'*d'_H, and homotopy 1 - i'*p' = (d+del)*h' + h'*(d+del).",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_9",
+          "category": "homological_perturbation_block_schur_complement_identity",
+          "theorem_name": "pnb_cert_9_bpl_block_schur_complement_identity",
+          "source_expression": "bpl_transfer([[A,B],[C,E]]) = A - B * Einv * C = [I, -B*Einv] * [[A,B],[C,E]] * [[I],[-Einv*C]]",
+          "claim_summary": "Proves over any associative ring R (covering block matrices of arbitrary dimensions) that on a 2-term block differential D = [[A, B], [C, E]] with invertible E, h_0*delta is identically 2-step nilpotent and the BPL transferred differential equals the exact Schur complement A - B * E^(-1) * C and block-LDU elimination.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_10",
+          "category": "combinatorial_hodge_orthogonality_and_harmonic_cycles",
+          "theorem_name": "pnb_cert_10_hodge_boundary_coboundary_orthogonality_and_harmonic",
+          "source_expression": "<x, L_1 x> = ||d_1 x||^2 + ||d_2^T x||^2 = 0 <-> (d_1 x = 0 /\\ d_2^T x = 0)",
+          "claim_summary": "Proves on a 3-term inner-product chain complex (C_2 -> C_1 -> C_0 with d_1 * d_2 = 0) that exact coboundaries im(d_1^T) and exact boundaries im(d_2) are orthogonal, and <x, L_1 x> = ||d_1 x||^2 + ||d_2^T x||^2 = 0 iff d_1 x = 0 and d_2^T x = 0.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_11",
+          "category": "boolean_lattice_mobius_interaction_inversion_3way",
+          "theorem_name": "pnb_cert_11_boolean_mobius_interaction_inversion_3way",
+          "source_expression": "forall U subseteq {1,2,3}, sum_{S subseteq U} I(S) = F(U)",
+          "claim_summary": "Proves exact Boolean-lattice Mobius inversion over all 2^3 = 8 subsets of 3 simultaneous perturbations: I(S) = sum_{T <= S} (-1)^{|S|-|T|} F(T) reconstructs every subset evaluation F(U) = sum_{S <= U} I(S) identically.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_12",
+          "category": "higher_order_interaction_invisible_to_lower_order_probes",
+          "theorem_name": "pnb_cert_12_higher_order_interaction_invisible_to_lower_probes",
+          "source_expression": "F(x1,x2,x3,x4) = x1*x2*x3*x4 at 0 -> all 15 probes |T|<=3 equal 0 while I({1,2,3,4}) = d1*d2*d3*d4 != 0",
+          "claim_summary": "Proves that on the degree-4 multilinear interaction F(x) = x_1*x_2*x_3*x_4 around the origin, all 15 subset probes of cardinality <= 3 vanish identically (0), while the 4-way joint Mobius interaction equals d_1*d_2*d_3*d_4 != 0.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_13",
+          "category": "finite_neumann_nilpotent_inverse_and_woodbury_update",
+          "theorem_name": "pnb_cert_13_finite_neumann_geometric_inverse_and_woodbury",
+          "source_expression": "N^4 = 0 -> (1 + N)*(1 - N + N^2 - N^3) = 1 /\\ (a + u*v)*(a^-1 - a^-1*u*v*a^-1/(1 + v*a^-1*u)) = 1",
+          "claim_summary": "Proves over any noncommutative associative ring R that 4-step nilpotency N^4 = 0 yields exact truncated Neumann inverse (1 + N)*(1 - N + N^2 - N^3) = 1, alongside the exact Sherman-Morrison-Woodbury rank-1 resolvent update identity.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PNB_CERT_14",
+          "category": "perturbation_runtime_certificate_soundness_and_spectral_fence",
+          "theorem_name": "pnb_cert_14_perturbation_runtime_certificate_soundness",
+          "source_expression": "|y0 - y0_hat|<=eps0 /\\ |(y_del - y0) - dy_hat|<=eps_del /\\ eps0+eps_del<=tol -> |y_del - (y0_hat + dy_hat)|<=tol",
+          "claim_summary": "Proves triangle-inequality soundness of perturbation-transferred reduced models (base error eps_0 + transfer error eps_delta <= eps_tol certifies total error <= eps_tol) and proves the spectral fail-closed fence that h*delta = -1 destroys invertibility of 1 + h*delta.",
+          "status": "PROVED"
+        }
+      ]
+    },
+    "reverified_historical_suite_counts": {
+      "LEAN-PHASE-N-ADDENDUM-FOUNDATIONS-0": 12,
+      "LEAN-PHASE-N-FOUNDATIONS-0": 16,
+      "historical_suite_3": 16,
+      "historical_suite_4": 13,
+      "historical_suite_5": 12,
+      "historical_suite_6": 10,
+      "historical_suite_7": 10,
+      "historical_suite_8": 10,
+      "historical_suite_9": 8,
+      "historical_suite_10": 8,
+      "historical_suite_11": 9
+    }
+  },
+  "hyperdual_neural_curvature_0": {
+    "scalar_8method_qualification": {
+      "rational_exact_q_zero_discrepancy": true,
+      "rational_exact_q_value": "3945/13718",
+      "axiom_sym_rational_hessian_verified": true,
+      "transcendental_methods": {
+        "Real_Central_FD_h1e4": {
+          "rel_err_huv": 9.080432136251589e-09,
+          "wall_us": 3.917
+        },
+        "Real_Central_FD_h1e7_Cancellation": {
+          "rel_err_huv": 0.003014717338997008
+        },
+        "ComplexStep_1st_And_4Pt_Cauchy_2nd": {
+          "rel_err_du_1st": 9.427090568118413e-17,
+          "rel_err_huv_2nd_cauchy": 3.5204835922438464e-09,
+          "wall_us": 15.792
+        },
+        "Dual_FP64_1stOrder": {
+          "rel_err_du": 1.4712536466185656e-15,
+          "wall_us": 12.125
+        },
+        "HyperDual_FP64_StepFree": {
+          "rel_err_du": 1.4712536466185656e-15,
+          "rel_err_dv": 7.397958113922762e-16,
+          "rel_err_huv": 1.4531504895606173e-16,
+          "wall_us": 12.666
+        },
+        "HyperDual_256Bit_StepFree": {
+          "rel_err_huv": 3.986004108557772e-79,
+          "wall_us": 206.625
+        },
+        "PyTorch_Autograd_HVP_FP64": {
+          "rel_err_du": 1.230403715495527e-15,
+          "rel_err_huv": 1.4531504895606173e-16,
+          "wall_us": 9506.54
+        }
+      }
+    },
+    "qwen38_l23_swiglu_hessian_vs_error_gram": {
+      "subblock_dims": [
+        128,
+        192,
+        64
+      ],
+      "zero_residual_self_loss_ggn": 6.352747104407253e-22,
+      "zero_residual_self_loss_hessian": 6.352747104407253e-22,
+      "zero_residual_hessian_equals_ggn_abs_diff": 0.0,
+      "orthogonal_tangent_ggn_cross_term": 6.352747104407253e-22,
+      "nonzero_residual_intrinsic_curvature_term": 0.002494073440518406,
+      "nonzero_residual_hyperdual_hessian": 0.002494073440518406,
+      "nonzero_residual_pytorch_hvp_hessian": 0.0024940734405184055,
+      "hyperdual_vs_pytorch_hvp_rel_diff": 1.7388456247866505e-16,
+      "finite_joint_perturbation_eps": 0.18,
+      "true_joint_loss_delta": 0.00013995591345239422,
+      "gauss_newton_1st_order_rel_pred_err": 0.5716576246119579,
+      "hyperdual_2nd_order_rel_pred_err": 0.0019865799278698283,
+      "hyperdual_over_gauss_newton_pred_improvement_x": 287.76,
+      "hyperdual_2pass_wall_ms": 0.55,
+      "pytorch_autograd_hvp_wall_ms": 1.0756,
+      "hyperdual_peak_mem_bytes": 1188264,
+      "pytorch_hvp_peak_mem_bytes": 3878
+    },
+    "qwen38_cross_layer_l22_gdn_to_l23_attn": {
+      "hyperdual_mixed_curvature": -0.05551910047036911,
+      "pytorch_hvp_mixed_curvature": -0.055519100470369134,
+      "rel_discrepancy": 4.999284098711619e-16
+    },
+    "nonsmooth_boundary_control": {
+      "relu_kink_at_zero_fail_closed": true,
+      "fd_h1e4_spurious_curvature_at_relu_kink": 10000.0,
+      "fd_h1e8_divergent_curvature_at_relu_kink": 100000000.0
+    }
+  },
+  "cauchy_fft_derivative_spectrum_0": {
+    "runge_analytic_radius_R_star": 0.20615528128088303,
+    "runge_radius_and_N_sweep": [
+      {
+        "r_over_R_star": 0.0001,
+        "radius": 2.062e-05,
+        "inside_analyticity_disk": true,
+        "bornemann_condition_number_k10": 1.0758098068381472e+40,
+        "c128_N16_rel_err_k2": 2.191540946195635e-09,
+        "c128_N16_rel_err_k10": 3.138972438762445e+23,
+        "c128_N64_rel_err_k2": 3.7411227692663885e-10,
+        "c128_N64_rel_err_k10": 1.4971415274114286e+23,
+        "mpc256_N32_rel_err_k10": 2.7438440993812303e-44
+      },
+      {
+        "r_over_R_star": 0.01,
+        "radius": 0.00206155,
+        "inside_analyticity_disk": true,
+        "bornemann_condition_number_k10": 1.0808926433481579e+20,
+        "c128_N16_rel_err_k2": 1.5943408986192235e-13,
+        "c128_N16_rel_err_k10": 1203.3814530541838,
+        "c128_N64_rel_err_k2": 9.418957067289021e-14,
+        "c128_N64_rel_err_k10": 566.4998420614166,
+        "mpc256_N32_rel_err_k10": 3.305821115809897e-64
+      },
+      {
+        "r_over_R_star": 0.25,
+        "radius": 0.05153882,
+        "inside_analyticity_disk": true,
+        "bornemann_condition_number_k10": 1236957.801975467,
+        "c128_N16_rel_err_k2": 1.8127282965283942e-11,
+        "c128_N16_rel_err_k10": 2.2459750542162854e-10,
+        "c128_N64_rel_err_k2": 2.0389672856096624e-16,
+        "c128_N64_rel_err_k10": 5.807053262457173e-12,
+        "mpc256_N32_rel_err_k10": 2.676680808726435e-20
+      },
+      {
+        "r_over_R_star": 0.5,
+        "radius": 0.10307764,
+        "inside_analyticity_disk": true,
+        "bornemann_condition_number_k10": 1505.011079116419,
+        "c128_N16_rel_err_k2": 1.1882548339576547e-06,
+        "c128_N16_rel_err_k10": 1.6000067205977395e-05,
+        "c128_N64_rel_err_k2": 2.0389672856096624e-16,
+        "c128_N64_rel_err_k10": 1.4319681421819088e-14,
+        "mpc256_N32_rel_err_k10": 1.1496256529968367e-10
+      },
+      {
+        "r_over_R_star": 0.75,
+        "radius": 0.15461646,
+        "inside_analyticity_disk": true,
+        "bornemann_condition_number_k10": 40.895704048364586,
+        "c128_N16_rel_err_k2": 0.0008683258899811079,
+        "c128_N16_rel_err_k10": 0.010459635904927031,
+        "c128_N64_rel_err_k2": 1.0353803175036433e-08,
+        "c128_N64_rel_err_k10": 9.944568145820671e-09,
+        "mpc256_N32_rel_err_k10": 4.9589490679534184e-05
+      },
+      {
+        "r_over_R_star": 0.95,
+        "radius": 0.19584752,
+        "inside_analyticity_disk": true,
+        "bornemann_condition_number_k10": 6.371077720246769,
+        "c128_N16_rel_err_k2": 0.1252159899021438,
+        "c128_N16_rel_err_k10": 0.3598758806931243,
+        "c128_N64_rel_err_k2": 0.03707705849079193,
+        "c128_N64_rel_err_k10": 0.035663283956113,
+        "mpc256_N32_rel_err_k10": 0.05632923951042781
+      },
+      {
+        "r_over_R_star": 1.15,
+        "radius": 0.23707857,
+        "inside_analyticity_disk": false,
+        "bornemann_condition_number_k10": 0.5971334205627465,
+        "c128_N16_rel_err_k2": 0.8665124832781981,
+        "c128_N16_rel_err_k10": 0.9556598180278133,
+        "c128_N64_rel_err_k2": 0.9998731106870081,
+        "c128_N64_rel_err_k10": 0.9998678228530675,
+        "mpc256_N32_rel_err_k10": 0.9945646122968494
+      }
+    ],
+    "transcendental_k0_to_k10_method_comparison": {
+      "Cauchy_FFT_complex128_N32_r0.65": {
+        "max_rel_err_k0_to_10": 4.077324180246691e-10,
+        "complex_evals_charged": 32,
+        "wall_ms": 0.1065
+      },
+      "Cauchy_FFT_mpc256_N32_r0.45": {
+        "max_rel_err_k0_to_10": 3.1648620548072197e-15,
+        "complex_evals_charged": 32,
+        "wall_ms": 19.8922
+      },
+      "TruncatedTaylorJet_K10_FP64": {
+        "max_rel_err_k0_to_10": 2.503851231141279e-15,
+        "jet_order": 10,
+        "wall_ms": 0.0517
+      },
+      "Repeated_PyTorch_HigherOrder_Autograd_K10": {
+        "max_rel_err_k0_to_10": 4.1012666515335673e-14,
+        "backward_graph_passes": 10,
+        "wall_ms": 240.2436
+      },
+      "cauchy_fft_c128_speedup_over_repeated_autograd_x": 2255.82
+    },
+    "additional_analytic_spectra": {
+      "matrix_resolvent_32x32": {
+        "R_star": 0.9740478159077772,
+        "max_rel_err_k0_to_10": 2.231111947929901e-10,
+        "wall_ms": 0.8984
+      },
+      "nonlinear_pendulum_complex_rk4": {
+        "max_rel_err_c0_to_c4_vs_exact_lie": 2.1444259672642145e-13,
+        "wall_ms": 3.1568
+      },
+      "qwen38_l23_swiglu_retained_ray": {
+        "R_star_nearest_silu_pole": 111.56239929271825,
+        "fft_N32_vs_exact_jet_K10_max_rel_err": 1.1786800321437055e-08,
+        "fft_N32_wall_ms": 0.3858,
+        "jet_K10_wall_ms": 12.6669
+      }
+    }
+  },
+  "neural_analytic_singularity_atlas_0": {
+    "qwen38_rmsnorm_directional_branch_atlas": {
+      "d_dim": 256,
+      "directions": [
+        {
+          "direction": "radial_parallel_x",
+          "alignment_cos": 1.0,
+          "branch_point_re": -9.812949528079441,
+          "branch_point_im": 0.01600000000067413,
+          "branch_modulus_R_star": 9.812962572059192,
+          "branch_phase_deg": 179.9066
+        },
+        {
+          "direction": "oblique_45deg",
+          "alignment_cos": 0.707107,
+          "branch_point_re": -6.9388031547463065,
+          "branch_point_im": 6.9388216017071125,
+          "branch_modulus_R_star": 9.812962572059192,
+          "branch_phase_deg": 134.9999
+        },
+        {
+          "direction": "orthogonal_perp_x",
+          "alignment_cos": -0.0,
+          "branch_point_re": 1.9428902930940235e-16,
+          "branch_point_im": 9.812962572059192,
+          "branch_modulus_R_star": 9.812962572059192,
+          "branch_phase_deg": 90.0
+        },
+        {
+          "direction": "coordinate_peak_ej",
+          "alignment_cos": -0.253017,
+          "branch_point_re": 2.4828426837921143,
+          "branch_point_im": 9.493667713174636,
+          "branch_modulus_R_star": 9.812962572059192,
+          "branch_phase_deg": 75.3439
+        },
+        {
+          "direction": "random_unit_haar",
+          "alignment_cos": -0.128092,
+          "branch_point_re": 1.256958941945895,
+          "branch_point_im": 9.732126625712224,
+          "branch_modulus_R_star": 9.812962572059192,
+          "branch_phase_deg": 82.6407
+        }
+      ],
+      "modulus_spread_across_all_unit_directions": 0.0,
+      "modulus_direction_invariant_verified": true
+    },
+    "silu_directional_pole_anisotropy": {
+      "d_dim": 256,
+      "coordinate_e0_R_star": 3.141592653589793,
+      "hadamard_diffuse_R_star": 50.26548245743669,
+      "expansion_ratio_sqrt_d": 16.0
+    },
+    "softmax_and_attention_poles": {
+      "softmax_2tie_pade_pole_modulus": 1.5707965341569297,
+      "softmax_2tie_exact_pi_over_2": 1.5707963267948966,
+      "softmax_shift_invariant_higher_coeffs_max": 1.741587490964158e-20,
+      "attention_quadratic_qk_pade_pole_modulus": 0.8863502110399781,
+      "attention_quadratic_qk_exact_sqrt_pi_over_alpha": 0.8862269254527579
+    },
+    "four_way_singularity_and_cancellation_fences": {
+      "p1_individual_pole_at_1_c10": 1.000015259021879,
+      "composed_p2_of_p1_contour_r1.4_past_z1_pole_err_to_2": 8.881784197001252e-16,
+      "composed_silu_cancel_r4.5_past_pi_higher_coeff_norm": 1.1382440896453075e-17,
+      "naive_exp800_sigmoid_is_nan": true,
+      "stable_sigmoid_800_exact_one": 1.0,
+      "unfiltered_pade66_total_poles_on_1pole_truth": 6,
+      "svd_filtered_pade_clean_poles_count": 1,
+      "svd_filtered_spurious_doublets_removed": 5
+    },
+    "branch_approximation_comparison_on_minus0.8_to_0.8": {
+      "degree_12_taylor_max_err_outside_R_star": 80005.94210733121,
+      "pade_6_6_branch_cut_rational_max_err": 0.0464410738329567,
+      "singularity_chart_adapted_max_err": 0.0,
+      "pade_over_taylor_improvement_x": 1722741.0
+    }
+  },
+  "multialgebra_mathir_and_accessibility_0": {
+    "cold_pyir_bytecode_sizes_bytes": {
+      "p_rat": 84,
+      "p_trans": 53,
+      "p_abs": 39
+    },
+    "twelve_algebra_consistency_on_cold_pyir": {
+      "exact_rational_q_value": "-15/98",
+      "fp32_rel_err_vs_q": 9.934107440360643e-09,
+      "fp64_rel_err_vs_q": 1.8133642735544223e-16,
+      "arb_real_256_vs_q_abs_diff": 0.0,
+      "complex128_vs_arb_complex_256_abs_diff": 2.459568823213254e-17,
+      "dual_vs_hyperdual_jvp_abs_diff": 0.0,
+      "hyperdual_f64_vs_exact_q_huv_rel_err": 0.0,
+      "dual_jvp_vs_taylor_c1_abs_diff": 0.0,
+      "interval_encloses_exact_q": true,
+      "finite_field_f65537_matches_q_mod_p": true,
+      "trans_hyperdual_d2_vs_2_times_taylor_c2_rel_diff": 4.562422727932264e-16,
+      "trans_interval_encloses_primal": true
+    },
+    "fail_closed_domain_guards": {
+      "abs_rejected_in_complex128": true,
+      "abs_kink_at_zero_rejected_in_dual": true,
+      "abs_kink_at_zero_rejected_in_hyperdual": true,
+      "transcendental_rejected_in_exact_q": true,
+      "transcendental_rejected_in_finite_field": true,
+      "zero_straddling_div_rejected_in_interval": true
+    },
+    "all_fail_closed_guards_passed": true,
+    "black_box_sample_vs_white_box_law_fence": {
+      "num_shared_sample_points": 8,
+      "max_sample_discrepancy_at_1024_bits": 0.0,
+      "first_derivative_discrepancy_at_interior_sample": 0.087890625,
+      "higher_precision_alone_resolves_black_box_derivative": false
+    },
+    "adaptive_query_to_algebra_router": {
+      "num_queries": 16,
+      "exact_contract_matches": 16,
+      "accuracy": 1.0
+    }
+  }
+}
