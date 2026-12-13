@@ -46,7 +46,6 @@ import time
 from typing import Any
 
 import numpy as np
-from safetensors import safe_open
 import torch
 import torch.nn.functional as F
 
@@ -622,6 +621,8 @@ def _load_cached_qwen25_05b_complete_pt() -> tuple[dict[str, Any], Any]:
         _ = n_grp
         return nibbles * sc + bi
 
+    from safetensors import safe_open
+
     layers_pt: list[dict[str, torch.Tensor]] = []
     with safe_open(str(snap / "model.safetensors"), framework="pt", device="cpu") as sf:
         keys = set(sf.keys())
@@ -1015,6 +1016,8 @@ def run_qwen38_error_gram_execution_and_provenance_study() -> tuple[dict[str, An
     # Audit physical local vendor shard presence (`2 of 18` shards locally present; `14..17` absent!):
     present_vendor_shards = sorted(p.name for p in vendor_dir.glob("model-*-of-00018.safetensors"))
     arm_c = _ReadOnlyArmCReader(home / "qwen_whole0t" / "C")
+
+    from safetensors import safe_open
 
     # Load Vendor Shard 7 (`L22` GDN complete + `L23` Full-Attn complete):
     with safe_open(str(shard7_path), framework="pt", device="cpu") as f7:

@@ -16,9 +16,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RECEIPT_DIR = ROOT / "logs" / "research_2026_12_13n"
-DEFAULT_OUT_DIR = Path(
-    "/Users/artin/.gemini/antigravity-cli/brain/b005498c-3d85-4b98-a2d6-bfa87064c38c"
-)
+DEFAULT_OUT_DIR = RECEIPT_DIR / "plots"
 
 
 def _load_json(name: str) -> dict:

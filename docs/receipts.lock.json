@@ -2,9 +2,10 @@
  "_doc": "sha256 of every receipt path cited by docs/RESULTS.md. A booked receipt is evidence; changing one silently rewrites the record. Regenerate with scripts/gen_receipt_lock.py.",
  "_last_accept": {
   "paths": [
-   "logs/qmetal/prefill_head/study.log"
+   "logs/research_2026_12_13n/compositional_gauge0_input_geom0_error_gram0_and_qwen_prov2.json",
+   "logs/research_2026_12_13n/cross_arch_atlas0_kimi_k3_k31_experts0_and_provenance0.json"
   ],
-  "reason": "logs/qmetal/prefill_head/study.log is the rerun chain's log (liverun -3 at 7f464353); the first two chains' log is preserved as study_1.log; both named in OBSERVATION QWEN-METAL-PREFILL-STUDY-0"
+  "reason": "Phase N PR #25 pre-merge lazy safetensors import fix for core-deps CI"
  },
  "receipts": {
   "logs/archive/ceiling_probe.log": {
@@ -7712,16 +7713,16 @@
    "tracked": true
   },
   "logs/research_2026_12_13n/compositional_gauge0_input_geom0_error_gram0_and_qwen_prov2.json": {
-   "bytes": 31253,
+   "bytes": 31254,
    "exists": true,
-   "sha256": "373f9447ab879ff99499b53a5c30b0020f46a510c7f8567307f5c9a5c340c7b4",
+   "sha256": "938937009c05f2058be5a03c69d6aef94a1b4225c335b50638cfffb103f83623",
    "source": "results",
    "tracked": true
   },
   "logs/research_2026_12_13n/cross_arch_atlas0_kimi_k3_k31_experts0_and_provenance0.json": {
    "bytes": 55584,
    "exists": true,
-   "sha256": "cfae35e1e614c8a245d9db39afbc28bb4b9eecb5f684495c82e80f07bb69b08d",
+   "sha256": "b10c3a4cde763fe887732de9885e65bdfba2d627c2db2e012aac2e5359ec8e13",
    "source": "results",
    "tracked": true
   },

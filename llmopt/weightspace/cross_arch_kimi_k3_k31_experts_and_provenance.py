@@ -42,7 +42,6 @@ from typing import Any
 import urllib.request
 
 import numpy as np
-from safetensors import safe_open
 import torch
 
 from llmopt.weightspace.kl_chain_policy_and_joint_rank import (
@@ -581,6 +580,8 @@ def run_cross_architecture_kimi_k3_k31_and_provenance_study(repo_root: Path) -> 
     atlas_entries.append(compute_operator_geometry_fingerprint("LevelA_Gaussian_i.i.d._1024", "LevelA_Synthetic", "unstructured_control", "Exact_FP32", g_haar))
     atlas_entries.append(compute_operator_geometry_fingerprint("LevelA_Rank16_Plus_Bulk_1024", "LevelA_Synthetic", "lowrank_plus_bulk", "Exact_FP32", g_lr_bulk))
     atlas_entries.append(compute_operator_geometry_fingerprint("LevelA_Kronecker_32x32_1024", "LevelA_Synthetic", "kronecker_product", "Exact_FP32", g_kron))
+
+    from safetensors import safe_open
 
     # Level B1: SmolLM2-135M-Instruct (Native BF16, 30 layers, hidden 576, GQA 9:3, SwiGLU 1536):
     with safe_open(str(sm_dir / "model.safetensors"), framework="pt", device="cpu") as sf_sm:

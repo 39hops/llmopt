@@ -3,16 +3,16 @@
   "prereg_id": "PRE-REG CROSS-ARCH-ATLAS-0-KIMI-K3-K31-EXPERTS-0-AND-PROVENANCE-0",
   "baseline_main_sha": "d67da7c7f27269a32416b447013967107354a94a",
   "execution_branch": "research/2026-12-13-phase-n-functional-rd-learned-search-cross-arch",
-  "execution_parent_head_sha": "d67da7c7f27269a32416b447013967107354a94a",
+  "execution_parent_head_sha": "613146810ff7b710bd4debda2e78306d1c62f389",
   "provenance_note": "execution_parent_head_sha records the pre-commit parent HEAD at experiment execution time; script_sha256 and module_sha256s bind the exact executed source files committed in the booking commit.",
   "script_relpath": "scripts/study_cross_arch_kimi_k3_k31_experts_and_provenance.py",
   "script_sha256": "0823be50dca136c4a254c13fe81b10ebe6adc8b68e7bd7e9675e42e7b6abd2cd",
   "module_sha256s": {
-    "llmopt/weightspace/cross_arch_kimi_k3_k31_experts_and_provenance.py": "047e07f08b5719e2d494ca6cc1848c6a18fbe4c025ec28bd4dfc59c9fb6ecf04",
+    "llmopt/weightspace/cross_arch_kimi_k3_k31_experts_and_provenance.py": "a979529cd53ff0b0cce9b1d47ace27ff56d06daf73a2b57536dee8d773de4794",
     "llmopt/weightspace/kl_chain_policy_and_joint_rank.py": "4bfb847eda9269416ba4b1e318e7224d35a9c8f658323f09535d6a5a4540a0c9"
   },
   "scipy_imported": false,
-  "wall_time_s": 38.5219,
+  "wall_time_s": 44.7652,
   "bounded_selective_acquisition_and_provenance": {
     "hard_budget_ceiling_bytes": 2147483648,
     "cumulative_acquired_bytes": 1150329709,
