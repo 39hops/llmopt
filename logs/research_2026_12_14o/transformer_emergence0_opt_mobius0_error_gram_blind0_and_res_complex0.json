@@ -1,0 +1,1563 @@
+{
+  "experiment_id": "TRANSFORMER-EMERGENCE-0-OPT-MOBIUS-0-ERROR-GRAM-BLIND-0-AND-RES-COMPLEX-0",
+  "phase": "O",
+  "date": "2026-12-14",
+  "baseline_main_sha": "a9ca014fdce00e05285d026c84d6cad18ab5ded8",
+  "git_head_at_run": "a9ca014fdce00e05285d026c84d6cad18ab5ded8",
+  "git_branch": "feat/phase-o-certified-engine-info-repair-transformer-lab",
+  "source_script": "scripts/study_transformer_emergence_lab_optimizer_mobius_and_interactions.py",
+  "source_module": "llmopt/weightspace/transformer_emergence_lab_optimizer_mobius_and_interactions.py",
+  "source_module_sha256": "a66c62d5a7d487a2e8b65fa7edd67917eecb5d3c9c6d43308e089e884fac75a6",
+  "scipy_imported": false,
+  "wall_time_s": 228.8037,
+  "shared_law_transformer_representation_emergence_0": {
+    "prime_modulus": 19,
+    "problem_space_per_task": 6859,
+    "strict_exclude_zero_prompt_overlap": true,
+    "memorization_control": {
+      "mean_train_acc": 0.9772,
+      "mean_heldout_eval_acc": 0.0525,
+      "chance_floor": 0.0526,
+      "memorizes_train_without_eval_leakage": true
+    },
+    "families": {
+      "A_Isomorphic_DisjointAlphabet": {
+        "Separate_Transformers": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.165,
+          "std_final_eval_acc": 0.0248,
+          "mean_final_train_acc": 0.9857,
+          "mean_cross_task_subspace_overlap": 0.1875,
+          "mean_grad_cosine": 0.0,
+          "mean_disjoint_alphabet_emb_cosine": 0.0,
+          "mean_fourier_z19_concentration": 0.3872,
+          "mean_w4_acc_drop": -0.0028,
+          "mean_wrpr_r4_recovery_gain": -0.0022,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0449,
+              "eval_acc": 0.06,
+              "eval_t0_acc": 0.0567,
+              "eval_t1_acc": 0.0633,
+              "layer1_cross_task_subspace_overlap": 0.1938
+            },
+            {
+              "step": 150,
+              "train_acc": 0.3711,
+              "eval_acc": 0.0633,
+              "eval_t0_acc": 0.07,
+              "eval_t1_acc": 0.0567,
+              "layer1_cross_task_subspace_overlap": 0.197
+            },
+            {
+              "step": 350,
+              "train_acc": 0.8945,
+              "eval_acc": 0.1383,
+              "eval_t0_acc": 0.1367,
+              "eval_t1_acc": 0.14,
+              "layer1_cross_task_subspace_overlap": 0.1962
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9824,
+              "eval_acc": 0.15,
+              "eval_t0_acc": 0.1333,
+              "eval_t1_acc": 0.1667,
+              "layer1_cross_task_subspace_overlap": 0.1923
+            }
+          ]
+        },
+        "Joint_Dense": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.1389,
+          "std_final_eval_acc": 0.0272,
+          "mean_final_train_acc": 0.9616,
+          "mean_cross_task_subspace_overlap": 0.3412,
+          "mean_grad_cosine": 0.014,
+          "mean_disjoint_alphabet_emb_cosine": 0.031,
+          "mean_fourier_z19_concentration": 0.3753,
+          "mean_w4_acc_drop": 0.0078,
+          "mean_wrpr_r4_recovery_gain": 0.0072,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0391,
+              "eval_acc": 0.0533,
+              "eval_t0_acc": 0.0533,
+              "eval_t1_acc": 0.0533,
+              "layer1_matched_input_cosine": 0.9857,
+              "layer1_cross_task_subspace_overlap": 0.3966
+            },
+            {
+              "step": 150,
+              "train_acc": 0.332,
+              "eval_acc": 0.07,
+              "eval_t0_acc": 0.07,
+              "eval_t1_acc": 0.07,
+              "layer1_matched_input_cosine": 0.3679,
+              "layer1_cross_task_subspace_overlap": 0.4904
+            },
+            {
+              "step": 350,
+              "train_acc": 0.873,
+              "eval_acc": 0.1267,
+              "eval_t0_acc": 0.12,
+              "eval_t1_acc": 0.1333,
+              "layer1_matched_input_cosine": 0.2752,
+              "layer1_cross_task_subspace_overlap": 0.4369
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9785,
+              "eval_acc": 0.14,
+              "eval_t0_acc": 0.12,
+              "eval_t1_acc": 0.16,
+              "layer1_matched_input_cosine": 0.274,
+              "layer1_cross_task_subspace_overlap": 0.4041
+            }
+          ]
+        },
+        "Shared_Trunk_Dual_Head": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.1578,
+          "std_final_eval_acc": 0.0239,
+          "mean_final_train_acc": 0.9954,
+          "mean_cross_task_subspace_overlap": 0.4013,
+          "mean_grad_cosine": 0.029,
+          "mean_disjoint_alphabet_emb_cosine": 0.0187,
+          "mean_fourier_z19_concentration": 0.3737,
+          "mean_w4_acc_drop": 0.0011,
+          "mean_wrpr_r4_recovery_gain": -0.005,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0469,
+              "eval_acc": 0.0517,
+              "eval_t0_acc": 0.0633,
+              "eval_t1_acc": 0.04,
+              "layer1_matched_input_cosine": 0.9735,
+              "layer1_cross_task_subspace_overlap": 0.312
+            },
+            {
+              "step": 150,
+              "train_acc": 0.4199,
+              "eval_acc": 0.0683,
+              "eval_t0_acc": 0.0733,
+              "eval_t1_acc": 0.0633,
+              "layer1_matched_input_cosine": 0.3127,
+              "layer1_cross_task_subspace_overlap": 0.3734
+            },
+            {
+              "step": 350,
+              "train_acc": 0.8906,
+              "eval_acc": 0.1633,
+              "eval_t0_acc": 0.16,
+              "eval_t1_acc": 0.1667,
+              "layer1_matched_input_cosine": 0.2028,
+              "layer1_cross_task_subspace_overlap": 0.3752
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9961,
+              "eval_acc": 0.1883,
+              "eval_t0_acc": 0.2033,
+              "eval_t1_acc": 0.1733,
+              "layer1_matched_input_cosine": 0.2269,
+              "layer1_cross_task_subspace_overlap": 0.361
+            }
+          ]
+        },
+        "Standard_FullDim_MoE": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.1361,
+          "std_final_eval_acc": 0.0116,
+          "mean_final_train_acc": 0.974,
+          "mean_cross_task_subspace_overlap": 0.3244,
+          "mean_grad_cosine": 0.0243,
+          "mean_disjoint_alphabet_emb_cosine": -0.0282,
+          "mean_fourier_z19_concentration": 0.374,
+          "mean_w4_acc_drop": 0.0094,
+          "mean_wrpr_r4_recovery_gain": 0.0056,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0371,
+              "eval_acc": 0.055,
+              "eval_t0_acc": 0.06,
+              "eval_t1_acc": 0.05,
+              "layer1_matched_input_cosine": 0.9799,
+              "layer1_cross_task_subspace_overlap": 0.4653,
+              "moe_expert_overlap_over_haar_x": 0.9638
+            },
+            {
+              "step": 150,
+              "train_acc": 0.3262,
+              "eval_acc": 0.0633,
+              "eval_t0_acc": 0.0767,
+              "eval_t1_acc": 0.05,
+              "layer1_matched_input_cosine": 0.3867,
+              "layer1_cross_task_subspace_overlap": 0.4917,
+              "moe_expert_overlap_over_haar_x": 2.5445
+            },
+            {
+              "step": 350,
+              "train_acc": 0.873,
+              "eval_acc": 0.11,
+              "eval_t0_acc": 0.1233,
+              "eval_t1_acc": 0.0967,
+              "layer1_matched_input_cosine": 0.3112,
+              "layer1_cross_task_subspace_overlap": 0.3618,
+              "moe_expert_overlap_over_haar_x": 2.1604
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9824,
+              "eval_acc": 0.15,
+              "eval_t0_acc": 0.1467,
+              "eval_t1_acc": 0.1533,
+              "layer1_matched_input_cosine": 0.3022,
+              "layer1_cross_task_subspace_overlap": 0.3447,
+              "moe_expert_overlap_over_haar_x": 2.0307
+            }
+          ],
+          "mean_moe_overlap_init_over_haar_x": 0.9591,
+          "mean_moe_overlap_final_over_haar_x": 2.0689
+        },
+        "Shared_Latent_MoE": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.1028,
+          "std_final_eval_acc": 0.0263,
+          "mean_final_train_acc": 0.9616,
+          "mean_cross_task_subspace_overlap": 0.3085,
+          "mean_grad_cosine": 0.0085,
+          "mean_disjoint_alphabet_emb_cosine": -0.0006,
+          "mean_fourier_z19_concentration": 0.3766,
+          "mean_w4_acc_drop": 0.0,
+          "mean_wrpr_r4_recovery_gain": 0.0022,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0527,
+              "eval_acc": 0.0533,
+              "eval_t0_acc": 0.0633,
+              "eval_t1_acc": 0.0433,
+              "layer1_matched_input_cosine": 0.9796,
+              "layer1_cross_task_subspace_overlap": 0.3361,
+              "moe_expert_overlap_over_haar_x": 0.9307
+            },
+            {
+              "step": 150,
+              "train_acc": 0.2754,
+              "eval_acc": 0.0533,
+              "eval_t0_acc": 0.06,
+              "eval_t1_acc": 0.0467,
+              "layer1_matched_input_cosine": 0.4054,
+              "layer1_cross_task_subspace_overlap": 0.5209,
+              "moe_expert_overlap_over_haar_x": 1.6194
+            },
+            {
+              "step": 350,
+              "train_acc": 0.7363,
+              "eval_acc": 0.065,
+              "eval_t0_acc": 0.0633,
+              "eval_t1_acc": 0.0667,
+              "layer1_matched_input_cosine": 0.2605,
+              "layer1_cross_task_subspace_overlap": 0.3525,
+              "moe_expert_overlap_over_haar_x": 1.9952
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9375,
+              "eval_acc": 0.085,
+              "eval_t0_acc": 0.09,
+              "eval_t1_acc": 0.08,
+              "layer1_matched_input_cosine": 0.1796,
+              "layer1_cross_task_subspace_overlap": 0.302,
+              "moe_expert_overlap_over_haar_x": 1.7106
+            }
+          ],
+          "mean_moe_overlap_init_over_haar_x": 1.0122,
+          "mean_moe_overlap_final_over_haar_x": 1.8225
+        },
+        "Matched_MLP": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0167,
+          "std_final_eval_acc": 0.0013,
+          "mean_final_train_acc": 0.9746,
+          "mean_cross_task_subspace_overlap": 0.2762,
+          "mean_grad_cosine": 0.0285,
+          "mean_disjoint_alphabet_emb_cosine": -0.0113,
+          "mean_fourier_z19_concentration": 0.3683,
+          "mean_w4_acc_drop": -0.0011,
+          "mean_wrpr_r4_recovery_gain": -0.0011,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0332,
+              "eval_acc": 0.0367,
+              "eval_t0_acc": 0.0567,
+              "eval_t1_acc": 0.0167,
+              "layer1_matched_input_cosine": -0.0018,
+              "layer1_cross_task_subspace_overlap": 0.2305
+            },
+            {
+              "step": 150,
+              "train_acc": 0.666,
+              "eval_acc": 0.0233,
+              "eval_t0_acc": 0.03,
+              "eval_t1_acc": 0.0167,
+              "layer1_matched_input_cosine": 0.0678,
+              "layer1_cross_task_subspace_overlap": 0.267
+            },
+            {
+              "step": 350,
+              "train_acc": 0.959,
+              "eval_acc": 0.015,
+              "eval_t0_acc": 0.0133,
+              "eval_t1_acc": 0.0167,
+              "layer1_matched_input_cosine": 0.0569,
+              "layer1_cross_task_subspace_overlap": 0.2907
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9766,
+              "eval_acc": 0.0167,
+              "eval_t0_acc": 0.0167,
+              "eval_t1_acc": 0.0167,
+              "layer1_matched_input_cosine": 0.0366,
+              "layer1_cross_task_subspace_overlap": 0.3077
+            }
+          ]
+        }
+      },
+      "B_Shared_Quadratic_Intermediate": {
+        "Separate_Transformers": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0939,
+          "std_final_eval_acc": 0.0172,
+          "mean_final_train_acc": 0.9863,
+          "mean_cross_task_subspace_overlap": 0.1854,
+          "mean_grad_cosine": 0.0,
+          "mean_disjoint_alphabet_emb_cosine": 0.0,
+          "mean_fourier_z19_concentration": 0.3806,
+          "mean_w4_acc_drop": 0.0016,
+          "mean_wrpr_r4_recovery_gain": 0.0022,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0488,
+              "eval_acc": 0.0567,
+              "eval_t0_acc": 0.05,
+              "eval_t1_acc": 0.0633,
+              "layer1_cross_task_subspace_overlap": 0.1949
+            },
+            {
+              "step": 150,
+              "train_acc": 0.5391,
+              "eval_acc": 0.0867,
+              "eval_t0_acc": 0.1133,
+              "eval_t1_acc": 0.06,
+              "layer1_cross_task_subspace_overlap": 0.2025
+            },
+            {
+              "step": 350,
+              "train_acc": 0.9512,
+              "eval_acc": 0.0967,
+              "eval_t0_acc": 0.0867,
+              "eval_t1_acc": 0.1067,
+              "layer1_cross_task_subspace_overlap": 0.1875
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9922,
+              "eval_acc": 0.1017,
+              "eval_t0_acc": 0.0933,
+              "eval_t1_acc": 0.11,
+              "layer1_cross_task_subspace_overlap": 0.1967
+            }
+          ]
+        },
+        "Joint_Dense": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0878,
+          "std_final_eval_acc": 0.0042,
+          "mean_final_train_acc": 0.9662,
+          "mean_cross_task_subspace_overlap": 0.6069,
+          "mean_grad_cosine": 0.0198,
+          "mean_disjoint_alphabet_emb_cosine": 0.0306,
+          "mean_fourier_z19_concentration": 0.3655,
+          "mean_w4_acc_drop": 0.0089,
+          "mean_wrpr_r4_recovery_gain": 0.0045,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0684,
+              "eval_acc": 0.0767,
+              "eval_t0_acc": 0.07,
+              "eval_t1_acc": 0.0833,
+              "layer1_matched_input_cosine": 0.9978,
+              "layer1_cross_task_subspace_overlap": 0.9884
+            },
+            {
+              "step": 150,
+              "train_acc": 0.3652,
+              "eval_acc": 0.0667,
+              "eval_t0_acc": 0.0633,
+              "eval_t1_acc": 0.07,
+              "layer1_matched_input_cosine": 0.8345,
+              "layer1_cross_task_subspace_overlap": 0.6476
+            },
+            {
+              "step": 350,
+              "train_acc": 0.8066,
+              "eval_acc": 0.085,
+              "eval_t0_acc": 0.0867,
+              "eval_t1_acc": 0.0833,
+              "layer1_matched_input_cosine": 0.738,
+              "layer1_cross_task_subspace_overlap": 0.6383
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9727,
+              "eval_acc": 0.0867,
+              "eval_t0_acc": 0.0833,
+              "eval_t1_acc": 0.09,
+              "layer1_matched_input_cosine": 0.7425,
+              "layer1_cross_task_subspace_overlap": 0.6069
+            }
+          ]
+        },
+        "Shared_Trunk_Dual_Head": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.1016,
+          "std_final_eval_acc": 0.017,
+          "mean_final_train_acc": 0.9863,
+          "mean_cross_task_subspace_overlap": 0.9586,
+          "mean_grad_cosine": 0.0077,
+          "mean_disjoint_alphabet_emb_cosine": 0.0073,
+          "mean_fourier_z19_concentration": 0.3698,
+          "mean_w4_acc_drop": -0.0011,
+          "mean_wrpr_r4_recovery_gain": 0.0011,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.041,
+              "eval_acc": 0.06,
+              "eval_t0_acc": 0.0467,
+              "eval_t1_acc": 0.0733,
+              "layer1_matched_input_cosine": 0.9898,
+              "layer1_cross_task_subspace_overlap": 0.9763
+            },
+            {
+              "step": 150,
+              "train_acc": 0.4902,
+              "eval_acc": 0.1,
+              "eval_t0_acc": 0.11,
+              "eval_t1_acc": 0.09,
+              "layer1_matched_input_cosine": 1.0,
+              "layer1_cross_task_subspace_overlap": 0.9999
+            },
+            {
+              "step": 350,
+              "train_acc": 0.9434,
+              "eval_acc": 0.11,
+              "eval_t0_acc": 0.09,
+              "eval_t1_acc": 0.13,
+              "layer1_matched_input_cosine": 1.0,
+              "layer1_cross_task_subspace_overlap": 0.9998
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9609,
+              "eval_acc": 0.1083,
+              "eval_t0_acc": 0.1067,
+              "eval_t1_acc": 0.11,
+              "layer1_matched_input_cosine": 1.0,
+              "layer1_cross_task_subspace_overlap": 0.9999
+            }
+          ]
+        },
+        "Standard_FullDim_MoE": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0689,
+          "std_final_eval_acc": 0.0057,
+          "mean_final_train_acc": 0.9427,
+          "mean_cross_task_subspace_overlap": 0.6399,
+          "mean_grad_cosine": 0.0147,
+          "mean_disjoint_alphabet_emb_cosine": -0.0403,
+          "mean_fourier_z19_concentration": 0.3655,
+          "mean_w4_acc_drop": -0.0039,
+          "mean_wrpr_r4_recovery_gain": -0.0017,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0645,
+              "eval_acc": 0.06,
+              "eval_t0_acc": 0.0633,
+              "eval_t1_acc": 0.0567,
+              "layer1_matched_input_cosine": 0.9945,
+              "layer1_cross_task_subspace_overlap": 0.9787,
+              "moe_expert_overlap_over_haar_x": 0.9638
+            },
+            {
+              "step": 150,
+              "train_acc": 0.3906,
+              "eval_acc": 0.0817,
+              "eval_t0_acc": 0.08,
+              "eval_t1_acc": 0.0833,
+              "layer1_matched_input_cosine": 0.646,
+              "layer1_cross_task_subspace_overlap": 0.5028,
+              "moe_expert_overlap_over_haar_x": 2.5402
+            },
+            {
+              "step": 350,
+              "train_acc": 0.8223,
+              "eval_acc": 0.0867,
+              "eval_t0_acc": 0.0867,
+              "eval_t1_acc": 0.0867,
+              "layer1_matched_input_cosine": 0.6718,
+              "layer1_cross_task_subspace_overlap": 0.4564,
+              "moe_expert_overlap_over_haar_x": 2.5602
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9414,
+              "eval_acc": 0.0667,
+              "eval_t0_acc": 0.0667,
+              "eval_t1_acc": 0.0667,
+              "layer1_matched_input_cosine": 0.6581,
+              "layer1_cross_task_subspace_overlap": 0.4989,
+              "moe_expert_overlap_over_haar_x": 2.202
+            }
+          ],
+          "mean_moe_overlap_init_over_haar_x": 0.9591,
+          "mean_moe_overlap_final_over_haar_x": 2.1494
+        },
+        "Shared_Latent_MoE": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0767,
+          "std_final_eval_acc": 0.0027,
+          "mean_final_train_acc": 0.9459,
+          "mean_cross_task_subspace_overlap": 0.6753,
+          "mean_grad_cosine": 0.0297,
+          "mean_disjoint_alphabet_emb_cosine": -0.0009,
+          "mean_fourier_z19_concentration": 0.3742,
+          "mean_w4_acc_drop": -0.0089,
+          "mean_wrpr_r4_recovery_gain": -0.0039,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0547,
+              "eval_acc": 0.0317,
+              "eval_t0_acc": 0.0267,
+              "eval_t1_acc": 0.0367,
+              "layer1_matched_input_cosine": 0.998,
+              "layer1_cross_task_subspace_overlap": 0.9824,
+              "moe_expert_overlap_over_haar_x": 0.9307
+            },
+            {
+              "step": 150,
+              "train_acc": 0.3477,
+              "eval_acc": 0.0817,
+              "eval_t0_acc": 0.07,
+              "eval_t1_acc": 0.0933,
+              "layer1_matched_input_cosine": 0.8922,
+              "layer1_cross_task_subspace_overlap": 0.8749,
+              "moe_expert_overlap_over_haar_x": 1.7473
+            },
+            {
+              "step": 350,
+              "train_acc": 0.7598,
+              "eval_acc": 0.0833,
+              "eval_t0_acc": 0.08,
+              "eval_t1_acc": 0.0867,
+              "layer1_matched_input_cosine": 0.7736,
+              "layer1_cross_task_subspace_overlap": 0.5946,
+              "moe_expert_overlap_over_haar_x": 1.7082
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9648,
+              "eval_acc": 0.0767,
+              "eval_t0_acc": 0.07,
+              "eval_t1_acc": 0.0833,
+              "layer1_matched_input_cosine": 0.8064,
+              "layer1_cross_task_subspace_overlap": 0.6329,
+              "moe_expert_overlap_over_haar_x": 1.5806
+            }
+          ],
+          "mean_moe_overlap_init_over_haar_x": 1.0122,
+          "mean_moe_overlap_final_over_haar_x": 1.6728
+        },
+        "Matched_MLP": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.055,
+          "std_final_eval_acc": 0.0036,
+          "mean_final_train_acc": 0.9785,
+          "mean_cross_task_subspace_overlap": 0.3859,
+          "mean_grad_cosine": 0.0196,
+          "mean_disjoint_alphabet_emb_cosine": -0.0159,
+          "mean_fourier_z19_concentration": 0.3634,
+          "mean_w4_acc_drop": -0.0066,
+          "mean_wrpr_r4_recovery_gain": -0.0011,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0527,
+              "eval_acc": 0.06,
+              "eval_t0_acc": 0.0533,
+              "eval_t1_acc": 0.0667,
+              "layer1_matched_input_cosine": 0.5859,
+              "layer1_cross_task_subspace_overlap": 0.3741
+            },
+            {
+              "step": 150,
+              "train_acc": 0.7539,
+              "eval_acc": 0.0767,
+              "eval_t0_acc": 0.07,
+              "eval_t1_acc": 0.0833,
+              "layer1_matched_input_cosine": 0.3255,
+              "layer1_cross_task_subspace_overlap": 0.2963
+            },
+            {
+              "step": 350,
+              "train_acc": 0.9766,
+              "eval_acc": 0.065,
+              "eval_t0_acc": 0.05,
+              "eval_t1_acc": 0.08,
+              "layer1_matched_input_cosine": 0.3262,
+              "layer1_cross_task_subspace_overlap": 0.3592
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9766,
+              "eval_acc": 0.0517,
+              "eval_t0_acc": 0.05,
+              "eval_t1_acc": 0.0533,
+              "layer1_matched_input_cosine": 0.3965,
+              "layer1_cross_task_subspace_overlap": 0.3229
+            }
+          ]
+        }
+      },
+      "C_Unrelated_Linear_vs_Multiplicative": {
+        "Separate_Transformers": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.08,
+          "std_final_eval_acc": 0.0062,
+          "mean_final_train_acc": 0.9805,
+          "mean_cross_task_subspace_overlap": 0.1862,
+          "mean_grad_cosine": 0.0,
+          "mean_disjoint_alphabet_emb_cosine": 0.0,
+          "mean_fourier_z19_concentration": 0.3747,
+          "mean_w4_acc_drop": -0.0011,
+          "mean_wrpr_r4_recovery_gain": -0.0017,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0508,
+              "eval_acc": 0.0467,
+              "eval_t0_acc": 0.0533,
+              "eval_t1_acc": 0.04,
+              "layer1_cross_task_subspace_overlap": 0.2115
+            },
+            {
+              "step": 150,
+              "train_acc": 0.3809,
+              "eval_acc": 0.0733,
+              "eval_t0_acc": 0.0433,
+              "eval_t1_acc": 0.1033,
+              "layer1_cross_task_subspace_overlap": 0.186
+            },
+            {
+              "step": 350,
+              "train_acc": 0.8867,
+              "eval_acc": 0.0767,
+              "eval_t0_acc": 0.0133,
+              "eval_t1_acc": 0.14,
+              "layer1_cross_task_subspace_overlap": 0.1853
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9824,
+              "eval_acc": 0.0717,
+              "eval_t0_acc": 0.02,
+              "eval_t1_acc": 0.1233,
+              "layer1_cross_task_subspace_overlap": 0.1915
+            }
+          ]
+        },
+        "Joint_Dense": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0733,
+          "std_final_eval_acc": 0.0083,
+          "mean_final_train_acc": 0.9544,
+          "mean_cross_task_subspace_overlap": 0.8295,
+          "mean_grad_cosine": 0.016,
+          "mean_disjoint_alphabet_emb_cosine": 0.0315,
+          "mean_fourier_z19_concentration": 0.3709,
+          "mean_w4_acc_drop": -0.0056,
+          "mean_wrpr_r4_recovery_gain": -0.0017,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0527,
+              "eval_acc": 0.045,
+              "eval_t0_acc": 0.05,
+              "eval_t1_acc": 0.04,
+              "layer1_matched_input_cosine": 0.9978,
+              "layer1_cross_task_subspace_overlap": 0.9884
+            },
+            {
+              "step": 150,
+              "train_acc": 0.2637,
+              "eval_acc": 0.0617,
+              "eval_t0_acc": 0.0367,
+              "eval_t1_acc": 0.0867,
+              "layer1_matched_input_cosine": 0.934,
+              "layer1_cross_task_subspace_overlap": 0.9128
+            },
+            {
+              "step": 350,
+              "train_acc": 0.7402,
+              "eval_acc": 0.0767,
+              "eval_t0_acc": 0.0433,
+              "eval_t1_acc": 0.11,
+              "layer1_matched_input_cosine": 0.9573,
+              "layer1_cross_task_subspace_overlap": 0.9421
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9609,
+              "eval_acc": 0.085,
+              "eval_t0_acc": 0.0333,
+              "eval_t1_acc": 0.1367,
+              "layer1_matched_input_cosine": 0.9394,
+              "layer1_cross_task_subspace_overlap": 0.9209
+            }
+          ]
+        },
+        "Shared_Trunk_Dual_Head": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0756,
+          "std_final_eval_acc": 0.0124,
+          "mean_final_train_acc": 0.9922,
+          "mean_cross_task_subspace_overlap": 0.9892,
+          "mean_grad_cosine": -0.0171,
+          "mean_disjoint_alphabet_emb_cosine": 0.0054,
+          "mean_fourier_z19_concentration": 0.3675,
+          "mean_w4_acc_drop": 0.0,
+          "mean_wrpr_r4_recovery_gain": 0.0034,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0566,
+              "eval_acc": 0.06,
+              "eval_t0_acc": 0.06,
+              "eval_t1_acc": 0.06,
+              "layer1_matched_input_cosine": 0.9898,
+              "layer1_cross_task_subspace_overlap": 0.9763
+            },
+            {
+              "step": 150,
+              "train_acc": 0.3906,
+              "eval_acc": 0.055,
+              "eval_t0_acc": 0.0267,
+              "eval_t1_acc": 0.0833,
+              "layer1_matched_input_cosine": 0.9997,
+              "layer1_cross_task_subspace_overlap": 0.9997
+            },
+            {
+              "step": 350,
+              "train_acc": 0.9062,
+              "eval_acc": 0.07,
+              "eval_t0_acc": 0.0267,
+              "eval_t1_acc": 0.1133,
+              "layer1_matched_input_cosine": 0.9996,
+              "layer1_cross_task_subspace_overlap": 0.9969
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9941,
+              "eval_acc": 0.0817,
+              "eval_t0_acc": 0.04,
+              "eval_t1_acc": 0.1233,
+              "layer1_matched_input_cosine": 0.9988,
+              "layer1_cross_task_subspace_overlap": 0.9848
+            }
+          ]
+        },
+        "Standard_FullDim_MoE": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0794,
+          "std_final_eval_acc": 0.0103,
+          "mean_final_train_acc": 0.9648,
+          "mean_cross_task_subspace_overlap": 0.7563,
+          "mean_grad_cosine": 0.0287,
+          "mean_disjoint_alphabet_emb_cosine": -0.0402,
+          "mean_fourier_z19_concentration": 0.3623,
+          "mean_w4_acc_drop": 0.0033,
+          "mean_wrpr_r4_recovery_gain": -0.0039,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0449,
+              "eval_acc": 0.05,
+              "eval_t0_acc": 0.04,
+              "eval_t1_acc": 0.06,
+              "layer1_matched_input_cosine": 0.9945,
+              "layer1_cross_task_subspace_overlap": 0.9787,
+              "moe_expert_overlap_over_haar_x": 0.9638
+            },
+            {
+              "step": 150,
+              "train_acc": 0.3262,
+              "eval_acc": 0.0883,
+              "eval_t0_acc": 0.0633,
+              "eval_t1_acc": 0.1133,
+              "layer1_matched_input_cosine": 0.869,
+              "layer1_cross_task_subspace_overlap": 0.8003,
+              "moe_expert_overlap_over_haar_x": 2.718
+            },
+            {
+              "step": 350,
+              "train_acc": 0.7812,
+              "eval_acc": 0.085,
+              "eval_t0_acc": 0.0533,
+              "eval_t1_acc": 0.1167,
+              "layer1_matched_input_cosine": 0.8161,
+              "layer1_cross_task_subspace_overlap": 0.637,
+              "moe_expert_overlap_over_haar_x": 2.396
+            },
+            {
+              "step": 600,
+              "train_acc": 0.957,
+              "eval_acc": 0.085,
+              "eval_t0_acc": 0.04,
+              "eval_t1_acc": 0.13,
+              "layer1_matched_input_cosine": 0.8144,
+              "layer1_cross_task_subspace_overlap": 0.6432,
+              "moe_expert_overlap_over_haar_x": 2.1622
+            }
+          ],
+          "mean_moe_overlap_init_over_haar_x": 0.9591,
+          "mean_moe_overlap_final_over_haar_x": 2.0891
+        },
+        "Shared_Latent_MoE": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0772,
+          "std_final_eval_acc": 0.0034,
+          "mean_final_train_acc": 0.901,
+          "mean_cross_task_subspace_overlap": 0.7456,
+          "mean_grad_cosine": 0.0297,
+          "mean_disjoint_alphabet_emb_cosine": -0.0024,
+          "mean_fourier_z19_concentration": 0.3801,
+          "mean_w4_acc_drop": 0.0011,
+          "mean_wrpr_r4_recovery_gain": -0.0017,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.043,
+              "eval_acc": 0.0717,
+              "eval_t0_acc": 0.08,
+              "eval_t1_acc": 0.0633,
+              "layer1_matched_input_cosine": 0.998,
+              "layer1_cross_task_subspace_overlap": 0.9824,
+              "moe_expert_overlap_over_haar_x": 0.9307
+            },
+            {
+              "step": 150,
+              "train_acc": 0.2441,
+              "eval_acc": 0.0733,
+              "eval_t0_acc": 0.0333,
+              "eval_t1_acc": 0.1133,
+              "layer1_matched_input_cosine": 0.9114,
+              "layer1_cross_task_subspace_overlap": 0.83,
+              "moe_expert_overlap_over_haar_x": 1.4898
+            },
+            {
+              "step": 350,
+              "train_acc": 0.6387,
+              "eval_acc": 0.065,
+              "eval_t0_acc": 0.0367,
+              "eval_t1_acc": 0.0933,
+              "layer1_matched_input_cosine": 0.8671,
+              "layer1_cross_task_subspace_overlap": 0.6946,
+              "moe_expert_overlap_over_haar_x": 1.9801
+            },
+            {
+              "step": 600,
+              "train_acc": 0.8945,
+              "eval_acc": 0.0733,
+              "eval_t0_acc": 0.0433,
+              "eval_t1_acc": 0.1033,
+              "layer1_matched_input_cosine": 0.8526,
+              "layer1_cross_task_subspace_overlap": 0.6726,
+              "moe_expert_overlap_over_haar_x": 1.8102
+            }
+          ],
+          "mean_moe_overlap_init_over_haar_x": 1.0122,
+          "mean_moe_overlap_final_over_haar_x": 1.8389
+        },
+        "Matched_MLP": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0461,
+          "std_final_eval_acc": 0.008,
+          "mean_final_train_acc": 0.9811,
+          "mean_cross_task_subspace_overlap": 0.4294,
+          "mean_grad_cosine": 0.0249,
+          "mean_disjoint_alphabet_emb_cosine": -0.0122,
+          "mean_fourier_z19_concentration": 0.365,
+          "mean_w4_acc_drop": 0.0017,
+          "mean_wrpr_r4_recovery_gain": -0.0011,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0488,
+              "eval_acc": 0.0517,
+              "eval_t0_acc": 0.0433,
+              "eval_t1_acc": 0.06,
+              "layer1_matched_input_cosine": 0.5859,
+              "layer1_cross_task_subspace_overlap": 0.3741
+            },
+            {
+              "step": 150,
+              "train_acc": 0.7246,
+              "eval_acc": 0.05,
+              "eval_t0_acc": 0.0233,
+              "eval_t1_acc": 0.0767,
+              "layer1_matched_input_cosine": 0.4339,
+              "layer1_cross_task_subspace_overlap": 0.2661
+            },
+            {
+              "step": 350,
+              "train_acc": 0.9824,
+              "eval_acc": 0.0433,
+              "eval_t0_acc": 0.0167,
+              "eval_t1_acc": 0.07,
+              "layer1_matched_input_cosine": 0.4762,
+              "layer1_cross_task_subspace_overlap": 0.3314
+            },
+            {
+              "step": 600,
+              "train_acc": 1.0,
+              "eval_acc": 0.0533,
+              "eval_t0_acc": 0.0267,
+              "eval_t1_acc": 0.08,
+              "layer1_matched_input_cosine": 0.5073,
+              "layer1_cross_task_subspace_overlap": 0.3599
+            }
+          ]
+        }
+      },
+      "D_Conflicting_AntiAligned": {
+        "Separate_Transformers": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.1817,
+          "std_final_eval_acc": 0.0554,
+          "mean_final_train_acc": 0.9974,
+          "mean_cross_task_subspace_overlap": 0.1873,
+          "mean_grad_cosine": 0.0,
+          "mean_disjoint_alphabet_emb_cosine": 0.0,
+          "mean_fourier_z19_concentration": 0.3896,
+          "mean_w4_acc_drop": -0.0022,
+          "mean_wrpr_r4_recovery_gain": -0.0017,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0605,
+              "eval_acc": 0.0517,
+              "eval_t0_acc": 0.06,
+              "eval_t1_acc": 0.0433,
+              "layer1_cross_task_subspace_overlap": 0.1906
+            },
+            {
+              "step": 150,
+              "train_acc": 0.3945,
+              "eval_acc": 0.0683,
+              "eval_t0_acc": 0.0533,
+              "eval_t1_acc": 0.0833,
+              "layer1_cross_task_subspace_overlap": 0.1679
+            },
+            {
+              "step": 350,
+              "train_acc": 0.877,
+              "eval_acc": 0.1217,
+              "eval_t0_acc": 0.1033,
+              "eval_t1_acc": 0.14,
+              "layer1_cross_task_subspace_overlap": 0.1808
+            },
+            {
+              "step": 600,
+              "train_acc": 1.0,
+              "eval_acc": 0.1417,
+              "eval_t0_acc": 0.1067,
+              "eval_t1_acc": 0.1767,
+              "layer1_cross_task_subspace_overlap": 0.1918
+            }
+          ]
+        },
+        "Joint_Dense": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.1044,
+          "std_final_eval_acc": 0.0294,
+          "mean_final_train_acc": 0.9681,
+          "mean_cross_task_subspace_overlap": 0.6715,
+          "mean_grad_cosine": 0.0273,
+          "mean_disjoint_alphabet_emb_cosine": 0.0291,
+          "mean_fourier_z19_concentration": 0.3787,
+          "mean_w4_acc_drop": 0.0056,
+          "mean_wrpr_r4_recovery_gain": 0.0017,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0449,
+              "eval_acc": 0.04,
+              "eval_t0_acc": 0.0333,
+              "eval_t1_acc": 0.0467,
+              "layer1_matched_input_cosine": 0.9978,
+              "layer1_cross_task_subspace_overlap": 0.9884
+            },
+            {
+              "step": 150,
+              "train_acc": 0.3145,
+              "eval_acc": 0.065,
+              "eval_t0_acc": 0.0633,
+              "eval_t1_acc": 0.0667,
+              "layer1_matched_input_cosine": 0.9736,
+              "layer1_cross_task_subspace_overlap": 0.9554
+            },
+            {
+              "step": 350,
+              "train_acc": 0.8164,
+              "eval_acc": 0.0867,
+              "eval_t0_acc": 0.0733,
+              "eval_t1_acc": 0.1,
+              "layer1_matched_input_cosine": 0.9837,
+              "layer1_cross_task_subspace_overlap": 0.9546
+            },
+            {
+              "step": 600,
+              "train_acc": 0.959,
+              "eval_acc": 0.12,
+              "eval_t0_acc": 0.1133,
+              "eval_t1_acc": 0.1267,
+              "layer1_matched_input_cosine": 0.9786,
+              "layer1_cross_task_subspace_overlap": 0.9593
+            }
+          ]
+        },
+        "Shared_Trunk_Dual_Head": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.2433,
+          "std_final_eval_acc": 0.069,
+          "mean_final_train_acc": 0.9915,
+          "mean_cross_task_subspace_overlap": 0.9975,
+          "mean_grad_cosine": 0.0343,
+          "mean_disjoint_alphabet_emb_cosine": 0.0061,
+          "mean_fourier_z19_concentration": 0.3714,
+          "mean_w4_acc_drop": 0.0139,
+          "mean_wrpr_r4_recovery_gain": 0.0044,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0508,
+              "eval_acc": 0.0583,
+              "eval_t0_acc": 0.0733,
+              "eval_t1_acc": 0.0433,
+              "layer1_matched_input_cosine": 0.9898,
+              "layer1_cross_task_subspace_overlap": 0.9763
+            },
+            {
+              "step": 150,
+              "train_acc": 0.4766,
+              "eval_acc": 0.1133,
+              "eval_t0_acc": 0.1333,
+              "eval_t1_acc": 0.0933,
+              "layer1_matched_input_cosine": 0.9952,
+              "layer1_cross_task_subspace_overlap": 0.9949
+            },
+            {
+              "step": 350,
+              "train_acc": 0.9668,
+              "eval_acc": 0.275,
+              "eval_t0_acc": 0.2533,
+              "eval_t1_acc": 0.2967,
+              "layer1_matched_input_cosine": 0.9979,
+              "layer1_cross_task_subspace_overlap": 0.9981
+            },
+            {
+              "step": 600,
+              "train_acc": 1.0,
+              "eval_acc": 0.3317,
+              "eval_t0_acc": 0.32,
+              "eval_t1_acc": 0.3433,
+              "layer1_matched_input_cosine": 0.9988,
+              "layer1_cross_task_subspace_overlap": 0.9988
+            }
+          ]
+        },
+        "Standard_FullDim_MoE": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.1211,
+          "std_final_eval_acc": 0.0279,
+          "mean_final_train_acc": 0.9622,
+          "mean_cross_task_subspace_overlap": 0.7136,
+          "mean_grad_cosine": 0.011,
+          "mean_disjoint_alphabet_emb_cosine": -0.0419,
+          "mean_fourier_z19_concentration": 0.3698,
+          "mean_w4_acc_drop": 0.0,
+          "mean_wrpr_r4_recovery_gain": -0.0011,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0371,
+              "eval_acc": 0.0383,
+              "eval_t0_acc": 0.03,
+              "eval_t1_acc": 0.0467,
+              "layer1_matched_input_cosine": 0.9945,
+              "layer1_cross_task_subspace_overlap": 0.9787,
+              "moe_expert_overlap_over_haar_x": 0.9638
+            },
+            {
+              "step": 150,
+              "train_acc": 0.2832,
+              "eval_acc": 0.0483,
+              "eval_t0_acc": 0.05,
+              "eval_t1_acc": 0.0467,
+              "layer1_matched_input_cosine": 0.8658,
+              "layer1_cross_task_subspace_overlap": 0.7839,
+              "moe_expert_overlap_over_haar_x": 2.4045
+            },
+            {
+              "step": 350,
+              "train_acc": 0.8594,
+              "eval_acc": 0.1317,
+              "eval_t0_acc": 0.1233,
+              "eval_t1_acc": 0.14,
+              "layer1_matched_input_cosine": 0.8775,
+              "layer1_cross_task_subspace_overlap": 0.7777,
+              "moe_expert_overlap_over_haar_x": 2.2984
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9531,
+              "eval_acc": 0.1383,
+              "eval_t0_acc": 0.1467,
+              "eval_t1_acc": 0.13,
+              "layer1_matched_input_cosine": 0.8591,
+              "layer1_cross_task_subspace_overlap": 0.7853,
+              "moe_expert_overlap_over_haar_x": 2.0994
+            }
+          ],
+          "mean_moe_overlap_init_over_haar_x": 0.9591,
+          "mean_moe_overlap_final_over_haar_x": 2.0947
+        },
+        "Shared_Latent_MoE": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.1194,
+          "std_final_eval_acc": 0.0231,
+          "mean_final_train_acc": 0.9232,
+          "mean_cross_task_subspace_overlap": 0.6924,
+          "mean_grad_cosine": 0.0205,
+          "mean_disjoint_alphabet_emb_cosine": -0.0028,
+          "mean_fourier_z19_concentration": 0.3809,
+          "mean_w4_acc_drop": 0.0089,
+          "mean_wrpr_r4_recovery_gain": 0.005,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0625,
+              "eval_acc": 0.0483,
+              "eval_t0_acc": 0.0567,
+              "eval_t1_acc": 0.04,
+              "layer1_matched_input_cosine": 0.998,
+              "layer1_cross_task_subspace_overlap": 0.9824,
+              "moe_expert_overlap_over_haar_x": 0.9307
+            },
+            {
+              "step": 150,
+              "train_acc": 0.2461,
+              "eval_acc": 0.0517,
+              "eval_t0_acc": 0.0433,
+              "eval_t1_acc": 0.06,
+              "layer1_matched_input_cosine": 0.8926,
+              "layer1_cross_task_subspace_overlap": 0.7331,
+              "moe_expert_overlap_over_haar_x": 1.5764
+            },
+            {
+              "step": 350,
+              "train_acc": 0.6777,
+              "eval_acc": 0.115,
+              "eval_t0_acc": 0.1233,
+              "eval_t1_acc": 0.1067,
+              "layer1_matched_input_cosine": 0.8614,
+              "layer1_cross_task_subspace_overlap": 0.7827,
+              "moe_expert_overlap_over_haar_x": 1.7341
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9434,
+              "eval_acc": 0.1483,
+              "eval_t0_acc": 0.1333,
+              "eval_t1_acc": 0.1633,
+              "layer1_matched_input_cosine": 0.8291,
+              "layer1_cross_task_subspace_overlap": 0.6762,
+              "moe_expert_overlap_over_haar_x": 1.6518
+            }
+          ],
+          "mean_moe_overlap_init_over_haar_x": 1.0122,
+          "mean_moe_overlap_final_over_haar_x": 1.617
+        },
+        "Matched_MLP": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "mean_final_eval_acc": 0.0311,
+          "std_final_eval_acc": 0.0095,
+          "mean_final_train_acc": 0.9772,
+          "mean_cross_task_subspace_overlap": 0.3962,
+          "mean_grad_cosine": 0.029,
+          "mean_disjoint_alphabet_emb_cosine": -0.0151,
+          "mean_fourier_z19_concentration": 0.3689,
+          "mean_w4_acc_drop": -0.0006,
+          "mean_wrpr_r4_recovery_gain": -0.0022,
+          "seed0_trajectory": [
+            {
+              "step": 0,
+              "train_acc": 0.0684,
+              "eval_acc": 0.05,
+              "eval_t0_acc": 0.0567,
+              "eval_t1_acc": 0.0433,
+              "layer1_matched_input_cosine": 0.5859,
+              "layer1_cross_task_subspace_overlap": 0.3741
+            },
+            {
+              "step": 150,
+              "train_acc": 0.6973,
+              "eval_acc": 0.035,
+              "eval_t0_acc": 0.0367,
+              "eval_t1_acc": 0.0333,
+              "layer1_matched_input_cosine": 0.4532,
+              "layer1_cross_task_subspace_overlap": 0.3977
+            },
+            {
+              "step": 350,
+              "train_acc": 0.9727,
+              "eval_acc": 0.0317,
+              "eval_t0_acc": 0.0233,
+              "eval_t1_acc": 0.04,
+              "layer1_matched_input_cosine": 0.4699,
+              "layer1_cross_task_subspace_overlap": 0.376
+            },
+            {
+              "step": 600,
+              "train_acc": 0.9531,
+              "eval_acc": 0.0433,
+              "eval_t0_acc": 0.0467,
+              "eval_t1_acc": 0.04,
+              "layer1_matched_input_cosine": 0.4792,
+              "layer1_cross_task_subspace_overlap": 0.2831
+            }
+          ]
+        }
+      }
+    },
+    "causal_latent_moe_vs_fulldim_moe_test": {
+      "standard_fulldim_moe_expert_overlap_over_haar_x": 2.1092,
+      "shared_latent_moe_expert_overlap_over_haar_x": 1.7477,
+      "latent_bottleneck_reduces_inter_expert_redundancy": true
+    }
+  },
+  "ordered_optimizer_mobius_and_operator_algebra_0": {
+    "ordered_optimizer_mobius_32subsets": {
+      "contract_R1_state_recomputed_adamw_recon_err": 0.0,
+      "contract_R2_frozen_vector_sum_recon_err": 0.0,
+      "contract_R1_order_l1_energies_k1_to_5": {
+        "1": 1.459009,
+        "2": 3.899878,
+        "3": 2.701966,
+        "4": 1.41016,
+        "5": 0.597016
+      },
+      "contract_R2_order_l1_energies_k1_to_5": {
+        "1": 1.459009,
+        "2": 1.520183,
+        "3": 1.200914,
+        "4": 0.509369,
+        "5": 0.022028
+      },
+      "contract_R1_vs_R2_full_window_loss_diff": 2.229888
+    },
+    "chronological_24_permutations_order_sensitivity": {
+      "contract_R1_stateful_adamw_loss_spread": 0.533605,
+      "contract_R2_frozen_vector_loss_spread": 3e-15,
+      "stateful_noncommutativity_separated_from_frozen_commutativity": true
+    },
+    "noncommutative_matrix_hyperdual_algebra": {
+      "associativity_v12_residual": 2.45551471411666e-16,
+      "step_order_swap_v12_commutator_gap_norm": 0.801697,
+      "multilinear_4step_recurrent_exact_agreement_rel_err": 3.882116337002976e-15
+    }
+  },
+  "error_gram_blind_and_residual_cochain_complex_0": {
+    "error_gram_blind_regimes_9": [
+      {
+        "regime": "R1_ZeroResidual_SelfLoss",
+        "ggn_error_gram_term": -8.561659779474435e-07,
+        "intrinsic_curvature_term": 0.0,
+        "blind_ratio_rho": 0.0,
+        "true_finite_mobius_interaction": -2.72595159091486e-07,
+        "error_gram_prediction_rel_err": 2.140797,
+        "hyperdual_hessian_prediction_rel_err": 2.140797
+      },
+      {
+        "regime": "R2_NearOptimal_SmallResidual",
+        "ggn_error_gram_term": -8.561659779474435e-07,
+        "intrinsic_curvature_term": -0.0001197653915989204,
+        "blind_ratio_rho": 139.8855535003737,
+        "true_finite_mobius_interaction": 0.0005182538645480579,
+        "error_gram_prediction_rel_err": 1.001652,
+        "hyperdual_hessian_prediction_rel_err": 1.232746
+      },
+      {
+        "regime": "R3_HighResidual_MidTraining",
+        "ggn_error_gram_term": -8.561659779474435e-07,
+        "intrinsic_curvature_term": 0.08273752951759421,
+        "blind_ratio_rho": 96637.14164256533,
+        "true_finite_mobius_interaction": 0.0866394057376807,
+        "error_gram_prediction_rel_err": 1.00001,
+        "hyperdual_hessian_prediction_rel_err": 0.045046
+      },
+      {
+        "regime": "R4_Orthogonal_Tangents_Ju_perp_Jv",
+        "ggn_error_gram_term": 2.3822801641527197e-22,
+        "intrinsic_curvature_term": 0.002993786377670044,
+        "blind_ratio_rho": 2993786376.9568405,
+        "true_finite_mobius_interaction": 0.003004384582670383,
+        "error_gram_prediction_rel_err": 1.0,
+        "hyperdual_hessian_prediction_rel_err": 0.003528
+      },
+      {
+        "regime": "R5_Stationary_Saddle_ZeroJacobian",
+        "ggn_error_gram_term": 0.0,
+        "intrinsic_curvature_term": 1.0,
+        "blind_ratio_rho": 1000000000000.0,
+        "true_finite_mobius_interaction": 1.0,
+        "error_gram_prediction_rel_err": 1.0,
+        "hyperdual_hessian_prediction_rel_err": 0.0
+      },
+      {
+        "regime": "R6_CrossProjection_Gate_x_Down",
+        "ggn_error_gram_term": 6.539820444840195e-06,
+        "intrinsic_curvature_term": -0.00887645683402432,
+        "blind_ratio_rho": 1357.2934534822336,
+        "true_finite_mobius_interaction": -0.00013783092163066613,
+        "error_gram_prediction_rel_err": 1.047448,
+        "hyperdual_hessian_prediction_rel_err": 63.353607
+      },
+      {
+        "regime": "R7_Large_W4_Quantization_Shock",
+        "ggn_error_gram_term": 7.677522537276368e-09,
+        "intrinsic_curvature_term": -5.31831270265399e-06,
+        "blind_ratio_rho": 692.6218783412515,
+        "true_finite_mobius_interaction": -5.3068649745746654e-06,
+        "error_gram_prediction_rel_err": 1.001447,
+        "hyperdual_hessian_prediction_rel_err": 0.00071
+      },
+      {
+        "regime": "R8_Nonsmooth_ReLU_Threshold_Crossing",
+        "ggn_error_gram_term": 0.0,
+        "intrinsic_curvature_term": 0.0,
+        "blind_ratio_rho": 0.0,
+        "true_finite_mobius_interaction": 0.2,
+        "error_gram_prediction_rel_err": 1.0,
+        "hyperdual_hessian_prediction_rel_err": 1.0
+      },
+      {
+        "regime": "R9_Emerged_Transformer_Layer1_x_Layer2_CE",
+        "ggn_error_gram_term": 0.0,
+        "intrinsic_curvature_term": -0.95367431640625,
+        "blind_ratio_rho": 953674316406.25,
+        "true_finite_mobius_interaction": 0.005538463592529297,
+        "error_gram_prediction_rel_err": 1.0,
+        "hyperdual_hessian_prediction_rel_err": 173.191132
+      }
+    ],
+    "max_blind_ratio_rho_observed": 1000000000000.0,
+    "orthogonal_tangent_and_saddle_blind_verified": true,
+    "four_tier_adaptive_interaction_hierarchy": {
+      "selections": [
+        {
+          "regime": "R1_ZeroResidual_SelfLoss",
+          "selected_tier": "Tier1_FirstOrder_ErrorGram",
+          "cost_units": 1.0,
+          "rel_err": 2.140797
+        },
+        {
+          "regime": "R2_NearOptimal_SmallResidual",
+          "selected_tier": "Tier2_HyperDual_Mixed_Curvature",
+          "cost_units": 3.5,
+          "rel_err": 1.232746
+        },
+        {
+          "regime": "R3_HighResidual_MidTraining",
+          "selected_tier": "Tier2_HyperDual_Mixed_Curvature",
+          "cost_units": 3.5,
+          "rel_err": 0.045046
+        },
+        {
+          "regime": "R4_Orthogonal_Tangents_Ju_perp_Jv",
+          "selected_tier": "Tier2_HyperDual_Mixed_Curvature",
+          "cost_units": 3.5,
+          "rel_err": 0.003528
+        },
+        {
+          "regime": "R5_Stationary_Saddle_ZeroJacobian",
+          "selected_tier": "Tier2_HyperDual_Mixed_Curvature",
+          "cost_units": 3.5,
+          "rel_err": 0.0
+        },
+        {
+          "regime": "R6_CrossProjection_Gate_x_Down",
+          "selected_tier": "Tier2_HyperDual_Mixed_Curvature",
+          "cost_units": 3.5,
+          "rel_err": 63.353607
+        },
+        {
+          "regime": "R7_Large_W4_Quantization_Shock",
+          "selected_tier": "Tier4_Targeted_Finite_Mobius",
+          "cost_units": 12.0,
+          "rel_err": 0.0
+        },
+        {
+          "regime": "R8_Nonsmooth_ReLU_Threshold_Crossing",
+          "selected_tier": "Tier4_Targeted_Finite_Mobius",
+          "cost_units": 12.0,
+          "rel_err": 0.0
+        },
+        {
+          "regime": "R9_Emerged_Transformer_Layer1_x_Layer2_CE",
+          "selected_tier": "Tier4_Targeted_Finite_Mobius",
+          "cost_units": 12.0,
+          "rel_err": 0.0
+        }
+      ],
+      "adaptive_total_cost_units": 54.5,
+      "always_mobius_cost_units": 108.0,
+      "cost_saving_over_always_mobius_x": 1.98,
+      "max_adaptive_rel_err": 63.353607
+    },
+    "residual_stream_interaction_cochain_complex": {
+      "cochain_dims": [
+        5,
+        7,
+        2
+      ],
+      "d1_compose_d0_exact_zero_over_Q": true,
+      "cohomology_betti_b0_b1_b2": [
+        1,
+        1,
+        0
+      ],
+      "nontrivial_h1_frustration_cycle_detected": true,
+      "harmonic_frustration_energy_share": 0.122807,
+      "honest_comparison_vs_direct_mobius": "Symmetric subset distortion F(S) is captured more simply and completely by direct Yates Boolean Mobius inversion without cochain machinery; the square-zero cochain complex d^1 o d^0 = 0 adds genuine distinct value specifically for antisymmetric ordering precedence / non-integrable multiplicative gauge ratios where H^1 != 0 certifies an irreducible cyclic ordering frustration."
+    }
+  }
+}

@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 212, reproduce-pinned 10, results-cited 679, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1100; library rows that are also doc-cited: 206)
+Census: library 213, reproduce-pinned 10, results-cited 686, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1108; library rows that are also doc-cited: 207)
 
 ## scratch/
 
@@ -843,6 +843,7 @@ Census: library 212, reproduce-pinned 10, results-cited 679, spec-cited 74, tool
 | family | file | class | cited by | doc citations | imports | invoked by | mentions | via |
 |---|---|---|---|---|---|---|---|---|
 |  | __init__.py | spec-cited | specs | specs×2 | — | — | 1 | — |
+| adaptive | adaptive_math_engine_cli.py | library | RESULTS | RESULTS×8 | — | 2 | — | — |
 | adjudicate | adjudicate.py | library | RESULTS, specs, TOOLING | RESULTS×35, specs×5, TOOLING×2 | — | 13 | 5 | — |
 | anchor | anchor_guard.py | spec-cited | specs | specs×2 | — | — | 1 | — |
 | anim | anim_precompute.py | spec-cited | specs | specs×4 | — | — | 2 | — |
@@ -977,6 +978,7 @@ Census: library 212, reproduce-pinned 10, results-cited 679, spec-cited 74, tool
 | gen | gen_phase_n_addendum2_figures.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_n_addendum_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_n_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| gen | gen_phase_o_figures.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_policy_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_prereg_adjudication_pins.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
 | gen | gen_proposer_data.py | results-cited | RESULTS, specs | RESULTS×1, specs×9 | — | — | 1 | — |
@@ -1030,12 +1032,16 @@ Census: library 212, reproduce-pinned 10, results-cited 679, spec-cited 74, tool
 | study | study_bidirectional_search_and_tangent_adjoint.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_blind_law_optimizer_port_ham_scaling_versionspace_and_meta.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_cad_mod3_exact_quotient_large_irka_and_auto_bounds.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_certified_adaptive_engine_resistor_schur_and_mesh_hpt.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_challenges_2a_2h_and_qwen_s16_perm.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_chaos_precision_horizon_and_koopman.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_compiled_exact_acc_logit_margins_interval_hd_and_crt.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_complex_commutant_codec_and_efficiency.py | results-cited | RESULTS | RESULTS×9 | — | — | — | — |
 | study | study_complex_phasespace_lyapunov_poles_and_lie.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_complex_representation_qwen_and_marc.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_compositional_gauge_input_geom_error_gram_and_qwen_prov.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_compositional_gauge_packed_exec_kimi_qwen_and_mod5.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_conditional_info_repair_synergy_blackbox_and_analytic_atlas.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_cross_arch_kimi_k3_k31_experts_and_provenance.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_dimprec2_infogeom_multilayer_and_stellar.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_dimprec3_and_multilayer_cert_2d.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
@@ -1081,6 +1087,7 @@ Census: library 212, reproduce-pinned 10, results-cited 679, spec-cited 74, tool
 | study | study_phase_l_reconciliation_kl_puiseux_and_lean80.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_m_reconciliation_quotient_bounds_and_lean96.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_phase_n_reconciliation_mod3_replay_func_rd_and_lean112.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_phase_o_reconciliation_general_bpl_and_lean158.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_physics_distill_lang_bridge_and_qwen_atlas.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_polar_blowup_mod3_blind_singularity_fourier_and_walsh.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |
@@ -1098,6 +1105,7 @@ Census: library 212, reproduce-pinned 10, results-cited 679, spec-cited 74, tool
 | study | study_structural_grokking_predict_and_dynamical_atlas.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_structural_maturity_and_qwen38_jacobian_probe.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_structural_recovery_task_repair_symmetry_and_portfolio.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_transformer_emergence_lab_optimizer_mobius_and_interactions.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_wc4_qualification_generalization_2d.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_wc5_prospective_and_budget.py | results-cited | RESULTS | RESULTS×7 | — | — | — | — |
 | study | study_wc6_rep_vs_extraction_and_adaptive_rd.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |

@@ -8,6 +8,12 @@ Regenerate: `.venv/bin/python scripts/gen_index.py`
 *(no docstring)*
 
 
+### scripts/adaptive_math_engine_cli.py
+Standalone Usable CLI for Flagship A (`CERTIFIED-ADAPTIVE-MATHEMATICAL-COMPUTATION-ENGINE-0`, `§4`):
+
+- `build_parser() -> argparse.ArgumentParser`
+- `main(argv: list[str] | None=None) -> int`
+
 ### scripts/adjudicate.py
 Deterministic bar adjudication from a machine-readable pre-reg.
 
@@ -1174,6 +1180,19 @@ Generate all 8 Phase N publication figures directly from the committed JSON rece
 - `build_all_figures(out_dir: Path) -> list[Path]`
 - `main() -> None`
 
+### scripts/gen_phase_o_figures.py
+Generate the 6 multi-panel publication figures for Phase O directly from the 6 committed JSON receipts under `logs/research_2026_12_14o/`.
+
+- `_load(name: str) -> dict[str, Any]`
+- `_setup_style() -> None`
+- `gen_fig_o01(r1: dict[str, Any], r2: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_o02(r2: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_o03(r3: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_o04(r4: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_o05(r5: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_o06(r6: dict[str, Any], out_dir: Path) -> Path`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1631,6 +1650,15 @@ Phase L `PRE-REG CAD-MOD3-2-ROBUST-EMBED-0-EXACT-QUOTIENT-0-LARGE-IRKA-0-AND-BOU
 - `_git_branch() -> str`
 - `main() -> None`
 
+### scripts/study_certified_adaptive_engine_resistor_schur_and_mesh_hpt.py
+Phase O — Suite 3 Driver: `PRE-REG PHASE-O-SUITE-3-CERTIFIED-ADAPTIVE-ENGINE-RESIDUAL-RUNTIME-RESISTOR-AND-MESH-HPT`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `run_cold_subprocess_cli_qualification() -> dict[str, Any]` — Qualify `scripts/adaptive_math_engine_cli.py` in fresh cold OS subprocesses across
+- `main() -> None`
+
 ### scripts/study_challenges_2a_2h_and_qwen_s16_perm.py
 Controlled empirical & formal verification of Report Challenges §2A–2H, Native C++23 `axiom_sym.to_lean_rootsum` parity + Lean 4 (`v4.33.0-rc2`) kernel qualification, and Bounded Read-Only `QWEN38-S16-OUTLIER-PERM-0` (`§10`).
 
@@ -1658,6 +1686,14 @@ Phase F Priority 3 & Priority 6: - `§7 CHAOS-PRECISION-HORIZON-0` (8 dynamical 
 - `_logistic_step_prec(x_val: float, r_val: float, prec: str) -> float`
 - `run_chaos_precision_horizon_0() -> dict[str, Any]`
 - `run_koopman_representation_0() -> dict[str, Any]`
+- `main() -> None`
+
+### scripts/study_compiled_exact_acc_logit_margins_interval_hd_and_crt.py
+Phase O — Suite 2 Driver: `PRE-REG PHASE-O-SUITE-2-COMPILED-EXACT-ACC-SELECTIVE-ESCALATION-LOGIT-MARGINS-INTERVAL-HD-AND-CRT`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
 - `main() -> None`
 
 ### scripts/study_complex_commutant_codec_and_efficiency.py
@@ -1705,6 +1741,22 @@ Phase C Study 4: `COMPLEX-REPRESENTATION-0`, Decoding Gate (§10), Multi-Frequen
 
 ### scripts/study_compositional_gauge_input_geom_error_gram_and_qwen_prov.py
 Phase N `PRE-REG COMPOSITIONAL-GAUGE-0-INPUT-GEOM-0-ERROR-GRAM-0-AND-QWEN-PROV-2`: Executes:   1. `COMPOSITIONAL-GAUGE-REPRESENTATION-0` (`§10`) & `SHARED-COMPOSITIONAL-OPERATOR-STRUCTURE-0` (`§11`):      8 gauge representations of `f(x) = B A x = (B S^-1)(S A) x`, local-compression collapse      counterexamples vs zero-runtime-overhead offline gauge balancing, exact nonlinear transformer      gauge admissibility (`RMSNorm`, `RoPE` planar `SO(2)`, `SwiGLU`/`SiTU-GLU`, `GQA`), and shared      operator generators `W_i = U C_i V^T + R_i` (`100%` bytes charged) across shared-core cohorts,      permuted twins, parameter-close Jacobian-opposite traps, and Haar-random negative controls.   2. `INPUT-CONDITIONAL-TASK-GEOMETRY-0` (`§12`):      end-to-end 24-layer next-token Fisher VJP pullback across 4 benign input families + outlier      stress on complete locally cached `Qwen2.5-0.5B-Instruct` (`0` network bytes) + retained      `Qwen3.8-27B` `L23`, testing `G_k ~ G_shared + dG_k` and `Global-Mean`, `Single-Family`,      `Shared + Low-Rank`, and `Minimax Worst-Family DRO` static bit allocations.   3. `ERROR-GRAM-SPARSITY-AND-JOINT-REPAIR-0` (`§13 & §3.5`) &      `FACTORIZED-REPAIR-EXECUTION-QUALIFICATION-1` (`§14 & §3.5`):      closed `(S, S+1)` Two-Sided Golub–Kahan Lanczos (`forward & adjoint residuals ~ 1e-14`),      complete `5 x 5` unnormalized transported-error Gram matrix `K_{ij} = <v_i, v_j>` across      `Qwen3.8 L59..L63` + `PN_CERT_8` cut-error bounds + 5-way multi-layer joint/blockwise repair,      and isolated 5-way execution benchmark (`Packed 4b`, `Packed 5b`, `KL Mixed`, `4b + Dense`,      `4b + Factorized`) across `T in {1, 8, 64, 356}`.   4. `QWEN38-VENDOR-BF16-LATE-ATTN-WRPR-2` (`§15 & §3.4` — Banked Study Executed Within Local Shards):      identical-layer, identical-projection provenance control across `L23` (`v_proj, k_proj, q_proj,      o_proj`) & `L22` (`out_proj`) comparing pristine Vendor `BF16` (`Shard 7`), `WHOLE-0T` Arm `C`,      and pre-quantized `W4` counterfactuals, plus uniform `1.0 + w` `Qwen3NextRMSNorm` reconciliation      across all 3 Shard-18 `mtp.*` norms (`Vendor L51..L63` kept explicitly banked).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
+### scripts/study_compositional_gauge_packed_exec_kimi_qwen_and_mod5.py
+Phase O — Suite 6 Driver: `PRE-REG PHASE-O-SUITE-6-COMPOSITIONAL-GAUGE-PACKED-EXEC-KIMI-QWEN-AND-MOD5`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
+### scripts/study_conditional_info_repair_synergy_blackbox_and_analytic_atlas.py
+Phase O — Suite 4 Driver: `PRE-REG PHASE-O-SUITE-4-CONDITIONAL-INFO-REPAIR-BIT-SYNERGY-BLACKBOX-AND-ANALYTIC-ATLAS`
 
 - `_file_sha256(path: Path) -> str`
 - `_git_head() -> str`
@@ -2177,6 +2229,16 @@ Phase N `PRE-REG PHASE-N-RECONCILIATION-0-MOD3-REPLAY-1-FUNC-RD-0-AND-LEAN-112`:
 - `run_all_112_lean_theorems() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_phase_o_reconciliation_general_bpl_and_lean158.py
+Phase O — Suite 1 Driver: `PRE-REG PHASE-O-SUITE-1-RECONCILIATION-GENERAL-BPL-MOD3-HARDENED-AND-LEAN-158`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `run_foundations_au_to_az_and_receipt_preservation_audit() -> dict[str, Any]` — Verify all `91 / 91` prior December JSON receipts bit-identical against `BASELINE_MAIN_SHA`
+- `run_all_158_lean_suites() -> dict[str, Any]` — Compile and verify `LEAN-PHASE-O-FOUNDATIONS-0` (`20` new theorems) plus live
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 
@@ -2391,6 +2453,14 @@ Phase G Priority 6 & Priority 7a (`§15 STRUCTURAL-MATURITY-0` & `§16 QWEN38-JA
 
 ### scripts/study_structural_recovery_task_repair_symmetry_and_portfolio.py
 Phase L `PRE-REG STRUCTURAL-RECOVERY-0-TASK-REPAIR-0-SYMMETRY-RESIDUAL-0-AND-PORTFOLIO-0`: Executes:   1. `STRUCTURAL-INFORMATION-RECOVERY-0` (`§3`): cold CRC32-checked binary container `WRPR\x01`,      separating Contract A (`||E - E_hat||_F`) vs Contract B (`sqrt(E_x[||J (E - E_hat) x||_2^2])`)      and separating Arm 1 (`Blind_From_Quantized_Only`: Voronoi-cell twin non-identifiability,      i.i.d. uniform/Gaussian null, misleading-prior degradation, POCS manifold recovery),      Arm 2 (`Decoder_Side_Info_Conditional_Expectation`: `E[E | Z]` conditional-variance floor),      and Arm 3 (`Encoder_Assisted_Cold_WRPR` vs matched-byte 5-bit uniform quantization).   2. `TASK-WEIGHTED-RESIDUAL-REPAIR-0` (`§4`): singular-metric Moore-Penrose Weighted      Eckart-Young-Mirsky (`||G^{1/2}(E - E_hat)C_x^{1/2}||_F^2`) across 8 matched-byte arms      + nonlinear `tanh` OOD covariance-shift Tikhonov damping control.   3. `SYMMETRY-RESIDUAL-OPERATOR-DECOMPOSITION-0` (`§13`) &      `ADAPTIVE-REPRESENTATION-ERROR-PORTFOLIO-0` (`§5`): Frobenius-orthogonal `D_4` Reynolds      commutant decomposition `A = A_sym + E_break` and 4-stage progressive error portfolio.
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
+### scripts/study_transformer_emergence_lab_optimizer_mobius_and_interactions.py
+Phase O — Suite 5 Driver: `PRE-REG PHASE-O-SUITE-5-TRANSFORMER-EMERGENCE-LAB-OPT-MOBIUS-AND-INTERACTION-ATLAS`
 
 - `_file_sha256(path: Path) -> str`
 - `_git_head() -> str`

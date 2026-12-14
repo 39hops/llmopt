@@ -1,0 +1,371 @@
+{
+  "experiment_id": "CERTIFIED-ADAPTIVE-ENGINE-0-RESIDUAL-RUNTIME-1-RESISTOR-SCHUR-0-AND-MESH-HPT-1",
+  "phase": "O",
+  "date": "2026-12-14",
+  "baseline_main_sha": "a9ca014fdce00e05285d026c84d6cad18ab5ded8",
+  "git_head_at_run": "a9ca014fdce00e05285d026c84d6cad18ab5ded8",
+  "git_branch": "feat/phase-o-certified-engine-info-repair-transformer-lab",
+  "source_script": "scripts/study_certified_adaptive_engine_resistor_schur_and_mesh_hpt.py",
+  "cli_script": "scripts/adaptive_math_engine_cli.py",
+  "source_module": "llmopt/weightspace/certified_adaptive_engine_resistor_schur_and_mesh_hpt.py",
+  "source_module_sha256": "e3f72990488936523cb3b8b09580aa4b8e1e47b4942e07e94e5ae3398c5666a7",
+  "scipy_imported": false,
+  "wall_time_s": 5.7938,
+  "certified_adaptive_engine_and_residual_runtime_1": {
+    "supported_actions_count": 14,
+    "distinct_actions_exercised": 14,
+    "all_14_actions_exercised": true,
+    "ordinary_fp64_and_conventional_dense_selected_when_economical": true,
+    "zero_regime_labels_in_interface": true,
+    "all_14_prospective_certificates_sound": true,
+    "workloads": [
+      {
+        "workload": "W01_Nullspace_Cached_Linear_Retain",
+        "selected_action": "A01_Retain_Certified_Quotient",
+        "true_external_error": 0.0,
+        "prospective_certified_bound": 7.65036476516722e-15,
+        "certificate_sound": true,
+        "certificate_method": "prospective_residual_spd_cholesky_eigen_coercivity",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 60623,
+        "total_wall_us": 1942.46
+      },
+      {
+        "workload": "W02_WellConditioned_InnerProduct_Ordinary_FP64",
+        "selected_action": "A02_Ordinary_FP64_Direct",
+        "true_external_error": 0.0,
+        "prospective_certified_bound": 3.386518843129241e-15,
+        "certificate_sound": true,
+        "certificate_method": "ieee_fp64_gamma_k_abs_dot_bound",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 436,
+        "total_wall_us": 50.38
+      },
+      {
+        "workload": "W03_Moderate_2pow32_Cancel_Compensated_Dot2",
+        "selected_action": "A03_Compensated_Dot2_FMA",
+        "true_external_error": 0.0,
+        "prospective_certified_bound": 1.11944721342183e-16,
+        "certificate_sound": true,
+        "certificate_method": "oro_dot2_compensated_error_bound",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 2037,
+        "total_wall_us": 91.54
+      },
+      {
+        "workload": "W04_Extreme_2pow60_Cancel_Exact_Kulisch",
+        "selected_action": "A04_Exact_Kulisch_Dyadic",
+        "true_external_error": 0.0,
+        "prospective_certified_bound": 0.0,
+        "certificate_sound": true,
+        "certificate_method": "exact_kulisch_plus_half_ulp_rne_bound",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 2055,
+        "total_wall_us": 184.75
+      },
+      {
+        "workload": "W05_Second_Derivative_HyperDual_Jet",
+        "selected_action": "A05_HyperDual_Local_Jet",
+        "true_external_error": 0.0,
+        "prospective_certified_bound": 1.7796933230984888e-16,
+        "certificate_sound": true,
+        "certificate_method": "hyperdual_certified_by_outward_interval_hd113",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 292,
+        "total_wall_us": 193.96
+      },
+      {
+        "workload": "W06_Fifth_Derivative_Truncated_Taylor_Algebra",
+        "selected_action": "A06_Truncated_Taylor_Series_Jet",
+        "true_external_error": 4.547473508864641e-13,
+        "prospective_certified_bound": 9.072095167180084e-12,
+        "certificate_sound": true,
+        "certificate_method": "truncated_taylor_series_algebra_jet",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 325,
+        "total_wall_us": 26.88
+      },
+      {
+        "workload": "W07_Blackbox_Holomorphic_Fifth_Deriv_Cauchy_FFT",
+        "selected_action": "A07_Cauchy_FFT_Contour_Spectrum",
+        "true_external_error": 4.547473508864641e-13,
+        "prospective_certified_bound": 2.7169448231728297e-10,
+        "certificate_sound": true,
+        "certificate_method": "cauchy_fft_bornemann_aliasing_plus_roundoff_bound",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 364,
+        "total_wall_us": 1470.17
+      },
+      {
+        "workload": "W08_Near_Branch_Singularity_Regularizing_Chart",
+        "selected_action": "A08_Singularity_Chart_Rational_Pade",
+        "true_external_error": 0.0,
+        "prospective_certified_bound": 1.1102230246251565e-16,
+        "certificate_sound": true,
+        "certificate_method": "singularity_regularizing_chart_iv113_certified",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 369,
+        "total_wall_us": 57.33
+      },
+      {
+        "workload": "W09_Rank1_Perturbed_Linear_Woodbury",
+        "selected_action": "A09_Woodbury_LowRank_Resolvent",
+        "true_external_error": 6.4018582627671775e-16,
+        "prospective_certified_bound": 1.7263685681257497e-14,
+        "certificate_sound": true,
+        "certificate_method": "woodbury_r1_residual_general_svd_resolvent_sigma_min",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 121975,
+        "total_wall_us": 4251.13
+      },
+      {
+        "workload": "W10_MultiQuery_Terminal_Linear_Kron_Schur",
+        "selected_action": "A10_Kron_Schur_Terminal_Complement",
+        "true_external_error": 1.3899454937023416e-16,
+        "prospective_certified_bound": 7.716906067437046e-16,
+        "certificate_sound": true,
+        "certificate_method": "kron_schur_T4_residual_spd_cholesky_eigen_coercivity",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 77004,
+        "total_wall_us": 2718.75
+      },
+      {
+        "workload": "W11_Ambient_Chain_Complex_BPL_Transfer",
+        "selected_action": "A11_Homological_BPL_Transfer",
+        "true_external_error": 0.0,
+        "prospective_certified_bound": 0.0,
+        "certificate_sound": true,
+        "certificate_method": "exact_Q_bpl_perturbed_sdr_all_8_laws_verified",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 3321,
+        "total_wall_us": 464.08
+      },
+      {
+        "workload": "W12_Certified_Interval_Enclosure_Contract",
+        "selected_action": "A12_Outward_Interval_Enclosure",
+        "true_external_error": 0.0,
+        "prospective_certified_bound": 1.6905167181755079e-16,
+        "certificate_sound": true,
+        "certificate_method": "outward_interval_enclosure_113b",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 348,
+        "total_wall_us": 158.12
+      },
+      {
+        "workload": "W13_Exact_Rational_Linear_Contract",
+        "selected_action": "A13_Exact_Rational_Q",
+        "true_external_error": 0.0,
+        "prospective_certified_bound": 0.0,
+        "certificate_sound": true,
+        "certificate_method": "exact_gauss_jordan_over_Q",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 463,
+        "total_wall_us": 59.25
+      },
+      {
+        "workload": "W14_SingleShot_Unstructured_Dense_Linear_Conventional_LU",
+        "selected_action": "A14_Conventional_Full_Dense_Solve",
+        "true_external_error": 0.0,
+        "prospective_certified_bound": 1.0172036873798801e-14,
+        "certificate_sound": true,
+        "certificate_method": "dense_lu_residual_general_svd_resolvent_sigma_min",
+        "escalations_attempted": 1,
+        "serialized_query_bytes": 80993,
+        "total_wall_us": 2722.83
+      }
+    ],
+    "adversarial_traps": [
+      {
+        "trap": "T1_Nonnormal_UnitEigenvalue_TinyResidual_LargeError",
+        "stale_residual_l2": 1e-09,
+        "naive_eigenvalue_bound": 1e-09,
+        "stale_true_error_l2": 10050.3782,
+        "naive_residual_or_eigen_false_accept": true,
+        "engine_rejected_stale_and_escalated": true,
+        "engine_selected_action": "A14_Conventional_Full_Dense_Solve",
+        "engine_final_true_error": 0.0,
+        "engine_certified_bound": 0.0,
+        "engine_zero_false_accept": true
+      },
+      {
+        "trap": "T2_Orthogonal_Rank1_Spike_Missed_By_4RandomProbes",
+        "four_probe_response_norm": 2.413088313376495e-15,
+        "naive_4probe_false_accept_error": 0.5490732475411216,
+        "engine_rejected_stale_and_used_woodbury": true,
+        "engine_final_true_error": 3.3125788218758983e-15,
+        "engine_zero_false_accept": true
+      },
+      {
+        "trap": "T3_Wrong_Observable_Orthogonal_To_Reduced_Subspace",
+        "blind_reduced_reuse_error": 0.17648615899670558,
+        "engine_detected_observable_leak_and_escalated": true,
+        "engine_final_true_error": 4.4969172124985776e-17,
+        "engine_zero_false_accept": true
+      },
+      {
+        "trap": "T4_Broken_SPD_Assumption_PositiveDiag_NegativeEigenvalue",
+        "all_diagonals_positive": true,
+        "true_min_eigenvalue": -0.45,
+        "engine_certificate_used_general_svd_not_spd": true,
+        "engine_final_true_error": 0.0,
+        "engine_zero_false_accept": true
+      },
+      {
+        "trap": "T5_SpectralRadius_Sqrt2_Gt1_DivergentNeumann_ExactInvertibleBPL",
+        "spectral_radius_h_delta": 1.414214,
+        "engine_selected_action": "A11_Homological_BPL_Transfer",
+        "engine_betti_exact_match": true,
+        "engine_zero_false_accept": true
+      }
+    ],
+    "all_5_adversarial_traps_zero_false_accepts": true
+  },
+  "cold_subprocess_cli_qualification": {
+    "cli_actions_reported": 14,
+    "cold_subprocess_selected_action": "A04_Exact_Kulisch_Dyadic",
+    "cold_subprocess_result": 1.0,
+    "cold_subprocess_certified_bound": 0.0,
+    "cold_subprocess_exact_match": true,
+    "inspect_top_candidate": "A04_Exact_Kulisch_Dyadic",
+    "forbidden_regime_label_rejected_nonzero_exit": true
+  },
+  "practical_terminal_network_reduction_0": {
+    "grid_ladder": [
+      {
+        "nodes_N": 64,
+        "terminals_T": 4,
+        "edges_E": 137,
+        "full_laplacian_bytes_fp64": 32768,
+        "reduced_terminal_bytes_fp64": 128,
+        "byte_compression_ratio_x": 256.0,
+        "full_solve_64q_ms": 1.393,
+        "reused_cholesky_64q_ms": 0.1174,
+        "schur_one_time_build_ms": 0.0927,
+        "schur_64q_eval_only_ms": 0.0012,
+        "schur_eval_speedup_over_full_solve_x": 1114.58,
+        "schur_total_with_build_speedup_64q_x": 14.82,
+        "breakeven_query_count_Q_star": 5,
+        "rel_terminal_current_err": 1.1946792742583239e-15,
+        "rel_joule_power_err": 0.0,
+        "rel_effective_resistance_err": 1.7919725955214664e-15,
+        "rel_component_sensitivity_err": 0.022713136386600913
+      },
+      {
+        "nodes_N": 256,
+        "terminals_T": 8,
+        "edges_E": 593,
+        "full_laplacian_bytes_fp64": 524288,
+        "reduced_terminal_bytes_fp64": 512,
+        "byte_compression_ratio_x": 1024.0,
+        "full_solve_64q_ms": 10.8785,
+        "reused_cholesky_64q_ms": 0.6023,
+        "schur_one_time_build_ms": 0.6494,
+        "schur_64q_eval_only_ms": 0.001,
+        "schur_eval_speedup_over_full_solve_x": 10438.52,
+        "schur_total_with_build_speedup_64q_x": 16.72,
+        "breakeven_query_count_Q_star": 4,
+        "rel_terminal_current_err": 6.606893696277206e-16,
+        "rel_joule_power_err": 7.816927384005891e-16,
+        "rel_effective_resistance_err": 6.915078412946219e-15,
+        "rel_component_sensitivity_err": 2.6791011067672936e-06
+      },
+      {
+        "nodes_N": 625,
+        "terminals_T": 16,
+        "edges_E": 1488,
+        "full_laplacian_bytes_fp64": 3125000,
+        "reduced_terminal_bytes_fp64": 2048,
+        "byte_compression_ratio_x": 1525.88,
+        "full_solve_64q_ms": 108.9572,
+        "reused_cholesky_64q_ms": 4.8452,
+        "schur_one_time_build_ms": 5.5871,
+        "schur_64q_eval_only_ms": 0.002,
+        "schur_eval_speedup_over_full_solve_x": 54490.9,
+        "schur_total_with_build_speedup_64q_x": 19.49,
+        "breakeven_query_count_Q_star": 4,
+        "rel_terminal_current_err": 1.1541311108219549e-15,
+        "rel_joule_power_err": 0.0,
+        "rel_effective_resistance_err": 1.3884545782091517e-14,
+        "rel_component_sensitivity_err": 1.7270722875416963e-06
+      }
+    ],
+    "woodbury_16_local_edits_on_N256": {
+      "woodbury_16edits_ms": 5.2129,
+      "full_schur_rebuild_16edits_ms": 10.2748,
+      "woodbury_speedup_x": 1.97,
+      "max_rel_diff_vs_rebuild": 2.451302523899768e-15
+    },
+    "exact_rational_and_interval_verification_N16_T4": {
+      "max_fp64_vs_exact_Q_schur_entry_diff": 6.661338147750939e-16,
+      "reff_02_exact_fraction": "80130468442057/63404779704258",
+      "reff_02_fp64_pinv": 1.263792237996,
+      "reff_02_fp64_vs_Q_abs_err": 2.220446049250313e-16,
+      "outward_iv113_encloses_exact_Q": true
+    },
+    "disconnected_internal_island_rejected_fail_closed": true
+  },
+  "homological_perturbation_practical_mesh_1": {
+    "mesh_dimensions_C": [
+      48,
+      82,
+      35
+    ],
+    "supercomplex_reduced_dimensions_H": [
+      1,
+      4,
+      4
+    ],
+    "initial_sdr_all_8_laws_exact": true,
+    "storage_accounting_bytes": {
+      "ambient_differentials_d_bytes": 1168,
+      "reduced_d_H_only_bytes": 16,
+      "contraction_iph_bytes": {
+        "i_bytes": 264,
+        "p_bytes": 272,
+        "h_bytes": 2684
+      },
+      "total_charged_bpl_state_bytes": 3236
+    },
+    "one_time_supercomplex_sdr_build_ms": 67.7767,
+    "ambient_bpl_16_hole_sealing_edits_ms": 936.0706,
+    "full_ambient_exact_q_rref_16_edits_ms": 82.5965,
+    "per_edit_bpl_speedup_over_ambient_rref_x": 0.09,
+    "all_16_betti_trajectories_exact_match": true,
+    "all_16_harmonic_cycle_embeddings_closed": true,
+    "nonzero_h0_del1_ambient_twist_verified": true,
+    "dynamic_dimension_changing_5step_morse_rebuilds": {
+      "betti_sequence_4_to_0_holes": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "rebuild_5steps_ms": 429.1036
+    },
+    "hodge_l1_true_beta1_zero_modes": 4,
+    "top8_svd_retained_beta1_zero_modes": 0,
+    "top_svd_destroys_all_4_holes": true,
+    "semantic_fence": "Kron/Schur preserves boundary KCL currents, Joule power, and effective resistances on 2-term elliptic operators, whereas HPT/BPL preserves homology Betti numbers, chain homotopy equivalence, and closed harmonic cycle classes on >=3-term d^2=0 chain complexes."
+  }
+}

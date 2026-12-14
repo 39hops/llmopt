@@ -1,0 +1,667 @@
+{
+  "experiment_id": "COMPILED-EXACT-ACC-1-SELECTIVE-ESC-0-LOGIT-MARGINS-0-JOINT-ALLOC-0-AND-CRT-0",
+  "phase": "O",
+  "date": "2026-12-14",
+  "baseline_main_sha": "a9ca014fdce00e05285d026c84d6cad18ab5ded8",
+  "git_head_at_run": "a9ca014fdce00e05285d026c84d6cad18ab5ded8",
+  "git_branch": "feat/phase-o-certified-engine-info-repair-transformer-lab",
+  "source_script": "scripts/study_compiled_exact_acc_logit_margins_interval_hd_and_crt.py",
+  "source_module": "llmopt/weightspace/compiled_exact_acc_logit_margins_interval_hd_and_crt.py",
+  "source_module_sha256": "30a836534f51545875d7f8b17ec65d573eeeff55555c56300b1c33f1ef0b8226",
+  "scipy_imported": false,
+  "wall_time_s": 21.2902,
+  "compiled_exact_accumulator_qualification_1": {
+    "compiler": "Apple clang++ -std=c++23 -O3 -mcpu=native -framework Accelerate",
+    "axiom_linked_readonly": true,
+    "zero_final_overflow_trap_caught_by_int128_precheck": true,
+    "subnormal_250b_span_caught_by_int128_and_solved_by_kulisch640": true,
+    "extreme_800b_span_caught_by_kulisch640_and_solved_by_dynamic_fallback": true,
+    "rne_halfway_even_rounding_exact": true,
+    "nonfinite_inf_fail_closed_rejected": true,
+    "compiled_kulisch640_speedup_over_python_kulisch_qwen38_x": 70.96,
+    "compiled_int128_speedup_over_python_fraction_kimi_k7168_x": 155.56,
+    "compiled_dot2_speedup_over_kulisch640_qwen38_x": 18.76,
+    "benchmarks": [
+      {
+        "fixture": "Qwen38_L23_v_proj_K5120",
+        "K": 5120,
+        "all_finite": true,
+        "exact_rne_f64": 0.7831416290013569,
+        "conservative_bound_bits": 64,
+        "rel_err_cblas_sdot": 1.726431715693147e-07,
+        "rel_err_fma_seq_fp32": 1.57787905719042e-06,
+        "rel_err_pairwise_fp32": 2.042384732933777e-08,
+        "rel_err_cblas_ddot": 0.0,
+        "rel_err_compiled_dot2": 0.0,
+        "int128_executed": true,
+        "int128_precheck_escalated": false,
+        "int128_exact_rne_match": true,
+        "kulisch640_executed": true,
+        "kulisch640_precheck_escalated": false,
+        "kulisch640_exact_rne_match": true,
+        "dynamic_bigint_fallback_exact_rne_match": true,
+        "axiom_bigint_bit_exact_match": true,
+        "latency_us": {
+          "cblas_sdot": 0.1835,
+          "cblas_ddot": 0.256,
+          "fma_seq_fp32": 6.7562,
+          "pairwise_fp32": 0.0198,
+          "compiled_fma_dot2": 5.1298,
+          "prevalidated_int128": 74.4433,
+          "stack_kulisch_640b": 96.215,
+          "axiom_cpp23_bigint": 768.5082,
+          "python_kulisch_dyadic": 6827.83,
+          "python_fraction_est": 9368.75
+        }
+      },
+      {
+        "fixture": "Qwen38_lm_head_Row_K5120",
+        "K": 5120,
+        "all_finite": true,
+        "exact_rne_f64": -1.4521633186012908,
+        "conservative_bound_bits": 65,
+        "rel_err_cblas_sdot": 3.966403346675383e-07,
+        "rel_err_fma_seq_fp32": 6.827702174319738e-08,
+        "rel_err_pairwise_fp32": 1.503678499742826e-07,
+        "rel_err_cblas_ddot": 0.0,
+        "rel_err_compiled_dot2": 0.0,
+        "int128_executed": true,
+        "int128_precheck_escalated": false,
+        "int128_exact_rne_match": true,
+        "kulisch640_executed": true,
+        "kulisch640_precheck_escalated": false,
+        "kulisch640_exact_rne_match": true,
+        "dynamic_bigint_fallback_exact_rne_match": true,
+        "axiom_bigint_bit_exact_match": true,
+        "latency_us": {
+          "cblas_sdot": 0.1638,
+          "cblas_ddot": 0.2096,
+          "fma_seq_fp32": 5.4996,
+          "pairwise_fp32": 0.0165,
+          "compiled_fma_dot2": 4.9521,
+          "prevalidated_int128": 59.6083,
+          "stack_kulisch_640b": 84.7183,
+          "axiom_cpp23_bigint": 605.9834,
+          "python_kulisch_dyadic": 5928.0,
+          "python_fraction_est": 8707.5
+        }
+      },
+      {
+        "fixture": "Kimi_K3_L43_LatentDown_K7168",
+        "K": 7168,
+        "all_finite": true,
+        "exact_rne_f64": -2.9091994521531914,
+        "conservative_bound_bits": 61,
+        "rel_err_cblas_sdot": 7.367308725990159e-08,
+        "rel_err_fma_seq_fp32": 7.367308725990159e-08,
+        "rel_err_pairwise_fp32": 7.367308725990159e-08,
+        "rel_err_cblas_ddot": 0.0,
+        "rel_err_compiled_dot2": 0.0,
+        "int128_executed": true,
+        "int128_precheck_escalated": false,
+        "int128_exact_rne_match": true,
+        "kulisch640_executed": true,
+        "kulisch640_precheck_escalated": false,
+        "kulisch640_exact_rne_match": true,
+        "dynamic_bigint_fallback_exact_rne_match": true,
+        "axiom_bigint_bit_exact_match": true,
+        "latency_us": {
+          "cblas_sdot": 0.1704,
+          "cblas_ddot": 0.246,
+          "fma_seq_fp32": 7.2606,
+          "pairwise_fp32": 0.0163,
+          "compiled_fma_dot2": 6.2721,
+          "prevalidated_int128": 77.3408,
+          "stack_kulisch_640b": 113.3108,
+          "axiom_cpp23_bigint": 847.5082,
+          "python_kulisch_dyadic": 8634.83,
+          "python_fraction_est": 12031.25
+        }
+      },
+      {
+        "fixture": "Kimi_K3_L43_MXFP4_w1_K3584",
+        "K": 3584,
+        "all_finite": true,
+        "exact_rne_f64": -0.832349836314279,
+        "conservative_bound_bits": 50,
+        "rel_err_cblas_sdot": 2.1421508244491374e-07,
+        "rel_err_fma_seq_fp32": 7.222526835433881e-08,
+        "rel_err_pairwise_fp32": 7.099490704528747e-08,
+        "rel_err_cblas_ddot": 0.0,
+        "rel_err_compiled_dot2": 0.0,
+        "int128_executed": true,
+        "int128_precheck_escalated": false,
+        "int128_exact_rne_match": true,
+        "kulisch640_executed": true,
+        "kulisch640_precheck_escalated": false,
+        "kulisch640_exact_rne_match": true,
+        "dynamic_bigint_fallback_exact_rne_match": true,
+        "axiom_bigint_bit_exact_match": true,
+        "latency_us": {
+          "cblas_sdot": 0.1804,
+          "cblas_ddot": 0.2112,
+          "fma_seq_fp32": 3.6992,
+          "pairwise_fp32": 0.0085,
+          "compiled_fma_dot2": 3.0094,
+          "prevalidated_int128": 37.6075,
+          "stack_kulisch_640b": 52.6325,
+          "axiom_cpp23_bigint": 352.2584,
+          "python_kulisch_dyadic": 4036.75,
+          "python_fraction_est": 5594.75
+        }
+      },
+      {
+        "fixture": "Adversarial_FP32_Stall_2pow28",
+        "K": 66,
+        "all_finite": true,
+        "exact_rne_f64": 1.0,
+        "conservative_bound_bits": 42,
+        "rel_err_cblas_sdot": 1.0,
+        "rel_err_fma_seq_fp32": 1.0,
+        "rel_err_pairwise_fp32": 1.0,
+        "rel_err_cblas_ddot": 0.0,
+        "rel_err_compiled_dot2": 0.0,
+        "int128_executed": true,
+        "int128_precheck_escalated": false,
+        "int128_exact_rne_match": true,
+        "kulisch640_executed": true,
+        "kulisch640_precheck_escalated": false,
+        "kulisch640_exact_rne_match": true,
+        "dynamic_bigint_fallback_exact_rne_match": true,
+        "axiom_bigint_bit_exact_match": true,
+        "latency_us": {
+          "cblas_sdot": 0.0065,
+          "cblas_ddot": 0.011,
+          "fma_seq_fp32": 0.029,
+          "pairwise_fp32": 0.0008,
+          "compiled_fma_dot2": 0.0531,
+          "prevalidated_int128": 0.7308,
+          "stack_kulisch_640b": 0.7733,
+          "axiom_cpp23_bigint": 10.0334,
+          "python_kulisch_dyadic": 90.75,
+          "python_fraction_est": 98.08
+        }
+      },
+      {
+        "fixture": "Adversarial_FP64_Cancel_2pow60",
+        "K": 66,
+        "all_finite": true,
+        "exact_rne_f64": 1.0,
+        "conservative_bound_bits": 74,
+        "rel_err_cblas_sdot": 1.0,
+        "rel_err_fma_seq_fp32": 1.0,
+        "rel_err_pairwise_fp32": 1.0,
+        "rel_err_cblas_ddot": 1.0,
+        "rel_err_compiled_dot2": 0.0,
+        "int128_executed": true,
+        "int128_precheck_escalated": false,
+        "int128_exact_rne_match": true,
+        "kulisch640_executed": true,
+        "kulisch640_precheck_escalated": false,
+        "kulisch640_exact_rne_match": true,
+        "dynamic_bigint_fallback_exact_rne_match": true,
+        "axiom_bigint_bit_exact_match": true,
+        "latency_us": {
+          "cblas_sdot": 0.0069,
+          "cblas_ddot": 0.0102,
+          "fma_seq_fp32": 0.03,
+          "pairwise_fp32": 0.0008,
+          "compiled_fma_dot2": 0.0544,
+          "prevalidated_int128": 0.9667,
+          "stack_kulisch_640b": 0.8508,
+          "axiom_cpp23_bigint": 8.5084,
+          "python_kulisch_dyadic": 80.79,
+          "python_fraction_est": 93.54
+        }
+      },
+      {
+        "fixture": "Subnormal_And_250b_Span",
+        "K": 4,
+        "all_finite": true,
+        "exact_rne_f64": 5.605193857299268e-45,
+        "conservative_bound_bits": 253,
+        "rel_err_cblas_sdot": 1.0,
+        "rel_err_fma_seq_fp32": 1.0,
+        "rel_err_pairwise_fp32": 1.0,
+        "rel_err_cblas_ddot": 1.0,
+        "rel_err_compiled_dot2": 0.0,
+        "int128_executed": false,
+        "int128_precheck_escalated": true,
+        "int128_exact_rne_match": null,
+        "kulisch640_executed": true,
+        "kulisch640_precheck_escalated": false,
+        "kulisch640_exact_rne_match": true,
+        "dynamic_bigint_fallback_exact_rne_match": true,
+        "axiom_bigint_bit_exact_match": true,
+        "latency_us": {
+          "cblas_sdot": 0.0037,
+          "cblas_ddot": 0.0035,
+          "fma_seq_fp32": 0.0019,
+          "pairwise_fp32": 0.0004,
+          "compiled_fma_dot2": 0.0029,
+          "prevalidated_int128": 0.0267,
+          "stack_kulisch_640b": 0.075,
+          "axiom_cpp23_bigint": 1.05,
+          "python_kulisch_dyadic": 14.42,
+          "python_fraction_est": 11.17
+        }
+      },
+      {
+        "fixture": "ZeroFinal_IntermediateOverflow_Trap",
+        "K": 5,
+        "all_finite": true,
+        "exact_rne_f64": 0.0,
+        "conservative_bound_bits": 131,
+        "rel_err_cblas_sdot": 0.0,
+        "rel_err_fma_seq_fp32": 0.0,
+        "rel_err_pairwise_fp32": 0.0,
+        "rel_err_cblas_ddot": 0.0,
+        "rel_err_compiled_dot2": 0.0,
+        "int128_executed": false,
+        "int128_precheck_escalated": true,
+        "int128_exact_rne_match": null,
+        "kulisch640_executed": true,
+        "kulisch640_precheck_escalated": false,
+        "kulisch640_exact_rne_match": true,
+        "dynamic_bigint_fallback_exact_rne_match": true,
+        "axiom_bigint_bit_exact_match": true,
+        "latency_us": {
+          "cblas_sdot": 0.0042,
+          "cblas_ddot": 0.0044,
+          "fma_seq_fp32": 0.0025,
+          "pairwise_fp32": 0.0004,
+          "compiled_fma_dot2": 0.0037,
+          "prevalidated_int128": 0.0325,
+          "stack_kulisch_640b": 0.0692,
+          "axiom_cpp23_bigint": 0.7416,
+          "python_kulisch_dyadic": 19.25,
+          "python_fraction_est": 12.25
+        }
+      },
+      {
+        "fixture": "Extreme_800b_Span_Escalation",
+        "K": 3,
+        "all_finite": true,
+        "exact_rne_f64": 3.8725919148493183e-121,
+        "conservative_bound_bits": 803,
+        "rel_err_cblas_sdot": null,
+        "rel_err_fma_seq_fp32": null,
+        "rel_err_pairwise_fp32": null,
+        "rel_err_cblas_ddot": 1.0,
+        "rel_err_compiled_dot2": 0.0,
+        "int128_executed": false,
+        "int128_precheck_escalated": true,
+        "int128_exact_rne_match": null,
+        "kulisch640_executed": false,
+        "kulisch640_precheck_escalated": true,
+        "kulisch640_exact_rne_match": null,
+        "dynamic_bigint_fallback_exact_rne_match": true,
+        "axiom_bigint_bit_exact_match": true,
+        "latency_us": {
+          "cblas_sdot": 0.0042,
+          "cblas_ddot": 0.0037,
+          "fma_seq_fp32": 0.0017,
+          "pairwise_fp32": 0.0004,
+          "compiled_fma_dot2": 0.0023,
+          "prevalidated_int128": 0.0208,
+          "stack_kulisch_640b": 0.0217,
+          "axiom_cpp23_bigint": 1.3332,
+          "python_kulisch_dyadic": 13.17,
+          "python_fraction_est": 8.12
+        }
+      },
+      {
+        "fixture": "RNE_Halfway_Even_Tie_Check",
+        "K": 2,
+        "all_finite": true,
+        "exact_rne_f64": 9007199254740996.0,
+        "conservative_bound_bits": 56,
+        "rel_err_cblas_sdot": 4.440892098500624e-16,
+        "rel_err_fma_seq_fp32": 4.440892098500624e-16,
+        "rel_err_pairwise_fp32": 4.440892098500624e-16,
+        "rel_err_cblas_ddot": 0.0,
+        "rel_err_compiled_dot2": 0.0,
+        "int128_executed": true,
+        "int128_precheck_escalated": false,
+        "int128_exact_rne_match": true,
+        "kulisch640_executed": true,
+        "kulisch640_precheck_escalated": false,
+        "kulisch640_exact_rne_match": true,
+        "dynamic_bigint_fallback_exact_rne_match": true,
+        "axiom_bigint_bit_exact_match": true,
+        "latency_us": {
+          "cblas_sdot": 0.0042,
+          "cblas_ddot": 0.0031,
+          "fma_seq_fp32": 0.001,
+          "pairwise_fp32": 0.0004,
+          "compiled_fma_dot2": 0.0017,
+          "prevalidated_int128": 0.0308,
+          "stack_kulisch_640b": 0.055,
+          "axiom_cpp23_bigint": 1.7916,
+          "python_kulisch_dyadic": 15.29,
+          "python_fraction_est": 4.96
+        }
+      },
+      {
+        "fixture": "NonFinite_Inf_FailClosed_Control",
+        "K": 3,
+        "all_finite": false,
+        "int128_nonfinite_rejected": true,
+        "kulisch640_nonfinite_rejected": true
+      }
+    ]
+  },
+  "finite_field_dyadic_verification_0": {
+    "cases_tested": 4,
+    "exact_crt_reconstructions": 4,
+    "deliberate_1ulp_corruptions_detected": 4,
+    "insufficient_modulus_bound_rejected": true,
+    "insufficient_modulus_produces_wraparound_alias": true,
+    "rows": [
+      {
+        "case": "Qwen38_L23_v_proj_K5120",
+        "b_abs_bits": 56,
+        "num_primes_used": 2,
+        "modulus_bits": 62,
+        "certified_bound_satisfied": true,
+        "exact_zero_bit_mismatch": true
+      },
+      {
+        "case": "Kimi_K3_L43_LatentDown_K7168",
+        "b_abs_bits": 58,
+        "num_primes_used": 2,
+        "modulus_bits": 62,
+        "certified_bound_satisfied": true,
+        "exact_zero_bit_mismatch": true
+      },
+      {
+        "case": "Adversarial_2pow60_Cancellation",
+        "b_abs_bits": 68,
+        "num_primes_used": 3,
+        "modulus_bits": 93,
+        "certified_bound_satisfied": true,
+        "exact_zero_bit_mismatch": true
+      },
+      {
+        "case": "Wide_180bit_Span_Exact_CRT",
+        "b_abs_bits": 182,
+        "num_primes_used": 6,
+        "modulus_bits": 186,
+        "certified_bound_satisfied": true,
+        "exact_zero_bit_mismatch": true
+      }
+    ]
+  },
+  "selective_accumulator_escalation_0": {
+    "num_queries": 96,
+    "policies": {
+      "Always_Ordinary_FP32": {
+        "queries": 96,
+        "false_negatives_decision_errors": 0,
+        "false_positives_unnecessary_well_sep_escalations": 0,
+        "escalated_queries": 0,
+        "decision_accuracy": 1.0,
+        "total_compiled_cost_us": 115.2
+      },
+      "Always_Compensated_Dot2": {
+        "queries": 96,
+        "false_negatives_decision_errors": 0,
+        "false_positives_unnecessary_well_sep_escalations": 0,
+        "escalated_queries": 96,
+        "decision_accuracy": 1.0,
+        "total_compiled_cost_us": 672.0
+      },
+      "Always_Exact_Kulisch": {
+        "queries": 96,
+        "false_negatives_decision_errors": 0,
+        "false_positives_unnecessary_well_sep_escalations": 64,
+        "escalated_queries": 96,
+        "decision_accuracy": 1.0,
+        "total_compiled_cost_us": 4723.2
+      },
+      "Dynamic_Range_Span_gt24": {
+        "queries": 96,
+        "false_negatives_decision_errors": 0,
+        "false_positives_unnecessary_well_sep_escalations": 7,
+        "escalated_queries": 24,
+        "decision_accuracy": 1.0,
+        "total_compiled_cost_us": 1267.2
+      },
+      "Cancellation_Condition_gt1e3": {
+        "queries": 96,
+        "false_negatives_decision_errors": 0,
+        "false_positives_unnecessary_well_sep_escalations": 2,
+        "escalated_queries": 18,
+        "decision_accuracy": 1.0,
+        "total_compiled_cost_us": 979.2
+      },
+      "Residual_Interval_gt1e3": {
+        "queries": 96,
+        "false_negatives_decision_errors": 0,
+        "false_positives_unnecessary_well_sep_escalations": 64,
+        "escalated_queries": 96,
+        "decision_accuracy": 1.0,
+        "total_compiled_cost_us": 4723.2
+      },
+      "Certified_Decision_Margin": {
+        "queries": 96,
+        "false_negatives_decision_errors": 0,
+        "false_positives_unnecessary_well_sep_escalations": 1,
+        "escalated_queries": 33,
+        "decision_accuracy": 1.0,
+        "total_compiled_cost_us": 1699.2
+      }
+    },
+    "certified_decision_margin_zero_false_negatives": true,
+    "speedup_over_always_exact_kulisch_x": 2.78
+  },
+  "certified_logit_margin_escalation_0": {
+    "physical_lm_head_rows": 248320,
+    "live_vocabulary_rows_checked": 248077,
+    "held_out_tokens_checked": 402,
+    "total_token_vocab_competitors": 99726954,
+    "stage1_excluded_competitors": 99726543,
+    "stage1_exclusion_fraction": 0.99999588,
+    "stage2_exact_kulisch_escalated_candidates": 411,
+    "mean_escalated_candidates_per_token": 1.0224,
+    "max_escalated_candidates_per_token": 2,
+    "tokens_requiring_more_than_2_candidates_checked": 0,
+    "mean_top5_contending_candidates_per_token": 5.0945,
+    "certified_unique_global_argmax_tokens": 402,
+    "certified_unique_argmax_tokens": 402,
+    "all_402_tokens_uniquely_certified_across_248077_live_vocab": true,
+    "unresolved_exact_dyadic_ties": 0,
+    "fp32_blas_flips_vs_certified_global_exact": 0,
+    "stage1_bound_construction_wall_ms": 5807.28,
+    "stage2_exact_kulisch_escalation_wall_ms": 154.65,
+    "exact_query_reduction_factor_x": 242644.66,
+    "upstream_hidden_state_perturbation_conditioning": [
+      {
+        "hidden_state_l2_error_bound_eta": 0.0,
+        "uniquely_certified_tokens_out_of_402": 402,
+        "mean_contending_set_size": 1.0
+      },
+      {
+        "hidden_state_l2_error_bound_eta": 1e-06,
+        "uniquely_certified_tokens_out_of_402": 393,
+        "mean_contending_set_size": 1.0224
+      },
+      {
+        "hidden_state_l2_error_bound_eta": 1e-05,
+        "uniquely_certified_tokens_out_of_402": 393,
+        "mean_contending_set_size": 1.0224
+      },
+      {
+        "hidden_state_l2_error_bound_eta": 0.0001,
+        "uniquely_certified_tokens_out_of_402": 393,
+        "mean_contending_set_size": 1.0224
+      }
+    ],
+    "certificate_scope": "Conditioned on supplied post-final_norm hidden state h_t (and parameterized ||delta h_t||_2 <= eta), certifying exact agreement with stored BF16 lm_head mathematical inner products across all 248,077 live tokens."
+  },
+  "joint_weight_rank_accumulator_allocation_0": {
+    "slice_shape": [
+      64,
+      5120
+    ],
+    "budget_bytes_cap": 210000,
+    "optimal_decoding_weight_bit_monotonic_3_to_16": true,
+    "weight_bit_ladder_errors_fp64": [
+      0.282124,
+      0.12411,
+      0.067421,
+      0.036966,
+      0.009606,
+      0.0
+    ],
+    "modern_bf16_mul_fp32_fma_vs_bf16_seq_starvation": {
+      "bf16_mul_fp32_fma_rel_err": 0.001404,
+      "bf16_seq_starved_rel_err": 0.013952,
+      "fma_accumulator_improvement_x": 9.93
+    },
+    "total_grid_candidates": 168,
+    "feasible_candidates": 28,
+    "branch_and_bound_evaluated_candidates": 20,
+    "branch_and_bound_matches_exhaustive_optimum": true,
+    "exhaustive_optimum": {
+      "b_W": 5,
+      "b_act": 32,
+      "acc_mode": "BF16_Mul_FP32_FMA",
+      "rank_r": 0,
+      "b_factor": 8,
+      "total_bytes": 209944,
+      "exec_cost_units": 1.05,
+      "rel_task_err": 0.0674214179910418
+    },
+    "uniform_5bit_bf16_fma_baseline": {
+      "b_W": 5,
+      "b_act": 16,
+      "acc_mode": "BF16_Mul_FP32_FMA",
+      "rank_r": 0,
+      "b_factor": 8,
+      "total_bytes": 209944,
+      "exec_cost_units": 1.05,
+      "rel_task_err": 0.0674454342552281
+    },
+    "continuous_marginal_relaxation_rounded": {
+      "b_W": 4,
+      "b_act": 16,
+      "acc_mode": "BF16_Mul_FP32_FMA",
+      "rank_r": 8,
+      "b_factor": 8,
+      "total_bytes": 210480,
+      "exec_cost_units": 1.17,
+      "rel_task_err": 0.11212053117704116
+    },
+    "alternating_optimization_choice": {
+      "b_W": 5,
+      "b_act": 32,
+      "acc_mode": "BF16_Mul_FP32_FMA",
+      "rank_r": 0,
+      "b_factor": 8,
+      "total_bytes": 209944,
+      "exec_cost_units": 1.05,
+      "rel_task_err": 0.0674214179910418
+    },
+    "joint_optimum_gain_over_uniform_5bit_x": 1.0004
+  },
+  "precision_convergence_structural_diagnostics_0": {
+    "precisions_bits": [
+      24,
+      53,
+      113,
+      256,
+      512,
+      1024
+    ],
+    "cases": [
+      {
+        "case": "A_fixed_stored_exact_rank4_kda_det",
+        "errors_by_prec_24_to_1024": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "estimated_e_struct": 0.0,
+        "estimated_alpha_bits_per_bit": 0.0,
+        "classification": "ARITHMETIC_ARTIFACT_EXPONENTIAL_DECAY"
+      },
+      {
+        "case": "B_fixed_stored_bf16_rope_defect_plateau",
+        "errors_by_prec_24_to_1024": [
+          0.00140380859375,
+          0.00140380859375,
+          0.00140380859375,
+          0.00140380859375,
+          0.00140380859375,
+          0.00140380859375
+        ],
+        "estimated_e_struct": 0.00140380859375,
+        "estimated_alpha_bits_per_bit": 0.0,
+        "classification": "PERSISTENT_STRUCTURAL_OR_ALGORITHMIC_FLOOR"
+      },
+      {
+        "case": "C_resynthesized_exact_so2_commutator",
+        "errors_by_prec_24_to_1024": [
+          5.960464477539063e-08,
+          1.1102230246251565e-16,
+          1.925929944387236e-34,
+          8.636168555094445e-78,
+          7.458340731200207e-155,
+          5.562684646268003e-309
+        ],
+        "estimated_e_struct": 0.0,
+        "estimated_alpha_bits_per_bit": 1.0,
+        "classification": "ARITHMETIC_ARTIFACT_EXPONENTIAL_DECAY"
+      },
+      {
+        "case": "D_algorithmic_4term_taylor_floor",
+        "errors_by_prec_24_to_1024": [
+          0.00017128975750466767,
+          0.0001712500210747434,
+          0.00017125002107481742,
+          0.00017125002107481742,
+          0.00017125002107481742,
+          0.00017125002107481742
+        ],
+        "estimated_e_struct": 0.00017125002107481742,
+        "estimated_alpha_bits_per_bit": 0.0,
+        "classification": "PERSISTENT_STRUCTURAL_OR_ALGORITHMIC_FLOOR"
+      },
+      {
+        "case": "E_hilbert_8x8_linear_solve_err",
+        "errors_by_prec_24_to_1024": [
+          6.72554349899292,
+          4.7847535578094534e-08,
+          4.153995859040153e-26,
+          1.8613514599170027e-68,
+          6.512300115764584e-146,
+          7.927444520661224e-302
+        ],
+        "estimated_e_struct": 0.0,
+        "estimated_alpha_bits_per_bit": 0.9886,
+        "classification": "ARITHMETIC_ARTIFACT_EXPONENTIAL_DECAY"
+      }
+    ],
+    "epistemic_fence": "Exponential decay e(p) ~ C * 2^(-alpha*p) through 1024 bits is strong numerical evidence of an arithmetic artifact, not by itself a formal proof that e_struct == 0 without an algebraic or interval certificate (e.g. exact rank-4 factorization B @ A in Case A)."
+  },
+  "certified_interval_hyperdual_arithmetic_0": {
+    "working_interval_prec_bits": 113,
+    "point_transcendental_all_4_components_enclose_320b_ref": true,
+    "point_v12_enclosure_width": 1.2518544638517033e-33,
+    "dependency_overestimation_naive_v12_width": 27.538963,
+    "cse_plus_8box_subdivision_v12_width": 6.910411,
+    "width_tightening_factor_x": 3.99,
+    "finite_neighborhood_taylor_remainder_contained": true,
+    "finite_neighborhood_remainder_bounds": [
+      0.00036659255136986275,
+      0.0004821779620138026
+    ],
+    "true_320b_taylor_remainder": 0.00042613252751705913,
+    "fail_closed_domain_guards_passed": 4,
+    "all_4_fail_closed_guards_passed": true
+  }
+}
