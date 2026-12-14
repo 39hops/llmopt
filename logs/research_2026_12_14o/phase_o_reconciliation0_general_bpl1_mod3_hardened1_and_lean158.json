@@ -1,0 +1,356 @@
+{
+  "experiment_id": "PHASE-O-RECONCILIATION-0-GENERAL-BPL-1-MOD3-HARDENED-1-AND-LEAN-158",
+  "phase": "O",
+  "date": "2026-12-14",
+  "baseline_main_sha": "a9ca014fdce00e05285d026c84d6cad18ab5ded8",
+  "git_head_at_run": "a9ca014fdce00e05285d026c84d6cad18ab5ded8",
+  "git_branch": "feat/phase-o-certified-engine-info-repair-transformer-lab",
+  "source_script": "scripts/study_phase_o_reconciliation_general_bpl_and_lean158.py",
+  "source_module": "llmopt/weightspace/phase_o_reconciliation_general_bpl_and_lean158.py",
+  "source_module_sha256": "175ee92c04d40bc7d1dff18ff0ebefc1cdbaa0455826a4f42617d0bac8c4e79d",
+  "scipy_imported": false,
+  "wall_time_s": 311.9179,
+  "preservation_and_foundation_audit": {
+    "foundations_AU_to_AZ_present_in_ledger": true,
+    "prior_december_receipts_count": 91,
+    "prior_december_receipts_modified_count": 0,
+    "prior_december_receipts_bit_identical": true,
+    "foundation_AU_noncomm_bpl_phi_residual_dps100": 1.722651897070916e-103,
+    "foundation_AV_global_argmax_margin_verified": true,
+    "foundation_AW_resistor_schur_residual_dps100": 5.714936956411375e-101,
+    "foundation_AX_hierarchical_chain_residual_dps100": 0.0,
+    "foundation_AY_matrix_hyperdual_assoc_residual_dps100": 4.464794497196387e-102,
+    "foundation_AZ_rmsnorm_radial_tangential_residual_dps100": 2.0566395667798473e-101
+  },
+  "lean_158_verification": {
+    "cumulative_theorems_checked": 158,
+    "all_suites_verified": true,
+    "all_zero_sorry": true,
+    "all_zero_native_decide": true,
+    "all_only_standard_axioms": true,
+    "phase_o_new_suite": {
+      "lean_suite_id": "LEAN-PHASE-O-FOUNDATIONS-0",
+      "toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "num_certificate_specs": 20,
+      "num_theorems_checked": 20,
+      "print_axioms_verified_count": 20,
+      "lean_verified": true,
+      "compile_wall_s": 13.9946,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "zero_compiler_warnings": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "",
+      "stdout_excerpt_on_fail": "",
+      "certificates": [
+        {
+          "cert_id": "PO_CERT_1",
+          "category": "general_invertible_noncommutative_bpl_all_8_sdr_laws",
+          "theorem_name": "po_cert_1_general_invertible_noncommutative_bpl_all_8_sdr_laws",
+          "source_expression": "(1+h*del)*psi=1 /\\ psi*(1+h*del)=1 -> (dH')^2=0 /\\ p'*i'=1 /\\ (d+del)*i'=i'*dH' /\\ p'*(d+del)=dH'*p' /\\ 1-i'*p'=(d+del)*h'+h'*(d+del) /\\ (h')^2=0 /\\ h'*i'=0 /\\ p'*h'=0",
+          "claim_summary": "Machine-checks the general invertible Basic Perturbation Lemma over ANY noncommutative associative unital ring R without nilpotency order bounds: given any two-sided inverse psi of (1 + h*del) and (d + del)^2 = 0, derives phi = 1 - del*psi*h as the exact two-sided inverse of (1 + del*h) and proves ALL EIGHT perturbed SDR identities including both chain-map equations (d+del)*i' = i'*d'_H and p'*(d+del) = d'_H*p'.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_2",
+          "category": "arbitrary_n_nilpotent_geometric_inverse_noncommutative_ring",
+          "theorem_name": "po_cert_2_arbitrary_nat_nilpotent_geometric_inverse",
+          "source_expression": "(1 + x) * geomAltSum x N = 1 - (-x)^N /\\ geomAltSum x N * (1 + x) = 1 - (-x)^N",
+          "claim_summary": "Proves by structural induction on N : Nat over any noncommutative associative unital ring R that (1 + x) * sum_{m=0}^{N-1} (-x)^m = 1 - (-x)^N = (sum_{m=0}^{N-1} (-x)^m) * (1 + x), constructing the exact two-sided BPL inverse psi whenever (h*del)^N = 0 for ANY finite N.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_3",
+          "category": "prefix_safe_dyadic_accumulator_bound_and_overflow_trap",
+          "theorem_name": "po_cert_3_prefix_safe_accumulator_bound_and_zero_sum_trap",
+          "source_expression": "|acc| + sum_j |t_j| <= B -> allPrefixesBounded B acc ts /\\ exists ts, sum ts = 0 /\\ not (allPrefixesBounded 127 0 ts)",
+          "claim_summary": "Proves by structural induction on arbitrary term lists ts that pre-validating |acc| + sum_j |t_j| <= B bounds EVERY intermediate partial sum within [-B, B], and proves an explicit counterexample [100, 100, -200] where the final sum is 0 <= 127 yet an intermediate partial sum (200 > 127) overflows signed 8-bit width.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_4",
+          "category": "signed_crt_dyadic_uniqueness_and_insufficient_modulus_trap",
+          "theorem_name": "po_cert_4_signed_crt_uniqueness_and_wraparound_trap",
+          "source_expression": "|n1| <= B /\\ |n2| <= B /\\ 2*B < M /\\ M | (n1 - n2) -> n1 = n2",
+          "claim_summary": "Proves that for any integer dyadic sums n1, n2 bounded in magnitude by B with modulus product M > 2*B, congruence n1 \u2261 n2 (mod M) uniquely implies n1 = n2, whereas when M = 2*B distinct integers (+B and -B) alias modulo M.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_5",
+          "category": "certified_global_vocabulary_argmax_interval_exclusion",
+          "theorem_name": "po_cert_5_certified_global_vocab_argmax_exclusion",
+          "source_expression": "(forall i, |y i - yhat i| <= eps i) /\\ (forall j != k, yhat j + eps j < yhat k - eps k) -> forall j != k, y j < y k",
+          "claim_summary": "Proves over an arbitrary vocabulary Fin V that if every logit y_i lies within [yhat_i - eps_i, yhat_i + eps_i] and every competitor j != k satisfies yhat_j + eps_j < yhat_k - eps_k, then k is the strict global argmax across all V tokens.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_6",
+          "category": "conditional_information_repair_identity_and_nonnegativity",
+          "theorem_name": "po_cert_6_conditional_information_repair_identity",
+          "source_expression": "(HY_Z - HY_X) - (HY_ZS - HY_X) = HY_Z - HY_ZS /\\ (I_YX_Z = I_YX_ZS + I_YS_Z)",
+          "claim_summary": "Formalizes the conditional predictive information repair identity under deterministic encoding Z = Q(X) and side information S = psi(X): I(Y;X|Z) - I(Y;X|Z,S) = I(Y;S|Z), and proves on a binary symmetric predictive channel that exact parity side information reduces conditional uncertainty to zero.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_7",
+          "category": "optimal_bayes_decoding_monotonicity_under_information_refinement",
+          "theorem_name": "po_cert_7_optimal_decoding_monotonicity_refinement",
+          "source_expression": "Z2 = g o Z1 -> forall dec2, exists dec1, Risk(dec1 o Z1) = Risk(dec2 o Z2)",
+          "claim_summary": "Proves over arbitrary finite state space Fin N, fine representation Z1 : Fin N -> ZFine, and coarsened representation Z2 = g o Z1 that for ANY decoder dec2 on Z2, the composed decoder dec1 = dec2 o g on Z1 achieves identically equal expected risk (proving optimal decoding risk can NEVER worsen when more representation bits are retained).",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_8",
+          "category": "pure_xor_bit_synergy_zero_marginal_full_joint_determination",
+          "theorem_name": "po_cert_8_pure_xor_bit_synergy",
+          "source_expression": "P(Y=1|B1=0)=P(Y=1|B1=1)=1/2 /\\ P(Y=1|B2=0)=P(Y=1|B2=1)=1/2 /\\ forall b1 b2, xor b1 b2 = y",
+          "claim_summary": "Proves over the 4 equiprobable states of (B1, B2) in {0, 1}^2 with Y = B1 xor B2 that knowing B1 alone leaves P(Y=1 | B1=b) = 1/2 (zero marginal predictive lift over the 1/2 prior), knowing B2 alone leaves P(Y=1 | B2=b) = 1/2, while knowing (B1, B2) jointly determines Y with zero classification error.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_9",
+          "category": "hierarchical_deterministic_chain_predictive_loss_telescoping",
+          "theorem_name": "po_cert_9_hierarchical_chain_telescoping_and_suboptimal_gap",
+          "source_expression": "(H_ZL - H_X) = (H_Z1 - H_X) + (H_Z2 - H_Z1) + (H_ZL - H_Z2)",
+          "claim_summary": "Proves exact telescoping of irreducible predictive information loss along a 3-stage nested deterministic chain X -> Z1 -> Z2 -> Z3: I(Y;X|Z3) = I(Y;X|Z1) + I(Y;Z1|Z2) + I(Y;Z2|Z3), and proves that suboptimal stagewise decoders introduce strictly positive mismatch excess.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_10",
+          "category": "intrinsic_curvature_cauchy_schwarz_and_error_gram_blind_ratio",
+          "theorem_name": "po_cert_10_intrinsic_curvature_bound_and_blind_ratio",
+          "source_expression": "(g1*h1 + g2*h2)^2 <= (g1^2 + g2^2)*(h1^2 + h2^2) /\\ exists g, h, ggn=0 /\\ rho = |<g,h>|/eta > M",
+          "claim_summary": "Proves the Cauchy-Schwarz bound |<grad_phi, D2F[u,v]>|^2 <= ||grad_phi||^2 ||D2F[u,v]||^2 for intrinsic Hessian curvature and proves that along orthogonal first-order tangents (Ju)^T H_phi (Jv) = 0 with nonzero task residual, the Error-Gram blind ratio rho(u,v) = |<grad_phi, D2F[u,v]>| / eta exceeds any threshold M as eta -> 0+.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_11",
+          "category": "noncommutative_matrix_hyperdual_associativity_and_order_sensitivity",
+          "theorem_name": "po_cert_11_noncommutative_matrix_hyperdual_assoc_and_order",
+          "source_expression": "ncHdMul (ncHdMul A B) C = ncHdMul A (ncHdMul B C) /\\ exists A1 B2 : Mat2O Int, A1 * B2 != B2 * A1",
+          "claim_summary": "Proves that matrix/operator-valued hyper-dual multiplication over ANY noncommutative ring M is strictly associative with mixed curvature (AB)_12 = A_12 B_0 + A_1 B_2 + A_2 B_1 + A_0 B_12, and proves an explicit 2x2 matrix witness where A_1 B_2 != B_2 A_1.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_12",
+          "category": "outward_interval_hyperdual_enclosure_soundness",
+          "theorem_name": "po_cert_12_interval_hyperdual_mul_soundness",
+          "source_expression": "(a in A) /\\ (b in B) -> (a * b in ivHdMul A B) across all 4 hyper-dual components",
+          "claim_summary": "Proves componentwise enclosure soundness for outward-rounded interval hyper-dual multiplication: if (a0, a1, a2, a12) in (A0, A1, A2, A12) and (b0, b1, b2, b12) in (B0, B1, B2, B12), then all four exact hyper-dual product components (primal, JVP_u, JVP_v, and mixed curvature a12*b0 + a1*b2 + a2*b1 + a0*b12) lie inside the interval enclosure.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_13",
+          "category": "ordered_optimizer_subset_mobius_and_step_noncommutativity",
+          "theorem_name": "po_cert_13_ordered_mobius_4step_and_noncommuting_updates",
+          "source_expression": "sum_{S <= [4]} I_ord(S) = F_ord([4]) /\\ U2(U1(theta)) != U1(U2(theta))",
+          "claim_summary": "Proves exact 4-step (16-subset) ordered Boolean Mobius reconstruction sum_{S subseteq {1,2,3,4}} I_ord(S) = F_ord({1,2,3,4}) for ANY ordered replay functional F_ord without assuming update commutativity, and proves that two scalar quadratic SGD/Adam updates U_1(x) = a1*x + b1 and U_2(x) = a2*x + b2 fail to commute whenever (1-a2)*b1 != (1-a1)*b2.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_14",
+          "category": "hermite_multiplicity_blackbox_value_and_derivative_indistinguishability",
+          "theorem_name": "po_cert_14_hermite_blackbox_value_and_deriv_indistinguishable",
+          "source_expression": "w(x) = c*(x-x1)^2*(x-x2)^2 -> w(x1)=0 /\\ w'(x1)=0 /\\ w(x2)=0 /\\ w'(x2)=0 /\\ w(x*) != 0",
+          "claim_summary": "Proves that adding the Hermite vanishing-ideal perturbation w(x) = c*(x-x1)^2*(x-x2)^2 (c != 0) leaves BOTH function values AND formal derivatives completely unchanged at observed sites x1 and x2 (w(x_i) = 0 and w'(x_i) = 0), yet alters off-grid evaluation at any x* not in {x1, x2} by c*(x*-x1)^2*(x*-x2)^2 != 0.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_15",
+          "category": "rmsnorm_radial_vs_tangential_sensitivity_dissociation",
+          "theorem_name": "po_cert_15_rmsnorm_radial_vs_tangential_sensitivity",
+          "source_expression": "R(v_par)^2 = R(v_perp)^2 = nx2 + d*eps /\\ ||DF[v_par]||^2 = (d*eps/(nx2 + d*eps))^2 * ||DF[v_perp]||^2 < ||DF[v_perp]||^2",
+          "claim_summary": "Proves for RMSNorm(x) = x / s (s^2 = ||x||^2 / d + eps, ||x||^2 = nx2 > 0, d > 0, eps > 0) that unit radial v_par = x/||x|| and unit tangential v_perp (||v_perp||=1, <x,v_perp>=0) have identical squared complex branch-point radius R^2 = nx2 + d*eps, while radial directional Jacobian norm squared is suppressed by (d*eps / (nx2 + d*eps))^2 < 1.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_16",
+          "category": "cauchy_geometric_taylor_remainder_bound",
+          "theorem_name": "po_cert_16_cauchy_taylor_remainder_geometric_bound",
+          "source_expression": "0 <= M /\\ 0 <= rho /\\ rho < 1 -> sum_{j<m} M * rho^(k+1+j) <= M * rho^(k+1) / (1 - rho)",
+          "claim_summary": "Proves by induction on m : Nat that for any M >= 0 and ratio 0 <= rho = |z|/r < 1, every finite partial tail sum_{j=0}^{m-1} M * rho^(k+1+j) of the Cauchy Taylor remainder series is bounded above by M * rho^(k+1) / (1 - rho).",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_17",
+          "category": "compositional_gauge_preservation_and_rmsnorm_orthogonal_constraint",
+          "theorem_name": "po_cert_17_compositional_gauge_and_rmsnorm_epsilon_fence",
+          "source_expression": "(B*Sinv)*(S*A) = B*A /\\ (|alpha|!=1 /\\ eps>0 -> (alpha*x)^2 / ((alpha*x)^2 + eps) != x^2 / (x^2 + eps))",
+          "claim_summary": "Proves over any associative ring R that (B * S_inv) * (S * A) = B * A whenever S_inv * S = 1, while proving that across RMSNorm with eps > 0, non-isometric scalar gauge scaling alpha^2 != 1 strictly breaks exact functional equivalence at any x != 0.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_18",
+          "category": "prospective_residual_observable_bound_and_nonnormal_trap",
+          "theorem_name": "po_cert_18_residual_observable_bound_and_nonnormal_trap",
+          "source_expression": "(Ainv * A = 1 -> C*(x - xhat) = (C*Ainv)*(A*(x - xhat))) /\\ ([[1,M],[0,1]]^-1 * [0, eps] = [-M*eps, eps])",
+          "claim_summary": "Proves the exact observable-error residual factorization C*(x - xhat) = (C * A_inv) * r (r = A*x - A*xhat) over any associative ring R, and proves on the 2x2 nonnormal upper triangular operator [[1, M], [0, 1]] (both diagonal eigenvalues = 1) that a tiny residual r = (0, eps) produces amplified solution error (-M*eps, eps) of squared norm (M^2 + 1)*eps^2.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_19",
+          "category": "passive_resistor_network_schur_terminal_current_preservation",
+          "theorem_name": "po_cert_19_resistor_network_schur_terminal_preservation",
+          "source_expression": "L_IT * v_T + L_II * v_I = 0 /\\ L_II_inv * L_II = 1 -> L_TT * v_T + L_TI * v_I = (L_TT - L_TI * L_II_inv * L_IT) * v_T",
+          "claim_summary": "Proves over any associative ring R (covering block conductance Laplacians of arbitrary terminal and internal node counts) that under zero internal current injection L_IT * v_T + L_II * v_I = 0 and invertible internal block L_II, terminal currents i_T = L_TT * v_T + L_TI * v_I equal (L_TT - L_TI * L_II^(-1) * L_IT) * v_T identically.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PO_CERT_20",
+          "category": "mod3_simplicial_bernstein_polar_blowup_and_z3_shift_invariance",
+          "theorem_name": "po_cert_20_mod3_simplicial_bernstein_polar_and_z3_invariance",
+          "source_expression": "(lam>=0 /\\ p_ij<=0 -> sum lam_i lam_j p_ij <= 0) /\\ (r>0, s in [0,1] polar factor) /\\ (Z_3^2 shift preserves strict margins)",
+          "claim_summary": "Formalizes three core pillars of the standalone Modulo-3 computer-assisted proof: (1) 2-simplex quadratic Bernstein negativity certificate (p11..p23 <= 0 implies barycentric quadratic form <= 0 on Delta_2), (2) polar corner blow-up sector positivity (factoring r > 0 when pivot coefficient p0 = 0), and (3) Z_3 x Z_3 additive translation invariance of 1-layer additive-ReLU strict-margin realizability.",
+          "status": "PROVED"
+        }
+      ]
+    },
+    "reverified_historical_suite_counts": {
+      "LEAN-PHASE-N-ADDENDUM2-FOUNDATIONS-0": 14,
+      "LEAN-PHASE-N-ADDENDUM-FOUNDATIONS-0": 12,
+      "LEAN-PHASE-N-FOUNDATIONS-0": 16,
+      "historical_suite_4": 16,
+      "historical_suite_5": 13,
+      "historical_suite_6": 12,
+      "historical_suite_7": 10,
+      "historical_suite_8": 10,
+      "historical_suite_9": 10,
+      "historical_suite_10": 8,
+      "historical_suite_11": 8,
+      "historical_suite_12": 9
+    }
+  },
+  "hardened_mod3_qualification_1": {
+    "architectural_scope_contract": "h(a,b) = ReLU(u_a + v_b) in R^2, 1 hidden layer, additive embeddings, affine 3-class readout, strict classification margins",
+    "qualified_minimum_width_d_min_3": 3,
+    "universal_across_all_neural_architectures": false,
+    "architectural_counterexamples_where_d_le_2_succeeds": {
+      "two_layer_relu_d2_mod3_accuracy": 1.0,
+      "one_layer_periodic_cos_d1_mod3_accuracy": 1.0
+    },
+    "wcrt_container_bytes": 58418,
+    "cone_pairs_verified": 26565,
+    "orbits_verified": 325,
+    "explicit_pure_fraction_pointedness_rank5_verified": true,
+    "explicit_pure_fraction_origin_zero_matrix_verified": true,
+    "direct_R5_ray_free_stage1_farkas": {
+      "stage1_orbits_count": 264,
+      "total_quadrant_cones_checked_in_R5": 1056,
+      "direct_R5_caratheodory_farkas_verified": 1056,
+      "all_stage1_ray_free_R5_duals_exact": true
+    },
+    "adversarial_mutations_tested": 12,
+    "adversarial_mutations_rejected": 12,
+    "all_12_adversarial_mutations_rejected": true,
+    "mutation_details": [
+      {
+        "mutation": "M01_architectural_contract_tamper",
+        "rejected": true,
+        "error_excerpt": "ValueError: Architectural contract mismatch"
+      },
+      {
+        "mutation": "M02_drop_cone_pair",
+        "rejected": true,
+        "error_excerpt": "ValueError: Expected 26565 cone pairs, got 26564"
+      },
+      {
+        "mutation": "M03_stage0_same_class_collision",
+        "rejected": true,
+        "error_excerpt": "ValueError: Stage-0 cells belong to the same residue class"
+      },
+      {
+        "mutation": "M04_invalid_g72_element",
+        "rejected": true,
+        "error_excerpt": "ValueError: Invalid G_72 group element"
+      },
+      {
+        "mutation": "M05_wrong_g72_orbit_target",
+        "rejected": true,
+        "error_excerpt": "ValueError: G_72 mapping mismatch at pair 114"
+      },
+      {
+        "mutation": "M06_negative_stage1_farkas_multiplier",
+        "rejected": true,
+        "error_excerpt": "ValueError: Orbit 0 Stage-1 4-quad check failed"
+      },
+      {
+        "mutation": "M07_zero_sum_farkas_witness",
+        "rejected": true,
+        "error_excerpt": "ValueError: Orbit 0 Stage-1 4-quad check failed"
+      },
+      {
+        "mutation": "M08_origin_stratum_missing",
+        "rejected": true,
+        "error_excerpt": "ValueError: Missing origin (0,0) constant-logit stratum check"
+      },
+      {
+        "mutation": "M09_incomplete_1d_axis_stratum",
+        "rejected": true,
+        "error_excerpt": "ValueError: Axis boundary edge count != 4"
+      },
+      {
+        "mutation": "M10_missing_2d_torus_face",
+        "rejected": true,
+        "error_excerpt": "ValueError: Expected 16 faces"
+      },
+      {
+        "mutation": "M11_corrupt_simplicial_bernstein_witness",
+        "rejected": true,
+        "error_excerpt": "ValueError: Euclidean Bernstein p22 failed"
+      },
+      {
+        "mutation": "M12_corrupt_polar_blowup_pivot",
+        "rejected": true,
+        "error_excerpt": "ValueError: Polar pivot 0D vertex witness failed"
+      }
+    ],
+    "hardened_verifier_wall_s": 30.0147,
+    "total_study_wall_s": 242.7239,
+    "phase_n_baseline_replay_consistent": true
+  },
+  "hpt_ambient_vs_reduced_reconciliation_1": {
+    "c_dims": [
+      23,
+      34,
+      23,
+      12
+    ],
+    "h_dims": [
+      2,
+      3,
+      2,
+      1
+    ],
+    "num_queries_Q": 32,
+    "h0_delta1_nonzero_ambient_queries": 32,
+    "full_perturbed_sdr_all_8_laws_exact_over_q": true,
+    "storage_accounting_bytes": {
+      "ambient_d_bytes": 5673,
+      "reduced_dH_bytes": 24,
+      "inclusion_i_bytes": 140,
+      "projection_p_bytes": 900,
+      "homotopy_h_bytes": 6558,
+      "complete_reusable_contraction_bytes": 7622,
+      "full_ambient_plus_contraction_bytes": 13295
+    },
+    "one_time_sdr_contraction_build_ms": 56.003,
+    "full_ambient_rref_32queries_ms": 211.056,
+    "class_C_dense_ambient_bpl_transfer_32queries_ms": 234.501,
+    "class_B_sparse_ambient_bpl_transfer_32queries_ms": 4.291,
+    "class_A_preprojected_reduced_coord_32queries_ms": 0.274,
+    "dense_ambient_bpl_exact_betti_matches": 32,
+    "sparse_ambient_bpl_exact_betti_matches": 32,
+    "dense_ambient_per_query_speedup_x": 0.9,
+    "sparse_ambient_per_query_speedup_x": 49.18,
+    "preprojected_reduced_per_query_speedup_x": 771.45,
+    "dense_ambient_amortized_speedup_incl_sdr_build_at_Q32_x": 0.73,
+    "dense_ambient_reuse_breakeven_queries_Q_star": null,
+    "dense_ambient_never_amortizes_vs_ambient_rref": true
+  }
+}

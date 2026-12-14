@@ -7768,6 +7768,48 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_14o/certified_adaptive_engine0_residual_runtime1_resistor_schur0_and_mesh_hpt1.json": {
+   "bytes": 14563,
+   "exists": true,
+   "sha256": "66055ec58acaff169b4f15097620d33cd178a83f90315fb6faf99ec211b305bc",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_14o/compiled_exact_acc1_selective_esc0_logit_margins0_joint_alloc0_and_crt0.json": {
+   "bytes": 23740,
+   "exists": true,
+   "sha256": "7d3641a4ad9890d9c1add3bbcbf8e6c6634de7f98256a5478c2f523b1c70c7b9",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_14o/compositional_gauge0_packed_exec2_kimi_qwen_late_and_mod5_screen1.json": {
+   "bytes": 16788,
+   "exists": true,
+   "sha256": "f9116c71fe234deb65dcbcbbf2d05f7ff28180258c4814278f71b7dfdd54c03f",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_14o/conditional_info_repair0_bit_synergy0_hier_budget0_blackbox1_and_analytic0.json": {
+   "bytes": 12674,
+   "exists": true,
+   "sha256": "1a38d9e20894e6cb25ff2bf0c610d66550db23ce4c23ac52ada959a3fb76bba6",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_14o/phase_o_reconciliation0_general_bpl1_mod3_hardened1_and_lean158.json": {
+   "bytes": 21759,
+   "exists": true,
+   "sha256": "4848209f93d9eb64db9ca7af6acb91231724d19daf88bc53fda581e30110e7b7",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_14o/transformer_emergence0_opt_mobius0_error_gram_blind0_and_res_complex0.json": {
+   "bytes": 54315,
+   "exists": true,
+   "sha256": "4d9a55528602e027de0cb3438a86c755f9349f9b0795c21ddd674719fd1cd5a8",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,
