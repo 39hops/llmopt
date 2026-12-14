@@ -7754,6 +7754,20 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_13n_addendum2/homological_perturbation0_schur_bridge0_hodge_morse0_mobius0_and_runtime0.json": {
+   "bytes": 13354,
+   "exists": true,
+   "sha256": "94682be7199b7e809b972af2ce9de2d5455bd446a08888ff8f1a409855f7ab27",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_13n_addendum2/hyperdual0_cauchy_fft0_singularity_atlas0_multialgebra0_and_lean138.json": {
+   "bytes": 23962,
+   "exists": true,
+   "sha256": "dc678600ec21dd03556e53ec0ac5f17775217be077090553c5109128222f89fe",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

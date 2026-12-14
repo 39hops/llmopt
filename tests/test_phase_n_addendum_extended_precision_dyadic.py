@@ -17,6 +17,7 @@ from __future__ import annotations
 import ast
 import math
 from pathlib import Path
+import subprocess
 import sys
 
 import mpmath
@@ -66,7 +67,22 @@ def test_core_deps_and_scipy_free_hygiene() -> None:
             elif isinstance(node, ast.Import):
                 for alias in node.names:
                     assert alias.name.split(".")[0] != "safetensors"
-    assert "scipy" not in sys.modules
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            (
+                "import sys, "
+                "llmopt.weightspace.extended_precision_oracle_exact_dyadic_and_lean_na, "
+                "llmopt.weightspace.info_loss_decomp_and_arbprec_complex_step; "
+                "assert 'scipy' not in sys.modules"
+            ),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
 
 
 def test_exact_dyadic_superaccumulator_parity_and_2pow60_cancellation() -> None:

@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 212, reproduce-pinned 10, results-cited 676, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1097; library rows that are also doc-cited: 206)
+Census: library 212, reproduce-pinned 10, results-cited 679, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1100; library rows that are also doc-cited: 206)
 
 ## scratch/
 
@@ -974,6 +974,7 @@ Census: library 212, reproduce-pinned 10, results-cited 676, spec-cited 74, tool
 | gen | gen_phase_k_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_l_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_m_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| gen | gen_phase_n_addendum2_figures.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_n_addendum_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_phase_n_plots.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_policy_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
@@ -1051,6 +1052,8 @@ Census: library 212, reproduce-pinned 10, results-cited 676, spec-cited 74, tool
 | study | study_grokking_capacity_landscape_and_lang_bridge.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_hilbert_predictive_projection_and_rate_distortion.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_historical_reverify_tokenization_and_axiom_v3.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_homological_perturbation_schur_hodge_mobius_and_runtime.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_hyperdual_cauchy_fft_singularity_multialgebra_and_lean138.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_info_loss_decomp_and_arbprec_complex_step.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_infotheory_ratios_and_qr.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
 | study | study_jepa_jacobian_alignment_lifts_and_monodromy.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
