@@ -9,7 +9,7 @@ Regenerate: `.venv/bin/python scripts/gen_index.py`
 
 
 ### scripts/adaptive_math_engine_cli.py
-Standalone Usable CLI for Flagship A (`CERTIFIED-ADAPTIVE-MATHEMATICAL-COMPUTATION-ENGINE-0`, `§4`):
+Standalone Usable CLI for Flagship A (`CERTIFIED-ADAPTIVE-MATHEMATICAL-COMPUTATION-ENGINE`, `CAME_v1` & `CAME_v2`):
 
 - `build_parser() -> argparse.ArgumentParser`
 - `main(argv: list[str] | None=None) -> int`
@@ -1193,6 +1193,19 @@ Generate the 6 multi-panel publication figures for Phase O directly from the 6 c
 - `gen_fig_o06(r6: dict[str, Any], out_dir: Path) -> Path`
 - `main() -> None`
 
+### scripts/gen_phase_p_figures.py
+Generate the 6 multi-panel publication figures for Phase P directly from the 6 committed JSON receipts under `logs/research_2026_12_15p/`.
+
+- `_load(name: str) -> dict[str, Any]`
+- `_setup_style() -> None`
+- `gen_fig_p01(r1: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_p02(r2: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_p03(r3: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_p04(r4: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_p05(r5: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_p06(r6: dict[str, Any], out_dir: Path) -> Path`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1650,6 +1663,11 @@ Phase L `PRE-REG CAD-MOD3-2-ROBUST-EMBED-0-EXACT-QUOTIENT-0-LARGE-IRKA-0-AND-BOU
 - `_git_branch() -> str`
 - `main() -> None`
 
+### scripts/study_causal_law_emergence_grokking4k_precision_and_lie_mobius.py
+Phase P Suite 4 Driver — Flagship B 7-Level Causal Mathematical Law Emergence, Deconfounded Matched-Triple Sample-vs-Feature Alignment, 4,000-Step Grokking & Redundancy-Absorption Trajectories, Precision-Aware Learning Feedback Loop, and Lie-Bracket Normalized Optimizer Mobius (`§§1, 3.5, 3.6, 6–9, 18, 19`).
+
+- `main() -> None`
+
 ### scripts/study_certified_adaptive_engine_resistor_schur_and_mesh_hpt.py
 Phase O — Suite 3 Driver: `PRE-REG PHASE-O-SUITE-3-CERTIFIED-ADAPTIVE-ENGINE-RESIDUAL-RUNTIME-RESISTOR-AND-MESH-HPT`
 
@@ -1902,6 +1920,14 @@ Primary Research Direction: `FUNCTIONAL-CIRCUIT-COMPLEXITY` (`FCC-1..3`, §3), S
 - `_run_resource_bounded_marc_marb_mdl() -> dict[str, Any]` — §13 Resource-bounded description accounting (`bytes`, `decode_ms`, `eval_us`, `verify_ms`)
 - `main() -> None`
 
+### scripts/study_fused_kernels_simd_exact_packed_wrpr3_and_coupling.py
+Phase P — Suite 3 Driver: `PRE-REG PHASE-P-SUITE-3-FUSED-KERNELS-HIERARCHICAL-SIMD-EXACT-PACKED-WRPR3-AND-COUPLING`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_grokking_capacity_landscape_and_lang_bridge.py
 Phase I `§§5, 13, 14 GROKKING-CAPACITY-0-ENERGY-LANDSCAPE-0-AND-LANG-BRIDGE-1`: Driver script executing:   1. `GROKKING-DISCOVERY-RETENTION-0` (§5)   2. `REPRESENTATION-ENERGY-LANDSCAPE-0` (§13)   3. `LANGUAGE-REPRESENTATION-BRIDGE-1` (§14)
 
@@ -1948,6 +1974,14 @@ Phase N Precision Addendum II — Suite A Driver: `PRE-REG HYPERDUAL-0-CAUCHY-FF
 - `run_all_138_lean_theorems() -> dict[str, Any]`
 - `main() -> int`
 
+### scripts/study_info_accessibility_frontier_and_disjoint_cmi_repair.py
+Phase P — Suite 2 Driver: `PRE-REG PHASE-P-SUITE-2-COMPUTATIONAL-INFO-ACCESSIBILITY-AND-DISJOINT-CMI-REPAIR`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_info_loss_decomp_and_arbprec_complex_step.py
 Phase N Addendum `PRE-REG NUMERICAL-INFO-LOSS-DECOMP-0-AND-ARBPREC-COMPLEX-STEP-ATLAS-2`: Executes:   1. `NUMERICAL-INFORMATION-LOSS-DECOMPOSITION-0` (Foundation AO):      - Exact Hilbert-metric decomposition `||E_tot||_G^2 == ||E_repr||_G^2 + ||E_exec||_G^2        + 2 <E_repr, E_exec>_G` separating checkpoint representation loss from arithmetic        execution loss on retained `Qwen3.8-27B` Vendor `L23`.      - Exact 5-stage telescoping execution breakdown `E_exec = E_act + E_prod + E_acc + E_nonlin        + E_crosslayer` (verifying `E_prod === 0` for `BF16 * BF16 -> FP32`) plus `Qwen3.8 L22`        `GatedDeltaNet` recurrent horizon state accumulation across `T in {4, 16, 64, 256}`.      - Independent 2D `(Weight Format x Execution/Accumulator Precision)` frontier intersected        with `Sensitivity-KL` water-filling and cold `WRPR` task-weighted low-rank repair.   2. `ARBITRARY-PRECISION-COMPLEX-STEP-ATLAS-2` (Foundation AP):      - Perturbation-size (`h = 1e-1..1e-400`) x precision (`FP64 Central-FD`, `FP64 Autograd JVP`,        `complex64`, `complex128`, `mpc-113b/Binary128`, `mpc-256b`, `mpc-512b`, `mpc-1024b`)        sweep on retained `Qwen3.8-27B L23` holomorphic `RMSNorm + SwiGLU` block.      - Higher-order derivatives (`k = 1, 2, 3, 4, 6, 8, 10`) via `m`-point Cauchy root-of-unity        contour filters verified against symbolic `SymPy` + `axiom_sym` analytical derivatives,        plus Darboux singularity-radius extraction (`R_* = 1.0`).      - Near-singularity probing (`S06` complex-time double-pendulum `C^{0, 1/3}` Puiseux branch        exponent as `t -> t_*` and near-zero `RMSNorm` branch disk) + 4 locally non-analytic        Cauchy-Riemann negative controls tested up to `1,024`-bit precision.
 
@@ -1975,6 +2009,11 @@ Phase J `PRE-REG JEPA-PLATONIC-JACOBIAN-0-PROJECTIVE-LIFT-0-AND-MONODROMY-GALOIS
 
 - `_file_sha256(path: Path) -> str`
 - `_git_head() -> str`
+- `main() -> None`
+
+### scripts/study_kimi_compositional_visibility_and_conditional_redundancy.py
+Phase P Suite 5 Driver — Bounded (`< 110 MiB` of `2.0 GiB` Cap, `0` Full Shards) `Kimi-K3` & `Kimi-K3.1-Pro` `L43` `LatentMoE` Pathway Completion, Compositional Visibility Ladder (`Levels 0 -> 5`), Charged Conditional Redundancy `C(A, B) = C(A) + C(B | A) + C_meta`, and Native `MXFP4`/`BF16` Lattice Controls (`§10.1–10.4`).
+
 - `main() -> None`
 
 ### scripts/study_kl_chain_rule_policy_compression_and_joint_rank_alloc.py
@@ -2239,6 +2278,15 @@ Phase O — Suite 1 Driver: `PRE-REG PHASE-O-SUITE-1-RECONCILIATION-GENERAL-BPL-
 - `run_all_158_lean_suites() -> dict[str, Any]` — Compile and verify `LEAN-PHASE-O-FOUNDATIONS-0` (`20` new theorems) plus live
 - `main() -> None`
 
+### scripts/study_phase_p_reconciliation_typed_bpl_came2_and_248k_sound.py
+Phase P — Suite 1 Driver: `PRE-REG PHASE-P-SUITE-1-RECONCILIATION-TYPED-BPL-LEAN-174-CAME2-AND-248K-SOUND`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `run_all_174_lean_suites() -> dict[str, Any]` — Compile and verify `LEAN-PHASE-P-FOUNDATIONS-0` (`16` new theorems) plus live
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 
@@ -2395,6 +2443,11 @@ Phase I `§§9, 10, 11, 12 SHARED-SPECTRAL-0-COMPLEX-TIME-0-IMAGINARY-PROJ-0-AND
 
 - `_file_sha256(path: Path) -> str`
 - `_git_head() -> str`
+- `main() -> None`
+
+### scripts/study_sparse_kron_amortization_and_streamed_mod5_census.py
+Phase P Suite 6 Driver — Passive Resistor Sparse-vs-Kron Observable Amortization Benchmark and Multi-Chunk Compiled C++23 Streamed Mod-5 `G_400` Stage-1/2/3 Survivor Census (`§§22, 24`).
+
 - `main() -> None`
 
 ### scripts/study_structural_grokking_and_mechanisms.py
