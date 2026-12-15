@@ -7810,6 +7810,48 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_15p/causal_law_emergence0_grokking_4k_1_precision_law0_and_lie_mobius0.json": {
+   "bytes": 78989,
+   "exists": true,
+   "sha256": "1aa3a39e00115f687a0316a7063bbd2fd261bcba76750534467c0aa18bcb5040",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_15p/fused_kernels0_hier_simd_exact2_packed_wrpr3_and_phys_coupling0.json": {
+   "bytes": 16742,
+   "exists": true,
+   "sha256": "cc535cfb13f64c5bf53f8f908a10a5b1f61b99088a6fd61ce9c3745dc2516bb6",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_15p/info_accessibility_frontier0_irreducible_vs_decoder0_and_qwen_disjoint1.json": {
+   "bytes": 57634,
+   "exists": true,
+   "sha256": "b526f6788bb6a03d701810c448a75adac88425a22d59b591a385ec721c0496cc",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_15p/kimi_compositional_visibility0_conditional_redundancy0_and_native_lattice0.json": {
+   "bytes": 9699,
+   "exists": true,
+   "sha256": "15349b075b33ccdd95210a103afeb142b7e2f81847cd11d197470cc4ca2a7c04",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_15p/phase_p_reconciliation0_typed_bpl2_came2_dot2_and_248k_sound1.json": {
+   "bytes": 25614,
+   "exists": true,
+   "sha256": "1a94859fc1961779161d545d5811ee7cfcf80a00f02a73b81ad94c91ad951ced",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_15p/sparse_kron_amortization1_and_streamed_mod5_survivor_census2.json": {
+   "bytes": 22145,
+   "exists": true,
+   "sha256": "dcd9f2c4f85d69c52b51ce923c26d59e885cb8f1cdafbb2fb39f6df8192aaab2",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

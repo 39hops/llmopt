@@ -1,0 +1,248 @@
+{
+  "study_id": "PHASE-P-SUITE-5-KIMI-COMPOSITIONAL-VISIBILITY-AND-CONDITIONAL-REDUNDANCY",
+  "date": "2026-12-15",
+  "baseline_llmopt_sha": "183dca441e6a030dd6491d89eeca35a9de0aea80",
+  "baseline_axiom_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+  "source_module": "llmopt/weightspace/kimi_compositional_visibility_and_conditional_redundancy.py",
+  "source_module_sha256": "bd00dd9c2fa7aa3fb33ec265beecdc7dc31178771d3273043c82e6b65e74516e",
+  "driver_script": "scripts/study_kimi_compositional_visibility_and_conditional_redundancy.py",
+  "scipy_imported": false,
+  "wall_time_seconds": 230.2328,
+  "phase_p_selective_acquisition": {
+    "phase_p_newly_acquired_slice_bytes": 102860800,
+    "phase_p_newly_acquired_mib": 98.0957,
+    "fraction_of_2gib_cap_pct": 4.7898,
+    "complete_shards_downloaded": 0,
+    "remote_code_executed": false,
+    "prior_phase_n_and_o_caches_read_only": true,
+    "provenance_manifest_relpath": "checkpoints/phase_p_2026_12_15/provenance_manifest.json",
+    "provenance_manifest_sha256": "007a0be593962b36325602285765ef6d1342ba0cf17aaab8808f4c42dd9dc889"
+  },
+  "compositional_visibility_ladder_levels_0_to_5": {
+    "level_0_isolated_matrices": [
+      {
+        "operator": "K3_L43_routed_expert_down_proj_top1024x7168",
+        "shape": [
+          1024,
+          7168
+        ],
+        "stable_rank_pct_of_min_dim": 51.3271,
+        "top64_energy_pct": 10.6428,
+        "spectral_condition_s0_over_s256": 1.2408
+      },
+      {
+        "operator": "K3_L43_routed_expert_up_proj_7168x1024",
+        "shape": [
+          7168,
+          1024
+        ],
+        "stable_rank_pct_of_min_dim": 51.1377,
+        "top64_energy_pct": 11.0994,
+        "spectral_condition_s0_over_s256": 1.2386
+      },
+      {
+        "operator": "K3_L43_MXFP4_Expert0_w1_3072x3584",
+        "shape": [
+          3072,
+          3584
+        ],
+        "stable_rank_pct_of_min_dim": 25.4487,
+        "top64_energy_pct": 7.4956,
+        "spectral_condition_s0_over_s256": 1.2188
+      },
+      {
+        "operator": "K3_L43_MXFP4_Expert0_w3_3072x3584",
+        "shape": [
+          3072,
+          3584
+        ],
+        "stable_rank_pct_of_min_dim": 25.4488,
+        "top64_energy_pct": 7.5182,
+        "spectral_condition_s0_over_s256": 1.2186
+      },
+      {
+        "operator": "K3_L43_MXFP4_Expert0_w2_3584x3072",
+        "shape": [
+          3584,
+          3072
+        ],
+        "stable_rank_pct_of_min_dim": 21.0319,
+        "top64_energy_pct": 7.7132,
+        "spectral_condition_s0_over_s256": 1.3399
+      }
+    ],
+    "level_1_coupled_intra_subblock": {
+      "intra_expert_w1_vs_w3_input_overlap_over_haar_x_mean": 4.289,
+      "inter_expert_w1_vs_w1_input_overlap_over_haar_x_mean": 1.3166,
+      "mla_q_a_vs_kv_a_input_overlap_raw": 0.1134,
+      "mla_q_a_vs_kv_a_input_overlap_over_haar_x": 12.7024,
+      "coupled_w1_w3_exceeds_inter_expert_sharing": true
+    },
+    "level_2_linear_vs_nonlinear_composition_fence": {
+      "linear_mla_kv_b_at_kv_a_collapse_rel_err": 3.969666480009521e-15,
+      "invalid_linear_collapse_across_nonlinear_silu_expert_rel_err": 0.899454,
+      "nonlinear_gated_expert_forbids_linear_matrix_collapse": true
+    },
+    "level_3_complete_7168_latent_moe_pathway": {
+      "router_matched_probe_top16_hit_rate_out_of_896": 1.0,
+      "routed_expert_up_proj_full_7168x3584_stable_rank_pct": 28.9198,
+      "routed_expert_up_proj_top256_energy_pct": 18.4711,
+      "routed_expert_up_proj_s0_over_s3500": 5.063,
+      "latent_z_cal_s0_over_s180": 5.7159,
+      "w2_matched_byte_visibility_test": {
+        "pure_3bit_bytes": 4472914,
+        "level0_unweighted_3bit_r48_bytes": 4792594,
+        "level3_pathway_weighted_3bit_r48_bytes": 4792594,
+        "exact_byte_parity": true,
+        "isolated_w2_rel_fro_level0_unweighted": 0.198109,
+        "isolated_w2_rel_fro_level3_pathway_weighted": 0.206636,
+        "end_to_end_7168_block_rel_err_pure_3bit": 0.193912,
+        "end_to_end_7168_block_rel_err_level0_unweighted": 0.184764,
+        "end_to_end_7168_block_rel_err_level3_pathway_weighted": 0.182339,
+        "level3_visibility_beats_level0_on_block_output_despite_higher_isolated_fro": true
+      },
+      "inter_expert_7168_pathway_output_abs_cosine_mean": 0.0222
+    },
+    "level_4_cross_subblock_and_k3_k31_paired": {
+      "mla_qa_vs_latent_moe_down_input_overlap_over_haar_x": 1.3618,
+      "self_attention_res_proj_vs_mlp_res_proj_cosine": 0.4137,
+      "k3_vs_k31_routed_expert_up_proj_cosine": 0.995424,
+      "k3_vs_k31_end_to_end_7168_expert0_pathway_cosine": 0.948334
+    },
+    "level_5_honest_unavailability_fence": {
+      "total_routed_experts_in_layer_43": 896,
+      "active_experts_per_token": 16,
+      "retained_experts_k3_l43": 6,
+      "unacquired_experts_k3_l43": 890,
+      "unacquired_l43_expert_storage_gib_est": 14.54,
+      "native_2p8T_multilayer_hidden_states_available": false,
+      "fence_statement": "Level 3 and Level 4 establish exact algebraic and operator-pathway properties of the retained 7168 -> 3584 -> 3072 -> 3584 -> 7168 subblocks under router-matched probes; whole-layer 16-of-896 mixture cancellations and multi-layer 2.8T corpus perplexity are NOT extrapolated."
+    }
+  },
+  "conditional_redundancy_charged": {
+    "intra_expert_w1_to_w3_e8m0_scale": {
+      "entropy": {
+        "H_A_bits": 0.613814,
+        "H_B_bits": 0.605989,
+        "H_B_given_A_bits": 0.605171,
+        "I_A_B_bits": 0.000818,
+        "relative_entropy_saving_pct": 0.1349
+      },
+      "coding": {
+        "raw_B_bytes": 344064,
+        "independent_C_B_bytes": 41027,
+        "charged_conditional_C_B_given_A_plus_meta_bytes": 62918,
+        "charged_meta_header_bytes": 24,
+        "independent_pair_bytes": 82503,
+        "conditional_pair_bytes": 104394,
+        "conditional_beats_independent_after_meta": false,
+        "net_B_byte_saving_pct": -53.358
+      }
+    },
+    "intra_expert_w1_to_w3_e2m1_nibble": {
+      "entropy": {
+        "H_A_bits": 3.754035,
+        "H_B_bits": 3.752755,
+        "H_B_given_A_bits": 3.749271,
+        "I_A_B_bits": 0.003485,
+        "relative_entropy_saving_pct": 0.0929
+      },
+      "coding": {
+        "raw_B_bytes": 5505024,
+        "independent_C_B_bytes": 5211260,
+        "charged_conditional_C_B_given_A_plus_meta_bytes": 5497973,
+        "charged_meta_header_bytes": 24,
+        "independent_pair_bytes": 10424307,
+        "conditional_pair_bytes": 10711020,
+        "conditional_beats_independent_after_meta": false,
+        "net_B_byte_saving_pct": -5.502
+      }
+    },
+    "inter_expert_e0_to_e1_e8m0_scale": {
+      "entropy": {
+        "H_A_bits": 0.613814,
+        "H_B_bits": 0.628494,
+        "H_B_given_A_bits": 0.628484,
+        "I_A_B_bits": 9e-06,
+        "relative_entropy_saving_pct": 0.0015
+      },
+      "coding": {
+        "raw_B_bytes": 344064,
+        "independent_C_B_bytes": 42112,
+        "charged_conditional_C_B_given_A_plus_meta_bytes": 64669,
+        "charged_meta_header_bytes": 24,
+        "independent_pair_bytes": 83588,
+        "conditional_pair_bytes": 106145,
+        "conditional_beats_independent_after_meta": false,
+        "net_B_byte_saving_pct": -53.564
+      }
+    },
+    "inter_expert_e0_to_e1_e2m1_nibble_entropy": {
+      "H_A_bits": 3.754035,
+      "H_B_bits": 3.75489,
+      "H_B_given_A_bits": 3.754875,
+      "I_A_B_bits": 1.5e-05,
+      "relative_entropy_saving_pct": 0.0004
+    },
+    "cross_version_k3_to_k31_e8m0_scale": {
+      "entropy": {
+        "H_A_bits": 0.613814,
+        "H_B_bits": 0.678411,
+        "H_B_given_A_bits": 0.303966,
+        "I_A_B_bits": 0.374445,
+        "relative_entropy_saving_pct": 55.1944
+      },
+      "coding": {
+        "raw_B_bytes": 344064,
+        "independent_C_B_bytes": 44764,
+        "charged_conditional_C_B_given_A_plus_meta_bytes": 25473,
+        "charged_meta_header_bytes": 24,
+        "independent_pair_bytes": 86240,
+        "conditional_pair_bytes": 66949,
+        "conditional_beats_independent_after_meta": true,
+        "net_B_byte_saving_pct": 43.095
+      }
+    },
+    "cross_version_k3_to_k31_e2m1_nibble": {
+      "entropy": {
+        "H_A_bits": 3.754035,
+        "H_B_bits": 3.758207,
+        "H_B_given_A_bits": 1.286118,
+        "I_A_B_bits": 2.47209,
+        "relative_entropy_saving_pct": 65.7784
+      },
+      "coding": {
+        "raw_B_bytes": 5505024,
+        "independent_C_B_bytes": 5217607,
+        "charged_conditional_C_B_given_A_plus_meta_bytes": 2486872,
+        "charged_meta_header_bytes": 24,
+        "independent_pair_bytes": 10430654,
+        "conditional_pair_bytes": 7699919,
+        "conditional_beats_independent_after_meta": true,
+        "net_B_byte_saving_pct": 52.337
+      }
+    },
+    "cross_version_k3_to_k31_up_proj_bf16_top1024": {
+      "raw_B_bytes": 7340032,
+      "independent_C_B_bytes": 5841507,
+      "charged_conditional_C_B_given_A_plus_meta_bytes": 4886692,
+      "charged_meta_header_bytes": 24,
+      "independent_pair_bytes": 11683418,
+      "conditional_pair_bytes": 10728603,
+      "conditional_beats_independent_after_meta": true,
+      "net_B_byte_saving_pct": 16.345
+    },
+    "honest_finding_inter_expert_nibble_incompressibility": true,
+    "cross_version_k3_to_k31_scale_is_highly_redundant": true
+  },
+  "native_mxfp4_lattice_controls": {
+    "native_qat_mxfp4_3mat_expert_bytes": 17547264,
+    "native_qat_mxfp4_bits_per_weight": 4.25,
+    "native_qat_mxfp4_self_rel_err": 0.0,
+    "posthoc_uniform_int4_blk64_matched_bytes": 17547264,
+    "posthoc_uniform_int4_blk64_level3_rel_err": 0.224097,
+    "posthoc_uniform_int5_blk64_bytes": 21676032,
+    "posthoc_uniform_int5_blk64_level3_rel_err": 0.096621,
+    "lattice_mismatch_destroys_native_qat_mxfp4_efficiency": true
+  }
+}

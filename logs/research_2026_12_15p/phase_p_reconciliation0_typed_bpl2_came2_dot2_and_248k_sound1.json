@@ -1,0 +1,457 @@
+{
+  "experiment_id": "PHASE-P-RECONCILIATION-0-TYPED-BPL-2-CAME-2-DOT2-1-AND-QWEN-248K-SOUND-1",
+  "phase": "P",
+  "date": "2026-12-15",
+  "baseline_main_sha": "183dca441e6a030dd6491d89eeca35a9de0aea80",
+  "git_head_at_run": "183dca441e6a030dd6491d89eeca35a9de0aea80",
+  "git_branch": "feat/phase-p-info-accessibility-fused-kernels-causal-emergence",
+  "source_script": "scripts/study_phase_p_reconciliation_typed_bpl_came2_and_248k_sound.py",
+  "source_module": "llmopt/weightspace/phase_p_reconciliation_typed_bpl_came2_and_248k_sound.py",
+  "source_module_sha256": "c238b9b23dc4e9db1f3fb57c33f926c70f75b0dc4c5d9b33b0e0e8290eaddb33",
+  "scipy_imported": false,
+  "wall_time_s": 90.7285,
+  "prior_97_receipts_and_ledger_audit": {
+    "foundations_BA_to_BF_present_in_ledger": true,
+    "prior_december_receipts_found": 97,
+    "expected_prior_december_count": 97,
+    "all_97_json_parseable": true,
+    "legacy_frozen_non_rfc8259_preserved_untouched": [
+      "logs/research_2026_12_10/hilbert_predictive_projection0_and_rate_distortion0.json"
+    ],
+    "sha256_mismatches": [],
+    "all_97_bit_identical": true
+  },
+  "foundations_ba_to_bf_mp100_crosscheck": {
+    "mpmath_dps": 100,
+    "foundation_ba_approx_inv_bound_holds": true,
+    "foundation_ba_eta": 0.027,
+    "foundation_bb_accessibility_decomp_residual": 0.0,
+    "foundation_bc_physical_coupling_quad_residual": 1.674297936448645e-103,
+    "foundation_bd_rmsnorm_orth_jvp_residual": 3.5718355977571093e-102,
+    "foundation_bd_silu_tailsafe_residual": 1.0001139673719906e-100,
+    "foundation_be_quadratic_lie_bracket_residual": 9.683023065794664e-102,
+    "all_checks_below_1e_98": true
+  },
+  "lean_174_verification": {
+    "cumulative_theorems_checked": 174,
+    "historical_theorems_reverified": 158,
+    "new_phase_p_theorems_checked": 16,
+    "all_suites_verified": true,
+    "all_zero_sorry": true,
+    "all_zero_native_decide": true,
+    "all_only_standard_axioms": true,
+    "formal_vs_runtime_qualification_fence": "Lean 4 theorems prove exact algebraic, real-analytic, and module-theoretic identities over arbitrary Rings/Modules/Reals; compiled C++23/NEON/Metal floating-point implementations are independently qualified at runtime via outward rounding, exact dyadic/Fraction oracles, and adversarial boundary traps.",
+    "phase_p_new_suite": {
+      "lean_suite_id": "LEAN-PHASE-P-FOUNDATIONS-0",
+      "toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "num_certificate_specs": 16,
+      "num_theorems_checked": 16,
+      "print_axioms_verified_count": 16,
+      "lean_verified": true,
+      "compile_wall_s": 6.8086,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "zero_compiler_warnings": true,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonstandard_axioms": [],
+      "only_standard_lean_axioms": true,
+      "stderr_excerpt": "",
+      "stdout_excerpt_on_fail": "",
+      "certificates": [
+        {
+          "cert_id": "PP_CERT_1",
+          "category": "typed_distinct_module_graded_bpl_all_8_sdr_laws",
+          "theorem_name": "pp_cert_1_typed_distinct_module_graded_bpl_all_8_sdr_laws",
+          "source_expression": "Distinct R-modules {C0,C1,C2,C3,H0,H1,H2} with R-linear maps -> dH1'\u2218dH2'=0 /\\ p1'\u2218i1'=id /\\ (dC2+del2)\u2218i2'=i1'\u2218dH2' /\\ p1'\u2218(dC2+del2)=dH2'\u2218p2' /\\ id-i1'\u2218p1'=(dC2+del2)\u2218h1'+h0'\u2218(dC1+del1) /\\ h1'\u2218h0'=0 /\\ h1'\u2218i1'=0 /\\ p1'\u2218h0'=0",
+          "claim_summary": "Machine-checks all EIGHT graded perturbed Strong Deformation Retraction (SDR) laws of the Basic Perturbation Lemma using explicitly typed R-linear maps (`\u2192\u2097[R]`) across SEVEN DISTINCT left R-modules `{C0, C1, C2, C3, H0, H1, H2}` (consecutive degrees of distinct ambient and reduced chain complexes over any noncommutative associative unital `[Ring R]` without nilpotency bounds, deriving `phi_k = id - del_{k+1} \u2218 psi_{k+1} \u2218 h_k`).",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_2",
+          "category": "typed_module_end_arbitrary_nat_nilpotent_inverse",
+          "theorem_name": "pp_cert_2_typed_module_end_arbitrary_nat_nilpotent_inverse",
+          "source_expression": "(id + f) \u2218 endGeomAltSum f N = id - (-f)^N /\\ ((h \u2218 del)^N = 0 -> psi = endGeomAltSum (h \u2218 del) N is exact 2-sided inverse)",
+          "claim_summary": "Proves by structural induction on `N : Nat` for typed R-linear maps (`M \u2192\u2097[R] M`) over any noncommutative `[Ring R]` that `endGeomAltSum f N` satisfies two-sided telescoping `(id + f) \u2218 S_N = id - (-f)^N` and `S_N \u2218 (id + f) = id - (-f)^N`, supplying the exact two-sided `psi_k` across distinct modules `C_{k-1}, C_k` whenever `(h_{k-1} \u2218 del_k)^N = 0`.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_3",
+          "category": "varah_strict_diagonal_dominance_coercivity_bound",
+          "theorem_name": "pp_cert_3_varah_strict_diagonal_dominance_coercivity_bound",
+          "source_expression": "|A_{i0,i0}| - sum_{j!=i0} |A_{i0,j}| >= m > 0 /\\ (forall j, |e_j| <= |e_{i0}|) -> |e_{i0}| <= |(A e)_{i0}| / m",
+          "claim_summary": "Proves Varah's strict row-diagonal-dominance inverse error bound without SVD or eigenvalue heuristics: at any infinity-norm argmax coordinate `i0` (`|e_j| <= |e_{i0}|`), strict row dominance `|A_{i0,i0}| - sum_{j != i0} |A_{i0,j}| >= m > 0` implies `|e_{i0}| <= |(A e)_{i0}| / m`.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_4",
+          "category": "approximate_inverse_defect_and_observable_adjoint_bound",
+          "theorem_name": "pp_cert_4_approximate_inverse_defect_and_observable_adjoint_bound",
+          "source_expression": "(||e|| - eta*||e|| <= ||R r||, eta<1 -> ||e|| <= ||R r||/(1-eta)) /\\ (C x* - C x_hat = W (A x* - A x_hat) + (C - W A)(x* - x_hat))",
+          "claim_summary": "Proves `CAME_v2`'s two sound prospective linear-observable certificate theorems: `(1)` Neumann approximate-inverse defect bound (`0 <= eta < 1` with `||e|| - ||E e|| <= ||R r||` and `||E e|| <= eta ||e||` implies `||e|| <= ||R r|| / (1 - eta)`), and `(2)` exact typed `LinearMap` observable-adjoint identity `C x* - C x_hat = W r + (C - W \u2218 A)(x* - x_hat)` across three distinct modules `X, B, Y`.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_5",
+          "category": "dekker_veltkamp_twoprod_and_product_residual_identity",
+          "theorem_name": "pp_cert_5_dekker_veltkamp_twoprod_and_product_residual_identity",
+          "source_expression": "(ah+al)*(bh+bl) - p = ((ah*bh - p) + ah*bl + al*bh) + al*bl /\\ ((1+d)*(1-d) - 1 = -d^2)",
+          "claim_summary": "Proves the exact algebraic Dekker\u2013Veltkamp `TwoProd` splitting residual formula over any `[CommRing R]` and the exact `(1 + d)(1 - d) - 1 = -d^2` cancellation identity demonstrating why `TwoSum`-only accumulation (`e_prod = 0` when `fl(a*b) = 1`) loses `100%` of `-d^2` (`\u00a73.2`).",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_6",
+          "category": "outward_dot_error_bound_with_underflow_and_bound_rounding",
+          "theorem_name": "pp_cert_6_outward_dot_error_bound_with_underflow_and_bound_rounding",
+          "source_expression": "|yhat - y| <= gam * S_true + sig_sub /\\ S_hat >= (1 - gam_S)*S_true - sig_S -> |yhat - y| <= gam*(S_hat + sig_S)/(1 - gam_S) + sig_sub",
+          "claim_summary": "Proves `GLOBAL-QWEN-LOGIT-CERTIFICATE-SOUND-REPAIR-1`'s complete outward IEEE dot-product error enclosure (`\u00a73.3`): accounts simultaneously for product/addition relative error `gam`, gradual subnormal underflow `sig_sub`, and finite-precision rounding `(1 - gam_S)` and underflow `sig_S` in the computed absolute-product sum `S_hat`.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_7",
+          "category": "global_argmax_exclusion_with_upstream_hidden_perturbation",
+          "theorem_name": "pp_cert_7_global_argmax_exclusion_with_upstream_hidden_perturbation",
+          "source_expression": "yhat_v + eps_v + L_v*eta < yhat_u - eps_u - L_u*eta -> y_v(h + dh) < y_u(h + dh)",
+          "claim_summary": "Proves sound global vocabulary argmax exclusion under combined Stage-1 dot-product error bounds `eps_v` and upstream hidden-state perturbation `||delta h_t||_2 <= eta` (`|y_v(h + dh) - y_v(h)| <= L_v * eta`).",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_8",
+          "category": "computational_information_accessibility_4term_decomposition",
+          "theorem_name": "pp_cert_8_computational_information_accessibility_4term_decomposition",
+          "source_expression": "(D_hat - H_YX) = (H_YZ - H_YX) + (D_star - H_YZ) + (D_hat - D_star) /\\ (Delta_D = Delta_I + Delta_Mismatch can exceed H_X while Delta_I <= H_X)",
+          "claim_summary": "Proves Foundation BB (`\u00a74 & \u00a73.4`, Flagship A): `(1)` exact 4-term Computational Information Accessibility decomposition separating Irreducible Information Loss `I(Y;X|Z) = H(Y|Z) - H(Y|X)`, Decoder Family Inaccessibility `D*_F(Z) - H(Y|Z)`, and Finite-Data Estimation Gap `D_hat_F(Z) - D*_F(Z)`, and `(2)` why decoder distortion reduction `Delta D_F = Delta I + Delta Mismatch` can strictly exceed finite-source entropy `H(X)` even though true recovered mutual information obeys `Delta I <= H(X)`.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_9",
+          "category": "retention_vs_decoder_intervention_dominance_regimes",
+          "theorem_name": "pp_cert_9_retention_vs_decoder_intervention_dominance_regimes",
+          "source_expression": "(I(Y;X|Z)=0 & mismatch_F1 < mismatch_F0_ZS -> Decoder upgrade wins) /\\ (I(Y;X|Z) > risk_ZS -> NO frozen-Z decoder can tie Retention)",
+          "claim_summary": "Proves both sides of `IRREDUCIBLE-INFORMATION-LOSS-VS-DECODER-MISMATCH-0` (`\u00a75`): `(1)` when `Z` retains all task information (`H(Y|Z) = H(Y|X)`), upgrading decoder `F0 -> F1` strictly beats adding side information `S` under weak `F0` whenever `mismatch(F1, Z) < mismatch(F0, Z, S)`; `(2)` when `I(Y;X|Z) = H(Y|Z) - H(Y|X) > excess_risk(F0, Z, S)`, EVERY conceivable decoder `F` on frozen `Z` (obeying Gibbs `D_F(Z) >= H(Y|Z)`) has strictly worse excess risk than adding `S`.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_10",
+          "category": "physical_representation_arithmetic_coupling_decomposition",
+          "theorem_name": "pp_cert_10_physical_representation_arithmetic_coupling_decomposition",
+          "source_expression": "Delta_WA = y11 - y10 - y01 + y00 = E_exec(W + dW) - E_exec(W) /\\ (e_W + e_A + Delta_WA)^2 - e_W^2 - e_A^2 = 2*e_W*e_A + 2*(e_W+e_A)*Delta_WA + Delta_WA^2",
+          "claim_summary": "Proves Foundation BC (`\u00a711`): `(1)` for any exact linear operator `L` and finite-precision execution `L_tilde(U) = L(U) + E_exec(U)`, the physical output interaction `Delta_WA = y_11 - y_10 - y_01 + y_00` equals `E_exec(W + dW) - E_exec(W)` (vanishing iff execution error is invariant to `dW`), and `(2)` decomposes squared error into independent terms, quadratic cross-term `2 e_W e_A`, and physical-coupling terms.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_11",
+          "category": "rmsnorm_cancellation_free_jvp_vjp_and_adjoint_pairing",
+          "theorem_name": "pp_cert_11_rmsnorm_cancellation_free_jvp_vjp_and_adjoint_pairing",
+          "source_expression": "g_k*(u_k/s - x_k*S_xu/(d*s^3)) = g_k*((eps/s^3)*(alpha*x_k) + (u_k - alpha*x_k)/s) /\\ <JVP(u), w> = <u, VJP(w)>",
+          "claim_summary": "Proves Foundation BD (`\u00a712 & \u00a715`, Flagship C): `(1)` exact algebraic equivalence of standard `RMSNorm` JVP and cancellation-free radial/tangential orthogonal-split JVP (eliminating `1/s - ||x||^2/(d*s^3)` cancellation near radial perturbations), and `(2)` exact `Fin n` discrete adjoint pairing `<JVP(u), w> = <u, VJP(w)>` with gain `g`.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_12",
+          "category": "silu_and_swiglu_tailsafe_jvp_vjp_and_hessian_identities",
+          "theorem_name": "pp_cert_12_silu_and_swiglu_tailsafe_jvp_vjp_and_hessian_identities",
+          "source_expression": "sig*(1-sig) = t/(1+t)^2 /\\ sig + z*sig*(1-sig) = (1+t+z*t)/(1+t)^2 /\\ 2*sig*(1-sig)+z*sig*(1-sig)*(1-2*sig) = t*(2*(1+t)+z*(t-1))/(1+t)^3",
+          "claim_summary": "Proves tail-safe `SiLU` and `SwiGLU` 1st- and 2nd-derivative and JVP/VJP adjoint identities (`\u00a712 & \u00a716`, Flagship C), eliminating `1 - sigma(z)` catastrophic cancellation in extreme positive/negative tails.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_13",
+          "category": "hyperdual_second_derivative_and_bilinear_curvature",
+          "theorem_name": "pp_cert_13_hyperdual_second_derivative_and_bilinear_curvature",
+          "source_expression": "(f0 + f1*e1 + f2*e2 + f12*e1*e2)*(g0 + g1*e1 + g2*e2 + g12*e1*e2) -> eps1*eps2 coeff = f12*g0 + f1*g2 + f2*g1 + f0*g12",
+          "claim_summary": "Proves exact Hyper-Dual (`eps1^2 = eps2^2 = 0`) mixed directional Hessian propagation and chain-rule composition `f''(u)*du1*du2 + f'(u)*du12` over any `[CommRing R]` (`\u00a717`, qualifying fused higher-order SwiGLU/RMSNorm kernels).",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_14",
+          "category": "causal_shared_intermediate_counterfactual_intervention",
+          "theorem_name": "pp_cert_14_causal_shared_intermediate_counterfactual_intervention",
+          "source_expression": "(R1(z+d,c)-R1(z,c) = d /\\ R2(z+d,c)-R2(z,c) = d) /\\ (R1(z,c+d)-R1(z,c) = d /\\ R2(z,c+d)-R2(z,c) = -d) /\\ ((a+b)^2 - a^2 - b^2 + 0 = 2*a*b)",
+          "claim_summary": "Proves Flagship B's (`\u00a76`) causal counterfactual signature for `T1 = (a+b)^2 + c` and `T2 = (a+b)^2 - c` over any `[CommRing R]` (including `ZMod 19`): `(1)` intervening `z -> z + delta` on the shared intermediate `z = (a+b)^2` produces identical `(+delta, +delta)` shifts in `(T1, T2)` across all `(a, b, c)`, `(2)` intervening on `c -> c + delta` produces opposite `(+delta, -delta)` shifts, and `(3)` the second-difference operator `f(a,b) - f(a,0) - f(0,b) + f(0,0)` vanishes identically for any additive `ua(a) + ub(b)` representation while equaling `2*a*b` for `(a + b)^2`.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_15",
+          "category": "quadratic_gradient_step_lie_bracket_and_binomial_mobius",
+          "theorem_name": "pp_cert_15_quadratic_gradient_step_lie_bracket_and_binomial_mobius",
+          "source_expression": "U_g(U_f(x)) - U_f(U_g(x)) = eta^2 * (H_g grad_f(x) - H_f grad_g(x)) /\\ (additive step trajectory -> all k>=2 Mobius interactions = 0)",
+          "claim_summary": "Proves Foundation BE (`\u00a719`): `(1)` exact two-step gradient commutator over any `[CommRing R]` for 2D quadratic losses with noncommuting Hessians `Hf, Hg`: `U_g(U_f(x)) - U_f(U_g(x)) = eta^2 * (Hg * grad_f(x) - Hf * grad_g(x))`, and `(2)` exact vanishing of 2nd- and 3rd-order Boolean M\u00f6bius interactions for any order-independent additive update trajectory.",
+          "status": "PROVED"
+        },
+        {
+          "cert_id": "PP_CERT_16",
+          "category": "class_convex_hull_separation_obstruction_for_1l_relu",
+          "theorem_name": "pp_cert_16_class_convex_hull_separation_obstruction_for_1l_relu",
+          "source_expression": "(0<=lam<=1 -> max(0, lam*u + (1-lam)*v) <= lam*max(0,u) + (1-lam)*max(0,v)) /\\ (mu>=0, sum mu > 0, sum mu_i A_i = 0 -> ~(forall i, <A_i, x> >= 1))",
+          "claim_summary": "Proves Foundation BF (`\u00a724`, Mod-5 Stage-2 convex-hull & multi-class Farkas obstruction): `(1)` exact convexity of `ReLU(u) = max(0, u)` on `\u211d`, and `(2)` general Stage-2 multi-class Farkas infeasibility over `\u211d^d`: if nonnegative weights `mu_i >= 0` with `sum_i mu_i > 0` annihilate all constraint rows `sum_i mu_i A_{i,j} = 0`, no vector `x : Fin d \u2192 \u211d` can satisfy `sum_j A_{i,j} x_j >= 1` for all `i`.",
+          "status": "PROVED"
+        }
+      ]
+    },
+    "reverified_historical_suite_counts": {
+      "LEAN-PHASE-O-FOUNDATIONS-0": 20,
+      "LEAN-PHASE-N-ADDENDUM2-FOUNDATIONS-0": 14,
+      "LEAN-PHASE-N-ADDENDUM-FOUNDATIONS-0": 12,
+      "LEAN-PHASE-N-FOUNDATIONS-0": 16,
+      "historical_suite_5": 16,
+      "historical_suite_6": 13,
+      "historical_suite_7": 12,
+      "historical_suite_8": 10,
+      "historical_suite_9": 10,
+      "historical_suite_10": 10,
+      "historical_suite_11": 8,
+      "historical_suite_12": 8,
+      "historical_suite_13": 9
+    }
+  },
+  "distinct_dim_typed_bpl_fillin_over_q": {
+    "distinct_ambient_c_dims": [
+      17,
+      29,
+      20,
+      9
+    ],
+    "distinct_reduced_h_dims": [
+      1,
+      3,
+      2,
+      1
+    ],
+    "all_ambient_dims_strictly_distinct": true,
+    "base_sdr_all_8_laws_exact": true,
+    "h0_del1_power4_nnz": 273,
+    "perturbation_genuinely_non_nilpotent": true,
+    "perturbed_sdr_all_8_laws_exact_over_q": true,
+    "ambient_perturbed_betti": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "reduced_bpl_perturbed_betti": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "exact_betti_agreement": true,
+    "reduced_operator_fillin": {
+      "dH1_shape": [
+        1,
+        3
+      ],
+      "dH1_nnz_before": 0,
+      "dH1_nnz_after": 2,
+      "dH1_density_before": 0.0,
+      "dH1_density_after": 0.6667,
+      "h0_shape": [
+        29,
+        17
+      ],
+      "h0_nnz_before": 340,
+      "h0_nnz_after": 346
+    }
+  },
+  "compensated_dot2_product_residual_repair_1": {
+    "adversarial_product_trap_expr": "(1 + 2^-27) * (1 - 2^-27) - 1 = -2^-54",
+    "exact_dyadic_value": -5.551115123125783e-17,
+    "phase_o_broken_twosum_only_value": 0.0,
+    "repaired_veltkamp_twoprod_value": -5.551115123125783e-17,
+    "repaired_python_fma_value": -5.551115123125783e-17,
+    "compiled_cpp23_fma_no_contract_value": -5.551115123125783e-17,
+    "compiled_cpp23_veltkamp_no_contract_value": -5.551115123125783e-17,
+    "veltkamp_exact_zero_error_on_trap": true,
+    "fma_exact_zero_error_on_trap": true,
+    "cpp23_exact_parity_on_trap": true,
+    "veltkamp_certified_bound_on_trap": 6.03971630559838e-32,
+    "fma_certified_bound_on_trap": 6.03971630559838e-32,
+    "high_cancellation_64d_test": {
+      "naive_fp64_abs_error": 1.3322676934424776e-15,
+      "veltkamp_dot2_abs_error": 2.711709361697228e-30,
+      "fma_dot2_abs_error": 2.711709361697228e-30,
+      "veltkamp_bound_sound": true,
+      "fma_bound_sound": true
+    },
+    "veltkamp_overflow_guard_caught": true,
+    "subnormal_tail_guard_caught": true
+  },
+  "came_v2_prospective_soundness_and_decision_atlas_2": {
+    "adversarial_3x_eq_1_trap": {
+      "x_hat_fl_1_div_3": 0.3333333333333333,
+      "uncompensated_fp64_residual": 0.0,
+      "true_solution_error": 1.850371707708594e-17,
+      "came_v1_false_zero_certified_bound_at_1e18": 0.0,
+      "came_v2_fail_closed_on_unrepresentable_fp64_at_1e18": true,
+      "came_v2_rational_escalation_at_1e18_action": "A13_Exact_Rational_Q",
+      "came_v2_rational_escalation_result": [
+        "1/3"
+      ],
+      "came_v2_sound_nonzero_bound_at_1e16": 1.8503717077085944e-17,
+      "came_v2_bound_dominates_true_error": true
+    },
+    "near_singular_defect_ge_1_escalated_to_exact_Q": true,
+    "exact_singular_fail_closed_rejected": true,
+    "dot2_veltkamp_product_trap_certified_by_A03": true,
+    "subnormal_dot2_escalated_to_kulisch": true,
+    "nonnormal_jordan_stale_cache_rejected_and_sound": true,
+    "output_eval_rounding_trap_escalated_to_Q": true,
+    "a0_plus_da_addition_rounding_trap_escalated_to_Q": true,
+    "all_8_adversarial_traps_zero_false_certificates": true,
+    "joint_decision_atlas_11_cells": [
+      {
+        "cell": "C01_WellCond_IP_WideMargin",
+        "selected_action": "A02_Ordinary_FP64_Direct",
+        "certified_bound": 6.661338147750948e-16,
+        "actual_oracle_error": 0.0,
+        "certificate_sound": true,
+        "wall_us": 35.92
+      },
+      {
+        "cell": "C02_ProductResidual_Cancellation_Dot2",
+        "selected_action": "A03_Compensated_Dot2_FMA",
+        "certified_bound": 6.03971630559838e-32,
+        "actual_oracle_error": 0.0,
+        "certificate_sound": true,
+        "wall_us": 29.71
+      },
+      {
+        "cell": "C03_Extreme_DynamicRange_Kulisch",
+        "selected_action": "A04_Exact_Kulisch_Dyadic",
+        "certified_bound": 0.0,
+        "actual_oracle_error": 0.0,
+        "certificate_sound": true,
+        "wall_us": 69.21
+      },
+      {
+        "cell": "C04_DiagDom_CachedQuotient_Pass",
+        "selected_action": "A01_Retain_Certified_Quotient",
+        "certified_bound": 0.0,
+        "actual_oracle_error": 0.0,
+        "certificate_sound": true,
+        "wall_us": 111.88
+      },
+      {
+        "cell": "C05_LowRank_Perturbation_Woodbury",
+        "selected_action": "A09_Woodbury_LowRank_Resolvent",
+        "certified_bound": 1.0438339009949901e-16,
+        "actual_oracle_error": 1.04383390099499e-16,
+        "certificate_sound": true,
+        "wall_us": 401.25
+      },
+      {
+        "cell": "C06_MultiQuery_Terminal_KronSchur",
+        "selected_action": "A10_Kron_Schur_Terminal_Complement",
+        "certified_bound": 3.700743415417192e-17,
+        "actual_oracle_error": 3.700743415417188e-17,
+        "certificate_sound": true,
+        "wall_us": 411.63
+      },
+      {
+        "cell": "C07_Smooth_Primal_DirectFP64",
+        "selected_action": "A02_Ordinary_FP64_Direct",
+        "certified_bound": 1.3110596576788398e-15,
+        "actual_oracle_error": 0.0,
+        "certificate_sound": true,
+        "wall_us": 48.17
+      },
+      {
+        "cell": "C08_LocalCurvature_HyperDual_d2",
+        "selected_action": "A05_HyperDual_Local_Jet",
+        "certified_bound": 1.7796933230984888e-16,
+        "actual_oracle_error": 0.0,
+        "certificate_sound": true,
+        "wall_us": 220.08
+      },
+      {
+        "cell": "C09_HighOrder_Holomorphic_CauchyFFT",
+        "selected_action": "A07_Cauchy_FFT_Contour_Spectrum",
+        "certified_bound": 1.148498452044564e-11,
+        "actual_oracle_error": 2.842170943040401e-14,
+        "certificate_sound": true,
+        "wall_us": 2083.58
+      },
+      {
+        "cell": "C10_NearSingularity_RationalPade_or_Chart",
+        "selected_action": "A08_Singularity_Chart_Rational_Pade",
+        "certified_bound": 1.6653345369377348e-16,
+        "actual_oracle_error": 1.6653345369377348e-16,
+        "certificate_sound": true,
+        "wall_us": 82.67
+      },
+      {
+        "cell": "C11_CertifiedInterval_Enclosure",
+        "selected_action": "A12_Outward_Interval_Enclosure",
+        "certified_bound": 1.5394542464569952e-16,
+        "actual_oracle_error": 0.0,
+        "certificate_sound": true,
+        "wall_us": 178.04
+      }
+    ],
+    "all_11_decision_atlas_cells_sound": true
+  },
+  "global_qwen_248k_logit_certificate_sound_repair_1": {
+    "scope_fence": "Certifies ONLY the final linear projection `W_lm_head @ h_t` for fixed retained post-final_norm hidden states `h_t`; does NOT certify upstream 64-layer whole-network rounding or claim faster production inference than standard uncertified argmax.",
+    "physical_lm_head_rows": 248320,
+    "live_vocabulary_rows_checked": 248077,
+    "embedding_dim_K": 5120,
+    "held_out_tokens_checked": 402,
+    "total_token_vocab_competitors": 99726954,
+    "outward_ieee_constants": {
+      "one_minus_gamma_5120_down": 0.99969482421875,
+      "inv_one_minus_gamma_5120_up": 1.0003052689419378,
+      "phase_o_unsound_factor_was": 1.00001,
+      "phase_o_factor_deficit_repaired": 0.000295269,
+      "gamma_5120_up": 0.00030526894193784725,
+      "subnormal_allowance_sig_sub_up": 7.176838334588728e-42
+    },
+    "stage1_excluded_competitors": 99726543,
+    "stage1_exclusion_fraction": 0.99999588,
+    "surviving_contenders_total": 411,
+    "single_survivor_tokens_certified_at_stage1": 393,
+    "multi_survivor_tokens_escalated_to_stage2": 9,
+    "actual_exact_kulisch_dot_products_executed": 18,
+    "mean_surviving_contenders_per_token": 1.0224,
+    "max_surviving_contenders_per_token": 2,
+    "tokens_with_more_than_2_survivors": 0,
+    "mean_top5_contending_candidates_per_token": 5.0945,
+    "uniquely_certified_global_argmax_tokens": 402,
+    "unresolved_exact_ties": 0,
+    "raw_fp32_flips_vs_certified_global_exact": 0,
+    "spot_check_64_exact_kulisch_pairs": {
+      "pairs_checked": 64,
+      "outward_bound_violations": 0,
+      "max_observed_error_to_outward_bound_ratio": 0.00011
+    },
+    "upstream_hidden_state_perturbation_sweep": [
+      {
+        "hidden_state_l2_error_bound_eta": 0.0,
+        "uniquely_certified_tokens_out_of_402": 402,
+        "mean_contending_set_size": 1.0
+      },
+      {
+        "hidden_state_l2_error_bound_eta": 1e-06,
+        "uniquely_certified_tokens_out_of_402": 393,
+        "mean_contending_set_size": 1.0224
+      },
+      {
+        "hidden_state_l2_error_bound_eta": 1e-05,
+        "uniquely_certified_tokens_out_of_402": 393,
+        "mean_contending_set_size": 1.0224
+      },
+      {
+        "hidden_state_l2_error_bound_eta": 0.0001,
+        "uniquely_certified_tokens_out_of_402": 393,
+        "mean_contending_set_size": 1.0224
+      }
+    ],
+    "timing_ms": {
+      "cpp23_compile_ms": 968.34,
+      "stage1_outward_sgemm_and_screen_ms": 20859.55,
+      "stage2_exact_kulisch_escalation_ms": 115.699
+    }
+  }
+}
