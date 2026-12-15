@@ -7852,6 +7852,48 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_15q/arithmetic_tensor_geometry0_lower_bounds0_multispace0_and_lean192.json": {
+   "bytes": 48378,
+   "exists": true,
+   "sha256": "36c54a9516c31fb2a1b7d4caf9bc64c104355b18053fef8b9db2e2eab894835e",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_15q/compositional_learning0_systematic_gen0_recombination0_and_extraction1.json": {
+   "bytes": 13056,
+   "exists": true,
+   "sha256": "ae5a30bd286897695f1a8f8cf93d0df9cb5d954d243b3b95e64976ed062dd27d",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_15q/high_prec_learning0_traj_divergence0_phase_transitions0_and_complexity0.json": {
+   "bytes": 49952,
+   "exists": true,
+   "sha256": "58d558e10d55f45eff88c1c77184151f890bcd81582f2e72c7a46e337e8057ac",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_15q/kimi_visibility_geom1_cross_ckpt_exact_delta0_and_mod5_stage3_cad1.json": {
+   "bytes": 13178,
+   "exists": true,
+   "sha256": "0a9fd215766e13375b124ead94b5e645bec1ce2dbad5620e8fe904cfb63d32a0",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_15q/layer2_latent_moe1_single_slot_align1_and_geom_fused_kernels1.json": {
+   "bytes": 7028,
+   "exists": true,
+   "sha256": "d83c694e329e13f0fc54362e12ab56587802ab03391349766b2bfd9789710a96",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_15q/phase_q_reconciliation1_exact_integrity0_provenance0_and_alg_kernels0.json": {
+   "bytes": 21375,
+   "exists": true,
+   "sha256": "d3cc574a36dc1054f169357a7eb7fa1ce056db6dec670a732b26c7249ccb94d1",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

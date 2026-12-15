@@ -1,0 +1,1100 @@
+{
+  "experiment_id": "ARITHMETIC-TENSOR-GEOMETRY-0-LOWER-BOUNDS-0-MULTISPACE-0-AND-LEAN-192",
+  "phase": "Q",
+  "date": "2026-12-15",
+  "baseline_main_sha": "b16e696346ab8d49eb4c4154f5912a6fe4cc33d3",
+  "git_head_at_run": "b16e696346ab8d49eb4c4154f5912a6fe4cc33d3",
+  "git_branch": "feat/phase-q-arithmetic-tensor-geometry-exact-integrity-compositional",
+  "source_script": "scripts/study_arithmetic_tensor_geometry_multispace_and_lean_q.py",
+  "source_script_sha256": "5b3f9c544d2fb8177d7a2fbbf61a13c25c8f9e12d3681a160c788aa86acbb924",
+  "source_module": "llmopt/weightspace/arithmetic_tensor_geometry_multispace_and_lean_q.py",
+  "source_module_sha256": "f61878c9e61f582693d6543ec4fd68d9cf66de482b0b5faca30c98931065573d",
+  "suite": "PHASE-Q-SUITE-1-ARITHMETIC-TENSOR-GEOMETRY-LOWER-BOUNDS-MULTISPACE-AND-LEAN-192",
+  "date_utc": "2026-12-15",
+  "scipy_imported": false,
+  "wall_time_s": 157.595,
+  "historical_integrity_and_foundations_bg_bl": {
+    "prior_december_receipts_found": 103,
+    "expected_prior_december_count": 103,
+    "all_103_json_parseable": true,
+    "locked_receipts_checked": 1228,
+    "locked_mismatches": 0,
+    "mismatches": [],
+    "foundations_BG_to_BL_present_in_ledger": true,
+    "all_103_bit_identical": true,
+    "mpmath_100dps_checks": {
+      "bg_equilateral_half_perim_residual": 0.0,
+      "bg_rect_amgm_strict_positive_excess": 0.9,
+      "bi_adelic_product_formula_residual": 0.0,
+      "bj_repaired_denominator_strict_gap": 9.316068784724342e-08,
+      "bj_denominator_algebraic_residual": 1.923413283256194e-102,
+      "bk_rmsnorm_complete_orth_jvp_residual": 7.143671195514219e-102,
+      "all_below_1e_96": true
+    }
+  },
+  "arithmetic_tensor_geometry_provenance_map": {
+    "openai_math_repository": {
+      "url": "https://github.com/openai/math",
+      "pinned_main_commit": "d8a83e95f2784780115951f4e26343f0de305676",
+      "pinned_commit_timestamp_utc": "2026-12-15T07:46:08Z",
+      "preprint_editions_count": 783,
+      "paper_families_count": 385
+    },
+    "mit_independent_verification_ledgers": {
+      "verifier": "Andrew Sutherland (MIT Mathematics)",
+      "schanuel_ledger_url": "https://math.mit.edu/~drew/schanuel/",
+      "leopoldt_ledger_url": "https://math.mit.edu/~drew/leopoldt/",
+      "verified_openai_math_commit": "0a7d702ba75d721f095f44198229591103599c2f",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "mathlib_commit": "d13f23b7c0073399a37010c321c9f62f00109222",
+      "schanuel_closure_modules": 5993,
+      "schanuel_closure_lines": 1410000,
+      "schanuel_challenge_theorems_verified": "14/14",
+      "leopoldt_closure_modules": 6313,
+      "leopoldt_closure_lines": 1470000,
+      "leopoldt_challenge_theorems_verified": "24/24",
+      "independent_checkers_run": [
+        "lake build --no-build (sandboxed)",
+        "#print axioms -> [propext, Classical.choice, Quot.sound] only",
+        "Comparator / con-leche --olean --compare",
+        "lean4lean --fresh (whole-closure external kernel replay, 1h05m, exit 0)"
+      ],
+      "explicit_scope_fence": "Sutherland's check verifies that the Lean challenge statements in OpenAI's formalization type-check from standard axioms in Lean 4; whether prose claims in unformalized companion PDFs match those statements is separate."
+    },
+    "imported_and_audited_manuscripts": [
+      {
+        "id": "OGeometry_2026_11_24",
+        "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+        "edition": "November-24-2026 (Family 379)",
+        "key_theorems": [
+          "Theorem 1.1 & Flat Diagonal Law (thm:flatlaw): H(Delta_S(q)) = W(S) log_2 q on Euclidean/Hilbert placements, W(S) = sqrt(2*pi) E[max_{s in S} <g, s>] = (1/2) perim(conv(S)) in R^2",
+          "Proposition lem:submod: H(T^+_z) <= H(T) + (W(S U {z}) - W(S)) log_2 q (zero price for z in conv(S))",
+          "Equation eq:price-ordinary-sum: H(sum_{j=1}^m T_j) <= max_j H(T_j) + W(S) log_2 m"
+        ],
+        "exact_vs_asymptotic": "Exact equality on spectral functionals constructed via Strassen's asymptotic tensor-power preorders (T^n restrictions).",
+        "permitted_transformations": "Site-grouped local linear maps (otimes_{s in S} A_s), tensor products, site-block direct sums.",
+        "lean_status_in_openai_math": "Finite-dimensional Euclidean prices & CAT(0) midpoint inequality formalized (lean_doc_379.md); infinite-dimensional Hilbert extension NOT formalized.",
+        "llmopt_applicability": "Multi-site shared-index communication/materialization lower bounds & zero-cost interior copy reuse; NOT direct DRAM stride latency."
+      },
+      {
+        "id": "MatrixExp94_2026_11_24",
+        "title": "The matrix multiplication exponent is nine fourths",
+        "edition": "November-24-2026 (Family 379)",
+        "key_theorems": [
+          "Theorem 1.1: omega_F = 9/4 over every field F",
+          "Corollary 1.2: border_rank(T_n) >= n^(9/4); formal arithmetic circuits require >= ceil(n^(9/4)/2) nonscalar mul/div gates (n >= 2)",
+          "Corollary 1.3: rectangular border_rank(T_{a,b,c}) >= max(ab, bc, ca, (abc)^(3/4)); 1/2 <= alpha_F <= 2/3"
+        ],
+        "exact_vs_asymptotic": "Asymptotic exponent omega_F = 9/4; Corollary 1.2 gives finite-n bilinear/circuit gate lower bounds.",
+        "lean_status_in_openai_math": "omega(F;1,1,1) = 9/4 and alpha(F) = 1/2 formalized in MatrixExponent.lean; finite-n ceil(n^(9/4)/2) circuit gate lower bound NOT in Comparator challenge.",
+        "llmopt_applicability": "Lower-bound reference separating bilinear rank from memory-hierarchy/AMX GEMM latency (where finite-size Strassen/sub-cubic overhead loses)."
+      },
+      {
+        "id": "ArithTensorGeom_2026_12_11",
+        "title": "Arithmetic tensor geometry",
+        "edition": "December-11-2026",
+        "key_theorems": [
+          "Theorem 2.1 (thm:robust-cut-rank): Y = Z + G + E with Z in 2^-b Z, G in 2^q Z, ||E||_F <= eps ||Y||_F => rank(Z) >= (1 - eps^2) r (q - log_2(1 + eps/sqrt(1-eps^2))) / (q + b)",
+          "Theorem 1.1 (eq:geometric-modular-hypothesis): (1 - alpha - beta)(P(Y) - P(Z)) <= (alpha + beta) diam(S) log_2 D_Y + Delta(S) log_2 3",
+          "Corollary 1.2: persistence of w(Y) across Y^(otimes n) = Z_n + G_n + L_n when b_n/q_n -> 0 and ||L_n||_F / ||Y||_F^n -> 0"
+        ],
+        "exact_vs_asymptotic": "Theorems 2.1 and 1.1 are exact finite-size inequalities; Corollary 1.2 is asymptotic (n -> infinity).",
+        "lean_status_in_openai_math": "NOT formalized in Lean in openai/math (explicitly noted in lean_doc_379.md & lean_doc_382.md).",
+        "llmopt_applicability": "Explains why simultaneous Euclidean + 2-adic divisibility constraints bound approximate rank when either metric alone collapses; finite minor bound directly verified in exact Python Fraction & PQ_CERT_3."
+      },
+      {
+        "id": "SimultaneousAdelic_2026_12_14",
+        "title": "Simultaneous adelic comparison and arithmetic tensor geometry",
+        "edition": "December-14-2026 (Family 385)",
+        "key_theorems": [
+          "Eq (1.1) Smith-factor adelic matrix rank-loss bound: sum_p ln(q / sum_{j=1}^q |d_j|_p^lambda) <= lambda ln ||T||_F",
+          "Theorem 1.3 (thm:A3): sum_p E_{lambda,p}[H(T) - P_lambda(T)] <= lambda h_infty(T) for integral placed tensors"
+        ],
+        "exact_vs_asymptotic": "Exact global inequality over all primes p and scales lambda > 0.",
+        "lean_status_in_openai_math": "NOT formalized in Lean (lean_doc_385.md).",
+        "llmopt_applicability": "Bounds total multi-prime modular rank degradation by archimedean Frobenius height (\u00a77 multispace audit)."
+      },
+      {
+        "id": "Schanuel_2026_12_11",
+        "title": "Schanuel's conjecture (via Adelic comparison & Monodromy of periods)",
+        "edition": "December-11-2026 (Family 382)",
+        "key_theorems": [
+          "Theorem 1.1 (Schanuel): trdeg_Q Q(z_1..z_m, e^{z_1}..e^{z_m}) >= rk_Q(z)",
+          "Challenge AlgebraicIndependenceEPi: AlgebraicIndependent Q ![Real.exp 1, Real.pi]",
+          "Challenge AlgebraicIndependenceExpPi: AlgebraicIndependent Q ![Real.exp Real.pi, Real.pi]"
+        ],
+        "exact_vs_asymptotic": "Exact transcendence/algebraic-independence theorems over Q.",
+        "lean_status_in_openai_math": "Formalized in Lean v4.34.1 (OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_pi) and independently kernel-replayed by Sutherland (2026-12-12) at 0a7d702ba75d.",
+        "llmopt_applicability": "Enables isolated experimental exact canonical equality P/Q = R/S <=> PS - RQ = 0 in Q(e, pi) with explicit AlgIndEPi provenance token (\u00a78, PQ_CERT_8), strictly separated from axiom's unconditional production runtime."
+      }
+    ],
+    "dependency_chain_summary": [
+      "Euclidean spectral spaces (Nov 24) -> Planar mean-width price W(I) log_2 d & CAT(0) convexity",
+      "Arithmetic tensor geometry (Dec 11) -> Two-error (2-adic + Euclidean) minor/spectral stability",
+      "Adelic comparison + Monodromy of periods (Dec 11) -> 2-adic/archimedean period orbit height bounds",
+      "Schanuel's conjecture (Dec 9/11) -> AlgebraicIndependenceEPi (MIT lean4lean verified) -> Conditional Q(e,pi) normal forms"
+    ]
+  },
+  "shared_index_geometry_8_fixtures": {
+    "fixtures_count": 8,
+    "all_8_required_fixtures_verified": true,
+    "fixtures": [
+      {
+        "fixture_id": "F1_two_site_wire",
+        "num_sites": 2,
+        "hull_vertices": 2,
+        "index_cardinality_d": 8,
+        "delta_half_perimeter": 2.5,
+        "delta_cauchy_crofton_16k": 2.499999969361,
+        "delta_gaussian_mc_40k": 2.496567,
+        "cc_abs_error": 3.063928533109106e-08,
+        "price_w_bits": 7.5,
+        "note": "Binary/q-ary wire: Delta({u,v}) = ||u-v||_2 = 2.5, w = 2.5 * log2(8) = 7.5 bits."
+      },
+      {
+        "fixture_id": "F2_three_equilateral_sites",
+        "num_sites": 3,
+        "hull_vertices": 3,
+        "index_cardinality_d": 4,
+        "delta_half_perimeter": 1.5,
+        "delta_cauchy_crofton_16k": 1.499999997957,
+        "delta_gaussian_mc_40k": 1.499057,
+        "cc_abs_error": 2.0426194069500525e-09,
+        "price_w_bits": 3.0,
+        "note": "Unit equilateral triangle: Delta = 3/2 = 1.5 < spanning-tree wire sum 2.0 < triangle wire sum 3.0.",
+        "spanning_tree_2wire_price_bits": 4.0,
+        "steiner_center_3wire_price_bits": 3.4641016151377544
+      },
+      {
+        "fixture_id": "F3_collinear_interior_copy",
+        "num_sites": 4,
+        "hull_vertices": 2,
+        "index_cardinality_d": 8,
+        "delta_half_perimeter": 4.0,
+        "delta_cauchy_crofton_16k": 3.999999950977,
+        "delta_gaussian_mc_40k": 4.047555,
+        "cc_abs_error": 4.9022855996838643e-08,
+        "price_w_bits": 12.0,
+        "note": "Interior collinear copies add zero spectral price: Delta({0, 1.3, 2.9, 4}) - Delta({0, 4}) = 0.",
+        "incremental_interior_copy_price_bits": 0.0,
+        "collinear_direct_sum_counterexample_d8": {
+          "integrated_cut_log_rank": 6.33985,
+          "true_spectral_direct_sum_bound": 5.0,
+          "excess_of_naive_cut_integral": 1.33985
+        }
+      },
+      {
+        "fixture_id": "F4_fixed_area_rectangle_amgm",
+        "num_sites": 4,
+        "hull_vertices": 4,
+        "index_cardinality_d": 8,
+        "delta_half_perimeter": 8.0,
+        "delta_cauchy_crofton_16k": 7.999999901954,
+        "delta_gaussian_mc_40k": 8.039251,
+        "cc_abs_error": 9.804571199367729e-08,
+        "price_w_bits": 24.0,
+        "note": "Fixed area xy = 16: w = (x+y) log2(d) >= 2*sqrt(16)*log2(d) = 24 bits with equality at square x=y=4.",
+        "amgm_aspect_sweep": [
+          {
+            "aspect_ratio_x_over_y": 0.125,
+            "x": 1.414214,
+            "y": 11.313708,
+            "delta_x_plus_y": 12.72792206,
+            "price_w_bits": 38.18376618,
+            "amgm_lower_bound_bits": 24.0
+          },
+          {
+            "aspect_ratio_x_over_y": 0.25,
+            "x": 2.0,
+            "y": 8.0,
+            "delta_x_plus_y": 10.0,
+            "price_w_bits": 30.0,
+            "amgm_lower_bound_bits": 24.0
+          },
+          {
+            "aspect_ratio_x_over_y": 0.5,
+            "x": 2.828427,
+            "y": 5.656854,
+            "delta_x_plus_y": 8.48528137,
+            "price_w_bits": 25.45584412,
+            "amgm_lower_bound_bits": 24.0
+          },
+          {
+            "aspect_ratio_x_over_y": 1.0,
+            "x": 4.0,
+            "y": 4.0,
+            "delta_x_plus_y": 8.0,
+            "price_w_bits": 24.0,
+            "amgm_lower_bound_bits": 24.0
+          },
+          {
+            "aspect_ratio_x_over_y": 2.0,
+            "x": 5.656854,
+            "y": 2.828427,
+            "delta_x_plus_y": 8.48528137,
+            "price_w_bits": 25.45584412,
+            "amgm_lower_bound_bits": 24.0
+          },
+          {
+            "aspect_ratio_x_over_y": 4.0,
+            "x": 8.0,
+            "y": 2.0,
+            "delta_x_plus_y": 10.0,
+            "price_w_bits": 30.0,
+            "amgm_lower_bound_bits": 24.0
+          },
+          {
+            "aspect_ratio_x_over_y": 8.0,
+            "x": 11.313708,
+            "y": 1.414214,
+            "delta_x_plus_y": 12.72792206,
+            "price_w_bits": 38.18376618,
+            "amgm_lower_bound_bits": 24.0
+          }
+        ],
+        "physical_memory_stride_fence": {
+          "equal_geometry_delta_256x1024_vs_1024x256": true,
+          "row_contiguous_256x1024_sum_us": 52.3,
+          "col_strided_1024x256_sum_us": 64.248,
+          "checksum_match": true,
+          "hardware_asymmetry_ratio": 1.228
+        }
+      },
+      {
+        "fixture_id": "F5_irregular_convex_pentagon_with_interior",
+        "num_sites": 6,
+        "hull_vertices": 5,
+        "index_cardinality_d": 2,
+        "delta_half_perimeter": 6.953057177605,
+        "delta_cauchy_crofton_16k": 6.953057119482,
+        "delta_gaussian_mc_40k": 6.95612,
+        "cc_abs_error": 5.8122632928814255e-08,
+        "price_w_bits": 6.953057177605,
+        "note": "6 sites (5 convex-hull vertices + 1 interior site (1.5,1.5) contributing 0 extra perimeter).",
+        "all_31_bipartite_cuts_exact_rank_2": true
+      },
+      {
+        "fixture_id": "F6_multiple_independent_shared_indices",
+        "num_sites": 4,
+        "shared_indices": [
+          {
+            "sites": [
+              0,
+              1,
+              2
+            ],
+            "d": 2
+          },
+          {
+            "sites": [
+              1,
+              2,
+              3
+            ],
+            "d": 3
+          },
+          {
+            "sites": [
+              0,
+              2
+            ],
+            "d": 5
+          }
+        ],
+        "price_w_bits_sum": 11.959508745567,
+        "all_7_cuts_match_crossing_product_rank": true,
+        "observed_cut_ranks": {
+          "L0": 10,
+          "L1": 6,
+          "L01": 30,
+          "L2": 30,
+          "L02": 6,
+          "L12": 30,
+          "L012": 3
+        },
+        "cc_abs_error": 0.0
+      },
+      {
+        "fixture_id": "F7_coincident_sites",
+        "num_sites": 3,
+        "hull_vertices": 1,
+        "index_cardinality_d": 16,
+        "delta_half_perimeter": 0.0,
+        "delta_cauchy_crofton_16k": -0.0,
+        "delta_gaussian_mc_40k": 0.0,
+        "cc_abs_error": 8.71967124502158e-17,
+        "price_w_bits": 0.0,
+        "note": "Coincident sites have Delta = 0 and w = 0 bits: local contractions at one site cost zero spectral wire."
+      },
+      {
+        "fixture_id": "F8_different_placements_same_tensor",
+        "base_right_triangle_w_bits": 3.414213562373,
+        "rigid_rotated_translated_w_bits": 3.414213562373,
+        "rigid_invariance_abs_err": 0.0,
+        "dilated_2_5x_w_bits": 8.535533905933,
+        "dilation_homogeneity_abs_err": 0.0,
+        "anisotropic_stretched_w_bits": 9.123105625618,
+        "same_tensor_distinct_placement_changes_price": true,
+        "cc_abs_error": 0.0
+      }
+    ]
+  },
+  "arithmetic_two_error_and_cw_separation": {
+    "two_error_cut_rank_cases": [
+      {
+        "case_id": "joint_two_error_b1_q6_eps015",
+        "b_dyadic_depth": 1,
+        "q_divisibility_power": 6,
+        "observed_rel_fro_eps": 0.125,
+        "divisible_term_G_rel_fro": 790.8274,
+        "exact_rank_Q_Z": 16,
+        "theorem_2_1_lower_bound": 13.114819,
+        "theorem_2_1_satisfied": true
+      },
+      {
+        "case_id": "joint_two_error_b2_q8_eps025",
+        "b_dyadic_depth": 2,
+        "q_divisibility_power": 8,
+        "observed_rel_fro_eps": 0.25,
+        "divisible_term_G_rel_fro": 3201.9194,
+        "exact_rank_Q_Z": 16,
+        "theorem_2_1_lower_bound": 11.50296,
+        "theorem_2_1_satisfied": true
+      },
+      {
+        "case_id": "joint_two_error_low_rank_Z_attempt_b1_q6",
+        "b_dyadic_depth": 1,
+        "q_divisibility_power": 6,
+        "observed_rel_fro_eps": 0.790569,
+        "divisible_term_G_rel_fro": 0.0,
+        "exact_rank_Q_Z": 6,
+        "theorem_2_1_lower_bound": 4.117737,
+        "theorem_2_1_satisfied": true
+      },
+      {
+        "case_id": "control_real_only_unbounded_b20_q1",
+        "b_dyadic_depth": 20,
+        "q_divisibility_power": 1,
+        "observed_rel_fro_eps": 0.0,
+        "divisible_term_G_rel_fro": 2.0,
+        "exact_rank_Q_Z": 16,
+        "theorem_2_1_lower_bound": 0.761905,
+        "theorem_2_1_satisfied": true
+      },
+      {
+        "case_id": "control_2adic_only_G_absorbs_E_large",
+        "b_dyadic_depth": 0,
+        "q_divisibility_power": 8,
+        "observed_rel_fro_eps": 255.0,
+        "divisible_term_G_rel_fro": 256.0,
+        "exact_rank_Q_Z": 0,
+        "theorem_2_1_lower_bound": 0.0,
+        "theorem_2_1_satisfied": true
+      },
+      {
+        "case_id": "control_no_divisibility_q0_Z0_GY",
+        "b_dyadic_depth": 0,
+        "q_divisibility_power": 0,
+        "observed_rel_fro_eps": 0.0,
+        "divisible_term_G_rel_fro": 1.0,
+        "exact_rank_Q_Z": 0,
+        "theorem_2_1_lower_bound": 0.0,
+        "theorem_2_1_satisfied": true
+      }
+    ],
+    "all_theorem_2_1_bounds_verified": true,
+    "single_metric_controls_collapse_to_zero_rank": true,
+    "exact_minor_determinant_witness": {
+      "s": 6,
+      "R": 4,
+      "abs_det_B": "1024",
+      "two_adic_lower_bound": "64",
+      "divisibility_bound_holds": true
+    },
+    "theorem_1_1_planar_finite_power_illustration": [
+      {
+        "tensor_power_n": 1,
+        "b_n": 1,
+        "q_n": 12,
+        "alpha_n": 0.042644,
+        "beta_n": 0.076923,
+        "per_copy_target_price_w": 1.5,
+        "theorem_1_1_per_copy_P_Zn_lower_bound": -1.607729
+      },
+      {
+        "tensor_power_n": 2,
+        "b_n": 1,
+        "q_n": 24,
+        "alpha_n": 0.02148,
+        "beta_n": 0.04,
+        "per_copy_target_price_w": 1.5,
+        "theorem_1_1_per_copy_P_Zn_lower_bound": 0.036887
+      },
+      {
+        "tensor_power_n": 3,
+        "b_n": 1,
+        "q_n": 36,
+        "alpha_n": 0.01078,
+        "beta_n": 0.027027,
+        "per_copy_target_price_w": 1.5,
+        "theorem_1_1_per_copy_P_Zn_lower_bound": 0.558503
+      }
+    ],
+    "finite_vs_asymptotic_scope_fence": "Finite-size experiments verify Theorem 2.1's exact minor-determinant rank bound and Theorem 1.1's finite inequality; asymptotic Corollary 1.2 (n -> infinity) is an analytical limit.",
+    "coppersmith_winograd_cut_rank_blindness": [
+      {
+        "d": 3,
+        "diagonal_3_cut_ranks": [
+          3,
+          3,
+          3
+        ],
+        "coppersmith_winograd_3_cut_ranks": [
+          3,
+          3,
+          3
+        ],
+        "all_3_bipartite_cuts_identical": true,
+        "diagonal_equilateral_price_rate_bits": 2.377444,
+        "cw_3wire_sum_upper_bound_bits": 3.377444,
+        "asymptotic_per_power_price_gap_bits": 0.792481
+      },
+      {
+        "d": 4,
+        "diagonal_3_cut_ranks": [
+          4,
+          4,
+          4
+        ],
+        "coppersmith_winograd_3_cut_ranks": [
+          4,
+          4,
+          4
+        ],
+        "all_3_bipartite_cuts_identical": true,
+        "diagonal_equilateral_price_rate_bits": 3.0,
+        "cw_3wire_sum_upper_bound_bits": 3.962406,
+        "asymptotic_per_power_price_gap_bits": 1.0
+      },
+      {
+        "d": 6,
+        "diagonal_3_cut_ranks": [
+          6,
+          6,
+          6
+        ],
+        "coppersmith_winograd_3_cut_ranks": [
+          6,
+          6,
+          6
+        ],
+        "all_3_bipartite_cuts_identical": true,
+        "diagonal_equilateral_price_rate_bits": 3.877444,
+        "cw_3wire_sum_upper_bound_bits": 4.699372,
+        "asymptotic_per_power_price_gap_bits": 1.292481
+      },
+      {
+        "d": 8,
+        "diagonal_3_cut_ranks": [
+          8,
+          8,
+          8
+        ],
+        "coppersmith_winograd_3_cut_ranks": [
+          8,
+          8,
+          8
+        ],
+        "all_3_bipartite_cuts_identical": true,
+        "diagonal_equilateral_price_rate_bits": 4.5,
+        "cw_3wire_sum_upper_bound_bits": 5.184799,
+        "asymptotic_per_power_price_gap_bits": 1.5
+      }
+    ]
+  },
+  "geometric_lower_bounds_and_contraction_fusion": {
+    "exhaustive_4tensor_contraction": {
+      "orders": [
+        {
+          "order_id": "O1_CD_then_A_then_B",
+          "flops": 20176128,
+          "peak_intermediate_elements": 387072,
+          "peak_intermediate_bytes_fp64": 3096576,
+          "red_blue_pebble_io_lower_bound_elems": 222916.8,
+          "max_abs_err_vs_ref": 5.002220859751105e-12,
+          "measured_wall_us": 558.48
+        },
+        {
+          "order_id": "O2_AC_then_D_then_B",
+          "flops": 23740416,
+          "peak_intermediate_elements": 387072,
+          "peak_intermediate_bytes_fp64": 3096576,
+          "red_blue_pebble_io_lower_bound_elems": 262297.0,
+          "max_abs_err_vs_ref": 5.115907697472721e-12,
+          "measured_wall_us": 1031.24
+        },
+        {
+          "order_id": "O3_AB_then_C_then_D",
+          "flops": 6589440,
+          "peak_intermediate_elements": 80640,
+          "peak_intermediate_bytes_fp64": 645120,
+          "red_blue_pebble_io_lower_bound_elems": 72803.7,
+          "max_abs_err_vs_ref": 4.661160346586257e-12,
+          "measured_wall_us": 161.37
+        },
+        {
+          "order_id": "O4_AB_and_CD_balanced",
+          "flops": 8112384,
+          "peak_intermediate_elements": 80640,
+          "peak_intermediate_bytes_fp64": 645120,
+          "red_blue_pebble_io_lower_bound_elems": 89630.0,
+          "max_abs_err_vs_ref": 4.888534022029489e-12,
+          "measured_wall_us": 163.56
+        },
+        {
+          "order_id": "O5_BC_then_D_then_A",
+          "flops": 6144000,
+          "peak_intermediate_elements": 69120,
+          "peak_intermediate_bytes_fp64": 552960,
+          "red_blue_pebble_io_lower_bound_elems": 67882.3,
+          "max_abs_err_vs_ref": 4.547473508864641e-12,
+          "measured_wall_us": 259.25
+        }
+      ],
+      "min_flops_order": "O5_BC_then_D_then_A",
+      "min_wall_time_order": "O3_AB_then_C_then_D",
+      "worst_to_best_wall_speedup_x": 6.39,
+      "exact_flops_and_wall_optimum_agree": false
+    },
+    "practical_workloads": [
+      {
+        "workload_id": "W1_low_rank_chain_256x1536_r48",
+        "geometry_recommended": "(X @ U) @ V^T (cut across rank-48 bottleneck)",
+        "min_cut_rank": 48,
+        "geom_flops": 75497472,
+        "naive_flops": 1434451968,
+        "geom_peak_inter_bytes": 49152,
+        "naive_peak_inter_bytes": 9437184,
+        "geom_wall_us": 161.74,
+        "naive_wall_us": 1048.85,
+        "speedup_x": 6.485,
+        "max_rel_diff": 1.0115857094206149e-06,
+        "geometry_matches_hardware": true
+      },
+      {
+        "workload_id": "W2_shared_factor_3head_interior_copy",
+        "geometry_recommended": "Materialize Z = X @ U once (zero incremental interior copy price)",
+        "min_cut_rank": 48,
+        "geom_flops": 150994944,
+        "naive_flops": 226492416,
+        "geom_peak_inter_bytes": 49152,
+        "naive_peak_inter_bytes": 147456,
+        "geom_wall_us": 386.54,
+        "naive_wall_us": 503.42,
+        "speedup_x": 1.302,
+        "max_rel_diff": 0.0,
+        "geometry_matches_hardware": true
+      },
+      {
+        "workload_id": "W3_latent_moe_6expert_shared_up_fusion",
+        "geometry_recommended": "Aggregate 6 experts in r=512 latent site before shared W_up^T transport",
+        "multisite_hexagon_delta_vs_diameter": 1.5,
+        "min_cut_rank": 512,
+        "geom_flops": 671088640,
+        "naive_flops": 2013265920,
+        "geom_peak_inter_bytes": 262144,
+        "naive_peak_inter_bytes": 6291456,
+        "geom_wall_us": 701.94,
+        "naive_wall_us": 2628.74,
+        "speedup_x": 3.745,
+        "max_rel_diff": 5.771250926045468e-07,
+        "geometry_matches_hardware": true
+      },
+      {
+        "workload_id": "W4_finite_size_strassen_vs_amx_blas_n512_counterexample",
+        "geometry_recommended": "Sub-cubic 7-product bilinear decomposition (7/8 = 0.875x block multiplies)",
+        "min_cut_rank": 262144,
+        "geom_flops": 236060672,
+        "naive_flops": 268435456,
+        "geom_peak_inter_bytes": 1835008,
+        "naive_peak_inter_bytes": 0,
+        "geom_wall_us": 524.13,
+        "naive_wall_us": 173.23,
+        "speedup_x": 0.331,
+        "blas_rel_fro_err_vs_fp64": 4.175334399600817e-07,
+        "strassen_rel_fro_err_vs_fp64": 6.18209523227607e-07,
+        "error_inflation_ratio": 1.481,
+        "geometry_matches_hardware": false,
+        "counterexample_explanation": "At n=512, 1-level Strassen reduces block multiplications by 12.5% (and omega_F = 9/4 bounds asymptotic circuits by ceil(n^(9/4)/2)), yet loses raw wall time to single-call contiguous Apple AMX BLAS GEMM due to 18 auxiliary submatrix allocations/copies and worse numerical error."
+      }
+    ],
+    "geometry_wins_on_rank_and_shared_bottlenecks": true,
+    "honest_hardware_divergence_captured": true
+  },
+  "mod_addition_tensor_vs_relu_bridge": {
+    "primes_analyzed": [
+      {
+        "prime_p": 3,
+        "flattening_ranks_Q": [
+          3,
+          3,
+          3
+        ],
+        "exact_complex_tensor_rank": 3,
+        "real_tensor_rank_lower_bound_from_flattening": 3,
+        "fourier_reconstruction_max_err": 7.559628687386879e-16,
+        "equilateral_shared_diagonal_upper_price_bits": 2.377444,
+        "bipartite_communication_lower_bound_bits": 1.584963
+      },
+      {
+        "prime_p": 5,
+        "flattening_ranks_Q": [
+          5,
+          5,
+          5
+        ],
+        "exact_complex_tensor_rank": 5,
+        "real_tensor_rank_lower_bound_from_flattening": 5,
+        "fourier_reconstruction_max_err": 5.466189958468974e-16,
+        "equilateral_shared_diagonal_upper_price_bits": 3.482892,
+        "bipartite_communication_lower_bound_bits": 2.321928
+      },
+      {
+        "prime_p": 7,
+        "flattening_ranks_Q": [
+          7,
+          7,
+          7
+        ],
+        "exact_complex_tensor_rank": 7,
+        "real_tensor_rank_lower_bound_from_flattening": 7,
+        "fourier_reconstruction_max_err": 2.0359394287981734e-15,
+        "equilateral_shared_diagonal_upper_price_bits": 4.211032,
+        "bipartite_communication_lower_bound_bits": 2.807355
+      },
+      {
+        "prime_p": 11,
+        "flattening_ranks_Q": [
+          11,
+          11,
+          11
+        ],
+        "exact_complex_tensor_rank": 11,
+        "real_tensor_rank_lower_bound_from_flattening": 11,
+        "fourier_reconstruction_max_err": 2.5548702056106923e-15,
+        "equilateral_shared_diagonal_upper_price_bits": 5.189147,
+        "bipartite_communication_lower_bound_bits": 3.459432
+      }
+    ],
+    "bridge_fence_d3_witness_mod5": {
+      "hidden_relu_width_d": 3,
+      "hidden_activation_matrix_rank_Q": 3,
+      "exact_integer_cells_correct": 25,
+      "total_cells": 25,
+      "pre_bias_logit_matrix_rank_Q": 1,
+      "full_affine_logit_matrix_rank_Q": 2,
+      "post_argmax_indicator_flattening_rank_Q": 5,
+      "strict_rank_jump_across_argmax": true,
+      "why_tensor_rank_does_not_lower_bound_relu_width": "Flattening rank of T_{abc} = 1[c = a+b mod 5] is 5, yet d = 3 ReLU hidden units produce a rank-3 linear readout (rank-4 affine score matrix) whose piecewise-nonlinear argmax indicator has rank 5. Tensor restriction bounds apply to multilinear maps, not post-threshold argmax.",
+      "valid_architectural_obstruction": "Strict argmax classification requires pairwise disjointness of the p residue-class convex hulls conv{ReLU(u_a + v_b) : a+b = r mod p} in R^d (ruling out d = 1 for all p >= 3 and preserving 2 <= d_min^{1L-add-ReLU}(5) <= 3)."
+    },
+    "preserved_mod5_bound": "2 <= d_min^{1L-add-ReLU}(5) <= 3"
+  },
+  "adelic_multispace_lifting": {
+    "adelic_product_formula_checks": [
+      {
+        "x": "1099511627776",
+        "archimedean_abs": 1099511627776.0,
+        "two_adic_abs": 9.094947017729282e-13,
+        "nontrivial_p_adic_norms": {
+          "|x|_2": "1/1099511627776"
+        },
+        "exact_adelic_product": "1",
+        "product_equals_one": true
+      },
+      {
+        "x": "1/18014398509481984",
+        "archimedean_abs": 5.551115123125783e-17,
+        "two_adic_abs": 1.8014398509481984e+16,
+        "nontrivial_p_adic_norms": {
+          "|x|_2": "18014398509481984"
+        },
+        "exact_adelic_product": "1",
+        "product_equals_one": true
+      },
+      {
+        "x": "-360/1001",
+        "archimedean_abs": 0.3596403596403596,
+        "two_adic_abs": 0.125,
+        "nontrivial_p_adic_norms": {
+          "|x|_2": "1/8",
+          "|x|_3": "1/9",
+          "|x|_5": "1/5",
+          "|x|_7": "7",
+          "|x|_11": "11",
+          "|x|_13": "13"
+        },
+        "exact_adelic_product": "1",
+        "product_equals_one": true
+      },
+      {
+        "x": "65536/2187",
+        "archimedean_abs": 29.966163694558755,
+        "two_adic_abs": 1.52587890625e-05,
+        "nontrivial_p_adic_norms": {
+          "|x|_2": "1/65536",
+          "|x|_3": "2187"
+        },
+        "exact_adelic_product": "1",
+        "product_equals_one": true
+      }
+    ],
+    "all_product_formulas_exact": true,
+    "multispace_defect_detection": [
+      {
+        "defect_id": "two_adic_small_carry_2pow48",
+        "delta": "281474976710656",
+        "caught_by_fp64_add_1": true,
+        "caught_by_2adic_ball_1e_12": false,
+        "caught_by_3prime_crt_alone": true,
+        "caught_by_joint_multispace": true
+      },
+      {
+        "defect_id": "fp64_invisible_tail_2pow_neg54",
+        "delta": "1/18014398509481984",
+        "caught_by_fp64_add_1": false,
+        "caught_by_2adic_ball_1e_12": true,
+        "caught_by_3prime_crt_alone": true,
+        "caught_by_joint_multispace": true
+      },
+      {
+        "defect_id": "crt_spoof_multiple_16965341",
+        "delta": "16965341",
+        "caught_by_fp64_add_1": true,
+        "caught_by_2adic_ball_1e_12": true,
+        "caught_by_3prime_crt_alone": false,
+        "caught_by_joint_multispace": true
+      },
+      {
+        "defect_id": "zero_exact_identity",
+        "delta": "0",
+        "caught_by_fp64_add_1": false,
+        "caught_by_2adic_ball_1e_12": false,
+        "caught_by_3prime_crt_alone": false,
+        "caught_by_joint_multispace": false
+      }
+    ],
+    "joint_catches_all_3_nonzero_defects": true,
+    "simultaneous_adelic_smith_comparison": {
+      "smith_invariant_factors": [
+        1,
+        3,
+        30
+      ],
+      "matrix_rank_q": 3,
+      "frobenius_norm": 173.97701,
+      "scale_sweep": [
+        {
+          "scale_lambda": 0.5,
+          "sum_prime_rank_losses": 0.63735459,
+          "archimedean_rhs_lambda_ln_fro": 2.57946158,
+          "per_prime_losses": {
+            "2": 0.10273183,
+            "3": 0.33096054,
+            "5": 0.20366222
+          },
+          "inequality_holds": true
+        },
+        {
+          "scale_lambda": 1.0,
+          "sum_prime_rank_losses": 1.08026315,
+          "archimedean_rhs_lambda_ln_fro": 5.15892316,
+          "per_prime_losses": {
+            "2": 0.18232156,
+            "3": 0.58778666,
+            "5": 0.31015493
+          },
+          "inequality_holds": true
+        },
+        {
+          "scale_lambda": 2.0,
+          "sum_prime_rank_losses": 1.57128615,
+          "archimedean_rhs_lambda_ln_fro": 10.31784633,
+          "per_prime_losses": {
+            "2": 0.28768207,
+            "3": 0.89794159,
+            "5": 0.38566248
+          },
+          "inequality_holds": true
+        },
+        {
+          "scale_lambda": 5.0,
+          "sum_prime_rank_losses": 1.88568156,
+          "archimedean_rhs_lambda_ln_fro": 25.79461582,
+          "per_prime_losses": {
+            "2": 0.38996092,
+            "3": 1.09041552,
+            "5": 0.40530512
+          },
+          "inequality_holds": true
+        }
+      ],
+      "all_scales_satisfy_adelic_bound": true
+    }
+  },
+  "transcendence_symbolic_q_e_pi": {
+    "provenance_contract": "CONDITIONAL_ON_AlgIndEPi: AlgebraicIndependent Q ![Real.exp 1, Real.pi] (external Lean v4.34.1 theorem OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_pi at openai/math 0a7d702ba75d / d8a83e95f278, kernel-replayed via lean4lean --fresh by A. Sutherland 2026-12-12; experimental isolated llmopt module, NOT baked into axiom unconditional runtime)",
+    "isolated_from_axiom_production_runtime": true,
+    "exact_rational_function_identities": {
+      "cubic_quotient_identity_verified": true,
+      "partial_fraction_sum_verified": true,
+      "40_digit_convergent_spoof_rejected_in_O1_exact_algebra": true,
+      "sample_denominator_certificate": {
+        "formal_denominator_nonzero": true,
+        "leading_monomial_deg_e_pi": [
+          2,
+          0
+        ],
+        "leading_coeff": "1",
+        "provenance": "CONDITIONAL_ON_AlgIndEPi: AlgebraicIndependent Q ![Real.exp 1, Real.pi] (external Lean v4.34.1 theorem OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_pi at openai/math 0a7d702ba75d / d8a83e95f278, kernel-replayed via lean4lean --fresh by A. Sutherland 2026-12-12; experimental isolated llmopt module, NOT baked into axiom unconditional runtime)"
+      }
+    },
+    "near_zero_sign_certification_ladder": [
+      {
+        "case_id": "near_zero_depth10_fp64_border",
+        "cf_steps": 10,
+        "max_coeff_bits": 20,
+        "formal_poly_nonzero": true,
+        "naive_fp64_eval": -8.70192889124155e-06,
+        "certified_status": "CERTIFIED_NONZERO_SIGN",
+        "certified_sign": -1,
+        "required_interval_bits": 53,
+        "log10_abs_value": -5.06
+      },
+      {
+        "case_id": "near_zero_depth26_quad_113b",
+        "cf_steps": 26,
+        "max_coeff_bits": 47,
+        "formal_poly_nonzero": true,
+        "naive_fp64_eval": -0.03125,
+        "certified_status": "CERTIFIED_NONZERO_SIGN",
+        "certified_sign": -1,
+        "required_interval_bits": 113,
+        "log10_abs_value": -13.636
+      },
+      {
+        "case_id": "near_zero_depth62_256b",
+        "cf_steps": 62,
+        "max_coeff_bits": 97,
+        "formal_poly_nonzero": true,
+        "naive_fp64_eval": -52776558133248.0,
+        "certified_status": "CERTIFIED_NONZERO_SIGN",
+        "certified_sign": -1,
+        "required_interval_bits": 256,
+        "log10_abs_value": -29.22
+      },
+      {
+        "case_id": "near_zero_depth130_512b",
+        "cf_steps": 130,
+        "max_coeff_bits": 226,
+        "formal_poly_nonzero": true,
+        "naive_fp64_eval": -2.3945242826029513e+52,
+        "certified_status": "CERTIFIED_NONZERO_SIGN",
+        "certified_sign": -1,
+        "required_interval_bits": 512,
+        "log10_abs_value": -67.545
+      },
+      {
+        "case_id": "near_zero_depth265_1024b",
+        "cf_steps": 265,
+        "max_coeff_bits": 452,
+        "formal_poly_nonzero": true,
+        "naive_fp64_eval": -2.5822498780869086e+120,
+        "certified_status": "CERTIFIED_NONZERO_SIGN",
+        "certified_sign": 1,
+        "required_interval_bits": 1024,
+        "log10_abs_value": -135.14
+      }
+    ],
+    "all_near_zero_signs_certified_through_1024b": true,
+    "out_of_fragment_abstentions": [
+      {
+        "expr": "exp(pi) - pi^e",
+        "decision": "ABSTAIN_OUT_OF_Q_E_PI_FRAGMENT"
+      },
+      {
+        "expr": "log(pi) + e",
+        "decision": "ABSTAIN_OUT_OF_Q_E_PI_FRAGMENT"
+      },
+      {
+        "expr": "sin(e) - cos(pi/7)",
+        "decision": "ABSTAIN_OUT_OF_Q_E_PI_FRAGMENT"
+      }
+    ]
+  },
+  "lean_formal_verification_192": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+    "prior_174_reverified": true,
+    "prior_propositions_count": 174,
+    "new_phase_q_theorems_verified": 18,
+    "cumulative_lean_propositions_verified": 192,
+    "all_18_new_verified": true,
+    "all_192_cumulative_verified": true,
+    "zero_sorry": true,
+    "zero_native_decide": true,
+    "zero_warnings": true,
+    "standard_axioms_only": true,
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phase_q_lean_compile_wall_s": 19.7145,
+    "formal_vs_runtime_qualification_fence": "Lean 4 theorems prove exact algebraic, real-analytic, and valuation identities under stated hypotheses; compiled C++23/NEON/Metal and arbitrary-precision implementations are qualified separately against outward rounding and independent exact Fraction/mpmath.iv oracles.",
+    "reverified_historical_suite_counts": {
+      "LEAN-PHASE-P-FOUNDATIONS-0": 16,
+      "LEAN-PHASE-O-FOUNDATIONS-0": 20,
+      "LEAN-PHASE-N-ADDENDUM2-FOUNDATIONS-0": 14,
+      "LEAN-PHASE-N-ADDENDUM-FOUNDATIONS-0": 12,
+      "LEAN-PHASE-N-FOUNDATIONS-0": 16,
+      "historical_suite_6": 16,
+      "historical_suite_7": 13,
+      "historical_suite_8": 12,
+      "historical_suite_9": 10,
+      "historical_suite_10": 10,
+      "historical_suite_11": 10,
+      "historical_suite_12": 8,
+      "historical_suite_13": 8,
+      "historical_suite_14": 9
+    },
+    "certificates": [
+      {
+        "cert_id": "PQ_CERT_1",
+        "category": "shared_index_planar_half_perimeter_and_interior_copy",
+        "theorem_name": "pq_cert_1_shared_index_planar_half_perimeter_and_interior_copy",
+        "claim_summary": "Proves Foundation BG (\u00a73.2) elementary planar half-perimeter & spectral price identities: (1) singleton price = 0, (2) 2-site wire half-perimeter (L+L)/2 = L, (3) collinear interior site a in [0, L] adds zero incremental half-perimeter (a + (L - a) + L)/2 - L = 0, (4) positive dilation homogeneity, and (5) multi-index product log-additivity.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_2",
+        "category": "fixed_area_rectangular_shared_index_amgm",
+        "theorem_name": "pq_cert_2_fixed_area_rectangular_shared_index_amgm",
+        "claim_summary": "Proves Foundation BG (\u00a73.2, \u00a730.2): for a rectangular shared-index placement of side lengths x, y > 0 with fixed area x * y = A and log_2(d) >= 0, planar price (x + y) * log_2(d) >= 2 * sqrt(A) * log_2(d) with exact quadratic excess (x + y)^2 - 4 * A = (x - y)^2.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_3",
+        "category": "arithmetic_two_error_minor_divisibility_and_rank1_expansion",
+        "theorem_name": "pq_cert_3_arithmetic_two_error_minor_divisibility_and_rank1_expansion",
+        "claim_summary": "Proves the finite-size algebraic core of Theorem 2.1 (Arithmetic Tensor Geometry \u00a72, PQ_CERT_3): (1) for any 2x2 matrix B = Z + 2^q G where Z = [a1*c1, a1*c2; a2*c1, a2*c2] has rank <= 1, the pure-Z determinant term vanishes identically so det(B) factors out 2^q, and (2) for any nonzero integer witness N != 0 with |N| <= B_up, 1 <= |N| <= B_up.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_4",
+        "category": "multisite_triangle_half_perimeter_vs_diameter_and_tree",
+        "theorem_name": "pq_cert_4_multisite_triangle_half_perimeter_vs_diameter_and_tree",
+        "claim_summary": "Proves Foundation BH (\u00a74, \u00a730.4-5): for any metric triple (a, b, c) satisfying triangle inequalities with positive side lengths, every single-pair diameter bound is strictly bounded below half-perimeter (dab + dbc + dca)/2, which is bounded above by any 2-edge spanning tree.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_5",
+        "category": "argmax_threshold_rank_jump_non_implication_fence",
+        "theorem_name": "pq_cert_5_argmax_threshold_rank_jump_non_implication_fence",
+        "claim_summary": "Proves Foundation BH (\u00a76): an explicit 3x3 score matrix Y = u1 * v1^T + u2 * v2^T of linear algebraic rank <= 2 achieves strict columnwise argmax on the main diagonal (Y_00 > Y_10, Y_20; Y_11 > Y_01, Y_21; Y_22 > Y_02, Y_12), inducing the rank-3 identity indicator tensor I_3 and formally refuting any direct 'flattening_rank(indicator) <= pre_argmax_rank' implication.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_6",
+        "category": "dyadic_product_formula_and_valuation_orthogonality",
+        "theorem_name": "pq_cert_6_dyadic_product_formula_and_valuation_orthogonality",
+        "claim_summary": "Proves Foundation BI (\u00a77, \u00a730.9): exact archimedean/2-adic dyadic product-formula reciprocity (2^n) * (1 / 2^n) = 1 and exact dyadic multiplication exponent alignment.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_7",
+        "category": "crt_archimedean_height_uniqueness",
+        "theorem_name": "pq_cert_7_crt_archimedean_height_uniqueness",
+        "claim_summary": "Proves Foundation BI (\u00a77, \u00a730.3, \u00a730.10): if two integers agree modulo M > 0 (e.g. product of distinct primes M = p_1 ... p_k) AND satisfy the archimedean height bound |z_1 - z_2| < M, then z_1 = z_2 identically.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_8",
+        "category": "conditional_transcendence_rational_normal_form_equality",
+        "theorem_name": "pq_cert_8_conditional_transcendence_rational_normal_form_equality",
+        "claim_summary": "Proves Foundation BI (\u00a78, \u00a730.8): for any ring homomorphism ev : A -> F into a field F whose kernel is trivial (the exact consequence of AlgebraicIndependent Q ![e, pi] on A = Q[X, Y]), every nonzero formal denominator Q != 0 evaluates to ev(Q) != 0, and ev(P)/ev(Q) = ev(R)/ev(S) if and only if the formal cross-product P * S - R * Q = 0 in A.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_9",
+        "category": "repaired_one_minus_gamma_k_argmax_enclosure",
+        "theorem_name": "pq_cert_9_repaired_one_minus_gamma_k_argmax_enclosure",
+        "claim_summary": "Proves Phase P Reconciliation \u00a79.1 / Foundation BJ (\u00a730.12): (1) under S_hat >= (1 - gamma)*S_true - sigma and |y_hat - y_true| <= gamma*S_true + sigma (0 <= gamma < 1), S_true <= (S_hat + sigma)/(1 - gamma) and |y_hat - y_true| <= gamma*(S_hat + sigma)/(1 - gamma) + sigma; and (2) for 0 < x = K*u < 1/2 and gamma = x/(1 - x), 1 - gamma < 1 - x strictly (proving 1 - K*u was too large).",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_10",
+        "category": "arithmetic_provenance_prerounded_promotion_invariance",
+        "theorem_name": "pq_cert_10_arithmetic_provenance_prerounded_promotion_invariance",
+        "claim_summary": "Proves Foundation BJ (\u00a711, \u00a730.7): promoting an already-rounded input c_parsed = c_exact + e_parse into an arbitrary-precision or exact execution pipeline leaves total error lower-bounded by |e_parse| - |e_op|, and equals |e_parse| identically when downstream execution error e_op = 0.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_11",
+        "category": "exact_limb_multiplication_bit_width_growth",
+        "theorem_name": "pq_cert_11_exact_limb_multiplication_bit_width_growth",
+        "claim_summary": "Proves Foundation BJ (\u00a714, \u00a730.6): multiplying unsigned b1-bit and b2-bit integers fits strictly in b1 + b2 bits (a * c < 2^(b1 + b2)), whereas for b >= 2 the full-width product (2^b - 1)^2 >= 2^(2*b - 1) > 2^b, proving fixed b-bit intermediates overflow without dynamic 2b-bit expansion.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_12",
+        "category": "complete_rmsnorm_gain_orthogonal_jvp_vjp_and_radial_omission",
+        "theorem_name": "pq_cert_12_complete_rmsnorm_gain_orthogonal_jvp_vjp_and_radial_omission",
+        "claim_summary": "Proves Phase P Reconciliation \u00a79.2 / Foundation BK (\u00a730.11): for s^2 = xx/d + eps (xx != 0, d != 0, s != 0) and learned gain g, standard RMSNorm JVP equals complete orthogonal-split JVP g * ((eps/s^3)*v_par + v_perp/s) identically, satisfies exact (v, dg) <-> (w) adjoint pairing, and omitting the radial term incurs exact residual g * (eps/s^3) * v_par.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_13",
+        "category": "trajectory_perturbation_recursion_and_gauge_quotient_invariance",
+        "theorem_name": "pq_cert_13_trajectory_perturbation_recursion_and_gauge_quotient_invariance",
+        "claim_summary": "Proves Foundation BK (\u00a719, \u00a730.16): (1) 3-step linearized stateful perturbation unrolling ds_3 = J2*J1*J0*ds_0 + J2*J1*e_0 + J2*e_1 + e_2 over any [CommRing R], and (2) under rescaling gauge (c * u, c^-1 * v), parameter difference (c - 1) * u diverges arbitrarily with c while the composed bilinear function (c * u) * (c^-1 * v) - u * v = 0 identically.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_14",
+        "category": "compositional_syntactic_equivalence_vs_semantic_novelty",
+        "theorem_name": "pq_cert_14_compositional_syntactic_equivalence_vs_semantic_novelty",
+        "claim_summary": "Proves Foundation BL (\u00a715-16, \u00a730.13): syntactic rewrite (a+b)^2 - c == a^2 + 2*a*b + b^2 - c holds identically over every [CommRing R] (Partition E), whereas nested composition ((f(a,b,c) * c + d)^2) and additive combination f(a,b,c) + ((a+b)*c + d)^2 are genuinely semantically distinct functions (separated at witness (1, 1, 0, 1)).",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_15",
+        "category": "compositional_cse_shared_subexpression_equivalence",
+        "theorem_name": "pq_cert_15_compositional_cse_shared_subexpression_equivalence",
+        "claim_summary": "Proves Foundation BL (\u00a715.1, \u00a724, \u00a730.14): shared-subexpression DAG evaluation reusing u = a + b across f(a,b,c) = u^2 - c and g(a,b,c,d) = (u*c + d)^2 is algebraically identical to full unshared tree evaluation over every [CommRing R] while eliminating duplicate u-addition.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_16",
+        "category": "single_slot_symbol_alignment_squaring_disambiguation",
+        "theorem_name": "pq_cert_16_single_slot_symbol_alignment_squaring_disambiguation",
+        "claim_summary": "Proves Foundation BL (\u00a723): on f(a,b,c) = (a + b)^2 - c over any [CommRing R], single-slot probes (a, 0, 0) are invariant under a -> -a, whereas a single cross-probe (a, b, c) produces f(a, b, c) - f(a, -b, c) = 4 * a * b (resolving the sign automorphism in any odd prime field).",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_17",
+        "category": "reference_charged_delta_coding_and_accessibility_decomposition",
+        "theorem_name": "pq_cert_17_reference_charged_delta_coding_and_accessibility_decomposition",
+        "claim_summary": "Proves Foundation BL (\u00a726, \u00a730.15): (1) charging the reference checkpoint B_ref >= 0 preserves pair-archival savings iff B_delta + B_dec < B_tgt while lower-bounding standalone target reconstruction by B_ref, and (2) conditional accessibility decomposition with side delta S.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PQ_CERT_18",
+        "category": "simplicial_bilinear_vertex_enclosure_mod5_stage3",
+        "theorem_name": "pq_cert_18_simplicial_bilinear_vertex_enclosure_mod5_stage3",
+        "claim_summary": "Proves Foundation BL (\u00a728, \u00a730.17): on any product of simplices Delta_m x Delta_n, any bilinear form sum_{i,j} alpha_i * beta_j * M_{i,j} is rigorously enclosed between the minimum L and maximum U of its extreme vertex evaluations M_{i,j} (sound full-cone exclusion certificate whenever U <= 0 on a strict margin inequality Phi(u, v) > 0).",
+        "status": "VERIFIED"
+      }
+    ]
+  },
+  "all_verdicts_pass": true
+}

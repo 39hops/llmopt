@@ -9,7 +9,7 @@ Regenerate: `.venv/bin/python scripts/gen_index.py`
 
 
 ### scripts/adaptive_math_engine_cli.py
-Standalone Usable CLI for Flagship A (`CERTIFIED-ADAPTIVE-MATHEMATICAL-COMPUTATION-ENGINE`, `CAME_v1` & `CAME_v2`):
+Standalone Usable CLI for Flagship A (`CERTIFIED-ADAPTIVE-MATHEMATICAL-COMPUTATION-ENGINE`, `CAME_v1`, `CAME_v2` & `CAME_v3`):
 
 - `build_parser() -> argparse.ArgumentParser`
 - `main(argv: list[str] | None=None) -> int`
@@ -1206,6 +1206,19 @@ Generate the 6 multi-panel publication figures for Phase P directly from the 6 c
 - `gen_fig_p06(r6: dict[str, Any], out_dir: Path) -> Path`
 - `main() -> None`
 
+### scripts/gen_phase_q_figures.py
+Generate the 6 multi-panel publication figures for Phase Q directly from the 6 committed JSON receipts under `logs/research_2026_12_15q/`.
+
+- `_load(name: str) -> dict[str, Any]`
+- `_setup_style() -> None`
+- `gen_fig_q01(r1: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_q02(r2: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_q03(r3: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_q04(r4: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_q05(r5: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_q06(r6: dict[str, Any], out_dir: Path) -> Path`
+- `main() -> None`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1592,6 +1605,14 @@ Phase K `PRE-REG AMGM-ISOPERIMETRIC-0-BUTTERFLY-0-AND-QWEN38-PARITY-HYBRID-HOLO-
 - `_git_branch() -> str`
 - `main() -> None`
 
+### scripts/study_arithmetic_tensor_geometry_multispace_and_lean_q.py
+Phase Q — Suite 1 Driver: `PRE-REG PHASE-Q-SUITE-1-ARITHMETIC-TENSOR-GEOMETRY-LOWER-BOUNDS-MULTISPACE-AND-LEAN-192`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_axiom_difficulty_replication.py
 Native `axiom` replication and audit of historical SymPy difficulty records.
 
@@ -1773,6 +1794,14 @@ Phase O — Suite 6 Driver: `PRE-REG PHASE-O-SUITE-6-COMPOSITIONAL-GAUGE-PACKED-
 - `_git_branch() -> str`
 - `main() -> None`
 
+### scripts/study_compositional_math_learning_recombination_and_extraction.py
+Phase Q — Suite 3 Driver: `PRE-REG PHASE-Q-SUITE-3-COMPOSITIONAL-MATHEMATICAL-LEARNING-RECOMBINATION-AND-SYMBOLIC-EXTRACTION`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_conditional_info_repair_synergy_blackbox_and_analytic_atlas.py
 Phase O — Suite 4 Driver: `PRE-REG PHASE-O-SUITE-4-CONDITIONAL-INFO-REPAIR-BIT-SYNERGY-BLACKBOX-AND-ANALYTIC-ATLAS`
 
@@ -1935,6 +1964,14 @@ Phase I `§§5, 13, 14 GROKKING-CAPACITY-0-ENERGY-LANDSCAPE-0-AND-LANG-BRIDGE-1`
 - `_git_head() -> str`
 - `main() -> None`
 
+### scripts/study_high_precision_learning_divergence_and_phase_transitions.py
+Phase Q — Suite 4 Driver: `PRE-REG PHASE-Q-SUITE-4-HIGH-PRECISION-LEARNING-TRAJECTORY-DIVERGENCE-AND-PHASE-TRANSITIONS`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
 ### scripts/study_hilbert_predictive_projection_and_rate_distortion.py
 Phase G Priority 1 & Priority 4b (`§6 HILBERT-PREDICTIVE-PROJECTION-0` & `§11 PREDICTIVE-RATE-DISTORTION-0`, `100%` `scipy`-free):
 
@@ -2016,6 +2053,12 @@ Phase P Suite 5 Driver — Bounded (`< 110 MiB` of `2.0 GiB` Cap, `0` Full Shard
 
 - `main() -> None`
 
+### scripts/study_kimi_visibility_exact_delta_and_mod5_stage3_cad.py
+Phase Q Suite 6 Driver — Read-Only Kimi-K3 / K3.1-Pro Arithmetic Tensor-Cut & Visibility (§25), Cold-Decoded Reference-Charged Cross-Checkpoint Exact Delta Container WKDL v1 (§26), and Modulo-5 Survivor Full-Cone Bilinear Box-Farkas Stage-3 CAD (§28).
+
+- `_git_str(args: list[str]) -> str`
+- `main() -> None`
+
 ### scripts/study_kl_chain_rule_policy_compression_and_joint_rank_alloc.py
 Phase M `PRE-REG KL-CHAIN-RULE-0-POLICY-COMPRESS-0-AND-JOINT-PRECISION-RANK-0`: Executes:   1. `KL-CHAIN-RULE-PARTITION-OPTIMIZATION-0` (`§6` & Foundation AG): weighted KL partition chain rule      verification, exhaustive `677`-tree variable-depth dyadic partition benchmark vs Bottom-Up Bellman      Tree-DP, Top-Down Greedy, Lookahead Beam-2, and Shared-Template DAG, `[0, 8]` 0-bit dead-leaf      pruning, correlated-error sweep, and 95% LCB finite-sample split stopping.   2. `STRUCTURAL-POLICY-COMPRESSION-0` (`§5`): cold-subprocess-verified `WPOL\x01` container across      10 policy representations evaluated on BOTH the real 64-layer (`496`-projection / `3,968`-subslice)      `Qwen3.8-27B` sensitivity atlas and `64 x 64 = 4,096`-block 2D multi-scale operators.   3. `JOINT-PRECISION-RANK-RESOURCE-ALLOCATION-0` (`§7`): cold-subprocess-verified `WRPR\x02`      container (`variable per-group bit-widths + embedded WPOL\x01 + quantized task-weighted low-rank      factors + pre-SVD sparse outliers`), non-separable spectrum coupling audit, exact small-budget      exhaustive frontier vs alternating joint solver, and dense-vs-factorized runtime latency/traffic.   4. `OBSERVABLE-OPERATOR-IDENTIFIABILITY-0` (`§11`): full-rank exact `W = Y X^+`, rank-deficient      subspace recovery vs orthogonal nullspace twins, bilinear `Z = C W X` observability, noisy      Cramer-Rao vs Tikhonov floors, and read-only `Qwen3.8-27B` `L23 v_proj` token identifiability.
 
@@ -2039,6 +2082,14 @@ Phase D Addendum experimental driver: `KRYLOV-REPRESENTATION-0` & `STRUCTURED-OP
 
 ### scripts/study_law_induced_geometry_port_hamiltonian_active_and_jepa.py
 Phase L `PRE-REG LAW-INDUCED-GEOMETRY-0-PORT-HAMILTONIAN-0-ACTIVE-IDENTIFIABILITY-0-JEPA-2-AND-SCALING-0`: Executes:   1. `LAW-INDUCED-OPTIMIZATION-GEOMETRY-0` & `LAW-INDUCED-OPTIMIZER-DISCOVERY-0` (Addendum `§§1-4, 6-9`):      12-task law-supplied vs blind observation-inferred (with abstention & perpendicular-Hessian      symmetry-breaking guard) vs L-BFGS/CG vs dense Newton benchmark, `M in {1..4}` multi-use      `G = J^T W J` amortization (`PL_CERT_12`), and all 6 fundamental limit counterexamples (`L1..L6`).   2. `CONSERVATIVE-DISSIPATIVE-OPERATOR-DECOMPOSITION-0` (Addendum `§5`, `PL_CERT_11`):      port-Hamiltonian `(J - R) grad H` splitting across `R = 0` symplectic, `J = 0` gradient flow,      critically damped `gamma* = 2*sqrt(mu)` Heavy-Ball, and rank-deficient `R` LaSalle limit-cycle fence.   3. `ACTIVE-MATHEMATICAL-IDENTIFIABILITY-0` (`§11`): shared-noisy-oracle D-optimal / E-optimal /      hypothesis-splitting active discovery + `mod 17` quotient-orbit-completing active selection.   4. `JEPA-COMMON-OBSERVABLE-CONTRACT-2` (`§12`): all `6 x 6 = 36` `(Encoder, Head)` cells across      `5` worlds scored on shared common raw `x_{t+1}` NLL, `z_{t+1}` RMSE, nonlinear functional RMSE,      and branch Brier score under neutral EM initialization (`0` directional seeding).   5. `SURFACE-VOLUME-RESOURCE-SCALING-0` (`§18`, pure geometric/Hong-Kung/graph-separator math).
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
+- `main() -> None`
+
+### scripts/study_layer2_latent_moe_symbol_alignment_and_fused_kernels_q.py
+Phase Q — Suite 5 Driver: `PRE-REG PHASE-Q-SUITE-5-LAYER2-LATENT-MOE-SINGLE-SLOT-ALIGNMENT-AND-GEOMETRY-FUSED-KERNELS`
 
 - `_file_sha256(path: Path) -> str`
 - `_git_head() -> str`
@@ -2285,6 +2336,14 @@ Phase P — Suite 1 Driver: `PRE-REG PHASE-P-SUITE-1-RECONCILIATION-TYPED-BPL-LE
 - `_git_head() -> str`
 - `_git_branch() -> str`
 - `run_all_174_lean_suites() -> dict[str, Any]` — Compile and verify `LEAN-PHASE-P-FOUNDATIONS-0` (`16` new theorems) plus live
+- `main() -> None`
+
+### scripts/study_phase_q_reconciliation_exact_integrity_and_alg_kernels.py
+Phase Q — Suite 2 Driver: `PRE-REG PHASE-Q-SUITE-2-RECONCILIATION-EXACT-INTEGRITY-PROVENANCE-AND-ALGEBRAIC-KERNELS`
+
+- `_file_sha256(path: Path) -> str`
+- `_git_head() -> str`
+- `_git_branch() -> str`
 - `main() -> None`
 
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py

@@ -1,0 +1,314 @@
+{
+  "experiment_id": "COMPOSITIONAL-LEARNING-0-SYSTEMATIC-GEN-0-RECOMBINATION-0-AND-EXTRACTION-1",
+  "phase": "Q",
+  "date": "2026-12-15",
+  "baseline_main_sha": "b16e696346ab8d49eb4c4154f5912a6fe4cc33d3",
+  "git_head_at_run": "b16e696346ab8d49eb4c4154f5912a6fe4cc33d3",
+  "git_branch": "feat/phase-q-arithmetic-tensor-geometry-exact-integrity-compositional",
+  "source_script": "scripts/study_compositional_math_learning_recombination_and_extraction.py",
+  "source_script_sha256": "418a88c284e415b46c3ea3e81021030369b7071eaeb69d8c83a4251a20b54f03",
+  "source_module": "llmopt/weightspace/compositional_math_learning_recombination_and_extraction.py",
+  "source_module_sha256": "c2e62adfe9e6cedadfbe4eeaab1594fc5d79001e4fddcd848145b76125b63f98",
+  "suite": "PHASE-Q-SUITE-3-COMPOSITIONAL-MATHEMATICAL-LEARNING-RECOMBINATION-AND-SYMBOLIC-EXTRACTION",
+  "date_utc": "2026-12-15",
+  "scipy_imported": false,
+  "wall_time_s": 235.218,
+  "systematic_compositional_generalization_A_to_H": {
+    "canonical_non_equivalence_audit": {
+      "probe_points_checked": 512,
+      "novel_partition_semantic_collisions": [],
+      "zero_novel_semantic_collisions": true,
+      "partition_e_syntactic_rewrites_semantically_identical": true,
+      "h_equals_f_plus_g_cse_oracle_verified": true
+    },
+    "models_and_baselines_partitions_A_to_H": [
+      {
+        "model_family": "B1_Lookup_Table_Memorization",
+        "partition_accuracy": {
+          "Partition_A_unseen_operands": 0.2875,
+          "Partition_B_new_combination": 0.0417,
+          "Partition_C_new_tree": 0.0521,
+          "Partition_D_greater_depth": 0.125,
+          "Partition_E_equivalent_syntax": 0.0885,
+          "Partition_H_intermediate_reuse": 1.0,
+          "Partition_F_symbol_relabel_zero_shot": 0.0526,
+          "Partition_G_mod23_zero_shot": 0.0435
+        },
+        "partA_intermediate_acc": 0.0526
+      },
+      {
+        "model_family": "B2_Nearest_Neighbor_Hamming",
+        "partition_accuracy": {
+          "Partition_A_unseen_operands": 0.2938,
+          "Partition_B_new_combination": 0.2917,
+          "Partition_C_new_tree": 0.0729,
+          "Partition_D_greater_depth": 0.0625,
+          "Partition_E_equivalent_syntax": 0.099,
+          "Partition_H_intermediate_reuse": 0.0521,
+          "Partition_F_symbol_relabel_zero_shot": 0.0526,
+          "Partition_G_mod23_zero_shot": 0.0435
+        },
+        "partA_intermediate_acc": 0.0526
+      },
+      {
+        "model_family": "B3_Primitive_MLP_NoComposition",
+        "partition_accuracy": {
+          "Partition_A_unseen_operands": 0.3,
+          "Partition_B_new_combination": 0.1406,
+          "Partition_C_new_tree": 0.0573,
+          "Partition_D_greater_depth": 0.1354,
+          "Partition_E_equivalent_syntax": 0.0365,
+          "Partition_H_intermediate_reuse": 0.2292,
+          "Partition_F_symbol_relabel_zero_shot": 0.0167,
+          "Partition_G_mod23_zero_shot": 0.0333
+        },
+        "partA_intermediate_acc": 0.025,
+        "partC_48example_fewshot_acc": 0.0688
+      },
+      {
+        "model_family": "B4_Joint_Dense_Transformer",
+        "partition_accuracy": {
+          "Partition_A_unseen_operands": 0.3375,
+          "Partition_B_new_combination": 0.3125,
+          "Partition_C_new_tree": 0.0625,
+          "Partition_D_greater_depth": 0.0312,
+          "Partition_E_equivalent_syntax": 0.0625,
+          "Partition_H_intermediate_reuse": 0.25,
+          "Partition_F_symbol_relabel_zero_shot": 0.0583,
+          "Partition_G_mod23_zero_shot": 0.0333
+        },
+        "partA_intermediate_acc": 0.05,
+        "partC_48example_fewshot_acc": 0.0625
+      },
+      {
+        "model_family": "B5_Shared_Trunk_AuxIntermediate",
+        "partition_accuracy": {
+          "Partition_A_unseen_operands": 0.325,
+          "Partition_B_new_combination": 0.0833,
+          "Partition_C_new_tree": 0.0781,
+          "Partition_D_greater_depth": 0.1146,
+          "Partition_E_equivalent_syntax": 0.1198,
+          "Partition_H_intermediate_reuse": 0.125,
+          "Partition_F_symbol_relabel_zero_shot": 0.05,
+          "Partition_G_mod23_zero_shot": 0.0417
+        },
+        "partA_intermediate_acc": 0.3646,
+        "partC_48example_fewshot_acc": 0.0375
+      },
+      {
+        "model_family": "B6_Shared_Latent_MoE_Transformer",
+        "partition_accuracy": {
+          "Partition_A_unseen_operands": 0.3333,
+          "Partition_B_new_combination": 0.1771,
+          "Partition_C_new_tree": 0.0469,
+          "Partition_D_greater_depth": 0.0625,
+          "Partition_E_equivalent_syntax": 0.1302,
+          "Partition_H_intermediate_reuse": 0.0833,
+          "Partition_F_symbol_relabel_zero_shot": 0.0583,
+          "Partition_G_mod23_zero_shot": 0.0083
+        },
+        "partA_intermediate_acc": 0.3479,
+        "partC_48example_fewshot_acc": 0.0562
+      },
+      {
+        "model_family": "B7_Recurrent_Stack_GRU",
+        "partition_accuracy": {
+          "Partition_A_unseen_operands": 0.3667,
+          "Partition_B_new_combination": 0.2135,
+          "Partition_C_new_tree": 0.0417,
+          "Partition_D_greater_depth": 0.0521,
+          "Partition_E_equivalent_syntax": 0.0938,
+          "Partition_H_intermediate_reuse": 1.0,
+          "Partition_F_symbol_relabel_zero_shot": 0.075,
+          "Partition_G_mod23_zero_shot": 0.025
+        },
+        "partA_intermediate_acc": 0.475,
+        "partC_48example_fewshot_acc": 0.0688
+      },
+      {
+        "model_family": "B8_Explicit_Symbolic_RPN_Interpreter",
+        "partition_accuracy": {
+          "Partition_A_unseen_operands": 1.0,
+          "Partition_B_new_combination": 1.0,
+          "Partition_C_new_tree": 1.0,
+          "Partition_D_greater_depth": 1.0,
+          "Partition_E_equivalent_syntax": 1.0,
+          "Partition_H_intermediate_reuse": 1.0,
+          "Partition_F_symbol_relabel_zero_shot": 0.0526,
+          "Partition_G_mod23_zero_shot": 1.0
+        },
+        "partA_intermediate_acc": 1.0,
+        "partC_48example_fewshot_acc": 1.0
+      }
+    ]
+  },
+  "concept_recombination_8_curricula": {
+    "modulus_p": 7,
+    "curricula_evaluated": 8,
+    "arms": [
+      {
+        "curriculum_arm": "C1_Independent_Specialists_SeparateModels",
+        "retained_f_acc": 0.8833,
+        "retained_g_acc": 0.0,
+        "forgetting_f_delta": 0.0,
+        "f_representation_drift_1_minus_cka": 0.0,
+        "intermediate_f_ridge_decodability_on_gf": 0.95,
+        "zeroshot_recombination_gf_acc": 0.0958,
+        "accessibility_minus_invocation_gap": 0.8542,
+        "explicit_external_pipe_gf_acc": 0.7458,
+        "fewshot_64ex_150step_gf_acc": 0.3917,
+        "fewshot_steps_to_80pct": null
+      },
+      {
+        "curriculum_arm": "C2_Joint_f_and_g_Together",
+        "retained_f_acc": 0.8833,
+        "retained_g_acc": 0.0833,
+        "forgetting_f_delta": 0.0,
+        "f_representation_drift_1_minus_cka": 0.0,
+        "intermediate_f_ridge_decodability_on_gf": 0.975,
+        "zeroshot_recombination_gf_acc": 0.2208,
+        "accessibility_minus_invocation_gap": 0.7542,
+        "explicit_external_pipe_gf_acc": null,
+        "fewshot_64ex_150step_gf_acc": 0.425,
+        "fewshot_steps_to_80pct": null
+      },
+      {
+        "curriculum_arm": "C3_Isolated_Primitives_Then_Compositions",
+        "retained_f_acc": 0.7667,
+        "retained_g_acc": 0.1667,
+        "forgetting_f_delta": 0.0,
+        "f_representation_drift_1_minus_cka": 0.0,
+        "intermediate_f_ridge_decodability_on_gf": 0.975,
+        "zeroshot_recombination_gf_acc": 0.3292,
+        "accessibility_minus_invocation_gap": 0.6458,
+        "explicit_external_pipe_gf_acc": null,
+        "fewshot_64ex_150step_gf_acc": 0.4667,
+        "fewshot_steps_to_80pct": null
+      },
+      {
+        "curriculum_arm": "C4_Compositions_From_Initialization",
+        "retained_f_acc": 0.8667,
+        "retained_g_acc": 0.1667,
+        "forgetting_f_delta": 0.0,
+        "f_representation_drift_1_minus_cka": 0.0,
+        "intermediate_f_ridge_decodability_on_gf": 0.9625,
+        "zeroshot_recombination_gf_acc": 0.2625,
+        "accessibility_minus_invocation_gap": 0.7,
+        "explicit_external_pipe_gf_acc": null,
+        "fewshot_64ex_150step_gf_acc": 0.45,
+        "fewshot_steps_to_80pct": null
+      },
+      {
+        "curriculum_arm": "C5_Sequential_Phases_f_Then_g_Forgetting",
+        "retained_f_acc": 0.0667,
+        "retained_g_acc": 0.0,
+        "forgetting_f_delta": -0.8,
+        "f_representation_drift_1_minus_cka": 0.8104,
+        "intermediate_f_ridge_decodability_on_gf": 0.3375,
+        "zeroshot_recombination_gf_acc": 0.2292,
+        "accessibility_minus_invocation_gap": 0.1083,
+        "explicit_external_pipe_gf_acc": null,
+        "fewshot_64ex_150step_gf_acc": 0.3333,
+        "fewshot_steps_to_80pct": null
+      },
+      {
+        "curriculum_arm": "C6_Unrelated_Tasks_Before_Combined_fg",
+        "retained_f_acc": 0.7333,
+        "retained_g_acc": 0.0833,
+        "forgetting_f_delta": 0.0,
+        "f_representation_drift_1_minus_cka": 0.0,
+        "intermediate_f_ridge_decodability_on_gf": 0.95,
+        "zeroshot_recombination_gf_acc": 0.2375,
+        "accessibility_minus_invocation_gap": 0.7125,
+        "explicit_external_pipe_gf_acc": null,
+        "fewshot_64ex_150step_gf_acc": 0.3625,
+        "fewshot_steps_to_80pct": null
+      },
+      {
+        "curriculum_arm": "C7_Interleaved_Syntactic_Equivalents",
+        "retained_f_acc": 1.0,
+        "retained_g_acc": 0.25,
+        "forgetting_f_delta": 0.0,
+        "f_representation_drift_1_minus_cka": 0.0,
+        "intermediate_f_ridge_decodability_on_gf": 1.0,
+        "zeroshot_recombination_gf_acc": 0.3,
+        "accessibility_minus_invocation_gap": 0.7,
+        "explicit_external_pipe_gf_acc": null,
+        "fewshot_64ex_150step_gf_acc": 0.3958,
+        "fewshot_steps_to_80pct": null
+      },
+      {
+        "curriculum_arm": "C8_Misleading_Spurious_d_eq_c_Correlation",
+        "retained_f_acc": 0.95,
+        "retained_g_acc": 1.0,
+        "forgetting_f_delta": 0.0,
+        "f_representation_drift_1_minus_cka": 0.0,
+        "intermediate_f_ridge_decodability_on_gf": 0.8375,
+        "zeroshot_recombination_gf_acc": 0.25,
+        "accessibility_minus_invocation_gap": 0.5875,
+        "explicit_external_pipe_gf_acc": null,
+        "fewshot_64ex_150step_gf_acc": 0.3,
+        "fewshot_steps_to_80pct": null
+      }
+    ],
+    "sequential_forgetting_observed_in_C5": true,
+    "accessibility_exceeds_zeroshot_invocation": true
+  },
+  "unsupplied_compositional_symbolic_extraction": {
+    "memorized_ungrokked_neural_abstained_cleanly": true,
+    "blackbox_neural_f_extraction_3way_500pts": {
+      "status": "CERTIFIED_EXTRACTED",
+      "candidate_evaluations": 44920,
+      "oracle_observations_used": 228,
+      "cse_dag_op_nodes": 3,
+      "serialized_program_bytes": 99,
+      "grammar_bytes_charged": 53,
+      "interpreter_bytes_charged": 920,
+      "total_charged_representation_bytes": 1072,
+      "serialized_dag_json": "{\"p\":19,\"out\":5,\"dag\":[[\"VAR\",[0]],[\"VAR\",[1]],[\"ADD\",[0,1]],[\"SQ\",[2]],[\"VAR\",[2]],[\"SUB\",[3,4]]]}",
+      "nn_vs_extracted_matches": 500,
+      "extracted_vs_target_matches": 500,
+      "nn_vs_target_matches": 500
+    },
+    "degree4_g_unsupplied_extraction": {
+      "status": "CERTIFIED_EXTRACTED",
+      "candidate_evaluations": 132794,
+      "oracle_observations_used": 228,
+      "cse_dag_op_nodes": 4,
+      "serialized_program_bytes": 125,
+      "grammar_bytes_charged": 53,
+      "interpreter_bytes_charged": 920,
+      "total_charged_representation_bytes": 1098,
+      "serialized_dag_json": "{\"p\":19,\"out\":7,\"dag\":[[\"VAR\",[3]],[\"VAR\",[2]],[\"VAR\",[1]],[\"VAR\",[0]],[\"ADD\",[2,3]],[\"MUL\",[1,4]],[\"ADD\",[0,5]],[\"SQ\",[6]]]}",
+      "exact_on_500_pts": true
+    },
+    "rational_inv_unsupplied_extraction": {
+      "status": "CERTIFIED_EXTRACTED",
+      "candidate_evaluations": 1862,
+      "oracle_observations_used": 228,
+      "cse_dag_op_nodes": 2,
+      "serialized_program_bytes": 90,
+      "grammar_bytes_charged": 53,
+      "interpreter_bytes_charged": 920,
+      "total_charged_representation_bytes": 1063,
+      "serialized_dag_json": "{\"p\":19,\"out\":4,\"dag\":[[\"VAR\",[2]],[\"VAR\",[0]],[\"VAR\",[1]],[\"RINV1\",[1,2]],[\"ADD\",[0,3]]]}",
+      "exact_on_500_pts": true
+    },
+    "shared_subexpression_cse_extraction": {
+      "status": "CERTIFIED_EXTRACTED",
+      "candidate_evaluations": 81461,
+      "oracle_observations_used": 228,
+      "cse_dag_op_nodes": 4,
+      "serialized_program_bytes": 128,
+      "grammar_bytes_charged": 53,
+      "interpreter_bytes_charged": 920,
+      "total_charged_representation_bytes": 1101,
+      "serialized_dag_json": "{\"p\":19,\"out\":7,\"dag\":[[\"VAR\",[1]],[\"VAR\",[0]],[\"ADD\",[0,1]],[\"VAR\",[3]],[\"ADD\",[2,3]],[\"MUL\",[2,4]],[\"VAR\",[2]],[\"SUB\",[5,6]]]}",
+      "exact_on_500_pts": true,
+      "cse_reused_shared_node": true
+    },
+    "adversarial_biased_probe_alias_rejected_by_active_probes": true,
+    "unsupported_sha_law_abstained_cleanly": true
+  },
+  "all_verdicts_pass": true
+}
