@@ -1,0 +1,427 @@
+{
+  "experiment_id": "KIMI-VISIBILITY-GEOM-1-CROSS-CKPT-EXACT-DELTA-0-AND-MOD5-STAGE3-CAD-1",
+  "phase": "Q",
+  "date": "2026-12-15",
+  "baseline_main_sha": "b16e696346ab8d49eb4c4154f5912a6fe4cc33d3",
+  "git_head_at_run": "b16e696346ab8d49eb4c4154f5912a6fe4cc33d3",
+  "git_branch": "feat/phase-q-arithmetic-tensor-geometry-exact-integrity-compositional",
+  "source_script": "scripts/study_kimi_visibility_exact_delta_and_mod5_stage3_cad.py",
+  "source_script_sha256": "c2132084e8facbb74f69fffff26ffa1890c4a6a21acbdfb64ac932f14c3ad233",
+  "source_module": "llmopt/weightspace/kimi_visibility_exact_delta_and_mod5_stage3_cad.py",
+  "source_module_sha256": "35bf3039a215386c5cd11450befa641c1ac77aa42b5232ffa4821bde9e113cf0",
+  "suite": "PHASE-Q-SUITE-6-KIMI-VISIBILITY-GEOM-CROSS-CKPT-EXACT-DELTA-AND-MOD5-STAGE3-CAD",
+  "date_utc": "2026-12-15",
+  "scipy_imported": false,
+  "wall_time_s": 197.609,
+  "kimi_structural_visibility_and_arithmetic_geometry": {
+    "newly_acquired_external_bytes": 0,
+    "readonly_cache_contract_preserved": true,
+    "latent_moe_tensor_cut_economics": {
+      "d_hidden": 7168,
+      "d_shared_latent_cut": 3584,
+      "d_expert_intermediate": 3072,
+      "routed_experts_total": 384,
+      "active_experts_top_k": 8,
+      "total_layer_latent_moe_params": 12734955520,
+      "hypothetical_unshared_fulldim_moe_params": 25367150592,
+      "parameter_reduction_from_shared_cut_x": 1.9919,
+      "shared_index_broadcast_floats_read": 10752,
+      "unfused_16branch_floats_read": 57344,
+      "shared_index_read_reduction_x": 5.333,
+      "measured_cut_spectra": {
+        "k3": {
+          "down_proj_shape": [
+            3584,
+            7168
+          ],
+          "up_proj_shape": [
+            7168,
+            3584
+          ],
+          "structural_bipartite_cut_rank_max": 3584,
+          "down_proj_stable_rank": 952.418,
+          "up_proj_stable_rank": 1036.486,
+          "down_proj_top64_energy_frac": 0.0486,
+          "up_proj_top64_energy_frac": 0.0531
+        },
+        "k31": {
+          "down_proj_shape": [
+            3584,
+            7168
+          ],
+          "up_proj_shape": [
+            7168,
+            3584
+          ],
+          "structural_bipartite_cut_rank_max": 3584,
+          "down_proj_stable_rank": 952.806,
+          "up_proj_stable_rank": 1039.745,
+          "down_proj_top64_energy_frac": 0.0486,
+          "up_proj_top64_energy_frac": 0.053
+        }
+      }
+    },
+    "shared_input_right_subspace_coupling": {
+      "mla_qa_vs_kva_shared_x7168": {
+        "k3": {
+          "d_in": 7168,
+          "k": 32,
+          "top_k_right_subspace_overlap": 0.086991,
+          "haar_random_null": 0.004464,
+          "enrichment_over_haar_x": 19.486,
+          "stable_rank_a": 455.768,
+          "stable_rank_b": 110.571
+        },
+        "k31": {
+          "d_in": 7168,
+          "k": 32,
+          "top_k_right_subspace_overlap": 0.089715,
+          "haar_random_null": 0.004464,
+          "enrichment_over_haar_x": 20.096,
+          "stable_rank_a": 453.627,
+          "stable_rank_b": 111.276
+        }
+      },
+      "intra_expert_w1_vs_w3_shared_z3584": [
+        {
+          "model": "k3",
+          "expert_idx": 0,
+          "d_in": 3584,
+          "k": 32,
+          "top_k_right_subspace_overlap": 0.041095,
+          "haar_random_null": 0.008929,
+          "enrichment_over_haar_x": 4.603,
+          "stable_rank_a": 781.784,
+          "stable_rank_b": 781.786
+        },
+        {
+          "model": "k3",
+          "expert_idx": 1,
+          "d_in": 3584,
+          "k": 32,
+          "top_k_right_subspace_overlap": 0.053507,
+          "haar_random_null": 0.008929,
+          "enrichment_over_haar_x": 5.993,
+          "stable_rank_a": 782.733,
+          "stable_rank_b": 783.401
+        },
+        {
+          "model": "k31",
+          "expert_idx": 0,
+          "d_in": 3584,
+          "k": 32,
+          "top_k_right_subspace_overlap": 0.040879,
+          "haar_random_null": 0.008929,
+          "enrichment_over_haar_x": 4.578,
+          "stable_rank_a": 782.749,
+          "stable_rank_b": 781.663
+        },
+        {
+          "model": "k31",
+          "expert_idx": 1,
+          "d_in": 3584,
+          "k": 32,
+          "top_k_right_subspace_overlap": 0.053176,
+          "haar_random_null": 0.008929,
+          "enrichment_over_haar_x": 5.956,
+          "stable_rank_a": 780.378,
+          "stable_rank_b": 782.614
+        }
+      ],
+      "all_couplings_enriched_above_haar": true
+    },
+    "synthetic_pathway_visibility_audit": {
+      "isotropic_gaussian_inputs": {
+        "level1_isolated_down_proj_w4_rel_err": 0.16338,
+        "level4_composed_latent_moe_pathway_w4_rel_err": 0.20578,
+        "pathway_attenuation_ratio": 1.2595
+      },
+      "router_cone_aligned_synthetic_inputs": {
+        "level1_isolated_down_proj_w4_rel_err": 0.16537,
+        "level4_composed_latent_moe_pathway_w4_rel_err": 0.20242,
+        "pathway_attenuation_ratio": 1.224
+      },
+      "scope_fence": "Router-cone-aligned synthetic probes yield only a modest error shift relative to isotropic probes and MUST NOT be interpreted as native Kimi multi-layer hidden-state qualification; native 1T-parameter Kimi hidden states remain unmeasured under Mac 36 GB boundaries."
+    }
+  },
+  "cross_checkpoint_exact_delta_wkdl_v1": {
+    "tensors_evaluated": 24,
+    "raw_target_bytes_evaluated": 27298304,
+    "cold_bit_exact_sha256_verified_all_tensors": true,
+    "random_access_16kib_single_block": {
+      "tensor_tested": "block_sparse_moe.routed_expert_up_proj.weight",
+      "block_idx": 2,
+      "block_bytes": 16384,
+      "cold_single_block_decode_us": 785.46,
+      "bit_exact": true
+    },
+    "storage_accounting_bytes": {
+      "standalone_raw_k31": 27298304,
+      "standalone_zlib9_k31": 22218548,
+      "standalone_lzma_k31": 21275968,
+      "xor_delta_zlib9": 13947388,
+      "xor_delta_lzma": 12324152,
+      "wkdl_v1_delta_plus_metadata": 12398790,
+      "wkdl_v1_metadata_only": 35466,
+      "decoder_code_charged_bytes": 2450,
+      "reference_k3_lzma_bytes": 21256136,
+      "single_target_cold_charged_total_bytes": 33657376,
+      "single_target_cold_loses_to_standalone_lzma_as_proven_by_PQ_CERT_17": true,
+      "two_checkpoint_archive_standalone_lzma_bytes": 42532104,
+      "two_checkpoint_archive_wkdl_charged_bytes": 33657376,
+      "two_checkpoint_archive_net_savings_pct": 20.866,
+      "marginal_delta_compression_vs_standalone_lzma_pct": 41.724,
+      "shuffled_unrelated_reference_wkdl_bytes": 24852665,
+      "shuffled_reference_destroys_delta_gain": true
+    },
+    "wkdl_block_mode_histogram": {
+      "MODE_0_IDENTICAL": 1,
+      "MODE_1_BF16_PLANE_DELTA_LZMA": 773,
+      "MODE_2_U8_MODSUB_LZMA": 739,
+      "MODE_3_XOR_LZMA": 155,
+      "MODE_4_RAW_PASSTHROUGH": 0
+    },
+    "per_tensor_family_breakdown": {
+      "LatentMoE_BF16": {
+        "raw_bytes": 6341632,
+        "standalone_zlib9_bytes": 5035229,
+        "standalone_lzma_bytes": 4554352,
+        "xor_delta_zlib9_bytes": 4135459,
+        "xor_delta_lzma_bytes": 3552232,
+        "exact_unchanged_bytes": 2745157
+      },
+      "Router_F32": {
+        "raw_bytes": 3584,
+        "standalone_zlib9_bytes": 3308,
+        "standalone_lzma_bytes": 3420,
+        "xor_delta_zlib9_bytes": 25,
+        "xor_delta_lzma_bytes": 92,
+        "exact_unchanged_bytes": 3584
+      },
+      "MLA_BF16": {
+        "raw_bytes": 6305792,
+        "standalone_zlib9_bytes": 5015732,
+        "standalone_lzma_bytes": 4530812,
+        "xor_delta_zlib9_bytes": 4151067,
+        "xor_delta_lzma_bytes": 3566856,
+        "exact_unchanged_bytes": 2703451
+      },
+      "MXFP4_E8M0_Scale": {
+        "raw_bytes": 2064384,
+        "standalone_zlib9_bytes": 238570,
+        "standalone_lzma_bytes": 215068,
+        "xor_delta_zlib9_bytes": 122738,
+        "xor_delta_lzma_bytes": 114264,
+        "exact_unchanged_bytes": 1947813
+      },
+      "MXFP4_E2M1_Packed": {
+        "raw_bytes": 12582912,
+        "standalone_zlib9_bytes": 11925709,
+        "standalone_lzma_bytes": 11972316,
+        "xor_delta_zlib9_bytes": 5538099,
+        "xor_delta_lzma_bytes": 5090708,
+        "exact_unchanged_bytes": 6472497
+      }
+    },
+    "three_checkpoint_lineage_chain_audit": {
+      "three_standalone_lzma_bytes": 18232344,
+      "sequential_chain_w0_d01_d12_charged_bytes": 10747888,
+      "star_delta_w0_d01_d02_charged_bytes": 13069733,
+      "two_hop_chain_cold_decode_ms": 230.081,
+      "two_hop_chain_bit_exact": true
+    },
+    "encode_wall_ms": 16401.278,
+    "cold_full_decode_wall_ms": 568.5
+  },
+  "mod5_survivor_bilinear_stage3_cad": {
+    "replayed_100k_stream_survivors": 171,
+    "stage1_closed_in_100k_stream": 99829,
+    "stage3_max_nodes_per_orbit_budget": 2500,
+    "stage3_full_cone_closed_survivors": 0,
+    "stage3_remaining_open_at_budget": 171,
+    "cumulative_100k_cohort_full_cone_closed": 99829,
+    "cumulative_100k_cohort_closure_rate_pct": 99.829,
+    "total_cad_nodes_explored": 3244,
+    "total_certified_dyadic_leaves": 483,
+    "cpp23_stage3_wall_s": 0.04,
+    "cone_closure_boundary_and_exceptional_strata_included": true,
+    "independent_exact_python_fraction_tree_audit": {
+      "audited_orbit_idx": null,
+      "leaf_count": 0,
+      "leaves_verified_exact_over_Q": 0,
+      "all_leaves_verified_exact_over_Q": false,
+      "s_inf_16facet_partition_coverage_verified": false,
+      "compressed_reusable_tree_witness_lzma_bytes": 0,
+      "interior_q_nonemptiness_spot_checked": 16
+    },
+    "sample_per_orbit_outcomes": [
+      {
+        "orbit_idx": 200,
+        "s1": 524287,
+        "s2": 33538843,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 443,
+        "s1": 1089511,
+        "s2": 33554398,
+        "closed": false,
+        "nodes": 17,
+        "leaves": 2
+      },
+      {
+        "orbit_idx": 926,
+        "s1": 196607,
+        "s2": 33522683,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 1167,
+        "s1": 237567,
+        "s2": 33554266,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 2157,
+        "s1": 507903,
+        "s2": 33554111,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 2565,
+        "s1": 393087,
+        "s2": 33551358,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 2824,
+        "s1": 393087,
+        "s2": 33546230,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 4086,
+        "s1": 1507311,
+        "s2": 33549279,
+        "closed": false,
+        "nodes": 17,
+        "leaves": 2
+      },
+      {
+        "orbit_idx": 4613,
+        "s1": 57063,
+        "s2": 32472030,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 5138,
+        "s1": 65205,
+        "s2": 32472030,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 5545,
+        "s1": 1048575,
+        "s2": 32543927,
+        "closed": false,
+        "nodes": 17,
+        "leaves": 2
+      },
+      {
+        "orbit_idx": 6351,
+        "s1": 61307,
+        "s2": 33553374,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 6392,
+        "s1": 524287,
+        "s2": 33544914,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 6880,
+        "s1": 237551,
+        "s2": 31389597,
+        "closed": false,
+        "nodes": 22,
+        "leaves": 7
+      },
+      {
+        "orbit_idx": 7173,
+        "s1": 61283,
+        "s2": 33553407,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 7223,
+        "s1": 1048575,
+        "s2": 32562739,
+        "closed": false,
+        "nodes": 17,
+        "leaves": 2
+      },
+      {
+        "orbit_idx": 9308,
+        "s1": 34749,
+        "s2": 33554400,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 9393,
+        "s1": 393215,
+        "s2": 33553118,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      },
+      {
+        "orbit_idx": 9749,
+        "s1": 11775,
+        "s2": 33554431,
+        "closed": false,
+        "nodes": 15,
+        "leaves": 0
+      },
+      {
+        "orbit_idx": 9983,
+        "s1": 1048575,
+        "s2": 32542707,
+        "closed": false,
+        "nodes": 16,
+        "leaves": 1
+      }
+    ],
+    "certified_global_mod5_theorem_status": {
+      "lower_bound": 2,
+      "upper_bound": 3,
+      "global_d_min_5_remains_2_or_3": true,
+      "why_honest_fence_holds": "Even for orbits closed universally across cl(Cone(s1)) x cl(Cone(s2)) by Stage-3 CAD, the 100,000-orbit cohort is a stratified sample of ~10.15M interior G_400 orbits (plus any orbits exceeding the 2,500-node Stage-3 budget remain OPEN_AT_BUDGET), so global 2 <= d_min^{1L-add-ReLU}(5) <= 3 is preserved strictly without overclaim."
+    }
+  },
+  "all_verdicts_pass": true
+}
