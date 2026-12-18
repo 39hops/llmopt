@@ -16,11 +16,18 @@ import argparse
 import json
 from pathlib import Path
 import sys
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from llmopt.weightspace.linear_query_alignment_quotient_comms_and_came_v4 import (  # noqa: E402
+    ENGINE_ACTIONS_24,
+    CertifiedAdaptiveMathEngineV4,
+    deserialize_cold_engine_query_v4,
+    serialize_cold_engine_query_v4,
+)
 from llmopt.weightspace.phase_p_reconciliation_typed_bpl_came2_and_248k_sound import (  # noqa: E402
     ENGINE_ACTIONS_14,
     CertifiedAdaptiveMathEngineV2,
@@ -29,7 +36,6 @@ from llmopt.weightspace.phase_p_reconciliation_typed_bpl_came2_and_248k_sound im
 from llmopt.weightspace.phase_q_reconciliation_exact_integrity_and_alg_kernels import (  # noqa: E402
     ENGINE_ACTIONS_18,
     CertifiedAdaptiveMathEngineV3,
-    deserialize_cold_engine_query_v3,
     serialize_cold_engine_query_v3,
 )
 
@@ -37,24 +43,29 @@ from llmopt.weightspace.phase_q_reconciliation_exact_integrity_and_alg_kernels i
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="adaptive_math_engine_cli",
-        description="Flagship A Certified Adaptive Mathematical Computation Engine CLI (CAME_v2 & CAME_v3).",
+        description="Flagship A Certified Adaptive Mathematical Computation Engine CLI (CAME_v2, CAME_v3 & CAME_v4).",
     )
     sub = parser.add_subparsers(dest="subcommand", required=True)
 
     p_act = sub.add_parser("actions", help="List supported mathematical execution actions.")
-    p_act.add_argument("--engine", choices=("v2", "v3"), default="v2", help="Engine generation (v2=14 actions, v3=18 actions).")
+    p_act.add_argument(
+        "--engine",
+        choices=("v2", "v3", "v4"),
+        default="v2",
+        help="Engine generation (v2=14 actions, v3=18 actions, v4=24 actions).",
+    )
 
     p_pack = sub.add_parser("pack", help="Pack a label-free JSON query into a SHA-256-sealed cold artifact.")
     p_pack.add_argument("input_json", type=Path, help="Input label-free JSON query specification.")
     p_pack.add_argument("output_came", type=Path, help="Output CAME cold artifact path.")
     p_pack.add_argument(
         "--schema",
-        choices=("CAME_v1", "CAME_v2", "CAME_v3"),
+        choices=("CAME_v1", "CAME_v2", "CAME_v3", "CAME_v4"),
         default="CAME_v2",
-        help="Cold artifact schema tag (defaults to CAME_v2 for backward CLI compatibility; pass CAME_v3 for economical v3).",
+        help="Cold artifact schema tag (defaults to CAME_v2 for backward CLI compatibility; pass CAME_v3 or CAME_v4 for newer actions).",
     )
 
-    p_insp = sub.add_parser("inspect", help="Inspect a cold CAME_v1/CAME_v2/CAME_v3 query artifact and rank candidate actions.")
+    p_insp = sub.add_parser("inspect", help="Inspect a cold CAME_v1..CAME_v4 query artifact and rank candidate actions.")
     p_insp.add_argument("artifact", type=Path, help="Input CAME cold artifact path.")
 
     p_solve = sub.add_parser("solve", help="Solve and prospectively certify a cold CAME query artifact.")
@@ -67,7 +78,13 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     if args.subcommand == "actions":
-        if args.engine == "v3":
+        if args.engine == "v4":
+            payload = {
+                "engine_version": "CAME_v4",
+                "supported_actions": list(ENGINE_ACTIONS_24),
+                "count": len(ENGINE_ACTIONS_24),
+            }
+        elif args.engine == "v3":
             payload = {
                 "engine_version": "CAME_v3",
                 "supported_actions": list(ENGINE_ACTIONS_18),
@@ -84,7 +101,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.subcommand == "pack":
         raw_q = json.loads(args.input_json.read_text(encoding="utf-8"))
-        if args.schema == "CAME_v3":
+        if args.schema == "CAME_v4":
+            sealed = serialize_cold_engine_query_v4(raw_q, schema="CAME_v4")
+        elif args.schema == "CAME_v3":
             sealed = serialize_cold_engine_query_v3(raw_q, schema="CAME_v3")
         else:
             sealed = serialize_cold_engine_query_v2(raw_q, schema=args.schema)
@@ -103,16 +122,24 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.subcommand == "inspect":
         raw_b = args.artifact.read_bytes()
-        schema, _ = deserialize_cold_engine_query_v3(raw_b)
-        eng = CertifiedAdaptiveMathEngineV3() if schema == "CAME_v3" else CertifiedAdaptiveMathEngineV2()
+        schema, _ = deserialize_cold_engine_query_v4(raw_b)
+        eng: Any = (
+            CertifiedAdaptiveMathEngineV4()
+            if schema == "CAME_v4"
+            else (CertifiedAdaptiveMathEngineV3() if schema == "CAME_v3" else CertifiedAdaptiveMathEngineV2())
+        )
         plan = eng.inspect_cold_artifact(raw_b)
         print(json.dumps(plan, indent=2))
         return 0
 
     if args.subcommand == "solve":
         raw_b = args.artifact.read_bytes()
-        schema, _ = deserialize_cold_engine_query_v3(raw_b)
-        eng = CertifiedAdaptiveMathEngineV3() if schema == "CAME_v3" else CertifiedAdaptiveMathEngineV2()
+        schema, _ = deserialize_cold_engine_query_v4(raw_b)
+        eng = (
+            CertifiedAdaptiveMathEngineV4()
+            if schema == "CAME_v4"
+            else (CertifiedAdaptiveMathEngineV3() if schema == "CAME_v3" else CertifiedAdaptiveMathEngineV2())
+        )
         result = eng.solve_cold_artifact(raw_b)
         rendered = json.dumps(result, indent=2)
         if args.out is not None:

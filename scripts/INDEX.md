@@ -1219,6 +1219,19 @@ Generate the 6 multi-panel publication figures for Phase Q directly from the 6 c
 - `gen_fig_q06(r6: dict[str, Any], out_dir: Path) -> Path`
 - `main() -> None`
 
+### scripts/gen_phase_r_figures.py
+Generate the 6 multi-panel publication figures for Phase R directly from the 6 committed JSON receipts under `logs/research_2026_12_17r/`.
+
+- `_load(name: str) -> dict[str, Any]`
+- `_setup_style() -> None`
+- `gen_fig_r01(r1: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_r02(r2: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_r03(r3: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_r04(r4: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_r05(r5: dict[str, Any], out_dir: Path) -> Path`
+- `gen_fig_r06(r6: dict[str, Any], out_dir: Path) -> Path`
+- `main() -> int`
+
 ### scripts/gen_policy_labels.py
 Per-state syndrome-policy labels (the qLDPC decoder, generalized from the root to EVERY node of the winning derivation).
 
@@ -1668,6 +1681,12 @@ Phase I `§§7, 8 BIDIRECTIONAL-SEARCH-0-AND-TANGENT-ADJOINT-DUALITY-0`: Driver 
 - `_git_head() -> str`
 - `main() -> None`
 
+### scripts/study_bitwise_hierarchical_residue_and_multiscale_arith.py
+Driver for Phase R Suite 2: Bitwise Hierarchical Exact Arithmetic 64..65,536 Bits vs. GMP/MPFR/ax::bigint (Addendum §5), Residue-Native Multi-Channel RNS Execution (Addendum §6), Multiscale Residual & Expansion Arithmetic (Addendum §7), and State Reconstruction vs. Observable Preservation Precision Separation (Addendum §8).
+
+- `_sha256_file(path: Path) -> str`
+- `main() -> int`
+
 ### scripts/study_blind_law_optimizer_port_ham_scaling_versionspace_and_meta.py
 Phase M `PRE-REG BLIND-LAW-OPT-1-PORT-HAM-1-AMORT-SCALING-0-VERSIONSPACE-0-AND-LOCAL-GLOBAL-0`: Executes:   1. `BLIND-LAW-OPTIMIZER-QUALIFICATION-1` (`§16` & `§3.5`): 100% live-timed (`0` modeled multipliers),      zero-fixture-ID black-box `(f, grad, hv)` oracle pipeline across `14` tasks incl. adversarial      `eps`-broken symmetries, `S_n` projected-oracle Newton vs spontaneous symmetry-breaking saddles,      and stationary indefinite saddle escape.   2. `PORT-HAMILTONIAN-NATURAL-PRECOND-1` (`§17`): `4 Geometries x 3 Dynamics = 12-Cell` factorial +      nonlinear MLP function discovery + `M = 1..16` multi-purpose amortization crossover.   3. `OPERATOR-AMORTIZATION-SCALING-LAWS-0` (`§18` & Foundation AI): `Q^*(n, r, eps)` across      `n = 512..8192`, 2D Kronecker Sylvester baseline, non-amortizable controls, and `WQOT\x02`      `d = 4..24` companion vs orthonormal Arnoldi-Hessenberg conditioning cliff.   4. `INFORMATION-GAIN-VERSION-SPACE-SEARCH-0` (`§19` & `§3.5`), `LOCAL-GLOBAL-CONSTRUCTIBILITY-0` (`§20`),      and `BOUNDED-META-REPRESENTATION-SELECTION-0` (`§21`, `physics/0004057`).
 
@@ -1777,6 +1796,12 @@ Phase C Study 4: `COMPLEX-REPRESENTATION-0`, Decoding Gate (§10), Multi-Frequen
 - `run_synthetic_controls_and_qwen_bf16_study() -> dict[str, Any]` — §9 & §10: Synthetic positive/negative controls, continuous `anti_mass` crossover sweep,
 - `run_four_contract_symbolic_archive_study() -> dict[str, Any]` — §2K & §14: Separate the four reconstruction contracts on the 128-network rational
 - `main() -> None`
+
+### scripts/study_compositional_binding_primitive_mastery_and_interfaces.py
+Driver for Phase R Suite 3 (Flagship A): Standalone Primitive Mastery (§3.1 & §4.1), Explicit vs. Learned Variable Binding & 12-Architecture Compositional Invocation (§4), Cross-Specialist Intermediate Interface Compatibility (§5), and Layer-2 Causal Bifurcation + 2-Intermediate Slot Routing (§13).
+
+- `_sha256_file(path: Path) -> str`
+- `main() -> int`
 
 ### scripts/study_compositional_gauge_input_geom_error_gram_and_qwen_prov.py
 Phase N `PRE-REG COMPOSITIONAL-GAUGE-0-INPUT-GEOM-0-ERROR-GRAM-0-AND-QWEN-PROV-2`: Executes:   1. `COMPOSITIONAL-GAUGE-REPRESENTATION-0` (`§10`) & `SHARED-COMPOSITIONAL-OPERATOR-STRUCTURE-0` (`§11`):      8 gauge representations of `f(x) = B A x = (B S^-1)(S A) x`, local-compression collapse      counterexamples vs zero-runtime-overhead offline gauge balancing, exact nonlinear transformer      gauge admissibility (`RMSNorm`, `RoPE` planar `SO(2)`, `SwiGLU`/`SiTU-GLU`, `GQA`), and shared      operator generators `W_i = U C_i V^T + R_i` (`100%` bytes charged) across shared-core cohorts,      permuted twins, parameter-close Jacobian-opposite traps, and Haar-random negative controls.   2. `INPUT-CONDITIONAL-TASK-GEOMETRY-0` (`§12`):      end-to-end 24-layer next-token Fisher VJP pullback across 4 benign input families + outlier      stress on complete locally cached `Qwen2.5-0.5B-Instruct` (`0` network bytes) + retained      `Qwen3.8-27B` `L23`, testing `G_k ~ G_shared + dG_k` and `Global-Mean`, `Single-Family`,      `Shared + Low-Rank`, and `Minimax Worst-Family DRO` static bit allocations.   3. `ERROR-GRAM-SPARSITY-AND-JOINT-REPAIR-0` (`§13 & §3.5`) &      `FACTORIZED-REPAIR-EXECUTION-QUALIFICATION-1` (`§14 & §3.5`):      closed `(S, S+1)` Two-Sided Golub–Kahan Lanczos (`forward & adjoint residuals ~ 1e-14`),      complete `5 x 5` unnormalized transported-error Gram matrix `K_{ij} = <v_i, v_j>` across      `Qwen3.8 L59..L63` + `PN_CERT_8` cut-error bounds + 5-way multi-layer joint/blockwise repair,      and isolated 5-way execution benchmark (`Packed 4b`, `Packed 5b`, `KL Mixed`, `4b + Dense`,      `4b + Factorized`) across `T in {1, 8, 64, 356}`.   4. `QWEN38-VENDOR-BF16-LATE-ATTN-WRPR-2` (`§15 & §3.4` — Banked Study Executed Within Local Shards):      identical-layer, identical-projection provenance control across `L23` (`v_proj, k_proj, q_proj,      o_proj`) & `L22` (`out_proj`) comparing pristine Vendor `BF16` (`Shard 7`), `WHOLE-0T` Arm `C`,      and pre-quantized `W4` counterfactuals, plus uniform `1.0 + w` `Qwen3NextRMSNorm` reconciliation      across all 3 Shard-18 `mtp.*` norms (`Vendor L51..L63` kept explicitly banked).
@@ -1964,6 +1989,12 @@ Phase I `§§5, 13, 14 GROKKING-CAPACITY-0-ENERGY-LANDSCAPE-0-AND-LANG-BRIDGE-1`
 - `_git_head() -> str`
 - `main() -> None`
 
+### scripts/study_hierarchical_multiscale_discovery_and_symbolic_state.py
+Driver for Phase R Suite 4 (Flagships B & C): Hierarchical Multiscale Mathematical Law Discovery Across 8..1,024-Bit Separations (§§6–7), Symbolic Exact State Retention vs. Materialized Arithmetic (§8), and Reusable-Library / E-Graph MathIR Synthesis (§19).
+
+- `_sha256_file(path: Path) -> str`
+- `main() -> int`
+
 ### scripts/study_high_precision_learning_divergence_and_phase_transitions.py
 Phase Q — Suite 4 Driver: `PRE-REG PHASE-Q-SUITE-4-HIGH-PRECISION-LEARNING-TRAJECTORY-DIVERGENCE-AND-PHASE-TRANSITIONS`
 
@@ -2053,6 +2084,13 @@ Phase P Suite 5 Driver — Bounded (`< 110 MiB` of `2.0 GiB` Cap, `0` Full Shard
 
 - `main() -> None`
 
+### scripts/study_kimi_shared_subspace_wkdl_v2_mod5_blowup_and_lean_r.py
+Phase R Suite 6 Driver — Kimi L43 Shared Input-Subspace Compression (§15 & §3.8), Uncapped Binary O(1) `WKDL\x02` Random-Access Container & Unmaterialized Block-Streamed Execution (§16 & §3.7), Modulo-5 Diagonal Blow-Up / Weyl-Tree Full-Cone Farkas Stage-3 CAD + Pure-Fraction Verification (§17 & §18), and Cumulative Lean 4 Verification (`214 / 214` Propositions, §22).
+
+- `_sha256_file(p: Path) -> str`
+- `_git_head() -> str`
+- `main() -> int`
+
 ### scripts/study_kimi_visibility_exact_delta_and_mod5_stage3_cad.py
 Phase Q Suite 6 Driver — Read-Only Kimi-K3 / K3.1-Pro Arithmetic Tensor-Cut & Visibility (§25), Cold-Decoded Reference-Charged Cross-Checkpoint Exact Delta Container WKDL v1 (§26), and Modulo-5 Survivor Full-Cone Bilinear Box-Farkas Stage-3 CAD (§28).
 
@@ -2122,6 +2160,12 @@ Learning Dynamics, Phase-Space Portraits, Classical Dynamical Reference Systems 
 - `_step_stateful_momentum(net: _TwoLayerTanh, moms: list[torch.Tensor], x_b: torch.Tensor, y_b: torch.Tensor, lr: float, beta: float) -> float`
 - `_run_4cde_neural_trajectories_precision_and_eos() -> dict[str, Any]`
 - `main() -> None`
+
+### scripts/study_linear_query_alignment_quotient_comms_and_came_v4.py
+Driver for Phase R Suite 5: GPT's 5p-5 Linear-Query Quadratic Symbol Alignment (§10), Exact & Approximate Functional Quotient Communication Lower Bounds (§11), 9-Metric Functional Quotient Training Stability & 3-Seed Representation Lifecycle (§§12, 14), and 24-Action CertifiedAdaptiveMathEngineV4 (`CAME_v4`, §21 & Addendum §9).
+
+- `_sha256_file(path: Path) -> str`
+- `main() -> int`
 
 ### scripts/study_math_ir_discovery_compositional_and_fmdl3.py
 Phase D `§3 EXECUTABLE-MATH-IR-0`, `§4 FUNCTION-DISCOVERY-0`, `§5 COMPOSITIONAL-STRUCTURE-0`, `§6 LEARN-RETAIN-EXECUTE-1`, & `§10 FUNCTIONAL-MDL-3`.
@@ -2345,6 +2389,12 @@ Phase Q — Suite 2 Driver: `PRE-REG PHASE-Q-SUITE-2-RECONCILIATION-EXACT-INTEGR
 - `_git_head() -> str`
 - `_git_branch() -> str`
 - `main() -> None`
+
+### scripts/study_phase_r_reconciliation_global_precision_and_mobius.py
+Driver for Phase R Suite 1: Additive Phase Q Reconciliation (§3), 8,192-Bit End-to-End Extreme-Precision Reference (Addendum §1), Reverse Global Precision Demotion & 7-Region Boolean Möbius Interaction Atlas (Addendum §§2–3), and Certified Global Precision Resource Allocation (Addendum §4 & Main §9.1).
+
+- `_sha256_file(path: Path) -> str`
+- `main() -> int`
 
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).

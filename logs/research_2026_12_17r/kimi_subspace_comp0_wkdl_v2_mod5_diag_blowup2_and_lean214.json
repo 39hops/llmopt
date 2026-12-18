@@ -1,0 +1,504 @@
+{
+  "phase": "R",
+  "suite": "R6_kimi_shared_subspace_wkdl_v2_mod5_diagonal_blowup_and_lean_214",
+  "scipy_imported": false,
+  "kimi_shared_input_subspace_compression": {
+    "newly_acquired_external_bytes": 0,
+    "verified_kimi_k31_text_config": {
+      "num_experts": 896,
+      "num_experts_per_token": 16,
+      "hidden_act": "situ",
+      "activation_situ_beta": 4.0,
+      "activation_situ_linear_beta": 25.0,
+      "expert0_top16_hit_rate_on_router_cone_probes": 0.95
+    },
+    "mla_qa_kva_7168d_shared_subspace_compression": {
+      "F1_Native_BF16": {
+        "cold_charged_bytes": 30277632,
+        "param_frobenius_rel_err": 0.0,
+        "heldout_structured_output_rel_err": 0.0,
+        "heldout_isotropic_output_rel_err": 0.0
+      },
+      "F2_Independent_INT4_Block64": {
+        "cold_charged_bytes": 7903762,
+        "param_frobenius_rel_err": 0.107761,
+        "heldout_structured_output_rel_err": 0.108259,
+        "heldout_isotropic_output_rel_err": 0.107431
+      },
+      "F3_Independent_LowRank48_Plus_INT4": {
+        "cold_charged_bytes": 9461888,
+        "param_frobenius_rel_err": 0.100887,
+        "heldout_structured_output_rel_err": 0.101811,
+        "heldout_isotropic_output_rel_err": 0.100724
+      },
+      "F4_Shared_RightSingular96_Plus_INT4": {
+        "cold_charged_bytes": 9646066,
+        "param_frobenius_rel_err": 0.098475,
+        "heldout_structured_output_rel_err": 0.099323,
+        "heldout_isotropic_output_rel_err": 0.098328
+      },
+      "F5_TaskWeighted_JointShared96_Plus_INT4": {
+        "cold_charged_bytes": 9646481,
+        "param_frobenius_rel_err": 0.106925,
+        "heldout_structured_output_rel_err": 0.108042,
+        "heldout_isotropic_output_rel_err": 0.106679
+      },
+      "F6_Shared64_Plus_SparseOutlier8_INT4": {
+        "cold_charged_bytes": 9188103,
+        "param_frobenius_rel_err": 0.098097,
+        "heldout_structured_output_rel_err": 0.099113,
+        "heldout_isotropic_output_rel_err": 0.097986
+      }
+    },
+    "expert0_w1_w3_3584d_shared_subspace_compression": {
+      "Native_OCP_MXFP4_4p25bw": {
+        "cold_charged_bytes": 11698176,
+        "param_frobenius_rel_err": 0.0,
+        "pathway_rel_err_silu_control": 0.0,
+        "pathway_rel_err_situ_beta4_lin25": 0.0
+      },
+      "Independent_INT3_Block64": {
+        "cold_charged_bytes": 8009217,
+        "param_frobenius_rel_err": 0.265598,
+        "pathway_rel_err_silu_control": 0.338189,
+        "pathway_rel_err_situ_beta4_lin25": 0.338344
+      },
+      "Independent_LowRank32_Plus_INT3": {
+        "cold_charged_bytes": 9104062,
+        "param_frobenius_rel_err": 0.248377,
+        "pathway_rel_err_silu_control": 0.300638,
+        "pathway_rel_err_situ_beta4_lin25": 0.300876
+      },
+      "Shared_RightSingular64_Plus_INT3": {
+        "cold_charged_bytes": 9463850,
+        "param_frobenius_rel_err": 0.245475,
+        "pathway_rel_err_silu_control": 0.295783,
+        "pathway_rel_err_situ_beta4_lin25": 0.296112
+      },
+      "TaskWeighted_JointShared64_Plus_INT3": {
+        "cold_charged_bytes": 9447305,
+        "param_frobenius_rel_err": 0.251256,
+        "pathway_rel_err_silu_control": 0.302175,
+        "pathway_rel_err_situ_beta4_lin25": 0.302514
+      }
+    },
+    "compositional_latent_gauge_F7_rmsnorm_audit": {
+      "naive_orthogonal_rotation_ignoring_rmsnorm_gain_rel_err": 0.078065,
+      "gain_absorbed_orthogonal_gauge_rel_err": 4.136978108899028e-15
+    },
+    "competing_hypotheses_verdict": {
+      "shared_vs_independent_lowrank_mla_structured_win": true,
+      "native_qat_mxfp4_beats_posthoc_lowrank_int3_at_matched_bytes": true,
+      "scope_fence": "Shared right-singular basis amortization beats independent low-rank basis duplication at matched cold bytes on coupled MLA projections, whereas inside LatentMoE experts native QAT OCP MXFP4 (4.25 b/w) already absorbs bulk redundancy so lossy post-hoc 3-bit shared-basis approximations incur >10% pathway distortion. Native 2.8T multi-layer hidden states remain unmeasured."
+    },
+    "wall_s": 60.931
+  },
+  "multi_checkpoint_wkdl_v2_random_access_and_streaming": {
+    "schema": "WKDL_v2_binary_fixed_stride",
+    "uncapped_tensors_packed": 24,
+    "uncapped_raw_target_bytes": 206211584,
+    "max_single_tensor_bytes_uncapped": 51380224,
+    "all_24_uncapped_tensors_sha256_bit_exact": true,
+    "binary_index_and_header_bytes": 204534,
+    "total_32kib_blocks": 6300,
+    "o1_cold_random_access_benchmark": {
+      "json_header_bytes_parsed_on_block_read": 0,
+      "cold_32kib_decode_us_at_24_tensors": 141.63,
+      "cold_32kib_decode_us_at_2400_tensors": 63.4,
+      "latency_ratio_2400_over_24": 0.448
+    },
+    "fail_closed_integrity_negative_controls": {
+      "payload_1bit_flip_rejected": true,
+      "index_digest_flip_rejected": true,
+      "wrong_reference_block_rejected": true,
+      "truncated_container_rejected": true
+    },
+    "unmaterialized_49mib_block_streamed_matvec": {
+      "tensor_name": "block_sparse_moe.routed_expert_up_proj.weight",
+      "tensor_raw_bytes": 51380224,
+      "peak_decoded_target_buffer_bytes": 32768,
+      "working_target_memory_reduction_x": 1568.0,
+      "rel_err_vs_materialized_fp64": 4.277107738992236e-16,
+      "stream_exec_wall_ms": 360.74
+    },
+    "uncapped_storage_accounting_bytes": {
+      "raw_k31_bytes": 206211584,
+      "standalone_zlib6_k31_bytes": 167681852,
+      "standalone_lzma1_k31_bytes": 157560520,
+      "wkdl_v2_container_bytes": 112797573,
+      "marginal_delta_savings_vs_standalone_lzma1_pct": 28.41,
+      "two_checkpoint_standalone_lzma1_bytes": 315061020,
+      "two_checkpoint_wkdl_v2_charged_bytes": 270301173,
+      "two_checkpoint_net_savings_pct": 14.207,
+      "single_target_cold_charged_loses_to_standalone": true,
+      "multi_checkpoint_note": "Retained Kimi archive contains 2 genuine independent checkpoints (K3 & K3.1-Pro); no synthetic 3rd checkpoint is conflated with real lineage."
+    },
+    "mode_histogram": {
+      "MODE_0_IDENTICAL": 1,
+      "MODE_1_BF16_PLANE_ZLIB": 5225,
+      "MODE_2_U8_SUB_ZLIB": 1074,
+      "MODE_3_XOR_LZMA1": 0,
+      "MODE_4_RAW": 0
+    },
+    "encode_wall_ms": 29802.76,
+    "cold_full_verify_wall_ms": 1268.82,
+    "wall_s": 80.921
+  },
+  "mod5_diagonal_blowup_stage3_and_tensor_geometry": {
+    "phase_q_stage3_baseline_closed": 0,
+    "phase_r_diagonal_blowup_survivors_tested": 171,
+    "max_nodes_per_orbit_budget": 25000,
+    "diagonal_blowup_full_cone_closed_survivors": 171,
+    "remaining_open_at_budget": 0,
+    "cumulative_100k_cohort_full_cone_closed": 100000,
+    "total_cad_nodes_visited": 139255,
+    "total_certified_leaves": 69713,
+    "cpp23_wall_s": 29.6246,
+    "why_diagonal_blowup_broke_phase_q_barrier": "Independent interval lower-bounding of v_{rc} = alpha_r - alpha_c and -v_{rc} = alpha_c - alpha_r breaks anti-symmetry (inf_B(v) + inf_B(-v) = -width_B(v) < 0 instead of v + (-v) == 0), permitting nearly-affine boundary rays of cl(Cone(s_2)) compensated by gamma_r = -beta_r^mid * M to escape at every finite box depth. Branching on exact diagonal hyperplanes (v <= 0 vs v >= 0, covering v < 0, v = 0, v > 0) and decomposing the Farkas dual over non-negative pairwise/Weyl gap rays delta_k >= 0 with pure {-1, 0, +1} integer matrices preserves anti-symmetry identically without dyadic interval loss.",
+    "independent_pure_python_fraction_tree_audit": {
+      "exported_witness_available": true,
+      "audited_orbit_idx": 19236,
+      "interior_cone_nonempty_over_Q": true,
+      "recursive_root_to_leaf_exact_q_verified": true,
+      "total_tree_nodes": 25,
+      "internal_exhaustive_splits_verified": 12,
+      "farkas_leaves_verified_exact_over_Q": 13,
+      "simplex_span_leaves_verified_exact": 0,
+      "all_diagonal_strata_v_lt0_v_eq0_v_gt0_covered": true
+    },
+    "sample_per_orbit_outcomes": [
+      {
+        "orbit_idx": 200,
+        "s1": 524287,
+        "s2": 33538843,
+        "closed": true,
+        "nodes": 677,
+        "leaves": 339
+      },
+      {
+        "orbit_idx": 443,
+        "s1": 1089511,
+        "s2": 33554398,
+        "closed": true,
+        "nodes": 477,
+        "leaves": 239
+      },
+      {
+        "orbit_idx": 926,
+        "s1": 196607,
+        "s2": 33522683,
+        "closed": true,
+        "nodes": 135,
+        "leaves": 68
+      },
+      {
+        "orbit_idx": 1167,
+        "s1": 237567,
+        "s2": 33554266,
+        "closed": true,
+        "nodes": 1019,
+        "leaves": 510
+      },
+      {
+        "orbit_idx": 2157,
+        "s1": 507903,
+        "s2": 33554111,
+        "closed": true,
+        "nodes": 909,
+        "leaves": 455
+      },
+      {
+        "orbit_idx": 2565,
+        "s1": 393087,
+        "s2": 33551358,
+        "closed": true,
+        "nodes": 771,
+        "leaves": 386
+      },
+      {
+        "orbit_idx": 2824,
+        "s1": 393087,
+        "s2": 33546230,
+        "closed": true,
+        "nodes": 1103,
+        "leaves": 552
+      },
+      {
+        "orbit_idx": 4086,
+        "s1": 1507311,
+        "s2": 33549279,
+        "closed": true,
+        "nodes": 471,
+        "leaves": 236
+      },
+      {
+        "orbit_idx": 4613,
+        "s1": 57063,
+        "s2": 32472030,
+        "closed": true,
+        "nodes": 39,
+        "leaves": 20
+      },
+      {
+        "orbit_idx": 5138,
+        "s1": 65205,
+        "s2": 32472030,
+        "closed": true,
+        "nodes": 51,
+        "leaves": 26
+      },
+      {
+        "orbit_idx": 5545,
+        "s1": 1048575,
+        "s2": 32543927,
+        "closed": true,
+        "nodes": 239,
+        "leaves": 120
+      },
+      {
+        "orbit_idx": 6351,
+        "s1": 61307,
+        "s2": 33553374,
+        "closed": true,
+        "nodes": 1063,
+        "leaves": 532
+      },
+      {
+        "orbit_idx": 6392,
+        "s1": 524287,
+        "s2": 33544914,
+        "closed": true,
+        "nodes": 865,
+        "leaves": 433
+      },
+      {
+        "orbit_idx": 6880,
+        "s1": 237551,
+        "s2": 31389597,
+        "closed": true,
+        "nodes": 49,
+        "leaves": 25
+      },
+      {
+        "orbit_idx": 7173,
+        "s1": 61283,
+        "s2": 33553407,
+        "closed": true,
+        "nodes": 789,
+        "leaves": 395
+      },
+      {
+        "orbit_idx": 7223,
+        "s1": 1048575,
+        "s2": 32562739,
+        "closed": true,
+        "nodes": 679,
+        "leaves": 340
+      }
+    ],
+    "certified_global_mod5_width_fence": {
+      "lower_bound": 2,
+      "upper_bound": 3,
+      "global_d_min_5_remains_2_or_3": true,
+      "tensor_rank_vs_relu_bridge_note": "Complex/real flattening rank of the Z_5 addition indicator tensor is p = 5, whereas 3 additive ReLUs implement Z_p addition for every p >= 2 via nonlinear argmax rank jump (PQ_CERT_5 / PR_CERT_20)."
+    },
+    "q_e_pi_rational_4096b_sign_refinement": {
+      "provenance": "CONDITIONAL_ON_AlgIndEPi: AlgebraicIndependent Q ![Real.exp 1, Real.pi] (external Lean v4.34.1 theorem OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_pi at openai/math 0a7d702ba75d / d8a83e95f278, kernel-replayed via lean4lean --fresh by A. Sutherland 2026-12-12; experimental isolated llmopt module, NOT baked into axiom unconditional runtime)",
+      "symbolic_difference_of_squares_quotient_verified": true,
+      "cf_convergent_steps": 540,
+      "numerator_certified_status": "CERTIFIED_NONZERO_SIGN",
+      "numerator_certified_sign": -1,
+      "denominator_certified_sign": 1,
+      "quotient_certified_sign": -1,
+      "required_interval_bits": 2048,
+      "out_of_fragment_abstention_preserved": true
+    },
+    "wall_s": 32.782
+  },
+  "lean_formal_verification_214": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+    "prior_192_reverified": true,
+    "prior_propositions_count": 192,
+    "new_phase_r_theorems_verified": 22,
+    "cumulative_lean_propositions_verified": 214,
+    "all_22_new_verified": true,
+    "all_214_cumulative_verified": true,
+    "zero_sorry": true,
+    "zero_native_decide": true,
+    "zero_warnings": true,
+    "standard_axioms_only": true,
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phase_r_lean_compile_wall_s": 5.0024,
+    "formal_vs_runtime_qualification_fence": "Lean 4 theorems prove ideal algebraic, real-analytic, communication-quotient, and Farkas cone identities under stated hypotheses; compiled C++23/NEON kernels, WKDL v2 binary parsers, and arbitrary-precision implementations are qualified separately against independent exact Fraction/mpmath.iv oracles.",
+    "certificates": [
+      {
+        "cert_id": "PR_CERT_1",
+        "category": "linear_query_quadratic_mixed_difference_identity",
+        "theorem_name": "pr_cert_1_linear_query_quadratic_mixed_difference_identity",
+        "claim_summary": "Proves \u00a710.1 / \u00a722.1: over any CommRing R, for F(a,b,c) = (A(a) + B(b))^2 - C(c), the 4-point mixed difference F(a,b,c0) - F(a,b0,c0) - F(a0,b,c0) + F(a0,b0,c0) cancels C(c0) and all univariate squares identically to yield 2*(A(a) - A(a0))*(B(b) - B(b0)).",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_2",
+        "category": "nonzero_mixed_difference_and_5p_minus_5_query_count",
+        "theorem_name": "pr_cert_2_nonzero_mixed_difference_and_5p_minus_5_query_count",
+        "claim_summary": "Proves \u00a710.1 / \u00a722.2: in any Field F with (2 : F) != 0 (all odd prime fields F_p), injectivity of A, B on distinct anchors a1 != a0, b1 != b0 implies K = 2*(A(a1)-A(a0))*(B(b1)-B(b0)) != 0, and 1 + (p - 1) + (p - 1) + (p - 1) + (p - 1) + (p - 1) = 5*p - 4 while fixed-c0 + c-sweep = (4*p - 4) + (p - 1) = 5*p - 5.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_3",
+        "category": "exact_anchor_reconstruction_5p_minus_5",
+        "theorem_name": "pr_cert_3_exact_anchor_reconstruction_5p_minus_5",
+        "claim_summary": "Proves \u00a710.1 / \u00a722.3: for any Field F with (2 : F) != 0 and A(a1) != A(a0), B(b1) != B(b0), the normalized ratios u(a), v(b) equal (A(a)-A(a0))/(A(a1)-A(a0)) and (B(b)-B(b0))/(B(b1)-B(b0)), and F(a,b0,c0) + F(a0,b,c0) - F(a0,b0,c0) + K*u(a)*v(b) + F(a0,b0,c) - F(a0,b0,c0) = F(a,b,c) identically.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_4",
+        "category": "functional_quotient_equivalence_relation",
+        "theorem_name": "pr_cert_4_functional_quotient_equivalence_relation",
+        "claim_summary": "Proves \u00a711 / \u00a722.4: for any two-party computation F : X -> Y -> Z, observational indistinguishability x ~ x' <-> (\u2200 y, F x y = F x' y) is a formal Equivalence relation (reflexive, symmetric, transitive).",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_5",
+        "category": "deterministic_one_way_message_alphabet_lower_bound",
+        "theorem_name": "pr_cert_5_deterministic_one_way_message_alphabet_lower_bound",
+        "claim_summary": "Proves \u00a711 / \u00a722.5: if dec(enc(x), y) = F(x, y) for all x, y, then enc(x) = enc(x') implies x ~_F x', and any N pairwise-inequivalent sender states rep : Fin N -> X inject into M, forcing N <= Fintype.card M.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_6",
+        "category": "quadratic_and_power_map_quotient_cardinalities",
+        "theorem_name": "pr_cert_6_quadratic_and_power_map_quotient_cardinalities",
+        "claim_summary": "Proves \u00a711.1 / \u00a722.6: over any Field F with char != 2, x^2 = y^2 <-> (x = y \\/ x = -y) with x != -x for x != 0 (exact 2-to-1 pairing yielding (p+1)/2 = 10 classes at p=19), and for p - 1 = d * q, d * ((1 + q) - 1) = p - 1 (yielding 1 + 18/3 = 7 classes for cubes mod 19).",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_7",
+        "category": "approximate_communication_packing_and_jung_triangle_gap",
+        "theorem_name": "pr_cert_7_approximate_communication_packing_and_jung_triangle_gap",
+        "claim_summary": "Proves \u00a711.2 / \u00a722.7: (1) if |F(x, y0) - F(x', y0)| > 2*eps, no single decoded output z satisfies |F(x,y0) - z| <= eps and |F(x',y0) - z| <= eps simultaneously; and (2) for the 2D equilateral triangle of side L = (19/10)*eps < 2*eps, EVERY candidate common center (cx, cy) has average (hence max) squared vertex distance >= L^2 / 3 = (361/300)*eps^2 > eps^2.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_8",
+        "category": "sufficient_working_precision_dot_product_bound",
+        "theorem_name": "pr_cert_8_sufficient_working_precision_dot_product_bound",
+        "claim_summary": "Proves Addendum \u00a74 / \u00a722.8: for m >= 1, S > 0, eps > 0, if unit roundoff satisfies 0 < u <= eps / (m * (S + eps)), then m * u < 1 and Wilkinson's bound (m * u / (1 - m * u)) * S <= eps.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_9",
+        "category": "exact_signed_kulisch_accumulator_width_bound",
+        "theorem_name": "pr_cert_9_exact_signed_kulisch_accumulator_width_bound",
+        "claim_summary": "Proves Addendum \u00a74 / \u00a722.9: if N integer product terms satisfy |t_i| <= b with N * b <= B < 2^(W - 1), then their exact sum lies strictly inside (-2^(W - 1), 2^(W - 1)), preventing signed W-bit overflow.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_10",
+        "category": "global_precision_kkt_equalization_and_ceiling_soundness",
+        "theorem_name": "pr_cert_10_global_precision_kkt_equalization_and_ceiling_soundness",
+        "claim_summary": "Proves \u00a79.1 / \u00a722.10: under u_l = 2^(-p_l*) = eps * c_l / (a_l * sum_j c_j) (a_l > 0, c_l > 0), each weighted error contribution equals eps * c_l / sum_j c_j, their total sum equals eps identically, and any rounded-up precision policy with u_l' <= u_l satisfies sum_l a_l * u_l' <= eps.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_11",
+        "category": "multiscale_residual_amplification_and_misidentified_dominant_blowup",
+        "theorem_name": "pr_cert_11_multiscale_residual_amplification_and_misidentified_dominant_blowup",
+        "claim_summary": "Proves \u00a7\u00a76-7 / \u00a722.11: peeling g1 from f(x) = f0(x) + 2^(-k)*g1(x) via g1_hat = 2^k*((f + eta) - f0_hat) yields exact error g1_hat - g1 = 2^k*((f0 - f0_hat) + eta); hence |f0 - f0_hat| >= mu > 0 forces |g1_hat - g1| >= 2^k*(mu - |eta|) regardless of arithmetic precision, while exact f0_hat = f0 and |eta| <= 2^(-k)*eps gives |g1_hat - g1| <= eps.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_12",
+        "category": "symbolic_iterated_cubic_recurrence_and_valuation_law",
+        "theorem_name": "pr_cert_12_symbolic_iterated_cubic_recurrence_and_valuation_law",
+        "claim_summary": "Proves \u00a78.1 / \u00a722.12: over any CommMonoid R, t steps of x_{k+1} = x_k^3 satisfy iterCube x0 t = x0 ^ (3 ^ t), and at t = 12 the exact exponent is 3^12 = 531,441.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_13",
+        "category": "delayed_carry_save_base2_56_overflow_free_sum_identity",
+        "theorem_name": "pr_cert_13_delayed_carry_save_base2_56_overflow_free_sum_identity",
+        "claim_summary": "Proves Addendum \u00a75 / \u00a720 / \u00a722.13: accumulating K <= 256 unsigned 56-bit limbs (a_{k,i} < 2^56) into 64-bit lane sums S_i = sum_k a_{k,i} guarantees S_i < 2^64 (zero lane wraparound!) and exact multi-precision value preservation sum_i S_i * B^i = sum_k sum_i a_{k,i} * B^i.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_14",
+        "category": "modular_crt_signed_uniqueness_and_overflow_wrap_fence",
+        "theorem_name": "pr_cert_14_modular_crt_signed_uniqueness_and_overflow_wrap_fence",
+        "claim_summary": "Proves Addendum \u00a76 / \u00a722.14: (1) if z1 \u2261 z2 (mod M) and |z1| <= B, |z2| <= B with 2*B < M, then z1 = z2 uniquely; and (2) when M = 2*B (2*B < M violated!), z1 = B and z2 = -B satisfy M | (z1 - z2) and |z1|, |z2| <= B yet z1 != z2 for B > 0 (justifying fail-closed RNS guards).",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_15",
+        "category": "residue_native_unmaterialized_dag_homomorphism",
+        "theorem_name": "pr_cert_15_residue_native_unmaterialized_dag_homomorphism",
+        "claim_summary": "Proves Addendum \u00a76 / \u00a722.15: for any ring homomorphism pi_m : Z -> R_m into a residue ring, unmaterialized residue-space matrix multiplication and polynomial DAG evaluation equal the projection of the exact integer matrix/polynomial DAG identically.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_16",
+        "category": "dual_observable_adjoint_exact_identity_and_second_order_bound",
+        "theorem_name": "pr_cert_16_dual_observable_adjoint_exact_identity_and_second_order_bound",
+        "claim_summary": "Proves \u00a721 / \u00a722.16: for A*x = b, primal residual r_x = b - A*x_hat, and dual residual r_z = c - A^T*z_hat, c^T*(x - x_hat) = z_hat^T*r_x + r_z^T*(x - x_hat) identically (reducing to c^T*(x - x_hat) = z^T*r_x when r_z = 0), and |c^T*x - (c^T*x_hat + z_hat^T*r_x)| <= sum_j |r_{z,j}|*|x_j - x_hat_j|.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_17",
+        "category": "positive_diagonal_relu_gauge_equivalence_vs_l2_penalty_divergence",
+        "theorem_name": "pr_cert_17_positive_diagonal_relu_gauge_equivalence_vs_l2_penalty_divergence",
+        "claim_summary": "Proves \u00a712 / \u00a722.17: for s > 0, scaling (w1, w2) -> (s*w1, w2/s) preserves (w2/s)*max(s*w1*x, 0) = w2*max(w1*x, 0) identically for ALL x in R, yet for w > 0 and s != 1, (s*w)^2 + (w/s)^2 > 2*w^2 strictly (proving weight-decay / Euclidean SGD dynamics diverge from gauge-equivalent twins).",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_18",
+        "category": "mod5_diagonal_uv_bijection_and_weyl_gap_telescoping",
+        "theorem_name": "pr_cert_18_mod5_diagonal_uv_bijection_and_weyl_gap_telescoping",
+        "claim_summary": "Proves \u00a717 / \u00a722.18: (1) exact invertibility of u = (a_r + a_c)/2, v = a_r - a_c <-> a_r = u + v/2, a_c = u - v/2 isolating a_r = a_c <-> v = 0 with trichotomy v < 0 \\/ v = 0 \\/ v > 0; and (2) in an ordered Weyl chamber a0 <= a1 <= a2 <= a3 <= a4 with gaps d_k = a_{k+1} - a_k >= 0, a4 - a0 = d0 + d1 + d2 + d3 >= 0 while naive interval subtraction [0,1] - [0,1] = [-1,1] has spurious -1.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_19",
+        "category": "full_cone_closure_weyl_farkas_exclusion_certificate",
+        "theorem_name": "pr_cert_19_full_cone_closure_weyl_farkas_exclusion_certificate",
+        "claim_summary": "Proves \u00a717 / \u00a722.19: on cl(Cone(s1)) x cl(Cone(s2)) where h1_m >= 0 and h2_m >= 0 everywhere (including cone boundaries h = 0) and C_a_m <= alpha_{r_m} - alpha_{c_m}, C_b_m <= beta_{r_m} - beta_{c_m}, any non-negative Farkas dual y_m >= 0 with sum y_m = 1, sum y_m*(gamma_r - gamma_c) = 0, sum y_m*C_a_m*h1_m >= 0, and sum y_m*C_b_m*h2_m >= 0 refutes margin separation <= -1 universally.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_20",
+        "category": "bipartite_cut_rank_vs_quotient_alphabet_and_kimi896_cut",
+        "theorem_name": "pr_cert_20_bipartite_cut_rank_vs_quotient_alphabet_and_kimi896_cut",
+        "claim_summary": "Proves \u00a718 / \u00a722.20: (1) if T(x, y) = sum_{r < R} u_r(x)*v_r(y) over a finite field Fq of cardinality Fintype.card Fq, any N pairwise-inequivalent sender classes inject into (Fin R -> Fq), forcing N <= (Fintype.card Fq)^R; and (2) reconciles exact Kimi-K3/K3.1 L43 896-expert routed parameter savings.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_21",
+        "category": "shared_input_subspace_basis_parameter_savings",
+        "theorem_name": "pr_cert_21_shared_input_subspace_basis_parameter_savings",
+        "claim_summary": "Proves \u00a715: sharing a single rank-r right-singular input basis V in R^(d_in x r) across K >= 2 coupled projections (m_1, ..., m_K) strictly reduces basis parameters by (K - 1) * d_in * r > 0 or doubles rank from r to K*r at identical basis storage K * d_in * r.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PR_CERT_22",
+        "category": "stationary_point_first_order_blindness_and_second_order_precision",
+        "theorem_name": "pr_cert_22_stationary_point_first_order_blindness_and_second_order_precision",
+        "claim_summary": "Proves \u00a79.1 / Addendum \u00a74: at a stationary point f'(x0) = 0, the first-order sensitivity proxy |0| * |delta| = 0 vanishes for arbitrarily large perturbations |delta|, whereas quadratic curvature (1/2)*M2*delta^2 exceeds eps whenever |delta| > sqrt(2*eps/M2) and satisfies (1/2)*M2*delta^2 <= eps whenever |delta|^2 <= 2*eps/M2.",
+        "status": "VERIFIED"
+      }
+    ]
+  },
+  "all_verdicts_pass": true,
+  "total_wall_s": 241.007,
+  "provenance": {
+    "git_baseline_commit": "77c48eb2c7c2392358d481c34d436836e0adae56",
+    "source_module": "llmopt/weightspace/kimi_shared_subspace_wkdl_v2_mod5_blowup_and_lean_r.py",
+    "source_module_sha256": "25cf82fad54b7e575d5528bfa8a662526612cde3394d5237332e76918e8f3855",
+    "driver_script": "scripts/study_kimi_shared_subspace_wkdl_v2_mod5_blowup_and_lean_r.py",
+    "driver_script_sha256": "61dd1e34dc44ddde662504d4348e01226249cd1ea0821e58ef136830c34e7c03",
+    "output_receipt": "logs/research_2026_12_17r/kimi_subspace_comp0_wkdl_v2_mod5_diag_blowup2_and_lean214.json"
+  }
+}
