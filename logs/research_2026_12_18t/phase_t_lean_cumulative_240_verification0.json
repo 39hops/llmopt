@@ -1,0 +1,112 @@
+{
+  "all_10_new_verified": true,
+  "all_240_cumulative_verified": true,
+  "all_verdicts_pass": true,
+  "certificates": [
+    {
+      "category": "t0_exact_g2_503x_refutation_and_outward_returned_float_enclosure",
+      "cert_id": "PT_CERT_1",
+      "claim_summary": "Proves T0 repair: (1) Phase S heuristic multiplier M_old = (135/100)*2^65 strictly violates 56 * M_old^2 < 35163354183929342559713672979571675776911734187 = 56 * G_exact^2 (by >253,125x in G^2, 503.115x in G); and (2) outward enclosure |y_true - y_sol| <= d_alg and |y_sol - y_f64| <= d_ulp with d_alg + d_ulp <= B <= tol guarantees |y_true - y_f64| <= B <= tol.",
+      "status": "VERIFIED",
+      "study_tag": "T0",
+      "theorem_name": "pt_cert_1_t0_exact_g2_503x_refutation_and_outward_returned_float_enclosure"
+    },
+    {
+      "category": "t1_subvariety_observational_ambiguity_and_witness_separation",
+      "cert_id": "PT_CERT_2",
+      "claim_summary": "Proves T1 F4 ambiguity law: any two programs f1(x0,x1,x2) = g(x1) and f2(x0,x1,x2) = g(x0 + x2) agree identically on every observation drawn from the subvariety x1 = x0 + x2, yet remain globally distinct at off-variety witness (0, 1, 0) whenever g(1) != g(0).",
+      "status": "VERIFIED",
+      "study_tag": "T1",
+      "theorem_name": "pt_cert_2_t1_subvariety_observational_ambiguity_and_witness_separation"
+    },
+    {
+      "category": "t2_constructive_odd_integer_biorder_witness_strict_margin",
+      "cert_id": "PT_CERT_3",
+      "claim_summary": "Proves T2 realizability witness (`329,462 / 329,462` masks): for integer row threshold k_r and column rank j_c, setting u_r = 2*k_r - 1 and v_c = -2*j_c yields u_r + v_c != 0 (zero tie degeneracy, |u_r + v_c| >= 1) and (0 < u_r + v_c <-> j_c < k_r).",
+      "status": "VERIFIED",
+      "study_tag": "T2",
+      "theorem_name": "pt_cert_3_t2_constructive_odd_integer_biorder_witness_strict_margin"
+    },
+    {
+      "category": "t2_stage4_simplex_surjection_midpoint_cover_identity",
+      "cert_id": "PT_CERT_4",
+      "claim_summary": "Proves T2 Stage-4 midpoint bisection soundness (`244` newly closed orbits): for any vectors va, vb and weights aa >= 0, ab >= 0 with midpoint m = (1/2)*(va + vb), if aa <= ab then aa*va + ab*vb = (2*aa)*m + (ab - aa)*vb with non-negative weights summing to aa + ab, and symmetrically if ab <= aa, proving conv(V) subseteq conv((V\\{va}) U {m}) U conv((V\\{vb}) U {m}).",
+      "status": "VERIFIED",
+      "study_tag": "T2",
+      "theorem_name": "pt_cert_4_t2_stage4_simplex_surjection_midpoint_cover_identity"
+    },
+    {
+      "category": "t2_shared_vector_2x2_minor_insufficiency_orientation_theorem",
+      "cert_id": "PT_CERT_5",
+      "claim_summary": "Proves T2 shared-vector orientation necessity: vanishing 2x2 minor z0*h1 - z1*h0 = 0 is NOT sufficient for non-negative shared-ray factorization z = delta * h (delta >= 0, h >= 0), witnessed by z = (-1, -2) and h = (1, 2) > 0 where (-1)*2 - (-2)*1 = 0 yet no delta >= 0 gives delta*1 = -1.",
+      "status": "VERIFIED",
+      "study_tag": "T2",
+      "theorem_name": "pt_cert_5_t2_shared_vector_2x2_minor_insufficiency_orientation_theorem"
+    },
+    {
+      "category": "t3_parametric_butterfly_stage_cost_inductive_law",
+      "cert_id": "PT_CERT_6",
+      "claim_summary": "Proves T3 general divide-and-conquer cost law: any radix-2 transform with c0 primitive operations per butterfly pair satisfies 2 * T(c0, k) = c0 * k * 2^k for all k : \u2115, giving exact op counts 24,576 (c0=1), 49,152 (c0=2), and 98,304 (c0=4) at n = 4,096 (k = 12), all strictly below 4^12 = 16,777,216.",
+      "status": "VERIFIED",
+      "study_tag": "T3",
+      "theorem_name": "pt_cert_6_t3_parametric_butterfly_stage_cost_inductive_law"
+    },
+    {
+      "category": "t3_aligned_butterfly_collapse_and_box_escape",
+      "cert_id": "PT_CERT_7",
+      "claim_summary": "Proves T3.C plateau mechanism: composing two aligned 2x2 butterfly stages (a1,b1;c1,d1) and (a2,b2;c2,d2) collapses algebraically to a single 2x2 kernel ((a2*a1+b2*c1), (a2*b1+b2*d1); ...), and composing [[2,1],[1,-2]] with [[2,1],[1,2]] (entries in [-2,2]) produces entry 5 > 3 outside the [-3,3] 1-stage search box.",
+      "status": "VERIFIED",
+      "study_tag": "T3",
+      "theorem_name": "pt_cert_7_t3_aligned_butterfly_collapse_and_box_escape"
+    },
+    {
+      "category": "t4_factored_diag_lowrank_equivalence_and_param_reduction",
+      "cert_id": "PT_CERT_8",
+      "claim_summary": "Proves T4 structured operator factorization: unmaterialized evaluation ((sum_i (x_i * dL_i) * B_{i,j}) * dR_j) + sum_k (sum_i x_i * U_{i,k}) * V_{k,j} equals dense matmul sum_i x_i * (dL_i * B_{i,j} * dR_j + sum_k U_{i,k} * V_{k,j}) identically, while at d = 4096, r = 4 active parameters 2*d + 2*d*r = 40,960 < 16,777,216 = d^2.",
+      "status": "VERIFIED",
+      "study_tag": "T4",
+      "theorem_name": "pt_cert_8_t4_factored_diag_lowrank_equivalence_and_param_reduction"
+    },
+    {
+      "category": "t5_convex_shrinkage_eigenvalue_floor_and_trace_invariance",
+      "cert_id": "PT_CERT_9",
+      "claim_summary": "Proves T5 shrinkage regularization guarantees: for any empirical quadratic form q = v^T S v >= 0, mean variance mu > 0, norm_sq = ||v||^2 >= 0, and shrinkage alpha in [0, 1], (1 - alpha)*q + alpha*mu*norm_sq >= alpha*mu*norm_sq (strictly positive floor when alpha > 0, v != 0) and trace (1 - alpha)*(d*mu) + alpha*(d*mu) = d*mu is preserved for every alpha.",
+      "status": "VERIFIED",
+      "study_tag": "T5",
+      "theorem_name": "pt_cert_9_t5_convex_shrinkage_eigenvalue_floor_and_trace_invariance"
+    },
+    {
+      "category": "t6_covariant_adamw_conjugacy_and_balanced_gauge_wd_minimum",
+      "cert_id": "PT_CERT_10",
+      "claim_summary": "Proves T6 optimizer geometry laws: (1) under positive ReLU rescaling w1_tw = s*w1 with transformed Adam moments m1_tw = m1/s and sqrt_v1_tw = sqrt_v1/s (s > 0), the covariant AdamW step (1 - lr*wd)*w1_tw - lr*s*(m1_tw / (sqrt_v1_tw + eps/s)) equals s * ((1 - lr*wd)*w1 - lr*(m1 / (sqrt_v1 + eps))) identically; and (2) the Euclidean L2 penalty (s*a)^2 + (b/s)^2 >= 2*a*b achieves equality iff s*a = b/s.",
+      "status": "VERIFIED",
+      "study_tag": "T6",
+      "theorem_name": "pt_cert_10_t6_covariant_adamw_conjugacy_and_balanced_gauge_wd_minimum"
+    }
+  ],
+  "cumulative_lean_propositions_verified": 240,
+  "evaluation_module_sha256": "cab32bfadf72c6bfad2d35fe69bbaa5e18c6482fd88d5e6b11d20bf402c895f0",
+  "experiment_id": "phase_t_lean_cumulative_240_verification_2026_12_18t",
+  "formal_vs_runtime_qualification_fence": "Lean 4 theorems prove universally quantified algebraic, convex-hull, recurrence, shrinkage, and optimizer-conjugacy laws under explicit hypotheses; finite rational/interval checks (`Fraction`, `mpmath.iv`, `axiom_sym`), compiled C++23 kernels, and empirical held-out benchmarks are qualified separately in their respective study receipts.",
+  "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "new_phase_t_theorems_verified": 10,
+  "observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "phase_t_lean_compile_wall_s": 8.4047,
+  "prior_230_reverified": true,
+  "prior_propositions_count": 230,
+  "scipy_imported": false,
+  "standard_axioms_only": true,
+  "total_cumulative_compile_wall_s": 93.23,
+  "verdicts": {
+    "all_10_new_phase_t_theorems_verified": true,
+    "all_230_historical_propositions_live_reverified": true,
+    "cumulative_240_zero_sorry_zero_native_decide_standard_axioms": true
+  },
+  "zero_native_decide": true,
+  "zero_sorry": true,
+  "zero_warnings": true
+}

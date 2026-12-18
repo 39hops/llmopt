@@ -7978,6 +7978,69 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_18t/phase_t0_numerical_errata_and_claim_ledger0.json": {
+   "bytes": 20782,
+   "exists": true,
+   "sha256": "d12b1caf626c1a40676d2c008fff1ccc7422dcffaae4f8c723692a8c26552a12",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t1_learned_dag_ablation_and_macros0.json": {
+   "bytes": 44202,
+   "exists": true,
+   "sha256": "da84497e0d7545d4aa4077a5aa5f2c4116b3a6520c32baff487c001624218102",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t2_mod5_stage4_audit_and_cad0.json": {
+   "bytes": 10126,
+   "exists": true,
+   "sha256": "646a4bce3236eb6b38d1a1f20f56f93c1bce3c9611f136d869963e899e25827c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt0.json": {
+   "bytes": 53114,
+   "exists": true,
+   "sha256": "d1ece56ffc713f74ebc9b6983ef3766c634c0655811e72dea7097c6a52bf1394",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t4_structured_transformers_and_kernels0.json": {
+   "bytes": 39278,
+   "exists": true,
+   "sha256": "966f9c334835991214ae8aec0b878a92e65df92e5fd51acf9df9cc34e6ae9057",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t5_domain_robust_shrinkage0.json": {
+   "bytes": 33309,
+   "exists": true,
+   "sha256": "be75a7f26f6cafd0cf3c9db36044c722461ec87434b7a8638b53fe727f9b22d5",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t6_optimizer_gauge_geometry0.json": {
+   "bytes": 13166,
+   "exists": true,
+   "sha256": "4211e6f13ebd045bea616bb46c92cbe88af735c9c25e2f6e1ebdf165e86bb2b9",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t7_boundary_sampling_and_adaptive_precision0.json": {
+   "bytes": 17968,
+   "exists": true,
+   "sha256": "87d7819495da870cf322329a999963edabff71703aecf7c23f178928943deb1c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t_lean_cumulative_240_verification0.json": {
+   "bytes": 7553,
+   "exists": true,
+   "sha256": "ab413ac8deb0c7d54cf4c611c84358c19dc70c6410e18a61277d71ad35fa74d6",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,
