@@ -7936,6 +7936,48 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_18s/end_to_end_learned_dag_binding1_hidden_schedule_and_reuse.json": {
+   "bytes": 10955,
+   "exists": true,
+   "sha256": "5f01d286d4ec98e3c6c6cf28f1e2b47a096106fe5648d05de4cc5bfe89d0e34d",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18s/fractal_weight_prior0_spectral_invariance_and_training.json": {
+   "bytes": 29748,
+   "exists": true,
+   "sha256": "9afc47e3ee8e55c0255c5808da153b2a4ae260d1f4294d88baf4c0f7c8b7a60c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18s/mod5_exhaustive_10146710_census3_and_lean_phase_s.json": {
+   "bytes": 26092,
+   "exists": true,
+   "sha256": "1a0dc2bf114b14bbaf4244cbc427cc463539f4cc1e84c5b63710bde39a913cef",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18s/multiscale_operator_reuse0_sierpinski_and_native_qwen_wkdl2.json": {
+   "bytes": 12883,
+   "exists": true,
+   "sha256": "8cce20ab4997cdf5ac4de049496ae858e64c1584817796745245dd815b84e8af",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18s/phase_s_audit_errata0_came_v5_and_alg_precision_geom0.json": {
+   "bytes": 21413,
+   "exists": true,
+   "sha256": "ed7f284fdd34e9700b8f4fc23340baa3c8d23947fcf4de97edb3acd76cf4b398",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18s/trainability_boundary_zoom0_2d_decoder_and_misiurewicz_prec.json": {
+   "bytes": 14101,
+   "exists": true,
+   "sha256": "d5bdb247a5e7e110ff212b5635d98455a91b15216195f2d7913e9ea1b1fb7a85",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

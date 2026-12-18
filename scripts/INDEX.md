@@ -9,7 +9,7 @@ Regenerate: `.venv/bin/python scripts/gen_index.py`
 
 
 ### scripts/adaptive_math_engine_cli.py
-Standalone Usable CLI for Flagship A (`CERTIFIED-ADAPTIVE-MATHEMATICAL-COMPUTATION-ENGINE`, `CAME_v1`, `CAME_v2` & `CAME_v3`):
+Standalone Usable CLI for Flagship A (`CERTIFIED-ADAPTIVE-MATHEMATICAL-COMPUTATION-ENGINE`, `CAME_v1`..`CAME_v5`):
 
 - `build_parser() -> argparse.ArgumentParser`
 - `main(argv: list[str] | None=None) -> int`
@@ -1963,6 +1963,11 @@ Phase H `§§11–13 FRACTAL-RETURN-0-REGIME-ROUTER-0-AND-SCHWARZSCHILD-0`: 1. `
 - `_git_head() -> str`
 - `main() -> None`
 
+### scripts/study_fractal_weight_prior_and_spectral_controls.py
+Phase S Suite 2 Driver: FRACTAL-WEIGHT-PRIOR-0 & Matched Spectral Controls.
+
+- `main() -> int`
+
 ### scripts/study_functional_circuit_complexity.py
 Primary Research Direction: `FUNCTIONAL-CIRCUIT-COMPLEXITY` (`FCC-1..3`, §3), Shared Mathematical Representations & J-Space Conceptual Analogy (§7), and Resource-Bounded `MARC v2` / `MARB v2.4` Minimum Description Length (§13).
 
@@ -2134,6 +2139,11 @@ Phase Q — Suite 5 Driver: `PRE-REG PHASE-Q-SUITE-5-LAYER2-LATENT-MOE-SINGLE-SL
 - `_git_branch() -> str`
 - `main() -> None`
 
+### scripts/study_learned_dag_binding_from_observations.py
+Phase S Suite 5 Driver: END-TO-END-LEARNED-DAG-BINDING-FROM-OBSERVATIONS-1.
+
+- `main() -> int`
+
 ### scripts/study_learning_basins0.py
 Phase D `§7 LEARNING-BASINS-0`: Optimization Basins, Lottery-Ticket Width Redundancy, and Invariant Symmetry Separatrices.
 
@@ -2190,12 +2200,22 @@ Phase E Priority 4 & Priority 5: 1. `MATH-IR-DISCOVERY-GENERALIZATION-1` (§8): 
 - `run_representation_portfolio_study() -> dict[str, Any]`
 - `main() -> None`
 
+### scripts/study_mod5_exhaustive_10m_orbit_stream_and_lean_s.py
+CLI driver for Phase S Suite 6 (`MOD5-EXHAUSTIVE-ORBIT-STREAM-STAGE1-3-CENSUS-3` & Lean 4 `230 / 230`).
+
+- `main() -> int`
+
 ### scripts/study_modular_width_task_geometry_and_qwen38_alloc.py
 Phase J `PRE-REG MODULAR-MIN-WIDTH-0-TASK-GEOMETRY-0-QWEN38-ALLOC-0-AND-RESIDUAL-0`: Driver script executing:   1. `MODULAR-MINIMUM-WIDTH-0` (§5)   2. `TASK-INDUCED-COMPRESSION-GEOMETRY-0` & `TASK-METRIC-BASIS-QUANTIZATION-0` (§8, §10)   3. `QWEN38-ADJOINT-BIT-ALLOC-0` (§9 — strictly read-only on retained `Qwen3.8-27B`      `L22` GDN & `L23` Full-Attention + SwiGLU with disjoint real captured prefixes)   4. `SPECTRAL-RESIDUAL-ACCUMULATION-0` (§11) & `GROUP-ADAPTIVE-REPRESENTATION-0` (§23)
 
 - `_file_sha256(path: Path) -> str`
 - `_git_head() -> str`
 - `main() -> None`
+
+### scripts/study_multiscale_operator_reuse_and_native_qwen.py
+Phase S Suite 4 Driver: MULTISCALE-OPERATOR-REUSE-0 & NATIVE-HIDDEN-STATE-SHARED-SUBSPACE-CALIBRATION-1.
+
+- `main() -> int`
 
 ### scripts/study_nonlinear_mz_hippo_conjugacy_and_excitation.py
 Phase G Priority 4a, Priority 4c, & Priority 5 (`§10 MORI-ZWANZIG-NONLINEAR-1`, `§12 HIPPO-MEMORY-PROJECTION-0`, `§13 DYNAMICAL-CONJUGACY-DISCOVERY-0`, & `§14 PERSISTENT-EXCITATION-LEARNING-0`, `100%` `scipy`-free):
@@ -2394,6 +2414,11 @@ Phase Q — Suite 2 Driver: `PRE-REG PHASE-Q-SUITE-2-RECONCILIATION-EXACT-INTEGR
 Driver for Phase R Suite 1: Additive Phase Q Reconciliation (§3), 8,192-Bit End-to-End Extreme-Precision Reference (Addendum §1), Reverse Global Precision Demotion & 7-Region Boolean Möbius Interaction Atlas (Addendum §§2–3), and Certified Global Precision Resource Allocation (Addendum §4 & Main §9.1).
 
 - `_sha256_file(path: Path) -> str`
+- `main() -> int`
+
+### scripts/study_phase_s_audit_repro_and_precision_geometry.py
+Phase S Suite 1 Driver: Phase R Audit Reproduction, CAME_v5, and Algorithm-Induced Precision Geometry.
+
 - `main() -> int`
 
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
@@ -2620,6 +2645,11 @@ Phase L `PRE-REG STRUCTURAL-RECOVERY-0-TASK-REPAIR-0-SYMMETRY-RESIDUAL-0-AND-POR
 - `_git_head() -> str`
 - `_git_branch() -> str`
 - `main() -> None`
+
+### scripts/study_trainability_boundary_zoom_and_precision.py
+Phase S Suite 3 Driver: TRAINABILITY-BOUNDARY-ZOOM-0 & Misiurewicz Tip Precision Control.
+
+- `main() -> int`
 
 ### scripts/study_transformer_emergence_lab_optimizer_mobius_and_interactions.py
 Phase O — Suite 5 Driver: `PRE-REG PHASE-O-SUITE-5-TRANSFORMER-EMERGENCE-LAB-OPT-MOBIUS-AND-INTERACTION-ATLAS`
