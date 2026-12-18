@@ -1,0 +1,633 @@
+{
+  "all_verdicts_pass": true,
+  "exhaustive_20shard_stage1_3_census": {
+    "all_20_shard_witness_trees_fraction_verified": true,
+    "boundary_and_equal_1743_census": {
+      "fraction_witness_audit": {
+        "farkas_leaves_verified_exact_q": 42,
+        "internal_splits_verified": 41,
+        "total_nodes": 83,
+        "verified": true,
+        "visited_nodes": 83
+      },
+      "orbits_screened": 1743,
+      "remaining_open_orbits": 0,
+      "stage1_exact_i128_closed": 33,
+      "stage3_exact_i128_closed": 1710,
+      "wall_s": 6.119
+    },
+    "certified_global_mod5_width_verdict": {
+      "lower_bound": 2,
+      "status_statement": "2 <= d_min^{1L-add-ReLU}(5) <= 3 retained (10148095/10148453 live G_400 orbits + 52,244,574,011 Stage-0 pairs certified over Q; 358 aligned-Weyl bilinear orbits remain open)",
+      "unconditional_dmin_eq_3_claimed": false,
+      "upper_bound": 3
+    },
+    "cumulative_compute_wall_s": 560.01,
+    "freshly_computed_shards": 20,
+    "interior_10146710_census": {
+      "cumulative_interior_closed_exact_q": 10146352,
+      "cumulative_interior_closed_pct": 99.996472,
+      "orbits_screened": 10146710,
+      "remaining_open_under_unlinked_4ray_weyl_relaxation": 358,
+      "stage1_closed_pct": 99.8519,
+      "stage1_exact_i128_closed": 10131683,
+      "stage1_survivors_escalated_to_stage3": 15027,
+      "stage3_exact_i128_closed": 14669
+    },
+    "live_elapsed_wall_s": 572.834,
+    "max_nodes_per_orbit_budget": 25000,
+    "num_shards": 20,
+    "per_shard_manifest": [
+      {
+        "cert_stream_fnv64": "06d2cd548e86c504",
+        "orbits_screened": 555772,
+        "remaining_open_orbits": 24,
+        "shard_id": 0,
+        "shard_json_sha256": "4c870f8a40857abe33a2e85664b54981165fd62b2dbdd5596bcfdbf78820b2f6",
+        "stage1_exact_i128_closed": 554602,
+        "stage3_exact_i128_closed": 1146,
+        "total_cad_nodes": 192468,
+        "total_exact_i128_leaves": 96710,
+        "wall_s": 31.93
+      },
+      {
+        "cert_stream_fnv64": "1b523f801241c4a9",
+        "orbits_screened": 494885,
+        "remaining_open_orbits": 28,
+        "shard_id": 1,
+        "shard_json_sha256": "79de1b64d3e42740fa5fff8312581d37c7aa42b1c346cc7ee59b6f55018572a3",
+        "stage1_exact_i128_closed": 494303,
+        "stage3_exact_i128_closed": 554,
+        "total_cad_nodes": 122100,
+        "total_exact_i128_leaves": 61144,
+        "wall_s": 17.926
+      },
+      {
+        "cert_stream_fnv64": "f94f0cdcfd257768",
+        "orbits_screened": 567425,
+        "remaining_open_orbits": 37,
+        "shard_id": 2,
+        "shard_json_sha256": "6b08e8a708c64816bf5b14e9acf039eb8693102a84542dd104f612a941c0c97f",
+        "stage1_exact_i128_closed": 565474,
+        "stage3_exact_i128_closed": 1914,
+        "total_cad_nodes": 330595,
+        "total_exact_i128_leaves": 166047,
+        "wall_s": 47.541
+      },
+      {
+        "cert_stream_fnv64": "1ae2573a44fe6b6c",
+        "orbits_screened": 478552,
+        "remaining_open_orbits": 37,
+        "shard_id": 3,
+        "shard_json_sha256": "6891352ea8cecd7306ec63e9627160578bbdcc7aaa179115769e1f6a46427d83",
+        "stage1_exact_i128_closed": 476711,
+        "stage3_exact_i128_closed": 1804,
+        "total_cad_nodes": 635777,
+        "total_exact_i128_leaves": 318629,
+        "wall_s": 73.03
+      },
+      {
+        "cert_stream_fnv64": "862cc9a86105a935",
+        "orbits_screened": 496711,
+        "remaining_open_orbits": 20,
+        "shard_id": 4,
+        "shard_json_sha256": "051ba801481a4fdef83fdaa7623f805850de196611801c342fc57853bf183422",
+        "stage1_exact_i128_closed": 496163,
+        "stage3_exact_i128_closed": 528,
+        "total_cad_nodes": 153986,
+        "total_exact_i128_leaves": 77202,
+        "wall_s": 31.863
+      },
+      {
+        "cert_stream_fnv64": "533d20f6be213c66",
+        "orbits_screened": 485206,
+        "remaining_open_orbits": 7,
+        "shard_id": 5,
+        "shard_json_sha256": "553f6d2907126f4d2e6c95623e64edc71dfca82ba6e8d337e60d0e616980d64b",
+        "stage1_exact_i128_closed": 484691,
+        "stage3_exact_i128_closed": 508,
+        "total_cad_nodes": 137325,
+        "total_exact_i128_leaves": 68873,
+        "wall_s": 19.872
+      },
+      {
+        "cert_stream_fnv64": "5ff7b98c61323892",
+        "orbits_screened": 511801,
+        "remaining_open_orbits": 2,
+        "shard_id": 6,
+        "shard_json_sha256": "ec8283f6f88a694bc6cf56dbd4d91dc3b043aa52d07bf8f731385d3a8173be26",
+        "stage1_exact_i128_closed": 511307,
+        "stage3_exact_i128_closed": 492,
+        "total_cad_nodes": 140300,
+        "total_exact_i128_leaves": 70389,
+        "wall_s": 22.324
+      },
+      {
+        "cert_stream_fnv64": "415531d19be42fde",
+        "orbits_screened": 510275,
+        "remaining_open_orbits": 5,
+        "shard_id": 7,
+        "shard_json_sha256": "a53df2a74f53e0451e92e247e7aaac7fe31661bf23f8ea702d494e7e03124f7b",
+        "stage1_exact_i128_closed": 509774,
+        "stage3_exact_i128_closed": 496,
+        "total_cad_nodes": 149507,
+        "total_exact_i128_leaves": 74978,
+        "wall_s": 26.146
+      },
+      {
+        "cert_stream_fnv64": "824216e4dcf46cf8",
+        "orbits_screened": 553844,
+        "remaining_open_orbits": 21,
+        "shard_id": 8,
+        "shard_json_sha256": "72aed9bf4da4b71768e89ba093cf57799fcb7d83a59589766352980d7bc14d24",
+        "stage1_exact_i128_closed": 553237,
+        "stage3_exact_i128_closed": 586,
+        "total_cad_nodes": 152295,
+        "total_exact_i128_leaves": 76386,
+        "wall_s": 25.544
+      },
+      {
+        "cert_stream_fnv64": "1c219d88c09eeb7d",
+        "orbits_screened": 514639,
+        "remaining_open_orbits": 4,
+        "shard_id": 9,
+        "shard_json_sha256": "5332ce9cf166ffec44b0d0d0a81660e6bb7a23121f2566fb3f51f730b4509329",
+        "stage1_exact_i128_closed": 513963,
+        "stage3_exact_i128_closed": 672,
+        "total_cad_nodes": 166227,
+        "total_exact_i128_leaves": 83436,
+        "wall_s": 28.663
+      },
+      {
+        "cert_stream_fnv64": "e70b950c3680e685",
+        "orbits_screened": 523687,
+        "remaining_open_orbits": 6,
+        "shard_id": 10,
+        "shard_json_sha256": "bff9054c8bb16a0d0d78ea14ad4c3ebde028d93116c0a59c93999aa906a1aaed",
+        "stage1_exact_i128_closed": 523067,
+        "stage3_exact_i128_closed": 614,
+        "total_cad_nodes": 152581,
+        "total_exact_i128_leaves": 76581,
+        "wall_s": 26.017
+      },
+      {
+        "cert_stream_fnv64": "1ae2a9818fc636d7",
+        "orbits_screened": 457771,
+        "remaining_open_orbits": 6,
+        "shard_id": 11,
+        "shard_json_sha256": "3df0c0ca154990369ccb35a012165ec50d9163010e6965f044c88ad862644dcf",
+        "stage1_exact_i128_closed": 457222,
+        "stage3_exact_i128_closed": 543,
+        "total_cad_nodes": 132602,
+        "total_exact_i128_leaves": 66554,
+        "wall_s": 25.087
+      },
+      {
+        "cert_stream_fnv64": "22d71f974f7ff966",
+        "orbits_screened": 513754,
+        "remaining_open_orbits": 0,
+        "shard_id": 12,
+        "shard_json_sha256": "c4cf2ece6f9978ba9aecc4643dd22c55eab02ea99ef61b2efd68fdbc38afe427",
+        "stage1_exact_i128_closed": 513245,
+        "stage3_exact_i128_closed": 509,
+        "total_cad_nodes": 135311,
+        "total_exact_i128_leaves": 67910,
+        "wall_s": 23.002
+      },
+      {
+        "cert_stream_fnv64": "fcc7c33d4a9465d4",
+        "orbits_screened": 468709,
+        "remaining_open_orbits": 17,
+        "shard_id": 13,
+        "shard_json_sha256": "b3602844672d91fecc272139f0d7d04004723e8ba21dd5869a4a2c84fdbd1b84",
+        "stage1_exact_i128_closed": 468151,
+        "stage3_exact_i128_closed": 541,
+        "total_cad_nodes": 121709,
+        "total_exact_i128_leaves": 61078,
+        "wall_s": 18.252
+      },
+      {
+        "cert_stream_fnv64": "9acc915250deb1d3",
+        "orbits_screened": 510027,
+        "remaining_open_orbits": 22,
+        "shard_id": 14,
+        "shard_json_sha256": "0d376304274245d9b45a12055b569b46bc023ca09795384205ea7ecd1ad0655e",
+        "stage1_exact_i128_closed": 509455,
+        "stage3_exact_i128_closed": 550,
+        "total_cad_nodes": 144012,
+        "total_exact_i128_leaves": 72183,
+        "wall_s": 20.443
+      },
+      {
+        "cert_stream_fnv64": "bae7fbe98fecd201",
+        "orbits_screened": 466904,
+        "remaining_open_orbits": 4,
+        "shard_id": 15,
+        "shard_json_sha256": "744b440bde35cefa1064bf1056ef5b90b9b4c33108fd77de746bc921ae202516",
+        "stage1_exact_i128_closed": 466402,
+        "stage3_exact_i128_closed": 498,
+        "total_cad_nodes": 132470,
+        "total_exact_i128_leaves": 66466,
+        "wall_s": 20.481
+      },
+      {
+        "cert_stream_fnv64": "895ada50c7b7ebf0",
+        "orbits_screened": 535663,
+        "remaining_open_orbits": 6,
+        "shard_id": 16,
+        "shard_json_sha256": "9323dd450a1782285869c24df4206a31f6be87542718bdbe11d08bf812f7cb53",
+        "stage1_exact_i128_closed": 535099,
+        "stage3_exact_i128_closed": 558,
+        "total_cad_nodes": 133189,
+        "total_exact_i128_leaves": 66859,
+        "wall_s": 20.026
+      },
+      {
+        "cert_stream_fnv64": "5c5e20abe3ade91a",
+        "orbits_screened": 519943,
+        "remaining_open_orbits": 28,
+        "shard_id": 17,
+        "shard_json_sha256": "c0b4ccae3b6d9f5e6787ffef6ed42705efa5b8b4c6b98cdb23f35a39397dca59",
+        "stage1_exact_i128_closed": 519044,
+        "stage3_exact_i128_closed": 871,
+        "total_cad_nodes": 188959,
+        "total_exact_i128_leaves": 94746,
+        "wall_s": 30.587
+      },
+      {
+        "cert_stream_fnv64": "7d5b054268238f72",
+        "orbits_screened": 507233,
+        "remaining_open_orbits": 57,
+        "shard_id": 18,
+        "shard_json_sha256": "8dc858098f71d90188e31bf3b434f5d9c369675a81dd0086cc5d1d3f36542680",
+        "stage1_exact_i128_closed": 506487,
+        "stage3_exact_i128_closed": 689,
+        "total_cad_nodes": 161114,
+        "total_exact_i128_leaves": 80631,
+        "wall_s": 28.362
+      },
+      {
+        "cert_stream_fnv64": "2894c61d87be5420",
+        "orbits_screened": 473909,
+        "remaining_open_orbits": 27,
+        "shard_id": 19,
+        "shard_json_sha256": "b0b3220a0803dad207000425cfe8a6a7bfc40a66036a0aceb3ca24ef11f3d96e",
+        "stage1_exact_i128_closed": 473286,
+        "stage3_exact_i128_closed": 596,
+        "total_cad_nodes": 109747,
+        "total_exact_i128_leaves": 55021,
+        "wall_s": 16.795
+      }
+    ],
+    "resumed_cached_shards": 0,
+    "sample_open_aligned_weyl_survivors": [
+      {
+        "can_s1": 61427,
+        "can_s2": 32472030,
+        "leaves": 32,
+        "nodes": 69,
+        "s1": 61427,
+        "s2": 32472030,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 61427,
+        "can_s2": 33553375,
+        "leaves": 50,
+        "nodes": 105,
+        "s1": 61427,
+        "s2": 33553375,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 31388700,
+        "leaves": 20,
+        "nodes": 46,
+        "s1": 131071,
+        "s2": 31388700,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 31387677,
+        "leaves": 6,
+        "nodes": 21,
+        "s1": 131071,
+        "s2": 31387677,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 33550364,
+        "leaves": 33,
+        "nodes": 72,
+        "s1": 131071,
+        "s2": 33550364,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 33550366,
+        "leaves": 29,
+        "nodes": 64,
+        "s1": 131071,
+        "s2": 33550366,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 33551388,
+        "leaves": 49,
+        "nodes": 103,
+        "s1": 131071,
+        "s2": 33551388,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 33550365,
+        "leaves": 19,
+        "nodes": 47,
+        "s1": 131071,
+        "s2": 33550365,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 33550367,
+        "leaves": 46,
+        "nodes": 99,
+        "s1": 131071,
+        "s2": 33550367,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 33553436,
+        "leaves": 41,
+        "nodes": 86,
+        "s1": 131071,
+        "s2": 33553436,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 31388701,
+        "leaves": 8,
+        "nodes": 25,
+        "s1": 131071,
+        "s2": 31388701,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 32471070,
+        "leaves": 21,
+        "nodes": 47,
+        "s1": 131071,
+        "s2": 32471070,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 33551389,
+        "leaves": 51,
+        "nodes": 111,
+        "s1": 131071,
+        "s2": 33551389,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 33552414,
+        "leaves": 36,
+        "nodes": 76,
+        "s1": 131071,
+        "s2": 33552414,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 131071,
+        "can_s2": 33552415,
+        "leaves": 22,
+        "nodes": 49,
+        "s1": 131071,
+        "s2": 33552415,
+        "shard_id": 0
+      },
+      {
+        "can_s1": 262143,
+        "can_s2": 31388701,
+        "leaves": 7,
+        "nodes": 26,
+        "s1": 262143,
+        "s2": 31388701,
+        "shard_id": 0
+      }
+    ],
+    "shards_completed": 20,
+    "tested_resume_cli_command": ".venv/bin/python scripts/study_mod5_exhaustive_10m_orbit_stream_and_lean_s.py --resume --num-shards 20 --shard-dir logs/mod5_exhaustive_2026_12_18s",
+    "throughput_interior_orbits_per_sec": 18118.8,
+    "total_cad_nodes_visited": 3606554,
+    "total_exact_i128_certified_leaves": 1809818,
+    "total_live_g400_orbits_closed_exact_q": 10148095,
+    "total_live_g400_orbits_screened": 10148453,
+    "why_exhaustive_stream_caught_what_100k_missed": "Phase R's 100,000-orbit random pair draw closed 171 / 171 Stage-1 survivors (100.000% of sample). Exhaustive double-coset streaming of all 10,146,710 interior orbits uncovers a rare ~0.004% cohort (concentrated on symmetric masks with aligned Weyl chambers inv_pi == inv_sig) where Stage-3's unlinked 4-ray Weyl relaxation permits 4 distinct cone rays z^(0..3) in cl(Cone(s)) instead of proportional delta_q * w, leaving Stage-3 linear Farkas duals incomplete even though multi-start primal search achieves <= 17 / 25 accuracy."
+  },
+  "experiment_id": "phase_s_suite_6_mod5_exhaustive_10146710_orbit_stream_and_lean_230_2026_12_18",
+  "lean_formal_verification_230": {
+    "all_16_new_verified": true,
+    "all_230_cumulative_verified": true,
+    "certificates": [
+      {
+        "category": "came_v5_returned_float_outward_dual_adjoint_triangle_bound",
+        "cert_id": "PS_CERT_1",
+        "claim_summary": "Proves \u00a70.1 CAME_v5 fix: combining exact dual-adjoint identity c*e_x - z_hat*r_b = (c - A_t*z_hat)*e_x with triangle inequality |y_true - f64_ans| <= |y_true - y_corr| + |y_corr - f64_ans| certifies distance from the ACTUAL returned binary64 answer f64_ans to exact y_true.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_1_came_v5_returned_float_outward_dual_adjoint_triangle_bound"
+      },
+      {
+        "category": "exact_int_bit_length_kulisch_coverage_and_2pow59_counterexample",
+        "cert_id": "PS_CERT_2",
+        "claim_summary": "Proves \u00a70.2 PR_CERT_9 erratum: for any B < 2^k, W = 1 + k satisfies B < 2^(W - 1) and 2*B + 1 < 2^W (covering [-B, B]), whereas at B = 2^59 + 777 float64's W_old = 60 fails !(B < 2^59) and exact W_new = 61 satisfies B < 2^60.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_2_exact_int_bit_length_kulisch_coverage_and_2pow59_counterexample"
+      },
+      {
+        "category": "pairwise_balanced_tree_exact_dyadic_quarter_sum",
+        "cert_id": "PS_CERT_3",
+        "claim_summary": "Proves \u00a70.2: balanced binary pairwise summation of 2^k copies of (1/4 : \u211d) yields exact power-of-two value 2^k * (1/4) at every level k (requiring 1 significand bit with exponent [-2, 7]), giving 128 = 2^7 at N = 512 (k = 9).",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_3_pairwise_balanced_tree_exact_dyadic_quarter_sum"
+      },
+      {
+        "category": "sequential_rne_ulp_absorption_thresholds_512_and_513",
+        "cert_id": "PS_CERT_4",
+        "claim_summary": "Proves \u00a70.2: at 64 = 2^6, p=8 has ULP 2^(6-7) = 1/2 so delta = 1/4 = (1/2)*ULP ties-to-even back to 64 while p=9 has ULP 1/4; at 128 = 2^7 (N=513th term), p=9 has ULP 1/2 (stalling at 128) while p=10 has ULP 1/4 reaching 513/4 = 128.25.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_4_sequential_rne_ulp_absorption_thresholds_512_and_513"
+      },
+      {
+        "category": "gauge_covariant_preconditioner_trajectory_invariance",
+        "cert_id": "PS_CERT_5",
+        "claim_summary": "Proves \u00a71.4: under positive ReLU scaling (w1_t, w2_t) = (s*w1, w2/s) with s > 0 and chain-rule gradients (g1_t, g2_t) = (g1/s, s*g2), the Riemannian gauge-covariant step preserves exact gauge conjugacy (w1_t^+, w2_t^+) = (s*w1^+, w2^+/s) and identical ReLU function value for all x.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_5_gauge_covariant_preconditioner_trajectory_invariance"
+      },
+      {
+        "category": "hidden_unit_permutation_functional_invariance",
+        "cert_id": "PS_CERT_6",
+        "claim_summary": "Proves \u00a72.A.4 & \u00a73.3: for any hidden width H, permutation pi : Equiv (Fin H) (Fin H), pointwise nonlinearity phi, and input/output weights w1, w2, permuting hidden rows of w1 and columns of w2 preserves sum_i w2(pi i) * phi(w1(pi i)) = sum_j w2(j) * phi(w1(j)) identically.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_6_hidden_unit_permutation_functional_invariance"
+      },
+      {
+        "category": "quartic_gd_fixed_points_and_exact_linearization",
+        "cert_id": "PS_CERT_7",
+        "claim_summary": "Proves \u00a72.B.1: for L(w) = (1/2)*(w^2 - 1)^2 with GD update f_eta(w) = w - 2*eta*w*(w^2 - 1), f_eta(1) = 1, f_eta(-1) = -1, f_eta(0) = 0, and f_eta(1 + d) - 1 = (1 - 4*eta)*d - 6*eta*d^2 - 2*eta*d^3.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_7_quartic_gd_fixed_points_and_exact_linearization"
+      },
+      {
+        "category": "quartic_gd_stability_window_and_bifurcation_half",
+        "cert_id": "PS_CERT_8",
+        "claim_summary": "Proves \u00a72.B.1: |1 - 4*eta| < 1 holds iff 0 < eta < 1/2, and the period-doubling threshold 1 - 4*eta = -1 occurs at exact learning rate eta = 1/2.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_8_quartic_gd_stability_window_and_bifurcation_half"
+      },
+      {
+        "category": "misiurewicz_tip_orbit_and_multiplier_4",
+        "cert_id": "PS_CERT_9",
+        "claim_summary": "Proves \u00a72.B.3: for Q_c(z) = z^2 + c at c = -2, Q_{-2}(0) = -2, Q_{-2}(-2) = 2, Q_{-2}(2) = 2, and Q_{-2}(2 + eps) - 2 = 4*eps + eps^2 (explaining 2 bits/step precision loss: ~50 steps at 100 bits and ~750 steps at 1,500 bits).",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_9_misiurewicz_tip_orbit_and_multiplier_4"
+      },
+      {
+        "category": "sierpinski_block_recurrence_two_call_identity",
+        "cert_id": "PS_CERT_10",
+        "claim_summary": "Proves \u00a72.C: for any additive homomorphism S, evaluating the lower-triangular block operator (S x0, S(x0 + x1)) equals (S x0, S x0 + S x1), reducing 3 sub-block products to 2 calls (y0 = S x0, y1 = S x1) plus 1 vector addition y0 + y1.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_10_sierpinski_block_recurrence_two_call_identity"
+      },
+      {
+        "category": "sierpinski_butterfly_exact_addition_count_k_2pow_km1",
+        "cert_id": "PS_CERT_11",
+        "claim_summary": "Proves \u00a72.C: the butterfly addition recurrence T(0) = 0, T(k+1) = 2*T(k) + 2^k satisfies 2*T(k) = k * 2^k for all k : \u2115, giving T(12) = 24,576 < 3^12 = 531,441 < 4^12 = 16,777,216.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_11_sierpinski_butterfly_exact_addition_count_k_2pow_km1"
+      },
+      {
+        "category": "sierpinski_subset_sum_linf_accumulator_bound",
+        "cert_id": "PS_CERT_12",
+        "claim_summary": "Proves \u00a72.C: if |x j| <= B for all j in Fin m, then any 0/1 subset sum satisfies |sum_j (if mask j then x j else 0)| <= m * B (giving |(S_k x)_i| <= 2^k * B without overflow).",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_12_sierpinski_subset_sum_linf_accumulator_bound"
+      },
+      {
+        "category": "dag_shared_intermediate_cse_equivalence_and_call_reduction",
+        "cert_id": "PS_CERT_13",
+        "claim_summary": "Proves \u00a70.4 & \u00a73.2: binding shared intermediate z = phi(a, b) once in (z - c)*(z + d) is identically equal over any commutative ring R to recomputing (phi(a,b) - c)*(phi(a,b) + d) twice while strictly reducing primitive evaluations 1 * cost_phi + 3 < 2 * cost_phi + 3.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_13_dag_shared_intermediate_cse_equivalence_and_call_reduction"
+      },
+      {
+        "category": "mod5_stage0_dead_origin_multiclass_impossibility",
+        "cert_id": "PS_CERT_14",
+        "claim_summary": "Proves \u00a73.1 Stage-0 (`52,244,574,011` pairs): if inputs p and q belong to distinct target classes c1 != c2 and both pre-activations are non-positive (z1(p) <= 0, z2(p) <= 0, z1(q) <= 0, z2(q) <= 0), both inputs map to ReLU hidden vector (0, 0), making simultaneous strict classification impossible.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_14_mod5_stage0_dead_origin_multiclass_impossibility"
+      },
+      {
+        "category": "mod5_linear_partner_mixed_diff_annihilation_and_equal_cone",
+        "cert_id": "PS_CERT_15",
+        "claim_summary": "Proves \u00a73.1 boundary/linear/equal reduction (`1,743` orbits): (1) any purely linear additive partner h2(a,b) = u_a + v_b vanishes identically on every 2x2 alternating cycle (u_a1+v_b1) - (u_a1+v_b2) - (u_a2+v_b1) + (u_a2+v_b2) = 0; and (2) equal hidden rays h1 = h2 collapse a*h1 + b*h2 + g = (a + b)*h1 + g to width 1.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_15_mod5_linear_partner_mixed_diff_annihilation_and_equal_cone"
+      },
+      {
+        "category": "mod5_complete_pair_and_g400_orbit_partition_accounting",
+        "cert_id": "PS_CERT_16",
+        "claim_summary": "Proves \u00a73.1 complete zero-gap pair & orbit partition: C(329462, 2) = 54,272,439,991 distinct pairs + 329,462 diagonal pairs = 54,272,769,453 = 52,244,574,011 Stage-0 + 2,028,195,442 live pairs, and 10,146,710 interior + 1,741 linear-partner + 2 equal-live = 10,148,453 live G_400 orbits.",
+        "status": "VERIFIED",
+        "theorem_name": "ps_cert_16_mod5_complete_pair_and_g400_orbit_partition_accounting"
+      }
+    ],
+    "cumulative_lean_propositions_verified": 230,
+    "formal_vs_runtime_qualification_fence": "Lean 4 theorems prove algebraic, dynamical, tree-recurrence, and Farkas cone identities under stated hypotheses; C++23 shard binaries, interval enclosures, and Fraction certificate streams are qualified separately by independent rational verification.",
+    "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+    "new_phase_s_theorems_verified": 16,
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phase_s_lean_compile_wall_s": 2.1235,
+    "prior_214_reverified": true,
+    "prior_propositions_count": 214,
+    "standard_axioms_only": true,
+    "zero_native_decide": true,
+    "zero_sorry": true,
+    "zero_warnings": true
+  },
+  "prestream_validation_gate": {
+    "adversarial_5_corruption_fraction_checker_tests": {
+      "corrupt_1_missing_branch_rejected": true,
+      "corrupt_2_aliased_nonexhaustive_split_rejected": true,
+      "corrupt_3_nonzero_ray_dot_breach_rejected": true,
+      "corrupt_4_negative_dual_flipped_cone_rejected": true,
+      "corrupt_5_ineligible_basis_column_rejected": true,
+      "valid_reference_accepted": true
+    },
+    "automated_shard_resume_recovery_self_test": {
+      "master_manifest_sha256_identical": true,
+      "repaired_and_missing_shards_recomputed": [
+        2,
+        3
+      ],
+      "skipped_valid_shards": [
+        0,
+        1
+      ],
+      "verified": true
+    },
+    "gate_passed_before_census": true,
+    "phase_pqr_100k_and_171_survivor_reconciliation": {
+      "sampled_100k_orbits": 100000,
+      "stage1_survivors": 171,
+      "stage3_exact_i128_closed": 171,
+      "wall_s": 6.7312
+    },
+    "symmetry_and_complete_pair_partition": {
+      "boundary_and_equal_live_g400_orbits": 1743,
+      "cross_shard_canonical_collisions": 0,
+      "distinct_unordered_pairs_total": 54272439991,
+      "double_coset_weighted_live_pairs": 2028195442,
+      "equal_diagonal_pairs_total": 329462,
+      "equal_live_g400_orbits": 2,
+      "g200_orbit_size_sum": 329462,
+      "g200_single_orbits": 1742,
+      "interior_two_kink_g400_orbits": 10146710,
+      "linear_partner_g400_orbits": 1741,
+      "live_non_stage0_distinct_pairs": 2028195416,
+      "live_non_stage0_equal_pairs": 26,
+      "live_non_stage0_total_pairs": 2028195442,
+      "pointed_rank9": 329462,
+      "realizable_patterns": 329462,
+      "stage0_dead_origin_distinct_pairs": 52244244575,
+      "stage0_dead_origin_equal_pairs": 329436,
+      "stage0_dead_origin_total_pairs": 52244574011,
+      "total_live_g400_orbits": 10148453,
+      "unordered_pairs_with_repetition_total": 54272769453
+    }
+  },
+  "scipy_imported": false,
+  "total_wall_s": 666.282,
+  "verdicts": {
+    "all_20_shards_10146710_interior_and_1743_boundary_streamed": true,
+    "hundred_percent_closed_leaves_verified_exact_rational_and_20_shard_fraction_audits": true,
+    "lean_phase_s_16_new_and_230_cumulative_verified": true,
+    "prestream_burnside_partition_dedup_resume_and_5_corruptions_pass": true,
+    "strict_honest_dmin_claim_rule_enforced": true
+  }
+}
