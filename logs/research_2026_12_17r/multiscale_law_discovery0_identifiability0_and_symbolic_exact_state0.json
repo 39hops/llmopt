@@ -1,0 +1,198 @@
+{
+  "phase": "R",
+  "suite": "R4_hierarchical_multiscale_law_discovery_and_symbolic_exact_state",
+  "scipy_imported": false,
+  "hierarchical_multiscale_law_discovery_8_to_1024b": {
+    "four_layer_blind_mixed_discovery_ladder": [
+      {
+        "working_bits": 53,
+        "n_scales_discovered": 1,
+        "discovered_laws": [
+          "x_plus_y_sq"
+        ],
+        "discovered_log2_scales": [
+          0
+        ]
+      },
+      {
+        "working_bits": 128,
+        "n_scales_discovered": 2,
+        "discovered_laws": [
+          "x_plus_y_sq",
+          "rat_x_over_y2_plus_1"
+        ],
+        "discovered_log2_scales": [
+          0,
+          -32
+        ]
+      },
+      {
+        "working_bits": 256,
+        "n_scales_discovered": 3,
+        "discovered_laws": [
+          "x_plus_y_sq",
+          "rat_x_over_y2_plus_1",
+          "cse_x_minus_2y_times_x_plus_y"
+        ],
+        "discovered_log2_scales": [
+          0,
+          -32,
+          -128
+        ]
+      },
+      {
+        "working_bits": 600,
+        "n_scales_discovered": 4,
+        "discovered_laws": [
+          "x_plus_y_sq",
+          "rat_x_over_y2_plus_1",
+          "cse_x_minus_2y_times_x_plus_y",
+          "rat_xy_over_x2_plus_y2_plus_1"
+        ],
+        "discovered_log2_scales": [
+          0,
+          -32,
+          -128,
+          -512
+        ]
+      },
+      {
+        "working_bits": 1100,
+        "n_scales_discovered": 4,
+        "discovered_laws": [
+          "x_plus_y_sq",
+          "rat_x_over_y2_plus_1",
+          "cse_x_minus_2y_times_x_plus_y",
+          "rat_xy_over_x2_plus_y2_plus_1"
+        ],
+        "discovered_log2_scales": [
+          0,
+          -32,
+          -128,
+          -512
+        ]
+      }
+    ],
+    "unrefitted_greedy_vs_orthogonal_active_refit_at_1100b": {
+      "unrefitted_greedy_scales_discovered": 1,
+      "orthogonal_active_refit_scales_discovered": 4,
+      "nonorthogonal_finite_sample_leakage_blocks_naive_greedy": true
+    },
+    "separation_scales_8b_to_1024b_sweep": {
+      "sep_8b": {
+        "working_bits_used": 72,
+        "recovered_both_laws": true,
+        "estimated_weak_log2_scale": -8
+      },
+      "sep_32b": {
+        "working_bits_used": 96,
+        "recovered_both_laws": true,
+        "estimated_weak_log2_scale": -32
+      },
+      "sep_75b": {
+        "working_bits_used": 139,
+        "recovered_both_laws": true,
+        "estimated_weak_log2_scale": -75
+      },
+      "sep_128b": {
+        "working_bits_used": 192,
+        "recovered_both_laws": true,
+        "estimated_weak_log2_scale": -128
+      },
+      "sep_256b": {
+        "working_bits_used": 320,
+        "recovered_both_laws": true,
+        "estimated_weak_log2_scale": -256
+      },
+      "sep_512b": {
+        "working_bits_used": 576,
+        "recovered_both_laws": true,
+        "estimated_weak_log2_scale": -512
+      },
+      "sep_1024b": {
+        "working_bits_used": 1088,
+        "recovered_both_laws": true,
+        "estimated_weak_log2_scale": -1024
+      }
+    },
+    "adversarial_and_identifiability_controls": {
+      "prerounded_fp64_source_at_1200b_discovered_count": 2,
+      "prerounded_fp64_recovers_zero_drowned_laws": true,
+      "absent_weak_law_discovered_count": 1,
+      "absent_weak_law_zero_false_positives": true,
+      "misidentified_dominant_law_2p75_amplified_error": 5890240863.65,
+      "conditioning_naive_90b_rel_err": 1e+18,
+      "conditioning_aware_180b_rel_err": 1.5096024140881998e-09,
+      "passive_grid_nodal_vanishing_residual": 0.0,
+      "active_off_node_probe_nonzero_detected": true
+    },
+    "wall_s": 0.071
+  },
+  "symbolic_exact_state_vs_materialized_arithmetic": {
+    "workload_a_iterated_cubic_power_t12": {
+      "factored_state_bytes_at_t12": 48,
+      "factored_12step_build_us": 18.042,
+      "exact_2adic_valuation_at_t12": -531441,
+      "exact_log2_magnitude_at_t12": -1118920.49,
+      "materialized_t9_total_bits": 135027,
+      "materialized_9step_us": 1418.88,
+      "t9_modular_residue_exact_match": true
+    },
+    "workload_b_6step_quadratic_neural_lazy_dag_vs_materialized": {
+      "materialized_fraction_total_bits": 48937,
+      "materialized_fraction_wall_ms": 0.91,
+      "lazy_cse_dag_nodes": 72,
+      "lazy_cse_dag_serialized_bytes": 1087,
+      "lazy_dag_build_ms": 0.0105,
+      "lazy_dag_modular_residue_query_ms": 0.0143,
+      "lazy_dag_128b_ball_eval_ms": 0.1388,
+      "speedup_ball128_query_over_materialized_fraction": 6.1,
+      "modular_residue_matches_materialized_exact": true,
+      "ball128_encloses_materialized_200kbit_fraction": true
+    },
+    "honest_near_cancellation_sign_escalation_control": {
+      "true_value_power_of_two": "2^-240",
+      "certified_sign": 1,
+      "precision_bits_required_to_resolve_sign": 256,
+      "low_precision_53b_and_128b_straddled_zero_requiring_256b": true
+    },
+    "wall_s": 0.003
+  },
+  "reusable_library_and_egraph_mathir_extraction": {
+    "flat_vs_reusable_library_synthesis": {
+      "flat_primitives": {
+        "discovered": false,
+        "expression": null,
+        "dag_cost_level": -1,
+        "candidate_evaluations": 1493520,
+        "unique_equivalence_classes": 560864,
+        "discovery_ms": 5061.732
+      },
+      "reusable_library_macros": {
+        "discovered": true,
+        "expression": "SUB(SQ(M1_ab_sq),SQ(M2_cd_mul))",
+        "dag_cost_level": 3,
+        "candidate_evaluations": 27190,
+        "unique_equivalence_classes": 14899,
+        "discovery_ms": 89.281
+      },
+      "candidate_evaluation_reduction_ratio": 54.93
+    },
+    "egraph_algebraic_rewrite_and_cse": {
+      "raw_unique_dag_ops": 7,
+      "simplified_horner_cse_unique_dag_ops": 4,
+      "exact_equivalence_across_1000_random_quads": true
+    },
+    "wall_s": 5.256
+  },
+  "all_verdicts_pass": true,
+  "total_wall_s": 5.33,
+  "provenance": {
+    "git_baseline_commit": "77c48eb2c7c2392358d481c34d436836e0adae56",
+    "source_module": "llmopt/weightspace/hierarchical_multiscale_discovery_and_symbolic_state.py",
+    "source_module_sha256": "f8a1568197bc108ba8b1d37573bf1c6ba75fddb5f1066d1623633396c2d06542",
+    "driver_script": "scripts/study_hierarchical_multiscale_discovery_and_symbolic_state.py",
+    "driver_script_sha256": "6393d2f793e1cf68f70c132edc7851b386e678392ae1efb30723471bf64aa354",
+    "output_receipt": "logs/research_2026_12_17r/multiscale_law_discovery0_identifiability0_and_symbolic_exact_state0.json"
+  }
+}

@@ -7894,6 +7894,48 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_17r/bitwise_hier_arith0_residue_native0_multiscale_res0_and_state_obs0.json": {
+   "bytes": 9477,
+   "exists": true,
+   "sha256": "4f980249a1d6370ba97adc1aa2d46ec35691b44aac77424d6b41f37df45ffbe6",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_17r/kimi_subspace_comp0_wkdl_v2_mod5_diag_blowup2_and_lean214.json": {
+   "bytes": 25548,
+   "exists": true,
+   "sha256": "58f21cbacbbbab74c8086cd9d96697403833dd611116b86cb600c164a17aac14",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_17r/linear_query_align2_quotient_comms0_traj_stability0_and_came_v4.json": {
+   "bytes": 9454,
+   "exists": true,
+   "sha256": "72d91a616a876f4c87760b1719476f1c5e8d72e2bbf1a40e6775e39763bb86d8",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_17r/multiscale_law_discovery0_identifiability0_and_symbolic_exact_state0.json": {
+   "bytes": 6405,
+   "exists": true,
+   "sha256": "1e80832b58308f1466b5e8e95d1d38b8ab3b4b8372aa093645cfc67700d9e822",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_17r/phase_r_reconciliation0_extreme_ref0_demotion0_and_mobius0.json": {
+   "bytes": 20941,
+   "exists": true,
+   "sha256": "26b4bfcf8d2e1cf80edbb4aea9d07dc3142546b0d5e0d52c3a0759f697e5107c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_17r/primitive_mastery1_variable_binding1_interfaces0_and_layer2_causal1.json": {
+   "bytes": 13729,
+   "exists": true,
+   "sha256": "406514aec66c643a1f9e8fca51efd09fa380f9d11cc8491db4b03979349d178f",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

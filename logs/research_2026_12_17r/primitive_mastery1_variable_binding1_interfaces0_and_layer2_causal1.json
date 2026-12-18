@@ -1,0 +1,549 @@
+{
+  "phase": "R",
+  "suite": "R3_primitive_mastery_variable_binding_interface_compatibility_and_layer2_bifurcation",
+  "scipy_imported": false,
+  "primitive_mastery_and_12arch_variable_binding": {
+    "modulus_p": 11,
+    "seeds_evaluated": [
+      101,
+      202,
+      303
+    ],
+    "semantic_collisions_across_512_probes": 0,
+    "repaired_EV_H1_arity": 4,
+    "standalone_primitive_mastery_by_seed": {
+      "seed_101": {
+        "ADD": 1.0,
+        "SUB": 1.0,
+        "MUL": 1.0,
+        "SQ": 1.0,
+        "AFF": 1.0,
+        "DIVS": 1.0,
+        "SPEC_F_heldout": 1.0,
+        "SPEC_G_heldout": 0.857143
+      },
+      "seed_202": {
+        "ADD": 1.0,
+        "SUB": 1.0,
+        "MUL": 1.0,
+        "SQ": 1.0,
+        "AFF": 1.0,
+        "DIVS": 1.0,
+        "SPEC_F_heldout": 1.0,
+        "SPEC_G_heldout": 0.619048
+      },
+      "seed_303": {
+        "ADD": 1.0,
+        "SUB": 1.0,
+        "MUL": 1.0,
+        "SQ": 1.0,
+        "AFF": 1.0,
+        "DIVS": 1.0,
+        "SPEC_F_heldout": 1.0,
+        "SPEC_G_heldout": 0.52381
+      }
+    },
+    "architecture_12way_3seed_summary": {
+      "A01_Ordinary_Dense_Transformer": {
+        "seen_primitives_mean": {
+          "mean": 0.425,
+          "std": 0.018
+        },
+        "seen_compositions_mean": {
+          "mean": 0.1042,
+          "std": 0.0146
+        },
+        "EV_D2_sub_sq": {
+          "mean": 0.2674,
+          "std": 0.026
+        },
+        "EV_D2_aff_mul": {
+          "mean": 0.125,
+          "std": 0.0085
+        },
+        "EV_D3_branch_two_inter": {
+          "mean": 0.1167,
+          "std": 0.0281
+        },
+        "EV_D3_repaired_H_reuse_z": {
+          "mean": 0.0938,
+          "std": 0.0088
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 0.1292,
+          "std": 0.0156
+        },
+        "EV_D4_noncomm_nested_sub": {
+          "mean": 0.0896,
+          "std": 0.0078
+        },
+        "EV_D5_domain_div_chain": {
+          "mean": 0.0875,
+          "std": 0.0184
+        }
+      },
+      "A02_Shared_Trunk_Aux_Transformer": {
+        "seen_primitives_mean": {
+          "mean": 0.4722,
+          "std": 0.0171
+        },
+        "seen_compositions_mean": {
+          "mean": 0.2403,
+          "std": 0.0529
+        },
+        "EV_D2_sub_sq": {
+          "mean": 0.2535,
+          "std": 0.1467
+        },
+        "EV_D2_aff_mul": {
+          "mean": 0.0903,
+          "std": 0.0098
+        },
+        "EV_D3_branch_two_inter": {
+          "mean": 0.1125,
+          "std": 0.0051
+        },
+        "EV_D3_repaired_H_reuse_z": {
+          "mean": 0.0917,
+          "std": 0.0257
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 0.1354,
+          "std": 0.039
+        },
+        "EV_D4_noncomm_nested_sub": {
+          "mean": 0.0792,
+          "std": 0.0241
+        },
+        "EV_D5_domain_div_chain": {
+          "mean": 0.1083,
+          "std": 0.0059
+        }
+      },
+      "A03_Shared_Latent_MoE_Transformer": {
+        "seen_primitives_mean": {
+          "mean": 0.4528,
+          "std": 0.0219
+        },
+        "seen_compositions_mean": {
+          "mean": 0.2258,
+          "std": 0.0024
+        },
+        "EV_D2_sub_sq": {
+          "mean": 0.25,
+          "std": 0.0085
+        },
+        "EV_D2_aff_mul": {
+          "mean": 0.1285,
+          "std": 0.0299
+        },
+        "EV_D3_branch_two_inter": {
+          "mean": 0.1313,
+          "std": 0.0153
+        },
+        "EV_D3_repaired_H_reuse_z": {
+          "mean": 0.1083,
+          "std": 0.0156
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 0.1229,
+          "std": 0.0106
+        },
+        "EV_D4_noncomm_nested_sub": {
+          "mean": 0.1042,
+          "std": 0.0252
+        },
+        "EV_D5_domain_div_chain": {
+          "mean": 0.1083,
+          "std": 0.0078
+        }
+      },
+      "A04_Recurrent_GRU_Sequence": {
+        "seen_primitives_mean": {
+          "mean": 0.5361,
+          "std": 0.0104
+        },
+        "seen_compositions_mean": {
+          "mean": 0.4256,
+          "std": 0.0356
+        },
+        "EV_D2_sub_sq": {
+          "mean": 0.4479,
+          "std": 0.0664
+        },
+        "EV_D2_aff_mul": {
+          "mean": 0.316,
+          "std": 0.026
+        },
+        "EV_D3_branch_two_inter": {
+          "mean": 0.1292,
+          "std": 0.0156
+        },
+        "EV_D3_repaired_H_reuse_z": {
+          "mean": 0.1271,
+          "std": 0.0029
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 0.1875,
+          "std": 0.0184
+        },
+        "EV_D4_noncomm_nested_sub": {
+          "mean": 0.0729,
+          "std": 0.0156
+        },
+        "EV_D5_domain_div_chain": {
+          "mean": 0.0979,
+          "std": 0.0128
+        }
+      },
+      "A05_Independent_Specialists_Unwired": {
+        "seen_primitives_mean": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 0.1604,
+          "std": 0.0236
+        }
+      },
+      "A06_Learned_Latent_Pipe_Unaligned": {
+        "seen_primitives_mean": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 0.1417,
+          "std": 0.0164
+        }
+      },
+      "A07_Learned_Linear_Adapter_Latent_Pipe": {
+        "seen_primitives_mean": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 0.6688,
+          "std": 0.0468
+        }
+      },
+      "A08_Differentiable_Register_Slot_Machine": {
+        "seen_primitives_mean": {
+          "mean": 0.9583,
+          "std": 0.0175
+        },
+        "seen_compositions_mean": {
+          "mean": 0.9583,
+          "std": 0.0175
+        },
+        "EV_D2_sub_sq": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D2_aff_mul": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D3_branch_two_inter": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D3_repaired_H_reuse_z": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_noncomm_nested_sub": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D5_domain_div_chain": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "A09_Learned_Pointer_Binding_Learned_Modules": {
+        "seen_primitives_mean": {
+          "mean": 0.9583,
+          "std": 0.0175
+        },
+        "seen_compositions_mean": {
+          "mean": 0.9583,
+          "std": 0.0175
+        },
+        "EV_D2_sub_sq": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D2_aff_mul": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D3_branch_two_inter": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D3_repaired_H_reuse_z": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_noncomm_nested_sub": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D5_domain_div_chain": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "A10_Typed_Op_Router_Learned_Modules": {
+        "seen_primitives_mean": {
+          "mean": 0.9583,
+          "std": 0.0175
+        },
+        "seen_compositions_mean": {
+          "mean": 0.9583,
+          "std": 0.0175
+        },
+        "EV_D2_sub_sq": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D2_aff_mul": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D3_branch_two_inter": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D3_repaired_H_reuse_z": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_noncomm_nested_sub": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D5_domain_div_chain": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "A11_Explicitly_Wired_Learned_Specialists": {
+        "seen_primitives_mean": {
+          "mean": 0.8333,
+          "std": 0.0701
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 0.9479,
+          "std": 0.0328
+        }
+      },
+      "A12_Explicit_Symbolic_RPN_Interpreter": {
+        "seen_primitives_mean": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "seen_compositions_mean": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D2_sub_sq": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D2_aff_mul": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D3_branch_two_inter": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D3_repaired_H_reuse_z": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_gf_sequential": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D4_noncomm_nested_sub": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "EV_D5_domain_div_chain": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      }
+    },
+    "oracle_6way_intervention_factorial_gf_3seed": {
+      "O1_Correct_Intermediate_z_Supplied_To_Learned_g": {
+        "mean": 0.9479,
+        "std": 0.0328
+      },
+      "O2_Learned_Intermediate_z_Supplied_To_Learned_g": {
+        "mean": 0.9479,
+        "std": 0.0328
+      },
+      "O3_Correct_Routing_With_Learned_Op_Modules": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "O4_Learned_Routing_With_Exact_Op_Modules": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "O5_Learned_Routing_With_Learned_Op_Modules": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "O6_Complete_Explicit_Symbolic_Interpreter": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "accessibility_to_invocation_counterfactual_ladder_3seed_mean": {
+      "monolithic_zero_shot_gf_acc": 0.1354,
+      "monolithic_hidden_linear_z_probe_acc": 0.6694,
+      "monolithic_hidden_nonlinear_mlp_z_probe_acc": 0.6444,
+      "specialist_unaligned_latent_pipe_gf_acc": 0.1417,
+      "specialist_linear_adapter_pipe_gf_acc": 0.6688,
+      "specialist_explicit_symbol_pipe_gf_acc": 0.9479,
+      "learned_router_learned_modules_gf_acc": 1.0
+    },
+    "fail_closed_domain_divs_zero_guard_verified": true,
+    "wall_s": 224.966
+  },
+  "intermediate_interface_compatibility": {
+    "modulus_p": 19,
+    "latent_dim": 18,
+    "sample_budgets_tested": [
+      4,
+      10,
+      19,
+      38,
+      76,
+      152
+    ],
+    "adapter_accuracy_vs_calibration_samples": {
+      "Identity_ZeroShot": {
+        "4": 0.1,
+        "10": 0.1,
+        "19": 0.1,
+        "38": 0.1,
+        "76": 0.1,
+        "152": 0.1
+      },
+      "Coordinate_Permutation": {
+        "4": 0.1175,
+        "10": 0.1575,
+        "19": 0.18,
+        "38": 0.18,
+        "76": 0.17,
+        "152": 0.2225
+      },
+      "Orthogonal_Procrustes": {
+        "4": 0.1625,
+        "10": 0.275,
+        "19": 0.33,
+        "38": 0.41,
+        "76": 0.4525,
+        "152": 0.47
+      },
+      "Linear_Map": {
+        "4": 0.22,
+        "10": 0.3175,
+        "19": 0.3225,
+        "38": 0.4325,
+        "76": 0.485,
+        "152": 0.55
+      },
+      "Affine_Map": {
+        "4": 0.2075,
+        "10": 0.33,
+        "19": 0.3375,
+        "38": 0.445,
+        "76": 0.495,
+        "152": 0.545
+      },
+      "LowRank_Nonlinear_MLP_r8": {
+        "4": 0.2125,
+        "10": 0.32,
+        "19": 0.32,
+        "38": 0.4,
+        "76": 0.4425,
+        "152": 0.5675
+      },
+      "Fourier_Group_Adapted": {
+        "4": 0.245,
+        "10": 0.4375,
+        "19": 0.47,
+        "38": 0.7325,
+        "76": 0.7975,
+        "152": 0.9675
+      },
+      "Explicit_Symbolic_Decode_Reencode": {
+        "4": 1.0,
+        "10": 1.0,
+        "19": 1.0,
+        "38": 1.0,
+        "76": 1.0,
+        "152": 1.0
+      }
+    },
+    "shared_canonical_fourier_hub_4pair_transfer": {
+      "f1_to_g1": 0.9675,
+      "f1_to_g2": 0.965,
+      "f2_to_g1": 0.6725,
+      "f2_to_g2": 0.6925
+    },
+    "wall_s": 19.501
+  },
+  "layer2_bifurcation_and_two_intermediate_uplift": {
+    "layer2_bifurcation_mechanism_dissection": {
+      "s3_post_attn_linear_decode_acc": 0.5781,
+      "s4_norm2_linear_decode_acc": 0.7594,
+      "s3_norm_coeff_of_variation": 0.1821,
+      "s4_norm_coeff_of_variation_after_rmsnorm": 0.0448,
+      "I1_patch_s3_before_bifurcation_restoration": 0.5813,
+      "I2_patch_s4_ffn_branch_only_restoration": 0.45,
+      "I3_patch_residual_skip_branch_only_restoration": 0.0,
+      "I4_dual_branch_patch_s4_plus_skip_restoration": 0.5875,
+      "bifurcation_hypothesis_confirmed": true
+    },
+    "two_intermediate_f11_explicit_slot_routing_uplift": {
+      "phase_q_monolithic_shared_latent_moe_acc": 0.2738,
+      "learned_slot_router_with_learned_primitives_3seed_accs": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "learned_slot_router_3seed_mean_acc": 1.0,
+      "uplift_percentage_points_over_monolithic": 72.62
+    },
+    "wall_s": 39.587
+  },
+  "all_verdicts_pass": true,
+  "total_wall_s": 284.055,
+  "provenance": {
+    "git_baseline_commit": "77c48eb2c7c2392358d481c34d436836e0adae56",
+    "source_module": "llmopt/weightspace/compositional_binding_primitive_mastery_and_interfaces.py",
+    "source_module_sha256": "dbe2df617aa4b26beb7e9fa30ef5e0f93207413791251100d726674015f8aa01",
+    "driver_script": "scripts/study_compositional_binding_primitive_mastery_and_interfaces.py",
+    "driver_script_sha256": "2a496a737910ea79ba79af5f53bc14e2ac120a27d266959ab76a4204a798ee23",
+    "output_receipt": "logs/research_2026_12_17r/primitive_mastery1_variable_binding1_interfaces0_and_layer2_causal1.json"
+  }
+}

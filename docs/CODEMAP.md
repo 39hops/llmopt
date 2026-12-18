@@ -843,7 +843,7 @@ Census: library 213, reproduce-pinned 10, results-cited 700, spec-cited 74, tool
 | family | file | class | cited by | doc citations | imports | invoked by | mentions | via |
 |---|---|---|---|---|---|---|---|---|
 |  | __init__.py | spec-cited | specs | specs×2 | — | — | 1 | — |
-| adaptive | adaptive_math_engine_cli.py | library | RESULTS | RESULTS×20 | — | 4 | — | — |
+| adaptive | adaptive_math_engine_cli.py | library | RESULTS | RESULTS×25 | — | 4 | — | — |
 | adjudicate | adjudicate.py | library | RESULTS, specs, TOOLING | RESULTS×35, specs×5, TOOLING×2 | — | 13 | 5 | — |
 | anchor | anchor_guard.py | spec-cited | specs | specs×2 | — | — | 1 | — |
 | anim | anim_precompute.py | spec-cited | specs | specs×4 | — | — | 2 | — |
