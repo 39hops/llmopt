@@ -145,7 +145,8 @@ def test_residue_native_multiscale_expansions_and_state_vs_observable() -> None:
     assert ms["structured_vs_haar_multiscale_operator_economy"]["structured_wins_while_haar_barely_breaks_even_or_loses"] is True
     assert bool(ms["complex_step_input_loss_negative_control"]["complex_step_does_not_restore_lost_input_bits"]) is True
 
-    if (REPO_ROOT / "checkpoints").exists():
+    qwen_shard = Path.home() / "qwen_vendor_shards" / "1d4bf0f2" / "model-00007-of-00018.safetensors"
+    if qwen_shard.exists():
         obs = run_observable_vs_state_reconstruction_precision_study(REPO_ROOT)
         assert obs["regime_a_discrete_lattice_exact_state_recovery"]["lattice_rounded_exact_recoveries_out_of_50"] == 50
         assert bool(obs["regime_b_noninjective_continuous_indistinguishability"]["unidentifiable_regardless_of_working_precision"]) is True
