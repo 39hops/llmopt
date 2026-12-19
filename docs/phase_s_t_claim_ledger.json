@@ -400,14 +400,15 @@
     {
       "claim_id": "T4_FAST_KERNEL_D4096_HAAR_BATCH64_SPEEDUP",
       "study_id": "T4",
-      "epistemic_class": "MEASURED_EMPIRICAL",
-      "summary": "Fused C++23 Haar + diag + LR4 kernel achieves 16.174x batch-64 speedup (and 132.008x batch-1 speedup) over Accelerate BLAS GEMM at d=4096 with 409.6x weight reduction.",
+      "epistemic_class": "WITHDRAWN_ERRATA",
+      "summary": "WITHDRAWN in Phase U0: Phase T4 L827 batch-64 Haar call aliased output and workspace pointers (Y+b*d == scratch) and applied analysis X @ W_haar^T instead of synthesis X @ W_haar; superseded by U0_REPAIRED_HAAR_SYNTHESIS_D4096_BATCH64_SPEEDUP (155.468 us vs 3570.945 us materialized BLAS = 22.969x, max_equiv_err = 2.05e-5).",
       "receipt_relpath": "logs/research_2026_12_18t/phase_t4_structured_transformers_and_kernels0.json",
       "expected_experiment_id": "phase_t4_structured_1block_transformers_position_and_fast_kernels_2026_12_18t",
-      "field_path": "cpp23_fast_structured_kernels_vs_accelerate_blas/dimensions/3/speedup_batch64_haar_vs_dense_x",
+      "superseded_field_path": "cpp23_fast_structured_kernels_vs_accelerate_blas/dimensions/3/speedup_batch64_haar_vs_dense_x",
+      "superseded_by_claim_id": "U0_REPAIRED_HAAR_SYNTHESIS_D4096_BATCH64_SPEEDUP",
+      "superseded_by_receipt_relpath": "logs/research_2026_12_19u/phase_u0_haar_repair_and_orientation0.json",
       "unit": "speedup_x",
-      "direction": ">=",
-      "threshold": 13.0
+      "direction": "=="
     },
     {
       "claim_id": "T5_QWEN05B_LODO_MIXTURE_E2E_KL",
@@ -508,6 +509,42 @@
       "unit": "propositions",
       "direction": "==",
       "threshold": 240
+    },
+    {
+      "claim_id": "U0_MT19937_77_524160_COEFF_ERR",
+      "study_id": "U0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Repaired disjoint-workspace Haar primitive matches double-accumulated block-sum reference across all 524,160 mt19937(77) coefficients (d=2..4096 x 64) with max_abs_err = 5.042783e-7 <= 5.0e-6.",
+      "receipt_relpath": "logs/research_2026_12_19u/phase_u0_haar_repair_and_orientation0.json",
+      "expected_experiment_id": "phase_u0_haar_aliasing_repair_orientation_and_requalification_2026_12_19u",
+      "field_path": "u0_1_to_u0_3_reproduction_and_524160_coeff_verification/mt19937_77_max_abs_err",
+      "unit": "abs_error",
+      "direction": "<=",
+      "threshold": 5e-6
+    },
+    {
+      "claim_id": "U0_REPAIRED_HAAR_SYNTHESIS_D4096_MAX_EQUIV_ERR",
+      "study_id": "U0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Repaired d=4096 batch-64 Haar synthesis + diag + LR4 matches exact materialized W_eff Accelerate BLAS GEMM to 2.05e-5 <= 5.0e-5.",
+      "receipt_relpath": "logs/research_2026_12_19u/phase_u0_haar_repair_and_orientation0.json",
+      "expected_experiment_id": "phase_u0_haar_aliasing_repair_orientation_and_requalification_2026_12_19u",
+      "field_path": "u0_5_requalified_uncontended_hardware_benchmarks/dimensions/3/max_equiv_err_vs_materialized_blas/haar_synthesis",
+      "unit": "abs_error",
+      "direction": "<=",
+      "threshold": 5e-5
+    },
+    {
+      "claim_id": "U0_REPAIRED_HAAR_SYNTHESIS_D4096_BATCH64_SPEEDUP",
+      "study_id": "U0",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Repaired uncontended d=4096 batch-64 Haar synthesis + diag + LR4 runs in 155.468 us (p50 across 5 fresh subprocesses) vs 3,570.945 us materialized Accelerate BLAS (22.969x speedup; batch-1 5.815 us vs 792.646 us = 136.311x).",
+      "receipt_relpath": "logs/research_2026_12_19u/phase_u0_haar_repair_and_orientation0.json",
+      "expected_experiment_id": "phase_u0_haar_aliasing_repair_orientation_and_requalification_2026_12_19u",
+      "field_path": "u0_5_requalified_uncontended_hardware_benchmarks/d4096_headline_comparison/repaired_haar_synthesis_b64_speedup_vs_materialized_x",
+      "unit": "speedup_x",
+      "direction": ">=",
+      "threshold": 18.0
     }
   ]
 }

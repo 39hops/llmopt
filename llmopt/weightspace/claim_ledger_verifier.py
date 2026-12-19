@@ -94,12 +94,25 @@ def verify_single_claim_entry(
 
     if epistemic == "WITHDRAWN_ERRATA":
         absent_ptr = claim.get("verify_absent_json_path")
+        sup_ptr = claim.get("superseded_field_path")
+        sup_cid = claim.get("superseded_by_claim_id")
+        sup_rec = claim.get("superseded_by_receipt_relpath")
         if absent_ptr:
             found_abs, _ = resolve_json_pointer(doc, str(absent_ptr))
             if found_abs:
                 errors.append(f"Withdrawn claim path {absent_ptr!r} unexpectedly exists in receipt")
+        elif sup_ptr and sup_cid and sup_rec:
+            found_sup, _ = resolve_json_pointer(doc, str(sup_ptr))
+            if not found_sup:
+                errors.append(f"Superseded historical field {sup_ptr!r} missing from {rel_path}")
+            sup_full = repo_root / str(sup_rec)
+            if str(sup_rec) not in receipt_cache and not sup_full.exists():
+                errors.append(f"Superseding receipt {sup_rec!r} does not exist")
         else:
-            errors.append("WITHDRAWN_ERRATA entry must specify verify_absent_json_path")
+            errors.append(
+                "WITHDRAWN_ERRATA entry must specify verify_absent_json_path or "
+                "(superseded_field_path, superseded_by_claim_id, superseded_by_receipt_relpath)"
+            )
         return {"claim_id": cid, "passed": len(errors) == 0, "errors": errors}
 
     direction = str(claim["direction"])
@@ -208,6 +221,8 @@ def verify_claim_ledger(
             cache[k] = v
 
     seen_ids: set[str] = set()
+    claims_by_id: dict[str, dict[str, Any]] = {}
+    results_by_id: dict[str, dict[str, Any]] = {}
     details: list[dict[str, Any]] = []
     failed: list[str] = []
     for cl in claims:
@@ -217,10 +232,38 @@ def verify_claim_ledger(
             failed.append(cid)
             continue
         seen_ids.add(cid)
+        claims_by_id[cid] = cl
         res = verify_single_claim_entry(cl, cache, repo_root)
+        results_by_id[cid] = res
         details.append(res)
         if not res["passed"]:
             failed.append(cid)
+
+    # Cross-check `superseded_by_claim_id` links on `WITHDRAWN_ERRATA` entries:
+    for cl, res in zip(claims, details):
+        if str(cl.get("epistemic_class", "")) != "WITHDRAWN_ERRATA" or not cl.get("superseded_by_claim_id"):
+            continue
+        cid = str(cl.get("claim_id", "<missing>"))
+        target_id = str(cl["superseded_by_claim_id"])
+        target_rec = str(cl.get("superseded_by_receipt_relpath", ""))
+        link_errs: list[str] = []
+        if target_id not in claims_by_id:
+            link_errs.append(f"Superseding claim {target_id!r} missing from ledger")
+        else:
+            t_cl = claims_by_id[target_id]
+            if str(t_cl.get("epistemic_class", "")) == "WITHDRAWN_ERRATA":
+                link_errs.append(f"Superseding claim {target_id!r} cannot itself be WITHDRAWN_ERRATA")
+            if str(t_cl.get("receipt_relpath", "")) != target_rec:
+                link_errs.append(
+                    f"Superseding claim {target_id!r} points to {t_cl.get('receipt_relpath')!r}, expected {target_rec!r}"
+                )
+            if not results_by_id.get(target_id, {}).get("passed", False):
+                link_errs.append(f"Superseding claim {target_id!r} failed verification")
+        if link_errs:
+            res["errors"].extend(link_errs)
+            res["passed"] = False
+            if cid not in failed:
+                failed.append(cid)
 
     return {
         "all_passed": len(failed) == 0,

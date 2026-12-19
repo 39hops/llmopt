@@ -8048,6 +8048,13 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_19u/phase_u0_haar_repair_and_orientation0.json": {
+   "bytes": 14094,
+   "exists": true,
+   "sha256": "cc194c330ce52805fed590daa40cb2d02ae146fa5cd4a2d38e548c4eb5aeb8a3",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

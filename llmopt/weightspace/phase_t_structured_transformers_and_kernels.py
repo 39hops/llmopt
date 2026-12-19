@@ -678,13 +678,17 @@ _CPP_FAST_STRUCTURED_KERNELS = r"""
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <random>
 #include <vector>
 
-// 1. O(d) Orthonormal Multi-Scale Haar Wavelet Transform (exact 2*(d - 1) add/mul flops per vector!):
+// 1a. O(d) Orthonormal Multi-Scale Haar Analysis Transform (`y = W_haar @ x = (x^T @ W_haar^T)^T`):
+// Enforces disjoint workspace contract: `x`, `y`, and `scratch` MUST point to non-overlapping d-float buffers!
 static inline void fast_haar_1d(const float* x, float* y, float* scratch, int d) {
-    std::memcpy(scratch, x, d * sizeof(float));
+    if (d < 1 || (d & (d - 1)) != 0 || x == y || y == scratch || x == scratch) std::abort();
+    if (d == 1) { y[0] = x[0]; return; }
+    std::memcpy(scratch, x, (size_t)d * sizeof(float));
     const float inv_sqrt2 = 0.7071067811865475244f;
     int len = d;
     while (len > 1) {
@@ -698,6 +702,26 @@ static inline void fast_haar_1d(const float* x, float* y, float* scratch, int d)
         len = half;
     }
     y[0] = scratch[0];
+}
+
+// 1b. O(d) Orthonormal Multi-Scale Haar Synthesis Transform (`y = W_haar^T @ x = (x^T @ W_haar)^T`,
+// matching row-vector Python `x @ build_haar_wavelet_orthonormal(d)`!):
+static inline void fast_haar_synthesis_1d(const float* x, float* y, float* scratch, int d) {
+    if (d < 1 || (d & (d - 1)) != 0 || x == y || y == scratch || x == scratch) std::abort();
+    if (d == 1) { y[0] = x[0]; return; }
+    const float inv_sqrt2 = 0.7071067811865475244f;
+    scratch[0] = x[0];
+    int half = 1;
+    while (half < d) {
+        for (int i = 0; i < half; ++i) {
+            float s = scratch[i];
+            float det = x[half + i];
+            y[2 * i]     = (s + det) * inv_sqrt2;
+            y[2 * i + 1] = (s - det) * inv_sqrt2;
+        }
+        half <<= 1;
+        if (half < d) std::memcpy(scratch, y, (size_t)half * sizeof(float));
+    }
 }
 
 // 2. O(d log d) Orthonormal Fast Walsh-Hadamard Transform:
@@ -763,9 +787,25 @@ int main() {
         std::normal_distribution<float> nd(0.0f, 0.2f);
 
         std::vector<float> X((size_t)B * d), Y((size_t)B * d), W_dense((size_t)d * d);
-        std::vector<float> dL(d), dR(d), U((size_t)d * R), V((size_t)R * d), tmpR((size_t)B * R), scratch(d);
+        std::vector<float> dL(d), dR(d), U((size_t)d * R), V((size_t)R * d), tmpR((size_t)B * R), scratch(d), haar_work(d);
         for (auto& v : X) v = nd(rng);
         for (auto& v : W_dense) v = nd(rng);
+        // Orthonormalize W_dense rows via double-precision Modified Gram-Schmidt (fixing raw normal draw at Phase T L768):
+        if (d <= 1024) {
+            for (int r = 0; r < d; ++r) {
+                float* wr = W_dense.data() + (size_t)r * d;
+                for (int p = 0; p < r; ++p) {
+                    const float* wp = W_dense.data() + (size_t)p * d;
+                    double dot = 0.0;
+                    for (int c = 0; c < d; ++c) dot += (double)wr[c] * (double)wp[c];
+                    for (int c = 0; c < d; ++c) wr[c] -= (float)(dot * wp[c]);
+                }
+                double nrm = 0.0;
+                for (int c = 0; c < d; ++c) nrm += (double)wr[c] * (double)wr[c];
+                float inv_n = 1.0f / (float)std::sqrt(std::max(nrm, 1e-30));
+                for (int c = 0; c < d; ++c) wr[c] *= inv_n;
+            }
+        }
         for (int i = 0; i < d; ++i) { dL[i] = 1.0f + 0.1f * nd(rng); dR[i] = 1.0f + 0.1f * nd(rng); }
         for (auto& v : U) v = nd(rng);
         for (auto& v : V) v = nd(rng);
@@ -818,13 +858,13 @@ int main() {
         }
         double dense_blas_b1_us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t0v).count() / (reps * 4);
 
-        // (B) Fast O(d) Haar Wavelet + Diag + LowRank-r4 (`batch = 64` & `batch = 1`):
+        // (B) Fast O(d) Haar Wavelet + Diag + LowRank-r4 (`batch = 64` & `batch = 1`, strictly disjoint buffers!):
         auto t1 = std::chrono::steady_clock::now();
         for (int r = 0; r < reps; ++r) {
             for (int b = 0; b < B; ++b) {
                 const float* xb = X.data() + (size_t)b * d;
                 for (int i = 0; i < d; ++i) scratch[i] = xb[i] * dL[i];
-                fast_haar_1d(scratch.data(), Y.data() + (size_t)b * d, Y.data() + (size_t)b * d, d);
+                fast_haar_1d(scratch.data(), Y.data() + (size_t)b * d, haar_work.data(), d);
             }
             add_lowrank_and_diagR();
             sink += Y[0];

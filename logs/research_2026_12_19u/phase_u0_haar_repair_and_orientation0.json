@@ -1,0 +1,364 @@
+{
+  "all_verdicts_pass": true,
+  "experiment_id": "phase_u0_haar_aliasing_repair_orientation_and_requalification_2026_12_19u",
+  "frozen_phase_t4_receipt_bit_identical": true,
+  "registered_study": "PHASE-T4-HAAR-ALIASING-REPAIR-AND-ORIENTATION-REQUALIFICATION-0",
+  "resource_accounting": {
+    "rss_peak_bytes": 348831744,
+    "rss_start_bytes": 204439552,
+    "total_wall_s": 17.958
+  },
+  "scipy_imported": false,
+  "u0_1_to_u0_3_reproduction_and_524160_coeff_verification": {
+    "alias_batch64_identity_failures_of_4": 4,
+    "alias_batch64_lr4_failures_of_4": 4,
+    "canary_guards_intact": true,
+    "d1_identity_ok": true,
+    "invalid_lengths_rejected": true,
+    "max_alias_id_err": 3.383776,
+    "max_alias_lr4_err": 2.757209,
+    "max_repaired_id_err": 1.311302e-06,
+    "max_repaired_lr4_err": 4.291534e-06,
+    "mt19937_77_max_abs_err": 5.042783e-07,
+    "mt19937_77_roundtrip_max_err": 4.172325e-07,
+    "mt19937_77_total_coefficients": 524160,
+    "overlapping_calls_rejected": true,
+    "repaired_batch64_identity_passes_of_4": 4,
+    "repaired_batch64_lr4_passes_of_4": 4,
+    "repro_d4_expected": [
+      5.0,
+      -2.0,
+      -0.7071068,
+      -0.7071068
+    ],
+    "repro_d4_overlapping": [
+      3.1464462,
+      -0.1464466,
+      -0.7071068,
+      -3.3284268
+    ],
+    "repro_d4_repaired": [
+      5.0,
+      -2.0,
+      -0.7071068,
+      -0.7071068
+    ],
+    "repro_rc": 0,
+    "seven_signal_suites_max_norm_err": 1.192093e-07
+  },
+  "u0_4_training_to_kernel_orientation_and_checkpoint_parity": {
+    "exported_trained_checkpoint_equivalence": {
+      "all_implementations_match_trained_checkpoint": true,
+      "base_reconstruction_err_f32": 0.0,
+      "checkpoint_relpath_untracked": "logs/phase_u0_2026_12_19u/exported_t4_haar_wo_checkpoint.json",
+      "heldout_theory_md_bpc_6ep": 3.7078,
+      "max_err_blas_vs_pytorch": 5.960464e-07,
+      "max_err_fast_synthesis_vs_blas": 5.960464e-07,
+      "max_err_fast_synthesis_vs_pytorch": 7.152557e-07,
+      "wrong_analysis_orientation_err_vs_pytorch": 2.759577
+    },
+    "matrix_symmetry_audit_d64": {
+      "dct2_is_symmetric": false,
+      "dct2_max_asymmetry_C_minus_CT": 0.203518,
+      "dct2_orthonormality_err": 6.304247534382087e-15,
+      "haar_is_symmetric": false,
+      "haar_max_asymmetry_W_minus_WT": 1.207107,
+      "haar_orthonormality_err": 2.220446049250313e-16,
+      "walsh_hadamard_is_symmetric": true,
+      "walsh_hadamard_max_asymmetry_H_minus_HT": 0.0
+    },
+    "orientation_findings": {
+      "dct_training_vs_phase_t_kernel": "Apple `vDSP_DCT_II` outputs unscaled `sum_n x_n cos(pi k (n+0.5)/d)`; orthonormal analysis requires `y[0] *= 1/sqrt(d)` and `y[k>=1] *= sqrt(2/d)` (Phase T4 multiplied `y[0]` by `sqrt(2/d)`), while orthonormal synthesis `x @ C_dct2` uses `vDSP_DCT_III` with `x[0] *= sqrt(2)` followed by `y *= sqrt(2/d)`.",
+      "dense_random_orth_line768": "Phase T4 L768 initialized `W_dense` with i.i.d. `N(0, 0.2^2)` draws without orthogonalization; U0 benchmarks true Householder-orthogonalized `dense_qr_orthogonal_blas`, `dense_gaussian_blas`, and the exact materialized dense matrix `W_eff` of each structured operator.",
+      "haar_training_vs_phase_t_kernel": "Python `x @ build_haar_wavelet_orthonormal(d)` applies 1D Haar SYNTHESIS (`W_haar^T x^T`), whereas Phase T4 `fast_haar_1d` applied 1D Haar ANALYSIS (`W_haar x^T = x @ W_haar^T`), plus `_embed_orthonormal_to_shape` applied circular column roll `(7*k+3)%d` and affine `(raw - mean)/std * target_std`."
+    }
+  },
+  "u0_5_requalified_uncontended_hardware_benchmarks": {
+    "compile_wall_ms": 1336.91,
+    "d4096_headline_comparison": {
+      "materialized_haar_blas_b1_p50_us": 792.646,
+      "materialized_haar_blas_b64_p50_us": 3570.945,
+      "repaired_haar_analysis_b64_p50_us": 155.817,
+      "repaired_haar_analysis_b64_speedup_vs_materialized_x": 22.918,
+      "repaired_haar_synthesis_b1_p50_us": 5.815,
+      "repaired_haar_synthesis_b1_speedup_vs_materialized_x": 136.311,
+      "repaired_haar_synthesis_b64_p50_us": 155.468,
+      "repaired_haar_synthesis_b64_speedup_vs_materialized_x": 22.969
+    },
+    "dimensions": [
+      {
+        "all_kernels_numerically_equivalent_to_materialized_blas": true,
+        "batch1_p50_us": {
+          "butterfly": 0.114,
+          "dense_gaussian_blas_gemv": 0.124,
+          "dense_qr_orthogonal_blas_gemv": 0.12,
+          "fwht": 0.128,
+          "haar_analysis_disjoint": 0.085,
+          "haar_synthesis_disjoint": 0.085,
+          "materialized_haar_blas_gemv": 0.122,
+          "vdsp_dct3_synthesis": 0.104
+        },
+        "batch1_sd_us": {
+          "butterfly": 0.004,
+          "dense_gaussian_blas_gemv": 0.007,
+          "dense_qr_orthogonal_blas_gemv": 0.001,
+          "fwht": 0.002,
+          "haar_analysis_disjoint": 0.002,
+          "haar_synthesis_disjoint": 0.004,
+          "materialized_haar_blas_gemv": 0.004,
+          "vdsp_dct3_synthesis": 0.003
+        },
+        "batch64_p50_us": {
+          "butterfly": 8.102,
+          "dense_gaussian_blas": 0.583,
+          "dense_qr_orthogonal_blas": 0.595,
+          "fwht": 8.844,
+          "haar_analysis_disjoint": 4.802,
+          "haar_synthesis_disjoint": 6.011,
+          "materialized_haar_blas": 0.637,
+          "vdsp_dct3_synthesis": 7.069
+        },
+        "batch64_sd_us": {
+          "butterfly": 0.214,
+          "dense_gaussian_blas": 0.046,
+          "dense_qr_orthogonal_blas": 0.042,
+          "fwht": 0.132,
+          "haar_analysis_disjoint": 0.109,
+          "haar_synthesis_disjoint": 0.155,
+          "materialized_haar_blas": 0.022,
+          "vdsp_dct3_synthesis": 0.043
+        },
+        "d": 64,
+        "max_equiv_err_vs_materialized_blas": {
+          "butterfly": 2.98e-07,
+          "fwht": 2.98e-07,
+          "haar_analysis": 3.576e-07,
+          "haar_synthesis": 4.172e-07,
+          "vdsp_dct3_synthesis": 4.172e-07
+        },
+        "speedup_batch1_p50_vs_materialized_blas_gemv_x": {
+          "butterfly": 1.07,
+          "fwht": 0.953,
+          "haar_analysis_disjoint": 1.435,
+          "haar_synthesis_disjoint": 1.435,
+          "vdsp_dct3_synthesis": 1.173
+        },
+        "speedup_batch64_p50_vs_materialized_blas_x": {
+          "butterfly": 0.079,
+          "fwht": 0.072,
+          "haar_analysis_disjoint": 0.133,
+          "haar_synthesis_disjoint": 0.106,
+          "vdsp_dct3_synthesis": 0.09
+        }
+      },
+      {
+        "all_kernels_numerically_equivalent_to_materialized_blas": true,
+        "batch1_p50_us": {
+          "butterfly": 0.548,
+          "dense_gaussian_blas_gemv": 1.067,
+          "dense_qr_orthogonal_blas_gemv": 1.049,
+          "fwht": 0.608,
+          "haar_analysis_disjoint": 0.324,
+          "haar_synthesis_disjoint": 0.348,
+          "materialized_haar_blas_gemv": 1.073,
+          "vdsp_dct3_synthesis": 0.427
+        },
+        "batch1_sd_us": {
+          "butterfly": 0.03,
+          "dense_gaussian_blas_gemv": 0.135,
+          "dense_qr_orthogonal_blas_gemv": 0.032,
+          "fwht": 0.027,
+          "haar_analysis_disjoint": 0.004,
+          "haar_synthesis_disjoint": 0.013,
+          "materialized_haar_blas_gemv": 0.103,
+          "vdsp_dct3_synthesis": 0.008
+        },
+        "batch64_p50_us": {
+          "butterfly": 25.834,
+          "dense_gaussian_blas": 5.641,
+          "dense_qr_orthogonal_blas": 5.597,
+          "fwht": 31.618,
+          "haar_analysis_disjoint": 11.615,
+          "haar_synthesis_disjoint": 12.905,
+          "materialized_haar_blas": 5.602,
+          "vdsp_dct3_synthesis": 18.949
+        },
+        "batch64_sd_us": {
+          "butterfly": 1.072,
+          "dense_gaussian_blas": 0.061,
+          "dense_qr_orthogonal_blas": 0.032,
+          "fwht": 1.12,
+          "haar_analysis_disjoint": 0.223,
+          "haar_synthesis_disjoint": 0.285,
+          "materialized_haar_blas": 0.034,
+          "vdsp_dct3_synthesis": 0.243
+        },
+        "d": 256,
+        "max_equiv_err_vs_materialized_blas": {
+          "butterfly": 1.192e-06,
+          "fwht": 1.192e-06,
+          "haar_analysis": 1.192e-06,
+          "haar_synthesis": 1.311e-06,
+          "vdsp_dct3_synthesis": 1.311e-06
+        },
+        "speedup_batch1_p50_vs_materialized_blas_gemv_x": {
+          "butterfly": 1.958,
+          "fwht": 1.765,
+          "haar_analysis_disjoint": 3.312,
+          "haar_synthesis_disjoint": 3.083,
+          "vdsp_dct3_synthesis": 2.513
+        },
+        "speedup_batch64_p50_vs_materialized_blas_x": {
+          "butterfly": 0.217,
+          "fwht": 0.177,
+          "haar_analysis_disjoint": 0.482,
+          "haar_synthesis_disjoint": 0.434,
+          "vdsp_dct3_synthesis": 0.296
+        }
+      },
+      {
+        "all_kernels_numerically_equivalent_to_materialized_blas": true,
+        "batch1_p50_us": {
+          "butterfly": 2.238,
+          "dense_gaussian_blas_gemv": 9.364,
+          "dense_qr_orthogonal_blas_gemv": 9.367,
+          "fwht": 2.872,
+          "haar_analysis_disjoint": 1.329,
+          "haar_synthesis_disjoint": 1.344,
+          "materialized_haar_blas_gemv": 9.412,
+          "vdsp_dct3_synthesis": 1.899
+        },
+        "batch1_sd_us": {
+          "butterfly": 0.083,
+          "dense_gaussian_blas_gemv": 0.156,
+          "dense_qr_orthogonal_blas_gemv": 0.072,
+          "fwht": 0.102,
+          "haar_analysis_disjoint": 0.046,
+          "haar_synthesis_disjoint": 0.049,
+          "materialized_haar_blas_gemv": 0.106,
+          "vdsp_dct3_synthesis": 0.056
+        },
+        "batch64_p50_us": {
+          "butterfly": 95.515,
+          "dense_gaussian_blas": 85.674,
+          "dense_qr_orthogonal_blas": 85.454,
+          "fwht": 138.394,
+          "haar_analysis_disjoint": 43.476,
+          "haar_synthesis_disjoint": 43.627,
+          "materialized_haar_blas": 84.948,
+          "vdsp_dct3_synthesis": 69.934
+        },
+        "batch64_sd_us": {
+          "butterfly": 1.766,
+          "dense_gaussian_blas": 0.724,
+          "dense_qr_orthogonal_blas": 0.706,
+          "fwht": 3.591,
+          "haar_analysis_disjoint": 1.136,
+          "haar_synthesis_disjoint": 1.844,
+          "materialized_haar_blas": 0.32,
+          "vdsp_dct3_synthesis": 1.155
+        },
+        "d": 1024,
+        "max_equiv_err_vs_materialized_blas": {
+          "butterfly": 5.245e-06,
+          "fwht": 5.245e-06,
+          "haar_analysis": 6.676e-06,
+          "haar_synthesis": 6.676e-06,
+          "vdsp_dct3_synthesis": 5.722e-06
+        },
+        "speedup_batch1_p50_vs_materialized_blas_gemv_x": {
+          "butterfly": 4.206,
+          "fwht": 3.277,
+          "haar_analysis_disjoint": 7.082,
+          "haar_synthesis_disjoint": 7.003,
+          "vdsp_dct3_synthesis": 4.956
+        },
+        "speedup_batch64_p50_vs_materialized_blas_x": {
+          "butterfly": 0.889,
+          "fwht": 0.614,
+          "haar_analysis_disjoint": 1.954,
+          "haar_synthesis_disjoint": 1.947,
+          "vdsp_dct3_synthesis": 1.215
+        }
+      },
+      {
+        "all_kernels_numerically_equivalent_to_materialized_blas": true,
+        "batch1_p50_us": {
+          "butterfly": 9.69,
+          "dense_gaussian_blas_gemv": 790.532,
+          "dense_qr_orthogonal_blas_gemv": 790.984,
+          "fwht": 13.093,
+          "haar_analysis_disjoint": 6.026,
+          "haar_synthesis_disjoint": 5.815,
+          "materialized_haar_blas_gemv": 792.646,
+          "vdsp_dct3_synthesis": 8.679
+        },
+        "batch1_sd_us": {
+          "butterfly": 0.392,
+          "dense_gaussian_blas_gemv": 1.656,
+          "dense_qr_orthogonal_blas_gemv": 5.75,
+          "fwht": 0.54,
+          "haar_analysis_disjoint": 0.161,
+          "haar_synthesis_disjoint": 0.18,
+          "materialized_haar_blas_gemv": 38.929,
+          "vdsp_dct3_synthesis": 0.314
+        },
+        "batch64_p50_us": {
+          "butterfly": 389.58,
+          "dense_gaussian_blas": 3580.428,
+          "dense_qr_orthogonal_blas": 3575.747,
+          "fwht": 599.5,
+          "haar_analysis_disjoint": 155.817,
+          "haar_synthesis_disjoint": 155.468,
+          "materialized_haar_blas": 3570.945,
+          "vdsp_dct3_synthesis": 328.334
+        },
+        "batch64_sd_us": {
+          "butterfly": 7.175,
+          "dense_gaussian_blas": 8.539,
+          "dense_qr_orthogonal_blas": 4.733,
+          "fwht": 13.758,
+          "haar_analysis_disjoint": 1.117,
+          "haar_synthesis_disjoint": 1.02,
+          "materialized_haar_blas": 3.802,
+          "vdsp_dct3_synthesis": 6.551
+        },
+        "d": 4096,
+        "max_equiv_err_vs_materialized_blas": {
+          "butterfly": 2.098e-05,
+          "fwht": 2.337e-05,
+          "haar_analysis": 2.241e-05,
+          "haar_synthesis": 2.05e-05,
+          "vdsp_dct3_synthesis": 2.48e-05
+        },
+        "speedup_batch1_p50_vs_materialized_blas_gemv_x": {
+          "butterfly": 81.8,
+          "fwht": 60.54,
+          "haar_analysis_disjoint": 131.538,
+          "haar_synthesis_disjoint": 136.311,
+          "vdsp_dct3_synthesis": 91.329
+        },
+        "speedup_batch64_p50_vs_materialized_blas_x": {
+          "butterfly": 9.166,
+          "fwht": 5.957,
+          "haar_analysis_disjoint": 22.918,
+          "haar_synthesis_disjoint": 22.969,
+          "vdsp_dct3_synthesis": 10.876
+        }
+      }
+    ],
+    "fresh_process_trials": 5
+  },
+  "u0_live_source_alias_mutation_gate": {
+    "repaired_live_t4_cpp_passes": true,
+    "restored_alias_mutation_fails_closed": true,
+    "restored_alias_mutation_returncode": -6
+  },
+  "withdrawn_phase_t4_claims": {
+    "historical_d4096_batch1_haar_speedup_x": 132.008,
+    "historical_d4096_batch1_haar_us_separate_buffers": 6.233,
+    "reason_withdrawn": "Phase T4 L827 called fast_haar_1d(scratch.data(), Y+b*d, Y+b*d, d) with coinciding output and workspace pointers (corrupting detail coefficients into unread low-pass temporary positions), applied forward analysis X @ W_haar^T instead of row-vector synthesis X @ W_haar, and compared against non-orthogonalized normal draws labeled dense_random_orth_blas at L768.",
+    "withdrawn_d4096_batch64_haar_speedup_x": 16.174,
+    "withdrawn_d4096_batch64_haar_us": 225.368
+  }
+}

@@ -2471,6 +2471,11 @@ Phase T4 Entry Point: Structured 1-Block Transformers, Position/Token/Delay Rand
 
 - `main() -> None`
 
+### scripts/study_phase_u0_haar_repair_and_orientation.py
+Phase U0 Entry Point: `PHASE-T4-HAAR-ALIASING-REPAIR-AND-ORIENTATION-REQUALIFICATION-0` (`2026-12-19U`).
+
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 
