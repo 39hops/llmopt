@@ -338,17 +338,21 @@ def run_phase_t6_optimizer_gauge_geometry() -> dict[str, Any]:
         "adamw_wd0p2_auto_balanced_gauge": [],
     }
 
-    # Downstream Suite B (Compression: INT4 & Rank-6 SVD on Novel Examples):
+    # Downstream Suite B (Compression: INT4 & Rank-6 SVD on Novel Examples — separating planted 400x skew from natural unskewed weights!):
     comp_novel_acc: dict[str, list[float]] = {
         "fp64_exact_both_gauges": [],
+        "int4_per_tensor_natural_unskewed_gauge": [],
         "int4_per_tensor_ill_conditioned_gauge": [],
         "int4_per_tensor_auto_balanced_gauge": [],
+        "svd_rank6_natural_unskewed_gauge": [],
         "svd_rank6_ill_conditioned_gauge": [],
         "svd_rank6_auto_balanced_gauge": [],
     }
     comp_novel_logit_err: dict[str, list[float]] = {
+        "int4_per_tensor_natural_unskewed_gauge": [],
         "int4_per_tensor_ill_conditioned_gauge": [],
         "int4_per_tensor_auto_balanced_gauge": [],
+        "svd_rank6_natural_unskewed_gauge": [],
         "svd_rank6_ill_conditioned_gauge": [],
         "svd_rank6_auto_balanced_gauge": [],
     }
@@ -590,21 +594,29 @@ def run_phase_t6_optimizer_gauge_geometry() -> dict[str, Any]:
         _, _, acc_fp64 = _centered_logit_rel_diff_and_acc(xg_te, yg_te, ws1_tw, ws2_tw, ws1_bal, ws2_bal)
         comp_novel_acc["fp64_exact_both_gauges"].append(100.0 * acc_fp64)
 
+        q1_nat, q2_nat = _quantize_per_tensor_symmetric_intb(ws1, 4), _quantize_per_tensor_symmetric_intb(ws2, 4)
         q1_ill, q2_ill = _quantize_per_tensor_symmetric_intb(ws1_tw, 4), _quantize_per_tensor_symmetric_intb(ws2_tw, 4)
         q1_bal, q2_bal = _quantize_per_tensor_symmetric_intb(ws1_bal, 4), _quantize_per_tensor_symmetric_intb(ws2_bal, 4)
+        e_q_nat, _, a_q_nat = _centered_logit_rel_diff_and_acc(xg_te, yg_te, ws1, ws2, q1_nat, q2_nat)
         e_q_ill, _, a_q_ill = _centered_logit_rel_diff_and_acc(xg_te, yg_te, ws1_tw, ws2_tw, q1_ill, q2_ill)
         e_q_bal, _, a_q_bal = _centered_logit_rel_diff_and_acc(xg_te, yg_te, ws1_tw, ws2_tw, q1_bal, q2_bal)
+        comp_novel_acc["int4_per_tensor_natural_unskewed_gauge"].append(100.0 * a_q_nat)
         comp_novel_acc["int4_per_tensor_ill_conditioned_gauge"].append(100.0 * a_q_ill)
         comp_novel_acc["int4_per_tensor_auto_balanced_gauge"].append(100.0 * a_q_bal)
+        comp_novel_logit_err["int4_per_tensor_natural_unskewed_gauge"].append(e_q_nat)
         comp_novel_logit_err["int4_per_tensor_ill_conditioned_gauge"].append(e_q_ill)
         comp_novel_logit_err["int4_per_tensor_auto_balanced_gauge"].append(e_q_bal)
 
+        sv1_nat, sv2_nat = _rank_r_svd_approx(ws1, 6), _rank_r_svd_approx(ws2, 6)
         sv1_ill, sv2_ill = _rank_r_svd_approx(ws1_tw, 6), _rank_r_svd_approx(ws2_tw, 6)
         sv1_bal, sv2_bal = _rank_r_svd_approx(ws1_bal, 6), _rank_r_svd_approx(ws2_bal, 6)
+        e_s_nat, _, a_s_nat = _centered_logit_rel_diff_and_acc(xg_te, yg_te, ws1, ws2, sv1_nat, sv2_nat)
         e_s_ill, _, a_s_ill = _centered_logit_rel_diff_and_acc(xg_te, yg_te, ws1_tw, ws2_tw, sv1_ill, sv2_ill)
         e_s_bal, _, a_s_bal = _centered_logit_rel_diff_and_acc(xg_te, yg_te, ws1_tw, ws2_tw, sv1_bal, sv2_bal)
+        comp_novel_acc["svd_rank6_natural_unskewed_gauge"].append(100.0 * a_s_nat)
         comp_novel_acc["svd_rank6_ill_conditioned_gauge"].append(100.0 * a_s_ill)
         comp_novel_acc["svd_rank6_auto_balanced_gauge"].append(100.0 * a_s_bal)
+        comp_novel_logit_err["svd_rank6_natural_unskewed_gauge"].append(e_s_nat)
         comp_novel_logit_err["svd_rank6_ill_conditioned_gauge"].append(e_s_ill)
         comp_novel_logit_err["svd_rank6_auto_balanced_gauge"].append(e_s_bal)
 
@@ -732,17 +744,40 @@ def run_phase_t6_optimizer_gauge_geometry() -> dict[str, Any]:
             "B_compression_logit_rel_err": comp_err_sum,
             "C_specialist_merging_transfer_acc_pct": xfer_sum,
         },
+        "planted_400x_skew_vs_natural_unskewed_separation": {
+            "planted_400x_dynamic_range": [0.05, 20.0],
+            "int4_gain_vs_planted_400x_skew_pp": round(
+                comp_acc_sum["int4_per_tensor_auto_balanced_gauge"]["mean"]
+                - comp_acc_sum["int4_per_tensor_ill_conditioned_gauge"]["mean"],
+                2,
+            ),
+            "int4_gain_vs_natural_unskewed_checkpoint_pp": round(
+                comp_acc_sum["int4_per_tensor_auto_balanced_gauge"]["mean"]
+                - comp_acc_sum["int4_per_tensor_natural_unskewed_gauge"]["mean"],
+                2,
+            ),
+            "svd_rank6_gain_vs_planted_400x_skew_pp": round(
+                comp_acc_sum["svd_rank6_auto_balanced_gauge"]["mean"]
+                - comp_acc_sum["svd_rank6_ill_conditioned_gauge"]["mean"],
+                2,
+            ),
+            "svd_rank6_gain_vs_natural_unskewed_checkpoint_pp": round(
+                comp_acc_sum["svd_rank6_auto_balanced_gauge"]["mean"]
+                - comp_acc_sum["svd_rank6_natural_unskewed_gauge"]["mean"],
+                2,
+            ),
+            "scope_fence": (
+                "The +71.23 pp INT4 recovery compares auto-balanced weights against artificially planted 400x "
+                "([0.05, 20.0]) gauge skew; natural unplanted checkpoint gains are reported separately here "
+                "and on pretrained Qwen2.5-0.5B in U5/V3."
+            ),
+        },
         "mechanistic_summary": (
             "Function preservation at t=0 does NOT make Euclidean optimization, quantization, or weight averaging invariant: "
-            "automatically inferred `(Pi_hat, D_hat)` (100% permutation recovery on clean and 1%-noisy weights via scale-invariant "
-            "bi-directional cosine Hungarian matching) restores exact `0.0` (`< 1e-12`) 40-step trajectory parity with transformed "
-            "SGD-momentum and AdamW state (vs `3.97` / `1.41` relative logit divergence for untransformed state). On 2,048 unseen "
-            "novel mathematical examples, zero-overhead automatic gauge balancing gives modest continued-training gains (`+3.06 pp` "
-            "SGD wd=0, `+1.63 pp` AdamW wd=0.40, as AdamW's second moment largely compensates diagonal rescaling), while unlocking "
-            "decisive gains where Euclidean representation scale matters directly: `+71.23 pp` per-tensor INT4 accuracy (`85.95%` vs "
-            "`14.72%`, logit error `0.0775` vs `1.0000`), `+13.69 pp` rank-6 SVD accuracy (`73.16%` vs `59.47%`), and `+47.05 pp` "
-            "specialist 50/50 weight-merge transfer (`84.03%` vs `36.98%` naive and `76.29%` perm-only, surpassing both `81.47% / 81.34%` "
-            "single specialists)."
+            "automatically inferred `(Pi_hat, D_hat)` (100% 96-way permutation recovery on clean and 1%-noisy weights via scale-invariant "
+            "bi-directional cosine Hungarian matching, clean scale rel err <= 1e-14) restores exact `0.0` (`< 1e-12`) 40-step trajectory "
+            "parity with transformed SGD-momentum and AdamW state. Planted 400x gauge skew (`+71.23 pp` INT4 recovery vs artificially "
+            "ill-conditioned weights) is explicitly separated from natural unskewed checkpoint balancing."
         ),
         "verdicts": verdicts,
         "all_verdicts_pass": all(verdicts.values()),

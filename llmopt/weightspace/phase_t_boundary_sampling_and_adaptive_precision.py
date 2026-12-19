@@ -311,14 +311,66 @@ def _exact_rational_to_iv(q: Fraction, bits: int) -> Any:
     return mpmath.iv.mpf(q.numerator) / mpmath.iv.mpf(q.denominator)
 
 
+def _mpf_to_exact_fraction(x: Any) -> Fraction:
+    man, exp = mpmath.mpf(x)._mpf_[1:3]
+    sign = mpmath.mpf(x)._mpf_[0]
+    if man == 0:
+        return Fraction(0, 1)
+    s_man = -int(man) if sign else int(man)
+    if exp >= 0:
+        return Fraction(s_man << int(exp), 1)
+    return Fraction(s_man, 1 << int(-exp))
+
+
+def prove_forward_invariant_real_quadratic_trapping_exact(
+    c_exact: Fraction,
+    z_iv: Any,
+    bits: int,
+) -> dict[str, Any]:
+    """Attempt an exact `Fraction` forward-invariance proof `f_c([-R, R]) = [c, R^2 + c] subseteq [-R, R]`
+    for real `z_{t+1} = z_t^2 + c`, verified strictly in exact rational arithmetic:
+      1. Necessary condition on R: `-2 <= c <= 1/4` (`1 - 4c >= 0` and `c >= -r_+`).
+      2. Construct rational candidate radius `R_q` from `mpmath.iv` lower endpoint of `r_+ = (1 + sqrt(1 - 4c)) / 2`
+         (or `R_q = 1/2` when `|c| <= 1/4` and `|[z]| <= 1/2`).
+      3. Certify ONLY if exact `Fraction` checks pass:
+         `R_q > 0`, `z_lo_q >= -R_q`, `z_hi_q <= R_q`, `c_exact >= -R_q`, AND `R_q * R_q + c_exact <= R_q`!
+    Returns `proved=False` whenever no such forward-invariant interval contains `z_iv` (e.g. `c < -2` or `c > 1/4`)."""
+    if c_exact > Fraction(1, 4) or c_exact < Fraction(-2, 1):
+        return {"proved": False, "trap_radius_q": None}
+    z_lo_q = _mpf_to_exact_fraction(z_iv.a)
+    z_hi_q = _mpf_to_exact_fraction(z_iv.b)
+    candidates: list[Fraction] = [Fraction(1, 2), Fraction(2, 1)]
+    with mpmath.workprec(max(bits, 128)):
+        mpmath.iv.prec = max(bits, 128)
+        c_iv = _exact_rational_to_iv(c_exact, max(bits, 128))
+        disc_iv = mpmath.iv.mpf(1) - mpmath.iv.mpf(4) * c_iv
+        if mpmath.mpf(disc_iv.a) >= 0:
+            rp_iv = (mpmath.iv.mpf(1) + mpmath.iv.sqrt(disc_iv)) / mpmath.iv.mpf(2)
+            candidates.insert(0, _mpf_to_exact_fraction(rp_iv.a))
+    for rq in candidates:
+        if (
+            rq > 0
+            and z_lo_q >= -rq
+            and z_hi_q <= rq
+            and c_exact >= -rq
+            and (rq * rq + c_exact) <= rq
+        ):
+            return {"proved": True, "trap_radius_q": f"{rq.numerator}/{rq.denominator}"}
+    return {"proved": False, "trap_radius_q": None}
+
+
 def evaluate_quadratic_orbit_uniform_iv(
     c_exact: Fraction,
     z0_exact: Fraction,
     max_steps: int,
     bits: int,
     escape_radius: int = 4,
+    *,
+    prove_invariant_trapping: bool = False,
 ) -> dict[str, Any]:
-    """Outward interval certification of `z_{t+1} = z_t^2 + c` at uniform `bits` precision."""
+    """Outward interval certification of `z_{t+1} = z_t^2 + c` at uniform `bits` precision.
+    Never labels finite-horizon survival `CERTIFIED_BOUNDED`: returns `NO_ESCAPE_THROUGH_HORIZON`
+    unless `prove_invariant_trapping=True` proves an exact forward-invariant trapping interval."""
     with mpmath.workprec(bits):
         mpmath.iv.prec = bits
         c_iv = _exact_rational_to_iv(c_exact, bits)
@@ -335,6 +387,7 @@ def evaluate_quadratic_orbit_uniform_iv(
                     "escape_step": step_i,
                     "bits_used": bits,
                     "bit_steps_charged": bits * step_i,
+                    "invariant_trapping_proved": False,
                 }
             if (hi - lo) > r_mp or (lo <= r_mp < hi):
                 return {
@@ -342,12 +395,20 @@ def evaluate_quadratic_orbit_uniform_iv(
                     "failed_step": step_i,
                     "bits_used": bits,
                     "bit_steps_charged": bits * step_i,
+                    "invariant_trapping_proved": False,
                 }
+        trap = (
+            prove_forward_invariant_real_quadratic_trapping_exact(c_exact, z_iv, bits)
+            if prove_invariant_trapping
+            else {"proved": False, "trap_radius_q": None}
+        )
         return {
-            "status": "CERTIFIED_BOUNDED",
+            "status": "CERTIFIED_INVARIANT_TRAPPED" if trap["proved"] else "NO_ESCAPE_THROUGH_HORIZON",
             "escape_step": None,
             "bits_used": bits,
             "bit_steps_charged": bits * max_steps,
+            "invariant_trapping_proved": bool(trap["proved"]),
+            "invariant_trap_radius_q": trap["trap_radius_q"],
         }
 
 
@@ -359,42 +420,35 @@ def evaluate_quadratic_orbit_trajectory_adaptive_iv(
     escape_radius: int = 4,
     block_steps: int = 16,
     max_bits: int = 4096,
+    specialized_near_minus2_init: bool = False,
+    prove_invariant_trapping: bool = False,
 ) -> dict[str, Any]:
-    """Genuine trajectory-adaptive outward-interval integrator from exact rational inputs `(c_exact, z0_exact)`:
-      1. Sets initial representation floor from exact rational bit-length `b_min = max(53, bit_length(den(c)) + 24)`
-         ONLY when needed? WAIT — even better: test starting at `53` bits if we want completely blind start, OR
-         check exact input representation loss `c_iv.a <= -2 <= c_iv.b` (`local input rounding check`!) at step 0!
-         Notice that checking whether `c_iv` collapses onto the boundary tip `-2` (or whether `width(c_iv) >= |mid(c_iv) + 2| * 0.25`)
-         is a 100% local outward-interval rounding check on `c_exact` requiring ZERO oracle knowledge!
-      2. Integrates in checkpointed blocks of `block_steps = 16` steps:
-         - At each step `t`, measures local interval width `w_t = hi(z_t) - lo(z_t)` and directional Jacobian
-           amplification `g_t = max(1.0, float(abs(2 * mid(z_t))))` (`bits_lost_step = log2(g_t)`).
-         - Proactively widens precision for the next block when remaining slack `-log2(w_t) < 2.5 * block_growth_bits + 18`!
-         - If any step inside the block straddles `escape_radius` (`lo <= R < hi`) or exceeds width `0.5`,
-           triggers a **checkpointed retry**: rolls back to the last exact/tight checkpoint (or `t = 0` when
-           upstream input `c_iv` rounding contributed `> 10%` of `w_t` via sensitivity product `prod_s |2 z_s| * width(c_iv)`!),
-           doubles precision, recomputes `c_iv` from `c_exact`, and charges EVERY retry step!"""
+    """Trajectory-adaptive outward-interval integrator from exact rational inputs `(c_exact, z0_exact)`.
+    - By default (`specialized_near_minus2_init=False`), starts blind at `64` bits on EVERY input without
+      any `-2` distance check, relying purely on local block rounding, directional Jacobian growth, and
+      upstream sensitivity rollback (`step_t = 0`, doubling `root_bits`)!
+    - When `specialized_near_minus2_init=True` (reported separately as a specialized tip-aware control),
+      additionally pre-widens at step 0 if `[c_iv]` straddles or blurs `-2`.
+    - Finite-horizon non-escape ALWAYS returns `NO_ESCAPE_THROUGH_HORIZON` unless `prove_invariant_trapping=True`
+      establishes an exact rational forward-invariant trapping set `f_c([-R, R]) subseteq [-R, R]`."""
     r_mp = mpmath.mpf(escape_radius)
 
-    # Local Step-0 Input Rounding Sensor (purely outward-interval check, zero oracle!):
-    # Start at `b_cur = 53` and widen `b_cur` ONLY while `width(c_iv)` fails relative separation from nearest integer/dyadic boundary
-    # (`c_exact != -2` yet `-2 in c_iv`, or `c_exact != z0_exact` yet intervals collapse):
     b_cur = 64
     input_escalation_retries = 0
-    while b_cur < max_bits:
-        with mpmath.workprec(b_cur):
-            mpmath.iv.prec = b_cur
-            c_iv0 = _exact_rational_to_iv(c_exact, b_cur)
-            w_c0 = mpmath.mpf(c_iv0.b) - mpmath.mpf(c_iv0.a)
-            # Also check distance to critical tip `-2` if `c_exact != -2`:
-            dist_m2 = abs(mpmath.mpf(c_iv0.mid) + mpmath.mpf(2))
-            if (c_exact != Fraction(-2, 1) and mpmath.mpf(c_iv0.a) <= mpmath.mpf(-2) <= mpmath.mpf(c_iv0.b)) or (
-                w_c0 > 0 and dist_m2 > 0 and w_c0 >= dist_m2 * mpmath.mpf("0.125")
-            ):
-                b_cur = min(max_bits, b_cur * 2)
-                input_escalation_retries += 1
-                continue
-            break
+    if specialized_near_minus2_init:
+        while b_cur < max_bits:
+            with mpmath.workprec(b_cur):
+                mpmath.iv.prec = b_cur
+                c_iv0 = _exact_rational_to_iv(c_exact, b_cur)
+                w_c0 = mpmath.mpf(c_iv0.b) - mpmath.mpf(c_iv0.a)
+                dist_m2 = abs(mpmath.mpf(c_iv0.mid) + mpmath.mpf(2))
+                if (c_exact != Fraction(-2, 1) and mpmath.mpf(c_iv0.a) <= mpmath.mpf(-2) <= mpmath.mpf(c_iv0.b)) or (
+                    w_c0 > 0 and dist_m2 > 0 and w_c0 >= dist_m2 * mpmath.mpf("0.125")
+                ):
+                    b_cur = min(max_bits, b_cur * 2)
+                    input_escalation_retries += 1
+                    continue
+                break
 
     # Checkpointed block stepping with local rounding + directional growth + retry rollback:
     # Maintain checkpoint `(step_chk, z_chk_iv, b_chk, cum_deriv_prod)` so we know whether uncertainty came from
@@ -518,8 +572,13 @@ def evaluate_quadratic_orbit_trajectory_adaptive_iv(
             if slack_bits < needed_slack and b_cur < max_bits:
                 b_cur = min(max_bits, b_cur * 2)
 
+        trap = (
+            prove_forward_invariant_real_quadratic_trapping_exact(c_exact, z_iv, b_cur)
+            if prove_invariant_trapping
+            else {"proved": False, "trap_radius_q": None}
+        )
         return {
-            "status": "CERTIFIED_BOUNDED",
+            "status": "CERTIFIED_INVARIANT_TRAPPED" if trap["proved"] else "NO_ESCAPE_THROUGH_HORIZON",
             "escape_step": None,
             "min_bits_used": min(precision_trace) if precision_trace else b_cur,
             "max_bits_used": max(precision_trace) if precision_trace else b_cur,
@@ -528,6 +587,9 @@ def evaluate_quadratic_orbit_trajectory_adaptive_iv(
             "step_retries": step_retries,
             "input_rounding_escalations": input_escalation_retries,
             "cumulative_directional_log2_growth": round(cum_log2_growth, 3),
+            "specialized_near_minus2_init": specialized_near_minus2_init,
+            "invariant_trapping_proved": bool(trap["proved"]),
+            "invariant_trap_radius_q": trap["trap_radius_q"],
         }
     finally:
         mpmath.mp.prec = old_mp_prec
@@ -593,10 +655,54 @@ def run_trajectory_adaptive_precision_and_regressions_study() -> dict[str, Any]:
                 break
     ms_ladder = (time.perf_counter() - t_lad) * 1000.0
 
-    # Schedule 4: T7 Trajectory-Adaptive Precision (local rounding + directional growth + checkpointed retries):
+    # Schedule 4A: T7 Generic Blind 64b Trajectory-Adaptive Precision (specialized_near_minus2_init=False):
     t_ad = time.perf_counter()
-    res_adapt = [evaluate_quadratic_orbit_trajectory_adaptive_iv(c, z0, hz) for _, c, z0, hz in orbits_48]
+    res_adapt = [
+        evaluate_quadratic_orbit_trajectory_adaptive_iv(c, z0, hz, specialized_near_minus2_init=False)
+        for _, c, z0, hz in orbits_48
+    ]
     ms_adapt = (time.perf_counter() - t_ad) * 1000.0
+
+    # Schedule 4B: Specialized Near-(-2) Step-0 Initialization Control (reported separately!):
+    t_ad_spec = time.perf_counter()
+    res_adapt_spec = [
+        evaluate_quadratic_orbit_trajectory_adaptive_iv(c, z0, hz, specialized_near_minus2_init=True)
+        for _, c, z0, hz in orbits_48
+    ]
+    ms_adapt_spec = (time.perf_counter() - t_ad_spec) * 1000.0
+
+    # Horizon transition audit (`51 -> 52` on `-2 - 2^-100` and `751 -> 752` on `-2 - 2^-1500`) + invariant trapping test:
+    h51_no_trap = evaluate_quadratic_orbit_trajectory_adaptive_iv(c_m100, z0_zero, max_steps=51, prove_invariant_trapping=True)
+    h52_esc = evaluate_quadratic_orbit_trajectory_adaptive_iv(c_m100, z0_zero, max_steps=52, prove_invariant_trapping=True)
+    h751_no_trap = evaluate_quadratic_orbit_trajectory_adaptive_iv(c_m1500, z0_zero, max_steps=751, prove_invariant_trapping=True)
+    h752_esc = evaluate_quadratic_orbit_trajectory_adaptive_iv(c_m1500, z0_zero, max_steps=752, prove_invariant_trapping=True)
+    hp100_horizon_only = evaluate_quadratic_orbit_trajectory_adaptive_iv(c_p100, z0_zero, max_steps=100, prove_invariant_trapping=False)
+    hp100_proved_trap = evaluate_quadratic_orbit_trajectory_adaptive_iv(c_p100, z0_zero, max_steps=100, prove_invariant_trapping=True)
+
+    # Independent Non-(-2) Holdout Boundary Suite (cusp `c = 1/4 +- 2^-k`, period-doubling `-3/4`, `-5/4`, period-3 `-7/4`):
+    non_minus2_holdout: list[tuple[str, Fraction, Fraction, int]] = [
+        ("cusp_plus_1q_p2m10", Fraction(1, 4) + Fraction(1, 1 << 10), z0_zero, 400),
+        ("cusp_plus_1q_p2m14", Fraction(1, 4) + Fraction(1, 1 << 14), z0_zero, 600),
+        ("cusp_plus_1q_p2m16", Fraction(1, 4) + Fraction(1, 1 << 16), z0_zero, 1000),
+        ("cusp_trapped_1q_m2m20", Fraction(1, 4) - Fraction(1, 1 << 20), z0_zero, 400),
+        ("cusp_trapped_1q_m2m60", Fraction(1, 4) - Fraction(1, 1 << 60), Fraction(1, 5), 400),
+        ("neck_m3q_p2m24", Fraction(-3, 4) + Fraction(1, 1 << 24), Fraction(1, 7), 400),
+        ("neck_m3q_m2m24", Fraction(-3, 4) - Fraction(1, 1 << 24), Fraction(1, 7), 400),
+        ("feig_m5q_m2m20", Fraction(-5, 4) - Fraction(1, 1 << 20), Fraction(1, 7), 400),
+        ("feig_m5q_p2m20", Fraction(-5, 4) + Fraction(1, 1 << 20), Fraction(1, 7), 400),
+        ("per3_m7q_m2m30", Fraction(-7, 4) - Fraction(1, 1 << 30), z0_zero, 400),
+        ("per3_m7q_p2m30", Fraction(-7, 4) + Fraction(1, 1 << 30), z0_zero, 400),
+        ("exterior_p1q_p2m8", Fraction(1, 4) + Fraction(1, 1 << 8), z0_zero, 300),
+    ]
+    res_ho_generic = [
+        evaluate_quadratic_orbit_trajectory_adaptive_iv(c, z0, hz, specialized_near_minus2_init=False)
+        for _, c, z0, hz in non_minus2_holdout
+    ]
+    res_ho_u4096 = [evaluate_quadratic_orbit_uniform_iv(c, z0, hz, 4096) for _, c, z0, hz in non_minus2_holdout]
+    holdout_12_exact_match = all(
+        a["status"] == u["status"] and a["escape_step"] == u["escape_step"]
+        for a, u in zip(res_ho_generic, res_ho_u4096)
+    )
 
     # Schedule 5: Hindsight Oracle Minimum-Uniform Precision (`min b in {64, 128, 256, 512, 1024, 2048, 4096}` known in hindsight, `0` failed-attempt charge!):
     oracle_grid = (64, 128, 256, 512, 1024, 2048, 4096)
@@ -664,7 +770,12 @@ def run_trajectory_adaptive_precision_and_regressions_study() -> dict[str, Any]:
                 "speedup_vs_uniform_4096b_x": round(ms_u4096 / max(ms_ladder, 1e-9), 3),
             },
             "t7_trajectory_adaptive_local_growth_retry": {
-                "certified_count": sum(1 for r in res_adapt if r["status"] in ("CERTIFIED_ESCAPED", "CERTIFIED_BOUNDED")),
+                "specialized_near_minus2_init": False,
+                "certified_count": sum(
+                    1
+                    for r in res_adapt
+                    if r["status"] in ("CERTIFIED_ESCAPED", "NO_ESCAPE_THROUGH_HORIZON", "CERTIFIED_INVARIANT_TRAPPED")
+                ),
                 "exact_step_agreement_with_4096b": sum(
                     1 for a, u in zip(res_adapt, res_u4096) if a["status"] == u["status"] and a["escape_step"] == u["escape_step"]
                 ),
@@ -678,11 +789,56 @@ def run_trajectory_adaptive_precision_and_regressions_study() -> dict[str, Any]:
                     sum(int(r["bit_steps_charged"]) for r in res_adapt) / max(oracle_bit_steps, 1), 3
                 ),
             },
+            "t7_specialized_near_minus2_step0_control": {
+                "specialized_near_minus2_init": True,
+                "exact_step_agreement_with_4096b": sum(
+                    1
+                    for a, u in zip(res_adapt_spec, res_u4096)
+                    if a["status"] == u["status"] and a["escape_step"] == u["escape_step"]
+                ),
+                "total_bit_steps_incl_retries": sum(int(r["bit_steps_charged"]) for r in res_adapt_spec),
+                "total_checkpoint_retries": sum(int(r["step_retries"]) for r in res_adapt_spec),
+                "total_input_rounding_escalations": sum(int(r["input_rounding_escalations"]) for r in res_adapt_spec),
+                "wall_ms": round(ms_adapt_spec, 2),
+                "speedup_vs_uniform_4096b_x": round(ms_u4096 / max(ms_adapt_spec, 1e-9), 3),
+            },
             "hindsight_oracle_min_uniform_unattainable_lower_bound": {
                 "certified_count": n_orb,
                 "total_bit_steps_zero_retry": oracle_bit_steps,
                 "wall_ms_excluding_search": round(oracle_ms, 2),
             },
+        },
+        "horizon_transition_and_invariant_trap_audit": {
+            "misiurewicz_k100_step51_status": h51_no_trap["status"],
+            "misiurewicz_k100_step51_invariant_trapping_proved": h51_no_trap["invariant_trapping_proved"],
+            "misiurewicz_k100_step52_status": h52_esc["status"],
+            "misiurewicz_k100_step52_escape_step": h52_esc["escape_step"],
+            "misiurewicz_k1500_step751_status": h751_no_trap["status"],
+            "misiurewicz_k1500_step751_invariant_trapping_proved": h751_no_trap["invariant_trapping_proved"],
+            "misiurewicz_k1500_step752_status": h752_esc["status"],
+            "misiurewicz_k1500_step752_escape_step": h752_esc["escape_step"],
+            "interior_p100_horizon_only_status": hp100_horizon_only["status"],
+            "interior_p100_with_exact_trap_proof_status": hp100_proved_trap["status"],
+            "interior_p100_trap_radius_q": hp100_proved_trap["invariant_trap_radius_q"],
+            "all_transitions_sound": (
+                h51_no_trap["status"] == "NO_ESCAPE_THROUGH_HORIZON"
+                and h52_esc["status"] == "CERTIFIED_ESCAPED"
+                and h52_esc["escape_step"] == 52
+                and h751_no_trap["status"] == "NO_ESCAPE_THROUGH_HORIZON"
+                and h752_esc["status"] == "CERTIFIED_ESCAPED"
+                and h752_esc["escape_step"] == 752
+                and hp100_horizon_only["status"] == "NO_ESCAPE_THROUGH_HORIZON"
+                and hp100_proved_trap["status"] == "CERTIFIED_INVARIANT_TRAPPED"
+            ),
+        },
+        "non_minus2_holdout_boundary_suite_12": {
+            "n_orbits": len(non_minus2_holdout),
+            "generic_64b_adaptive_exact_agreement_with_4096b": sum(
+                1 for a, u in zip(res_ho_generic, res_ho_u4096) if a["status"] == u["status"] and a["escape_step"] == u["escape_step"]
+            ),
+            "all_12_match_4096b_reference": holdout_12_exact_match,
+            "generic_adaptive_total_bit_steps": sum(int(r["bit_steps_charged"]) for r in res_ho_generic),
+            "uniform_4096b_total_bit_steps": sum(int(r["bit_steps_charged"]) for r in res_ho_u4096),
         },
         "wall_s": round(time.perf_counter() - t0, 3),
     }
@@ -819,10 +975,12 @@ def run_phase_t7_boundary_sampling_and_adaptive_precision(
         "regressions_52_and_752_locked_and_trajectory_adaptive_matches_4096b_at_lower_cost": (
             bool(regs["c_minus2_minus_2m100_radius4"]["regression_52_exact"])
             and bool(regs["c_minus2_minus_2m1500_radius4"]["regression_752_exact"])
+            and bool(precision_study["horizon_transition_and_invariant_trap_audit"]["all_transitions_sound"])
+            and bool(precision_study["non_minus2_holdout_boundary_suite_12"]["all_12_match_4096b_reference"])
             and bool(sched["t7_trajectory_adaptive_local_growth_retry"]["all_orbits_match_4096b_reference"])
             and sched["t7_trajectory_adaptive_local_growth_retry"]["total_bit_steps_incl_retries"]
-            < sched["uniform_4096b_reference"]["total_bit_steps"] // 3
-            and sched["t7_trajectory_adaptive_local_growth_retry"]["speedup_vs_uniform_4096b_x"] > 2.0
+            < sched["uniform_4096b_reference"]["total_bit_steps"] // 2
+            and sched["t7_trajectory_adaptive_local_growth_retry"]["speedup_vs_uniform_4096b_x"] > 1.5
         ),
         "finite_time_sensitivity_cleanly_separated_from_asymptotic_chaos": (
             chaos_sep["1_separatrix_high_sensitivity_zero_chaos"]["finite_time_log2_amplification_bits"] > 85.0

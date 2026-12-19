@@ -975,6 +975,8 @@ def _score_arm_on_task_list(
     preprocs = []
     overshoots = 0
     max_overshoot = 0.0
+    strict_within_wall_identifiable_hits = 0
+    soft_cap_late_identifiable_hits = 0
     scorer_calls = 0
     proposal_calls = 0
     changed_orders = 0
@@ -1024,6 +1026,11 @@ def _score_arm_on_task_list(
             sem_ok = (yp is not None) and bool(np.array_equal(yp, task.full_truth_12100))
 
         hit = int(sem_ok)
+        if hit == 1:
+            if pred.overshot_wall_cap:
+                soft_cap_late_identifiable_hits += 1
+            else:
+                strict_within_wall_identifiable_hits += 1
         cohort_hits.setdefault(task.cohort, []).append(hit)
         per_task_solved[task.name] = hit
 
@@ -1065,8 +1072,11 @@ def _score_arm_on_task_list(
         "mean_wall_ms": round(float(np.mean(walls)), 3),
         "max_wall_ms": round(float(max(walls)), 3),
         "mean_preproc_ms": round(float(np.mean(preprocs)), 4),
+        "wall_cap_semantics": "soft_post_candidate_check_late_answers_still_scored_and_separately_counted",
         "wall_overshoot_count": overshoots,
         "max_wall_overshoot_ms": round(max_overshoot, 3),
+        "strict_within_wall_cap_identifiable_solved": strict_within_wall_identifiable_hits,
+        "soft_cap_late_overshoot_identifiable_solved": soft_cap_late_identifiable_hits,
         "total_neural_scorer_calls": scorer_calls,
         "total_neural_proposal_calls": proposal_calls,
         "total_changed_orders_vs_first_k": changed_orders,
@@ -1174,8 +1184,15 @@ def run_phase_t1_learned_dag_ablation_and_macros(repo_root: Path) -> dict[str, A
                 "clipped_task_count_total": int(sum(r["clipped_vs_unclipped_tasks_count"] for r in runs)),
                 "mean_wall_ms": round(float(np.mean([r["mean_wall_ms"] for r in runs])), 3),
                 "mean_preproc_ms": round(float(np.mean([r["mean_preproc_ms"] for r in runs])), 4),
+                "wall_cap_semantics": "soft_post_candidate_check_late_answers_still_scored_and_separately_counted",
                 "wall_overshoot_count_total": int(sum(r["wall_overshoot_count"] for r in runs)),
                 "max_wall_overshoot_ms": round(float(max(r["max_wall_overshoot_ms"] for r in runs)), 3),
+                "strict_within_wall_cap_identifiable_solved_per_seed": [
+                    r["strict_within_wall_cap_identifiable_solved"] for r in runs
+                ],
+                "soft_cap_late_overshoot_identifiable_solved_per_seed": [
+                    r["soft_cap_late_overshoot_identifiable_solved"] for r in runs
+                ],
                 "neural_scorer_calls_per_seed": [r["total_neural_scorer_calls"] for r in runs],
                 "neural_proposal_calls_per_seed": [r["total_neural_proposal_calls"] for r in runs],
                 "changed_orders_vs_first_k_per_seed": [r["total_changed_orders_vs_first_k"] for r in runs],
@@ -1482,6 +1499,38 @@ def run_phase_t1_learned_dag_ablation_and_macros(repo_root: Path) -> dict[str, A
             "training_only_mining_ledger": mining_ledger,
             "four_library_comparison": macro_induction_results,
             "paired_bootstrap_uncertainty_fresh_identifiable": macro_paired_uncertainty,
+        },
+        "wall_ratio_reconciliation_and_causal_scope": {
+            "t1_relaxed_wall_unchanged_s_hybrid_mean_ms": fixed_eval_2500_inf_wall_summary["unchanged_S_hybrid"]["mean_wall_ms"],
+            "t1_relaxed_wall_first_k_accurate_cost_mean_ms": fixed_eval_2500_inf_wall_summary["first_K_accurate_cost"][
+                "mean_wall_ms"
+            ],
+            "t1_relaxed_wall_hybrid_over_first_k_ratio_x": round(
+                fixed_eval_2500_inf_wall_summary["unchanged_S_hybrid"]["mean_wall_ms"]
+                / max(fixed_eval_2500_inf_wall_summary["first_K_accurate_cost"]["mean_wall_ms"], 1e-9),
+                3,
+            ),
+            "phase_s_suite_s5_separate_run_reference": {
+                "receipt_relpath": "logs/research_2026_12_18s/phase_s_learned_dag_and_symbolic_r2_0.json",
+                "s5_hybrid_mean_ms": 18.95,
+                "s5_first_k_mean_ms": 7.77,
+                "s5_ratio_x": round(18.95 / 7.77, 3),
+                "reconciliation_note": (
+                    "The 2.44x ratio (18.95 ms / 7.77 ms) comes from Phase S Suite S5 under the 50 ms soft cap, "
+                    "not from T1's relaxed-wall 64-task run (~1.10x, 322.474 ms / 292.560 ms originally)."
+                ),
+            },
+            "soft_wall_cap_fence": (
+                "The 50 ms wall limit is a soft post-candidate check: overshoots are counted and late answers "
+                "completed on the in-flight candidate are separately tallied in "
+                "soft_cap_late_overshoot_identifiable_solved_per_seed."
+            ),
+            "narrowed_causal_attribution_scope": (
+                "This ablation supports zero incremental neural scorer solve-rate lift over deterministic first_K "
+                "on these 64-task and 72-task suites (0 task disagreements across 3 seeds). Because unchanged_S_hybrid "
+                "and first_K share the same deterministic primitive candidate pool and verification stages, it does NOT "
+                "assign 100% separate causality to each individual search mechanism."
+            ),
         },
         "verdicts": verdicts,
         "all_verdicts_pass": all(verdicts.values()),

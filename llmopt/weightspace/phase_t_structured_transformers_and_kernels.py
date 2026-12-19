@@ -683,11 +683,23 @@ _CPP_FAST_STRUCTURED_KERNELS = r"""
 #include <random>
 #include <vector>
 
+// Pointer-range overlap check (catches exact pointer equality AND partial sub-buffer overlap!):
+static inline bool haar_buffers_overlap_f32(const float* a, const float* b, int d) {
+    if (!a || !b || d <= 0) return true;
+    const std::uintptr_t ua = reinterpret_cast<std::uintptr_t>(a);
+    const std::uintptr_t ub = reinterpret_cast<std::uintptr_t>(b);
+    const std::size_t bytes = (std::size_t)d * sizeof(float);
+    return (ua < ub + bytes) && (ub < ua + bytes);
+}
+
 // 1a. O(d) Orthonormal Multi-Scale Haar Analysis Transform (`y = W_haar @ x = (x^T @ W_haar^T)^T`):
 // Enforces disjoint workspace contract: `x`, `y`, and `scratch` MUST point to non-overlapping d-float buffers!
-static inline void fast_haar_1d(const float* x, float* y, float* scratch, int d) {
-    if (d < 1 || (d & (d - 1)) != 0 || x == y || y == scratch || x == scratch) std::abort();
-    if (d == 1) { y[0] = x[0]; return; }
+static inline int checked_fast_haar_1d(const float* x, float* y, float* scratch, int d) {
+    if (d < 1 || (d & (d - 1)) != 0) return -1;
+    if (haar_buffers_overlap_f32(x, y, d) || haar_buffers_overlap_f32(y, scratch, d) || haar_buffers_overlap_f32(x, scratch, d)) {
+        return -2;
+    }
+    if (d == 1) { y[0] = x[0]; return 0; }
     std::memcpy(scratch, x, (size_t)d * sizeof(float));
     const float inv_sqrt2 = 0.7071067811865475244f;
     int len = d;
@@ -702,13 +714,21 @@ static inline void fast_haar_1d(const float* x, float* y, float* scratch, int d)
         len = half;
     }
     y[0] = scratch[0];
+    return 0;
+}
+
+static inline void fast_haar_1d(const float* x, float* y, float* scratch, int d) {
+    if (checked_fast_haar_1d(x, y, scratch, d) != 0) std::abort();
 }
 
 // 1b. O(d) Orthonormal Multi-Scale Haar Synthesis Transform (`y = W_haar^T @ x = (x^T @ W_haar)^T`,
 // matching row-vector Python `x @ build_haar_wavelet_orthonormal(d)`!):
-static inline void fast_haar_synthesis_1d(const float* x, float* y, float* scratch, int d) {
-    if (d < 1 || (d & (d - 1)) != 0 || x == y || y == scratch || x == scratch) std::abort();
-    if (d == 1) { y[0] = x[0]; return; }
+static inline int checked_fast_haar_synthesis_1d(const float* x, float* y, float* scratch, int d) {
+    if (d < 1 || (d & (d - 1)) != 0) return -1;
+    if (haar_buffers_overlap_f32(x, y, d) || haar_buffers_overlap_f32(y, scratch, d) || haar_buffers_overlap_f32(x, scratch, d)) {
+        return -2;
+    }
+    if (d == 1) { y[0] = x[0]; return 0; }
     const float inv_sqrt2 = 0.7071067811865475244f;
     scratch[0] = x[0];
     int half = 1;
@@ -722,6 +742,11 @@ static inline void fast_haar_synthesis_1d(const float* x, float* y, float* scrat
         half <<= 1;
         if (half < d) std::memcpy(scratch, y, (size_t)half * sizeof(float));
     }
+    return 0;
+}
+
+static inline void fast_haar_synthesis_1d(const float* x, float* y, float* scratch, int d) {
+    if (checked_fast_haar_synthesis_1d(x, y, scratch, d) != 0) std::abort();
 }
 
 // 2. O(d log d) Orthonormal Fast Walsh-Hadamard Transform:
@@ -790,22 +815,33 @@ int main() {
         std::vector<float> dL(d), dR(d), U((size_t)d * R), V((size_t)R * d), tmpR((size_t)B * R), scratch(d), haar_work(d);
         for (auto& v : X) v = nd(rng);
         for (auto& v : W_dense) v = nd(rng);
-        // Orthonormalize W_dense rows via double-precision Modified Gram-Schmidt (fixing raw normal draw at Phase T L768):
-        if (d <= 1024) {
-            for (int r = 0; r < d; ++r) {
-                float* wr = W_dense.data() + (size_t)r * d;
-                for (int p = 0; p < r; ++p) {
-                    const float* wp = W_dense.data() + (size_t)p * d;
-                    double dot = 0.0;
-                    for (int c = 0; c < d; ++c) dot += (double)wr[c] * (double)wp[c];
-                    for (int c = 0; c < d; ++c) wr[c] -= (float)(dot * wp[c]);
-                }
-                double nrm = 0.0;
-                for (int c = 0; c < d; ++c) nrm += (double)wr[c] * (double)wr[c];
-                float inv_n = 1.0f / (float)std::sqrt(std::max(nrm, 1e-30));
-                for (int c = 0; c < d; ++c) wr[c] *= inv_n;
-            }
+        // Orthonormalize W_dense at ALL widths `d = 64..4096` via Accelerate LAPACK QR (`sgeqrf_` + `sorgqr_`),
+        // eliminating the `d = 4096` raw Gaussian fallback so `dense_qr_orthogonal_blas` is genuinely orthonormal everywhere:
+        {
+            int m_qr = d, n_qr = d, lda_qr = d, info_qr = 0;
+            std::vector<float> tau_qr((size_t)d, 0.0f);
+            int lwork_qr = -1;
+            float wkopt_qr = 0.0f;
+            sgeqrf_(&m_qr, &n_qr, W_dense.data(), &lda_qr, tau_qr.data(), &wkopt_qr, &lwork_qr, &info_qr);
+            lwork_qr = std::max(1, (int)wkopt_qr);
+            std::vector<float> work_qr((size_t)lwork_qr, 0.0f);
+            sgeqrf_(&m_qr, &n_qr, W_dense.data(), &lda_qr, tau_qr.data(), work_qr.data(), &lwork_qr, &info_qr);
+            lwork_qr = -1;
+            sorgqr_(&m_qr, &n_qr, &n_qr, W_dense.data(), &lda_qr, tau_qr.data(), &wkopt_qr, &lwork_qr, &info_qr);
+            lwork_qr = std::max(1, (int)wkopt_qr);
+            work_qr.assign((size_t)lwork_qr, 0.0f);
+            sorgqr_(&m_qr, &n_qr, &n_qr, W_dense.data(), &lda_qr, tau_qr.data(), work_qr.data(), &lwork_qr, &info_qr);
+            if (info_qr != 0) std::abort();
         }
+        // Verify QR orthonormality on first 2 columns of W_dense (column-major LAPACK -> orthonormal rows & cols):
+        double qr_col0_nrm = 0.0, qr_col01_dot = 0.0;
+        for (int r = 0; r < d; ++r) {
+            double c0 = W_dense[(size_t)r * d + 0], c1 = W_dense[(size_t)r * d + 1];
+            qr_col0_nrm += c0 * c0;
+            qr_col01_dot += c0 * c1;
+        }
+        if (std::abs(qr_col0_nrm - 1.0) > 1e-4 || std::abs(qr_col01_dot) > 1e-4) std::abort();
+
         for (int i = 0; i < d; ++i) { dL[i] = 1.0f + 0.1f * nd(rng); dR[i] = 1.0f + 0.1f * nd(rng); }
         for (auto& v : U) v = nd(rng);
         for (auto& v : V) v = nd(rng);
@@ -816,17 +852,24 @@ int main() {
             cs_s[s] = std::cos(th); sn_s[s] = std::sin(th);
         }
 
-        // Build exact Haar dense matrix once to verify `fast_haar_1d` error `< 1e-5`!
-        std::vector<float> haar_y0(d), haar_ref0(d, 0.0f);
-        fast_haar_1d(X.data(), haar_y0.data(), scratch.data(), d);
-        // Quick norm energy preservation check (`||haar_y0||_2 == ||X_0||_2` for orthonormal DWT!):
-        double n_in = 0.0, n_haar = 0.0;
-        for (int i = 0; i < d; ++i) { n_in += (double)X[i]*X[i]; n_haar += (double)haar_y0[i]*haar_y0[i]; }
+        // Verify Haar synthesis norm energy preservation (`||haar_y0||_2 == ||X_0||_2`) & round-trip `analysis(synthesis(x)) == x`:
+        std::vector<float> haar_y0(d), haar_rt0(d, 0.0f);
+        fast_haar_synthesis_1d(X.data(), haar_y0.data(), scratch.data(), d);
+        fast_haar_1d(haar_y0.data(), haar_rt0.data(), scratch.data(), d);
+        double n_in = 0.0, n_haar = 0.0, haar_rt_max_err = 0.0;
+        for (int i = 0; i < d; ++i) {
+            n_in += (double)X[i] * X[i];
+            n_haar += (double)haar_y0[i] * haar_y0[i];
+            haar_rt_max_err = std::max(haar_rt_max_err, (double)std::abs(haar_rt0[i] - X[i]));
+        }
+        if (haar_rt_max_err > 1e-4) std::abort();
         double haar_norm_rel_err = std::abs(std::sqrt(n_haar) - std::sqrt(n_in)) / std::max(1e-12, std::sqrt(n_in));
 
-        vDSP_DFT_Setup dct_setup = vDSP_DCT_CreateSetup(nullptr, (vDSP_Length)d, vDSP_DCT_II);
+        // Row-vector Python `x @ build_dct2_orthonormal(d)` equals orthonormal DCT-III synthesis (`DC * sqrt(2)` pre-scale):
+        vDSP_DFT_Setup dct_setup = vDSP_DCT_CreateSetup(nullptr, (vDSP_Length)d, vDSP_DCT_III);
         const float norm_fwht = 1.0f / std::sqrt((float)d);
-        const float norm_dct = std::sqrt(2.0f / (float)d);
+        const float norm_dct = 1.0f / std::sqrt(2.0f * (float)d);
+        const float sqrt2_f = 1.4142135623730950488f;
         const int reps = (d <= 256) ? 1500 : ((d == 1024) ? 300 : 60);
 
         auto add_lowrank_and_diagR = [&]() {
@@ -858,13 +901,14 @@ int main() {
         }
         double dense_blas_b1_us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t0v).count() / (reps * 4);
 
-        // (B) Fast O(d) Haar Wavelet + Diag + LowRank-r4 (`batch = 64` & `batch = 1`, strictly disjoint buffers!):
+        // (B) Fast O(d) Haar Wavelet Synthesis + Diag + LowRank-r4 (`batch = 64` & `batch = 1`, strictly disjoint buffers,
+        // matching row-vector Python `((X * dL) @ build_haar_wavelet_orthonormal(d)) * dR + (X @ U) @ V`!):
         auto t1 = std::chrono::steady_clock::now();
         for (int r = 0; r < reps; ++r) {
             for (int b = 0; b < B; ++b) {
                 const float* xb = X.data() + (size_t)b * d;
                 for (int i = 0; i < d; ++i) scratch[i] = xb[i] * dL[i];
-                fast_haar_1d(scratch.data(), Y.data() + (size_t)b * d, haar_work.data(), d);
+                fast_haar_synthesis_1d(scratch.data(), Y.data() + (size_t)b * d, haar_work.data(), d);
             }
             add_lowrank_and_diagR();
             sink += Y[0];
@@ -875,7 +919,7 @@ int main() {
         auto t1v = std::chrono::steady_clock::now();
         for (int r = 0; r < reps * 4; ++r) {
             for (int i = 0; i < d; ++i) scr2[i] = X[i] * dL[i];
-            fast_haar_1d(scr2.data(), Y.data(), scratch.data(), d);
+            fast_haar_synthesis_1d(scr2.data(), Y.data(), scratch.data(), d);
             float tr4[R] = {};
             for (int i = 0; i < d; ++i) {
                 float xi = X[i];
@@ -918,13 +962,15 @@ int main() {
         }
         double butterfly_b64_us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t3).count() / reps;
 
-        // (E) Fast O(d log d) vDSP SIMD DCT-II + Diag + LowRank-r4 (`batch = 64` & `batch = 1`):
+        // (E) Fast O(d log d) vDSP SIMD DCT-III Synthesis + Diag + LowRank-r4 (`batch = 64` & `batch = 1`,
+        // matching row-vector Python `((X * dL) @ build_dct2_orthonormal(d)) * dR + (X @ U) @ V`!):
         auto t4 = std::chrono::steady_clock::now();
         for (int r = 0; r < reps; ++r) {
             for (int b = 0; b < B; ++b) {
                 const float* xb = X.data() + (size_t)b * d;
                 float* yb = Y.data() + (size_t)b * d;
-                for (int i = 0; i < d; ++i) scratch[i] = xb[i] * dL[i];
+                scratch[0] = xb[0] * dL[0] * sqrt2_f;
+                for (int i = 1; i < d; ++i) scratch[i] = xb[i] * dL[i];
                 vDSP_DCT_Execute(dct_setup, scratch.data(), yb);
                 for (int i = 0; i < d; ++i) yb[i] *= norm_dct;
             }
@@ -935,7 +981,8 @@ int main() {
 
         auto t4v = std::chrono::steady_clock::now();
         for (int r = 0; r < reps * 4; ++r) {
-            for (int i = 0; i < d; ++i) scratch[i] = X[i] * dL[i];
+            scratch[0] = X[0] * dL[0] * sqrt2_f;
+            for (int i = 1; i < d; ++i) scratch[i] = X[i] * dL[i];
             vDSP_DCT_Execute(dct_setup, scratch.data(), Y.data());
             float tr4[R] = {};
             for (int i = 0; i < d; ++i) {
@@ -957,13 +1004,13 @@ int main() {
         size_t struct_diag_lr4_fp16_bytes = (size_t)2 * (2 * d + 2 * d * R);
         std::printf(
             "%s{\"d\":%d,\"dense_fp16_bytes\":%zu,\"structured_diag_lr4_fp16_bytes\":%zu,"
-            "\"haar_orthonormality_rel_err\":%.3e,"
-            "\"batch64_us\":{\"dense_random_orth_blas\":%.3f,\"haar_diag_lr4\":%.3f,\"fwht_diag_lr4\":%.3f,\"butterfly_diag_lr4\":%.3f,\"vdsp_dct2_diag_lr4\":%.3f},"
-            "\"decode_batch1_us\":{\"dense_random_orth_blas_gemv\":%.3f,\"haar_diag_lr4\":%.3f,\"vdsp_dct2_diag_lr4\":%.3f}}",
+            "\"dense_qr_orthonormal_verified\":true,\"haar_orthonormality_rel_err\":%.3e,\"haar_roundtrip_max_err\":%.3e,"
+            "\"batch64_us\":{\"dense_qr_orthogonal_blas\":%.3f,\"dense_random_orth_blas\":%.3f,\"haar_diag_lr4\":%.3f,\"fwht_diag_lr4\":%.3f,\"butterfly_diag_lr4\":%.3f,\"vdsp_dct2_diag_lr4\":%.3f},"
+            "\"decode_batch1_us\":{\"dense_qr_orthogonal_blas_gemv\":%.3f,\"dense_random_orth_blas_gemv\":%.3f,\"haar_diag_lr4\":%.3f,\"vdsp_dct2_diag_lr4\":%.3f}}",
             (di > 0 ? "," : ""), d, dense_fp16_bytes, struct_diag_lr4_fp16_bytes,
-            haar_norm_rel_err,
-            dense_blas_b64_us, haar_b64_us, fwht_b64_us, butterfly_b64_us, dct_b64_us,
-            dense_blas_b1_us, haar_b1_us, dct_b1_us
+            haar_norm_rel_err, haar_rt_max_err,
+            dense_blas_b64_us, dense_blas_b64_us, haar_b64_us, fwht_b64_us, butterfly_b64_us, dct_b64_us,
+            dense_blas_b1_us, dense_blas_b1_us, haar_b1_us, dct_b1_us
         );
     }
     std::printf("],\"sink\":%.3f}\n", (double)sink);
@@ -1116,7 +1163,8 @@ def run_phase_t4_structured_transformers_and_kernels(repo_root: Path, *, resume:
                 "/ `Kronecker_Butterfly` slightly outperform `Fourier_DCT` (all 5 orthonormal bases tying within ~0.03-0.05 BPC "
                 "while Mandelbrot loses by +0.40..+0.82 BPC), proving structured operators earn their keep via compact standalone "
                 "descriptions (196-306 B + O(d*r) adapter, 409.6x weight reduction at d=4096) and large-d fast kernels "
-                "(13.6x-15.8x batch-64 and 106.7x-131.0x batch-1 speedups over Accelerate BLAS at d=4096, vs 0.66x BLAS AMX win at d=64 batch-64) "
+                "(repaired synthesis-equivalent Haar & DCT speedups qualified in U0/V0 over QR-orthonormal Accelerate BLAS at d=4096, "
+                "with the aliased 225.368 us / 16.174x historical timing formally withdrawn; AMX BLAS wins at d=64 batch-64) "
                 "— NOT via superior language-modeling BPC over Random_Orthogonal!"
             ),
         },

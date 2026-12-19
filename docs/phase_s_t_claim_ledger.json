@@ -1,7 +1,7 @@
 {
   "ledger_id": "phase_s_errata_and_phase_t_claim_ledger_2026_12_18t",
-  "schema_version": "1.0.0",
-  "description": "Machine-checkable mapping from Phase S (valid, amended, and withdrawn) and Phase T (T0-T7 + Lean 240) headline claims to exact receipt files, benchmark experiment_id pins, JSON field pointers, units, comparison directions, thresholds, and epistemic classes.",
+  "schema_version": "1.1.0",
+  "description": "Machine-checkable mapping from Phase S (valid, amended, and withdrawn), Phase T (archived 12cd3f69 and V0-repaired superseding receipts), and Phase U0 claims to exact receipt files, HEAD evaluator_module_relpath SHA-256 provenance pins, historical producing-blob diff reconciliations, JSON field pointers, cross-field assertions, units, comparison directions, thresholds, and epistemic classes.",
   "claims": [
     {
       "claim_id": "S1_CAME_V5_QUERY0_BOUND_CHAIN",
@@ -60,7 +60,10 @@
       "field_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/exact_G_sq_fraction",
       "unit": "exact_rational_str",
       "direction": "==",
-      "threshold": "35163354183929342559713672979571675776911734187/56"
+      "threshold": "35163354183929342559713672979571675776911734187/56",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_numerical_errata_and_claim_ledger.py",
+      "evaluation_module_sha256_path": "environment_and_code_pins/evaluation_module_sha256",
+      "require_head_module_sha256": true
     },
     {
       "claim_id": "T0_G_UNDERESTIMATE_FACTOR_503X",
@@ -73,7 +76,10 @@
       "unit": "ratio_x",
       "direction": "approx_eq",
       "threshold": 503.11544221,
-      "abs_tol": 1e-5
+      "abs_tol": 1e-05,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_numerical_errata_and_claim_ledger.py",
+      "evaluation_module_sha256_path": "environment_and_code_pins/evaluation_module_sha256",
+      "require_head_module_sha256": true
     },
     {
       "claim_id": "T0_REPAIRED_QR_106B_BOUND_CHAIN",
@@ -86,7 +92,10 @@
       "direction": "certified_bound_chain",
       "actual_error_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/repaired_joint_R_A_p_strategies_at_1e8/Uniform_Promote_Householder_QR/exact_returned_err_vs_Q",
       "certified_bound_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/repaired_joint_R_A_p_strategies_at_1e8/Uniform_Promote_Householder_QR/certified_bound",
-      "tolerance_threshold": 1e-8
+      "tolerance_threshold": 1e-08,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_numerical_errata_and_claim_ledger.py",
+      "evaluation_module_sha256_path": "environment_and_code_pins/evaluation_module_sha256",
+      "require_head_module_sha256": true
     },
     {
       "claim_id": "T0_REPAIRED_REGIONAL_QR_BOUND_CHAIN",
@@ -99,7 +108,10 @@
       "direction": "certified_bound_chain",
       "actual_error_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/repaired_joint_R_A_p_strategies_at_1e8/HighToLow_Regional_Demotion_QR/exact_returned_err_vs_Q",
       "certified_bound_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/repaired_joint_R_A_p_strategies_at_1e8/HighToLow_Regional_Demotion_QR/certified_bound",
-      "tolerance_threshold": 1e-8
+      "tolerance_threshold": 1e-08,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_numerical_errata_and_claim_ledger.py",
+      "evaluation_module_sha256_path": "environment_and_code_pins/evaluation_module_sha256",
+      "require_head_module_sha256": true
     },
     {
       "claim_id": "T0_REPAIRED_NORMALEQ_160B_BOUND_CHAIN",
@@ -112,7 +124,10 @@
       "direction": "certified_bound_chain",
       "actual_error_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/repaired_joint_R_A_p_strategies_at_1e8/Uniform_Promote_Normal_Equations/exact_returned_err_vs_Q",
       "certified_bound_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/repaired_joint_R_A_p_strategies_at_1e8/Uniform_Promote_Normal_Equations/certified_bound",
-      "tolerance_threshold": 1e-8
+      "tolerance_threshold": 1e-08,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_numerical_errata_and_claim_ledger.py",
+      "evaluation_module_sha256_path": "environment_and_code_pins/evaluation_module_sha256",
+      "require_head_module_sha256": true
     },
     {
       "claim_id": "T0_REPAIRED_SVD_106B_BOUND_CHAIN",
@@ -125,7 +140,10 @@
       "direction": "certified_bound_chain",
       "actual_error_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/repaired_joint_R_A_p_strategies_at_1e8/Uniform_Promote_SVD_Factored/exact_returned_err_vs_Q",
       "certified_bound_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/repaired_joint_R_A_p_strategies_at_1e8/Uniform_Promote_SVD_Factored/certified_bound",
-      "tolerance_threshold": 1e-8
+      "tolerance_threshold": 1e-08,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_numerical_errata_and_claim_ledger.py",
+      "evaluation_module_sha256_path": "environment_and_code_pins/evaluation_module_sha256",
+      "require_head_module_sha256": true
     },
     {
       "claim_id": "T0_ADVERSARIAL_5E11_QR106B_REJECTED_PROMOTED_128B",
@@ -138,7 +156,10 @@
       "direction": "certified_bound_chain",
       "actual_error_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/adversarial_and_fail_closed_fixtures/adv_A_tol_5e11_qr_106b_phase_s_false_accept_now_rejected/repaired_128b_exact_err",
       "certified_bound_path": "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair/adversarial_and_fail_closed_fixtures/adv_A_tol_5e11_qr_106b_phase_s_false_accept_now_rejected/repaired_128b_bound",
-      "tolerance_threshold": 5e-11
+      "tolerance_threshold": 5e-11,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_numerical_errata_and_claim_ledger.py",
+      "evaluation_module_sha256_path": "environment_and_code_pins/evaluation_module_sha256",
+      "require_head_module_sha256": true
     },
     {
       "claim_id": "T0_FIVE_POINT_QR_140B_EXCEEDS_1E8",
@@ -150,8 +171,11 @@
       "field_path": "t0_3_reconciliation_withdrawals_and_mutation_gates/five_point_5x2_coefficient_study/qr_140b_rel_err_c2",
       "unit": "relative_error",
       "direction": "approx_eq",
-      "threshold": 1.03694643e-8,
-      "abs_tol": 1e-13
+      "threshold": 1.03694643e-08,
+      "abs_tol": 1e-13,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_numerical_errata_and_claim_ledger.py",
+      "evaluation_module_sha256_path": "environment_and_code_pins/evaluation_module_sha256",
+      "require_head_module_sha256": true
     },
     {
       "claim_id": "T0_DECODER_1BLOCK_ARCHITECTURE_AUDIT",
@@ -163,7 +187,10 @@
       "field_path": "t0_4_terminology_generators_shrinkage_and_impact/decoder_architecture_audit/transformer_blocks",
       "unit": "blocks",
       "direction": "==",
-      "threshold": 1
+      "threshold": 1,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_numerical_errata_and_claim_ledger.py",
+      "evaluation_module_sha256_path": "environment_and_code_pins/evaluation_module_sha256",
+      "require_head_module_sha256": true
     },
     {
       "claim_id": "T1_NEURAL_FREE_FIRST_K_EXACT_64TASK_TIE",
@@ -175,7 +202,11 @@
       "field_path": "per_task_64_overlap_unchanged_S_vs_first_K/0/exact_64task_agreement_unchanged_S_vs_first_K",
       "unit": "tasks_of_64",
       "direction": "==",
-      "threshold": 64
+      "threshold": 64,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_learned_dag_ablation_and_macros.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "b70e8cf6debca961e8321650281c5be86316872987bd6ab3b4ea13bd767b496e",
+      "historical_diff_reconciliation": "Pre-ruff producing blob removed 1 unused import (`DAGStep`) before 12cd3f69; superseded in V0 by phase_t1_learned_dag_ablation_and_macros_v0_repaired0.json."
     },
     {
       "claim_id": "T1_COHORT_B_TRAINING_COLLISIONS_AUDIT",
@@ -187,7 +218,11 @@
       "field_path": "phase_s_benchmark_collision_and_code_audit/original_64_tasks_12100_domain_audit/cohort_B_non_colliding_count_of_12",
       "unit": "tasks_of_12",
       "direction": "==",
-      "threshold": 2
+      "threshold": 2,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_learned_dag_ablation_and_macros.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "b70e8cf6debca961e8321650281c5be86316872987bd6ab3b4ea13bd767b496e",
+      "historical_diff_reconciliation": "Pre-ruff producing blob removed 1 unused import (`DAGStep`) before 12cd3f69; superseded in V0 by phase_t1_learned_dag_ablation_and_macros_v0_repaired0.json."
     },
     {
       "claim_id": "T1_FRESH_72TASK_NEURAL_UPLIFT_NEGATIVE",
@@ -200,7 +235,11 @@
       "unit": "percentage_points",
       "direction": "approx_eq",
       "threshold": -1.235,
-      "abs_tol": 0.01
+      "abs_tol": 0.01,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_learned_dag_ablation_and_macros.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "b70e8cf6debca961e8321650281c5be86316872987bd6ab3b4ea13bd767b496e",
+      "historical_diff_reconciliation": "Pre-ruff producing blob removed 1 unused import (`DAGStep`) before 12cd3f69; superseded in V0 by phase_t1_learned_dag_ablation_and_macros_v0_repaired0.json."
     },
     {
       "claim_id": "T1_MINED_MACROS_UNCONDITIONAL_BRANCHING_PENALTY",
@@ -213,7 +252,11 @@
       "unit": "percentage_points",
       "direction": "approx_eq",
       "threshold": -35.185,
-      "abs_tol": 0.01
+      "abs_tol": 0.01,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_learned_dag_ablation_and_macros.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "b70e8cf6debca961e8321650281c5be86316872987bd6ab3b4ea13bd767b496e",
+      "historical_diff_reconciliation": "Pre-ruff producing blob removed 1 unused import (`DAGStep`) before 12cd3f69; superseded in V0 by phase_t1_learned_dag_ablation_and_macros_v0_repaired0.json."
     },
     {
       "claim_id": "T2_CONSTRUCTIVE_329462_BIORDER_WITNESSES",
@@ -225,7 +268,11 @@
       "field_path": "stage0_3_partition_and_code_audit/mask_realizability_and_tie_degeneracies/constructive_odd_integer_witnesses_verified",
       "unit": "masks",
       "direction": "==",
-      "threshold": 329462
+      "threshold": 329462,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_mod5_stage4_audit_and_cad.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "72245582de004bca33bc74e77c617cdc05adddc990c620fd715b99191fa9a552",
+      "historical_diff_reconciliation": "Pre-ruff producing blob removed unused `dataclass`, `solve_ray_weyl_farkas_leaf_exact_fraction`, and `zero_v` before 12cd3f69; superseded in V0.1 by phase_t2_mod5_stage4_audit_and_cad_v0_repaired0.json."
     },
     {
       "claim_id": "T2_STAGE4_FRACTION_VERIFIED_244_OF_358_CLOSURES",
@@ -237,7 +284,11 @@
       "field_path": "stage4_simplex_surjection_exact_rational_exclusions/orbits_closed_and_verified_in_python_fraction_of_358",
       "unit": "orbits_of_358",
       "direction": "==",
-      "threshold": 244
+      "threshold": 244,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_mod5_stage4_audit_and_cad.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "72245582de004bca33bc74e77c617cdc05adddc990c620fd715b99191fa9a552",
+      "historical_diff_reconciliation": "Pre-ruff producing blob removed unused `dataclass`, `solve_ray_weyl_farkas_leaf_exact_fraction`, and `zero_v` before 12cd3f69; superseded in V0.1 by phase_t2_mod5_stage4_audit_and_cad_v0_repaired0.json."
     },
     {
       "claim_id": "T2_REMAINING_114_OPEN_ORBITS_DMIN_2_TO_3",
@@ -249,7 +300,11 @@
       "field_path": "certified_mod5_width_bound/total_live_orbits_remaining_open",
       "unit": "open_orbits",
       "direction": "==",
-      "threshold": 114
+      "threshold": 114,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_mod5_stage4_audit_and_cad.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "72245582de004bca33bc74e77c617cdc05adddc990c620fd715b99191fa9a552",
+      "historical_diff_reconciliation": "Pre-ruff producing blob removed unused `dataclass`, `solve_ray_weyl_farkas_leaf_exact_fraction`, and `zero_v` before 12cd3f69; superseded in V0.1 by phase_t2_mod5_stage4_audit_and_cad_v0_repaired0.json."
     },
     {
       "claim_id": "T3_MODEL_ONLY_UNGUIDED_TRACK_B_ZERO_OR_ONE",
@@ -338,14 +393,15 @@
     {
       "claim_id": "T3_LIVE_MLX_LORA_SMALL_TRACE_FORGETTING",
       "study_id": "T3",
-      "epistemic_class": "REFUTED_NEGATIVE",
-      "summary": "Live MLX LoRA fine-tuning (1,099,776 trainable params, ||Delta W||_F = 7.51) on 10 small traces forgets 7/10 pre-fork tasks and solves 0/8 compositional tasks.",
+      "epistemic_class": "WITHDRAWN_ERRATA",
+      "summary": "WITHDRAWN in Phase V0.3: Phase T3 archived plateau runner broke early at the wall cap and counted unattempted out-of-budget tasks inside forgetting_on_prefork_solved (7/10); superseded by V0_T3_LORA_MONOTONIC_DEADLINE_AND_16_RETENTION (0/10 true forgetting under out-of-clock 16/16 retention).",
       "receipt_relpath": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt0.json",
       "expected_experiment_id": "phase_t3_flagship_algorithm_discovery_plateau_and_self_opt_2026_12_18t",
-      "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/branches/4b_Live_MLX_LoRA_Adapter_Qwen25_05B/forgetting_on_prefork_solved",
       "unit": "forgotten_tasks_of_10",
       "direction": "==",
-      "threshold": 7
+      "superseded_field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/branches/4b_Live_MLX_LoRA_Adapter_Qwen25_05B/forgetting_on_prefork_solved",
+      "superseded_by_claim_id": "V0_T3_LORA_MONOTONIC_DEADLINE_AND_16_RETENTION",
+      "superseded_by_receipt_relpath": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json"
     },
     {
       "claim_id": "T3_SELF_APP_D64_HONEST_LOSS_VS_AMX_BLAS",
@@ -383,7 +439,11 @@
       "unit": "accuracy_pct",
       "direction": "approx_eq",
       "threshold": 24.85,
-      "abs_tol": 0.05
+      "abs_tol": 0.05,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_structured_transformers_and_kernels.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "78ccfcecc37413655181b00fa323aeea18e744fc2895ad37258672fa8aae8de2",
+      "historical_diff_reconciliation": "Archived 12cd3f69 receipt before V0/U0 partial-overlap, synthesis-orientation, and LAPACK QR repairs; superseded by phase_t4_structured_transformers_and_kernels_v0_repaired0.json."
     },
     {
       "claim_id": "T4_TWO_CORPUS_LM_RANDOM_ORTH_TIES_OR_BEATS_DCT",
@@ -395,7 +455,11 @@
       "field_path": "two_corpus_language_modeling_4regimes_and_position_cross/corpus_a_theory_md_4regimes/Random_Orthogonal/diag_plus_lowrank_r4/bpc_mean",
       "unit": "bits_per_char",
       "direction": "<=",
-      "threshold": 3.6649
+      "threshold": 3.6649,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_structured_transformers_and_kernels.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "78ccfcecc37413655181b00fa323aeea18e744fc2895ad37258672fa8aae8de2",
+      "historical_diff_reconciliation": "Archived 12cd3f69 receipt before V0/U0 partial-overlap, synthesis-orientation, and LAPACK QR repairs; superseded by phase_t4_structured_transformers_and_kernels_v0_repaired0.json."
     },
     {
       "claim_id": "T4_FAST_KERNEL_D4096_HAAR_BATCH64_SPEEDUP",
@@ -408,7 +472,11 @@
       "superseded_by_claim_id": "U0_REPAIRED_HAAR_SYNTHESIS_D4096_BATCH64_SPEEDUP",
       "superseded_by_receipt_relpath": "logs/research_2026_12_19u/phase_u0_haar_repair_and_orientation0.json",
       "unit": "speedup_x",
-      "direction": "=="
+      "direction": "==",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_structured_transformers_and_kernels.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "78ccfcecc37413655181b00fa323aeea18e744fc2895ad37258672fa8aae8de2",
+      "historical_diff_reconciliation": "Archived 12cd3f69 receipt before V0/U0 partial-overlap, synthesis-orientation, and LAPACK QR repairs; superseded by phase_t4_structured_transformers_and_kernels_v0_repaired0.json."
     },
     {
       "claim_id": "T5_QWEN05B_LODO_MIXTURE_E2E_KL",
@@ -421,7 +489,11 @@
       "unit": "kl_nats",
       "direction": "approx_eq",
       "threshold": 0.035212,
-      "abs_tol": 1e-5
+      "abs_tol": 1e-05,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_domain_robust_shrinkage.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "953f0205ead83524ea09c42bf827e2958257135620ce8b92bbbf84bb710bc2ae",
+      "historical_diff_reconciliation": "Archived 12cd3f69 receipt before V0.4 discrete 8/8 tie and docstring threshold reconciliation; superseded by phase_t5_domain_robust_shrinkage_v0_repaired0.json."
     },
     {
       "claim_id": "T5_QWEN27B_LABELFREE_SPECTRAL_FALLBACK_ZERO_REGRET",
@@ -433,7 +505,11 @@
       "field_path": "qwen38_27b_8domain_lodo_5120d/aggregate_and_worst_domain_regret_summary/LabelFree_Spectral_Fallback/worst_domain_l63_regret",
       "unit": "relative_error_regret",
       "direction": "==",
-      "threshold": 0.0
+      "threshold": 0.0,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_domain_robust_shrinkage.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "953f0205ead83524ea09c42bf827e2958257135620ce8b92bbbf84bb710bc2ae",
+      "historical_diff_reconciliation": "Archived 12cd3f69 receipt before V0.4 discrete 8/8 tie and docstring threshold reconciliation; superseded by phase_t5_domain_robust_shrinkage_v0_repaired0.json."
     },
     {
       "claim_id": "T6_AUTO_GAUGE_INFERENCE_ADAMW_ZERO_TRAJ_DIFF",
@@ -445,7 +521,11 @@
       "field_path": "optimizer_state_transport_40step_comparison/adamw_wd0p20_logit_rel_diff_vs_base/auto_inferred_map/mean",
       "unit": "relative_l2_diff",
       "direction": "<=",
-      "threshold": 1e-12
+      "threshold": 1e-12,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_optimizer_gauge_geometry.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "3d0a9f3e6f878945b70e5693718875d65d532fe646a11341c7e3d245b6bc17ae",
+      "historical_diff_reconciliation": "Pre-ruff producing blob removed unused local `x_nov_t` before 12cd3f69; superseded in V0.4 by phase_t6_optimizer_gauge_geometry_v0_repaired0.json."
     },
     {
       "claim_id": "T6_AUTO_BALANCED_GAUGE_INT4_NOVEL_ACC",
@@ -458,7 +538,11 @@
       "unit": "accuracy_pct",
       "direction": "approx_eq",
       "threshold": 85.95,
-      "abs_tol": 0.05
+      "abs_tol": 0.05,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_optimizer_gauge_geometry.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "3d0a9f3e6f878945b70e5693718875d65d532fe646a11341c7e3d245b6bc17ae",
+      "historical_diff_reconciliation": "Pre-ruff producing blob removed unused local `x_nov_t` before 12cd3f69; superseded in V0.4 by phase_t6_optimizer_gauge_geometry_v0_repaired0.json."
     },
     {
       "claim_id": "T7_UNBIASED_RANDOM_BOUNDARY_SLOPE_T300",
@@ -471,7 +555,11 @@
       "unit": "box_counting_slope",
       "direction": "approx_eq",
       "threshold": 1.4889,
-      "abs_tol": 0.005
+      "abs_tol": 0.005,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_boundary_sampling_and_adaptive_precision.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "9a606a51d3453fbb5e2338cf5903250a6d165901a6d23a3b68ae2c9f99e60c61",
+      "historical_diff_reconciliation": "Archived 12cd3f69 receipt before V0.4 NO_ESCAPE_THROUGH_HORIZON and generic 64b holdout split; superseded by phase_t7_boundary_sampling_and_adaptive_precision_v0_repaired0.json."
     },
     {
       "claim_id": "T7_TRAJECTORY_ADAPTIVE_752_REGRESSION_AND_SPEEDUP",
@@ -483,7 +571,11 @@
       "field_path": "trajectory_adaptive_precision_and_regressions_52_752/locked_phase_s_regressions/c_minus2_minus_2m1500_radius4/adaptive_escape_step",
       "unit": "steps",
       "direction": "==",
-      "threshold": 752
+      "threshold": 752,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_boundary_sampling_and_adaptive_precision.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "9a606a51d3453fbb5e2338cf5903250a6d165901a6d23a3b68ae2c9f99e60c61",
+      "historical_diff_reconciliation": "Archived 12cd3f69 receipt before V0.4 NO_ESCAPE_THROUGH_HORIZON and generic 64b holdout split; superseded by phase_t7_boundary_sampling_and_adaptive_precision_v0_repaired0.json."
     },
     {
       "claim_id": "T7_SEPARATRIX_SENSITIVITY_VS_CHAOS_NEGATIVE_TAIL_LYAPUNOV",
@@ -496,7 +588,11 @@
       "unit": "nats_per_step",
       "direction": "approx_eq",
       "threshold": -0.91629,
-      "abs_tol": 1e-4
+      "abs_tol": 0.0001,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_boundary_sampling_and_adaptive_precision.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "9a606a51d3453fbb5e2338cf5903250a6d165901a6d23a3b68ae2c9f99e60c61",
+      "historical_diff_reconciliation": "Archived 12cd3f69 receipt before V0.4 NO_ESCAPE_THROUGH_HORIZON and generic 64b holdout split; superseded by phase_t7_boundary_sampling_and_adaptive_precision_v0_repaired0.json."
     },
     {
       "claim_id": "LEAN_CUMULATIVE_240_PROPOSITIONS_VERIFIED",
@@ -508,7 +604,11 @@
       "field_path": "cumulative_lean_propositions_verified",
       "unit": "propositions",
       "direction": "==",
-      "threshold": 240
+      "threshold": 240,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_lean_cumulative_verification.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "cab32bfadf72c6bfad2d35fe69bbaa5e18c6482fd88d5e6b11d20bf402c895f0",
+      "historical_diff_reconciliation": "Archived 12cd3f69 receipt before V0.4 negative formal mutation audit and narrowed PT_CERT_1 summary; superseded by phase_t_lean_cumulative_240_verification_v0_repaired0.json."
     },
     {
       "claim_id": "U0_MT19937_77_524160_COEFF_ERR",
@@ -520,7 +620,7 @@
       "field_path": "u0_1_to_u0_3_reproduction_and_524160_coeff_verification/mt19937_77_max_abs_err",
       "unit": "abs_error",
       "direction": "<=",
-      "threshold": 5e-6
+      "threshold": 5e-06
     },
     {
       "claim_id": "U0_REPAIRED_HAAR_SYNTHESIS_D4096_MAX_EQUIV_ERR",
@@ -532,7 +632,7 @@
       "field_path": "u0_5_requalified_uncontended_hardware_benchmarks/dimensions/3/max_equiv_err_vs_materialized_blas/haar_synthesis",
       "unit": "abs_error",
       "direction": "<=",
-      "threshold": 5e-5
+      "threshold": 5e-05
     },
     {
       "claim_id": "U0_REPAIRED_HAAR_SYNTHESIS_D4096_BATCH64_SPEEDUP",
@@ -762,6 +862,325 @@
       "unit": "propositions",
       "direction": "==",
       "threshold": 250
+    },
+    {
+      "claim_id": "V0_T1_RELAXED_WALL_RATIO_AND_SOFT_CAP_RECONCILIATION",
+      "study_id": "T1_V0",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "V0.4 T1 superseding run reconciles relaxed-wall hybrid/first_K ratio (~1.103x) vs Phase S Suite S5 (2.439x), explicitly labels 50 ms soft wall overshoots, and narrows causal attribution to zero incremental neural scorer lift on these suites.",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t1_learned_dag_ablation_and_macros_v0_repaired0.json",
+      "expected_experiment_id": "phase_t1_learned_dag_ablation_and_macro_induction_2026_12_18t",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_learned_dag_ablation_and_macros.py",
+      "require_head_module_sha256": true,
+      "field_path": "per_task_64_overlap_unchanged_S_vs_first_K/0/exact_64task_agreement_unchanged_S_vs_first_K",
+      "unit": "tasks_of_64",
+      "direction": "==",
+      "threshold": 64,
+      "cross_field_assertions": [
+        {
+          "field_path": "wall_ratio_reconciliation_and_causal_scope/t1_relaxed_wall_hybrid_over_first_k_ratio_x",
+          "direction": "approx_eq",
+          "threshold": 1.103,
+          "abs_tol": 0.15
+        },
+        {
+          "field_path": "wall_ratio_reconciliation_and_causal_scope/phase_s_suite_s5_separate_run_reference/s5_ratio_x",
+          "direction": "approx_eq",
+          "threshold": 2.439,
+          "abs_tol": 0.01
+        }
+      ]
+    },
+    {
+      "claim_id": "V0_T2_BIJECTION_VERIFIED_244_OF_358_CLOSURES",
+      "study_id": "T2_V0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "V0.1 T2 superseding verification validates all 244/358 cap=750 closures via unified fail-closed chamber bijection, constructive 120-chamber pure-Python Fraction 1-neuron degenerate-face proofs, and 13/13 rejected stream mutations.",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t2_mod5_stage4_audit_and_cad_v0_repaired0.json",
+      "expected_experiment_id": "phase_t2_mod5_stage4_audit_and_bilinear_cad_2026_12_18t",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_mod5_stage4_audit_and_cad.py",
+      "require_head_module_sha256": true,
+      "field_path": "stage4_simplex_surjection_exact_rational_exclusions/orbits_closed_and_verified_in_python_fraction_of_358",
+      "unit": "orbits_of_358",
+      "direction": "==",
+      "threshold": 244,
+      "cross_field_assertions": [
+        {
+          "field_path": "certified_mod5_width_bound/total_live_orbits_remaining_open",
+          "direction": "==",
+          "threshold": 114
+        },
+        {
+          "field_path": "all_verdicts_pass",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V0_T2_ADDENDUM_STAGE3_16379_BIJECTION_AND_257_CLOSURES",
+      "study_id": "T2_ADDENDUM_V0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "V0.1 T-Addendum superseding replay verifies exact canonical identity bijection across all 16,737 Stage-1 survivors (16,379 Stage-3 + 358 open across 21 partitions), validates 244 + 13 = 257 Stage-4 closures fail-closed, and retains 101 explicit unknown orbits (18,500 pairs).",
+      "receipt_relpath": "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay_v0_repaired0.json",
+      "expected_experiment_id": "phase_t_addendum_mod5_deep_114_and_20shard_replay_2026_12_18t",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_mod5_deep_114_and_20shard_replay.py",
+      "require_head_module_sha256": true,
+      "field_path": "stage4_deep_114_escalation_and_counterexample_audit/cumulative_stage4_closed_and_fraction_verified_of_358",
+      "unit": "orbits_of_358",
+      "direction": "==",
+      "threshold": 257,
+      "cross_field_assertions": [
+        {
+          "field_path": "guarded_20shard_and_boundary_replay/stage3_identity_bijection_verification/stage3_closed_identities_bijection_verified",
+          "direction": "==",
+          "threshold": 16379
+        },
+        {
+          "field_path": "guarded_20shard_and_boundary_replay/stage3_identity_bijection_verification/global_unique_canonical_keys",
+          "direction": "==",
+          "threshold": 16737
+        },
+        {
+          "field_path": "guarded_20shard_and_boundary_replay/stage3_identity_bijection_verification/count_preserving_duplicate_mutation_rejected",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "stage4_deep_114_escalation_and_counterexample_audit/exact_remaining_open_orbits_of_358",
+          "direction": "==",
+          "threshold": 101
+        },
+        {
+          "field_path": "stage4_deep_114_escalation_and_counterexample_audit/exact_remaining_open_original_pairs",
+          "direction": "==",
+          "threshold": 18500
+        }
+      ]
+    },
+    {
+      "claim_id": "V0_T3_343_VECTOR_UBSAN_O3_AND_B05_INT128",
+      "study_id": "T3_V0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "V0.2 T3 separates 6/6 mathematical transfer from 5/6 int64 target-dtype validity (widening TASK_B05 to checked __int128 for -17,509,995,351,216,488,448 at n=4096), passes all 343 vectors and one-past-range boundaries under UBSan and -O3, and forbids silent 30B->0.5B model fallback.",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json",
+      "expected_experiment_id": "phase_t3_flagship_algorithm_discovery_plateau_and_self_opt_v0_repaired_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_algorithm_discovery_plateau_and_self_opt.py",
+      "require_head_module_sha256": true,
+      "field_path": "t3_a_and_b1_b2_discovery_vs_recall_and_grammar_ablation/v0_2_native_343_vectors_ubsan_and_o3_qualification/all_ubsan_and_release_343_and_boundaries_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "model_provenance_no_silent_fallback/Qwen3_30B_A3B/requested_model_id",
+          "direction": "==",
+          "threshold": "mlx-community/Qwen3-30B-A3B-4bit"
+        },
+        {
+          "field_path": "model_provenance_no_silent_fallback/Qwen3_30B_A3B/silent_fallback_permitted",
+          "direction": "==",
+          "threshold": false
+        },
+        {
+          "field_path": "t3_a_and_b1_b2_discovery_vs_recall_and_grammar_ablation/nine_arm_results/Symbolic_G1_Structured/track_b_identifiable_sealed_transfer_of_6",
+          "direction": "==",
+          "threshold": 6
+        },
+        {
+          "field_path": "t3_a_and_b1_b2_discovery_vs_recall_and_grammar_ablation/nine_arm_results/Symbolic_G1_Structured/track_b_identifiable_native_int64_valid_of_6",
+          "direction": "==",
+          "threshold": 5
+        },
+        {
+          "field_path": "t3_a_and_b1_b2_discovery_vs_recall_and_grammar_ablation/v0_2_native_343_vectors_ubsan_and_o3_qualification/chosen_safe_dtypes_by_task/TASK_B05",
+          "direction": "==",
+          "threshold": "__int128"
+        },
+        {
+          "field_path": "t3_a_and_b1_b2_discovery_vs_recall_and_grammar_ablation/v0_2_native_343_vectors_ubsan_and_o3_qualification/b05_n4096_signed_extremes_first_coeff",
+          "direction": "==",
+          "threshold": "-17509995351216488448"
+        }
+      ]
+    },
+    {
+      "claim_id": "V0_T3_LORA_MONOTONIC_DEADLINE_AND_16_RETENTION",
+      "study_id": "T3_V0",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "V0.3 plateau fork enforces a single monotonic deadline and out-of-clock 16/16 per-example retention, showing 0/10 true MLX LoRA forgetting once unattempted out-of-budget tasks are separated (superseding withdrawn 7/10 forgetting claim).",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json",
+      "expected_experiment_id": "phase_t3_flagship_algorithm_discovery_plateau_and_self_opt_v0_repaired_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_algorithm_discovery_plateau_and_self_opt.py",
+      "require_head_module_sha256": true,
+      "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/wall_matched_monotonic_deadline_branches/4b_Live_MLX_LoRA_Adapter_Qwen25_05B/forgetting_on_prefork_solved",
+      "unit": "forgotten_tasks_of_10",
+      "direction": "==",
+      "threshold": 0,
+      "cross_field_assertions": [
+        {
+          "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/wall_matched_monotonic_deadline_branches/4b_Live_MLX_LoRA_Adapter_Qwen25_05B/retention_audit/all_16_original_tasks_evaluated",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/wall_matched_monotonic_deadline_branches/4b_Live_MLX_LoRA_Adapter_Qwen25_05B/charged_fork_total_wall_s",
+          "direction": "<=",
+          "threshold": 8.5
+        },
+        {
+          "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/wall_matched_monotonic_deadline_branches/4b_Live_MLX_LoRA_Adapter_Qwen25_05B/weights_actually_changed",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V0_T4_REPAIRED_HAAR_SYNTHESIS_AND_QR_ORTHONORMAL_D4096",
+      "study_id": "T4_V0",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "V0.4 T4 superseding benchmark uses partial-overlap-checked Haar/DCT synthesis at both batch-64 and batch-1 call sites against LAPACK QR-orthonormal dense matrices across d=64..4096 (22.671x batch-64, 131.763x batch-1 at d=4096).",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t4_structured_transformers_and_kernels_v0_repaired0.json",
+      "expected_experiment_id": "phase_t4_structured_1block_transformers_position_and_fast_kernels_2026_12_18t",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_structured_transformers_and_kernels.py",
+      "require_head_module_sha256": true,
+      "field_path": "cpp23_fast_structured_kernels_vs_accelerate_blas/dimensions/3/speedup_batch64_haar_vs_dense_x",
+      "unit": "speedup_x",
+      "direction": ">=",
+      "threshold": 18.0,
+      "cross_field_assertions": [
+        {
+          "field_path": "cpp23_fast_structured_kernels_vs_accelerate_blas/dimensions/3/dense_qr_orthonormal_verified",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "cpp23_fast_structured_kernels_vs_accelerate_blas/dimensions/3/structured_diag_lr4_fp16_bytes",
+          "direction": "==",
+          "threshold": 81920
+        }
+      ]
+    },
+    {
+      "claim_id": "V0_T5_DISCRETE_8_OF_8_ISOTROPIC_TIE_AND_SELECTION_COST",
+      "study_id": "T5_V0",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "V0.4 T5 superseding audit reconciles docstring/code threshold 0.25 and reports exact 8/8 discrete alpha=1.0 tie between LabelFree_Spectral_Fallback and Pure_Isotropic_Fallback on 5,120-D Qwen3.8-27B at identical 9,699,360 fixed-stride bytes.",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t5_domain_robust_shrinkage_v0_repaired0.json",
+      "expected_experiment_id": "phase_t5_domain_robust_shrinkage_shared_subspace_2026_12_18t",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_domain_robust_shrinkage.py",
+      "require_head_module_sha256": true,
+      "field_path": "qwen38_27b_8domain_lodo_5120d/discrete_tie_and_selection_cost_audit/labelfree_equals_isotropic_alpha_1_domain_count",
+      "unit": "domains_of_8",
+      "direction": "==",
+      "threshold": 8,
+      "cross_field_assertions": [
+        {
+          "field_path": "qwen38_27b_8domain_lodo_5120d/fixed_stride_uncompressed_bytes_per_pair",
+          "direction": "==",
+          "threshold": 9699360
+        },
+        {
+          "field_path": "qwen38_27b_8domain_lodo_5120d/discrete_tie_and_selection_cost_audit/zero_held_out_domain_leakage_in_alpha_selection",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V0_T6_PLANTED_400X_SKEW_VS_NATURAL_UNSKEWED_SEPARATION",
+      "study_id": "T6_V0",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "V0.4 T6 superseding run preserves 96/96 clean permutation recovery (<=2.53e-16 scale err) while separating +71.23 pp INT4 recovery on artificially planted 400x skew from +0.45 pp on the natural unskewed checkpoint.",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t6_optimizer_gauge_geometry_v0_repaired0.json",
+      "expected_experiment_id": "phase_t6_optimizer_gauge_geometry_inference_and_downstream_value_2026_12_18t",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_optimizer_gauge_geometry.py",
+      "require_head_module_sha256": true,
+      "field_path": "planted_400x_skew_vs_natural_unskewed_separation/int4_gain_vs_natural_unskewed_checkpoint_pp",
+      "unit": "percentage_points",
+      "direction": "approx_eq",
+      "threshold": 0.45,
+      "abs_tol": 0.05,
+      "cross_field_assertions": [
+        {
+          "field_path": "planted_400x_skew_vs_natural_unskewed_separation/int4_gain_vs_planted_400x_skew_pp",
+          "direction": "approx_eq",
+          "threshold": 71.23,
+          "abs_tol": 0.05
+        },
+        {
+          "field_path": "resource_accounting/hidden_width",
+          "direction": "==",
+          "threshold": 96
+        }
+      ]
+    },
+    {
+      "claim_id": "V0_T7_NO_ESCAPE_THROUGH_HORIZON_AND_GENERIC_64B_HOLDOUT",
+      "study_id": "T7_V0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "V0.4 T7 returns NO_ESCAPE_THROUGH_HORIZON at finite horizons (51->52 on k=100, 751->752 on k=1500), reserves CERTIFIED_INVARIANT_TRAPPED for exact rational forward-invariance proofs, and matches 4096b across 32/32 primary and 12/12 non-(-2) holdout orbits under generic blind 64b init.",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t7_boundary_sampling_and_adaptive_precision_v0_repaired0.json",
+      "expected_experiment_id": "phase_t7_unbiased_boundary_sampling_and_trajectory_adaptive_precision_2026_12_18t",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_boundary_sampling_and_adaptive_precision.py",
+      "require_head_module_sha256": true,
+      "field_path": "trajectory_adaptive_precision_and_regressions_52_752/horizon_transition_and_invariant_trap_audit/all_transitions_sound",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "trajectory_adaptive_precision_and_regressions_52_752/horizon_transition_and_invariant_trap_audit/misiurewicz_k100_step51_status",
+          "direction": "==",
+          "threshold": "NO_ESCAPE_THROUGH_HORIZON"
+        },
+        {
+          "field_path": "trajectory_adaptive_precision_and_regressions_52_752/horizon_transition_and_invariant_trap_audit/misiurewicz_k1500_step751_status",
+          "direction": "==",
+          "threshold": "NO_ESCAPE_THROUGH_HORIZON"
+        },
+        {
+          "field_path": "trajectory_adaptive_precision_and_regressions_52_752/horizon_transition_and_invariant_trap_audit/interior_p100_with_exact_trap_proof_status",
+          "direction": "==",
+          "threshold": "CERTIFIED_INVARIANT_TRAPPED"
+        },
+        {
+          "field_path": "trajectory_adaptive_precision_and_regressions_52_752/non_minus2_holdout_boundary_suite_12/all_12_match_4096b_reference",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V0_LEAN_240_FRESH_COMPILE_AND_NEGATIVE_MUTATIONS",
+      "study_id": "LEAN_E_TO_T_V0",
+      "epistemic_class": "PROVED_LEAN",
+      "summary": "V0.4 Lean verification freshly compiles 240/240 cumulative propositions (0 cached from JSON), narrows PT_CERT_1 and T3 formal scope disclosures, and rejects 3/3 negative formal Lean theorem mutations fail-closed.",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t_lean_cumulative_240_verification_v0_repaired0.json",
+      "expected_experiment_id": "phase_t_lean_cumulative_240_verification_2026_12_18t",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_lean_cumulative_verification.py",
+      "require_head_module_sha256": true,
+      "field_path": "freshly_compiled_propositions_count",
+      "unit": "propositions",
+      "direction": "==",
+      "threshold": 240,
+      "cross_field_assertions": [
+        {
+          "field_path": "cached_from_json_propositions_count",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "negative_formal_mutation_audit/all_negative_mutations_rejected_by_lean",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "zero_sorry",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
     }
   ]
 }

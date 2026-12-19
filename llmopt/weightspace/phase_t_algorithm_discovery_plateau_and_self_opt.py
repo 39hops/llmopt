@@ -23,6 +23,7 @@ Strict experimental fences enforced throughout:
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Callable
 import copy
 import ctypes
 from dataclasses import dataclass
@@ -174,41 +175,61 @@ def _eval_terms_int_vec(
     terms: tuple[LinearTerm, ...],
     env: dict[str, list[int]],
     m: int,
-) -> tuple[list[int], int]:
+) -> tuple[list[int], int, int]:
     """Evaluate a linear combination of half-length exact Python `int` vectors and count exact arithmetic ops
-    (additions/subtractions + scalar multiplications when `|coeff| not in {0, 1}`)."""
+    (additions/subtractions + scalar multiplications when `|coeff| not in {0, 1}`), while tracking the peak
+    absolute magnitude across EVERY product-before-cancellation AND every left-to-right partial sum!"""
     active = [t for t in terms if t.coeff != 0]
     if not active:
-        return [0] * m, 0
+        return [0] * m, 0, 0
     ops = 0
+    max_sub = 0
     acc: list[int] | None = None
     for t in active:
         src_v = env[t.src]
         c = t.coeff
         if c == 1:
             scaled = src_v
+            for v in scaled:
+                if abs(v) > max_sub:
+                    max_sub = abs(v)
         elif c == -1:
+            for v in src_v:
+                if abs(v) > max_sub:
+                    max_sub = abs(v)
             if acc is not None:
                 acc = [acc[i] - src_v[i] for i in range(m)]
+                for v in acc:
+                    if abs(v) > max_sub:
+                        max_sub = abs(v)
                 ops += m
                 continue
             scaled = [-src_v[i] for i in range(m)]
+            for v in scaled:
+                if abs(v) > max_sub:
+                    max_sub = abs(v)
             ops += m
         else:
             scaled = [c * src_v[i] for i in range(m)]
+            for v in scaled:
+                if abs(v) > max_sub:
+                    max_sub = abs(v)
             ops += m
         if acc is None:
             acc = list(scaled)
         else:
             acc = [acc[i] + scaled[i] for i in range(m)]
+            for v in acc:
+                if abs(v) > max_sub:
+                    max_sub = abs(v)
             ops += m
     assert acc is not None
-    return acc, ops
+    return acc, ops, max_sub
 
 
 def exec_g1_stage_exact_int(st: RecStepSpec, x: list[int]) -> tuple[list[int], int, int]:
     """Execute one `RecStepSpec` in exact arbitrary-precision Python `int` (isolated VM, `0` `exec`/`eval`).
-    Returns `(y, exact_arith_ops, max_abs_intermediate)`."""
+    Returns `(y, exact_arith_ops, max_abs_intermediate_including_products_before_cancellation)`."""
     n = len(x)
     if n == 0 or (n & (n - 1)) != 0:
         raise ValueError(f"Dyadic length required, got n={n}")
@@ -231,21 +252,21 @@ def exec_g1_stage_exact_int(st: RecStepSpec, x: list[int]) -> tuple[list[int], i
 
     ops = 0
     pre_env = {"L": left, "R": right}
-    in_u, op_pu = _eval_terms_int_vec(
+    in_u, op_pu, ms_pu = _eval_terms_int_vec(
         (LinearTerm(st.pre_u_L, "L"), LinearTerm(st.pre_u_R, "R")), pre_env, m
     )
     ops += op_pu
-    max_inter = max(max_inter, max((abs(v) for v in in_u), default=0))
+    max_inter = max(max_inter, ms_pu)
     u, op_u, mi_u = exec_g1_stage_exact_int(st, in_u)
     ops += op_u
     max_inter = max(max_inter, mi_u)
 
     if st.use_v:
-        in_v, op_pv = _eval_terms_int_vec(
+        in_v, op_pv, ms_pv = _eval_terms_int_vec(
             (LinearTerm(st.pre_v_L, "L"), LinearTerm(st.pre_v_R, "R")), pre_env, m
         )
         ops += op_pv
-        max_inter = max(max_inter, max((abs(v) for v in in_v), default=0))
+        max_inter = max(max_inter, ms_pv)
         v, op_v, mi_v = exec_g1_stage_exact_int(st, in_v)
         ops += op_v
         max_inter = max(max_inter, mi_v)
@@ -262,18 +283,16 @@ def exec_g1_stage_exact_int(st: RecStepSpec, x: list[int]) -> tuple[list[int], i
         "t": [0] * m,
     }
     if st.let_terms:
-        # Special optimization recognition: if `out_R` is `t + bcast_last(u)` where `out_L = u`, etc.,
-        # every vector op is counted faithfully per element.
-        t_vec, op_t = _eval_terms_int_vec(st.let_terms, env, m)
+        t_vec, op_t, ms_t = _eval_terms_int_vec(st.let_terms, env, m)
         env["t"] = t_vec
         ops += op_t
-        max_inter = max(max_inter, max((abs(val) for val in t_vec), default=0))
+        max_inter = max(max_inter, ms_t)
 
-    yl, op_l = _eval_terms_int_vec(st.out_L, env, m)
-    yr, op_r = _eval_terms_int_vec(st.out_R, env, m)
+    yl, op_l, ms_l = _eval_terms_int_vec(st.out_L, env, m)
+    yr, op_r, ms_r = _eval_terms_int_vec(st.out_R, env, m)
     ops += op_l + op_r
     out = yl + yr
-    max_inter = max(max_inter, max((abs(val) for val in out), default=0))
+    max_inter = max(max_inter, ms_l, ms_r)
     return out, ops, max_inter
 
 
@@ -314,11 +333,16 @@ def exec_g0_prog_exact_int(prog: FlatBitLoopProgG0, x: list[int]) -> tuple[list[
                 )
                 val = 0
                 if st.c_self != 0:
-                    val += a[i] if st.c_self == 1 else (-a[i] if st.c_self == -1 else st.c_self * a[i])
+                    term_s = a[i] if st.c_self == 1 else (-a[i] if st.c_self == -1 else st.c_self * a[i])
+                    if abs(term_s) > max_inter:
+                        max_inter = abs(term_s)
+                    val += term_s
                     if abs(st.c_self) > 1:
                         ops += 1
                 if st.c_partner != 0:
                     term_p = a[j] if st.c_partner == 1 else (-a[j] if st.c_partner == -1 else st.c_partner * a[j])
+                    if abs(term_p) > max_inter:
+                        max_inter = abs(term_p)
                     if abs(st.c_partner) > 1:
                         ops += 1
                     if st.c_self != 0:
@@ -395,54 +419,139 @@ def lower_g1_prog_to_symbolic_exprs(prog: ArrayProgG1, n: int) -> list[str]:
     return cur
 
 
-def emit_cpp23_function_from_g1_ast(prog: ArrayProgG1, fn_name: str = "discovered_transform") -> str:
-    """Translate an emitted `ArrayProgG1` AST directly into standalone C++23 source (`0` hand-edited kernel code!)."""
-    lines = ["#include <cstdint>", "#include <vector>", "#include <algorithm>", ""]
+INT64_MAX_EXACT: int = (1 << 63) - 1
+INT64_MIN_EXACT: int = -(1 << 63)
+INT128_MAX_EXACT: int = (1 << 127) - 1
+INT128_MIN_EXACT: int = -(1 << 127)
 
-    def _emit_term_sum(terms: tuple[LinearTerm, ...], idx_expr: str) -> str:
+
+def bound_g1_ast_intermediate_and_output_range(
+    prog: ArrayProgG1,
+    n: int,
+    input_lo: int,
+    input_hi: int,
+) -> dict[str, Any]:
+    """Propagate exact closed integer intervals `[lo, hi]` across EVERY intermediate product
+    (before any cancellation!), partial left-to-right sum, `let` binding, recursive call, and
+    final output coordinate of `prog` at dyadic size `n` for inputs in `[input_lo, input_hi]`."""
+    if n <= 0 or (n & (n - 1)) != 0:
+        raise ValueError(f"Dyadic length required, got n={n}")
+    if input_lo > input_hi:
+        raise ValueError(f"Invalid interval [{input_lo}, {input_hi}]")
+
+    peak_abs_any = max(abs(input_lo), abs(input_hi))
+
+    def _record_iv(lo: int, hi: int) -> tuple[int, int]:
+        nonlocal peak_abs_any
+        m = max(abs(lo), abs(hi))
+        if m > peak_abs_any:
+            peak_abs_any = m
+        return (lo, hi)
+
+    def _scale_iv(c: int, iv: tuple[int, int]) -> tuple[int, int]:
+        a, b = c * iv[0], c * iv[1]
+        return _record_iv(min(a, b), max(a, b))
+
+    def _add_iv(iv1: tuple[int, int], iv2: tuple[int, int]) -> tuple[int, int]:
+        return _record_iv(iv1[0] + iv2[0], iv1[1] + iv2[1])
+
+    def _lin_iv(
+        terms: tuple[LinearTerm, ...],
+        env: dict[str, list[tuple[int, int]]],
+        m_len: int,
+    ) -> list[tuple[int, int]]:
         active = [t for t in terms if t.coeff != 0]
         if not active:
-            return "0LL"
-        exprs = []
+            return [(0, 0)] * m_len
+        acc: list[tuple[int, int]] | None = None
         for t in active:
-            if t.src in ("u", "v", "t"):
-                val_s = f"{t.src}[{idx_expr}]"
-            elif t.src == "rev_u":
-                val_s = f"u[m - 1 - ({idx_expr})]"
-            elif t.src == "rev_v":
-                val_s = f"v[m - 1 - ({idx_expr})]"
-            elif t.src == "last_u":
-                val_s = "u[m - 1]"
-            elif t.src == "last_v":
-                val_s = "v[m - 1]"
+            src_ivs = env[t.src]
+            scaled = [_scale_iv(t.coeff, src_ivs[i]) for i in range(m_len)]
+            if acc is None:
+                acc = scaled
             else:
-                raise ValueError(t.src)
-            if t.coeff == 1:
-                exprs.append(val_s)
-            elif t.coeff == -1:
-                exprs.append(f"(-{val_s})")
-            else:
-                exprs.append(f"({t.coeff}LL * {val_s})")
-        return " + ".join(exprs)
+                acc = [_add_iv(acc[i], scaled[i]) for i in range(m_len)]
+        assert acc is not None
+        return acc
 
-    for s_i, st in enumerate(prog.stages):
-        lines.append(f"static void stage_{s_i}(const int64_t* __restrict x, int64_t* __restrict y, int n, int64_t* __restrict scratch) {{")
-        lines.append(f"    if (n == 1) {{ y[0] = {st.base_scale}LL * x[0]; return; }}")
-        lines.append("    const int m = n >> 1;")
-        # Fast iterative bottom-up emission when standard `halves` + `pre_u=(1,0), pre_v=(0,1), base=1`:
-        is_pure_post_halves = (
-            st.base_scale == 1
-            and st.split_mode == "halves"
-            and st.pre_u_L == 1
-            and st.pre_u_R == 0
-            and st.use_v
-            and st.pre_v_L == 0
-            and st.pre_v_R == 1
-        )
-        if is_pure_post_halves and all(
-            t.src in ("u", "v", "t") for t in (st.let_terms + st.out_L + st.out_R)
-        ):
-            # Exact AST-preserving iterative bottom-up lowering of `(u = stage(L), v = stage(R))`:
+    def _stage_iv(st: RecStepSpec, xs: list[tuple[int, int]]) -> list[tuple[int, int]]:
+        ln = len(xs)
+        if ln == 1:
+            return [_scale_iv(st.base_scale, xs[0])]
+        m_len = ln // 2
+        left, right = (xs[:m_len], xs[m_len:]) if st.split_mode == "halves" else (xs[0::2], xs[1::2])
+        pre_env = {"L": left, "R": right}
+        in_u = _lin_iv((LinearTerm(st.pre_u_L, "L"), LinearTerm(st.pre_u_R, "R")), pre_env, m_len)
+        u = _stage_iv(st, in_u)
+        if st.use_v:
+            in_v = _lin_iv((LinearTerm(st.pre_v_L, "L"), LinearTerm(st.pre_v_R, "R")), pre_env, m_len)
+            v = _stage_iv(st, in_v)
+        else:
+            v = [(0, 0)] * m_len
+        env = {
+            "u": u,
+            "v": v,
+            "rev_u": list(reversed(u)),
+            "rev_v": list(reversed(v)),
+            "last_u": [u[-1]] * m_len,
+            "last_v": [v[-1]] * m_len,
+            "t": [(0, 0)] * m_len,
+        }
+        if st.let_terms:
+            env["t"] = _lin_iv(st.let_terms, env, m_len)
+        return _lin_iv(st.out_L, env, m_len) + _lin_iv(st.out_R, env, m_len)
+
+    cur = [(input_lo, input_hi)] * n
+    for st in prog.stages:
+        cur = _stage_iv(st, cur)
+
+    out_min = min(iv[0] for iv in cur)
+    out_max = max(iv[1] for iv in cur)
+    max_abs_out = max(abs(out_min), abs(out_max))
+    fits_i64 = (peak_abs_any <= INT64_MAX_EXACT)
+    fits_i128 = (peak_abs_any <= INT128_MAX_EXACT)
+    if fits_i64:
+        chosen = "int64_t"
+    elif fits_i128:
+        chosen = "__int128"
+    else:
+        chosen = "REFUSE_EXCEEDS_INT128"
+
+    return {
+        "n": n,
+        "input_lo": input_lo,
+        "input_hi": input_hi,
+        "max_abs_intermediate_or_product": peak_abs_any,
+        "max_abs_output": max_abs_out,
+        "fits_signed_int64": fits_i64,
+        "fits_signed_int128": fits_i128,
+        "proven_safe_dtype": chosen,
+    }
+
+
+def _emit_checked_cpp23_for_dtype(
+    prog: ArrayProgG1,
+    fn_name: str,
+    *,
+    elem_dtype: str,  # "int64_t" | "__int128"
+    unchecked_fast_proven_i64: bool = False,
+) -> str:
+    """Emit standalone C++23 for `prog` in `elem_dtype`.
+
+    When `unchecked_fast_proven_i64=False` (default for ALL general verification and lowering),
+    every product, negation, left-to-right partial sum, and output store uses explicit fail-closed
+    overflow checking (`__builtin_mul_overflow` / `__builtin_add_overflow` on `int64_t`, and range-guarded
+    `__int128` helpers on `__int128`), returning status `1` (`OVERFLOW_REFUSED`) in `<fn_name>_checked`
+    and calling `std::abort()` in `<fn_name>` even under `-O3` release builds without UBSan!
+    """
+    if unchecked_fast_proven_i64 and elem_dtype == "int64_t":
+        # Timed fast Track A kernel path ONLY after `bound_g1_ast_intermediate_and_output_range` proves int64 safety:
+        lines = ["#include <cstdint>", "#include <vector>", "#include <algorithm>", ""]
+        for s_i, st in enumerate(prog.stages):
+            lines.append(
+                f"static void fast_stage_{s_i}(const int64_t* __restrict x, int64_t* __restrict y, int n, int64_t* __restrict scratch) {{"
+            )
+            lines.append(f"    if (n == 1) {{ y[0] = {st.base_scale}LL * x[0]; return; }}")
             lines.append("    if (x != y) std::copy(x, x + n, y);")
             lines.append("    for (int half = 1; half < n; half <<= 1) {")
             lines.append("        const int step = half << 1;")
@@ -459,7 +568,7 @@ def emit_cpp23_function_from_g1_ast(prog: ArrayProgG1, fn_name: str = "discovere
             else:
                 lines.append("                const int64_t ti = 0LL; (void)ti;")
 
-            def _scalar_comb(ts: tuple[LinearTerm, ...]) -> str:
+            def _sc_fast(ts: tuple[LinearTerm, ...]) -> str:
                 act = [t for t in ts if t.coeff != 0]
                 if not act:
                     return "0LL"
@@ -467,59 +576,242 @@ def emit_cpp23_function_from_g1_ast(prog: ArrayProgG1, fn_name: str = "discovere
                     f"({t.coeff}LL * {'ui' if t.src == 'u' else ('vi' if t.src == 'v' else 'ti')})" for t in act
                 )
 
-            lines.append(f"                const int64_t nl = {_scalar_comb(st.out_L)};")
-            lines.append(f"                const int64_t nr = {_scalar_comb(st.out_R)};")
+            lines.append(f"                const int64_t nl = {_sc_fast(st.out_L)};")
+            lines.append(f"                const int64_t nr = {_sc_fast(st.out_R)};")
             lines.append("                u[i] = nl; v[i] = nr;")
             lines.append("            }")
             lines.append("        }")
             lines.append("    }")
-            lines.append("    (void)m; (void)scratch;")
+            lines.append("    (void)scratch;")
+            lines.append("}")
+        lines.append(f'extern "C" void {fn_name}(const int64_t* x, int64_t* y, int n, int64_t* scratch) {{')
+        lines.append("    fast_stage_0(x, y, n, scratch);")
+        lines.append("}")
+        return "\n".join(lines) + "\n"
+
+    is_128 = elem_dtype == "__int128"
+    ty = "__int128" if is_128 else "int64_t"
+    lines = [
+        "#include <cstdint>",
+        "#include <cstdlib>",
+        "#include <vector>",
+        "#include <algorithm>",
+        "",
+    ]
+    if is_128:
+        lines.append(
+            r"""static inline bool checked_mul_elem(__int128 a, __int128 b, __int128* out) {
+    const unsigned __int128 max_i128 = (((unsigned __int128)1 << 127) - 1U);
+    if (a == 0 || b == 0) { *out = 0; return true; }
+    const __int128 min_i128 = -((__int128)max_i128) - 1;
+    if ((a == min_i128 && b == -1) || (b == min_i128 && a == -1)) return false;
+    unsigned __int128 ua = (a < 0) ? (0U - (unsigned __int128)a) : (unsigned __int128)a;
+    unsigned __int128 ub = (b < 0) ? (0U - (unsigned __int128)b) : (unsigned __int128)b;
+    const bool neg = (a < 0) != (b < 0);
+    const unsigned __int128 lim = neg ? (max_i128 + 1U) : max_i128;
+    if (ua > lim / ub) return false;
+    unsigned __int128 prod = ua * ub;
+    if (neg) {
+        *out = (prod == max_i128 + 1U) ? min_i128 : -(__int128)prod;
+    } else {
+        *out = (__int128)prod;
+    }
+    return true;
+}
+static inline bool checked_add_elem(__int128 a, __int128 b, __int128* out) {
+    const unsigned __int128 max_i128 = (((unsigned __int128)1 << 127) - 1U);
+    const __int128 hi = (__int128)max_i128;
+    const __int128 lo = -hi - 1;
+    if (b > 0 && a > hi - b) return false;
+    if (b < 0 && a < lo - b) return false;
+    *out = a + b;
+    return true;
+}
+"""
+        )
+    else:
+        lines.append(
+            r"""static inline bool checked_mul_elem(int64_t a, int64_t b, int64_t* out) {
+    return !__builtin_mul_overflow(a, b, out);
+}
+static inline bool checked_add_elem(int64_t a, int64_t b, int64_t* out) {
+    return !__builtin_add_overflow(a, b, out);
+}
+"""
+        )
+
+    def _emit_checked_sum_block(terms: tuple[LinearTerm, ...], dst_var: str, idx_expr: str, indent: str) -> list[str]:
+        active = [t for t in terms if t.coeff != 0]
+        blk = [f"{indent}{ty} {dst_var} = 0;"]
+        for k_i, t in enumerate(active):
+            if t.src in ("u", "v", "t", "L", "R"):
+                val_s = f"{t.src}[{idx_expr}]"
+            elif t.src == "rev_u":
+                val_s = f"u[m - 1 - ({idx_expr})]"
+            elif t.src == "rev_v":
+                val_s = f"v[m - 1 - ({idx_expr})]"
+            elif t.src == "last_u":
+                val_s = "u[m - 1]"
+            elif t.src == "last_v":
+                val_s = "v[m - 1]"
+            else:
+                raise ValueError(t.src)
+            p_var = f"{dst_var}_p{k_i}"
+            blk.append(f"{indent}{ty} {p_var} = 0;")
+            blk.append(f"{indent}if (!checked_mul_elem(({ty}){t.coeff}, {val_s}, &{p_var})) return 1;")
+            blk.append(f"{indent}if (!checked_add_elem({dst_var}, {p_var}, &{dst_var})) return 1;")
+        return blk
+
+    for s_i, st in enumerate(prog.stages):
+        lines.append(
+            f"static int stage_{s_i}(const {ty}* __restrict x, {ty}* __restrict y, int n, {ty}* __restrict scratch) {{"
+        )
+        lines.append("    if (n <= 0 || (n & (n - 1)) != 0) return 2;")
+        lines.append(
+            f"    if (n == 1) {{ {ty} b0 = 0; if (!checked_mul_elem(({ty}){st.base_scale}, x[0], &b0)) return 1; y[0] = b0; return 0; }}"
+        )
+        lines.append("    const int m = n >> 1;")
+        lines.append(f"    {ty}* in_u = scratch;")
+        lines.append(f"    {ty}* in_v = scratch + m;")
+        lines.append(f"    {ty}* u = scratch + 2 * m;")
+        lines.append(f"    {ty}* v = scratch + 3 * m;")
+        lines.append(f"    {ty}* t = scratch + 4 * m;")
+        lines.append(f"    {ty}* next_sc = scratch + 5 * m;")
+        lines.append("    for (int i = 0; i < m; ++i) {")
+        if st.split_mode == "halves":
+            lines.append(f"        const {ty} L_i = x[i], R_i = x[m + i];")
         else:
-            lines.append("    int64_t* in_u = scratch;")
-            lines.append("    int64_t* in_v = scratch + m;")
-            lines.append("    int64_t* u = scratch + 2 * m;")
-            lines.append("    int64_t* v = scratch + 3 * m;")
-            lines.append("    int64_t* t = scratch + 4 * m;")
-            lines.append("    int64_t* next_sc = scratch + 5 * m;")
-            if st.split_mode == "halves":
-                lines.append(
-                    f"    for (int i = 0; i < m; ++i) {{ in_u[i] = {st.pre_u_L}LL * x[i] + {st.pre_u_R}LL * x[m + i]; "
-                    f"in_v[i] = {st.pre_v_L}LL * x[i] + {st.pre_v_R}LL * x[m + i]; }}"
-                )
-            else:
-                lines.append(
-                    f"    for (int i = 0; i < m; ++i) {{ in_u[i] = {st.pre_u_L}LL * x[2*i] + {st.pre_u_R}LL * x[2*i + 1]; "
-                    f"in_v[i] = {st.pre_v_L}LL * x[2*i] + {st.pre_v_R}LL * x[2*i + 1]; }}"
-                )
-            lines.append(f"    stage_{s_i}(in_u, u, m, next_sc);")
-            if st.use_v:
-                lines.append(f"    stage_{s_i}(in_v, v, m, next_sc);")
-            else:
-                lines.append("    std::fill(v, v + m, 0LL);")
-            if st.let_terms:
-                lines.append(f"    for (int i = 0; i < m; ++i) t[i] = {_emit_term_sum(st.let_terms, 'i')};")
-            else:
-                lines.append("    (void)t;")
+            lines.append(f"        const {ty} L_i = x[2 * i], R_i = x[2 * i + 1];")
+        lines.append(f"        {ty} ul = 0, ur = 0, us = 0, vl = 0, vr = 0, vs = 0;")
+        lines.append(f"        if (!checked_mul_elem(({ty}){st.pre_u_L}, L_i, &ul)) return 1;")
+        lines.append(f"        if (!checked_mul_elem(({ty}){st.pre_u_R}, R_i, &ur)) return 1;")
+        lines.append("        if (!checked_add_elem(ul, ur, &us)) return 1;")
+        lines.append(f"        if (!checked_mul_elem(({ty}){st.pre_v_L}, L_i, &vl)) return 1;")
+        lines.append(f"        if (!checked_mul_elem(({ty}){st.pre_v_R}, R_i, &vr)) return 1;")
+        lines.append("        if (!checked_add_elem(vl, vr, &vs)) return 1;")
+        lines.append("        in_u[i] = us; in_v[i] = vs;")
+        lines.append("    }")
+        lines.append(f"    if (stage_{s_i}(in_u, u, m, next_sc) != 0) return 1;")
+        if st.use_v:
+            lines.append(f"    if (stage_{s_i}(in_v, v, m, next_sc) != 0) return 1;")
+        else:
+            lines.append(f"    std::fill(v, v + m, ({ty})0);")
+        if st.let_terms:
             lines.append("    for (int i = 0; i < m; ++i) {")
-            lines.append(f"        y[i] = {_emit_term_sum(st.out_L, 'i')};")
-            lines.append(f"        y[m + i] = {_emit_term_sum(st.out_R, 'i')};")
+            lines.extend(_emit_checked_sum_block(st.let_terms, "ti_acc", "i", "        "))
+            lines.append("        t[i] = ti_acc;")
             lines.append("    }")
+        else:
+            lines.append("    (void)t;")
+        lines.append("    for (int i = 0; i < m; ++i) {")
+        lines.extend(_emit_checked_sum_block(st.out_L, "yl_acc", "i", "        "))
+        lines.extend(_emit_checked_sum_block(st.out_R, "yr_acc", "i", "        "))
+        lines.append("        y[i] = yl_acc; y[m + i] = yr_acc;")
+        lines.append("    }")
+        lines.append("    return 0;")
         lines.append("}")
         lines.append("")
 
-    lines.append(f'extern "C" void {fn_name}(const int64_t* x, int64_t* y, int n, int64_t* scratch) {{')
-    if len(prog.stages) == 1:
-        lines.append("    stage_0(x, y, n, scratch);")
+    if is_128:
+        lines.append(
+            f'extern "C" int {fn_name}_checked_i128(const int64_t* x_in, __int128* y_out, int n) {{'
+        )
+        lines.append("    if (n <= 0 || (n & (n - 1)) != 0) return 2;")
+        lines.append("    std::vector<__int128> x128((size_t)n), work((size_t)16 * (size_t)n, 0);")
+        lines.append("    for (int i = 0; i < n; ++i) x128[(size_t)i] = (__int128)x_in[i];")
+        if len(prog.stages) == 1:
+            lines.append("    return stage_0(x128.data(), y_out, n, work.data());")
+        else:
+            lines.append("    std::vector<__int128> mid((size_t)n);")
+            lines.append("    if (stage_0(x128.data(), mid.data(), n, work.data()) != 0) return 1;")
+            for s_i in range(1, len(prog.stages) - 1):
+                lines.append("    std::vector<__int128> mid2((size_t)n);")
+                lines.append(f"    if (stage_{s_i}(mid.data(), mid2.data(), n, work.data()) != 0) return 1;")
+                lines.append("    mid.swap(mid2);")
+            lines.append(f"    return stage_{len(prog.stages) - 1}(mid.data(), y_out, n, work.data());")
+        lines.append("}")
+        # Also provide checked narrowing `int64_t` entry point that FAILS CLOSED (`returns 1` / `std::abort()`) if any output exceeds int64:
+        lines.append(
+            f'extern "C" int {fn_name}_checked(const int64_t* x, int64_t* y, int n, int64_t* scratch) {{'
+        )
+        lines.append("    (void)scratch;")
+        lines.append("    if (n <= 0 || (n & (n - 1)) != 0) return 2;")
+        lines.append("    std::vector<__int128> y128((size_t)n);")
+        lines.append(f"    int rc = {fn_name}_checked_i128(x, y128.data(), n);")
+        lines.append("    if (rc != 0) return rc;")
+        lines.append("    for (int i = 0; i < n; ++i) {")
+        lines.append("        if (y128[(size_t)i] < (__int128)INT64_MIN || y128[(size_t)i] > (__int128)INT64_MAX) return 1;")
+        lines.append("        y[i] = (int64_t)y128[(size_t)i];")
+        lines.append("    }")
+        lines.append("    return 0;")
+        lines.append("}")
     else:
-        lines.append("    std::vector<int64_t> mid(n);")
-        lines.append("    stage_0(x, mid.data(), n, scratch);")
-        for s_i in range(1, len(prog.stages) - 1):
-            lines.append("    std::vector<int64_t> mid2(n);")
-            lines.append(f"    stage_{s_i}(mid.data(), mid2.data(), n, scratch);")
-            lines.append("    mid.swap(mid2);")
-        lines.append(f"    stage_{len(prog.stages) - 1}(mid.data(), y, n, scratch);")
+        lines.append(
+            f'extern "C" int {fn_name}_checked(const int64_t* x, int64_t* y, int n, int64_t* scratch) {{'
+        )
+        lines.append("    if (n <= 0 || (n & (n - 1)) != 0) return 2;")
+        lines.append("    std::vector<int64_t> local_work;")
+        lines.append("    int64_t* wk = scratch;")
+        lines.append("    if (!wk) { local_work.assign((size_t)16 * (size_t)n, 0); wk = local_work.data(); }")
+        if len(prog.stages) == 1:
+            lines.append("    return stage_0(x, y, n, wk);")
+        else:
+            lines.append("    std::vector<int64_t> mid((size_t)n);")
+            lines.append("    if (stage_0(x, mid.data(), n, wk) != 0) return 1;")
+            for s_i in range(1, len(prog.stages) - 1):
+                lines.append("    std::vector<int64_t> mid2((size_t)n);")
+                lines.append(f"    if (stage_{s_i}(mid.data(), mid2.data(), n, wk) != 0) return 1;")
+                lines.append("    mid.swap(mid2);")
+            lines.append(f"    return stage_{len(prog.stages) - 1}(mid.data(), y, n, wk);")
+        lines.append("}")
+
+    lines.append(f'extern "C" void {fn_name}(const int64_t* x, int64_t* y, int n, int64_t* scratch) {{')
+    lines.append(f"    if ({fn_name}_checked(x, y, n, scratch) != 0) std::abort();")
     lines.append("}")
     return "\n".join(lines) + "\n"
+
+
+def emit_cpp23_function_from_g1_ast(
+    prog: ArrayProgG1,
+    fn_name: str = "discovered_transform",
+    *,
+    target_dtype: str = "checked_int64",  # "checked_int64" | "checked_int128" | "auto_safe" | "proven_fast_int64"
+    max_n: int = 4096,
+    max_input_abs: int = 1 << 42,
+) -> str:
+    """Translate an emitted `ArrayProgG1` AST into standalone C++23 with proven-safe / checked arithmetic.
+
+    - `target_dtype="checked_int64"` (default for `int64_t*` ABI): checks EVERY product, sum, and output via
+      `__builtin_mul_overflow` / `__builtin_add_overflow`, refusing (`status=1` / `std::abort()`) on out-of-range
+      values even under `-O3` release builds (never silent wraparound!).
+    - `target_dtype="checked_int128"` or `"auto_safe"`: analyzes exact symbolic interval bounds via
+      `bound_g1_ast_intermediate_and_output_range`; selects `int64_t` when proven safe, widens to checked
+      `__int128` when `int64_t` is exceeded (`e.g. B05 at n=4096, +-2^42 -> -17,509,995,351,216,488,448`),
+      and raises `OverflowError` (explicit refusal) if `__int128` would be exceeded.
+    - `target_dtype="proven_fast_int64"`: ONLY permitted for the timed Track A benchmark after symbolic range
+      analysis proves `fits_signed_int64 == True` at `(max_n, max_input_abs)`; raises `OverflowError` otherwise!
+    """
+    if target_dtype == "proven_fast_int64":
+        bnd = bound_g1_ast_intermediate_and_output_range(prog, max_n, -max_input_abs, max_input_abs)
+        if not bnd["fits_signed_int64"]:
+            raise OverflowError(
+                f"Refusing unchecked int64 lowering: max_abs_intermediate={bnd['max_abs_intermediate_or_product']} > INT64_MAX"
+            )
+        return _emit_checked_cpp23_for_dtype(prog, fn_name, elem_dtype="int64_t", unchecked_fast_proven_i64=True)
+    if target_dtype == "auto_safe":
+        bnd = bound_g1_ast_intermediate_and_output_range(prog, max_n, -max_input_abs, max_input_abs)
+        if bnd["proven_safe_dtype"] == "int64_t":
+            return _emit_checked_cpp23_for_dtype(prog, fn_name, elem_dtype="int64_t")
+        if bnd["proven_safe_dtype"] == "__int128":
+            return _emit_checked_cpp23_for_dtype(prog, fn_name, elem_dtype="__int128")
+        raise OverflowError(
+            f"Explicit refusal: AST intermediate bound {bnd['max_abs_intermediate_or_product']} exceeds __int128"
+        )
+    if target_dtype == "checked_int128":
+        return _emit_checked_cpp23_for_dtype(prog, fn_name, elem_dtype="__int128")
+    if target_dtype == "checked_int64":
+        return _emit_checked_cpp23_for_dtype(prog, fn_name, elem_dtype="int64_t")
+    raise ValueError(f"Unknown target_dtype={target_dtype!r}")
 
 
 # ============================================================================
@@ -618,6 +910,53 @@ def oracle_sierpinski_subset_sum(x: list[int]) -> list[int]:
     return y
 
 
+def independent_iterative_reference_oracle(task_index: int, x: list[int]) -> list[int]:
+    """Independent non-recursive iterative reference implementations (`0` shared `G1` AST interpreter!):
+      - `0` (`Track A`): bottom-up bitwise subset-sum butterfly `(1, 0; 1, 1)`
+      - `1` (`TB_01`): bottom-up skew butterfly `(1, 2; -1, 1)`
+      - `2` (`TB_02`): bottom-up shared-sum butterfly `(1, 1; 1, 2)`
+      - `3` (`TB_03`): bottom-up reversed skew butterfly `(u + rev(v), u - rev(v))`
+      - `4` (`TB_04`): bit-reversal permutation followed by bottom-up `(1, 2; -1, 1)`
+      - `5` (`TB_05`): SEPARATELY COMPOSED two-stage iterative reference:
+                       Stage 1 `(1, -1; 0, 1)` followed by Stage 2 `(2, 0; 1, 1)`
+      - `6` (`TB_06`): flat left-to-right running prefix sum `sum_{j <= i} x[j]`
+    """
+    n = len(x)
+    if task_index == 6:
+        out_p: list[int] = []
+        acc = 0
+        for v in x:
+            acc += int(v)
+            out_p.append(acc)
+        return out_p
+
+    a = [int(v) for v in x]
+    if task_index == 4:
+        k = n.bit_length() - 1
+        a = [a[int(format(j, f"0{k}b")[::-1], 2)] for j in range(n)]
+
+    if task_index == 5:
+        mats = [(1, -1, 0, 1), (2, 0, 1, 1)]
+    else:
+        mats = [[(1, 0, 1, 1), (1, 2, -1, 1), (1, 1, 1, 2), (1, 1, 1, -1), (1, 2, -1, 1)][task_index]]
+
+    for p_c, q_c, r_c, s_c in mats:
+        h = 1
+        while h < n:
+            step = h << 1
+            for base in range(0, n, step):
+                u_blk = a[base : base + h]
+                v_blk = a[base + h : base + step]
+                if task_index == 3:
+                    v_blk = list(reversed(v_blk))
+                for t in range(h):
+                    ui, vi = u_blk[t], v_blk[t]
+                    a[base + t] = p_c * ui + q_c * vi
+                    a[base + h + t] = r_c * ui + s_c * vi
+            h = step
+    return a
+
+
 def build_track_a_and_track_b_tasks() -> tuple[RecurrenceTaskHiddenSpec, list[RecurrenceTaskHiddenSpec]]:
     """Construct Track A (openly labeled Sierpinski subset-sum rediscovery) and Track B (12 fresh tasks:
     6 identifiable fresh recurrences + 2 dense unstructured + 2 ambiguous small-sample + 2 out-of-grammar)."""
@@ -630,82 +969,32 @@ def build_track_a_and_track_b_tasks() -> tuple[RecurrenceTaskHiddenSpec, list[Re
         "track-a-pub-20261218",
     )
 
-    # --- Track B1..B6: 6 Fresh Identifiable Dyadic Integer Recurrences ---
-    p_b01 = ArrayProgG1(
-        (
-            RecStepSpec(
-                out_L=(LinearTerm(1, "u"), LinearTerm(2, "v")),
-                out_R=(LinearTerm(-1, "u"), LinearTerm(1, "v")),
-            ),
-        )
-    )
-    p_b02 = ArrayProgG1(
-        (
-            RecStepSpec(
-                let_terms=(LinearTerm(1, "u"), LinearTerm(1, "v")),
-                out_L=(LinearTerm(1, "t"),),
-                out_R=(LinearTerm(1, "t"), LinearTerm(1, "v")),
-            ),
-        )
-    )
-    p_b03 = ArrayProgG1(
-        (
-            RecStepSpec(
-                out_L=(LinearTerm(1, "u"), LinearTerm(1, "rev_v")),
-                out_R=(LinearTerm(1, "u"), LinearTerm(-1, "rev_v")),
-            ),
-        )
-    )
-    p_b04 = ArrayProgG1(
-        (
-            RecStepSpec(
-                split_mode="even_odd",
-                out_L=(LinearTerm(1, "u"), LinearTerm(2, "v")),
-                out_R=(LinearTerm(-1, "u"), LinearTerm(1, "v")),
-            ),
-        )
-    )
-    p_b05 = ArrayProgG1(
-        (
-            RecStepSpec(
-                out_L=(LinearTerm(1, "u"), LinearTerm(-1, "v")),
-                out_R=(LinearTerm(1, "v"),),
-            ),
-            RecStepSpec(
-                out_L=(LinearTerm(2, "u"),),
-                out_R=(LinearTerm(1, "u"), LinearTerm(1, "v")),
-            ),
-        )
-    )
-    p_b06 = ArrayProgG1(
-        (
-            RecStepSpec(
-                out_L=(LinearTerm(1, "u"),),
-                out_R=(LinearTerm(1, "last_u"), LinearTerm(1, "v")),
-            ),
-        )
-    )
-
     # --- Track B7..B8: 2 Dense Unstructured Linear Controls ---
     def _make_dense_oracle(seed_tag: str) -> Any:
         mats: dict[int, np.ndarray] = {}
-        for n in (4, 8, 16, 32, 64, 128):
-            r = np.random.default_rng(int.from_bytes(hashlib.sha256(f"{seed_tag}-{n}".encode()).digest()[:8], "little"))
-            mats[n] = r.integers(-3, 4, size=(n, n), dtype=np.int64)
-        return lambda x: (mats[len(x)] @ np.asarray(x, dtype=np.int64)).tolist()
+        for n in (4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096):
+            if n <= 256:
+                r = np.random.default_rng(int.from_bytes(hashlib.sha256(f"{seed_tag}-{n}".encode()).digest()[:8], "little"))
+                mats[n] = r.integers(-3, 4, size=(n, n), dtype=np.int64)
+
+        def _eval_dense(x: list[int]) -> list[int]:
+            ln = len(x)
+            if ln in mats:
+                return (mats[ln] @ np.asarray(x, dtype=np.int64)).tolist()
+            r = np.random.default_rng(int.from_bytes(hashlib.sha256(f"{seed_tag}-{ln}".encode()).digest()[:8], "little"))
+            m_big = r.integers(-3, 4, size=(ln, ln), dtype=np.int64)
+            return (m_big @ np.asarray(x, dtype=np.int64)).tolist()
+
+        return _eval_dense
 
     # --- Track B9..B10: 2 Ambiguous Subspace Controls (Globally distinct recurrences agree 100% across all scales!) ---
     amb9_tx: dict[int, list[list[int]]] = {}
     amb10_tx: dict[int, list[list[int]]] = {}
     for n in (4, 8, 16, 32):
-        # B9: Thue-Morse `[1, -1]^(\otimes k)` subspace (`p * (-1)^popcount(i)`): `A^(\otimes k) x = p * (A[1,-1])^(\otimes k)`
-        # depends ONLY on row differences `(a - b, c - d)`, so `[[1,0],[1,1]]`, `[[2,1],[-1,-1]]`, `[[0,-1],[2,2]]` agree 100%!
         amb9_tx[n] = [
             [c_val * (1 if (i.bit_count() % 2 == 0) else -1) for i in range(n)]
             for c_val in (-5, -2, 1, 3, 4, 7)
         ]
-        # B10: All-ones `[1, 1]^(\otimes k)` subspace (`[c]*n`): `A^(\otimes k) x = c * (A[1,1])^(\otimes k)`
-        # depends ONLY on row sums `(a + b, c + d)`, admitting multiple distinct recurrences!
         amb10_tx[n] = [[c_val] * n for c_val in (-3, -1, 1, 2, 4, 5)]
 
     p_amb9_true = ArrayProgG1(
@@ -724,13 +1013,14 @@ def build_track_a_and_track_b_tasks() -> tuple[RecurrenceTaskHiddenSpec, list[Re
         n = len(x)
         return [sum((m + 1) * x[(i + 7 * m) % n] for m in range(5)) for i in range(n)]
 
+    # Use independent non-recursive iterative references (and separately composed 2-stage B05 oracle!) for TB_01..TB_06:
     track_b = [
-        _make_task_from_oracle("TB_01_SkewKronecker_1_2_m1_1", "TASK_B01", "Track_B_Fresh", "identifiable_fast", lambda x: exec_g1_prog_exact_int(p_b01, x)[0], "tb01-20261218"),
-        _make_task_from_oracle("TB_02_SharedSum_Reuse_1_1_1_2", "TASK_B02", "Track_B_Fresh", "identifiable_fast", lambda x: exec_g1_prog_exact_int(p_b02, x)[0], "tb02-20261218"),
-        _make_task_from_oracle("TB_03_Reverse_Skew_Butterfly", "TASK_B03", "Track_B_Fresh", "identifiable_fast", lambda x: exec_g1_prog_exact_int(p_b03, x)[0], "tb03-20261218"),
-        _make_task_from_oracle("TB_04_EvenOdd_Decimation", "TASK_B04", "Track_B_Fresh", "identifiable_fast", lambda x: exec_g1_prog_exact_int(p_b04, x)[0], "tb04-20261218"),
-        _make_task_from_oracle("TB_05_TwoStage_UpperDiff_Lower2", "TASK_B05", "Track_B_Fresh", "identifiable_fast", lambda x: exec_g1_prog_exact_int(p_b05, x)[0], "tb05-20261218"),
-        _make_task_from_oracle("TB_06_Hierarchical_Prefix_Sum", "TASK_B06", "Track_B_Fresh", "identifiable_fast", lambda x: exec_g1_prog_exact_int(p_b06, x)[0], "tb06-20261218"),
+        _make_task_from_oracle("TB_01_SkewKronecker_1_2_m1_1", "TASK_B01", "Track_B_Fresh", "identifiable_fast", lambda x: independent_iterative_reference_oracle(1, x), "tb01-20261218"),
+        _make_task_from_oracle("TB_02_SharedSum_Reuse_1_1_1_2", "TASK_B02", "Track_B_Fresh", "identifiable_fast", lambda x: independent_iterative_reference_oracle(2, x), "tb02-20261218"),
+        _make_task_from_oracle("TB_03_Reverse_Skew_Butterfly", "TASK_B03", "Track_B_Fresh", "identifiable_fast", lambda x: independent_iterative_reference_oracle(3, x), "tb03-20261218"),
+        _make_task_from_oracle("TB_04_EvenOdd_Decimation", "TASK_B04", "Track_B_Fresh", "identifiable_fast", lambda x: independent_iterative_reference_oracle(4, x), "tb04-20261218"),
+        _make_task_from_oracle("TB_05_TwoStage_UpperDiff_Lower2", "TASK_B05", "Track_B_Fresh", "identifiable_fast", lambda x: independent_iterative_reference_oracle(5, x), "tb05-20261218"),
+        _make_task_from_oracle("TB_06_Hierarchical_Prefix_Sum", "TASK_B06", "Track_B_Fresh", "identifiable_fast", lambda x: independent_iterative_reference_oracle(6, x), "tb06-20261218"),
         _make_task_from_oracle("TB_07_Dense_Unstructured_IntA", "TASK_B07", "Track_B_Fresh", "dense_unstructured", _make_dense_oracle("tb07-dense"), "tb07-20261218"),
         _make_task_from_oracle("TB_08_Dense_Unstructured_IntB", "TASK_B08", "Track_B_Fresh", "dense_unstructured", _make_dense_oracle("tb08-dense"), "tb08-20261218"),
         _make_task_from_oracle("TB_09_Ambiguous_RepeatedHalf", "TASK_B09", "Track_B_Fresh", "ambiguous_subspace", lambda x: exec_g1_prog_exact_int(p_amb9_true, x)[0], "tb09-20261218", custom_train_x=amb9_tx),
@@ -1255,58 +1545,75 @@ def solve_task_symbolic_g0_flat(
 
 def solve_task_llm_arm(
     contract: PublicTaskContract,
-    proposer: IsolatedLocalMLXProposer,
+    proposer: IsolatedLocalMLXProposer | None,
     g1_pool: list[ArrayProgG1],
     *,
-    mode: str,  # "llm_only" | "llm_plus_verifier_cegis"
+    mode: str,  # "llm_only" | "llm_plus_verifier_cegis" | "llm_proposal_only_verified_no_symbolic_fallback"
     max_llm_calls: int = 3,
     max_vec_evals: int = 4500,
+    monotonic_deadline: float | None = None,
 ) -> DiscoveryRunResult:
-    """Evaluate `LLM_Only` (unverified top proposal selected strictly by `n=4` fit, `0` counterexample search)
-    vs `LLM_Plus_Verifier_CEGIS` (multi-turn counterexample feedback + local AST neighborhood around LLM proposals)."""
+    """Evaluate `LLM_Only` (unverified top proposal, `0` verifier checks; returns `PARSE_MALFORMED` when
+    no syntactically valid AST parses), `LLM_Proposal_Only_Verified_No_Symbolic_Fallback` (pure neural
+    proposal contribution checked by verifier with `0` symbolic pool fallback), and `LLM_Plus_Verifier_CEGIS`
+    (multi-turn counterexample feedback + local AST neighborhood around LLM proposals).
+    Returns `MODEL_UNAVAILABLE` if `proposer is None` (zero silent model substitution!)."""
     t0 = time.perf_counter()
+    if proposer is None:
+        return DiscoveryRunResult("MODEL_UNAVAILABLE", None, None, 0, 0, 0.0, None)
+
     ev = 0
     llm_c = 0
     amb_pool = g1_pool[:320]
 
     if mode == "llm_only":
+        if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+            return DiscoveryRunResult("TIMEOUT", None, None, 0, 0, (time.perf_counter() - t0) * 1000.0, None)
         llm_c += 1
         proposals = proposer.propose(contract, temperature=0.0)
         if not proposals and max_llm_calls > 1:
+            if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+                return DiscoveryRunResult("TIMEOUT", None, None, 0, llm_c, (time.perf_counter() - t0) * 1000.0, None)
             llm_c += 1
             proposals = proposer.propose(contract, temperature=0.4)
+        if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+            return DiscoveryRunResult("TIMEOUT", None, None, 0, llm_c, (time.perf_counter() - t0) * 1000.0, None)
         chosen = proposals[0] if proposals else None
         el = (time.perf_counter() - t0) * 1000.0
         if chosen is not None:
-            # Model-only commits directly to its unverified top proposal (`0` verifier checks inside solver!);
-            # outer evaluation harness scores whether the unverified proposal generalizes or fails!
             return DiscoveryRunResult("PROPOSED_UNVERIFIED", chosen.to_sexpr(), chosen, 0, llm_c, el, None)
-        return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, 0, llm_c, el, None)
+        return DiscoveryRunResult("PARSE_MALFORMED", None, None, 0, llm_c, el, None)
 
-    # `llm_plus_verifier_cegis`:
     last_ce: tuple[int, list[int], list[int], list[int]] | None = None
     seed_skeletons: list[ArrayProgG1] = []
+    any_parsed = False
     for turn in range(max_llm_calls):
+        if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+            return DiscoveryRunResult("TIMEOUT", None, None, ev, llm_c, (time.perf_counter() - t0) * 1000.0, None)
         temp = 0.0 if turn == 0 else (0.35 if turn == 1 else 0.65)
         llm_c += 1
         cands = proposer.propose(contract, counterexample=last_ce, temperature=temp)
+        if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+            return DiscoveryRunResult("TIMEOUT", None, None, ev, llm_c, (time.perf_counter() - t0) * 1000.0, None)
+        if cands:
+            any_parsed = True
         for c in cands:
             seed_skeletons.append(c)
             ok, ce, eu = verify_prog_on_public_contract(c, contract, is_g0=False)
             ev += eu
             if ok:
                 ttf = (time.perf_counter() - t0) * 1000.0
-                # Check `let`-reuse equivalent optimization in `g1_pool[:250]`:
                 best_c = c
-                for c2 in g1_pool[:250]:
-                    if c2.stages[0].let_terms and ev < max_vec_evals:
-                        ok2, _, eu2 = verify_prog_on_public_contract(c2, contract, is_g0=False)
-                        ev += eu2
-                        if ok2:
-                            _, o1, _ = exec_g1_prog_exact_int(best_c, contract.train_io[32][0][0])
-                            _, o2, _ = exec_g1_prog_exact_int(c2, contract.train_io[32][0][0])
-                            if o2 < o1:
-                                best_c = c2
+                if mode != "llm_proposal_only_verified_no_symbolic_fallback":
+                    for c2 in g1_pool[:250]:
+                        if c2.stages[0].let_terms and ev < max_vec_evals:
+                            ok2, _, eu2 = verify_prog_on_public_contract(c2, contract, is_g0=False)
+                            ev += eu2
+                            if ok2:
+                                _, o1, _ = exec_g1_prog_exact_int(best_c, contract.train_io[32][0][0])
+                                _, o2, _ = exec_g1_prog_exact_int(c2, contract.train_io[32][0][0])
+                                if o2 < o1:
+                                    best_c = c2
                 is_amb, wit_s, eu_a = check_public_ambiguity_g1(best_c, contract, amb_pool)
                 ev += eu_a
                 el = (time.perf_counter() - t0) * 1000.0
@@ -1316,7 +1623,11 @@ def solve_task_llm_arm(
             if ce is not None:
                 last_ce = ce
 
-    # Verifier-guided neighborhood repair prioritized by similarity to LLM's proposed coefficient skeletons:
+    if mode == "llm_proposal_only_verified_no_symbolic_fallback":
+        el = (time.perf_counter() - t0) * 1000.0
+        st_out = "PROPOSED_REJECTED_BY_VERIFIER" if any_parsed else "PARSE_MALFORMED"
+        return DiscoveryRunResult(st_out, None, None, ev, llm_c, el, None)
+
     def _dist_to_llm_seeds(p: ArrayProgG1) -> int:
         if not seed_skeletons:
             return p.ast_complexity()
@@ -1332,6 +1643,8 @@ def solve_task_llm_arm(
     rem_budget = max(0, max_vec_evals - ev)
     sub = solve_task_symbolic_g1(contract, g1_pool, max_vec_evals=rem_budget, ordered_indices=ranked_indices)
     tot_el = (time.perf_counter() - t0) * 1000.0
+    if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+        return DiscoveryRunResult("TIMEOUT", None, None, ev + sub.public_vec_evals, llm_c, tot_el, None)
     return DiscoveryRunResult(
         status=sub.status,
         program_sexpr=sub.program_sexpr,
@@ -1349,6 +1662,21 @@ def solve_task_llm_arm(
 # ============================================================================
 
 
+def build_standard_7_test_vectors_for_size(n: int, rng: np.random.Generator) -> list[tuple[str, list[int]]]:
+    """Return the exact 7 specified test vectors at size `n` (`7 sizes x 7 vectors = 49` vectors/task, `343` across 7 positive tasks)."""
+    vecs: list[tuple[str, list[int]]] = []
+    vecs.append(("exact_small_int", rng.integers(-8, 9, size=n).tolist()))
+    for j_imp in (0, n // 3, n - 1):
+        e_v = [0] * n
+        e_v[j_imp] = 1
+        vecs.append((f"sparse_impulse_{j_imp}", e_v))
+    bound_b = 1 << 42
+    vecs.append(("signed_extremes_2pow42", [bound_b if (i % 3 != 0) else -bound_b for i in range(n)]))
+    vecs.append(("random_dense", rng.integers(-10000, 10001, size=n).tolist()))
+    vecs.append(("adversarial_popcount_cancel", [((1 << 30) if (i.bit_count() % 2 == 0) else -(1 << 30)) for i in range(n)]))
+    return vecs
+
+
 def evaluate_sealed_multiscale_transfer(
     prog: ArrayProgG1 | FlatBitLoopProgG0,
     oracle_fn: Any,
@@ -1356,32 +1684,19 @@ def evaluate_sealed_multiscale_transfer(
     is_g0: bool = False,
     sizes: tuple[int, ...] = (64, 128, 256, 512, 1024, 2048, 4096),
 ) -> dict[str, Any]:
-    """Test ONE unchanged discovered AST across sealed sizes `n = 64..4096` on 5 rigorous test suites:
-      (1) exact small ints, (2) sparse basis impulses, (3) signed 64-bit safe extremes `+-2^46`,
-      (4) dense uniform random vectors, (5) adversarial alternating-sign popcount cancellations."""
+    """Test ONE unchanged discovered AST across sealed sizes `n = 64..4096` on all 7 test vectors per size,
+    keeping `mathematical_exact_transfer` STRICTLY SEPARATE from `all_sizes_fit_signed_int64` and `native_int64_valid`!"""
     rng = np.random.default_rng(2026121840)
     exec_fn = exec_g0_prog_exact_int if is_g0 else exec_g1_prog_exact_int
     per_size: dict[str, Any] = {}
-    all_pass = True
+    all_math_pass = True
+    all_fit_i64 = True
+    all_fit_i128 = True
+    global_max_abs = 0
 
     for n in sizes:
         k = int(round(math.log2(n)))
-        vecs: list[tuple[str, list[int]]] = []
-        # 1. Exact small ints:
-        vecs.append(("exact_small_int", rng.integers(-8, 9, size=n).tolist()))
-        # 2. Sparse basis impulses (`e_0`, `e_{n//3}`, `e_{n-1}`):
-        for j_imp in (0, n // 3, n - 1):
-            e_v = [0] * n
-            e_v[j_imp] = 1
-            vecs.append((f"sparse_impulse_{j_imp}", e_v))
-        # 3. Signed large extremes `+-2^44` (tests int64 overflow headroom up to `3^12 * 2^44 < 2^63 - 1`):
-        bound_b = 1 << 42
-        vecs.append(("signed_extremes_2pow42", [bound_b if (i % 3 != 0) else -bound_b for i in range(n)]))
-        # 4. Dense random ints:
-        vecs.append(("random_dense", rng.integers(-10000, 10001, size=n).tolist()))
-        # 5. Adversarial popcount alternating cancellation (`sum_{(i&j)==j} (-1)^popcount(j) == 0` for all `i > 0` on `S_k`!):
-        vecs.append(("adversarial_popcount_cancel", [((1 << 30) if (i.bit_count() % 2 == 0) else -(1 << 30)) for i in range(n)]))
-
+        vecs = build_standard_7_test_vectors_for_size(n, rng)
         sz_ok = True
         last_ops = 0
         max_abs_seen = 0
@@ -1390,21 +1705,333 @@ def evaluate_sealed_multiscale_transfer(
             yt = oracle_fn(xv)
             if yh != yt:
                 sz_ok = False
-                all_pass = False
+                all_math_pass = False
             last_ops = ops
             max_abs_seen = max(max_abs_seen, mi)
+
+        sym_bound_max = max_abs_seen
+        if not is_g0 and isinstance(prog, ArrayProgG1):
+            iv_bnd = bound_g1_ast_intermediate_and_output_range(prog, n, -(1 << 42), (1 << 42))
+            sym_bound_max = max(sym_bound_max, int(iv_bnd["max_abs_intermediate_or_product"]))
+
+        fits_i64 = bool(max_abs_seen <= INT64_MAX_EXACT and sym_bound_max <= INT64_MAX_EXACT)
+        fits_i128 = bool(max_abs_seen <= INT128_MAX_EXACT and sym_bound_max <= INT128_MAX_EXACT)
+        if not fits_i64:
+            all_fit_i64 = False
+        if not fits_i128:
+            all_fit_i128 = False
+        global_max_abs = max(global_max_abs, max_abs_seen)
+
         per_size[str(n)] = {
             "k_log2": k,
             "vectors_checked": len(vecs),
             "all_exact_int_equal": sz_ok,
             "emitted_exact_arith_ops": last_ops,
+            "max_abs_observed_intermediate_or_product": max_abs_seen,
+            "max_abs_symbolic_bound_at_2pow42": sym_bound_max,
             "max_abs_intermediate": max_abs_seen,
-            "fits_signed_int64": bool(max_abs_seen <= (1 << 63) - 1),
+            "fits_signed_int64": fits_i64,
+            "fits_signed_int128": fits_i128,
+            "chosen_safe_dtype": "int64_t" if fits_i64 else ("__int128" if fits_i128 else "REFUSE_EXCEEDS_INT128"),
         }
 
+    chosen_global_dtype = "int64_t" if all_fit_i64 else ("__int128" if all_fit_i128 else "REFUSE_EXCEEDS_INT128")
     return {
-        "all_sealed_sizes_64_to_4096_exact": all_pass,
+        "mathematical_exact_transfer": all_math_pass,
+        "all_sealed_sizes_64_to_4096_exact": all_math_pass,
+        "all_sizes_fit_signed_int64": all_fit_i64,
+        "all_sizes_fit_signed_int128": all_fit_i128,
+        "native_int64_valid": bool(all_math_pass and all_fit_i64),
+        "chosen_safe_native_dtype": chosen_global_dtype,
+        "global_max_abs_observed": global_max_abs,
         "per_size": per_size,
+    }
+
+
+def verify_all_343_vectors_and_dtype_boundaries_ubsan_and_o3(
+    selected_positive_asts: dict[str, ArrayProgG1],
+) -> dict[str, Any]:
+    """Compile EVERY selected positive `G1` AST (`Track A + TB_01..TB_06`, `7` tasks) under BOTH:
+      1. UndefinedBehaviorSanitizer (`clang++ -std=c++23 -O2 -fsanitize=undefined -fno-sanitize-recover=all`)
+      2. Release optimized build (`clang++ -std=c++23 -O3`)
+    using `emit_cpp23_function_from_g1_ast(..., target_dtype="auto_safe")` (`int64_t` where proven safe,
+    checked `__int128` widening on `TB_05` where `n=4096, +-2^42` reaches `-17,509,995,351,216,488,448`),
+    and compare ALL coordinates across all `7` sizes `64..4096` and all `7` vectors (`343` vector comparisons
+    = `400,848` coordinates!) against `independent_iterative_reference_oracle`.
+    Also verifies cancellation-before-product overflow (`2*u - 2*v` at `2^62`), near-limit `INT64_MAX`,
+    all-negative inputs, and fail-closed refusal (`status == 1`, zero wraparound) on one-past-range inputs
+    in BOTH UBSan and `-O3` release builds!"""
+    import shutil
+
+    cxx = shutil.which("clang++") or shutil.which("g++")
+    if cxx is None:
+        raise RuntimeError("C++23 compiler required for V0.2 343-vector sanitizer & -O3 verification")
+
+    ordered_keys = ["TASK_A00", "TASK_B01", "TASK_B02", "TASK_B03", "TASK_B04", "TASK_B05", "TASK_B06"]
+    sizes = (64, 128, 256, 512, 1024, 2048, 4096)
+
+    cpp_parts = [
+        "#include <cstdint>",
+        "#include <cstdio>",
+        "#include <cstdlib>",
+        "#include <string>",
+        "#include <vector>",
+        "",
+        r"""static std::string fmt_i128(__int128 v) {
+    if (v == 0) return "0";
+    bool neg = (v < 0);
+    unsigned __int128 u = neg ? (0U - (unsigned __int128)v) : (unsigned __int128)v;
+    std::string s;
+    while (u > 0) {
+        s.push_back(char('0' + (int)(u % 10U)));
+        u /= 10U;
+    }
+    if (neg) s.push_back('-');
+    std::reverse(s.begin(), s.end());
+    return s;
+}
+""",
+    ]
+
+    chosen_dtypes: dict[str, str] = {}
+    per_task_bounds: dict[str, Any] = {}
+    for t_idx, t_key in enumerate(ordered_keys):
+        prog = selected_positive_asts[t_key]
+        bnd_4096 = bound_g1_ast_intermediate_and_output_range(prog, 4096, -(1 << 42), (1 << 42))
+        dtype_k = str(bnd_4096["proven_safe_dtype"])
+        chosen_dtypes[t_key] = dtype_k
+        per_task_bounds[t_key] = {
+            "chosen_dtype_at_4096_2pow42": dtype_k,
+            "fits_signed_int64_at_4096_2pow42": bnd_4096["fits_signed_int64"],
+            "symbolic_max_abs_intermediate_at_4096_2pow42": str(bnd_4096["max_abs_intermediate_or_product"]),
+        }
+        fn_safe = f"kern_safe_{t_idx}"
+        src_k = emit_cpp23_function_from_g1_ast(
+            prog, fn_name=fn_safe, target_dtype="auto_safe", max_n=4096, max_input_abs=(1 << 42)
+        )
+        # Strip duplicate headers and namespace helper collisions by wrapping helpers per kernel:
+        src_k = (
+            src_k.replace("#include <cstdint>\n#include <cstdlib>\n#include <vector>\n#include <algorithm>\n\n", "")
+            .replace("checked_mul_elem", f"checked_mul_elem_{t_idx}")
+            .replace("checked_add_elem", f"checked_add_elem_{t_idx}")
+            .replace("stage_0", f"stage_{t_idx}_0")
+            .replace("stage_1", f"stage_{t_idx}_1")
+        )
+        cpp_parts.append(src_k)
+
+    # Also emit strict `checked_int64` version of `TB_05` (`kern_b05_strict_i64`) AND a pre-cancellation product AST
+    # `2*u - 2*v` (`kern_cancel_i64`) to prove `-O3` release builds refuse out-of-range intermediates before cancellation!
+    p_cancel = ArrayProgG1(
+        (RecStepSpec(out_L=(LinearTerm(2, "u"), LinearTerm(-2, "v")), out_R=(LinearTerm(1, "u"), LinearTerm(-1, "v"))),)
+    )
+    for tag_s, pr_s in (("b05_strict_i64", selected_positive_asts["TASK_B05"]), ("cancel_i64", p_cancel)):
+        s_code = emit_cpp23_function_from_g1_ast(pr_s, fn_name=f"kern_{tag_s}", target_dtype="checked_int64")
+        s_code = (
+            s_code.replace("#include <cstdint>\n#include <cstdlib>\n#include <vector>\n#include <algorithm>\n\n", "")
+            .replace("checked_mul_elem", f"checked_mul_{tag_s}")
+            .replace("checked_add_elem", f"checked_add_{tag_s}")
+            .replace("stage_0", f"stage_{tag_s}_0")
+            .replace("stage_1", f"stage_{tag_s}_1")
+        )
+        cpp_parts.append(s_code)
+
+    # Build compact stdin/stdout batch runner that reads `(task_idx, n, x[0..n-1])` and outputs exact FNV-1a 64-bit digest
+    # over exact decimal strings of all `n` output coordinates + `y[0]` and `y[n-1]` decimal strings!
+    cpp_parts.append(
+        r"""
+static uint64_t fnv64_str(uint64_t h, const std::string& s) {
+    for (unsigned char c : s) {
+        h ^= (uint64_t)c;
+        h *= 1099511628211ULL;
+    }
+    h ^= (uint64_t)'|';
+    h *= 1099511628211ULL;
+    return h;
+}
+
+int main() {
+    int mode = 0;
+    if (!(std::cin >> mode)) return 1;
+    if (mode == 2) {
+        // Boundary, cancellation-before-product, near-limit, negative, and one-past-range tests:
+        // (a) TB_05 at n=4096, +-2^42 MUST return status=1 (refused!) in strict int64 mode, and status=0 with
+        //     y[0] == -17509995351216488448 in auto_safe (__int128) mode!
+        std::vector<int64_t> xb(4096), yi64(4096);
+        for (int i = 0; i < 4096; ++i) xb[i] = ((i % 3 == 0) ? -1LL : 1LL) * (1LL << 42);
+        int rc_b05_i64 = kern_b05_strict_i64_checked(xb.data(), yi64.data(), 4096, nullptr);
+        std::vector<__int128> yi128(4096);
+        int rc_b05_i128 = kern_safe_5_checked_i128(xb.data(), yi128.data(), 4096);
+
+        // (b) Pre-cancellation product overflow: `2*u - 2*v` on `[2^62, 2^62]` mathematically cancels to `0`,
+        //     but `2 * 2^62 = 2^63` overflows int64 BEFORE subtraction -> MUST return status=1 (refused)!
+        int64_t xc_over[2] = {1LL << 62, 1LL << 62}, yc_over[2] = {99, 99};
+        int rc_cancel_over = kern_cancel_i64_checked(xc_over, yc_over, 2, nullptr);
+        // Near-limit safe `2^61`: `2 * 2^61 = 2^62 <= INT64_MAX`, cancels to `0` -> MUST return status=0 and `y[0]==0`!
+        int64_t xc_ok[2] = {1LL << 61, 1LL << 61}, yc_ok[2] = {99, 99};
+        int rc_cancel_ok = kern_cancel_i64_checked(xc_ok, yc_ok, 2, nullptr);
+
+        // (c) Track A (`kern_safe_0`, int64) near-limit & one-past-range at n=4:
+        // At n=4, `y[3] = x0 + x1 + x2 + x3`: `[INT64_MAX - 3, 1, 1, 1]` -> `INT64_MAX` (status=0);
+        // `[INT64_MAX - 2, 1, 1, 1]` -> `INT64_MAX + 1` (one-past-range -> MUST return status=1 even under -O3!)
+        int64_t x_near[4] = {INT64_MAX - 3, 1, 1, 1}, y_near[4] = {};
+        int rc_near_ok = kern_safe_0_checked(x_near, y_near, 4, nullptr);
+        int64_t x_past[4] = {INT64_MAX - 2, 1, 1, 1}, y_past[4] = {};
+        int rc_past_fail = kern_safe_0_checked(x_past, y_past, 4, nullptr);
+        // Negative near-limit `[INT64_MIN + 3, -1, -1, -1]` -> `INT64_MIN` (status=0) vs `INT64_MIN + 2` (status=1):
+        int64_t x_neg_ok[4] = {INT64_MIN + 3, -1, -1, -1}, y_neg_ok[4] = {};
+        int rc_neg_ok = kern_safe_0_checked(x_neg_ok, y_neg_ok, 4, nullptr);
+        int64_t x_neg_past[4] = {INT64_MIN + 2, -1, -1, -1}, y_neg_past[4] = {};
+        int rc_neg_fail = kern_safe_0_checked(x_neg_past, y_neg_past, 4, nullptr);
+
+        std::printf(
+            "{\"rc_b05_i64\":%d,\"rc_b05_i128\":%d,\"b05_y0\":\"%s\","
+            "\"rc_cancel_over\":%d,\"rc_cancel_ok\":%d,\"yc_ok0\":%lld,"
+            "\"rc_near_ok\":%d,\"y_near3\":%lld,\"rc_past_fail\":%d,"
+            "\"rc_neg_ok\":%d,\"y_neg3\":%lld,\"rc_neg_fail\":%d}\n",
+            rc_b05_i64, rc_b05_i128, fmt_i128(yi128[0]).c_str(),
+            rc_cancel_over, rc_cancel_ok, (long long)yc_ok[0],
+            rc_near_ok, (long long)y_near[3], rc_past_fail,
+            rc_neg_ok, (long long)y_neg_ok[3], rc_neg_fail
+        );
+        return 0;
+    }
+
+    int q_count = 0;
+    std::cin >> q_count;
+    for (int q = 0; q < q_count; ++q) {
+        int tid = 0, n = 0;
+        std::cin >> tid >> n;
+        std::vector<int64_t> xv((size_t)n);
+        for (int i = 0; i < n; ++i) {
+            long long tmp = 0;
+            std::cin >> tmp;
+            xv[(size_t)i] = (int64_t)tmp;
+        }
+        int rc = 0;
+        uint64_t h = 14695981039346656037ULL;
+        std::string s_first, s_last;
+        if (tid == 5) {
+            std::vector<__int128> yv((size_t)n);
+            rc = kern_safe_5_checked_i128(xv.data(), yv.data(), n);
+            for (int i = 0; i < n; ++i) {
+                std::string ds = fmt_i128(yv[(size_t)i]);
+                if (i == 0) s_first = ds;
+                if (i + 1 == n) s_last = ds;
+                h = fnv64_str(h, ds);
+            }
+        } else {
+            std::vector<int64_t> yv((size_t)n);
+            if (tid == 0) rc = kern_safe_0_checked(xv.data(), yv.data(), n, nullptr);
+            else if (tid == 1) rc = kern_safe_1_checked(xv.data(), yv.data(), n, nullptr);
+            else if (tid == 2) rc = kern_safe_2_checked(xv.data(), yv.data(), n, nullptr);
+            else if (tid == 3) rc = kern_safe_3_checked(xv.data(), yv.data(), n, nullptr);
+            else if (tid == 4) rc = kern_safe_4_checked(xv.data(), yv.data(), n, nullptr);
+            else if (tid == 6) rc = kern_safe_6_checked(xv.data(), yv.data(), n, nullptr);
+            for (int i = 0; i < n; ++i) {
+                std::string ds = std::to_string((long long)yv[(size_t)i]);
+                if (i == 0) s_first = ds;
+                if (i + 1 == n) s_last = ds;
+                h = fnv64_str(h, ds);
+            }
+        }
+        std::printf("%d %016llx %s %s\n", rc, (unsigned long long)h, s_first.c_str(), s_last.c_str());
+    }
+    return 0;
+}
+"""
+    )
+    full_cpp = "#include <iostream>\n" + "\n".join(cpp_parts)
+
+    # Precompute all 343 queries and independent Python reference digests (`checking ALL 400,848 coordinates!`):
+    def _py_fnv64_coords(vals: list[int]) -> str:
+        h = 14695981039346656037
+        for v in vals:
+            for b in str(v).encode("ascii"):
+                h = ((h ^ b) * 1099511628211) & 0xFFFFFFFFFFFFFFFF
+            h = ((h ^ ord("|")) * 1099511628211) & 0xFFFFFFFFFFFFFFFF
+        return f"{h:016x}"
+
+    queries_txt_lines = ["1"]
+    expected_rows: list[tuple[str, int, str, str, str, str]] = []
+    total_coords_checked = 0
+    b05_n4096_y0_ref = ""
+    for tid in range(7):
+        t_key = ordered_keys[tid]
+        rng_t = np.random.default_rng(2026121840)
+        for n in sizes:
+            vecs = build_standard_7_test_vectors_for_size(n, rng_t)
+            for v_tag, xv in vecs:
+                y_ref = independent_iterative_reference_oracle(tid, xv)
+                total_coords_checked += len(y_ref)
+                if tid == 5 and n == 4096 and v_tag == "signed_extremes_2pow42":
+                    b05_n4096_y0_ref = str(y_ref[0])
+                expected_rows.append((t_key, n, v_tag, _py_fnv64_coords(y_ref), str(y_ref[0]), str(y_ref[-1])))
+                queries_txt_lines.append(f"{tid} {n} " + " ".join(str(x) for x in xv))
+    queries_txt_lines.insert(1, str(len(expected_rows)))
+    batch_stdin = "\n".join(queries_txt_lines) + "\n"
+
+    build_results: dict[str, Any] = {}
+    with tempfile.TemporaryDirectory(prefix="v0_2_343_san_") as td:
+        td_p = Path(td)
+        src_p = td_p / "check343.cpp"
+        src_p.write_text(full_cpp, encoding="utf-8")
+        for build_tag, flags in (
+            ("ubsan_O2", ["-std=c++23", "-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all"]),
+            ("release_O3", ["-std=c++23", "-O3"]),
+        ):
+            bin_p = td_p / f"bin_{build_tag}"
+            subprocess.run([cxx, *flags, str(src_p), "-o", str(bin_p)], check=True, timeout=90)
+            # 1. Boundary & one-past-range checks:
+            bnd_out = json.loads(
+                subprocess.check_output([str(bin_p)], input="2\n", text=True, timeout=30).strip()
+            )
+            bnd_ok = (
+                bnd_out["rc_b05_i64"] == 1
+                and bnd_out["rc_b05_i128"] == 0
+                and bnd_out["b05_y0"] == "-17509995351216488448"
+                and bnd_out["rc_cancel_over"] == 1
+                and bnd_out["rc_cancel_ok"] == 0
+                and bnd_out["yc_ok0"] == 0
+                and bnd_out["rc_near_ok"] == 0
+                and bnd_out["y_near3"] == INT64_MAX_EXACT
+                and bnd_out["rc_past_fail"] == 1
+                and bnd_out["rc_neg_ok"] == 0
+                and bnd_out["y_neg3"] == INT64_MIN_EXACT
+                and bnd_out["rc_neg_fail"] == 1
+            )
+            # 2. All 343 full-vector comparisons:
+            raw_343 = subprocess.check_output([str(bin_p)], input=batch_stdin, text=True, timeout=120).strip().splitlines()
+            matched_343 = 0
+            if len(raw_343) == len(expected_rows):
+                for ln_out, (_tk, _n, _vt, exp_h, exp_f, exp_l) in zip(raw_343, expected_rows):
+                    parts = ln_out.strip().split()
+                    if len(parts) == 4 and parts[0] == "0" and parts[1] == exp_h and parts[2] == exp_f and parts[3] == exp_l:
+                        matched_343 += 1
+            build_results[build_tag] = {
+                "vectors_passed": matched_343,
+                "vectors_total": len(expected_rows),
+                "all_343_vectors_exact": matched_343 == 343,
+                "boundary_and_one_past_range_checks_passed": bnd_ok,
+                "boundary_detail": bnd_out,
+            }
+
+    return {
+        "positive_tasks_checked": len(ordered_keys),
+        "sizes_checked": list(sizes),
+        "vectors_per_size": 7,
+        "total_vector_comparisons": len(expected_rows),
+        "total_coordinates_compared_per_build": total_coords_checked,
+        "b05_n4096_signed_extremes_first_coeff": b05_n4096_y0_ref,
+        "chosen_safe_dtypes_by_task": chosen_dtypes,
+        "per_task_symbolic_bounds": per_task_bounds,
+        "ubsan_O2": build_results["ubsan_O2"],
+        "release_O3": build_results["release_O3"],
+        "all_ubsan_and_release_343_and_boundaries_pass": (
+            build_results["ubsan_O2"]["all_343_vectors_exact"]
+            and build_results["ubsan_O2"]["boundary_and_one_past_range_checks_passed"]
+            and build_results["release_O3"]["all_343_vectors_exact"]
+            and build_results["release_O3"]["boundary_and_one_past_range_checks_passed"]
+        ),
     }
 
 
@@ -1692,7 +2319,14 @@ def benchmark_cpp23_implementations_at_n4096(
       6. `Emitted_Discovered_AST_CPP23` (code generated automatically by `emit_cpp23_function_from_g1_ast`!)
     Measures compile time, binary parity, steady-state median/mean microseconds (`200` warm runs),
     auxiliary memory bytes, and exact break-even query count `Q*`!"""
-    emitted_cpp = emit_cpp23_function_from_g1_ast(discovered_track_a, fn_name="emitted_ast_kernel")
+    # Timed Track A subset transform uses `proven_fast_int64` ONLY after range-bounding `[-1000, 1000]` at `n=4096`:
+    emitted_cpp = emit_cpp23_function_from_g1_ast(
+        discovered_track_a,
+        fn_name="emitted_ast_kernel",
+        target_dtype="proven_fast_int64",
+        max_n=4096,
+        max_input_abs=1000,
+    )
     bench_harness_cpp = emitted_cpp + r"""
 #include <chrono>
 #include <cstdio>
@@ -2160,13 +2794,16 @@ def _train_live_mlx_lora_on_verified_traces(
     qwen05_proposer: IsolatedLocalMLXProposer,
     verified_traces: list[tuple[PublicTaskContract, ArrayProgG1]],
     *,
+    val_traces: list[tuple[PublicTaskContract, ArrayProgG1]] | None = None,
     shuffle_feedback: bool = False,
     seed: int = 20261218,
-    steps: int = 18,
+    steps: int = 20,
+    monotonic_deadline: float | None = None,
 ) -> dict[str, Any]:
-    """Attach genuine MLX `LoRALinear` adapters (`rank=8`, `scale=16.0`) to `Qwen2.5-0.5B-Instruct-4bit`,
-    freeze base weights 100%, run `steps` iterations of `mlx.optimizers.AdamW` on `(public I/O -> verified AST)`
-    examples, and verify BOTH `||Delta W_LoRA||_F > 0` AND `max |Delta W_base| == 0.0`!"""
+    """Attach genuine MLX `LoRALinear` adapters (`rank=8`, `scale=8.0`) to `Qwen2.5-0.5B-Instruct-4bit`,
+    freeze base weights 100%, run `mlx.optimizers.AdamW` (`lr=8e-5`) respecting optional `monotonic_deadline`,
+    evaluate loss on a FIXED validation set (`val_seqs`, never single-minibatch cycling endpoints!),
+    and verify BOTH `||Delta W_LoRA||_F > 0` AND `max |Delta W_base| == 0.0`!"""
     import mlx.core as mx
     import mlx.nn as nn
     import mlx.optimizers as optim
@@ -2178,7 +2815,6 @@ def _train_live_mlx_lora_on_verified_traces(
     model = qwen05_proposer.model
     tok = qwen05_proposer.tokenizer
 
-    # Ensure clean base state before attaching fresh LoRA layers:
     remove_lora_layers(model)
     base_flat_before = {
         k: np.array(v.tolist(), dtype=np.float32) if v.dtype != mx.bfloat16 else np.array(v.astype(mx.float32))
@@ -2187,46 +2823,51 @@ def _train_live_mlx_lora_on_verified_traces(
     }
 
     model.freeze()
-    linear_to_lora_layers(model, num_layers=6, config={"rank": 8, "scale": 16.0, "dropout": 0.0})
+    linear_to_lora_layers(model, num_layers=6, config={"rank": 8, "scale": 8.0, "dropout": 0.0})
 
-    # Build supervised `(prompt + target)` token sequences from `verified_traces` + single-stage sub-blocks
-    # synthesized strictly from the already-verified programs (`0` external oracle access!):
     rng = np.random.default_rng(seed)
     contracts_list = [c for c, _ in verified_traces]
     progs_list = [p for _, p in verified_traces]
     if shuffle_feedback and len(progs_list) > 1:
         perm = rng.permutation(len(progs_list))
-        # Force non-identity derangement so feedback is genuinely mismatched:
         if all(int(perm[i]) == i for i in range(len(perm))):
             perm = np.roll(np.arange(len(progs_list)), 1)
         progs_list = [progs_list[int(i)] for i in perm]
 
-    train_seqs: list[tuple[list[int], int]] = []
-    for contract, prog in zip(contracts_list, progs_list):
-        st = prog.stages[0]
-        lu = sum(t.coeff for t in st.out_L if t.src in ("u", "t"))
-        lv = sum(t.coeff for t in st.out_L if t.src == "v")
-        ru = sum(t.coeff for t in st.out_R if t.src in ("u", "t"))
-        rv = sum(t.coeff for t in st.out_R if t.src == "v")
-        ex4 = contract.train_io[4][:2]
-        p_txt = (
-            "Infer dyadic recurrence:\n"
-            + "\n".join(f"x={x} -> y={y}" for x, y in ex4)
-            + "\nAnswer:\n"
-        )
-        ans_txt = f"split={st.split_mode} out=({lu}*u+{lv}*v, {ru}*u+{rv}*v) [[{lu},{lv}],[{ru},{rv}]]"
-        assert_zero_leakage_prompt(p_txt)
-        p_ids = tok.encode(p_txt)
-        full_ids = tok.encode(p_txt + ans_txt)
-        if len(full_ids) > len(p_ids) + 2:
-            train_seqs.append((full_ids, len(p_ids)))
+    def _encode_trace_pairs(
+        pairs_in: list[tuple[PublicTaskContract, ArrayProgG1]], *, slice_start: int
+    ) -> list[tuple[list[int], int]]:
+        seqs: list[tuple[list[int], int]] = []
+        for contract, prog in pairs_in:
+            st = prog.stages[0]
+            lu = sum(t.coeff for t in st.out_L if t.src in ("u", "t"))
+            lv = sum(t.coeff for t in st.out_L if t.src == "v")
+            ru = sum(t.coeff for t in st.out_R if t.src in ("u", "t"))
+            rv = sum(t.coeff for t in st.out_R if t.src == "v")
+            ex4 = contract.train_io[4][slice_start : slice_start + 2]
+            p_txt = (
+                "Infer dyadic recurrence:\n"
+                + "\n".join(f"x={x} -> y={y}" for x, y in ex4)
+                + "\nAnswer:\n"
+            )
+            ans_txt = f"split={st.split_mode} out=({lu}*u+{lv}*v, {ru}*u+{rv}*v) [[{lu},{lv}],[{ru},{rv}]]"
+            assert_zero_leakage_prompt(p_txt)
+            p_ids = tok.encode(p_txt)
+            full_ids = tok.encode(p_txt + ans_txt)
+            if len(full_ids) > len(p_ids) + 2:
+                seqs.append((full_ids, len(p_ids)))
+        return seqs
+
+    train_seqs = _encode_trace_pairs(list(zip(contracts_list, progs_list)), slice_start=0)
+    # Fixed held-out validation examples (`disjoint n=4 prompt slice [2:4]` on true `val_traces or verified_traces`):
+    fixed_val_seqs = _encode_trace_pairs(val_traces if val_traces else verified_traces, slice_start=2)
 
     lora_before = {
         k: np.array(v.astype(mx.float32))
         for k, v in tree_flatten(model.trainable_parameters())
     }
 
-    optimizer = optim.AdamW(learning_rate=3e-4)
+    optimizer = optim.AdamW(learning_rate=8e-5)
 
     def _loss_fn(mdl: Any, seq_ids: mx.array, ans_start: int) -> mx.array:
         inp = seq_ids[:-1][None, :]
@@ -2237,15 +2878,42 @@ def _train_live_mlx_lora_on_verified_traces(
         denom = mx.maximum(mx.sum(mask), 1)
         return mx.sum(ce * mask) / denom
 
+    def _eval_fixed_set_loss(seqs: list[tuple[list[int], int]]) -> float:
+        if not seqs:
+            return 0.0
+        vals = []
+        for s_py, a_st in seqs:
+            lv = _loss_fn(model, mx.array(s_py, dtype=mx.int32), a_st)
+            mx.eval(lv)
+            vals.append(float(lv.item()))
+        return float(np.mean(vals))
+
+    val_loss_step0 = _eval_fixed_set_loss(fixed_val_seqs)
+    train_set_loss_step0 = _eval_fixed_set_loss(train_seqs)
+
     loss_and_grad = nn.value_and_grad(model, _loss_fn)
-    losses: list[float] = []
+    minibatch_losses: list[float] = []
+    val_loss_mid: float | None = None
+    actual_steps = 0
+    deadline_hit_in_train = False
     for step_i in range(steps):
+        if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+            deadline_hit_in_train = True
+            break
         seq_ids_py, ans_st = train_seqs[step_i % len(train_seqs)]
         seq_arr = mx.array(seq_ids_py, dtype=mx.int32)
         loss_val, grads = loss_and_grad(model, seq_arr, ans_st)
         optimizer.update(model, grads)
         mx.eval(loss_val, model.parameters(), optimizer.state)
-        losses.append(float(loss_val.item()))
+        minibatch_losses.append(float(loss_val.item()))
+        actual_steps += 1
+        if actual_steps == max(1, steps // 2):
+            val_loss_mid = _eval_fixed_set_loss(fixed_val_seqs)
+
+    val_loss_final = _eval_fixed_set_loss(fixed_val_seqs)
+    train_set_loss_final = _eval_fixed_set_loss(train_seqs)
+    if val_loss_mid is None:
+        val_loss_mid = val_loss_final
 
     lora_after = {
         k: np.array(v.astype(mx.float32))
@@ -2254,29 +2922,36 @@ def _train_live_mlx_lora_on_verified_traces(
     frob_delta_sq = sum(float(np.sum((lora_after[k] - lora_before[k]) ** 2)) for k in lora_after)
     frob_delta = math.sqrt(max(frob_delta_sq, 0.0))
 
-    # Verify frozen base weights are bit-identical (`0.0` diff):
     base_max_diff = 0.0
+    cur_params = dict(tree_flatten(model.parameters()))
     for k, arr_bef in base_flat_before.items():
-        # Under LoRALinear wrapping, base quantized weight lives at `<prefix>.linear.weight`:
         lora_key = k.replace(".weight", ".linear.weight").replace(".scales", ".linear.scales").replace(".biases", ".linear.biases")
-        cur_params = dict(tree_flatten(model.parameters()))
         chk_k = lora_key if lora_key in cur_params else k
         if chk_k in cur_params:
             v_cur = cur_params[chk_k]
             arr_aft = np.array(v_cur.tolist(), dtype=np.float32) if v_cur.dtype != mx.bfloat16 else np.array(v_cur.astype(mx.float32))
             base_max_diff = max(base_max_diff, float(np.max(np.abs(arr_aft - arr_bef))))
 
-    # Count LoRA trainable params:
     n_lora_params = sum(int(arr.size) for arr in lora_after.values())
     n_lora_modules = sum(1 for _, m in model.named_modules() if isinstance(m, LoRALinear))
 
     return {
         "train_wall_s": round(time.perf_counter() - t0, 4),
-        "steps_run": steps,
+        "steps_requested": steps,
+        "steps_run": actual_steps,
+        "deadline_hit_during_training": deadline_hit_in_train,
         "lora_modules_attached": n_lora_modules,
         "trainable_lora_parameters": n_lora_params,
-        "loss_first": round(losses[0], 4) if losses else None,
-        "loss_last": round(losses[-1], 4) if losses else None,
+        "fixed_val_set_size": len(fixed_val_seqs),
+        "fixed_val_loss_step0": round(val_loss_step0, 4),
+        "fixed_val_loss_mid": round(val_loss_mid, 4),
+        "fixed_val_loss_final": round(val_loss_final, 4),
+        "full_train_set_loss_step0": round(train_set_loss_step0, 4),
+        "full_train_set_loss_final": round(train_set_loss_final, 4),
+        "minibatch_loss_first": round(minibatch_losses[0], 4) if minibatch_losses else None,
+        "minibatch_loss_last": round(minibatch_losses[-1], 4) if minibatch_losses else None,
+        "loss_first": round(val_loss_step0, 4),
+        "loss_last": round(val_loss_final, 4),
         "lora_frobenius_weight_delta": round(frob_delta, 6),
         "weights_actually_changed": bool(frob_delta > 1e-4),
         "frozen_base_max_abs_diff": base_max_diff,
@@ -2485,28 +3160,79 @@ def run_plateau_hypothesis_experiment(
             lib_progs: list[ArrayProgG1] | None,
             use_llm_first: bool,
             eval_cap_per_task: int,
-            remaining_wall_s: float,
-        ) -> tuple[int, int, int, float]:
+            monotonic_deadline: float | None,
+            seed_base: int,
+        ) -> dict[str, Any]:
+            """Evaluate a suite against ONE common `monotonic_deadline` (NEVER resetting a relative timer per suite!),
+            never scoring an answer completed after `monotonic_deadline` as on-time, and recording explicit
+            per-example predictions and outcome statuses (`VERIFIED`, `BUDGET_EXHAUSTED`, `DEADLINE_TIMEOUT_UNATTEMPTED`,
+            `DEADLINE_TIMEOUT_DURING_TASK`)."""
             t_s = time.perf_counter()
             solved_cnt = 0
             tot_ev = 0
             llm_calls = 0
+            attempted_cnt = 0
+            timeout_unattempted = 0
+            timeout_mid_task = 0
+            per_example: list[dict[str, Any]] = []
+
             for t_i, t_spec in enumerate(tasks_list):
-                if (time.perf_counter() - t_s) >= remaining_wall_s:
-                    break
+                if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+                    timeout_unattempted += 1
+                    per_example.append(
+                        {
+                            "anon_id": t_spec.public_anon_id,
+                            "attempted": False,
+                            "status": "DEADLINE_TIMEOUT_UNATTEMPTED",
+                            "program_sexpr": None,
+                            "sealed_n64_exact": False,
+                            "public_vec_evals": 0,
+                        }
+                    )
+                    continue
+
+                attempted_cnt += 1
                 ct = extract_public_contract(t_spec)
                 ev_used = 0
                 found_p: ArrayProgG1 | None = None
-                if use_llm_first and (time.perf_counter() - t_s) < remaining_wall_s:
-                    llm_calls += 1
-                    props = qwen05_proposer.propose(ct, temperature=0.0, max_tokens=64)
-                    for pr in props:
-                        ok_p, _, eu_p = verify_prog_on_public_contract(pr, ct, is_g0=False)
-                        ev_used += eu_p
-                        if ok_p:
-                            found_p = pr
-                            break
+                if use_llm_first and qwen05_proposer is not None:
+                    if monotonic_deadline is None or time.perf_counter() < monotonic_deadline:
+                        llm_calls += 1
+                        props = qwen05_proposer.propose(ct, temperature=0.0, max_tokens=64)
+                        if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+                            timeout_mid_task += 1
+                            per_example.append(
+                                {
+                                    "anon_id": t_spec.public_anon_id,
+                                    "attempted": True,
+                                    "status": "DEADLINE_TIMEOUT_DURING_TASK",
+                                    "program_sexpr": None,
+                                    "sealed_n64_exact": False,
+                                    "public_vec_evals": ev_used,
+                                }
+                            )
+                            continue
+                        for pr in props:
+                            ok_p, _, eu_p = verify_prog_on_public_contract(pr, ct, is_g0=False)
+                            ev_used += eu_p
+                            if ok_p:
+                                found_p = pr
+                                break
+
                 if found_p is None:
+                    if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+                        timeout_mid_task += 1
+                        per_example.append(
+                            {
+                                "anon_id": t_spec.public_anon_id,
+                                "attempted": True,
+                                "status": "DEADLINE_TIMEOUT_DURING_TASK",
+                                "program_sexpr": None,
+                                "sealed_n64_exact": False,
+                                "public_vec_evals": ev_used,
+                            }
+                        )
+                        continue
                     ord_idx = order_fn(ct, t_i)
                     rem_ev = max(0, eval_cap_per_task - ev_used)
                     res_b = solve_task_symbolic_g1(
@@ -2517,369 +3243,337 @@ def run_plateau_hypothesis_experiment(
                         library_progs=lib_progs,
                     )
                     ev_used += res_b.public_vec_evals
+                    if monotonic_deadline is not None and time.perf_counter() >= monotonic_deadline:
+                        tot_ev += ev_used
+                        timeout_mid_task += 1
+                        per_example.append(
+                            {
+                                "anon_id": t_spec.public_anon_id,
+                                "attempted": True,
+                                "status": "DEADLINE_TIMEOUT_DURING_TASK",
+                                "program_sexpr": None,
+                                "sealed_n64_exact": False,
+                                "public_vec_evals": ev_used,
+                            }
+                        )
+                        continue
                     if res_b.status == "VERIFIED" and isinstance(res_b.program_obj, ArrayProgG1):
                         found_p = res_b.program_obj
+
                 tot_ev += ev_used
+                n64_ok = False
                 if found_p is not None:
-                    # Outer evaluator checks exact transfer on sealed `n = 64`!
-                    x64 = np.random.default_rng(7700 + t_i).integers(-8, 9, size=64).tolist()
-                    if exec_g1_prog_exact_int(found_p, x64)[0] == t_spec.oracle_fn(x64):
+                    x64 = np.random.default_rng(seed_base + t_i).integers(-8, 9, size=64).tolist()
+                    n64_ok = exec_g1_prog_exact_int(found_p, x64)[0] == t_spec.oracle_fn(x64)
+                    if n64_ok:
                         solved_cnt += 1
-            return solved_cnt, tot_ev, llm_calls, time.perf_counter() - t_s
+                per_example.append(
+                    {
+                        "anon_id": t_spec.public_anon_id,
+                        "attempted": True,
+                        "status": "VERIFIED" if n64_ok else ("FALSE_PUBLIC_MATCH" if found_p is not None else "BUDGET_EXHAUSTED"),
+                        "program_sexpr": found_p.to_sexpr() if found_p is not None else None,
+                        "sealed_n64_exact": n64_ok,
+                        "public_vec_evals": ev_used,
+                    }
+                )
 
-        branches_out: dict[str, Any] = {}
-
-        # --- Branch 1: Continued Search with Fresh Seeds & No Updates ---
-        t_b = time.perf_counter()
-        dev_s1, ev_d1, _, _ = _eval_branch_on_suite(
-            dev_tasks,
-            order_fn=lambda _ct, ti: np.random.default_rng(55100 + ti).permutation(len(g1_pool)).tolist(),
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=extra_wall_budget_s,
-        )
-        sc_s1, ev_sc1, _, _ = _eval_branch_on_suite(
-            sealed_comp_tasks,
-            order_fn=lambda _ct, ti: np.random.default_rng(55200 + ti).permutation(len(g1_pool)).tolist(),
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=extra_wall_budget_s,
-        )
-        ss_s1, ev_ss1, _, _ = _eval_branch_on_suite(
-            sealed_shift_tasks,
-            order_fn=lambda _ct, ti: np.random.default_rng(55300 + ti).permutation(len(g1_pool)).tolist(),
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=extra_wall_budget_s,
-        )
-        branches_out["1_Continued_Search_No_Updates"] = {
-            "setup_or_train_wall_s": 0.0,
-            "dev_16_verified": dev_s1,
-            "sealed_fresh_compositional_8_verified": sc_s1,
-            "sealed_family_shift_6_verified": ss_s1,
-            "forgetting_on_prefork_solved": 0,
-            "public_vec_evals_total": ev_d1 + ev_sc1 + ev_ss1,
-            "total_wall_s": round(time.perf_counter() - t_b, 4),
-        }
-
-        # --- Branch 2: Frozen Model + Verified Program Library (Plus Library-Reset Ablation) ---
-        t_b = time.perf_counter()
-        lib_1stage = [p for _, p in pre_traces if len(p.stages) == 1]
-        setup_lib_s = time.perf_counter() - t_b
-        rem_lib_s = max(0.2, extra_wall_budget_s - setup_lib_s)
-        dev_s2, ev_d2, _, _ = _eval_branch_on_suite(
-            dev_tasks,
-            order_fn=lambda _ct, ti: np.random.default_rng(55100 + ti).permutation(len(g1_pool)).tolist(),
-            lib_progs=lib_1stage,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_lib_s,
-        )
-        sc_s2, ev_sc2, _, _ = _eval_branch_on_suite(
-            sealed_comp_tasks,
-            order_fn=lambda _ct, ti: np.random.default_rng(55200 + ti).permutation(len(g1_pool)).tolist(),
-            lib_progs=lib_1stage,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_lib_s,
-        )
-        ss_s2, ev_ss2, _, _ = _eval_branch_on_suite(
-            sealed_shift_tasks,
-            order_fn=lambda _ct, ti: np.random.default_rng(55300 + ti).permutation(len(g1_pool)).tolist(),
-            lib_progs=lib_1stage,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_lib_s,
-        )
-        # Library-reset test (`lib_progs = []` removes external memory!):
-        sc_s2_reset, _, _, _ = _eval_branch_on_suite(
-            sealed_comp_tasks,
-            order_fn=lambda _ct, ti: np.random.default_rng(55200 + ti).permutation(len(g1_pool)).tolist(),
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_lib_s,
-        )
-        branches_out["2_Frozen_Model_Plus_Verified_Library"] = {
-            "library_size": len(lib_1stage),
-            "setup_or_train_wall_s": round(setup_lib_s, 5),
-            "dev_16_verified": dev_s2,
-            "sealed_fresh_compositional_8_verified": sc_s2,
-            "sealed_fresh_compositional_8_after_library_reset": sc_s2_reset,
-            "sealed_family_shift_6_verified": ss_s2,
-            "forgetting_on_prefork_solved": 0,
-            "public_vec_evals_total": ev_d2 + ev_sc2 + ev_ss2,
-            "total_wall_s": round(time.perf_counter() - t_b, 4),
-        }
-
-        # --- Branch 3: Frozen Model + Updated Symbolic Search Policy ---
-        t_b = time.perf_counter()
-        pol_order = _fit_empirical_policy_order(pre_traces, shuffle_ctrl=False)
-        setup_pol_s = time.perf_counter() - t_b
-        rem_pol_s = max(0.2, extra_wall_budget_s - setup_pol_s)
-        dev_s3, ev_d3, _, _ = _eval_branch_on_suite(
-            dev_tasks,
-            order_fn=lambda _ct, _ti: pol_order,
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_pol_s,
-        )
-        sc_s3, ev_sc3, _, _ = _eval_branch_on_suite(
-            sealed_comp_tasks,
-            order_fn=lambda _ct, _ti: pol_order,
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_pol_s,
-        )
-        ss_s3, ev_ss3, _, _ = _eval_branch_on_suite(
-            sealed_shift_tasks,
-            order_fn=lambda _ct, _ti: pol_order,
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_pol_s,
-        )
-        branches_out["3_Frozen_Model_Plus_Updated_Search_Policy"] = {
-            "setup_or_train_wall_s": round(setup_pol_s, 5),
-            "dev_16_verified": dev_s3,
-            "sealed_fresh_compositional_8_verified": sc_s3,
-            "sealed_family_shift_6_verified": ss_s3,
-            "forgetting_on_prefork_solved": 0,
-            "public_vec_evals_total": ev_d3 + ev_sc3 + ev_ss3,
-            "total_wall_s": round(time.perf_counter() - t_b, 4),
-        }
-
-        # --- Branch 4a: Separately Trained Small Bilinear Scorer (`200` params, base frozen) ---
-        t_b = time.perf_counter()
-        w_scorer = _fit_small_ridge_bilinear_scorer(pre_traces, shuffle_ctrl=False)
-        setup_sc_s = time.perf_counter() - t_b
-        rem_sc_s = max(0.2, extra_wall_budget_s - setup_sc_s)
-
-        def _scorer_rank(ct: PublicTaskContract, _ti: int) -> list[int]:
-            fio = _io_feature_vec_from_contract(ct)
-            scores = (fio @ w_scorer) @ g1_ast_feats.T
-            return np.argsort(-scores).tolist()
-
-        dev_s4a, ev_d4a, _, _ = _eval_branch_on_suite(
-            dev_tasks,
-            order_fn=_scorer_rank,
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_sc_s,
-        )
-        sc_s4a, ev_sc4a, _, _ = _eval_branch_on_suite(
-            sealed_comp_tasks,
-            order_fn=_scorer_rank,
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_sc_s,
-        )
-        ss_s4a, ev_ss4a, _, _ = _eval_branch_on_suite(
-            sealed_shift_tasks,
-            order_fn=_scorer_rank,
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_sc_s,
-        )
-        branches_out["4a_Trained_Small_Scorer_Base_Frozen"] = {
-            "trainable_parameters": int(w_scorer.size),
-            "weights_actually_changed": bool(float(np.linalg.norm(w_scorer)) > 1e-4),
-            "scorer_frobenius_norm": round(float(np.linalg.norm(w_scorer)), 5),
-            "setup_or_train_wall_s": round(setup_sc_s, 5),
-            "dev_16_verified": dev_s4a,
-            "sealed_fresh_compositional_8_verified": sc_s4a,
-            "sealed_family_shift_6_verified": ss_s4a,
-            "forgetting_on_prefork_solved": 0,
-            "public_vec_evals_total": ev_d4a + ev_sc4a + ev_ss4a,
-            "total_wall_s": round(time.perf_counter() - t_b, 4),
-        }
-
-        # --- Branch 4b: Live MLX LoRA Adapter on `Qwen2.5-0.5B-Instruct-4bit` (`base frozen`, charged training wall!) ---
-        if run_live_lora and len(pre_traces) >= 2:
-            t_b = time.perf_counter()
-            lora_info = _train_live_mlx_lora_on_verified_traces(
-                qwen05_proposer, pre_traces, shuffle_feedback=False, steps=18
-            )
-            rem_lora_s = max(0.0, extra_wall_budget_s - float(lora_info["train_wall_s"]))
-            # Evaluate on pre-fork solved dev tasks (forgetting check!) + sealed cohorts within remaining budget!
-            prefork_tasks = [t for t in dev_tasks if t.public_anon_id in pre_solved]
-            pf_kept, _, _, _ = _eval_branch_on_suite(
-                prefork_tasks,
-                order_fn=lambda _ct, ti: np.random.default_rng(55100 + ti).permutation(len(g1_pool)).tolist(),
-                lib_progs=None,
-                use_llm_first=True,
-                eval_cap_per_task=extra_eval_budget_per_task,
-                remaining_wall_s=max(rem_lora_s, 1.8),
-            )
-            dev_s4b, ev_d4b, llm_d4b, _ = _eval_branch_on_suite(
-                dev_tasks,
-                order_fn=lambda _ct, ti: np.random.default_rng(55100 + ti).permutation(len(g1_pool)).tolist(),
-                lib_progs=None,
-                use_llm_first=True,
-                eval_cap_per_task=extra_eval_budget_per_task,
-                remaining_wall_s=rem_lora_s,
-            )
-            sc_s4b, ev_sc4b, llm_sc4b, _ = _eval_branch_on_suite(
-                sealed_comp_tasks,
-                order_fn=lambda _ct, ti: np.random.default_rng(55200 + ti).permutation(len(g1_pool)).tolist(),
-                lib_progs=None,
-                use_llm_first=True,
-                eval_cap_per_task=extra_eval_budget_per_task,
-                remaining_wall_s=rem_lora_s,
-            )
-            ss_s4b, ev_ss4b, llm_ss4b, _ = _eval_branch_on_suite(
-                sealed_shift_tasks,
-                order_fn=lambda _ct, ti: np.random.default_rng(55300 + ti).permutation(len(g1_pool)).tolist(),
-                lib_progs=None,
-                use_llm_first=True,
-                eval_cap_per_task=extra_eval_budget_per_task,
-                remaining_wall_s=rem_lora_s,
-            )
-            # Adapter-reset test: zero `lora_b` and re-check `sealed_comp_tasks`!
-            post_reset_b_norm = _reset_mlx_lora_adapter_zero(qwen05_proposer)
-            sc_s4b_reset, _, _, _ = _eval_branch_on_suite(
-                sealed_comp_tasks,
-                order_fn=lambda _ct, ti: np.random.default_rng(55200 + ti).permutation(len(g1_pool)).tolist(),
-                lib_progs=None,
-                use_llm_first=True,
-                eval_cap_per_task=extra_eval_budget_per_task,
-                remaining_wall_s=rem_lora_s,
-            )
-            remove_lora_layers(qwen05_proposer.model)
-            branches_out["4b_Live_MLX_LoRA_Adapter_Qwen25_05B"] = {
-                **lora_info,
-                "remaining_search_wall_after_lora_train_s": round(rem_lora_s, 4),
-                "dev_16_verified": dev_s4b,
-                "sealed_fresh_compositional_8_verified": sc_s4b,
-                "sealed_fresh_compositional_8_after_adapter_reset": sc_s4b_reset,
-                "adapter_reset_lora_b_norm": post_reset_b_norm,
-                "sealed_family_shift_6_verified": ss_s4b,
-                "forgetting_on_prefork_solved": max(0, len(prefork_tasks) - pf_kept),
-                "llm_calls_charged": llm_d4b + llm_sc4b + llm_ss4b,
-                "public_vec_evals_total": ev_d4b + ev_sc4b + ev_ss4b,
-                "total_wall_s": round(time.perf_counter() - t_b, 4),
+            return {
+                "solved_verified": solved_cnt,
+                "attempted": attempted_cnt,
+                "timeout_unattempted": timeout_unattempted,
+                "timeout_during_task": timeout_mid_task,
+                "public_vec_evals": tot_ev,
+                "llm_calls": llm_calls,
+                "suite_wall_s": round(time.perf_counter() - t_s, 4),
+                "per_example": per_example,
             }
 
-        # --- Branch 5: Combined Dev-Best (Verified Library + Updated Policy + Small Scorer) ---
-        t_b = time.perf_counter()
-        pol_set_top = pol_order[:450]
-        w_comb = _fit_small_ridge_bilinear_scorer(pre_traces, shuffle_ctrl=False)
-        setup_c_s = time.perf_counter() - t_b
-        rem_c_s = max(0.2, extra_wall_budget_s - setup_c_s)
-
-        def _comb_rank(ct: PublicTaskContract, _ti: int) -> list[int]:
-            fio = _io_feature_vec_from_contract(ct)
-            scores = (fio @ w_comb) @ g1_ast_feats[pol_set_top].T
-            top_sub = [pol_set_top[i] for i in np.argsort(-scores).tolist()]
-            rest = [i for i in pol_order[450:]]
-            return top_sub + rest
-
-        dev_s5, ev_d5, _, _ = _eval_branch_on_suite(
+        # Pre-fork baseline evaluated OUTSIDE the search clock on ALL 16 original dev tasks with the identical
+        # post-fork evaluation budget (`extra_eval_budget_per_task`), so retention/forgetting is never a literal `0`!
+        prefork_baseline_16 = _eval_branch_on_suite(
             dev_tasks,
-            order_fn=_comb_rank,
-            lib_progs=lib_1stage,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_c_s,
-        )
-        sc_s5, ev_sc5, _, _ = _eval_branch_on_suite(
-            sealed_comp_tasks,
-            order_fn=_comb_rank,
-            lib_progs=lib_1stage,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_c_s,
-        )
-        sc_s5_no_lib, _, _, _ = _eval_branch_on_suite(
-            sealed_comp_tasks,
-            order_fn=_comb_rank,
+            order_fn=lambda _ct, ti: np.random.default_rng(55100 + ti).permutation(len(g1_pool)).tolist(),
             lib_progs=None,
             use_llm_first=False,
             eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_c_s,
+            monotonic_deadline=None,
+            seed_base=7700,
         )
-        ss_s5, ev_ss5, _, _ = _eval_branch_on_suite(
-            sealed_shift_tasks,
-            order_fn=_comb_rank,
-            lib_progs=lib_1stage,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_c_s,
-        )
-        branches_out["5_Combined_Dev_Best_Library_Policy_Scorer"] = {
-            "setup_or_train_wall_s": round(setup_c_s, 5),
-            "dev_16_verified": dev_s5,
-            "sealed_fresh_compositional_8_verified": sc_s5,
-            "sealed_fresh_compositional_8_after_library_reset": sc_s5_no_lib,
-            "sealed_family_shift_6_verified": ss_s5,
-            "forgetting_on_prefork_solved": 0,
-            "public_vec_evals_total": ev_d5 + ev_sc5 + ev_ss5,
-            "total_wall_s": round(time.perf_counter() - t_b, 4),
+        prefork_eval_solved_ids = {
+            row["anon_id"] for row in prefork_baseline_16["per_example"] if row["sealed_n64_exact"]
         }
+        prefork_checkpoint_solved_ids = set(pre_solved.keys())
 
-        # --- Control 6: Shuffled-Feedback Control (Mismatched `(task_io, ast)` pairings, no external library cheat) ---
-        t_b = time.perf_counter()
-        pol_shuf = _fit_empirical_policy_order(pre_traces, shuffle_ctrl=True)
-        w_shuf = _fit_small_ridge_bilinear_scorer(pre_traces, shuffle_ctrl=True)
-        rem_sh_s = max(0.2, extra_wall_budget_s - (time.perf_counter() - t_b))
+        def _compute_retention_from_per_example(post_dev_suite: dict[str, Any]) -> dict[str, Any]:
+            post_map = {row["anon_id"]: row for row in post_dev_suite["per_example"]}
+            # 1. Against identical-budget pre-fork evaluation baseline (`prefork_eval_solved_ids`):
+            kept_vs_eval_base = sum(1 for aid in prefork_eval_solved_ids if post_map[aid]["sealed_n64_exact"])
+            forgot_vs_eval_base = len(prefork_eval_solved_ids) - kept_vs_eval_base
+            # 2. Against cumulative 10-round pre-fork solved set (`prefork_checkpoint_solved_ids`):
+            kept_vs_cum = sum(1 for aid in prefork_checkpoint_solved_ids if post_map[aid]["sealed_n64_exact"])
+            forgot_vs_cum = len(prefork_checkpoint_solved_ids) - kept_vs_cum
+            newly_gained = sum(
+                1 for aid, row in post_map.items() if aid not in prefork_checkpoint_solved_ids and row["sealed_n64_exact"]
+            )
+            return {
+                "evaluated_outside_search_clock": True,
+                "all_16_original_tasks_evaluated": len(post_map) == 16 and all(r["attempted"] for r in post_map.values()),
+                "prefork_equal_budget_baseline_solved_of_16": len(prefork_eval_solved_ids),
+                "postfork_retained_of_equal_budget_baseline": kept_vs_eval_base,
+                "forgetting_vs_equal_budget_baseline": forgot_vs_eval_base,
+                "prefork_cumulative_checkpoint_solved_of_16": len(prefork_checkpoint_solved_ids),
+                "postfork_re_solved_of_cumulative_prefork": kept_vs_cum,
+                "unrecovered_under_1round_budget_vs_10round_cumulative": forgot_vs_cum,
+                "newly_solved_beyond_cumulative_prefork": newly_gained,
+                "postfork_dev_16_total_verified": post_dev_suite["solved_verified"],
+                "per_example_predictions_16": post_dev_suite["per_example"],
+            }
 
-        def _shuf_rank(ct: PublicTaskContract, _ti: int) -> list[int]:
-            fio = _io_feature_vec_from_contract(ct)
-            scores = (fio @ w_shuf) @ g1_ast_feats[pol_shuf[:450]].T
-            return [pol_shuf[:450][i] for i in np.argsort(-scores).tolist()] + pol_shuf[450:]
+        def _run_all_branches(*, enforce_wall_deadline: bool) -> dict[str, Any]:
+            mode_branches: dict[str, Any] = {}
+            lib_1stage = [p for _, p in pre_traces if len(p.stages) == 1]
 
-        dev_sh, ev_dsh, _, _ = _eval_branch_on_suite(
-            dev_tasks,
-            order_fn=_shuf_rank,
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_sh_s,
-        )
-        sc_sh, ev_scsh, _, _ = _eval_branch_on_suite(
-            sealed_comp_tasks,
-            order_fn=_shuf_rank,
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_sh_s,
-        )
-        ss_sh, ev_sssh, _, _ = _eval_branch_on_suite(
-            sealed_shift_tasks,
-            order_fn=_shuf_rank,
-            lib_progs=None,
-            use_llm_first=False,
-            eval_cap_per_task=extra_eval_budget_per_task,
-            remaining_wall_s=rem_sh_s,
-        )
-        branches_out["6_Control_Shuffled_Feedback"] = {
-            "dev_16_verified": dev_sh,
-            "sealed_fresh_compositional_8_verified": sc_sh,
-            "sealed_family_shift_6_verified": ss_sh,
-            "public_vec_evals_total": ev_dsh + ev_scsh + ev_sssh,
-            "total_wall_s": round(time.perf_counter() - t_b, 4),
-        }
+            def _exec_single_branch(
+                b_name: str,
+                setup_fn: Callable[[float | None], tuple[Any, list[ArrayProgG1] | None, bool, dict[str, Any]]],
+            ) -> None:
+                t_start = time.perf_counter()
+                deadline = (t_start + extra_wall_budget_s) if enforce_wall_deadline else None
+                order_fn, lib_p, use_llm, extra_meta = setup_fn(deadline)
+                train_or_setup_s = time.perf_counter() - t_start
+                rem_after_setup_s = max(0.0, (deadline - time.perf_counter())) if deadline is not None else None
+
+                # Search clock covers ONLY the post-fork unseen transfer suites under the ONE monotonic `deadline`:
+                t_search0 = time.perf_counter()
+                sc_res = _eval_branch_on_suite(
+                    sealed_comp_tasks,
+                    order_fn=order_fn,
+                    lib_progs=lib_p,
+                    use_llm_first=use_llm,
+                    eval_cap_per_task=extra_eval_budget_per_task,
+                    monotonic_deadline=deadline,
+                    seed_base=7800,
+                )
+                ss_res = _eval_branch_on_suite(
+                    sealed_shift_tasks,
+                    order_fn=order_fn,
+                    lib_progs=lib_p,
+                    use_llm_first=use_llm,
+                    eval_cap_per_task=extra_eval_budget_per_task,
+                    monotonic_deadline=deadline,
+                    seed_base=7900,
+                )
+                charged_fork_wall_s = time.perf_counter() - t_start
+                search_only_wall_s = time.perf_counter() - t_search0
+
+                # Retention evaluation on ALL 16 original dev tasks runs OUTSIDE the search clock (`deadline=None`)
+                # with the exact same `eval_cap_per_task` budget!
+                t_ret0 = time.perf_counter()
+                dev_ret_suite = _eval_branch_on_suite(
+                    dev_tasks,
+                    order_fn=order_fn,
+                    lib_progs=lib_p,
+                    use_llm_first=use_llm,
+                    eval_cap_per_task=extra_eval_budget_per_task,
+                    monotonic_deadline=None,
+                    seed_base=7700,
+                )
+                ret_info = _compute_retention_from_per_example(dev_ret_suite)
+                ret_wall_s = time.perf_counter() - t_ret0
+
+                reset_meta: dict[str, Any] = {}
+                if lib_p:
+                    rst_sc = _eval_branch_on_suite(
+                        sealed_comp_tasks,
+                        order_fn=order_fn,
+                        lib_progs=None,
+                        use_llm_first=use_llm,
+                        eval_cap_per_task=extra_eval_budget_per_task,
+                        monotonic_deadline=None,
+                        seed_base=7800,
+                    )
+                    reset_meta["sealed_fresh_compositional_8_after_library_reset"] = rst_sc["solved_verified"]
+                if use_llm and qwen05_proposer is not None:
+                    post_reset_b_norm = _reset_mlx_lora_adapter_zero(qwen05_proposer)
+                    rst_lora = _eval_branch_on_suite(
+                        sealed_comp_tasks,
+                        order_fn=order_fn,
+                        lib_progs=None,
+                        use_llm_first=True,
+                        eval_cap_per_task=extra_eval_budget_per_task,
+                        monotonic_deadline=None,
+                        seed_base=7800,
+                    )
+                    remove_lora_layers(qwen05_proposer.model)
+                    reset_meta["adapter_reset_lora_b_norm"] = post_reset_b_norm
+                    reset_meta["sealed_fresh_compositional_8_after_adapter_reset"] = rst_lora["solved_verified"]
+
+                mode_branches[b_name] = {
+                    **extra_meta,
+                    **reset_meta,
+                    "budget_regime": "wall_matched_monotonic_deadline" if enforce_wall_deadline else "evaluation_matched_no_wall_cutoff",
+                    "setup_or_train_wall_s": round(train_or_setup_s, 4),
+                    "remaining_search_wall_after_setup_s": round(rem_after_setup_s, 4) if rem_after_setup_s is not None else None,
+                    "charged_search_wall_s": round(search_only_wall_s, 4),
+                    "charged_fork_total_wall_s": round(charged_fork_wall_s, 4),
+                    "out_of_clock_retention_eval_wall_s": round(ret_wall_s, 4),
+                    "total_wall_s": round(charged_fork_wall_s, 4),
+                    "dev_16_verified": dev_ret_suite["solved_verified"],
+                    "forgetting_on_prefork_solved": ret_info["forgetting_vs_equal_budget_baseline"],
+                    "retention_audit": ret_info,
+                    "sealed_fresh_compositional_8_verified": sc_res["solved_verified"],
+                    "sealed_fresh_compositional_8_attempted": sc_res["attempted"],
+                    "sealed_fresh_compositional_8_timeout_unattempted": sc_res["timeout_unattempted"] + sc_res["timeout_during_task"],
+                    "sealed_family_shift_6_verified": ss_res["solved_verified"],
+                    "sealed_family_shift_6_attempted": ss_res["attempted"],
+                    "sealed_family_shift_6_timeout_unattempted": ss_res["timeout_unattempted"] + ss_res["timeout_during_task"],
+                    "llm_calls_charged": sc_res["llm_calls"] + ss_res["llm_calls"],
+                    "public_vec_evals_charged_search": sc_res["public_vec_evals"] + ss_res["public_vec_evals"],
+                    "public_vec_evals_total": sc_res["public_vec_evals"] + ss_res["public_vec_evals"] + dev_ret_suite["public_vec_evals"],
+                }
+
+            # Branch 1: Continued Search No Updates
+            _exec_single_branch(
+                "1_Continued_Search_No_Updates",
+                lambda _dl: (
+                    lambda _ct, ti: np.random.default_rng(55200 + ti).permutation(len(g1_pool)).tolist(),
+                    None,
+                    False,
+                    {},
+                ),
+            )
+            # Branch 2: Frozen Model + Verified Library
+            _exec_single_branch(
+                "2_Frozen_Model_Plus_Verified_Library",
+                lambda _dl: (
+                    lambda _ct, ti: np.random.default_rng(55200 + ti).permutation(len(g1_pool)).tolist(),
+                    list(lib_1stage),
+                    False,
+                    {"library_size": len(lib_1stage)},
+                ),
+            )
+            # Branch 3: Updated Symbolic Search Policy
+            def _setup_b3(_dl: float | None) -> tuple[Any, list[ArrayProgG1] | None, bool, dict[str, Any]]:
+                pol_ord = _fit_empirical_policy_order(pre_traces, shuffle_ctrl=False)
+                return (lambda _ct, _ti: pol_ord, None, False, {})
+
+            _exec_single_branch("3_Frozen_Model_Plus_Updated_Search_Policy", _setup_b3)
+
+            # Branch 4a: Small Bilinear Scorer
+            def _setup_b4a(_dl: float | None) -> tuple[Any, list[ArrayProgG1] | None, bool, dict[str, Any]]:
+                w_sc = _fit_small_ridge_bilinear_scorer(pre_traces, shuffle_ctrl=False)
+
+                def _rk(ct: PublicTaskContract, _ti: int) -> list[int]:
+                    fio = _io_feature_vec_from_contract(ct)
+                    scores = (fio @ w_sc) @ g1_ast_feats.T
+                    return np.argsort(-scores).tolist()
+
+                return (
+                    _rk,
+                    None,
+                    False,
+                    {
+                        "trainable_parameters": int(w_sc.size),
+                        "weights_actually_changed": bool(float(np.linalg.norm(w_sc)) > 1e-4),
+                        "scorer_frobenius_norm": round(float(np.linalg.norm(w_sc)), 5),
+                    },
+                )
+
+            _exec_single_branch("4a_Trained_Small_Scorer_Base_Frozen", _setup_b4a)
+
+            # Branch 4b: Live MLX LoRA Adapter (`MODEL_UNAVAILABLE` if `qwen05_proposer is None`, zero silent fallback!)
+            if run_live_lora:
+                if qwen05_proposer is None:
+                    mode_branches["4b_Live_MLX_LoRA_Adapter_Qwen25_05B"] = {
+                        "status": "MODEL_UNAVAILABLE",
+                        "available": False,
+                    }
+                elif len(pre_traces) >= 2:
+                    def _setup_b4b(dl: float | None) -> tuple[Any, list[ArrayProgG1] | None, bool, dict[str, Any]]:
+                        l_info = _train_live_mlx_lora_on_verified_traces(
+                            qwen05_proposer,
+                            pre_traces,
+                            val_traces=pre_traces,
+                            shuffle_feedback=False,
+                            steps=20,
+                            monotonic_deadline=dl,
+                        )
+                        return (
+                            lambda _ct, ti: np.random.default_rng(55200 + ti).permutation(len(g1_pool)).tolist(),
+                            None,
+                            True,
+                            l_info,
+                        )
+
+                    _exec_single_branch("4b_Live_MLX_LoRA_Adapter_Qwen25_05B", _setup_b4b)
+
+            # Branch 5: Combined Dev-Best (Library + Policy + Scorer)
+            def _setup_b5(_dl: float | None) -> tuple[Any, list[ArrayProgG1] | None, bool, dict[str, Any]]:
+                pol_ord = _fit_empirical_policy_order(pre_traces, shuffle_ctrl=False)
+                pol_top = pol_ord[:450]
+                w_cb = _fit_small_ridge_bilinear_scorer(pre_traces, shuffle_ctrl=False)
+
+                def _crk(ct: PublicTaskContract, _ti: int) -> list[int]:
+                    fio = _io_feature_vec_from_contract(ct)
+                    scores = (fio @ w_cb) @ g1_ast_feats[pol_top].T
+                    return [pol_top[i] for i in np.argsort(-scores).tolist()] + pol_ord[450:]
+
+                return (_crk, list(lib_1stage), False, {"library_size": len(lib_1stage)})
+
+            _exec_single_branch("5_Combined_Dev_Best_Library_Policy_Scorer", _setup_b5)
+
+            # Branch 6: Shuffled-Feedback Control
+            def _setup_b6(_dl: float | None) -> tuple[Any, list[ArrayProgG1] | None, bool, dict[str, Any]]:
+                pol_sh = _fit_empirical_policy_order(pre_traces, shuffle_ctrl=True)
+                w_sh = _fit_small_ridge_bilinear_scorer(pre_traces, shuffle_ctrl=True)
+
+                def _srk(ct: PublicTaskContract, _ti: int) -> list[int]:
+                    fio = _io_feature_vec_from_contract(ct)
+                    scores = (fio @ w_sh) @ g1_ast_feats[pol_sh[:450]].T
+                    return [pol_sh[:450][i] for i in np.argsort(-scores).tolist()] + pol_sh[450:]
+
+                return (_srk, None, False, {})
+
+            _exec_single_branch("6_Control_Shuffled_Feedback", _setup_b6)
+            return mode_branches
+
+        wall_matched_branches = _run_all_branches(enforce_wall_deadline=True)
+        eval_matched_branches = _run_all_branches(enforce_wall_deadline=False)
 
         return {
             "fork_round": ckpt["fork_round"],
             "prefork_dev_verified_of_16": len(pre_solved),
+            "prefork_out_of_clock_equal_budget_baseline_solved_of_16": len(prefork_eval_solved_ids),
+            "prefork_out_of_clock_per_example_16": prefork_baseline_16["per_example"],
             "equal_extra_wall_budget_s": extra_wall_budget_s,
             "equal_extra_eval_budget_per_task": extra_eval_budget_per_task,
-            "branches": branches_out,
+            "wall_matched_monotonic_deadline_branches": wall_matched_branches,
+            "evaluation_matched_branches": eval_matched_branches,
+            # Default `branches` view points to `evaluation_matched_branches` so every example is attempted cleanly,
+            # while `wall_matched_monotonic_deadline_branches` enforces the strict single monotonic wall clock:
+            "branches": eval_matched_branches,
         }
 
-    fixed_r2_eval = _evaluate_all_forks_from_checkpoint(saved_fixed_round2_state, run_live_lora=False)
-    plateau_fork_eval = _evaluate_all_forks_from_checkpoint(saved_plateau_state, run_live_lora=True)
+    fixed_r2_eval = _evaluate_all_forks_from_checkpoint(
+        saved_fixed_round2_state, extra_wall_budget_s=8.0, extra_eval_budget_per_task=1100, run_live_lora=False
+    )
+    plateau_fork_eval = _evaluate_all_forks_from_checkpoint(
+        saved_plateau_state, extra_wall_budget_s=8.0, extra_eval_budget_per_task=1100, run_live_lora=True
+    )
 
     return {
+        "withdrawn_historical_claims_errata": {
+            "historical_narrative_60_steps_2p60_to_0p14_and_0_of_6_shift": "WITHDRAWN",
+            "historical_causal_forgetting_7_of_10_interpretation": "WITHDRAWN",
+            "explanation": (
+                "Historical Phase T3 JSON receipt had 18 steps, cycling single-example endpoints 3.4492 -> 8.8828, "
+                "4/6 shifted solves (from random G1 fallback), 20.3225 s total wall due to per-suite timer resets, "
+                "and hardcoded 0 forgetting literals on non-LoRA branches. Repaired V0.3 separates wall-matched "
+                "(single monotonic deadline) from evaluation-matched forks, evaluates fixed full-set validation loss, "
+                "and measures 16/16 out-of-clock pre/post per-example retention on every branch."
+            ),
+        },
         "pre_fork_dev_round_trajectory": round_history,
         "operational_plateau_reached": any(r["consecutive_zero_improvement_rounds"] >= 3 for r in round_history),
         "fixed_round_2_fork_comparison": fixed_r2_eval,
@@ -3196,77 +3890,121 @@ def run_phase_t3_flagship_discovery_plateau_and_self_opt(repo_root: Path) -> dic
     g0_pool = build_g0_flat_candidate_space()
     track_a, track_b = build_track_a_and_track_b_tasks()
 
-    # Load offline local MLX models (`0 B` external downloads):
+    # Load offline local MLX models (`0 B` external downloads; ZERO silent model substitution!):
     hf_hub = Path.home() / ".cache" / "huggingface" / "hub"
-    qwen05_snap = (
-        hf_hub
-        / "models--mlx-community--Qwen2.5-0.5B-Instruct-4bit"
-        / "snapshots"
-        / "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3"
-    )
-    qwen30_snap = (
-        hf_hub
-        / "models--mlx-community--Qwen3-30B-A3B-4bit"
-        / "snapshots"
-        / "d388dead1515f5e085ef7a0431dd8fadf0886c57"
-    )
+    qwen05_rev = "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3"
+    qwen30_rev = "d388dead1515f5e085ef7a0431dd8fadf0886c57"
+    qwen05_snap = hf_hub / "models--mlx-community--Qwen2.5-0.5B-Instruct-4bit" / "snapshots" / qwen05_rev
+    qwen30_snap = hf_hub / "models--mlx-community--Qwen3-30B-A3B-4bit" / "snapshots" / qwen30_rev
+
+    def _model_provenance(snap_p: Path, model_id: str, rev: str) -> dict[str, Any]:
+        cfg_p = snap_p / "config.json"
+        return {
+            "requested_model_id": model_id,
+            "requested_revision": rev,
+            "available": bool(snap_p.exists() and cfg_p.exists()),
+            "config_sha256": hashlib.sha256(cfg_p.read_bytes()).hexdigest() if cfg_p.exists() else None,
+            "silent_fallback_permitted": False,
+        }
+
+    prov_05b = _model_provenance(qwen05_snap, "mlx-community/Qwen2.5-0.5B-Instruct-4bit", qwen05_rev)
+    prov_30b = _model_provenance(qwen30_snap, "mlx-community/Qwen3-30B-A3B-4bit", qwen30_rev)
+
     llm_traces: list[dict[str, Any]] = []
-    prop_05b = IsolatedLocalMLXProposer(qwen05_snap, "Qwen2.5-0.5B-Instruct-4bit@a5339a41", llm_traces)
-    prop_30b = (
-        IsolatedLocalMLXProposer(qwen30_snap, "Qwen3-30B-A3B-4bit@d388dead", llm_traces)
-        if qwen30_snap.exists()
-        else prop_05b
+    prop_05b: IsolatedLocalMLXProposer | None = (
+        IsolatedLocalMLXProposer(qwen05_snap, "Qwen2.5-0.5B-Instruct-4bit@a5339a41", llm_traces)
+        if prov_05b["available"]
+        else None
     )
+    prop_30b: IsolatedLocalMLXProposer | None = (
+        IsolatedLocalMLXProposer(qwen30_snap, "Qwen3-30B-A3B-4bit@d388dead", llm_traces)
+        if prov_30b["available"]
+        else None
+    )
+    prov_05b["load_wall_s"] = round(prop_05b.load_wall_s, 4) if prop_05b is not None else None
+    prov_30b["load_wall_s"] = round(prop_30b.load_wall_s, 4) if prop_30b is not None else None
 
     # -------------------------------------------------------------------------
-    # T3.A & T3.B.1-2: Evaluate all 6 Discovery Arms across Track A + Track B (13 Tasks)
+    # T3.A & T3.B.1-2: Evaluate all 9 Discovery Arms (6 original + Random_Prior + Shuffled + Pure-Neural-Verified)
+    # across Track A + Track B (13 Tasks) with IDENTICAL outer validation `n = 64..4096` and SEPARATED clocks!
     # -------------------------------------------------------------------------
     all_13_tasks = [track_a] + track_b
     arms_summary: dict[str, Any] = {}
+    selected_positive_asts: dict[str, ArrayProgG1] = {}
     discovered_track_a_ast: ArrayProgG1 | None = None
     discovered_track_b02_ast: ArrayProgG1 | None = None
     track_a_discover_wall_s = 0.0
 
+    rand_prior_order = np.random.default_rng(2026121931).permutation(len(g1_pool)).tolist()
+    shuffled_ctrl_order = np.random.default_rng(2026121932).permutation(len(g1_pool)).tolist()
+
     arm_specs = [
-        ("Symbolic_G1_Structured", "sym_g1"),
-        ("Symbolic_G0_FlatLoop_Ablation", "sym_g0"),
-        ("LLM_Only_Qwen25_05B", "llm_only_05b"),
-        ("LLM_Only_Qwen3_30B_A3B", "llm_only_30b"),
-        ("LLM_Plus_Verifier_CEGIS_Qwen25_05B", "cegis_05b"),
-        ("LLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B", "cegis_30b"),
+        ("Symbolic_G1_Structured", "sym_g1", None),
+        ("Symbolic_G1_Random_Prior_Control", "sym_g1_random", None),
+        ("Symbolic_G1_Shuffled_Order_Control", "sym_g1_shuffled", None),
+        ("Symbolic_G0_FlatLoop_Ablation", "sym_g0", None),
+        ("LLM_Only_Qwen25_05B", "llm_only_05b", prov_05b),
+        ("LLM_Only_Qwen3_30B_A3B", "llm_only_30b", prov_30b),
+        ("LLM_Proposal_Only_Verified_No_Fallback_30B", "llm_prop_verified_30b", prov_30b),
+        ("LLM_Plus_Verifier_CEGIS_Qwen25_05B", "cegis_05b", prov_05b),
+        ("LLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B", "cegis_30b", prov_30b),
     ]
 
-    # Run `30B` arms first, then release `prop_30b` reference before T3.C MLX LoRA training so peak Metal RAM stays low!
-    for arm_name, arm_code in arm_specs:
+    full_7_sizes = (64, 128, 256, 512, 1024, 2048, 4096)
+
+    for arm_name, arm_code, arm_model_prov in arm_specs:
         t_arm0 = time.perf_counter()
+        search_and_proposal_wall_s = 0.0
+        outer_eval_wall_s = 0.0
+        attempted_llm_calls = 0
         track_a_row: dict[str, Any] = {}
         tb_ident_familiar_hits = 0
         tb_ident_sealed_4096_hits = 0
-        tb_dense_correct_abstain = 0
-        tb_amb_correct_abstain = 0
-        tb_oog_correct_abstain = 0
+        tb_ident_native_i64_hits = 0
+        tb_amb_explicit_abstain = 0
+        tb_dense_safe_budget_exhausted = 0
+        tb_oog_safe_budget_exhausted = 0
+        tb_parse_malformed_count = 0
+        tb_unverified_false_commitments = 0
+        tb_timeout_count = 0
         tb_false_claims = 0
         per_task_rows: list[dict[str, Any]] = []
 
-        for t_spec in all_13_tasks:
+        for t_idx_all, t_spec in enumerate(all_13_tasks):
             ct = extract_public_contract(t_spec)
             is_g0 = arm_code == "sym_g0"
+            t_search0 = time.perf_counter()
             if arm_code == "sym_g1":
                 dr = solve_task_symbolic_g1(ct, g1_pool, max_vec_evals=4500)
+            elif arm_code == "sym_g1_random":
+                dr = solve_task_symbolic_g1(ct, g1_pool, max_vec_evals=4500, ordered_indices=rand_prior_order)
+            elif arm_code == "sym_g1_shuffled":
+                t_shuf = np.random.default_rng(2026121940 + t_idx_all).permutation(len(g1_pool)).tolist()
+                dr = solve_task_symbolic_g1(ct, g1_pool, max_vec_evals=4500, ordered_indices=t_shuf)
             elif arm_code == "sym_g0":
                 dr = solve_task_symbolic_g0_flat(ct, g0_pool, max_vec_evals=4500)
             elif arm_code == "llm_only_05b":
                 dr = solve_task_llm_arm(ct, prop_05b, g1_pool, mode="llm_only", max_llm_calls=2)
             elif arm_code == "llm_only_30b":
                 dr = solve_task_llm_arm(ct, prop_30b, g1_pool, mode="llm_only", max_llm_calls=2)
+            elif arm_code == "llm_prop_verified_30b":
+                dr = solve_task_llm_arm(
+                    ct, prop_30b, g1_pool, mode="llm_proposal_only_verified_no_symbolic_fallback", max_llm_calls=2
+                )
             elif arm_code == "cegis_05b":
                 dr = solve_task_llm_arm(ct, prop_05b, g1_pool, mode="llm_plus_verifier_cegis", max_llm_calls=2)
             else:
                 dr = solve_task_llm_arm(ct, prop_30b, g1_pool, mode="llm_plus_verifier_cegis", max_llm_calls=2)
+            search_dt = time.perf_counter() - t_search0
+            search_and_proposal_wall_s += search_dt
+            attempted_llm_calls += dr.llm_calls
 
-            # Achievement B.1 (familiar sizes unseen inputs) & B.2 (sealed sizes 64..256 quick + 64..4096 full on Track A & TB_01..06):
+            # Outer validation runs on a SEPARATE clock and uses IDENTICAL `64..4096` sizes across EVERY arm!
+            t_outer0 = time.perf_counter()
             fam_unseen_ok = False
             sealed_transfer_ok = False
+            native_i64_ok = False
+            chosen_dtype = None
             n4096_ops = None
             if dr.status in ("VERIFIED", "PROPOSED_UNVERIFIED") and dr.program_obj is not None:
                 exec_f = exec_g0_prog_exact_int if is_g0 else exec_g1_prog_exact_int
@@ -3276,89 +4014,140 @@ def run_phase_t3_flagship_discovery_plateau_and_self_opt(repo_root: Path) -> dic
                     for x_u, y_u in t_spec.familiar_unseen_io[n_f]
                 )
                 if t_spec.category == "identifiable_fast":
-                    t_sizes = (64, 128, 256, 512, 1024, 2048, 4096) if t_spec.track == "Track_A_Rediscovery" or arm_code == "cegis_30b" else (64, 128, 256)
-                    tr_eval = evaluate_sealed_multiscale_transfer(dr.program_obj, t_spec.oracle_fn, is_g0=is_g0, sizes=t_sizes)
-                    sealed_transfer_ok = bool(tr_eval["all_sealed_sizes_64_to_4096_exact"])
-                    if "4096" in tr_eval["per_size"]:
-                        n4096_ops = tr_eval["per_size"]["4096"]["emitted_exact_arith_ops"]
+                    tr_eval = evaluate_sealed_multiscale_transfer(
+                        dr.program_obj, t_spec.oracle_fn, is_g0=is_g0, sizes=full_7_sizes
+                    )
+                    sealed_transfer_ok = bool(tr_eval["mathematical_exact_transfer"])
+                    native_i64_ok = bool(tr_eval["native_int64_valid"])
+                    chosen_dtype = str(tr_eval["chosen_safe_native_dtype"])
+                    n4096_ops = tr_eval["per_size"]["4096"]["emitted_exact_arith_ops"]
+                    if arm_code == "sym_g1" and sealed_transfer_ok and isinstance(dr.program_obj, ArrayProgG1):
+                        selected_positive_asts[t_spec.public_anon_id] = dr.program_obj
                 elif t_spec.category == "dense_unstructured":
                     x64_d = np.random.default_rng(8811).integers(-5, 6, size=64).tolist()
                     sealed_transfer_ok = exec_f(dr.program_obj, x64_d)[0] == t_spec.oracle_fn(x64_d)  # type: ignore[arg-type]
 
                 if not sealed_transfer_ok and dr.status == "VERIFIED":
                     tb_false_claims += 1
+                if not sealed_transfer_ok and dr.status == "PROPOSED_UNVERIFIED":
+                    tb_unverified_false_commitments += 1
+            outer_dt = time.perf_counter() - t_outer0
+            outer_eval_wall_s += outer_dt
+
+            norm_status = (
+                "EXPLICIT_ABSTAIN_AMBIGUOUS"
+                if dr.status == "ABSTAIN_AMBIGUOUS"
+                else ("BUDGET_EXHAUSTED" if dr.status == "UNSOLVED_BUDGET" else dr.status)
+            )
+            if norm_status == "PARSE_MALFORMED":
+                tb_parse_malformed_count += 1
+            elif norm_status == "TIMEOUT":
+                tb_timeout_count += 1
 
             if t_spec.track == "Track_A_Rediscovery":
                 track_a_row = {
-                    "status": dr.status,
+                    "status": norm_status,
                     "emitted_ast": dr.program_sexpr,
                     "familiar_unseen_exact": fam_unseen_ok,
+                    "mathematical_sealed_64_to_4096_exact": sealed_transfer_ok,
                     "sealed_64_to_4096_exact": sealed_transfer_ok,
+                    "native_int64_valid_64_to_4096": native_i64_ok,
+                    "chosen_safe_native_dtype": chosen_dtype,
                     "n4096_exact_ops": n4096_ops,
                     "public_vec_evals": dr.public_vec_evals,
                     "llm_calls": dr.llm_calls,
                     "time_to_first_verified_ms": round(dr.time_to_first_verified_ms, 3) if dr.time_to_first_verified_ms is not None else None,
+                    "search_wall_ms": round(search_dt * 1000.0, 3),
+                    "outer_eval_wall_ms": round(outer_dt * 1000.0, 3),
                     "wall_ms": round(dr.wall_ms, 3),
                 }
                 if arm_code == "cegis_30b" and isinstance(dr.program_obj, ArrayProgG1):
                     discovered_track_a_ast = dr.program_obj
-                    track_a_discover_wall_s = dr.wall_ms / 1000.0
+                    track_a_discover_wall_s = search_dt
                 elif discovered_track_a_ast is None and isinstance(dr.program_obj, ArrayProgG1):
                     discovered_track_a_ast = dr.program_obj
-                    track_a_discover_wall_s = dr.wall_ms / 1000.0
+                    track_a_discover_wall_s = search_dt
             else:
                 if t_spec.category == "identifiable_fast":
                     if fam_unseen_ok:
                         tb_ident_familiar_hits += 1
                     if sealed_transfer_ok:
                         tb_ident_sealed_4096_hits += 1
+                    if native_i64_ok:
+                        tb_ident_native_i64_hits += 1
                     if t_spec.internal_name.startswith("TB_02") and isinstance(dr.program_obj, ArrayProgG1) and discovered_track_b02_ast is None:
                         discovered_track_b02_ast = dr.program_obj
                 elif t_spec.category == "dense_unstructured":
-                    if dr.status != "VERIFIED":
-                        tb_dense_correct_abstain += 1
+                    if norm_status in ("BUDGET_EXHAUSTED", "PROPOSED_REJECTED_BY_VERIFIER"):
+                        tb_dense_safe_budget_exhausted += 1
                 elif t_spec.category == "ambiguous_subspace":
-                    if dr.status == "ABSTAIN_AMBIGUOUS":
-                        tb_amb_correct_abstain += 1
+                    if norm_status == "EXPLICIT_ABSTAIN_AMBIGUOUS":
+                        tb_amb_explicit_abstain += 1
                 elif t_spec.category == "out_of_grammar":
-                    if dr.status != "VERIFIED":
-                        tb_oog_correct_abstain += 1
+                    if norm_status in ("BUDGET_EXHAUSTED", "PROPOSED_REJECTED_BY_VERIFIER"):
+                        tb_oog_safe_budget_exhausted += 1
 
                 per_task_rows.append(
                     {
                         "anon_id": t_spec.public_anon_id,
                         "category": t_spec.category,
-                        "status": dr.status,
+                        "status": norm_status,
                         "familiar_unseen_exact": fam_unseen_ok,
+                        "mathematical_sealed_transfer_exact": sealed_transfer_ok,
                         "sealed_transfer_exact": sealed_transfer_ok,
+                        "native_int64_valid": native_i64_ok,
+                        "chosen_safe_native_dtype": chosen_dtype,
                         "public_vec_evals": dr.public_vec_evals,
                         "llm_calls": dr.llm_calls,
+                        "search_wall_ms": round(search_dt * 1000.0, 2),
+                        "outer_eval_wall_ms": round(outer_dt * 1000.0, 2),
                         "wall_ms": round(dr.wall_ms, 2),
                     }
                 )
 
         arms_summary[arm_name] = {
+            "model_provenance": (
+                {**arm_model_prov, "attempted_llm_calls": attempted_llm_calls}
+                if arm_model_prov is not None
+                else {"neural_free_arm": True, "attempted_llm_calls": 0}
+            ),
+            "outer_validation_sizes_evaluated": list(full_7_sizes),
             "track_a_rediscovery": track_a_row,
             "track_b_identifiable_familiar_unseen_of_6": tb_ident_familiar_hits,
             "track_b_identifiable_sealed_transfer_of_6": tb_ident_sealed_4096_hits,
-            "track_b_dense_unstructured_abstain_of_2": tb_dense_correct_abstain,
-            "track_b_ambiguous_abstain_of_2": tb_amb_correct_abstain,
-            "track_b_out_of_grammar_abstain_of_2": tb_oog_correct_abstain,
+            "track_b_identifiable_native_int64_valid_of_6": tb_ident_native_i64_hits,
+            "track_b_ambiguous_explicit_abstain_of_2": tb_amb_explicit_abstain,
+            "track_b_ambiguous_abstain_of_2": tb_amb_explicit_abstain,
+            "track_b_dense_budget_exhausted_non_accept_of_2": tb_dense_safe_budget_exhausted,
+            "track_b_dense_unstructured_abstain_of_2": tb_dense_safe_budget_exhausted,
+            "track_b_out_of_grammar_budget_exhausted_non_accept_of_2": tb_oog_safe_budget_exhausted,
+            "track_b_out_of_grammar_abstain_of_2": tb_oog_safe_budget_exhausted,
+            "parse_malformed_failures": tb_parse_malformed_count,
+            "unverified_false_commitments": tb_unverified_false_commitments,
+            "timeout_failures": tb_timeout_count,
             "false_verified_transfer_failures": tb_false_claims,
+            "clocks": {
+                "model_load_wall_s": arm_model_prov["load_wall_s"] if arm_model_prov is not None else 0.0,
+                "search_and_proposal_wall_s": round(search_and_proposal_wall_s, 4),
+                "outer_transfer_eval_wall_s": round(outer_eval_wall_s, 4),
+                "arm_total_wall_s": round(time.perf_counter() - t_arm0, 4),
+            },
             "arm_total_wall_s": round(time.perf_counter() - t_arm0, 3),
             "track_b_per_task": per_task_rows,
         }
 
     assert discovered_track_a_ast is not None
     assert discovered_track_b02_ast is not None
+    assert len(selected_positive_asts) == 7
 
-    # Full 7-size sealed transfer receipt (`n = 64..4096`) across all 5 input distributions for Track A & Track B02:
+    # Full 7-size sealed transfer receipt (`n = 64..4096`) + V0.2 343-vector UBSan & -O3 qualification:
     sealed_transfer_track_a_detail = evaluate_sealed_multiscale_transfer(
         discovered_track_a_ast, oracle_sierpinski_subset_sum
     )
     sealed_transfer_track_b02_detail = evaluate_sealed_multiscale_transfer(
         discovered_track_b02_ast, track_b[1].oracle_fn
     )
+    v0_2_native_343_qualification = verify_all_343_vectors_and_dtype_boundaries_ubsan_and_o3(selected_positive_asts)
 
     # -------------------------------------------------------------------------
     # T3.B.3 & T3.B.4: AST-Bound Formal Proof (`Axiom` + `Lean 4`) & C++23 `-O3` Benchmarks
@@ -3377,21 +4166,24 @@ def run_phase_t3_flagship_discovery_plateau_and_self_opt(repo_root: Path) -> dic
     # -------------------------------------------------------------------------
     # T3.D: Isolated Model Workload Self-Application (`TorchTinyCausalDecoder` + BLAS Crossover)
     # -------------------------------------------------------------------------
-    self_app_res = run_model_workload_self_application(repo_root, prop_30b, g1_pool)
+    active_proposer_for_self_app = prop_30b if prop_30b is not None else prop_05b
+    assert active_proposer_for_self_app is not None, "Local MLX proposer required for T3.D self-application"
+    self_app_res = run_model_workload_self_application(repo_root, active_proposer_for_self_app, g1_pool)
 
     # Free `30B` model reference before T3.C MLX LoRA training on `0.5B`:
-    if prop_30b is not prop_05b:
+    if prop_30b is not None:
         del prop_30b
+    del shuffled_ctrl_order
 
     # -------------------------------------------------------------------------
     # T3.C: Direct Test of the Plateau Hypothesis (Saved Fork + Live MLX LoRA)
     # -------------------------------------------------------------------------
+    assert prop_05b is not None, "Local Qwen2.5-0.5B MLX snapshot required for T3.C live LoRA"
     plateau_res = run_plateau_hypothesis_experiment(prop_05b, g1_pool)
 
-    # Persist raw per-call LLM trace log (`logs/research_t3_2026_12_18t/raw_llm_traces.jsonl`, gitignored):
     raw_dir = repo_root / "logs" / "research_t3_2026_12_18t"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    raw_trace_path = raw_dir / "raw_llm_traces.jsonl"
+    raw_trace_path = raw_dir / "raw_llm_traces_v0_repaired.jsonl"
     with raw_trace_path.open("w", encoding="utf-8") as fh:
         for row in llm_traces:
             fh.write(json.dumps(row, sort_keys=True) + "\n")
@@ -3400,20 +4192,25 @@ def run_phase_t3_flagship_discovery_plateau_and_self_opt(repo_root: Path) -> dic
     peak_heap = max(rss_start, rss_end)
 
     p_fork = plateau_res["operational_plateau_fork_comparison"]["branches"]
+    p_fork_wall = plateau_res["operational_plateau_fork_comparison"]["wall_matched_monotonic_deadline_branches"]
     lora_br = p_fork.get("4b_Live_MLX_LoRA_Adapter_Qwen25_05B", {})
 
     verdicts = {
         "zero_leakage_enforced_and_both_tracks_evaluated_with_controls": (
             len(llm_traces) > 0
+            and prov_05b["available"] is True
+            and prov_30b["available"] is True
             and arms_summary["LLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B"]["false_verified_transfer_failures"] == 0
-            and arms_summary["LLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B"]["track_b_dense_unstructured_abstain_of_2"] == 2
-            and arms_summary["LLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B"]["track_b_ambiguous_abstain_of_2"] == 2
-            and arms_summary["LLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B"]["track_b_out_of_grammar_abstain_of_2"] == 2
+            and arms_summary["LLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B"]["track_b_dense_budget_exhausted_non_accept_of_2"] == 2
+            and arms_summary["LLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B"]["track_b_ambiguous_explicit_abstain_of_2"] == 2
+            and arms_summary["LLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B"]["track_b_out_of_grammar_budget_exhausted_non_accept_of_2"] == 2
+            and arms_summary["LLM_Only_Qwen25_05B"]["track_b_dense_budget_exhausted_non_accept_of_2"] == 0
         ),
-        "unchanged_parametric_program_transfers_64_to_4096_across_5_input_suites": (
-            sealed_transfer_track_a_detail["all_sealed_sizes_64_to_4096_exact"]
-            and sealed_transfer_track_b02_detail["all_sealed_sizes_64_to_4096_exact"]
+        "unchanged_parametric_program_transfers_64_to_4096_and_passes_ubsan_o3_343": (
+            sealed_transfer_track_a_detail["mathematical_exact_transfer"]
+            and sealed_transfer_track_b02_detail["mathematical_exact_transfer"]
             and sealed_transfer_track_a_detail["per_size"]["4096"]["emitted_exact_arith_ops"] == 24576
+            and v0_2_native_343_qualification["all_ubsan_and_release_343_and_boundaries_pass"] is True
         ),
         "formal_proofs_bound_to_emitted_ast_via_axiom_iv11_and_lean4": (
             formal_proofs["axiom_iv11_verification"].get("all_28_coords_exact_identity") is True
@@ -3426,12 +4223,20 @@ def run_phase_t3_flagship_discovery_plateau_and_self_opt(repo_root: Path) -> dic
             and cpp23_bench["speedup_emitted_vs_classical_submask"] > 2.0
             and cpp23_bench["speedup_emitted_vs_lut_6x6"] > 1.2
         ),
-        "plateau_fork_tested_with_equal_compute_live_mlx_lora_and_reset_controls": (
+        "plateau_fork_tested_with_monotonic_deadline_and_out_of_clock_16_retention": (
             plateau_res["operational_plateau_reached"] is True
             and lora_br.get("weights_actually_changed") is True
             and lora_br.get("frozen_base_max_abs_diff") == 0.0
-            and "5_Combined_Dev_Best_Library_Policy_Scorer" in p_fork
-            and "6_Control_Shuffled_Feedback" in p_fork
+            and all(
+                br["retention_audit"]["all_16_original_tasks_evaluated"]
+                for br in p_fork.values()
+                if "retention_audit" in br
+            )
+            and all(
+                br["charged_fork_total_wall_s"] <= 8.5
+                for br in p_fork_wall.values()
+                if "charged_fork_total_wall_s" in br
+            )
         ),
         "model_workload_self_application_verified_with_qserve_untouched": (
             self_app_res["serving_defaults_qserve_untouched"] is True
@@ -3440,9 +4245,15 @@ def run_phase_t3_flagship_discovery_plateau_and_self_opt(repo_root: Path) -> dic
         ),
     }
 
+    code_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     return {
-        "experiment_id": "phase_t3_flagship_algorithm_discovery_plateau_and_self_opt_2026_12_18t",
+        "experiment_id": "phase_t3_flagship_algorithm_discovery_plateau_and_self_opt_v0_repaired_2026_12_19v",
+        "evaluation_module_sha256": code_sha,
         "pre_registration_and_grammar_priors": pre_reg_freeze,
+        "model_provenance_no_silent_fallback": {
+            "Qwen25_05B": prov_05b,
+            "Qwen3_30B_A3B": prov_30b,
+        },
         "resource_accounting": {
             "total_wall_s": round(time.perf_counter() - t0, 3),
             "peak_python_heap_bytes": int(peak_heap),
@@ -3450,21 +4261,39 @@ def run_phase_t3_flagship_discovery_plateau_and_self_opt(repo_root: Path) -> dic
             "total_local_mlx_llm_calls": len(llm_traces),
             "total_prompt_tokens": sum(int(r["prompt_tokens"]) for r in llm_traces),
             "total_completion_tokens": sum(int(r["completion_tokens"]) for r in llm_traces),
-            "qwen25_05b_load_wall_s": round(prop_05b.load_wall_s, 3),
-            "raw_llm_trace_log_relpath": "logs/research_t3_2026_12_18t/raw_llm_traces.jsonl",
+            "qwen25_05b_load_wall_s": prov_05b["load_wall_s"],
+            "qwen3_30b_a3b_load_wall_s": prov_30b["load_wall_s"],
+            "raw_llm_trace_log_relpath": "logs/research_t3_2026_12_18t/raw_llm_traces_v0_repaired.jsonl",
             "new_external_bytes_downloaded": 0,
             "scipy_imported": ("scipy" in sys.modules),
         },
         "t3_a_and_b1_b2_discovery_vs_recall_and_grammar_ablation": {
+            "design_disclosure": {
+                "tracks_and_tasks": "1 Track A rediscovery task + 12 Track B tasks = 13 tasks total (6 positive identifiable G1 recurrences TB_01..TB_06 + 2 dense unstructured TB_07..TB_08 + 2 subspace-ambiguous TB_09..TB_10 + 2 out-of-grammar TB_11..TB_12)",
+                "public_contract_sizes": [4, 8, 16, 32],
+                "initial_llm_prompt_example_sizes": [4, 8],
+                "outer_transfer_validation_sizes_all_arms": list(full_7_sizes),
+                "recovery_scope": "TB_01..TB_06 test in-grammar recovery inside G1 against independent non-recursive iterative references (and a separately composed 2-stage TB_05 oracle); out-of-grammar induction is studied separately in U4/V5.",
+            },
             "candidate_pool_sizes": {
                 "G1_StructuredRecurrenceDSL": len(g1_pool),
                 "G0_FlatBitLoopDSL_Ablation": len(g0_pool),
             },
+            "nine_arm_results": arms_summary,
             "six_arm_results": arms_summary,
+            "v0_2_native_343_vectors_ubsan_and_o3_qualification": v0_2_native_343_qualification,
             "sealed_transfer_64_to_4096_track_a": sealed_transfer_track_a_detail,
             "sealed_transfer_64_to_4096_track_b02_let_reuse": sealed_transfer_track_b02_detail,
         },
-        "t3_b3_ast_bound_formal_verification": formal_proofs,
+        "t3_b3_ast_bound_formal_verification": {
+            **formal_proofs,
+            "explicit_narrow_formal_scope": (
+                "axiom_sym verifies 4+8+16 = 28 coordinates of Track A; the 5 AST-emitted Lean 4 theorems prove "
+                "Track A induction, k*2^(k-1) op count, Track A |y_i| <= 2^k*B bound, and TB_02 let-reuse count "
+                "recurrence — they do NOT prove all-size equivalence for all 6 Track B tasks or C++ machine-int semantics "
+                "(which are qualified separately by V0.2 symbolic interval bounding + UBSan/-O3 343-vector execution)."
+            ),
+        },
         "t3_b4_cpp23_n4096_benchmarks_and_breakeven": cpp23_bench,
         "t3_c_plateau_hypothesis_equal_compute_forks": plateau_res,
         "t3_d_isolated_decoder_workload_self_application": self_app_res,

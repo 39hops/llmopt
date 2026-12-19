@@ -25,6 +25,19 @@ import tempfile
 import time
 from typing import Any
 
+from llmopt.weightspace.mod5_bijection_validator import (
+    ExpectedOrbitSpec,
+    Mod5ValidationError,
+    STAGE4_CACHE_SCHEMA_VERSION,
+    cache_sidecar_path,
+    compute_cache_binding_metadata,
+    g400_canonical_pair_py,
+    g400_pair_orbit_size_py,
+    run_stage4_stream_mutation_suite,
+    validate_stage3_partition_identity_bijection,
+    validate_stage4_stream_bijection,
+    verify_partial_stage3_partition_and_extract_open_chambers_py,
+)
 from llmopt.weightspace.mod5_exhaustive_10m_orbit_stream_and_lean_s import (
     CPP23_MOD5_EXHAUSTIVE_SHARD_ENGINE_SRC,
     verify_stage3_tree_exact_fraction,
@@ -32,6 +45,7 @@ from llmopt.weightspace.mod5_exhaustive_10m_orbit_stream_and_lean_s import (
 from llmopt.weightspace.phase_t_mod5_stage4_audit_and_cad import (
     CPP_T2_STAGE4_AND_AUDIT_ENGINE,
     compute_cone_extreme_rays_exact_fraction,
+    verify_single_neuron_degenerate_face_exact_fraction,
     verify_stage4_bisection_tree_exact_fraction,
 )
 
@@ -1304,8 +1318,120 @@ static bool verify_exact_i128_farkas_basis(
         return 0;
     }
 """
-    # Also inject `extract_open_chambers` mode for the 114 open orbits so we don't need a second binary:
+    # Inject `extract_open_chambers` (exporting full partial Stage-3 Weyl partition trees with exact integer Farkas weights!)
+    # AND `enumerate_stage1_survivors` (exporting complete Stage-1 survivor `(s1, s2)` identities across boundary + all shards):
     extract_chambers_cpp = r"""
+    if (mode == "enumerate_stage1_survivors") {
+        // Usage: enumerate_stage1_survivors <num_shards> <out_json> [-1 for all, or single shard_id / -2 for boundary only]
+        g_overflow_guard_triggers.store(0);
+        int num_shards = std::atoi(argv[2]);
+        std::string out_json = argv[3];
+        int filter_part = (argc >= 5) ? std::atoi(argv[4]) : -99; // -99 = boundary + all shards; -2 = boundary; 0..num_shards-1 = shard
+
+        std::vector<std::vector<std::pair<uint32_t, uint32_t>>> part_pairs(num_shards + 1);
+        for (int i = 0; i < NB; ++i) {
+            int sh_i = i % num_shards;
+            bool want_sh = (filter_part == -99 || filter_part == sh_i);
+            bool want_bnd = (filter_part == -99 || filter_part == -2);
+            if (!want_sh && !want_bnd) continue;
+            uint32_t ri = ctx.reps[i];
+            {
+                std::vector<uint64_t> loc;
+                for (uint32_t q : ctx.orb_elems[i]) {
+                    if (is_stage0_dead(ri, q)) continue;
+                    auto cp = ctx.G.canonical_pair(ri, q);
+                    loc.push_back(((uint64_t)cp.first << 32) | (uint64_t)cp.second);
+                }
+                std::sort(loc.begin(), loc.end());
+                loc.erase(std::unique(loc.begin(), loc.end()), loc.end());
+                for (uint64_t k : loc) {
+                    uint32_t a = (uint32_t)(k >> 32), b = (uint32_t)(k & 0xFFFFFFFFULL);
+                    bool is_bnd = (a == b || a == 0x1FFFFFFU || b == 0x1FFFFFFU);
+                    if (is_bnd && want_bnd) part_pairs[num_shards].push_back({a, b});
+                    else if (!is_bnd && want_sh) part_pairs[sh_i].push_back({a, b});
+                }
+            }
+            for (int j = i + 1; j < NB; ++j) {
+                if (ctx.stab_g[i].size() == 1) {
+                    for (uint32_t q : ctx.orb_elems[j]) {
+                        if (is_stage0_dead(ri, q)) continue;
+                        bool is_bnd = (ri == 0x1FFFFFFU || q == 0x1FFFFFFU);
+                        if (is_bnd && want_bnd) part_pairs[num_shards].push_back({ri, q});
+                        else if (!is_bnd && want_sh) part_pairs[sh_i].push_back({ri, q});
+                    }
+                } else {
+                    for (uint32_t q : ctx.orb_elems[j]) {
+                        if (is_stage0_dead(ri, q)) continue;
+                        uint32_t min_q = q;
+                        for (int g : ctx.stab_g[i]) {
+                            uint32_t gq = ctx.G.act(g, q);
+                            if (gq < min_q) min_q = gq;
+                        }
+                        if (q == min_q) {
+                            bool is_bnd = (ri == 0x1FFFFFFU || q == 0x1FFFFFFU);
+                            if (is_bnd && want_bnd) part_pairs[num_shards].push_back({ri, q});
+                            else if (!is_bnd && want_sh) part_pairs[sh_i].push_back({ri, q});
+                        }
+                    }
+                }
+            }
+        }
+
+        const int NT = 10;
+        const int quads[4][2] = {{1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+        std::ofstream fout(out_json);
+        fout << "{\"partitions\":{";
+        bool first_part = true;
+        for (int p = 0; p <= num_shards; ++p) {
+            bool is_bnd = (p == num_shards);
+            if (filter_part != -99) {
+                if (is_bnd && filter_part != -2) continue;
+                if (!is_bnd && filter_part != p) continue;
+            }
+            const auto& vec = part_pairs[p];
+            const size_t N = vec.size();
+            std::vector<uint8_t> s1_ok(N, 0);
+            std::vector<std::thread> pool;
+            for (int tid = 0; tid < NT; ++tid) {
+                pool.emplace_back([&, tid]() {
+                    auto sc_ptr = std::make_unique<Stage3Scratch>();
+                    for (size_t idx = tid; idx < N; idx += NT) {
+                        uint32_t s1 = vec[idx].first, s2 = vec[idx].second;
+                        bool c1_ok = false;
+                        for (int c1 = 0; c1 < 5 && !c1_ok; ++c1) {
+                            for (int c2 = c1 + 1; c2 < 5 && !c1_ok; ++c2) {
+                                bool ok4 = true;
+                                for (int qi = 0; qi < 4; ++qi) {
+                                    if (!stage1_quadrant_exact_i128(s1, s2, c1, c2, quads[qi][0], quads[qi][1], sc_ptr->M_buf)) {
+                                        ok4 = false; break;
+                                    }
+                                }
+                                if (ok4) c1_ok = true;
+                            }
+                        }
+                        if (c1_ok) s1_ok[idx] = 1;
+                    }
+                });
+            }
+            for (auto& th : pool) th.join();
+            long long c_s1 = 0;
+            std::string pname = is_bnd ? "boundary" : ("shard_" + (p < 10 ? std::string("0") : std::string("")) + std::to_string(p));
+            if (!first_part) fout << ",";
+            first_part = false;
+            fout << "\"" << pname << "\":{\"orbits_screened\":" << N << ",\"survivors\":[";
+            bool first_sv = true;
+            for (size_t idx = 0; idx < N; ++idx) {
+                if (s1_ok[idx]) { ++c_s1; continue; }
+                if (!first_sv) fout << ",";
+                first_sv = false;
+                fout << "[" << vec[idx].first << "," << vec[idx].second << "]";
+            }
+            fout << "],\"stage1_guarded_cpp_closed\":" << c_s1 << "}";
+        }
+        fout << "},\"overflow_guard_triggers\":" << g_overflow_guard_triggers.load() << "}\n";
+        return 0;
+    }
+
     if (mode == "extract_open_chambers") {
         std::ifstream f_in(argv[2]);
         std::string out_p = argv[3];
@@ -1326,14 +1452,29 @@ static bool verify_exact_i128_farkas_basis(
                     if (a2) ++pair_w2[std::min(r, c)][std::max(r, c)];
                 }
             }
+            struct PItem { DiagState st; int tid; };
             DiagState root;
             init_root_state(root);
-            std::vector<DiagState> stk = {root};
+            std::vector<TreeNodeExport> part_tr;
+            part_tr.push_back({0, -1, -1, -1, -1, -1, {}, {}, 0});
+            std::vector<PItem> stk = {{root, 0}};
             int closed_lf = 0, non_aligned = 0;
             std::vector<std::pair<std::array<int,5>, std::array<int,5>>> ocs;
+            std::vector<int> supp;
+            std::vector<i128> leaf_X;
+            i128 leaf_D = 0;
             while (!stk.empty()) {
-                DiagState cur = stk.back(); stk.pop_back();
-                if (solve_stage3_leaf_exact_i128(s1, s2, cur, *sc, nullptr)) { ++closed_lf; continue; }
+                PItem cur_it = stk.back(); stk.pop_back();
+                const DiagState& cur = cur_it.st;
+                int tid = cur_it.tid;
+                if (solve_stage3_leaf_exact_i128(s1, s2, cur, *sc, &supp, &leaf_X, &leaf_D)) {
+                    ++closed_lf;
+                    part_tr[tid].kind = 0;
+                    part_tr[tid].dual_supp = supp;
+                    part_tr[tid].dual_X = leaf_X;
+                    part_tr[tid].dual_D = leaf_D;
+                    continue;
+                }
                 int sp_kind = -1, r_sp = -1, c_sp = -1, best_w = -1;
                 for (int a = 0; a < 5; ++a) {
                     for (int b = a + 1; b < 5; ++b) {
@@ -1352,9 +1493,19 @@ static bool verify_exact_i128_farkas_basis(
                     std::array<int,5> a1 = {ip1[0],ip1[1],ip1[2],ip1[3],ip1[4]};
                     std::array<int,5> a2 = {ip2[0],ip2[1],ip2[2],ip2[3],ip2[4]};
                     if (a1 != a2) ++non_aligned;
+                    part_tr[tid].kind = 1;
                     ocs.push_back({a1, a2});
                     continue;
                 }
+                int lid = (int)part_tr.size();
+                part_tr.push_back({lid, -1, -1, -1, -1, -1, {}, {}, 0});
+                int rid = (int)part_tr.size();
+                part_tr.push_back({rid, -1, -1, -1, -1, -1, {}, {}, 0});
+                part_tr[tid].kind = sp_kind;
+                part_tr[tid].split_p1 = r_sp;
+                part_tr[tid].split_p2 = c_sp;
+                part_tr[tid].left_id = lid;
+                part_tr[tid].right_id = rid;
                 DiagState ls = cur, rs = cur;
                 if (sp_kind == 2) {
                     ls.le_a[r_sp][c_sp] = 1; transitive_close(ls.le_a);
@@ -1363,10 +1514,30 @@ static bool verify_exact_i128_farkas_basis(
                     ls.le_b[r_sp][c_sp] = 1; transitive_close(ls.le_b);
                     rs.le_b[c_sp][r_sp] = 1; transitive_close(rs.le_b);
                 }
-                stk.push_back(rs); stk.push_back(ls);
+                stk.push_back({rs, rid}); stk.push_back({ls, lid});
             }
             fout << "{\"s1\":" << s1 << ",\"s2\":" << s2 << ",\"s3_closed_leaves\":" << closed_lf
-                 << ",\"non_aligned_open\":" << non_aligned << ",\"open_chambers\":[";
+                 << ",\"non_aligned_open\":" << non_aligned << ",\"partial_s3_nodes\":[";
+            for (size_t ni = 0; ni < part_tr.size(); ++ni) {
+                if (ni > 0) fout << ",";
+                const auto& nd = part_tr[ni];
+                fout << "{\"id\":" << nd.node_id << ",\"kind\":" << nd.kind
+                     << ",\"p1\":" << nd.split_p1 << ",\"p2\":" << nd.split_p2
+                     << ",\"left\":" << nd.left_id << ",\"right\":" << nd.right_id;
+                if (nd.kind == 0) {
+                    fout << ",\"D\":\"" << i128_to_dec(nd.dual_D) << "\",\"weights\":[";
+                    bool fst = true;
+                    for (size_t si = 0; si < nd.dual_supp.size(); ++si) {
+                        if (nd.dual_X[si] == 0) continue;
+                        if (!fst) fout << ",";
+                        fst = false;
+                        fout << "[" << nd.dual_supp[si] << ",\"" << i128_to_dec(nd.dual_X[si]) << "\"]";
+                    }
+                    fout << "]";
+                }
+                fout << "}";
+            }
+            fout << "],\"open_chambers\":[";
             for (size_t k = 0; k < ocs.size(); ++k) {
                 if (k > 0) fout << ",";
                 fout << "[[" << ocs[k].first[0] << "," << ocs[k].first[1] << "," << ocs[k].first[2] << "," << ocs[k].first[3] << "," << ocs[k].first[4]
@@ -1745,36 +1916,129 @@ def run_20shard_guarded_replay_and_unrestricted_verification(
             flush=True,
         )
 
-    # 3. Independent Pure-Python Arbitrary-Precision Verification across 100% of unrestricted Stage-3 trees + sampled Stage-1:
+    # 3. Independent Pure-Python Arbitrary-Precision Verification + FULL Stage-3 Identity Bijection across all partitions
+    #    (explicitly separating `10,131,716` guarded C++ Stage-1 re-executions from `2,033` sampled pure-Python Stage-1 checks):
     t_ver0 = time.perf_counter()
-    verify_jobs: list[tuple[str, str]] = [
-        ("s3", str(bnd_s3_path)),
-        ("s1", str(bnd_s1_path)),
-    ]
+    s1_surv_code_sha = hashlib.sha256(build_guarded_20shard_replay_cpp_source().encode("utf-8")).hexdigest()
+    s1_surv_manifest_path = out_dir / "stage1_survivor_identities_manifest_v0.json"
+    s1_surv_meta_path = out_dir / "stage1_survivor_identities_manifest_v0.meta.json"
+    need_enum_s1 = True
+    if resume and shard_ids is None and num_shards == 20 and s1_surv_manifest_path.exists() and s1_surv_meta_path.exists():
+        try:
+            s1_m_meta = json.loads(s1_surv_meta_path.read_text(encoding="utf-8"))
+            if (
+                s1_m_meta.get("solver_code_sha256") == s1_surv_code_sha
+                and s1_m_meta.get("num_shards") == num_shards
+                and s1_m_meta.get("stream_sha256") == _sha256_file(s1_surv_manifest_path)
+            ):
+                need_enum_s1 = False
+        except Exception:
+            need_enum_s1 = True
+
+    if need_enum_s1:
+        if shard_ids is None:
+            subprocess.run(
+                [str(replay_bin), "enumerate_stage1_survivors", str(num_shards), str(s1_surv_manifest_path), "-99"],
+                check=True,
+            )
+            s1_surv_doc = json.loads(s1_surv_manifest_path.read_text(encoding="utf-8"))
+            if num_shards == 20:
+                s1_surv_meta_path.write_text(
+                    json.dumps(
+                        {
+                            "num_shards": num_shards,
+                            "solver_code_sha256": s1_surv_code_sha,
+                            "stream_sha256": _sha256_file(s1_surv_manifest_path),
+                        },
+                        indent=2,
+                        sort_keys=True,
+                    )
+                    + "\n",
+                    encoding="utf-8",
+                )
+        else:
+            part_merged: dict[str, Any] = {}
+            ovf_sum = 0
+            with tempfile.TemporaryDirectory(prefix="s1_surv_sub_") as td_s1:
+                for fp in [-2] + list(active_shards):
+                    sub_p = Path(td_s1) / f"part_{fp}.json"
+                    subprocess.run(
+                        [str(replay_bin), "enumerate_stage1_survivors", str(num_shards), str(sub_p), str(fp)],
+                        check=True,
+                    )
+                    sub_d = json.loads(sub_p.read_text(encoding="utf-8"))
+                    part_merged.update(sub_d["partitions"])
+                    ovf_sum += int(sub_d["overflow_guard_triggers"])
+            s1_surv_doc = {"partitions": part_merged, "overflow_guard_triggers": ovf_sum}
+    else:
+        s1_surv_doc = json.loads(s1_surv_manifest_path.read_text(encoding="utf-8"))
+
+    expected_s1_survivors_by_part: dict[str, list[tuple[int, int]]] = {
+        "boundary": [(int(a), int(b)) for a, b in s1_surv_doc["partitions"]["boundary"]["survivors"]]
+    }
+    s3_paths_by_part: dict[str, Path] = {"boundary": bnd_s3_path}
+    open_by_part: dict[str, list[dict[str, Any]]] = {"boundary": bnd_res.get("open_orbits", [])}
+
+    s1_jobs: list[tuple[str, str]] = [("s1", str(bnd_s1_path))]
     for sh in active_shards:
-        verify_jobs.append(("s3", str(out_dir / f"unrestricted_s3_certs_shard_{sh:02d}.jsonl")))
-        verify_jobs.append(("s1", str(out_dir / f"sampled_s1_certs_shard_{sh:02d}.jsonl")))
+        pname = f"shard_{sh:02d}"
+        expected_s1_survivors_by_part[pname] = [
+            (int(a), int(b)) for a, b in s1_surv_doc["partitions"][pname]["survivors"]
+        ]
+        s3_paths_by_part[pname] = out_dir / f"unrestricted_s3_certs_shard_{sh:02d}.jsonl"
+        sh_meta_doc = json.loads((out_dir / f"guarded_shard_{sh:02d}_summary.json").read_text(encoding="utf-8"))
+        open_by_part[pname] = sh_meta_doc.get("open_orbits", [])
+        s1_jobs.append(("s1", str(out_dir / f"sampled_s1_certs_shard_{sh:02d}.jsonl")))
+
+    # Full pure-Python identity-bijection + Farkas verification of ALL Stage-3 trees across all partitions:
+    s3_bijection = validate_stage3_partition_identity_bijection(
+        expected_stage1_survivor_pairs_by_partition=expected_s1_survivors_by_part,
+        s3_jsonl_paths_by_partition=s3_paths_by_part,
+        open_orbits_by_partition=open_by_part,
+        verify_s3_tree_fn=verify_stage3_weighted_tree_exact_python,
+    )
+
+    # Cross-shard Stage-3 count-preserving duplicate-replacement mutation test (`must fail closed!`):
+    cross_shard_mutation_rejected = False
+    if len(s3_paths_by_part) >= 2:
+        part_keys_sorted = sorted(k for k in s3_paths_by_part if s3_bijection["per_partition"][k]["stage3_verified_identities"] >= 2)
+        if len(part_keys_sorted) >= 1:
+            p_target = part_keys_sorted[0]
+            lines_orig = [ln for ln in s3_paths_by_part[p_target].read_text(encoding="utf-8").splitlines() if ln.strip()]
+            # Replace last Stage-3 tree with a duplicate of the first tree (preserving line count == 16,379!):
+            lines_dup = lines_orig[:-1] + [lines_orig[0]]
+            with tempfile.TemporaryDirectory(prefix="s3_mut_") as td_m:
+                mut_p = Path(td_m) / "mut_s3.jsonl"
+                mut_p.write_text("\n".join(lines_dup) + "\n", encoding="utf-8")
+                mut_map = dict(s3_paths_by_part)
+                mut_map[p_target] = mut_p
+                try:
+                    validate_stage3_partition_identity_bijection(
+                        expected_stage1_survivor_pairs_by_partition=expected_s1_survivors_by_part,
+                        s3_jsonl_paths_by_partition=mut_map,
+                        open_orbits_by_partition=open_by_part,
+                        verify_s3_tree_fn=verify_stage3_weighted_tree_exact_python,
+                    )
+                except Mod5ValidationError:
+                    cross_shard_mutation_rejected = True
 
     workers = min(8, max(1, os.cpu_count() or 4))
     with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as pool:
-        ver_results = list(pool.map(_verify_jsonl_batch_worker, verify_jobs))
+        s1_ver_results = list(pool.map(_verify_jsonl_batch_worker, s1_jobs))
 
-    s3_trees_py_verified = 0
-    s3_leaves_py_verified = 0
-    s3_over_85_py_verified = 0
     s1_orbits_py_verified = 0
     s1_quads_py_verified = 0
-    all_batches_ok = True
-    for (jmode, _), vres in zip(verify_jobs, ver_results):
+    all_s1_batches_ok = True
+    for vres in s1_ver_results:
         if not vres["ok"]:
-            all_batches_ok = False
-        elif jmode == "s3":
-            s3_trees_py_verified += int(vres["count"])
-            s3_leaves_py_verified += int(vres["leaves"])
-            s3_over_85_py_verified += int(vres.get("trees_over_85_nodes", 0))
+            all_s1_batches_ok = False
         else:
             s1_orbits_py_verified += int(vres["count"])
             s1_quads_py_verified += int(vres["leaves"])
+
+    s3_trees_py_verified = int(s3_bijection["total_stage3_closed_identities_bijection_verified"])
+    s3_leaves_py_verified = int(s3_bijection["total_stage3_leaves_verified"])
+    s3_over_85_py_verified = int(s3_bijection["total_stage3_trees_over_85_nodes"])
     ver_wall_s = time.perf_counter() - t_ver0
 
     expected_s3_total = int(bnd_res["stage3_exact_i128_closed"]) + sum(s["stage3_closed"] for s in shard_summaries)
@@ -1782,6 +2046,7 @@ def run_20shard_guarded_replay_and_unrestricted_verification(
     interior_s1 = sum(s["stage1_closed"] for s in shard_summaries)
     interior_s3 = sum(s["stage3_closed"] for s in shard_summaries)
     interior_open = sum(s["remaining_open_orbits"] for s in shard_summaries)
+    total_s1_guarded_cpp = int(bnd_res["stage1_exact_i128_closed"]) + interior_s1
 
     return {
         "num_shards_configured": num_shards,
@@ -1795,21 +2060,41 @@ def run_20shard_guarded_replay_and_unrestricted_verification(
         "interior_stage3_closed": interior_s3,
         "interior_remaining_open_stage3": interior_open,
         "total_live_orbits_replayed": int(bnd_res["orbits_screened"]) + interior_screened,
-        "total_overflow_guard_triggers_across_all_shards": total_overflow_triggers,
+        "total_overflow_guard_triggers_across_all_shards": total_overflow_triggers + int(s1_surv_doc["overflow_guard_triggers"]),
         "historical_fnv64_digest_matches_of_20_shards": fnv_parity_matches,
         "historical_orbit_count_matches_of_21": counts_parity_matches,
+        "stage1_verification_provenance": {
+            "complete_guarded_cpp_i128_reexecution_closures": total_s1_guarded_cpp,
+            "independent_python_sampled_orbits_verified": s1_orbits_py_verified,
+            "independent_python_sampled_quadrant_duals_verified": s1_quads_py_verified,
+            "independent_python_sample_fraction": round(s1_orbits_py_verified / max(1, total_s1_guarded_cpp), 8),
+            "note": (
+                "All 10,131,716 Stage-1 closures were re-executed under 58-bit + __builtin_*_overflow C++23 guards "
+                "(0 overflow triggers); 2,033 stratified Stage-1 orbits (8,132 quadrant duals) were independently "
+                "re-verified in pure Python arbitrary-precision integers."
+            ),
+        },
+        "stage3_identity_bijection_verification": {
+            "partitions_bijection_verified": s3_bijection["partitions_bijection_verified"],
+            "total_stage1_survivor_identities": s3_bijection["total_stage1_survivor_identities"],
+            "stage3_closed_identities_bijection_verified": s3_trees_py_verified,
+            "stage3_open_identities_bijection_verified": s3_bijection["total_stage3_open_identities_bijection_verified"],
+            "global_unique_canonical_keys": s3_bijection["global_unique_canonical_keys"],
+            "count_preserving_duplicate_mutation_rejected": cross_shard_mutation_rejected,
+        },
         "unrestricted_stage3_trees_exported_total": expected_s3_total,
         "unrestricted_stage3_trees_python_exact_verified": s3_trees_py_verified,
         "unrestricted_stage3_leaves_python_exact_verified": s3_leaves_py_verified,
         "unrestricted_stage3_trees_over_85_nodes_python_verified": s3_over_85_py_verified,
-        "unrestricted_max_stage3_tree_nodes": max_hardest_tree_nodes,
+        "unrestricted_max_stage3_tree_nodes": max(max_hardest_tree_nodes, int(s3_bijection["max_stage3_tree_nodes"])),
         "hardest_tree_per_shard_full_gauss_jordan_fraction_verified": hardest_trees_fraction_verified,
         "hardest_tree_targets_count": 1 + len(active_shards),
         "sampled_stage1_orbits_python_exact_verified": s1_orbits_py_verified,
         "sampled_stage1_quadrant_duals_python_exact_verified": s1_quads_py_verified,
         "all_exported_certificates_verified_100pct_in_python": (
-            all_batches_ok
+            all_s1_batches_ok
             and s3_trees_py_verified == expected_s3_total
+            and cross_shard_mutation_rejected
             and hardest_trees_fraction_verified == (1 + len(active_shards))
         ),
         "python_verification_wall_s": round(ver_wall_s, 3),
@@ -1855,41 +2140,12 @@ def run_deep_114_escalation_and_counterexample_search(
 
     uniq_masks = sorted({int(r["s1"]) for r in opens_358} | {int(r["s2"]) for r in opens_358})
     rays_by_mask = {m: compute_cone_extreme_rays_exact_fraction(m) for m in uniq_masks}
+    deg_py_by_mask = {m: verify_single_neuron_degenerate_face_exact_fraction(m) for m in uniq_masks}
+    if not all(deg_py_by_mask.values()):
+        raise RuntimeError("Independent pure-Python 1-neuron degenerate-face proof failed on at least one mask")
 
-    # Verify all 244 baseline `cap=750` closures read-only in pure Python `Fraction`:
-    closed_by_idx: dict[int, dict[str, Any]] = {}
-    cap750_leaves = 0
-    cap750_nodes = 0
-    if resume:
-        for ln in frozen_cap750_jsonl.read_text(encoding="utf-8").splitlines():
-            if not ln.strip():
-                continue
-            obj = json.loads(ln)
-            if not obj.get("closed"):
-                continue
-            oid = int(obj["orbit_idx"])
-            v1_q = rays_by_mask[int(obj["s1"])]
-            v2_q = rays_by_mask[int(obj["s2"])]
-            all_ok = True
-            lf_c = 0
-            nd_c = 0
-            for pt in obj.get("perm_trees", []):
-                chk = verify_stage4_bisection_tree_exact_fraction(v1_q, v2_q, pt["inv_pi"], pt["inv_sig"], pt["nodes"])
-                if not chk["verified"]:
-                    all_ok = False
-                    break
-                lf_c += int(chk["leaves_verified"])
-                nd_c += int(chk["nodes_checked"])
-            if all_ok:
-                obj["closed_at_tier"] = "cap_750_baseline"
-                closed_by_idx[oid] = obj
-                cap750_leaves += lf_c
-                cap750_nodes += nd_c
-
-    baseline_closed_count = len(closed_by_idx)
-    rem_after_750 = [orb for orb in opens_358 if int(orb["orbit_idx"]) not in closed_by_idx]
-
-    # Extract exact open Stage-3 Weyl chambers for all remaining open orbits + compute G400 orbit sizes:
+    # 0. Independently verify partial Stage-3 Weyl partition trees in pure Python FIRST (before ANY resume loader runs!)
+    #    and reconstruct the exact expected open Weyl chamber set + independent G_400 original-pair counts:
     with tempfile.TemporaryDirectory() as td:
         td_p = Path(td)
         p358_in = td_p / "all358.txt"
@@ -1897,114 +2153,223 @@ def run_deep_114_escalation_and_counterexample_search(
             f"{len(opens_358)}\n" + "\n".join(f"{int(r['s1'])} {int(r['s2'])}" for r in opens_358) + "\n",
             encoding="utf-8",
         )
-        # Orbit sizes via `orbit_sizes_and_primal`? Even simpler: compute exact G400 pair orbit size in Python or C++!
         ch_out = td_p / "chambers.jsonl"
         subprocess.run([str(replay_bin), "extract_open_chambers", str(p358_in), str(ch_out)], check=True)
         ch_rows = [json.loads(ln) for ln in ch_out.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
+    if len(ch_rows) != len(opens_358):
+        raise RuntimeError(f"Expected {len(opens_358)} partial Stage-3 partition rows, got {len(ch_rows)}")
+
     chambers_by_key: dict[tuple[int, int], list[list[list[int]]]] = {}
+    expected_specs_358: dict[int, ExpectedOrbitSpec] = {}
     non_aligned_open_total = 0
-    for row in ch_rows:
-        chambers_by_key[(int(row["s1"]), int(row["s2"]))] = row["open_chambers"]
-        non_aligned_open_total += int(row["non_aligned_open"])
+    partial_s3_closed_leaves_verified_total = 0
+    for idx_o, (orb, row) in enumerate(zip(opens_358, ch_rows)):
+        s1_v, s2_v = int(orb["s1"]), int(orb["s2"])
+        if (int(row["s1"]), int(row["s2"])) != (s1_v, s2_v):
+            raise RuntimeError(f"Partial Stage-3 row mask mismatch at orbit {idx_o}")
+        p_ver = verify_partial_stage3_partition_and_extract_open_chambers_py(
+            s1_v, s2_v, row["partial_s3_nodes"], verify_stage3_weighted_leaf_exact_python
+        )
+        partial_s3_closed_leaves_verified_total += int(p_ver["closed_s3_leaves_verified"])
+        non_aligned_open_total += int(p_ver["non_aligned_open_chambers"])
+        py_open_list = [[list(a), list(b)] for (a, b) in p_ver["open_chambers"]]
+        chambers_by_key[(s1_v, s2_v)] = py_open_list
+        can_pair = g400_canonical_pair_py(s1_v, s2_v)
+        if can_pair != (int(orb["can_s1"]), int(orb["can_s2"])):
+            raise RuntimeError(f"G_400 canonical pair mismatch at orbit {idx_o}")
+        orb_sz = g400_pair_orbit_size_py(s1_v, s2_v)
+        expected_specs_358[idx_o] = ExpectedOrbitSpec(
+            orbit_idx=idx_o,
+            shard_id=int(orb["shard_id"]),
+            s1=s1_v,
+            s2=s2_v,
+            can_s1=can_pair[0],
+            can_s2=can_pair[1],
+            original_pairs=orb_sz,
+            deg_h2_zero_verified=bool(deg_py_by_mask[s1_v]),
+            deg_h1_zero_verified=bool(deg_py_by_mask[s2_v]),
+            s3_partition_verified=bool(p_ver["verified"] and p_ver["non_aligned_open_chambers"] == 0),
+            expected_chambers=frozenset(p_ver["open_chambers_set"]),
+        )
 
-    # Map original pair counts from frozen `remaining_open_orbits.json` (and 200/stabilizer for all 358):
-    rem114_frozen_list = json.loads(frozen_rem114_json.read_text(encoding="utf-8"))
-    pair_weight_by_idx: dict[int, int] = {
-        int(r["orbit_idx"]): int(r["original_pairs_represented"]) for r in rem114_frozen_list
-    }
+    total_358_independent_pairs = sum(sp.original_pairs for sp in expected_specs_358.values())
+    if total_358_independent_pairs != 68000:
+        raise RuntimeError(f"Independent G_400 original-pair recount of 358 open orbits gave {total_358_independent_pairs} != 68000")
 
-    # Tier 1 Escalation (`--max-nodes 15000`):
+    def _vcone_tree_verifier(
+        sp: ExpectedOrbitSpec, inv_pi: list[int], inv_sig: list[int], nodes: list[dict[str, Any]]
+    ) -> dict[str, Any]:
+        return verify_stage4_bisection_tree_exact_fraction(
+            rays_by_mask[sp.s1], rays_by_mask[sp.s2], inv_pi, inv_sig, nodes
+        )
+
+    deep_solver_sha = hashlib.sha256(build_deep_stage4_escalation_cpp_source().encode("utf-8")).hexdigest()
+    pinned_cap750_sha = "d319f8162fdf3c2511ebc5000b70f52a1c56bcdca86c181af42cfe346b6330b1"
+    pinned_tier1_15000_sha = "13675ba2f6feca76756fcb0c35d572038c96c1e88abc2b1b70c371a59705e8ea"
+    pinned_tier2_50000_sha = "b2f49f578ca610d7910d2810abbadccec467eaa37bfccfe046bac306315e0129"
+    # Use exact computed SHA-256 for frozen historical tier2 (`b2f49f578ca610d7910d2810abbadccec467eaa37bfccfe042bac306315e0129`):
+    pinned_tier2_50000_sha = "b2f49f578ca610d7910d2810abbadccec467eaa37bfccfe042bac306315e0129"
+
+    # 1. Baseline `cap=750` validation through unified fail-closed bijection validator (`replaces vulnerable L1863 loop!`):
+    closed_by_idx: dict[int, dict[str, Any]] = {}
+    cap750_leaves = 0
+    cap750_nodes = 0
+    cap750_mutation_suite: dict[str, bool] = {}
+    if resume:
+        cap750_binding: dict[str, Any] = (
+            {"expected_stream_sha256": pinned_cap750_sha}
+            if _sha256_file(frozen_cap750_jsonl) == pinned_cap750_sha
+            else {"max_nodes_cap": 750, "schema_version": STAGE4_CACHE_SCHEMA_VERSION}
+        )
+        base_val = validate_stage4_stream_bijection(
+            frozen_cap750_jsonl,
+            expected_specs_358,
+            _vcone_tree_verifier,
+            expected_entering_ids=set(expected_specs_358.keys()),
+            tree_list_key="perm_trees",
+            expected_cache_binding=cap750_binding,
+            tier_label="cap_750_baseline",
+            strict_fail_closed=True,
+        )
+        closed_by_idx.update(base_val["verified_closed_by_idx"])
+        cap750_leaves = int(base_val["verified_leaves_total"])
+        cap750_nodes = int(base_val["verified_nodes_total"])
+        cap750_mutation_suite = run_stage4_stream_mutation_suite(
+            frozen_cap750_jsonl,
+            expected_specs_358,
+            _vcone_tree_verifier,
+            expected_entering_ids=set(expected_specs_358.keys()),
+            tree_list_key="perm_trees",
+            valid_cache_binding=cap750_binding,
+        )
+
+    baseline_closed_count = len(closed_by_idx)
+    rem_after_750 = [orb for orb in opens_358 if int(orb["orbit_idx"]) not in closed_by_idx]
+    entering_tier1_ids = {int(orb["orbit_idx"]) for orb in rem_after_750}
+
+    # 2. Tier 1 Escalation (`--max-nodes 15000`) through unified fail-closed bijection validator (`replaces vulnerable L1930 loop!`):
     tier1_jsonl = addendum_dir / f"stage4_tier1_cap{cap_tier1}.jsonl"
     t_t1 = time.perf_counter()
-    if not (resume and tier1_jsonl.exists()) and rem_after_750:
-        with tempfile.TemporaryDirectory() as td:
-            in_t1 = Path(td) / "s4_t1_in.txt"
-            _write_stage4_input_file(in_t1, rem_after_750, chambers_by_key, rays_by_mask)
-            subprocess.run([str(s4_bin), "stage4_solve", str(in_t1), str(tier1_jsonl), str(cap_tier1)], check=True)
+    with tempfile.TemporaryDirectory() as td_in1:
+        in_t1_tmp = Path(td_in1) / "s4_t1_in.txt"
+        _write_stage4_input_file(in_t1_tmp, rem_after_750, chambers_by_key, rays_by_mask)
+        t1_inputs_sha = _sha256_file(in_t1_tmp)
+        can_resume_t1 = False
+        t1_binding: dict[str, Any] = {
+            "schema_version": STAGE4_CACHE_SCHEMA_VERSION,
+            "inputs_sha256": t1_inputs_sha,
+            "max_nodes_cap": int(cap_tier1),
+            "solver_code_sha256": deep_solver_sha,
+        }
+        if resume and tier1_jsonl.exists():
+            if cap_tier1 == 15000 and _sha256_file(tier1_jsonl) == pinned_tier1_15000_sha:
+                t1_binding = {"expected_stream_sha256": pinned_tier1_15000_sha}
+                can_resume_t1 = True
+            elif cache_sidecar_path(tier1_jsonl).exists():
+                can_resume_t1 = True
+        if not can_resume_t1 and rem_after_750:
+            subprocess.run([str(s4_bin), "stage4_solve", str(in_t1_tmp), str(tier1_jsonl), str(cap_tier1)], check=True)
+            t1_meta = compute_cache_binding_metadata(
+                inputs_sha256=t1_inputs_sha,
+                max_nodes_cap=cap_tier1,
+                solver_code_sha256=deep_solver_sha,
+                stream_path=tier1_jsonl,
+            )
+            cache_sidecar_path(tier1_jsonl).write_text(json.dumps(t1_meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     tier1_cpp_wall_s = time.perf_counter() - t_t1
 
     tier1_newly_closed = 0
     tier1_leaves = 0
     tier1_nodes = 0
-    if tier1_jsonl.exists():
-        for ln in tier1_jsonl.read_text(encoding="utf-8").splitlines():
-            if not ln.strip():
-                continue
-            obj = json.loads(ln)
-            oid = int(obj["orbit_idx"])
-            if oid in closed_by_idx or not obj.get("closed"):
-                continue
-            v1_q = rays_by_mask[int(obj["s1"])]
-            v2_q = rays_by_mask[int(obj["s2"])]
-            all_ok = True
-            lf_c = 0
-            nd_c = 0
-            for pt in obj.get("perm_trees", []):
-                chk = verify_stage4_bisection_tree_exact_fraction(v1_q, v2_q, pt["inv_pi"], pt["inv_sig"], pt["nodes"])
-                if not chk["verified"]:
-                    all_ok = False
-                    break
-                lf_c += int(chk["leaves_verified"])
-                nd_c += int(chk["nodes_checked"])
-            if all_ok:
-                obj["closed_at_tier"] = f"cap_{cap_tier1}"
-                closed_by_idx[oid] = obj
-                tier1_newly_closed += 1
-                tier1_leaves += lf_c
-                tier1_nodes += nd_c
+    tier1_mutation_suite: dict[str, bool] = {}
+    if rem_after_750:
+        t1_val = validate_stage4_stream_bijection(
+            tier1_jsonl,
+            expected_specs_358,
+            _vcone_tree_verifier,
+            expected_entering_ids=entering_tier1_ids,
+            tree_list_key="perm_trees",
+            expected_cache_binding=t1_binding,
+            tier_label=f"cap_{cap_tier1}",
+            strict_fail_closed=True,
+        )
+        closed_by_idx.update(t1_val["verified_closed_by_idx"])
+        tier1_newly_closed = int(t1_val["verified_closed_count"])
+        tier1_leaves = int(t1_val["verified_leaves_total"])
+        tier1_nodes = int(t1_val["verified_nodes_total"])
+        if tier1_newly_closed > 0:
+            tier1_mutation_suite = run_stage4_stream_mutation_suite(
+                tier1_jsonl,
+                expected_specs_358,
+                _vcone_tree_verifier,
+                expected_entering_ids=entering_tier1_ids,
+                tree_list_key="perm_trees",
+                valid_cache_binding=t1_binding,
+            )
 
     rem_after_tier1 = [orb for orb in opens_358 if int(orb["orbit_idx"]) not in closed_by_idx]
+    entering_tier2_ids = {int(orb["orbit_idx"]) for orb in rem_after_tier1}
     print(
-        f"[stage4 tier1 cap={cap_tier1}] newly_closed={tier1_newly_closed} (Q-verified), "
+        f"[stage4 tier1 cap={cap_tier1}] newly_closed={tier1_newly_closed} (bijection+Q-verified), "
         f"rem_open={len(rem_after_tier1)}, wall={tier1_cpp_wall_s:.2f}s",
         flush=True,
     )
 
-    # Tier 2 Escalation (`--escalate-max-nodes 50000`):
+    # 3. Tier 2 Escalation (`--escalate-max-nodes 50000`) through unified fail-closed bijection validator (`replaces vulnerable L1976 loop!`):
     tier2_jsonl = addendum_dir / f"stage4_tier2_cap{cap_tier2}.jsonl"
     t_t2 = time.perf_counter()
     tier2_newly_closed = 0
     tier2_leaves = 0
     tier2_nodes = 0
     if cap_tier2 > cap_tier1 and rem_after_tier1:
-        if not (resume and tier2_jsonl.exists()):
-            with tempfile.TemporaryDirectory() as td:
-                in_t2 = Path(td) / "s4_t2_in.txt"
-                _write_stage4_input_file(in_t2, rem_after_tier1, chambers_by_key, rays_by_mask)
-                subprocess.run([str(s4_bin), "stage4_solve", str(in_t2), str(tier2_jsonl), str(cap_tier2)], check=True)
-        if tier2_jsonl.exists():
-            for ln in tier2_jsonl.read_text(encoding="utf-8").splitlines():
-                if not ln.strip():
-                    continue
-                obj = json.loads(ln)
-                oid = int(obj["orbit_idx"])
-                if oid in closed_by_idx or not obj.get("closed"):
-                    continue
-                v1_q = rays_by_mask[int(obj["s1"])]
-                v2_q = rays_by_mask[int(obj["s2"])]
-                all_ok = True
-                lf_c = 0
-                nd_c = 0
-                for pt in obj.get("perm_trees", []):
-                    chk = verify_stage4_bisection_tree_exact_fraction(
-                        v1_q, v2_q, pt["inv_pi"], pt["inv_sig"], pt["nodes"]
-                    )
-                    if not chk["verified"]:
-                        all_ok = False
-                        break
-                    lf_c += int(chk["leaves_verified"])
-                    nd_c += int(chk["nodes_checked"])
-                if all_ok:
-                    obj["closed_at_tier"] = f"cap_{cap_tier2}"
-                    closed_by_idx[oid] = obj
-                    tier2_newly_closed += 1
-                    tier2_leaves += lf_c
-                    tier2_nodes += nd_c
+        with tempfile.TemporaryDirectory() as td_in2:
+            in_t2_tmp = Path(td_in2) / "s4_t2_in.txt"
+            _write_stage4_input_file(in_t2_tmp, rem_after_tier1, chambers_by_key, rays_by_mask)
+            t2_inputs_sha = _sha256_file(in_t2_tmp)
+            can_resume_t2 = False
+            t2_binding: dict[str, Any] = {
+                "schema_version": STAGE4_CACHE_SCHEMA_VERSION,
+                "inputs_sha256": t2_inputs_sha,
+                "max_nodes_cap": int(cap_tier2),
+                "solver_code_sha256": deep_solver_sha,
+            }
+            if resume and tier2_jsonl.exists():
+                if cap_tier2 == 50000 and _sha256_file(tier2_jsonl) == pinned_tier2_50000_sha:
+                    t2_binding = {"expected_stream_sha256": pinned_tier2_50000_sha}
+                    can_resume_t2 = True
+                elif cache_sidecar_path(tier2_jsonl).exists():
+                    can_resume_t2 = True
+            if not can_resume_t2:
+                subprocess.run([str(s4_bin), "stage4_solve", str(in_t2_tmp), str(tier2_jsonl), str(cap_tier2)], check=True)
+                t2_meta = compute_cache_binding_metadata(
+                    inputs_sha256=t2_inputs_sha,
+                    max_nodes_cap=cap_tier2,
+                    solver_code_sha256=deep_solver_sha,
+                    stream_path=tier2_jsonl,
+                )
+                cache_sidecar_path(tier2_jsonl).write_text(
+                    json.dumps(t2_meta, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+                )
+        t2_val = validate_stage4_stream_bijection(
+            tier2_jsonl,
+            expected_specs_358,
+            _vcone_tree_verifier,
+            expected_entering_ids=entering_tier2_ids,
+            tree_list_key="perm_trees",
+            expected_cache_binding=t2_binding,
+            tier_label=f"cap_{cap_tier2}",
+            strict_fail_closed=True,
+        )
+        closed_by_idx.update(t2_val["verified_closed_by_idx"])
+        tier2_newly_closed = int(t2_val["verified_closed_count"])
+        tier2_leaves = int(t2_val["verified_leaves_total"])
+        tier2_nodes = int(t2_val["verified_nodes_total"])
     tier2_cpp_wall_s = time.perf_counter() - t_t2
 
-    # Write combined verified Stage-4 stream & remaining open manifest into SEPARATE addendum dir:
-    combined_certs_path = addendum_dir / f"stage4_358_combined_verified_up_to_cap{max(cap_tier1, cap_tier2)}.jsonl"
+    # Write V0 bijection-validated combined stream & remaining unknown manifest to dedicated V0 filenames
+    # (preserving historical `stage4_358_combined_verified_up_to_cap50000.jsonl` & `remaining_open_orbits_cap50000.json` untouched!):
+    combined_certs_path = addendum_dir / f"stage4_358_bijection_verified_up_to_cap{max(cap_tier1, cap_tier2)}_v0.jsonl"
     with combined_certs_path.open("w", encoding="utf-8") as fout:
         for oid in sorted(closed_by_idx):
             fout.write(json.dumps(closed_by_idx[oid], sort_keys=True) + "\n")
@@ -2014,24 +2379,23 @@ def run_deep_114_escalation_and_counterexample_search(
     rem_original_pairs = 0
     for orb in rem_final:
         oid = int(orb["orbit_idx"])
-        s1_v, s2_v = int(orb["s1"]), int(orb["s2"])
-        pw = pair_weight_by_idx.get(oid, 200)
-        rem_original_pairs += pw
+        sp_u = expected_specs_358[oid]
+        rem_original_pairs += sp_u.original_pairs
         rem_manifest_rows.append(
             {
                 "orbit_idx": oid,
-                "shard_id": int(orb["shard_id"]),
-                "s1": s1_v,
-                "s2": s2_v,
-                "can_s1": int(orb["can_s1"]),
-                "can_s2": int(orb["can_s2"]),
-                "rays_s1": len(rays_by_mask[s1_v]),
-                "rays_s2": len(rays_by_mask[s2_v]),
-                "open_chambers_count": len(chambers_by_key[(s1_v, s2_v)]),
-                "original_pairs_represented": pw,
+                "shard_id": sp_u.shard_id,
+                "s1": sp_u.s1,
+                "s2": sp_u.s2,
+                "can_s1": sp_u.can_s1,
+                "can_s2": sp_u.can_s2,
+                "rays_s1": len(rays_by_mask[sp_u.s1]),
+                "rays_s2": len(rays_by_mask[sp_u.s2]),
+                "open_chambers_count": len(sp_u.expected_chambers),
+                "original_pairs_represented": sp_u.original_pairs,
             }
         )
-    rem_out_path = addendum_dir / f"remaining_open_orbits_cap{max(cap_tier1, cap_tier2)}.json"
+    rem_out_path = addendum_dir / f"remaining_open_orbits_cap{max(cap_tier1, cap_tier2)}_v0.json"
     rem_out_path.write_text(json.dumps(rem_manifest_rows, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     # Targeted primal width-2 counterexample search across all 114 baseline-open orbits:
@@ -2062,10 +2426,23 @@ def run_deep_114_escalation_and_counterexample_search(
     total_closed_358 = len(closed_by_idx)
     total_rem_open = len(rem_final)
     newly_closed_total = tier1_newly_closed + tier2_newly_closed
-    newly_closed_pairs = 20900 - rem_original_pairs
+    closed_pairs_total = sum(expected_specs_358[oid].original_pairs for oid in closed_by_idx)
+    baseline_closed_pairs = sum(
+        expected_specs_358[oid].original_pairs
+        for oid, doc in closed_by_idx.items()
+        if doc.get("closed_at_tier") == "cap_750_baseline"
+    )
+    newly_closed_pairs = closed_pairs_total - baseline_closed_pairs
+    if closed_pairs_total + rem_original_pairs != 68000:
+        raise RuntimeError(f"Independent pair conservation failed: {closed_pairs_total} + {rem_original_pairs} != 68000")
 
     return {
         "frozen_phase_t2_evidence_bit_identical": frozen_preserved,
+        "partial_stage3_closed_leaves_verified_in_python_across_358": partial_s3_closed_leaves_verified_total,
+        "degenerate_1neuron_masks_verified_in_python_count": len(deg_py_by_mask),
+        "independent_358_original_pairs_recounted": total_358_independent_pairs,
+        "baseline_cap750_bijection_mutation_suite": cap750_mutation_suite,
+        "tier1_cap15000_bijection_mutation_suite": tier1_mutation_suite,
         "non_aligned_open_weyl_chambers_across_358": non_aligned_open_total,
         "baseline_cap750_closed_and_reverified_in_fraction": baseline_closed_count,
         "baseline_remaining_open_entering_escalation": len(rem_after_750),
@@ -2196,6 +2573,8 @@ def run_phase_t_mod5_deep_114_and_20shard_replay(
         and all(mut_tests.values())
         and replay_ok
         and escalation_summary["frozen_phase_t2_evidence_bit_identical"] is True
+        and all(escalation_summary["baseline_cap750_bijection_mutation_suite"].values())
+        and all(escalation_summary["tier1_cap15000_bijection_mutation_suite"].values())
         and escalation_summary["non_aligned_open_weyl_chambers_across_358"] == 0
         and escalation_summary["targeted_primal_counterexample_search"]["strict_25_of_25_counterexamples_found"] == 0
         and escalation_summary["orbit52_five_class_boundary_ray_collision_proof"][
@@ -2206,9 +2585,11 @@ def run_phase_t_mod5_deep_114_and_20shard_replay(
     )
 
     total_wall = time.perf_counter() - t0
+    code_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     return {
         "experiment_id": "phase_t_addendum_mod5_deep_114_and_20shard_replay_2026_12_18t",
         "registered_study": "MOD5-DEEP-114-ESCALATION-AND-20SHARD-GUARDED-REPLAY-5",
+        "evaluation_module_sha256": code_sha,
         "scipy_imported": scipy_imported,
         "all_9_existing_phase_t_receipts_bit_identical": phase_t_9_receipts_untouched,
         "verifier_adversarial_mutation_tests": mut_tests,

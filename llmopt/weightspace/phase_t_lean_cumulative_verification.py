@@ -68,10 +68,11 @@ def emit_lean_phase_t_suite() -> tuple[str, list[LeanPhaseTCertSpec]]:
             category="t0_exact_g2_503x_refutation_and_outward_returned_float_enclosure",
             theorem_name="pt_cert_1_t0_exact_g2_503x_refutation_and_outward_returned_float_enclosure",
             claim_summary=(
-                "Proves T0 repair: (1) Phase S heuristic multiplier M_old = (135/100)*2^65 strictly violates "
-                "56 * M_old^2 < 35163354183929342559713672979571675776911734187 = 56 * G_exact^2 (by >253,125x in G^2, "
-                "503.115x in G); and (2) outward enclosure |y_true - y_sol| <= d_alg and |y_sol - y_f64| <= d_ulp "
-                "with d_alg + d_ulp <= B <= tol guarantees |y_true - y_f64| <= B <= tol."
+                "Proves two explicit algebraic lemmas supporting T0: (1) exact rational inequality "
+                "56 * ((135/100)*2^65)^2 < 35163354183929342559713672979571675776911734187; and (2) conditional "
+                "triangle-inequality enclosure: ASSUMING component bounds |y_true - y_sol| <= d_alg and "
+                "|y_sol - y_f64| <= d_ulp with d_alg + d_ulp <= B <= tol, concludes |y_true - y_f64| <= B <= tol "
+                "(the component bounds themselves are discharged per instance by exact Fraction arithmetic in Python)."
             ),
             lean_block="\n".join(
                 [
@@ -456,6 +457,62 @@ def verify_lean_phase_t_suite(repo_root: Path) -> dict[str, Any]:
     }
 
 
+def run_negative_lean_formal_mutation_tests(repo_root: Path) -> dict[str, Any]:
+    """Compile 3 intentionally invalid Lean 4 theorem mutations via `lake env lean` and verify
+    that EVERY invalid formal statement fails closed (`returncode != 0`)."""
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+
+    leancheck_dir = repo_root / "scratch" / "leancheck"
+    elan_bin = Path.home() / ".elan" / "bin"
+    env = dict(os.environ)
+    if elan_bin.exists():
+        env["PATH"] = f"{elan_bin}:{env.get('PATH', '')}"
+    lake_exe = shutil.which("lake", path=env.get("PATH"))
+    if lake_exe is None:
+        raise RuntimeError("lake binary not found for negative formal mutation tests")
+
+    neg_cases = {
+        "wrong_rational_inequality_orientation": (
+            "import Mathlib\n"
+            "theorem bad_orient : (56 * ((135 : ℚ) / 100 * (2 : ℚ) ^ 65) ^ 2 > "
+            "(35163354183929342559713672979571675776911734187 : ℚ)) := by norm_num\n"
+        ),
+        "missing_ulp_bound_premise": (
+            "import Mathlib\n"
+            "theorem bad_missing_premise (y_true y_sol y_f64 d_alg B : ℝ) "
+            "(halg : |y_true - y_sol| ≤ d_alg) (hB : d_alg ≤ B) : |y_true - y_f64| ≤ B := by linarith\n"
+        ),
+        "mutated_tightened_conclusion": (
+            "import Mathlib\n"
+            "theorem bad_conclusion (a b d1 d2 : ℝ) (h1 : |a| ≤ d1) (h2 : |b| ≤ d2) : "
+            "|a + b| ≤ (d1 + d2) / 2 := by linarith [abs_add_le a b]\n"
+        ),
+    }
+    results: dict[str, bool] = {}
+    with tempfile.TemporaryDirectory() as td:
+        td_p = Path(td)
+        for name, src in neg_cases.items():
+            fp = td_p / f"{name}.lean"
+            fp.write_text(src, encoding="utf-8")
+            proc = subprocess.run(
+                [lake_exe, "env", "lean", str(fp)],
+                cwd=str(leancheck_dir),
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+            results[name] = (proc.returncode != 0)
+    return {
+        "negative_cases_tested": len(results),
+        "all_negative_mutations_rejected_by_lean": all(results.values()),
+        "per_case_rejected": results,
+    }
+
+
 def run_phase_t_cumulative_lean_240_verification(repo_root: Path) -> dict[str, Any]:
     """Compile and verify all 10 `PT_CERT_1..PT_CERT_10` Lean 4 theorems AND live-reverify
     all 230 historical Phase E–S theorems = `240 / 240` cumulative propositions!"""
@@ -466,6 +523,7 @@ def run_phase_t_cumulative_lean_240_verification(repo_root: Path) -> dict[str, A
     t0 = time.perf_counter()
     pt = verify_lean_phase_t_suite(repo_root)
     hist_230 = verify_lean_phase_s_suite_and_reverify_214(repo_root)
+    neg_formal = run_negative_lean_formal_mutation_tests(repo_root)
     prior_count = int(hist_230["cumulative_lean_propositions_verified"])
     total_checked = prior_count + int(pt["num_theorems_checked"])
 
@@ -482,6 +540,9 @@ def run_phase_t_cumulative_lean_240_verification(repo_root: Path) -> dict[str, A
         "cumulative_240_zero_sorry_zero_native_decide_standard_axioms": bool(
             all_ok and all_no_sorry and all_no_native and all_std_ax and pt["zero_compiler_warnings"]
         ),
+        "negative_lean_formal_mutations_rejected_fail_closed": bool(
+            neg_formal["all_negative_mutations_rejected_by_lean"]
+        ),
     }
 
     return {
@@ -492,6 +553,22 @@ def run_phase_t_cumulative_lean_240_verification(repo_root: Path) -> dict[str, A
         "prior_propositions_count": prior_count,
         "new_phase_t_theorems_verified": pt["num_theorems_checked"],
         "cumulative_lean_propositions_verified": total_checked,
+        "freshly_compiled_propositions_count": total_checked,
+        "cached_from_json_propositions_count": 0,
+        "negative_formal_mutation_audit": neg_formal,
+        "narrowed_formal_scope_disclosure": {
+            "pt_cert_1_scope": (
+                "Proves an exact rational inequality and a conditional triangle-inequality enclosure assuming "
+                "the component algebraic and ULP error bounds."
+            ),
+            "t3_lean_and_axiom_scope": (
+                "Axiom IV=11 checks exact coordinate-wise identities on Track A at n in {4, 8, 16} (28 coordinates); "
+                "T3's five Lean theorems prove Track A's restricted recurrence pattern, op-count identities (including "
+                "B02 count recurrence), and 2x2 butterfly composition laws — NOT six all-size Track B program "
+                "equivalences or compiled C++23 machine integer overflow semantics (which are separately tested by "
+                "the 343-vector UBSan/-O3 harness and static range analyzer)."
+            ),
+        },
         "all_10_new_verified": pt["lean_verified"],
         "all_240_cumulative_verified": bool(all_ok and all_no_sorry and all_no_native and all_std_ax),
         "zero_sorry": all_no_sorry,
