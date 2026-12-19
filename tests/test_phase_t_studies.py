@@ -337,7 +337,7 @@ def test_all_nine_phase_t_receipts_and_prior_121_december_immutability() -> None
         k: v
         for k, v in lock_entries.items()
         if k.startswith("logs/research_2026_12")
-        and not k.startswith(("logs/research_2026_12_18t/", "logs/research_2026_12_19u/"))
+        and k.split("/")[1] < "research_2026_12_18t"
     }
     assert len(dec_prior) == 121
     for rel_k, meta in dec_prior.items():

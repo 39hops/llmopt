@@ -989,7 +989,7 @@ Census: library 215, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | gen | gen_receipt_lock.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×4, TOOLING×9 | 1 | 10 | — | — |
 | gen | gen_regret_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_results_index.py | library | RESULTS, specs, TOOLING | RESULTS×8, specs×20, TOOLING×9 | 1 | 8 | 2 | — |
-| gen | gen_scoreboard.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×4, TOOLING×2 | — | 2 | — | — |
+| gen | gen_scoreboard.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×3, TOOLING×2 | — | 2 | — | — |
 | gen | gen_syndrome_labels.py | results-cited | RESULTS | RESULTS×2 | — | — | 1 | — |
 | grow | grow_mathnative.py | library | RESULTS, specs | RESULTS×1, specs×2 | 1 | — | 1 | — |
 | harvest | harvest_champion.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
@@ -1019,7 +1019,7 @@ Census: library 215, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | render | render_gallery.py | spec-cited | specs | specs×7 | — | — | — | — |
 | render | render_hero_neurons.py | spec-cited | specs | specs×4 | — | — | 1 | — |
 | repro | repro_moe_gt1.py | reproduce-pinned | REPRODUCE, RESULTS | REPRODUCE×1, RESULTS×3 | — | — | — | — |
-| results | results_query.py | library | RESULTS, specs, TOOLING | RESULTS×2, specs×26, TOOLING×9 | — | 5 | — | — |
+| results | results_query.py | library | RESULTS, specs, TOOLING | RESULTS×2, specs×25, TOOLING×9 | — | 5 | — | — |
 | rjob | rjob.py | results-cited | RESULTS, specs, TOOLING | RESULTS×3, specs×3, TOOLING×6 | — | 3 | — | — |
 | sol | sol_enrich_results.py | library | specs | specs×3 | 1 | — | — | — |
 | sol | sol_generate_tables.py | spec-cited | specs | specs×3 | — | — | — | — |

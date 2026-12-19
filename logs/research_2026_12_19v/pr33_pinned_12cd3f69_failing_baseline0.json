@@ -1,0 +1,93 @@
+{
+  "experiment_id": "phase_v0_pr33_pinned_12cd3f69_failing_baseline_2026_12_19v",
+  "pinned_commit_sha": "12cd3f69fde4cf117d3dde8ebf2cb802dfcafbe5",
+  "pinned_branch": "feat/phase-t-discovery-search-controls-and-errata",
+  "base_commit_sha": "d6f26865412ea4dad2f16b728e2995f7c8f4da59",
+  "diagnostic_script_sha256": "8b7d4843d4d5a108a3501c5802cc719235bb10a7f6cc868b0eb684369e11a680",
+  "compiler": "clang++ -std=c++23 -O2 -fsanitize=undefined -fno-sanitize-recover=all",
+  "scipy_imported": false,
+  "process_exit_code": 0,
+  "reproduced_findings": {
+    "ledger_passed_count": 41,
+    "ledger_failed_claims": [],
+    "receipt_locks_matched": 12,
+    "source_hash_mismatches_at_12cd3f69": {
+      "phase_t1_learned_dag_ablation_and_macros0": {
+        "receipt_evaluation_module_sha256_prefix": "b70e8cf6debc",
+        "matched_head_pin": false
+      },
+      "phase_t2_mod5_stage4_audit_and_cad0": {
+        "receipt_evaluation_module_sha256_prefix": "72245582de00",
+        "matched_head_pin": false
+      },
+      "phase_t3_flagship_discovery_plateau_and_self_opt0": {
+        "receipt_evaluation_module_sha256_prefix": "21eb5c400386",
+        "matched_head_pin": false
+      },
+      "phase_t6_optimizer_gauge_geometry0": {
+        "receipt_evaluation_module_sha256_prefix": "3d0a9f3e6f87",
+        "matched_head_pin": false
+      }
+    },
+    "t3_six_arm_receipt_summary": {
+      "LLM_Only_Qwen25_05B": {"transfer_of_6": 0, "b01_to_b06_public_vec_evals": [0, 0, 0, 0, 0, 0], "total_public_vec_evals": 0},
+      "LLM_Only_Qwen3_30B_A3B": {"transfer_of_6": 0, "b01_to_b06_public_vec_evals": [0, 0, 0, 0, 0, 0], "total_public_vec_evals": 0},
+      "LLM_Plus_Verifier_CEGIS_Qwen25_05B": {"transfer_of_6": 6, "b01_to_b06_public_vec_evals": [413, 465, 987, 2499, 1435, 1844], "total_public_vec_evals": 24513},
+      "LLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B": {"transfer_of_6": 6, "b01_to_b06_public_vec_evals": [413, 852, 1379, 2500, 1436, 656], "total_public_vec_evals": 23447},
+      "Symbolic_G0_FlatLoop_Ablation": {"transfer_of_6": 2, "b01_to_b06_public_vec_evals": [938, 571, 938, 938, 938, 239], "total_public_vec_evals": 8943},
+      "Symbolic_G1_Structured": {"transfer_of_6": 6, "b01_to_b06_public_vec_evals": [948, 734, 2048, 2670, 1377, 2278], "total_public_vec_evals": 26812}
+    },
+    "t3_lora_receipt_raw": {
+      "steps_run": 18,
+      "loss_first": 3.4492,
+      "loss_last": 8.8828,
+      "sealed_family_shift_6_verified": 4,
+      "forgetting_on_prefork_solved": 7,
+      "train_wall_s": 1.1351,
+      "total_wall_s": 20.3225,
+      "remaining_search_wall_after_lora_train_s": 4.3649
+    },
+    "t5_spectral_equals_isotropic_all_8_domains": true,
+    "mod5_stage4_resume_accepted_empty_perm_trees": {
+      "line_1863_baseline_cap750": true,
+      "line_1930_tier1_cap15000": true,
+      "line_1976_tier2_cap50000": true
+    },
+    "t0_rational_2col_ls_returned_bound_passed": 300,
+    "t7_finite_horizon_false_certified_bounded": {
+      "tip_k100_h51": ["CERTIFIED_BOUNDED", null],
+      "tip_k100_h52": ["CERTIFIED_ESCAPED", 52],
+      "tip_k1500_h751": ["CERTIFIED_BOUNDED", null],
+      "tip_k1500_h752": ["CERTIFIED_ESCAPED", 752]
+    },
+    "t6_clean_synthetic_96way_gauge_recovery": {
+      "matched_of_96": 96,
+      "max_scale_error": 1.7763568394002505e-15
+    },
+    "t4_haar_aliasing_reproduction": {
+      "disjoint_output": [5.0, -2.0, -0.707107, -0.707107],
+      "aliased_output": [3.146446, -0.146447, -0.707107, -3.328427]
+    },
+    "t3_b05_n4096_overflow_reproduction": {
+      "all_343_python_bigint_comparisons_exact": true,
+      "b05_all_sealed_sizes_64_to_4096_exact_flag": true,
+      "b05_n4096_fits_signed_int64_flag": false,
+      "b05_independent_first_coeff": "-17509995351216488448",
+      "ubsan_binary_exit_code": -6,
+      "ubsan_error": "runtime error: signed integer overflow: -8754997675608244224 + -8754997675608244224 cannot be represented in type 'long long'"
+    },
+    "t3_negative_control_statuses": {
+      "task_7": "UNSOLVED_BUDGET",
+      "task_8": "UNSOLVED_BUDGET",
+      "task_9": "ABSTAIN_AMBIGUOUS",
+      "task_10": "ABSTAIN_AMBIGUOUS",
+      "task_11": "UNSOLVED_BUDGET",
+      "task_12": "UNSOLVED_BUDGET"
+    },
+    "relay_one_pass_real_row_support": {
+      "M2": [64],
+      "M4": [64]
+    }
+  },
+  "verbatim_stdout": "Ledger 41 []\nphase_t0_numer 4c3a2e911843 matched\nphase_t1_learn b70e8cf6debc SOURCE MISMATCH\nphase_t2_mod5_ 72245582de00 SOURCE MISMATCH\nphase_t3_flags 21eb5c400386 SOURCE MISMATCH\nphase_t4_struc 78ccfcecc374 matched\nphase_t5_domai 953f0205ead8 matched\nphase_t6_optim 3d0a9f3e6f87 SOURCE MISMATCH\nphase_t7_bound 9a606a51d345 matched\nphase_t_lean_c cab32bfadf72 matched\nReceipt locks matched 12\nLLM_Only_Qwen25_05B 0 [0, 0, 0, 0, 0, 0] 0\nLLM_Only_Qwen3_30B_A3B 0 [0, 0, 0, 0, 0, 0] 0\nLLM_Plus_Verifier_CEGIS_Qwen25_05B 6 [413, 465, 987, 2499, 1435, 1844] 24513\nLLM_Plus_Verifier_CEGIS_Qwen3_30B_A3B 6 [413, 852, 1379, 2500, 1436, 656] 23447\nSymbolic_G0_FlatLoop_Ablation 2 [938, 571, 938, 938, 938, 239] 8943\nSymbolic_G1_Structured 6 [948, 734, 2048, 2670, 1377, 2278] 26812\nLoRA receipt {'adapter_reset_lora_b_norm': 0.0, 'dev_16_verified': 3, 'forgetting_on_prefork_solved': 7, 'frozen_base_max_abs_diff': 0.0, 'llm_calls_charged': 24, 'lora_frobenius_weight_delta': 7.509971, 'lora_modules_attached': 42, 'loss_first': 3.4492, 'loss_last': 8.8828, 'public_vec_evals_total': 24509, 'remaining_search_wall_after_lora_train_s': 4.3649, 'sealed_family_shift_6_verified': 4, 'sealed_fresh_compositional_8_after_adapter_reset': 0, 'sealed_fresh_compositional_8_verified': 0, 'shuffle_feedback_control': False, 'steps_run': 18, 'total_wall_s': 20.3225, 'train_wall_s': 1.1351, 'trainable_lora_parameters': 1099776, 'weights_actually_changed': True}\nSpectral same as isotropic True\nStage 4 line 1863 accepted empty tree list? True\nStage 4 line 1930 accepted empty tree list? True\nStage 4 line 1976 accepted empty tree list? True\nRational returned-bound comparisons passed 300\nTip 100 horizon 51 CERTIFIED_BOUNDED None\nTip 100 horizon 52 CERTIFIED_ESCAPED 52\nTip 1500 horizon 751 CERTIFIED_BOUNDED None\nTip 1500 horizon 752 CERTIFIED_ESCAPED 752\nGauge matching synthetic clean 96 of 96, scale error 1.7763568394002505e-15\nbinary status 0 5.000000 3.146446\n-2.000000 -0.146447\n-0.707107 -0.707107\n-0.707107 -3.328427 \n0 652 VERIFIED True True\n1 948 VERIFIED True True\n2 734 VERIFIED True True\n3 2048 VERIFIED True True\n4 2670 VERIFIED True True\n5 1377 VERIFIED True False\nB05 independent first coefficient -17509995351216488448\nbinary status -6  <stdin>:17:47: runtime error: signed integer overflow: -8754997675608244224 + -8754997675608244224 cannot be represented in type 'long long'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior <stdin>:17:47\n6 2278 VERIFIED True True\n7 UNSOLVED_BUDGET\n8 UNSOLVED_BUDGET\n9 ABSTAIN_AMBIGUOUS\n10 ABSTAIN_AMBIGUOUS\n11 UNSOLVED_BUDGET\n12 UNSOLVED_BUDGET\nRelay one-pass real-row support 2 [64]\nRelay one-pass real-row support 4 [64]"
+}

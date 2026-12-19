@@ -1181,6 +1181,52 @@
           "threshold": true
         }
       ]
+    },
+    {
+      "claim_id": "V0_AUDIT_CLOSURE_20_ITEMS_AND_U_INTEGRATION",
+      "study_id": "V0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Phase V0 closes all 20 PR #33 and Phase U audit items (18 FIXED, 1 DISPROVED_WITH_EVIDENCE, 1 WITHDRAWN, 0 BLOCKED), separates U1 M=4 real-row support (64.0) from parity connectivity (1 component), restores 0.0% token flips on 24-layer Qwen2.5-0.5B bias-aware GQA v_proj+v_bias gauges, and verifies 96/101 U3 H-cone closures leaving 5 Shard-18 open orbits (750 pairs).",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v0_audit_closure.json",
+      "expected_experiment_id": "phase_v0_pr33_and_phase_u_audit_closure_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v0_audit_closure.py",
+      "require_head_module_sha256": true,
+      "field_path": "closure_table_schema_check/zero_blocked_items",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "closure_table_schema_check/total_items",
+          "direction": "==",
+          "threshold": 20
+        },
+        {
+          "field_path": "v0_4_u1_support_vs_connectivity_audit/m4_before_lr4_real_row_nnz",
+          "direction": "==",
+          "threshold": 64.0
+        },
+        {
+          "field_path": "v0_4_u1_support_vs_connectivity_audit/m4_before_lr4_components",
+          "direction": "==",
+          "threshold": 1
+        },
+        {
+          "field_path": "v0_4_u5_qwen25_05b_bias_aware_gqa_gauge_audit/valid_bias_aware_gqa_v_o_24layers/overall_token_flip_rate",
+          "direction": "==",
+          "threshold": 0.0
+        },
+        {
+          "field_path": "v0_1_u3_96_hcone_bijection_replay/validated_remaining_open_orbits_count",
+          "direction": "==",
+          "threshold": 5
+        },
+        {
+          "field_path": "v0_1_u3_96_hcone_bijection_replay/validated_remaining_open_original_pairs",
+          "direction": "==",
+          "threshold": 750
+        }
+      ]
     }
   ]
 }

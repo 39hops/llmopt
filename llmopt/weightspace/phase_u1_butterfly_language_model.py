@@ -314,7 +314,8 @@ def np_complex_discrete_roots_forward(x: np.ndarray, root_indices: np.ndarray, n
 
 
 def measure_matrix_mixing_stats(mat: np.ndarray, tol: float = 1e-6) -> dict[str, float]:
-    """Compute basis-vector spread, participation ratio (`1 / sum_j W_{ij}^4`), row nnz,
+    """Compute basis-vector spread, participation ratio (`1 / sum_j W_{ij}^4`), real-row nnz support,
+    undirected channel connected components, even/odd cross-parity energy fraction,
     orthogonality error `||W^T W - I||_max`, and max impulse magnitude."""
     d = mat.shape[0]
     assert mat.shape == (d, d)
@@ -325,12 +326,106 @@ def measure_matrix_mixing_stats(mat: np.ndarray, tol: float = 1e-6) -> dict[str,
     # Participation ratio per basis impulse `e_i @ W`: `(sum_j W_{ij}^2)^2 / sum_j W_{ij}^4` in `[1, d]`
     ipr = (row_norms_sq * row_norms_sq) / np.maximum(1e-30, np.sum(w64**4, axis=1))
     l1_spread_sq = (np.sum(np.abs(w64), axis=1) ** 2) / row_norms_sq
+
+    # Undirected bipartite/channel coupling graph on `{0..d-1}` (`i ~ j` iff `|W_{ij}| > tol` or `|W_{ji}| > tol` or `∃k: |W_{ki}|>tol & |W_{kj}|>tol`):
+    adj = (np.abs(w64) > tol) | (np.abs(w64.T) > tol)
+    visited = [False] * d
+    n_components = 0
+    for start in range(d):
+        if not visited[start]:
+            n_components += 1
+            stack = [start]
+            visited[start] = True
+            while stack:
+                u = stack.pop()
+                nbrs = np.flatnonzero(adj[u])
+                for v in nbrs:
+                    vi = int(v)
+                    if not visited[vi]:
+                        visited[vi] = True
+                        stack.append(vi)
+
+    total_energy = max(1e-30, float(np.sum(w64 * w64)))
+    cross_energy = float(np.sum(w64[0::2, 1::2] ** 2) + np.sum(w64[1::2, 0::2] ** 2))
+    cross_parity_frac = cross_energy / total_energy
+    mean_nnz = round(float(np.mean(nnz_rows)), 4)
     return {
         "orthogonality_max_err": round(orth_err, 16),
-        "mean_nnz_per_impulse": round(float(np.mean(nnz_rows)), 4),
+        "mean_nnz_per_impulse": mean_nnz,
+        "real_row_nnz_support": mean_nnz,
+        "connected_components": int(n_components),
+        "cross_parity_energy_fraction": round(cross_parity_frac, 6),
         "effective_support_participation_ratio": round(float(np.mean(ipr)), 4),
         "l1_spread_sq_mean": round(float(np.mean(l1_spread_sq)), 4),
         "impulse_max_abs_mean": round(float(np.mean(np.max(np.abs(w64), axis=1))), 6),
+    }
+
+
+def audit_u1_m2_m4_real_support_vs_connectivity(d: int = 128, seed: int = 20261219) -> dict[str, Any]:
+    """V0.4 Phase U integration audit: separate real-row nonzero support from parity-component
+    connectivity on the actual `U1` complex-root butterfly before (`r = 0`) and after `LR4` (`r = 4`).
+
+    For a single distinct-stride pass (`k_c = log2(d/2)` stages, `span = 1 << s`, adjacent real channels
+    `(2j, 2j+1)` paired as complex inputs, `(u, v) -> ((u + e^{i theta} v)/sqrt(2), (u - e^{i theta} v)/sqrt(2))`),
+    each complex output has exactly ONE root-valued path from each of the `d/2` complex inputs. When all
+    roots lie in `{+-1, +-i}` (`M = 2` or `M = 4`), multiplying `(vr, vi)` by `{+-1, +-i}` selects either
+    `+-vr` or `+-vi` (never a nonzero linear combination of both!), so EVERY real output row receives
+    exactly ONE real component per complex input pair (`d/2` nonzeros = `64` at `d = 128`) for BOTH `M = 2`
+    and `M = 4` before `LR4`! What changes from `M = 2` to `M = 4` is graph parity connectivity
+    (`connected_components`: `2 -> 1`; `cross_parity_energy_fraction`: `0.0 -> ~0.5`), whereas `M >= 8`
+    non-axis roots (`cos theta != 0` and `sin theta != 0`) or adding `LR4` raises real-row `nnz` to `d` (`128`).
+    """
+    rng = np.random.default_rng(seed)
+    d_c = d // 2
+    k_c = int(round(math.log2(d_c)))
+    eye = np.eye(d, dtype=np.float32)
+    u_lr = (rng.standard_normal((d, 4)) * (0.15 / math.sqrt(d))).astype(np.float32)
+    v_lr = (rng.standard_normal((4, d)) * 0.15).astype(np.float32)
+    lr4 = u_lr @ v_lr
+
+    arms: dict[str, Any] = {}
+    for m_roots in (2, 4, 8, 16):
+        if m_roots == 2:
+            # Mix +1 and -1 deterministically
+            q_idx = rng.integers(0, 2, size=(k_c, d_c // 2), dtype=np.uint8)
+        elif m_roots == 4:
+            # Balanced {0, 1, 2, 3} -> {+1, +i, -1, -i} across stages so parity mixing is active
+            q_idx = np.fromfunction(
+                lambda s, j: ((s * 3 + j * 5 + 1) % 4), (k_c, d_c // 2), dtype=int
+            ).astype(np.uint8)
+        else:
+            # Include non-axis roots (odd multiples of 2*pi/M) + general draws
+            q_idx = rng.integers(0, m_roots, size=(k_c, d_c // 2), dtype=np.uint8)
+            q_idx[0, :] = np.where((q_idx[0, :] % (m_roots // 4)) == 0, 1, q_idx[0, :])
+        mat_r0 = np_complex_discrete_roots_forward(eye, q_idx, m_roots)
+        mat_r4 = mat_r0 + lr4
+        arms[f"Complex_Roots_M{m_roots}"] = {
+            "n_roots": m_roots,
+            "stages_k_c": k_c,
+            "complex_pairs_d_c": d_c,
+            "before_lr4_r0": measure_matrix_mixing_stats(mat_r0),
+            "after_lr4_r4": measure_matrix_mixing_stats(mat_r4),
+        }
+
+    return {
+        "width_d": d,
+        "complex_pairs_d_c": d_c,
+        "distinct_stride_stages_k_c": k_c,
+        "complex_channel_pairing": "adjacent_(2j,2j+1)",
+        "stage_stride_schedule": [1 << s for s in range(k_c)],
+        "root_placement": "twiddle_on_second_branch_(u+-exp(i*theta)*v)/sqrt(2)",
+        "arms": arms,
+        "m2_before_lr4_real_row_nnz": arms["Complex_Roots_M2"]["before_lr4_r0"]["real_row_nnz_support"],
+        "m4_before_lr4_real_row_nnz": arms["Complex_Roots_M4"]["before_lr4_r0"]["real_row_nnz_support"],
+        "m2_before_lr4_components": arms["Complex_Roots_M2"]["before_lr4_r0"]["connected_components"],
+        "m4_before_lr4_components": arms["Complex_Roots_M4"]["before_lr4_r0"]["connected_components"],
+        "m4_after_lr4_real_row_nnz": arms["Complex_Roots_M4"]["after_lr4_r4"]["real_row_nnz_support"],
+        "audit_finding_confirmed_both_m2_and_m4_have_d_over_2_real_nnz_before_lr4": (
+            arms["Complex_Roots_M2"]["before_lr4_r0"]["real_row_nnz_support"] == float(d_c)
+            and arms["Complex_Roots_M4"]["before_lr4_r0"]["real_row_nnz_support"] == float(d_c)
+            and arms["Complex_Roots_M2"]["before_lr4_r0"]["connected_components"] == 2
+            and arms["Complex_Roots_M4"]["before_lr4_r0"]["connected_components"] == 1
+        ),
     }
 
 

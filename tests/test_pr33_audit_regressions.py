@@ -484,3 +484,67 @@ def test_claim_ledger_head_source_sha_and_cross_field_mutations_fail_closed() ->
         bad_doc[mut_field] = bad_val
         res_bad = verify_claim_ledger(ledger, REPO_ROOT, override_receipts={rec_rel: bad_doc})
         assert res_bad["all_passed"] is False, f"Claim ledger failed to reject mutation {mut_field}={bad_val!r}"
+
+    # Also verify the real merged claim ledger in docs/phase_s_t_claim_ledger.json passes 100%:
+    real_ledger = json.loads((REPO_ROOT / "docs" / "phase_s_t_claim_ledger.json").read_text(encoding="utf-8"))
+    real_res = verify_claim_ledger(real_ledger, REPO_ROOT)
+    assert real_res["all_passed"] is True, real_res["failed_claims"]
+
+
+def test_t3_repaired_receipt_no_silent_fallback_and_monotonic_16_retention() -> None:
+    rec = json.loads(
+        (
+            REPO_ROOT
+            / "logs"
+            / "research_2026_12_18t"
+            / "phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert rec["all_verdicts_pass"] is True
+    for prov in rec["model_provenance_no_silent_fallback"].values():
+        assert prov["silent_fallback_permitted"] is False
+    nine_arms = rec["t3_a_and_b1_b2_discovery_vs_recall_and_grammar_ablation"]["nine_arm_results"]
+    assert len(nine_arms) == 9
+    assert "Symbolic_G1_Random_Prior_Control" in nine_arms
+    assert "Symbolic_G1_Shuffled_Order_Control" in nine_arms
+    assert nine_arms["LLM_Proposal_Only_Verified_No_Fallback_30B"]["track_b_identifiable_sealed_transfer_of_6"] == 0
+    wall_branches = rec["t3_c_plateau_hypothesis_equal_compute_forks"]["operational_plateau_fork_comparison"][
+        "wall_matched_monotonic_deadline_branches"
+    ]
+    for b_obj in wall_branches.values():
+        assert b_obj["retention_audit"]["all_16_original_tasks_evaluated"] is True
+        assert len(b_obj["retention_audit"]["per_example_predictions_16"]) == 16
+    assert wall_branches["4b_Live_MLX_LoRA_Adapter_Qwen25_05B"]["forgetting_on_prefork_solved"] == 0
+
+
+def test_v0_audit_closure_table_and_u_integration_checks() -> None:
+    from llmopt.weightspace.phase_u1_butterfly_language_model import (
+        audit_u1_m2_m4_real_support_vs_connectivity,
+    )
+    from llmopt.weightspace.phase_v0_audit_closure import validate_closure_table_schema
+
+    u1_aud = audit_u1_m2_m4_real_support_vs_connectivity(d=128)
+    assert u1_aud["m2_before_lr4_real_row_nnz"] == 64.0
+    assert u1_aud["m4_before_lr4_real_row_nnz"] == 64.0
+    assert u1_aud["m2_before_lr4_components"] == 2
+    assert u1_aud["m4_before_lr4_components"] == 1
+    assert u1_aud["m4_after_lr4_real_row_nnz"] >= 127.9
+
+    closure_path = REPO_ROOT / "logs" / "research_2026_12_19v" / "phase_v0_audit_closure.json"
+    if closure_path.is_file():
+        doc = json.loads(closure_path.read_text(encoding="utf-8"))
+        assert doc["all_verdicts_pass"] is True
+        assert doc["scipy_imported"] is False
+        chk = validate_closure_table_schema(doc["closure_table"], REPO_ROOT)
+        assert chk["total_items"] >= 20
+        assert chk["zero_empty_fields"] is True
+        assert chk["zero_blocked_items"] is True
+        u3_rep = doc["v0_1_u3_96_hcone_bijection_replay"]
+        assert u3_rep["entering_v0_1_unknown_orbits"] == 101
+        assert u3_rep["verified_hcone_closed_orbits"] == 96
+        assert u3_rep["validated_remaining_open_orbits_count"] == 5
+        assert u3_rep["validated_remaining_open_original_pairs"] == 750
+        assert u3_rep["all_mutations_rejected_fail_closed"] is True
+        u5_rep = doc["v0_4_u5_qwen25_05b_bias_aware_gqa_gauge_audit"]
+        assert u5_rep["valid_bias_aware_gqa_v_o_24layers"]["overall_token_flip_rate"] == 0.0
+        assert u5_rep["invalid_unscaled_v_bias_negative_control_24layers"]["overall_token_flip_rate"] >= 0.30

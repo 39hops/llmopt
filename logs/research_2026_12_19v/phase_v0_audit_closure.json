@@ -1,0 +1,598 @@
+{
+  "experiment_id": "phase_v0_pr33_and_phase_u_audit_closure_2026_12_19v",
+  "evaluation_module_sha256": "6fcb44c515c99a9c1cda75687ebfcde748c3ea438c7339af3914208f6709845b",
+  "scipy_imported": false,
+  "reviewed_pr33_pinned_head": "12cd3f69fde4cf117d3dde8ebf2cb802dfcafbe5",
+  "corrected_pr33_branch_head": "0c5eff37a481862459a5c8ba9883a1502343b018",
+  "phase_u_reported_head": "2c2bb9b0654e73b33ac845fc7e34495d64a60569",
+  "integrated_phase_v_merge_head": "dcebd767d3b2409bc1b418b23e4709ba5bfc9e04",
+  "pinned_failing_baseline_receipt": "logs/research_2026_12_19v/pr33_pinned_12cd3f69_failing_baseline0.json",
+  "historical_12cd3f69_receipts_modified_count": 0,
+  "claim_ledger_summary": {
+    "all_passed": true,
+    "total_claims": 72,
+    "passed_count": 72,
+    "failed_count": 0
+  },
+  "v0_4_u1_support_vs_connectivity_audit": {
+    "width_d": 128,
+    "complex_pairs_d_c": 64,
+    "distinct_stride_stages_k_c": 6,
+    "complex_channel_pairing": "adjacent_(2j,2j+1)",
+    "stage_stride_schedule": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "root_placement": "twiddle_on_second_branch_(u+-exp(i*theta)*v)/sqrt(2)",
+    "arms": {
+      "Complex_Roots_M2": {
+        "n_roots": 2,
+        "stages_k_c": 6,
+        "complex_pairs_d_c": 64,
+        "before_lr4_r0": {
+          "orthogonality_max_err": 2.384185649e-07,
+          "mean_nnz_per_impulse": 64.0,
+          "real_row_nnz_support": 64.0,
+          "connected_components": 2,
+          "cross_parity_energy_fraction": 0.0,
+          "effective_support_participation_ratio": 64.0,
+          "l1_spread_sq_mean": 64.0,
+          "impulse_max_abs_mean": 0.125
+        },
+        "after_lr4_r4": {
+          "orthogonality_max_err": 0.0282661802282169,
+          "mean_nnz_per_impulse": 127.9844,
+          "real_row_nnz_support": 127.9844,
+          "connected_components": 1,
+          "cross_parity_energy_fraction": 0.001108,
+          "effective_support_participation_ratio": 63.8645,
+          "l1_spread_sq_mean": 67.0916,
+          "impulse_max_abs_mean": 0.133837
+        }
+      },
+      "Complex_Roots_M4": {
+        "n_roots": 4,
+        "stages_k_c": 6,
+        "complex_pairs_d_c": 64,
+        "before_lr4_r0": {
+          "orthogonality_max_err": 2.384185649e-07,
+          "mean_nnz_per_impulse": 64.0,
+          "real_row_nnz_support": 64.0,
+          "connected_components": 1,
+          "cross_parity_energy_fraction": 0.5,
+          "effective_support_participation_ratio": 64.0,
+          "l1_spread_sq_mean": 64.0,
+          "impulse_max_abs_mean": 0.125
+        },
+        "after_lr4_r4": {
+          "orthogonality_max_err": 0.0441439867930957,
+          "mean_nnz_per_impulse": 127.9844,
+          "real_row_nnz_support": 127.9844,
+          "connected_components": 1,
+          "cross_parity_energy_fraction": 0.500039,
+          "effective_support_participation_ratio": 63.8636,
+          "l1_spread_sq_mean": 67.0938,
+          "impulse_max_abs_mean": 0.134044
+        }
+      },
+      "Complex_Roots_M8": {
+        "n_roots": 8,
+        "stages_k_c": 6,
+        "complex_pairs_d_c": 64,
+        "before_lr4_r0": {
+          "orthogonality_max_err": 3.092753567e-07,
+          "mean_nnz_per_impulse": 96.0,
+          "real_row_nnz_support": 96.0,
+          "connected_components": 1,
+          "cross_parity_energy_fraction": 0.494141,
+          "effective_support_participation_ratio": 86.7134,
+          "l1_spread_sq_mean": 93.6275,
+          "impulse_max_abs_mean": 0.123856
+        },
+        "after_lr4_r4": {
+          "orthogonality_max_err": 0.0331177411781184,
+          "mean_nnz_per_impulse": 127.9844,
+          "real_row_nnz_support": 127.9844,
+          "connected_components": 1,
+          "cross_parity_energy_fraction": 0.493871,
+          "effective_support_participation_ratio": 86.3717,
+          "l1_spread_sq_mean": 95.3729,
+          "impulse_max_abs_mean": 0.1316
+        }
+      },
+      "Complex_Roots_M16": {
+        "n_roots": 16,
+        "stages_k_c": 6,
+        "complex_pairs_d_c": 64,
+        "before_lr4_r0": {
+          "orthogonality_max_err": 3.29881462e-07,
+          "mean_nnz_per_impulse": 110.3438,
+          "real_row_nnz_support": 110.3438,
+          "connected_components": 1,
+          "cross_parity_energy_fraction": 0.499983,
+          "effective_support_participation_ratio": 84.9885,
+          "l1_spread_sq_mean": 99.8181,
+          "impulse_max_abs_mean": 0.123833
+        },
+        "after_lr4_r4": {
+          "orthogonality_max_err": 0.0411815978287242,
+          "mean_nnz_per_impulse": 128.0,
+          "real_row_nnz_support": 128.0,
+          "connected_components": 1,
+          "cross_parity_energy_fraction": 0.499984,
+          "effective_support_participation_ratio": 84.5736,
+          "l1_spread_sq_mean": 100.6536,
+          "impulse_max_abs_mean": 0.131172
+        }
+      }
+    },
+    "m2_before_lr4_real_row_nnz": 64.0,
+    "m4_before_lr4_real_row_nnz": 64.0,
+    "m2_before_lr4_components": 2,
+    "m4_before_lr4_components": 1,
+    "m4_after_lr4_real_row_nnz": 127.9844,
+    "audit_finding_confirmed_both_m2_and_m4_have_d_over_2_real_nnz_before_lr4": true
+  },
+  "v0_4_u5_qwen25_05b_bias_aware_gqa_gauge_audit": {
+    "valid_bias_aware_gqa_v_o_24layers": {
+      "max_float_logit_abs_diff": 0.000256,
+      "mean_24layer_kl_nats": 0.0,
+      "mean_perplexity": 14.7091,
+      "mean_top1_top2_margin": 2.31099,
+      "overall_token_flip_rate": 0.0,
+      "eval_tok_per_s": 308.37,
+      "per_domain": {
+        "math_symbolic": {
+          "mean_kl_nats": 0.0,
+          "perplexity": 7.8681,
+          "mean_top1_top2_margin": 1.97282,
+          "token_flip_rate": 0.0
+        },
+        "python_code": {
+          "mean_kl_nats": 0.0,
+          "perplexity": 3.6255,
+          "mean_top1_top2_margin": 3.18307,
+          "token_flip_rate": 0.0
+        },
+        "physics_prose": {
+          "mean_kl_nats": -0.0,
+          "perplexity": 27.8666,
+          "mean_top1_top2_margin": 2.18857,
+          "token_flip_rate": 0.0
+        },
+        "structured_json": {
+          "mean_kl_nats": 0.0,
+          "perplexity": 58.888,
+          "mean_top1_top2_margin": 1.89951,
+          "token_flip_rate": 0.0
+        }
+      }
+    },
+    "invalid_unscaled_v_bias_negative_control_24layers": {
+      "max_float_logit_abs_diff": 19.869598,
+      "mean_24layer_kl_nats": 1.278362,
+      "mean_perplexity": 44.9792,
+      "mean_top1_top2_margin": 1.61339,
+      "overall_token_flip_rate": 0.450185,
+      "eval_tok_per_s": 304.91,
+      "per_domain": {
+        "math_symbolic": {
+          "mean_kl_nats": 1.0391627,
+          "perplexity": 22.739,
+          "mean_top1_top2_margin": 1.52508,
+          "token_flip_rate": 0.442478
+        },
+        "python_code": {
+          "mean_kl_nats": 1.063513,
+          "perplexity": 10.271,
+          "mean_top1_top2_margin": 2.31407,
+          "token_flip_rate": 0.353659
+        },
+        "physics_prose": {
+          "mean_kl_nats": 1.1667312,
+          "perplexity": 97.1291,
+          "mean_top1_top2_margin": 1.38403,
+          "token_flip_rate": 0.473684
+        },
+        "structured_json": {
+          "mean_kl_nats": 1.8440414,
+          "perplexity": 180.4309,
+          "mean_top1_top2_margin": 1.23038,
+          "token_flip_rate": 0.535294
+        }
+      }
+    },
+    "valid_swiglu_up_down_24layers": {
+      "max_float_logit_abs_diff": 0.00026,
+      "mean_24layer_kl_nats": -0.0,
+      "mean_perplexity": 14.7091,
+      "mean_top1_top2_margin": 2.31099,
+      "overall_token_flip_rate": 0.0,
+      "eval_tok_per_s": 306.29,
+      "per_domain": {
+        "math_symbolic": {
+          "mean_kl_nats": 0.0,
+          "perplexity": 7.8681,
+          "mean_top1_top2_margin": 1.97282,
+          "token_flip_rate": 0.0
+        },
+        "python_code": {
+          "mean_kl_nats": -0.0,
+          "perplexity": 3.6255,
+          "mean_top1_top2_margin": 3.18307,
+          "token_flip_rate": 0.0
+        },
+        "physics_prose": {
+          "mean_kl_nats": 0.0,
+          "perplexity": 27.8666,
+          "mean_top1_top2_margin": 2.18857,
+          "token_flip_rate": 0.0
+        },
+        "structured_json": {
+          "mean_kl_nats": 0.0,
+          "perplexity": 58.8878,
+          "mean_top1_top2_margin": 1.89951,
+          "token_flip_rate": 0.0
+        }
+      }
+    },
+    "invalid_silu_gate_negative_control_24layers": {
+      "max_float_logit_abs_diff": 21.848278,
+      "mean_24layer_kl_nats": 2.0243947,
+      "mean_perplexity": 102.4865,
+      "mean_top1_top2_margin": 1.72867,
+      "overall_token_flip_rate": 0.566421,
+      "eval_tok_per_s": 308.29,
+      "per_domain": {
+        "math_symbolic": {
+          "mean_kl_nats": 2.2648388,
+          "perplexity": 92.637,
+          "mean_top1_top2_margin": 1.62503,
+          "token_flip_rate": 0.610619
+        },
+        "python_code": {
+          "mean_kl_nats": 1.8610437,
+          "perplexity": 20.4285,
+          "mean_top1_top2_margin": 2.44393,
+          "token_flip_rate": 0.47561
+        },
+        "physics_prose": {
+          "mean_kl_nats": 1.9033295,
+          "perplexity": 205.4439,
+          "mean_top1_top2_margin": 1.53832,
+          "token_flip_rate": 0.6
+        },
+        "structured_json": {
+          "mean_kl_nats": 2.0683667,
+          "perplexity": 283.7612,
+          "mean_top1_top2_margin": 1.30739,
+          "token_flip_rate": 0.605882
+        }
+      }
+    }
+  },
+  "v0_1_u3_96_hcone_bijection_replay": {
+    "vcone_stage4_chain_verified": {
+      "entering_orbits": 358,
+      "entering_original_pairs": 68000,
+      "cap750_closed": 244,
+      "cap15000_newly_closed": 13,
+      "cap50000_newly_closed": 0,
+      "cumulative_vcone_closed": 257,
+      "remaining_entering_u3": 101,
+      "remaining_entering_u3_pairs": 18500
+    },
+    "hcone_stream_relpath": "logs/mod5_u3_hcone_2026_12_19u/hcone_101_orbits_cap4000_d36.jsonl",
+    "hcone_stream_sha256": "fffa0022d169a3e7140b63c989604315fdeca443d6ee652c0b1c4f58e6b9ec02",
+    "entering_v0_1_unknown_orbits": 101,
+    "entering_v0_1_original_pairs": 18500,
+    "verified_hcone_closed_orbits": 96,
+    "verified_hcone_closed_original_pairs": 17750,
+    "verified_hcone_chambers_total": 133,
+    "verified_hcone_leaves_total": 6992,
+    "verified_hcone_nodes_total": 13851,
+    "mutation_suite_total": 14,
+    "mutation_suite_rejected": 14,
+    "mutation_suite_detail": {
+      "clean_genuine_stream_passes": true,
+      "reject_closed_with_empty_tree_list": true,
+      "reject_absent_file": true,
+      "reject_empty_file": true,
+      "reject_truncated_json_line": true,
+      "reject_missing_orbit_row": true,
+      "reject_duplicated_orbit_row": true,
+      "reject_swapped_s1_s2_masks": true,
+      "reject_redirected_orbit_id": true,
+      "reject_extra_unexpected_orbit_row": true,
+      "reject_partially_missing_one_chamber": true,
+      "reject_missing_chamber_replaced_by_duplicate_preserving_count": true,
+      "reject_stale_or_missing_cache_binding": true,
+      "failed_resume_never_pollutes_aggregate": true
+    },
+    "all_mutations_rejected_fail_closed": true,
+    "validated_remaining_open_orbits_count": 5,
+    "validated_remaining_open_original_pairs": 750,
+    "validated_remaining_open_ids": [
+      319,
+      320,
+      327,
+      328,
+      329
+    ],
+    "validated_remaining_open_records": [
+      {
+        "orbit_idx": 319,
+        "shard_id": 18,
+        "s1": 507375,
+        "s2": 33062646,
+        "can_s1": 507375,
+        "can_s2": 33062646,
+        "original_pairs": 200,
+        "open_chambers_count": 1
+      },
+      {
+        "orbit_idx": 320,
+        "shard_id": 18,
+        "s1": 507375,
+        "s2": 33062902,
+        "can_s1": 507375,
+        "can_s2": 33062902,
+        "original_pairs": 200,
+        "open_chambers_count": 2
+      },
+      {
+        "orbit_idx": 327,
+        "shard_id": 18,
+        "s1": 507375,
+        "s2": 33193718,
+        "can_s1": 507375,
+        "can_s2": 33193718,
+        "original_pairs": 100,
+        "open_chambers_count": 1
+      },
+      {
+        "orbit_idx": 328,
+        "shard_id": 18,
+        "s1": 507375,
+        "s2": 33193974,
+        "can_s1": 507375,
+        "can_s2": 33193974,
+        "original_pairs": 200,
+        "open_chambers_count": 1
+      },
+      {
+        "orbit_idx": 329,
+        "shard_id": 18,
+        "s1": 507375,
+        "s2": 33259510,
+        "can_s1": 507375,
+        "can_s2": 33259510,
+        "original_pairs": 50,
+        "open_chambers_count": 4
+      }
+    ],
+    "exact_match_with_u3_reported_ids": true,
+    "exact_match_with_u3_reported_canonical_masks": true,
+    "differences_from_t_and_u_open_sets": [],
+    "general_width_bound_retained": "2 <= d_min^{1L-add-ReLU}(5) <= 3",
+    "replay_wall_s": 134.882
+  },
+  "closure_table": [
+    {
+      "item_id": "V0.1-P0-MOD5-RESUME-EMPTY-TREES-ACCEPTANCE",
+      "source": "pr33_audit.md L17-26; phase_v_carbon_relay.md V0.1 L20",
+      "original_evidence": "logs/research_2026_12_19v/pr33_pinned_12cd3f69_failing_baseline0.json (phase_t_mod5_deep_114_and_20shard_replay.py L1863/L1930/L1976 accepted synthetic closed=true, perm_trees=[] in isolation)",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_mod5_stage4_and_stage3_bijection_validator_rejects_empty_trees_and_12_mutations",
+      "corrected_commit": "62185b6754b384aff12939a938ef54ac31c5e51d",
+      "new_receipt": "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay_v0_repaired0.json",
+      "corrected_claim_text": "All fresh and resumed Stage-4/H-cone streams route through mod5_bijection_validator.validate_stage4_stream_bijection, requiring exact multiplicity-1 chamber bijection against independently reconstructed expected chambers and rejecting closed=true, perm_trees=[] and all 13/13 stream mutations fail-closed.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.1-MOD5-CACHE-BINDING-AND-TRANSACTIONAL-RESUME",
+      "source": "pr33_audit.md L25; phase_v_carbon_relay.md V0.1 L21",
+      "original_evidence": "phase_t_mod5_deep_114_and_20shard_replay.py L1863/L1930/L1976 mutated closed_by_idx in-place without sidecar input/cap/code SHA-256 binding",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_mod5_stage4_and_stage3_bijection_validator_rejects_empty_trees_and_12_mutations",
+      "corrected_commit": "62185b6754b384aff12939a938ef54ac31c5e51d",
+      "new_receipt": "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay_v0_repaired0.json",
+      "corrected_claim_text": "Sidecar cache metadata binds schema_version, inputs_sha256, max_nodes_cap, solver_code_sha256, and stream_sha256; validation is transactional so failed resume raises Mod5ValidationError with zero aggregate mutation across empty, truncated, duplicated, swapped, redirected, extra, and stale records.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.1-MOD5-1NEURON-DEGENERATE-FACE-CONSTRUCTIVE-FRACTION",
+      "source": "phase_v_carbon_relay.md V0.1 L20 (explicit degeneracy verification); phase_t_mod5_stage4_audit_and_cad.py L191",
+      "original_evidence": "phase_t_mod5_stage4_audit_and_cad.py L191 verify_single_neuron_degenerate_face_exact_fraction previously checked active bit count without a 120-chamber rational Farkas witness",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_mod5_stage4_and_stage3_bijection_validator_rejects_empty_trees_and_12_mutations",
+      "corrected_commit": "62185b6754b384aff12939a938ef54ac31c5e51d",
+      "new_receipt": "logs/research_2026_12_18t/phase_t2_mod5_stage4_audit_and_cad_v0_repaired0.json",
+      "corrected_claim_text": "verify_single_neuron_degenerate_face_exact_fraction constructively partitions each single-neuron cone into u_0 <= u_1 and u_1 <= u_0 across all 120 Weyl chambers in pure-Python Fraction arithmetic, proving 100% of active masks in all 358 open orbits exclude h_1=0 and h_2=0 while returning False on the full linear mask 0x1FFFFFF.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.1-MOD5-STAGE3-16379-IDENTITY-BIJECTION-AND-STAGE1-SCOPE",
+      "source": "pr33_audit.md L27; phase_v_carbon_relay.md V0.1 L22",
+      "original_evidence": "phase_t_mod5_deep_114_and_20shard_replay.py L1810 checked Stage-3 counts rather than canonical identity bijection; T2 L1679 cached C++ wall time and Stage-1 2,033 Python sample vs 10,131,716 C++ closures needed explicit separation",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_mod5_stage4_and_stage3_bijection_validator_rejects_empty_trees_and_12_mutations",
+      "corrected_commit": "62185b6754b384aff12939a938ef54ac31c5e51d",
+      "new_receipt": "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay_v0_repaired0.json",
+      "corrected_claim_text": "validate_stage3_partition_identity_bijection verifies exact G_400 canonical-key bijection across all 21 partitions (16,379 pure-Python-verified Stage-3 trees + 358 open orbits = 16,737 unique Stage-1 survivors, rejecting count-preserving duplicate replacements), marks T2 L1679 as historical attributed data, and separates 10,131,716 guarded C++ Stage-1 re-executions from 2,033 sampled pure-Python Stage-1 checks.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.1-MOD5-STAGE4-257-AND-U3-96-HCONE-CHAIN-REPLAY",
+      "source": "pr33_audit.md L25, L94; phase_v_carbon_relay.md V0.1 L22-23",
+      "original_evidence": "logs/mod5_stage4_2026_12_18t/stage4_358_certs_cap750.jsonl, logs/mod5_stage4_deep_2026_12_18t_addendum/tier1_114_cap15000.jsonl, logs/mod5_u3_hcone_2026_12_19u/hcone_101_orbits_cap4000_d36.jsonl",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_v0_audit_closure_table_and_u_integration_checks",
+      "corrected_commit": "dcebd767d3b2409bc1b418b23e4709ba5bfc9e04",
+      "new_receipt": "logs/research_2026_12_19v/phase_v0_audit_closure.json",
+      "corrected_claim_text": "Historical certificate streams contained 0 corrupt/empty rows: fail-closed chamber-bijection replay independently verifies 244 (cap=750) + 13 (cap=15,000) = 257 V-cone closures (leaving 101 explicit unknown = 18,500 pairs) and 96/101 U3 Z^9xZ^9 H-cone closures (17,750 pairs, 13/13 mutations rejected), confirming the exact set difference of 5 open Shard-18 orbits ({319,320,327,328,329}, s1=507375, 750 pairs) and retaining 2 <= d_min(5) <= 3.",
+      "status": "DISPROVED_WITH_EVIDENCE"
+    },
+    {
+      "item_id": "V0.2-P0-T3-B05-N4096-SIGNED-INT64-OVERFLOW",
+      "source": "pr33_audit.md L29-38; phase_v_carbon_relay.md V0.2 L27-28",
+      "original_evidence": "logs/research_2026_12_19v/pr33_pinned_12cd3f69_failing_baseline0.json (TASK_B05 at n=4096, x[i]=+-2^42 has exact y[0]=-17,509,995,351,216,488,448 < INT64_MIN and triggered UBSan signed overflow on 8,754,997,675,608,244,224 * -2)",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_t3_343_vectors_b05_overflow_ubsan_and_o3_and_dtype_boundaries",
+      "corrected_commit": "bcb030342fc3fe29a643522cd3211cdaf6f15f3b",
+      "new_receipt": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json",
+      "corrected_claim_text": "Mathematical equivalence (6/6 Track B symbolic G1 transfer across n=64..4096 against independent non-recursive bottom-up references) is explicitly separated from target-dtype validity (5/6 int64_t; TASK_B05 auto-widened via static interval bounding to checked __int128, while strict checked_int64 fails closed status==1 under both UBSan and -O3 without wraparound). All 343 mandated vectors + cancellation/one-past-range boundary cases pass under both UBSan and -O3.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.3-P1-T3-SILENT-30B-TO-05B-MODEL-SUBSTITUTION",
+      "source": "pr33_audit.md L56; phase_v_carbon_relay.md V0.3 L33",
+      "original_evidence": "phase_t_algorithm_discovery_plateau_and_self_opt.py L3215 fell back to 0.5B if the 30B snapshot was absent while keeping a 30B arm label",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_t3_repaired_receipt_no_silent_fallback_and_monotonic_16_retention",
+      "corrected_commit": "bcb030342fc3fe29a643522cd3211cdaf6f15f3b",
+      "new_receipt": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json",
+      "corrected_claim_text": "Silent model substitution is forbidden (silent_fallback_permitted=False); unavailable snapshots mark the arm UNAVAILABLE, and every neural arm logs exact requested_model_id, resolved snapshot revision (a5339a41 for Qwen3-30B-A3B-4bit, d388dead for Qwen2.5-0.5B-Instruct-4bit), config_sha256, and attempted calls.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.3-P1-T3-DISCOVERY-TABLE-ARMS-SIZES-AND-TAXONOMY",
+      "source": "pr33_audit.md L43-59; phase_v_carbon_relay.md V0.3 L32-33",
+      "original_evidence": "phase_t3_flagship_discovery_plateau_and_self_opt0.json evaluated 6 arms with 64..256 vs 64..4096 outer table mismatch, no separate Random_Prior/Shuffled_Order arm, 0/6 30B-alone vs narrative 1/6, and 2 ambiguity + 4 budget non-accepts grouped as 6 abstentions",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_t3_repaired_receipt_no_silent_fallback_and_monotonic_16_retention",
+      "corrected_commit": "bcb030342fc3fe29a643522cd3211cdaf6f15f3b",
+      "new_receipt": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json",
+      "corrected_claim_text": "Rebuilt from raw per-task execution across 9 arms (adding Random_Prior, Shuffled_Order, and LLM_Proposal_Only_Verified_No_Fallback_30B = 0/6 familiar, 0/6 transfer) on identical outer sizes 64..4096 with separate search vs outer-verification clocks, public vector counts (26,812 G1 vs 23,447 30B-guided = 12.6% fewer overall, 4 improved / 2 worsened; B03 identified as reversed skew butterfly), and explicit status taxonomy (2 AMBIGUOUS_ABSTAIN + 4 BUDGET_EXHAUSTED_NO_FALSE_ACCEPT on negative controls; Track B framed as in-grammar G1 recovery).",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.3-P1-T3-LORA-LOSS-TREND-AND-7-OF-10-FORGETTING-CLAIM",
+      "source": "pr33_audit.md L50-52, L60; phase_v_carbon_relay.md V0.3 L34",
+      "original_evidence": "phase_t3_flagship_discovery_plateau_and_self_opt0.json recorded 18 steps, variable-minibatch endpoints 3.4492->8.8828, 20.32s wall vs 5.5s, L2490 timer resets, L2563/2652/2700/2823 literal 0s, and out-of-clock unattempted tasks counted as 7/10 forgotten",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_t3_repaired_receipt_no_silent_fallback_and_monotonic_16_retention",
+      "corrected_commit": "bcb030342fc3fe29a643522cd3211cdaf6f15f3b",
+      "new_receipt": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json",
+      "corrected_claim_text": "Historical 60-step 2.60->0.14 loss narrative and 7/10 causal MLX LoRA forgetting claim are WITHDRAWN (T3_LIVE_MLX_LORA_SMALL_TRACE_FORGETTING marked WITHDRAWN_ERRATA); live plateau fork rerun with a single monotonic deadline, separate out-of-clock 16/16 per-example retention, fixed-validation-set LoRA loss curve, and wall-matched + eval-matched tables shows 0/10 true forgetting on pre-fork solved tasks once unattempted out-of-clock tasks are separated.",
+      "status": "WITHDRAWN"
+    },
+    {
+      "item_id": "V0.4-T0-RATIONAL-300-ENCLOSURE-AND-CONDITIONAL-SCOPE",
+      "source": "pr33_audit.md L81, L86; phase_v_carbon_relay.md V0.4 L40",
+      "original_evidence": "logs/research_2026_12_18t/phase_t0_numerical_errata_and_audit0.json and phase_t_lean_cumulative_verification.py L78 (PT_CERT_1 assumes component hypotheses)",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_t0_300_independent_2col_rational_ls_ill_conditioned_and_nondyadic",
+      "corrected_commit": "0c5eff37a481862459a5c8ba9883a1502343b018",
+      "new_receipt": "logs/research_2026_12_18t/phase_t_lean_cumulative_240_verification_v0_repaired0.json",
+      "corrected_claim_text": "Retains exact returned-float outward enclosure + float-to-Fraction conversion discrepancy across 300 independent rational reference cases, ill-conditioned observable c=[1,-1], and impossible sub-ULP binary64 refusal (-17/12 @ 1e-17), while explicitly distinguishing PT_CERT_1's conditional Lean algebra from runtime validation of its component hypotheses.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.4-T1-244X-VS-110X-WALL-RATIO-AND-SOFT-OVERSHOOTS",
+      "source": "pr33_audit.md L82; phase_v_carbon_relay.md V0.4 L41",
+      "original_evidence": "logs/research_2026_12_18t/phase_t1_learned_dag_ablation_and_macros0.json (322.474 vs 292.560 ms = 1.102x in T1 relaxed-wall run vs 2.44x narrative; L1002 soft 50 ms cap)",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_claim_ledger_head_source_sha_and_cross_field_mutations_fail_closed",
+      "corrected_commit": "0c5eff37a481862459a5c8ba9883a1502343b018",
+      "new_receipt": "logs/research_2026_12_18t/phase_t1_learned_dag_ablation_and_macros_v0_repaired0.json",
+      "corrected_claim_text": "Reconciles T1's relaxed-wall ratio (~1.103x: 321.08 ms hybrid vs 290.98 ms first-K, exact 64/64 outcome tie across all 3 seeds) with Phase S Suite S5's separate 2.439x measurement (18.95 vs 7.77 ms), labels the 50 ms per-task budget as a soft cap with overshoot counts disclosed, and removes unsupported 100% separate causal attribution.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.4-P1-T4-U0-HAAR-ALIASING-ORIENTATION-AND-QR-DENSE",
+      "source": "pr33_audit.md L75-78; phase_v_carbon_relay.md V0.4 L42",
+      "original_evidence": "logs/research_2026_12_19v/pr33_pinned_12cd3f69_failing_baseline0.json (T4 L827 passed Y+b*d as both output and scratch -> [3.146446,-0.146447,-0.707107,-3.328427] vs [5,-2,-0.707107,-0.707107], used analysis orientation, and populated dense baseline with normal draws)",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_t4_haar_disjoint_partial_overlap_and_synthesis_orientation",
+      "corrected_commit": "a2bc53107d7943fffcd394dfba54323294b5ca30",
+      "new_receipt": "logs/research_2026_12_18t/phase_t4_structured_transformers_and_kernels_v0_repaired0.json",
+      "corrected_claim_text": "Disjoint workspace, full pointer-range partial-overlap rejection (haar_buffers_overlap_f32 -> -2), synthesis orientation at both batch-64 and batch-1 production call sites, and LAPACK QR (sgeqrf_+sorgqr_) orthonormal dense matrices are landed on PR #33 and merged into Phase V without double-applying U0; old 225.37 us / 16.174x is WITHDRAWN and superseded by 22.671x (T4) / 22.969x (U0) batch-64 and 131.763x (T4) / 136.311x (U0) batch-1 at d=4096.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.4-T5-THRESHOLD-DOCSTRING-AND-8-OF-8-ISOTROPIC-TIE",
+      "source": "pr33_audit.md L83; phase_v_carbon_relay.md V0.4 L43",
+      "original_evidence": "phase_t_domain_robust_shrinkage.py L106 vs L140 docstring/code threshold mismatch (0.20 vs 0.25) and undisclosed 8/8 alpha=1.0 tie on 5,120-D Qwen3.8-27B",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_claim_ledger_head_source_sha_and_cross_field_mutations_fail_closed",
+      "corrected_commit": "0c5eff37a481862459a5c8ba9883a1502343b018",
+      "new_receipt": "logs/research_2026_12_18t/phase_t5_domain_robust_shrinkage_v0_repaired0.json",
+      "corrected_claim_text": "Unifies docstring and code threshold at 0.25 (n_cal=896 < 0.25*5120=1280), explicitly reports the 8/8 discrete alpha=1.0 tie between LabelFree_Spectral_Fallback and Pure_Isotropic_Fallback on Qwen3.8-27B (explaining 0.0 discrete-pool regret while reconciling with U5's 0.004342 continuous-alpha* unseen-domain worst regret), and records selection wall cost and zero held-out domain leakage.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.4-T6-PLANTED-400X-SKEW-VS-NATURAL-CHECKPOINT-SEPARATION",
+      "source": "pr33_audit.md L84; phase_v_carbon_relay.md V0.4 L44",
+      "original_evidence": "phase_t6_optimizer_gauge_geometry0.json compared balanced INT4 (+71.23 pp) against artificially planted 400x ([0.05, 20.0]) skew without separating natural unplanted checkpoint gains",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_claim_ledger_head_source_sha_and_cross_field_mutations_fail_closed",
+      "corrected_commit": "0c5eff37a481862459a5c8ba9883a1502343b018",
+      "new_receipt": "logs/research_2026_12_18t/phase_t6_optimizer_gauge_geometry_v0_repaired0.json",
+      "corrected_claim_text": "Repeats blind 96-way synthetic permutation recovery (96/96 exact, <=2.53e-16 scale error) and explicitly separates +71.23 pp INT4 / +13.69 pp Rank-6 SVD recovery against artificially planted 400x skew from +0.45 pp INT4 / +1.04 pp Rank-6 SVD on the natural unskewed checkpoint.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.4-U5-QWEN05B-GQA-VPROJ-BIAS-AWARE-GAUGE-COMPENSATION",
+      "source": "phase_v_carbon_relay.md V0.4 L44 (Recheck actual U gauge compensation including biases and negative controls)",
+      "original_evidence": "compositional_gauge_input_geom_error_gram_and_qwen_prov.py L720 ignored override v_bias, causing phase_u5_native_qwen_gauges_and_audit0.json L81-88 GQA v/o scaling without v_proj.bias scaling to produce 19.87 max logit diff and 45.02% token flips",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_v0_audit_closure_table_and_u_integration_checks",
+      "corrected_commit": "dcebd767d3b2409bc1b418b23e4709ba5bfc9e04",
+      "new_receipt": "logs/research_2026_12_19v/phase_v0_audit_closure.json",
+      "corrected_claim_text": "_forward_qwen25_05b_complete now honors q_bias/k_bias/v_bias overrides, and scaling Qwen2.5-0.5B's nonzero v_proj.bias alongside v_proj.weight and o_proj.weight across all 24 layers restores exact FP32 functional parity (0.0% token flips, ~1e-4 max logit diff), while unscaled v_proj.bias (45.02% flips) and SiLU gate scaling (56.64% flips) are retained as explicit negative controls.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.4-T7-FINITE-HORIZON-NO-ESCAPE-AND-NON-MINUS2-HOLDOUT",
+      "source": "pr33_audit.md L85; phase_v_carbon_relay.md V0.4 L45",
+      "original_evidence": "logs/research_2026_12_19v/pr33_pinned_12cd3f69_failing_baseline0.json (T7 L522 returned CERTIFIED_BOUNDED at steps 51 and 751 on Misiurewicz points that escape radius 4 at steps 52 and 752, and used |c+2| specialization in initial precision)",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_t7_horizon_51_52_and_751_752_no_escape_through_horizon_and_generic_64b",
+      "corrected_commit": "0c5eff37a481862459a5c8ba9883a1502343b018",
+      "new_receipt": "logs/research_2026_12_18t/phase_t7_boundary_sampling_and_adaptive_precision_v0_repaired0.json",
+      "corrected_claim_text": "Replaces finite-horizon CERTIFIED_BOUNDED with NO_ESCAPE_THROUGH_HORIZON (reserving CERTIFIED_INVARIANT_TRAPPED exclusively for exact rational forward-invariance proofs), passes 51->52 and 751->752 transition checks, separates generic blind 64b initialization from |c+2|-specialized init, and verifies 100% parity with 4096b across 32/32 primary (2.199x bit-step cut) and 12/12 non-(-2) holdout boundary points (63.99x bit-step cut).",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.4-P1-PROVENANCE-SOURCE-HASH-RECONCILIATION-AND-CROSS-FIELD-LEDGER",
+      "source": "pr33_audit.md L62-74; phase_v_carbon_relay.md V0.4 L46",
+      "original_evidence": "At 12cd3f69, T1 (b70e8cf6 vs d304bdf4), T2 (72245582 vs 42023172), T3 (21eb5c40 vs 848c3673), and T6 (3d0a9f3e vs 86ed6a39) receipt evaluation_module_sha256 differed from HEAD due to post-run ruff F401/F841 cleanup of 7 unused lines",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_claim_ledger_head_source_sha_and_cross_field_mutations_fail_closed",
+      "corrected_commit": "0c5eff37a481862459a5c8ba9883a1502343b018",
+      "new_receipt": "logs/research_2026_12_19v/phase_v0_audit_closure.json",
+      "corrected_claim_text": "Recovered all 4 exact producing blobs and reconciled diffs, preserved all 12 historical 12cd3f69 receipts bit-identical in receipts.lock.json, generated 9 superseding *_v0_repaired0.json receipts with evaluation_module_sha256 == sha256(HEAD), and enforced HEAD module-SHA binding plus multi-field cross_field_assertions (models, clocks, attempts, sizes, bytes) and mutation rejection across all 72 claims in docs/phase_s_t_claim_ledger.json.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.4-FORMAL-LEAN-FRESH-COMPILE-SCOPE-AND-MUTATION-REJECTION",
+      "source": "pr33_audit.md L86; phase_v_carbon_relay.md V0.4 L47",
+      "original_evidence": "phase_t_lean_cumulative_verification.py L459 cached 230 historical counts from JSON, and T3's 5 Lean theorems + 28 Axiom coordinates needed explicit boundary separation from arbitrary-size C++ machine semantics",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_claim_ledger_head_source_sha_and_cross_field_mutations_fail_closed",
+      "corrected_commit": "0c5eff37a481862459a5c8ba9883a1502343b018",
+      "new_receipt": "logs/research_2026_12_18t/phase_t_lean_cumulative_240_verification_v0_repaired0.json",
+      "corrected_claim_text": "Freshly compiles all 240/240 Phase E-T Lean propositions on PR #33 (0 cached from JSON) plus all 250/250 Phase E-U propositions on Phase V under leanprover/lean4:v4.33.0-rc2, rejects 3/3 formal Lean mutations (wrong Haar orientation, missing Farkas premise, negated conclusion) fail-closed, and explicitly scopes T3's 28 small-n Axiom identities and 5 Lean theorems separately from native C++ overflow/execution validity.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.4-U1-M4-REAL-ROW-SUPPORT-VS-PARITY-CONNECTIVITY",
+      "source": "pr33_audit.md L91; phase_v_carbon_relay.md V0.4 L48",
+      "original_evidence": "logs/research_2026_12_19u/phase_u1_butterfly_language_model0.json L140-159 already measured mean_nnz_per_impulse = 64.0 for both M=2 and M=4 at d=128 r=0, whereas Phase U prose conflated 128-channel parity connectivity with real-row nonzero count",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_v0_audit_closure_table_and_u_integration_checks",
+      "corrected_commit": "dcebd767d3b2409bc1b418b23e4709ba5bfc9e04",
+      "new_receipt": "logs/research_2026_12_19v/phase_v0_audit_closure.json",
+      "corrected_claim_text": "measure_matrix_mixing_stats and audit_u1_m2_m4_real_support_vs_connectivity explicitly separate real_row_nnz_support (64.0 = d/2 for BOTH M=2 and M=4 before LR4 on a single k_c=log2(d/2) distinct-stride pass, rising to 128.0 = d after LR4 or at M>=8) from undirected channel connected_components (2 even/odd components for M=2 vs 1 connected component for M=4, cross_parity_energy_fraction 0.0 -> 0.5); Phase U prose support wording is amended accordingly.",
+      "status": "FIXED"
+    },
+    {
+      "item_id": "V0.4-U7-FINITE-HORIZON-BOUNDARY-SLOPE-AND-CONDITIONAL-ROUTING-SCOPE",
+      "source": "pr33_audit.md L94; phase_v_carbon_relay.md V0.4 L45/L47",
+      "original_evidence": "logs/research_2026_12_19u/phase_u7_fractal_dynamics_rap_and_lean0.json (box-counting slope 1.4210 at T=300 declining to 1.1228 at T=1200; Exact_Fraction routing on -17/12 @ 1e-17)",
+      "regression_test": "tests/test_pr33_audit_regressions.py::test_v0_audit_closure_table_and_u_integration_checks",
+      "corrected_commit": "dcebd767d3b2409bc1b418b23e4709ba5bfc9e04",
+      "new_receipt": "logs/research_2026_12_19v/phase_v0_audit_closure.json",
+      "corrected_claim_text": "U7's multi-horizon box-counting slope (1.4210 -> 1.1228 across T=300..1200) and Exact_Fraction fallback on non-dyadic sub-ULP targets (-17/12 @ 1e-17) are explicitly scoped as finite-horizon transition-roughness diagnostics and conditional representation routing, never an asymptotic Hausdorff-dimension or infinite-fractal theorem.",
+      "status": "FIXED"
+    }
+  ],
+  "all_verdicts_pass": true,
+  "total_wall_s": 160.188,
+  "closure_table_schema_check": {
+    "total_items": 20,
+    "zero_empty_fields": true,
+    "zero_blocked_items": true,
+    "status_counts": {
+      "FIXED": 18,
+      "DISPROVED_WITH_EVIDENCE": 1,
+      "WITHDRAWN": 1
+    }
+  }
+}

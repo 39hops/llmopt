@@ -715,9 +715,13 @@ def _forward_qwen25_05b_complete(
         wu = ov.get((lyr_idx, "up_proj"), ld["up_proj"])
         wd = ov.get((lyr_idx, "down_proj"), ld["down_proj"])
 
-        q = _rope((u @ wq.T + ld["q_bias"][None, :]).view(t_len, n_h, hd).transpose(0, 1))  # [14, T, 64]
-        k = _rope((u @ wk.T + ld["k_bias"][None, :]).view(t_len, n_kv, hd).transpose(0, 1)).repeat_interleave(rep_kv, dim=0)
-        v = (u @ wv.T + ld["v_bias"][None, :]).view(t_len, n_kv, hd).transpose(0, 1).repeat_interleave(rep_kv, dim=0)
+        qb = ov.get((lyr_idx, "q_bias"), ld["q_bias"])
+        kb = ov.get((lyr_idx, "k_bias"), ld["k_bias"])
+        vb = ov.get((lyr_idx, "v_bias"), ld["v_bias"])
+
+        q = _rope((u @ wq.T + qb[None, :]).view(t_len, n_h, hd).transpose(0, 1))  # [14, T, 64]
+        k = _rope((u @ wk.T + kb[None, :]).view(t_len, n_kv, hd).transpose(0, 1)).repeat_interleave(rep_kv, dim=0)
+        v = (u @ wv.T + vb[None, :]).view(t_len, n_kv, hd).transpose(0, 1).repeat_interleave(rep_kv, dim=0)
 
         scores = (q @ k.transpose(-1, -2)) * (1.0 / math.sqrt(float(hd))) + causal_mask
         probs = torch.softmax(scores, dim=-1)

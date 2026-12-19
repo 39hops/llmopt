@@ -2516,6 +2516,11 @@ CLI runner for Phase U7 & Cumulative 250-Proposition Lean 4 Verification (`FRACT
 
 - `main() -> None`
 
+### scripts/study_phase_v0_audit_closure.py
+Driver for Phase V0 PR #33 & Phase U independent audit closure (`logs/research_2026_12_19v/phase_v0_audit_closure.json`).
+
+- `main() -> int`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 

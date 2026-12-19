@@ -198,6 +198,7 @@ def evaluate_untouched_qwen05b_swiglu_gauges_and_optimizer_transport(
     ov_valid_swiglu: dict[tuple[int, str], torch.Tensor] = {}
     ov_invalid_gate_silu: dict[tuple[int, str], torch.Tensor] = {}
     ov_valid_gqa_vo: dict[tuple[int, str], torch.Tensor] = {}
+    ov_invalid_gqa_vo_unscaled_vbias: dict[tuple[int, str], torch.Tensor] = {}
 
     natural_up_down: dict[int, tuple[np.ndarray, np.ndarray]] = {}
     balanced_up_down: dict[int, tuple[np.ndarray, np.ndarray]] = {}
@@ -233,8 +234,10 @@ def evaluate_untouched_qwen05b_swiglu_gauges_and_optimizer_transport(
         # feeds `7` Q attention heads (`7 * 64 = 448` columns of `o_proj`, shape `896 x 896`), where channel `c in 0..63` of KV head `g`
         # multiplies columns `[g*448 + h*64 + c for h in 0..6]` of `o_proj`!
         w_v = ld["v_proj"].numpy().astype(np.float32)  # (128, 896)
+        b_v = ld["v_bias"].numpy().astype(np.float32)  # (128,)
         w_o = ld["o_proj"].numpy().astype(np.float32)  # (896, 896)
         w_v_bal = w_v.copy()
+        b_v_bal = b_v.copy()
         w_o_bal = w_o.copy()
         for kv_g in range(2):
             for ch in range(64):
@@ -244,9 +247,14 @@ def evaluate_untouched_qwen05b_swiglu_gauges_and_optimizer_transport(
                 on = float(np.linalg.norm(w_o[:, o_cols].astype(np.float64)))
                 sg = float(math.sqrt(max(on, 1e-12) / max(vn, 1e-12)))
                 w_v_bal[v_row, :] *= sg
+                b_v_bal[v_row] *= sg
                 w_o_bal[:, o_cols] /= sg
         ov_valid_gqa_vo[(l_idx, "v_proj")] = torch.from_numpy(w_v_bal)
+        ov_valid_gqa_vo[(l_idx, "v_bias")] = torch.from_numpy(b_v_bal)
         ov_valid_gqa_vo[(l_idx, "o_proj")] = torch.from_numpy(w_o_bal)
+        # Negative control: omitting v_proj.bias scaling breaks affine invariance on Qwen2.5-0.5B!
+        ov_invalid_gqa_vo_unscaled_vbias[(l_idx, "v_proj")] = torch.from_numpy(w_v_bal)
+        ov_invalid_gqa_vo_unscaled_vbias[(l_idx, "o_proj")] = torch.from_numpy(w_o_bal)
 
     # Evaluate float parity + quantized payloads across all 4 domains (`4 prompts/domain = 16 prompts`):
     dom_toks: dict[str, list[list[int]]] = {}
@@ -316,6 +324,7 @@ def evaluate_untouched_qwen05b_swiglu_gauges_and_optimizer_transport(
 
     float_parity_valid_swiglu = _eval_overrides_all_domains(ov_valid_swiglu)
     float_parity_valid_gqa_vo = _eval_overrides_all_domains(ov_valid_gqa_vo)
+    float_invalid_gqa_vo_unscaled_vbias = _eval_overrides_all_domains(ov_invalid_gqa_vo_unscaled_vbias)
     float_invalid_gate_silu = _eval_overrides_all_domains(ov_invalid_gate_silu)
 
     # Compare 3 real INT4 quantization payloads across all 24 layers (`48` SwiGLU up/down matrices = `209,190,912` weights!):
@@ -419,6 +428,7 @@ def evaluate_untouched_qwen05b_swiglu_gauges_and_optimizer_transport(
         "float_functional_parity_before_quantization": {
             "valid_swiglu_up_down_reciprocal_24layers": float_parity_valid_swiglu,
             "valid_gqa_v_o_per_kv_channel_24layers": float_parity_valid_gqa_vo,
+            "invalid_gqa_v_o_unscaled_v_bias_negative_control_24layers": float_invalid_gqa_vo_unscaled_vbias,
             "invalid_silu_gate_down_negative_control_24layers": float_invalid_gate_silu,
         },
         "real_int4_quantization_payloads_24layers": int4_payload_comparison,
