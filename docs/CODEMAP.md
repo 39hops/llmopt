@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 214, reproduce-pinned 10, results-cited 712, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1135; library rows that are also doc-cited: 208)
+Census: library 215, reproduce-pinned 10, results-cited 721, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1145; library rows that are also doc-cited: 209)
 
 ## scratch/
 
@@ -1113,6 +1113,16 @@ Census: library 214, reproduce-pinned 10, results-cited 712, spec-cited 74, tool
 | study | study_phase_q_reconciliation_exact_integrity_and_alg_kernels.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_r_reconciliation_global_precision_and_mobius.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_s_audit_repro_and_precision_geometry.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_t_algorithm_discovery_plateau_and_self_opt.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_t_boundary_sampling_and_adaptive_precision.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_t_domain_robust_shrinkage.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_t_lean_cumulative_verification.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_t_learned_dag_ablation_and_macros.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_t_mod5_deep_114_and_20shard_replay.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_t_mod5_stage4_audit_and_cad.py | library | RESULTS | RESULTS×5 | — | 1 | — | — |
+| study | study_phase_t_numerical_errata_and_claim_ledger.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_t_optimizer_gauge_geometry.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_t_structured_transformers_and_kernels.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_physics_distill_lang_bridge_and_qwen_atlas.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_polar_blowup_mod3_blind_singularity_fourier_and_walsh.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |

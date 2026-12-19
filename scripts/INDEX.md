@@ -2421,6 +2421,56 @@ Phase S Suite 1 Driver: Phase R Audit Reproduction, CAME_v5, and Algorithm-Induc
 
 - `main() -> int`
 
+### scripts/study_phase_t_algorithm_discovery_plateau_and_self_opt.py
+Phase T3 (Flagship) Entry Point: Algorithm Discovery vs Recall, Sealed Transfer (`n=64..4096`), AST-Bound Formal Verification (`Axiom IV=11` + `Lean 4` + `C++23`), Equal-Compute Plateau Fork Hypothesis Test (`live MLX LoRA`), and Isolated Decoder Workload Self-Application (`2026-12-18T`).
+
+- `main() -> None`
+
+### scripts/study_phase_t_boundary_sampling_and_adaptive_precision.py
+Phase T7 Entry Point: Unbiased Random Boundary Sampling, Trajectory-Adaptive Precision, and Sensitivity vs Chaos (`2026-12-18T`).
+
+- `main() -> None`
+
+### scripts/study_phase_t_domain_robust_shrinkage.py
+Phase T5 Entry Point: `DOMAIN-ROBUST-SHRINKAGE-SHARED-SUBSPACE-0` (`2026-12-18T`).
+
+- `main() -> None`
+
+### scripts/study_phase_t_lean_cumulative_verification.py
+Phase T Cumulative Lean 4 Verification Entry Point (`240 / 240` propositions, `2026-12-18T`).
+
+- `main() -> None`
+
+### scripts/study_phase_t_learned_dag_ablation_and_macros.py
+CLI runner for Phase T1: neural DAG synthesis ablation, budget curves, fresh families & macro induction.
+
+- `main() -> None`
+
+### scripts/study_phase_t_mod5_deep_114_and_20shard_replay.py
+Phase T Addendum Entry Point: `MOD5-DEEP-114-ESCALATION-AND-20SHARD-GUARDED-REPLAY-5` (`2026-12-18T`).
+
+- `main() -> None`
+
+### scripts/study_phase_t_mod5_stage4_audit_and_cad.py
+Phase T2 Entry Point: `MOD5-STAGE4-BILINEAR-CROSS-RATIO-CAD-358-0` (`2026-12-18T`).
+
+- `main() -> None`
+
+### scripts/study_phase_t_numerical_errata_and_claim_ledger.py
+CLI runner for Phase T0: numerical errata, outward bound repair, split gates & claim ledger audit.
+
+- `main() -> None`
+
+### scripts/study_phase_t_optimizer_gauge_geometry.py
+Phase T6 Entry Point: Optimizer Gauge Geometry, Automatic Transformation Inference, and Downstream Tests (`2026-12-18T`).
+
+- `main() -> None`
+
+### scripts/study_phase_t_structured_transformers_and_kernels.py
+Phase T4 Entry Point: Structured 1-Block Transformers, Position/Token/Delay Randomization, and Fast Kernels (`2026-12-18T`).
+
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 
