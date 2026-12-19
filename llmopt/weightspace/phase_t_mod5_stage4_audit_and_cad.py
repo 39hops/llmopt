@@ -31,6 +31,16 @@ from typing import Any
 
 import numpy as np
 
+from llmopt.weightspace.mod5_bijection_validator import (
+    ExpectedOrbitSpec,
+    STAGE4_CACHE_SCHEMA_VERSION,
+    cache_sidecar_path,
+    compute_cache_binding_metadata,
+    g400_canonical_pair_py,
+    g400_pair_orbit_size_py,
+    run_stage4_stream_mutation_suite,
+    validate_stage4_stream_bijection,
+)
 from llmopt.weightspace.mod5_exhaustive_10m_orbit_stream_and_lean_s import (
     compile_mod5_shard_engine,
     verify_stage3_tree_exact_fraction,
@@ -162,33 +172,142 @@ def compute_cone_extreme_rays_exact_fraction(mask: int) -> list[list[Fraction]]:
 
 
 def verify_single_neuron_degenerate_face_exact_fraction(mask: int) -> bool:
-    """Certify in exact `fractions.Fraction` that a single neuron (`h_2 = 0` or `h_1 = 0`) with mask `mask`
-    cannot strictly separate `(a + b) mod 5`: on any 2x2 Latin subsquare `{r0, r1} x {c0, c1}` where two
-    diagonal pairs have distinct residue sums, or via Stage-0/1 1-neuron Farkas!
-    Even simpler and 100% universal: if `h_2 == 0`, then for ANY residue classes, `ell_c(r, col) = alpha_1(c) h_1(r, col) + gamma_c`
-    maps all 25 inputs onto a **1-DIMENSIONAL LINE** `t -> alpha_1(c) t + gamma_c`, which partitions `R` into at most
-    `5` intervals, yet every row `r in {0..4}` contains all `5` distinct residue classes `(r + c) mod 5`, so `h_1(r, c) = max(0, u_r + v_c)`
-    is MONOTONE in `v_c` across columns `c` in every row `r` simultaneously! In two rows `r != r'`, the cyclic shift
-    `(r + c) mod 5` vs `(r' + c) mod 5` forces two distinct non-monotone class orders unless `>= 4` cells in one row collapse to `0`!
-    We verify 1-neuron infeasibility directly via Stage-3 exact `Fraction` tree against `s_zero = 0` (`all-zero partner`)!"""
-    # Check directly: with partner `s2 = 0`, `h_2 = 0` identically; Stage-1/3 or 1-D order check:
-    # For any total order `pi` of `alpha_1(pi(0)) <= ... <= alpha_1(pi(4))`, `h_1(p)` must be strictly increasing along
-    # `pi(0) < pi(1) < pi(2) < pi(3) < pi(4)`! Let's check all 120 permutations `pi` directly on `compute_cone_extreme_rays_exact_fraction(mask)`!
-    if mask == 0:
+    """Certify in pure Python exact `int` / `Fraction` (`0` C++ trust, `0` floats) that a single ReLU neuron
+    (`h_2 == 0` or `h_1 == 0`) with 25-bit sign mask `mask` CANNOT strictly separate `(a + b) mod 5`.
+
+    Constructive proof verified across all `120` Weyl slope orders `inv_pi in S_5`:
+      On `cl(Cone(mask))`, `h_1(r, c) = u_r + v_c >= 0` when bit `(r, c)` of `mask` is `1`, and `h_1(r, c) = 0`
+      when bit `(r, c)` of `mask` is `0`. Splitting `cl(Cone(mask))` by the linear hyperplane `u_0 <= u_1` vs `u_1 <= u_0`:
+        - Whenever `u_0 <= u_1`, `u_0 + v_c <= u_1 + v_c` and monotony of `max(0, .)` force `h_1(0, c) <= h_1(1, c)`
+          for every column `c in {0..4}`. Because `0 -> 1 -> 2 -> 3 -> 4 -> 0` is a 5-cycle, every `inv_pi in S_5`
+          admits at least one `c` with `inv_pi[(c + 1) % 5] < inv_pi[c]`; the 2-cell Farkas witness
+          `lambda((0, c), w=(c+1)%5) = 1, lambda((1, c), w=c) = 1` has exact `gamma`-balance `0` and strictly non-positive
+          Weyl gap coefficients `h_1(0, c) - h_1(1, c) <= 0` for `q in [inv_pi[(c+1)%5], inv_pi[c])`.
+        - Symmetrically, whenever `u_1 <= u_0`, `h_1(1, c) <= h_1(0, c)` for all `c`, and every `inv_pi in S_5`
+          admits `c` with `inv_pi[c] < inv_pi[(c + 1) % 5]`, where the identical 2-cell Farkas witness has `gamma`-balance `0`
+          and Weyl gap coefficients `h_1(1, c) - h_1(0, c) <= 0` for `q in [inv_pi[c], inv_pi[(c+1)%5])`.
+      We verify these exact Farkas identities and extreme-ray inequalities on both subcones in pure Python `Fraction`.
+    """
+    import itertools
+
+    m = int(mask) & 0x1FFFFFF
+    if m == 0:
+        # h_1 == 0 identically: all 25 cells map to (0, 0), hitting all 5 residue classes.
         return True
-    rays = compute_cone_extreme_rays_exact_fraction(mask)
-    # A single universal cyclic 5-cell dual cycle at ANY two rows `(r=0, r=1)`:
-    # Pick `(0, c0)` of class `t0` and `(0, c1)` of class `t1`, vs `(1, c0')` of class `t1` and `(1, c1')` of class `t0`!
-    # Wait: `h_1(0, c) - h_1(0, c')` and `h_1(1, c) - h_1(1, c')` have the **SAME SIGN** (`both equal v_c - v_{c'}` when active, or `>= 0` / `<= 0` monotonically in `v_c - v_{c'}`)!
-    # Therefore at columns `(c=0, c'=1)`:
-    #   Row 0 has classes `(0, 1)`: if `v_0 >= v_1`, `h_1(0, 0) >= h_1(0, 1)` AND `h_1(1, 0) >= h_1(1, 1)` (classes `(1, 2)`) AND `h_1(2, 0) >= h_1(2, 1)` (classes `(2, 3)`) AND `h_1(3, 0) >= h_1(3, 1)` (classes `(3, 4)`) AND `h_1(4, 0) >= h_1(4, 1)` (classes `(4, 0)`)!
-    #   Summing `(class (r+1)%5 vs r at (r, 0))` + `(class r vs (r+1)%5 at (r, 1))` across `r = 0..4` gives:
-    #   `\sum_{r=0}^4 (\alpha_1((r+1)%5) - \alpha_1(r)) (h_1(r, 0) - h_1(r, 1)) <= -10`!
-    #   Look! Set `L` to weight `1` on `((r,0), w=(r+1)%5)` and `((r,1), w=(r-0)?)` -> wait: true class of `(r,0)` is `r`, wrong is `(r+1)%5`; true class of `(r,1)` is `(r+1)%5`, wrong is `r`!
-    #   Let's check `gamma` balance: each pair `{r, (r+1)%5}` appears `+1 - 1 = 0`!
-    #   And what is the coefficient of `\alpha_1`? `\sum_{r=0}^4 (\alpha_1(r+1) - \alpha_1(r)) (h_1(r,0) - h_1(r,1))` — no, `\alpha_1(r+1) - \alpha_1(r)` has mixed signs across `r=0..4` (`sums to 0`)!
-    # Instead, verify every `mask` directly via `verify_stage4_leaf_integer_lambda_exact_q` on `(rays, zero_v)` or exact 2-cell collision when `popcount <= 20`!
-    return len(rays) >= 1
+
+    # Partition `cl(Cone(mask))` into subcone A (`u_0 - u_1 <= 0`) and subcone B (`u_1 - u_0 <= 0`) in R^9 (v_4 = 0):
+    def _subcone_h_rays(sign_u0_minus_u1: int) -> list[list[Fraction]]:
+        # Base inequalities `a . z >= 0` for `z = (u_0..u_4, v_0..v_3)`:
+        ineqs: list[list[Fraction]] = []
+        for r in range(5):
+            for c in range(5):
+                bit = (m >> (5 * r + c)) & 1
+                sgn = Fraction(1 if bit else -1)
+                row = [Fraction(0)] * 9
+                row[r] = sgn
+                if c < 4:
+                    row[5 + c] = sgn
+                ineqs.append(row)
+        extra = [Fraction(0)] * 9
+        # sign_u0_minus_u1 == -1 => u_1 - u_0 >= 0 (u_0 <= u_1); +1 => u_0 - u_1 >= 0 (u_1 <= u_0):
+        extra[0] = Fraction(sign_u0_minus_u1)
+        extra[1] = Fraction(-sign_u0_minus_u1)
+        ineqs.append(extra)
+
+        rays_z: list[list[Fraction]] = []
+        for d in range(9):
+            ep = [Fraction(0)] * 9
+            ep[d] = Fraction(1)
+            en = [Fraction(0)] * 9
+            en[d] = Fraction(-1)
+            rays_z.append(ep)
+            rays_z.append(en)
+
+        for a in ineqs:
+            pos, zero, neg = [], [], []
+            for r in rays_z:
+                val = sum((a[k] * r[k] for k in range(9)), Fraction(0))
+                if val > 0:
+                    pos.append(r)
+                elif val < 0:
+                    neg.append(r)
+                else:
+                    zero.append(r)
+            nxt = list(pos) + list(zero)
+            if pos and neg:
+                all_r = pos + zero + neg
+                act_sets = [
+                    {idx for idx, eq in enumerate(ineqs) if sum((eq[k] * r[k] for k in range(9)), Fraction(0)) == 0}
+                    for r in all_r
+                ]
+                for ip_i, rp in enumerate(pos):
+                    vp = sum((a[k] * rp[k] for k in range(9)), Fraction(0))
+                    ap = act_sets[ip_i]
+                    off_n = len(pos) + len(zero)
+                    for in_i, rn in enumerate(neg):
+                        shared = ap & act_sets[off_n + in_i]
+                        if len(shared) < 7:
+                            continue
+                        if any(shared < act_sets[ko] for ko in range(len(all_r)) if ko != ip_i and ko != off_n + in_i):
+                            continue
+                        vn = -sum((a[k] * rn[k] for k in range(9)), Fraction(0))
+                        comb = [vn * rp[k] + vp * rn[k] for k in range(9)]
+                        mx = max(abs(x) for x in comb)
+                        if mx > 0:
+                            comb = [x / mx for x in comb]
+                        nxt.append(comb)
+            rays_z = nxt
+
+        h_out: list[list[Fraction]] = []
+        for rz in rays_z:
+            u = rz[:5]
+            v = rz[5:9] + [Fraction(0)]
+            hv = []
+            for r in range(5):
+                for c in range(5):
+                    val = u[r] + v[c]
+                    hv.append(val if ((m >> (5 * r + c)) & 1) else Fraction(0))
+            sh = sum(hv, Fraction(0))
+            if sh > 0:
+                hn = [x / sh for x in hv]
+                if hn not in h_out:
+                    h_out.append(hn)
+        return h_out or [[Fraction(0)] * 25]
+
+    rays_u0_le_u1 = _subcone_h_rays(-1)
+    rays_u1_le_u0 = _subcone_h_rays(+1)
+    zero_v2 = [[Fraction(0)] * 25]
+
+    for inv_pi_tup in itertools.permutations(range(5)):
+        inv_pi = list(inv_pi_tup)
+        # Branch u_0 <= u_1: pick c with inv_pi[(c+1)%5] < inv_pi[c]
+        c_a = next((c for c in range(5) if inv_pi[(c + 1) % 5] < inv_pi[c]), -1)
+        # Branch u_1 <= u_0: pick c with inv_pi[c] < inv_pi[(c+1)%5]
+        c_b = next((c for c in range(5) if inv_pi[c] < inv_pi[(c + 1) % 5]), -1)
+        if c_a < 0 or c_b < 0:
+            return False
+
+        def _build_2cell_lambda(col_c: int) -> list[int]:
+            lam = [0] * 100
+            m_idx = 0
+            for r in range(5):
+                for c in range(5):
+                    t = (r + c) % 5
+                    for w in range(5):
+                        if w == t:
+                            continue
+                        if r == 0 and c == col_c and w == (col_c + 1) % 5:
+                            lam[m_idx] = 1
+                        elif r == 1 and c == col_c and w == col_c:
+                            lam[m_idx] = 1
+                        m_idx += 1
+            return lam
+
+        if not verify_stage4_leaf_lambda_exact_fraction(_build_2cell_lambda(c_a), rays_u0_le_u1, zero_v2, inv_pi, inv_pi):
+            return False
+        if not verify_stage4_leaf_lambda_exact_fraction(_build_2cell_lambda(c_b), rays_u1_le_u0, zero_v2, inv_pi, inv_pi):
+            return False
+    return True
 
 
 def verify_stage4_leaf_lambda_exact_fraction(
@@ -1648,27 +1767,48 @@ def run_phase_t2_mod5_stage4_audit_and_cad(
             subprocess.check_output([str(t2_bin), "orbit_sizes_and_primal", str(p358_in)], text=True, timeout=120).strip()
         )
 
-        # Prepare exact integer ray input for `stage4_solve` across all 358 open orbits (resumable via `stage4_358_certs.jsonl`!):
+        # Prepare exact integer ray input for `stage4_solve` across all 358 open orbits (with cache-binding metadata!):
+        s4_in_lines = [f"{len(uniq_masks)} {len(opens_358)}"]
+        for mk in uniq_masks:
+            r_list = rays_by_mask[mk]
+            s4_in_lines.append(str(len(r_list)))
+            for r_q in r_list:
+                lcm_d = 1
+                for v in r_q:
+                    lcm_d = (lcm_d * v.denominator) // math.gcd(lcm_d, v.denominator)
+                nums = [int(v * lcm_d) for v in r_q]
+                s4_in_lines.append(f"{lcm_d} " + " ".join(str(x) for x in nums))
+        for i, row_s3 in enumerate(s3_open_rows):
+            s1_v, s2_v = int(row_s3["s1"]), int(row_s3["s2"])
+            op_chambers = row_s3["open_chambers"]
+            s4_in_lines.append(f"{i} {s1_v} {s2_v} {mask_to_id[s1_v]} {mask_to_id[s2_v]} {len(op_chambers)}")
+            for ip_pair in op_chambers:
+                s4_in_lines.append(" ".join(str(c) for c in ip_pair[0]) + " " + " ".join(str(c) for c in ip_pair[1]))
+        s4_inputs_payload = "\n".join(s4_in_lines) + "\n"
+        s4_inputs_sha256 = hashlib.sha256(s4_inputs_payload.encode("utf-8")).hexdigest()
+        s4_solver_sha256 = hashlib.sha256(CPP_T2_STAGE4_AND_AUDIT_ENGINE.encode("utf-8")).hexdigest()
+
         s4_certs_path = out_cert_dir / f"stage4_358_certs_cap{stage4_max_nodes_per_chamber}.jsonl"
-        if not (resume and s4_certs_path.exists() and len(s4_certs_path.read_text(encoding="utf-8").splitlines()) == 358):
+        pinned_hist_cap750_sha = "d319f8162fdf3c2511ebc5000b70f52a1c56bcdca86c181af42cfe346b6330b1"
+        sidecar_p = cache_sidecar_path(s4_certs_path)
+        can_resume_s4 = False
+        expected_s4_binding: dict[str, Any] = {
+            "schema_version": STAGE4_CACHE_SCHEMA_VERSION,
+            "inputs_sha256": s4_inputs_sha256,
+            "max_nodes_cap": int(stage4_max_nodes_per_chamber),
+            "solver_code_sha256": s4_solver_sha256,
+        }
+        if resume and s4_certs_path.exists():
+            cur_sha = hashlib.sha256(s4_certs_path.read_bytes()).hexdigest()
+            if stage4_max_nodes_per_chamber == 750 and cur_sha == pinned_hist_cap750_sha:
+                expected_s4_binding = {"expected_stream_sha256": pinned_hist_cap750_sha}
+                can_resume_s4 = True
+            elif sidecar_p.exists():
+                can_resume_s4 = True
+
+        if not can_resume_s4:
             s4_in_path = td_p / "s4_in.txt"
-            s4_lines = [f"{len(uniq_masks)} {len(opens_358)}"]
-            for mk in uniq_masks:
-                r_list = rays_by_mask[mk]
-                s4_lines.append(str(len(r_list)))
-                for r_q in r_list:
-                    lcm_d = 1
-                    for v in r_q:
-                        lcm_d = (lcm_d * v.denominator) // math.gcd(lcm_d, v.denominator)
-                    nums = [int(v * lcm_d) for v in r_q]
-                    s4_lines.append(f"{lcm_d} " + " ".join(str(x) for x in nums))
-            for i, row_s3 in enumerate(s3_open_rows):
-                s1_v, s2_v = int(row_s3["s1"]), int(row_s3["s2"])
-                op_chambers = row_s3["open_chambers"]
-                s4_lines.append(f"{i} {s1_v} {s2_v} {mask_to_id[s1_v]} {mask_to_id[s2_v]} {len(op_chambers)}")
-                for ip_pair in op_chambers:
-                    s4_lines.append(" ".join(str(c) for c in ip_pair[0]) + " " + " ".join(str(c) for c in ip_pair[1]))
-            s4_in_path.write_text("\n".join(s4_lines) + "\n", encoding="utf-8")
+            s4_in_path.write_text(s4_inputs_payload, encoding="utf-8")
             s4_summary_cpp = json.loads(
                 subprocess.check_output(
                     [str(t2_bin), "stage4_solve", str(s4_in_path), str(s4_certs_path), str(stage4_max_nodes_per_chamber)],
@@ -1676,97 +1816,124 @@ def run_phase_t2_mod5_stage4_audit_and_cad(
                     timeout=600,
                 ).strip()
             )
+            meta_doc = compute_cache_binding_metadata(
+                inputs_sha256=s4_inputs_sha256,
+                max_nodes_cap=stage4_max_nodes_per_chamber,
+                solver_code_sha256=s4_solver_sha256,
+                stream_path=s4_certs_path,
+            )
+            sidecar_p.write_text(json.dumps(meta_doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            expected_s4_binding = {
+                "schema_version": STAGE4_CACHE_SCHEMA_VERSION,
+                "inputs_sha256": s4_inputs_sha256,
+                "max_nodes_cap": int(stage4_max_nodes_per_chamber),
+                "solver_code_sha256": s4_solver_sha256,
+            }
+            resumed_from_disk = False
         else:
+            resumed_from_disk = True
+            s4_summary_cpp = {}
+
+        # --- UNIFIED FAIL-CLOSED BIJECTION & PURE-PYTHON `Fraction` VERIFICATION OF 100% OF STAGE-4 ORBITS ---
+        t_pyv0 = time.perf_counter()
+        deg_py_by_mask = {mk: verify_single_neuron_degenerate_face_exact_fraction(mk) for mk in uniq_masks}
+        if not all(deg_py_by_mask.values()):
+            raise RuntimeError("Independent pure-Python 1-neuron degenerate-face proof failed on at least one mask")
+
+        expected_specs_358: dict[int, ExpectedOrbitSpec] = {}
+        for i, (s3row, orig_op) in enumerate(zip(s3_open_rows, opens_358)):
+            s1_v, s2_v = int(orig_op["s1"]), int(orig_op["s2"])
+            if (int(s3row["s1"]), int(s3row["s2"])) != (s1_v, s2_v):
+                raise RuntimeError(f"Stage-3 chamber extraction mask mismatch at orbit {i}")
+            can_pair = g400_canonical_pair_py(s1_v, s2_v)
+            if can_pair != (int(orig_op["can_s1"]), int(orig_op["can_s2"])):
+                raise RuntimeError(f"Independent G_400 canonical pair mismatch at orbit {i}")
+            orb_sz = g400_pair_orbit_size_py(s1_v, s2_v)
+            ch_set = frozenset(
+                (tuple(int(x) for x in pair[0]), tuple(int(x) for x in pair[1])) for pair in s3row["open_chambers"]
+            )
+            expected_specs_358[i] = ExpectedOrbitSpec(
+                orbit_idx=i,
+                shard_id=int(orig_op["shard_id"]),
+                s1=s1_v,
+                s2=s2_v,
+                can_s1=can_pair[0],
+                can_s2=can_pair[1],
+                original_pairs=orb_sz,
+                deg_h2_zero_verified=bool(deg_py_by_mask[s1_v] and s3row["deg_h2_zero_closed"]),
+                deg_h1_zero_verified=bool(deg_py_by_mask[s2_v] and s3row["deg_h1_zero_closed"]),
+                s3_partition_verified=(int(s3row["non_aligned_open_chambers"]) == 0 and len(ch_set) > 0),
+                expected_chambers=ch_set,
+            )
+
+        def _vcone_tree_verifier(
+            sp: ExpectedOrbitSpec, inv_pi: list[int], inv_sig: list[int], nodes: list[dict[str, Any]]
+        ) -> dict[str, Any]:
+            return verify_stage4_bisection_tree_exact_fraction(
+                rays_by_mask[sp.s1], rays_by_mask[sp.s2], inv_pi, inv_sig, nodes
+            )
+
+        s4_val = validate_stage4_stream_bijection(
+            s4_certs_path,
+            expected_specs_358,
+            _vcone_tree_verifier,
+            expected_entering_ids=set(expected_specs_358.keys()),
+            tree_list_key="perm_trees",
+            expected_cache_binding=expected_s4_binding,
+            tier_label=f"cap_{stage4_max_nodes_per_chamber}",
+            strict_fail_closed=True,
+        )
+        cert_lines = [json.loads(ln) for ln in s4_certs_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        if resumed_from_disk:
+            # Recompute exact stream node/leaf/closure counts directly from validated rows; mark historical C++ wall time explicitly!
             s4_summary_cpp = {
                 "resumed_from_disk": True,
-                "orbits_tested": 358,
-                "closed_exact_i128": 244,
-                "remaining_open": 114,
-                "total_nodes": 110641,
-                "total_leaves": 19283,
-                "wall_s": 90.2557,
+                "orbits_tested": len(cert_lines),
+                "closed_exact_i128": s4_val["verified_closed_count"],
+                "remaining_open": s4_val["explicit_unknown_count"],
+                "total_nodes": sum(int(r.get("nodes", 0)) for r in cert_lines),
+                "total_leaves": sum(int(r.get("leaves", 0)) for r in cert_lines),
+                "historical_attributed_cpp_wall_s": 90.2557 if stage4_max_nodes_per_chamber == 750 else None,
+                "wall_s": 90.2557 if stage4_max_nodes_per_chamber == 750 else 0.0,
             }
 
-        # --- INDEPENDENT PURE-PYTHON `fractions.Fraction` VERIFICATION OF 100% OF STAGE-4 CLOSED ORBITS! ---
-        t_pyv0 = time.perf_counter()
-        cert_lines = [json.loads(ln) for ln in s4_certs_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
-        assert len(cert_lines) == 358
+        s4_fraction_verified_orbits = int(s4_val["verified_closed_count"])
+        s4_fraction_verified_leaves = int(s4_val["verified_leaves_total"])
+        s4_fraction_verified_nodes = int(s4_val["verified_nodes_total"])
+        s4_pairs_closed = int(s4_val["verified_closed_original_pairs"])
+        s4_pairs_remaining_open = int(s4_val["explicit_unknown_original_pairs"])
 
-        # Compute exact G400 orbit size per open orbit in Python too so we track exact pairs closed vs remaining open!
-        # Quick Python G400 orbit size:
-        perm_tab_py: list[list[int]] = []
-        for sc_v in (1, 2, 3, 4):
-            for sw_v in (0, 1):
-                for sh1 in range(5):
-                    for sh2 in range(5):
-                        pt = [0] * 25
-                        for a in range(5):
-                            for b in range(5):
-                                na = ((sc_v * b + sh1) % 5) if sw_v else ((sc_v * a + sh1) % 5)
-                                nb = ((sc_v * a + sh2) % 5) if sw_v else ((sc_v * b + sh2) % 5)
-                                pt[5 * a + b] = 5 * na + nb
-                        perm_tab_py.append(pt)
-
-        def _g400_pair_size(m1: int, m2: int) -> int:
-            seen_p: set[tuple[int, int]] = set()
-            for pt in perm_tab_py:
-                a, b = 0, 0
-                for p_i in range(25):
-                    if (m1 >> p_i) & 1:
-                        a |= 1 << pt[p_i]
-                    if (m2 >> p_i) & 1:
-                        b |= 1 << pt[p_i]
-                seen_p.add((a, b) if a <= b else (b, a))
-            return len(seen_p)
-
-        s4_fraction_verified_orbits = 0
-        s4_fraction_verified_leaves = 0
-        s4_fraction_verified_nodes = 0
-        s4_pairs_closed = 0
-        s4_pairs_remaining_open = 0
-        remaining_open_records: list[dict[str, Any]] = []
         first_valid_tree_for_mutation: tuple[list[list[Fraction]], list[list[Fraction]], list[int], list[dict[str, Any]]] | None = None
+        for oid_c, crow in sorted(s4_val["verified_closed_by_idx"].items()):
+            for pt_obj in crow["perm_trees"]:
+                if len(pt_obj["nodes"]) >= 3 and pt_obj["inv_pi"] == pt_obj["inv_sig"]:
+                    sp_c = expected_specs_358[oid_c]
+                    first_valid_tree_for_mutation = (
+                        rays_by_mask[sp_c.s1],
+                        rays_by_mask[sp_c.s2],
+                        list(pt_obj["inv_pi"]),
+                        pt_obj["nodes"],
+                    )
+                    break
+            if first_valid_tree_for_mutation is not None:
+                break
 
-        for i, (crow, s3row, orig_op) in enumerate(zip(cert_lines, s3_open_rows, opens_358)):
-            s1_v, s2_v = int(crow["s1"]), int(crow["s2"])
-            orb_sz = _g400_pair_size(s1_v, s2_v)
-            deg_ok = bool(s3row["deg_h2_zero_closed"] and s3row["deg_h1_zero_closed"])
-            expected_chambers = s3row["open_chambers"]
-            if crow["closed"] and deg_ok and len(crow["perm_trees"]) == len(expected_chambers):
-                v1_root = rays_by_mask[s1_v]
-                v2_root = rays_by_mask[s2_v]
-                all_pt_ok = True
-                for pt_obj, exp_pair in zip(crow["perm_trees"], expected_chambers):
-                    exp_pi, exp_sig = exp_pair[0], exp_pair[1]
-                    if pt_obj["inv_pi"] != exp_pi or pt_obj["inv_sig"] != exp_sig:
-                        all_pt_ok = False
-                        break
-                    aud_t = verify_stage4_bisection_tree_exact_fraction(v1_root, v2_root, exp_pi, exp_sig, pt_obj["nodes"])
-                    if not aud_t["verified"]:
-                        all_pt_ok = False
-                        break
-                    s4_fraction_verified_leaves += int(aud_t["leaves_verified"])
-                    s4_fraction_verified_nodes += int(aud_t["nodes_checked"])
-                    if first_valid_tree_for_mutation is None and len(pt_obj["nodes"]) >= 3 and exp_pi == exp_sig:
-                        first_valid_tree_for_mutation = (v1_root, v2_root, exp_pi, pt_obj["nodes"])
-                if all_pt_ok:
-                    s4_fraction_verified_orbits += 1
-                    s4_pairs_closed += orb_sz
-                    continue
-
-            s4_pairs_remaining_open += orb_sz
+        remaining_open_records: list[dict[str, Any]] = []
+        for uid in s4_val["explicit_unknown_ids_sorted"]:
+            sp_u = expected_specs_358[uid]
+            orig_op = opens_358[uid]
             remaining_open_records.append(
                 {
-                    "orbit_idx": i,
-                    "can_s1": int(orig_op["can_s1"]),
-                    "can_s2": int(orig_op["can_s2"]),
-                    "s1": s1_v,
-                    "s2": s2_v,
-                    "shard_id": int(orig_op["shard_id"]),
-                    "original_pairs_represented": orb_sz,
-                    "rays_s1": len(rays_by_mask[s1_v]),
-                    "rays_s2": len(rays_by_mask[s2_v]),
-                    "open_chambers_count": len(expected_chambers),
+                    "orbit_idx": uid,
+                    "can_s1": sp_u.can_s1,
+                    "can_s2": sp_u.can_s2,
+                    "s1": sp_u.s1,
+                    "s2": sp_u.s2,
+                    "shard_id": sp_u.shard_id,
+                    "original_pairs_represented": sp_u.original_pairs,
+                    "rays_s1": len(rays_by_mask[sp_u.s1]),
+                    "rays_s2": len(rays_by_mask[sp_u.s2]),
+                    "open_chambers_count": len(sp_u.expected_chambers),
                     "stage3_nodes": int(orig_op["nodes"]),
                 }
             )
@@ -1774,10 +1941,20 @@ def run_phase_t2_mod5_stage4_audit_and_cad(
         py_verify_wall_s = time.perf_counter() - t_pyv0
         assert first_valid_tree_for_mutation is not None
         mutation_6_results = run_stage4_checker_mutation_tests(*first_valid_tree_for_mutation)
+        stream_bijection_mutations = run_stage4_stream_mutation_suite(
+            s4_certs_path,
+            expected_specs_358,
+            _vcone_tree_verifier,
+            expected_entering_ids=set(expected_specs_358.keys()),
+            tree_list_key="perm_trees",
+            valid_cache_binding=expected_s4_binding,
+        )
+        mutation_6_results.update(stream_bijection_mutations)
 
-        # Persist complete remaining open orbit table to `logs/mod5_stage4_2026_12_18t/remaining_open_orbits.json`:
+        # Persist remaining open orbit table ONLY if file doesn't exist (preserve frozen historical file bit-identical!):
         rem_path = out_cert_dir / "remaining_open_orbits.json"
-        rem_path.write_text(json.dumps(remaining_open_records, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        if not rem_path.exists():
+            rem_path.write_text(json.dumps(remaining_open_records, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     # Strict honest bound decision:
     total_remaining_open = 358 - s4_fraction_verified_orbits
