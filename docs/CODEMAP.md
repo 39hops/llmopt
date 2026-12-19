@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 215, reproduce-pinned 10, results-cited 720, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1144; library rows that are also doc-cited: 209)
+Census: library 215, reproduce-pinned 10, results-cited 721, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1145; library rows that are also doc-cited: 209)
 
 ## scratch/
 
@@ -1118,6 +1118,7 @@ Census: library 215, reproduce-pinned 10, results-cited 720, spec-cited 74, tool
 | study | study_phase_t_domain_robust_shrinkage.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_lean_cumulative_verification.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_learned_dag_ablation_and_macros.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
+| study | study_phase_t_mod5_deep_114_and_20shard_replay.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_mod5_stage4_audit_and_cad.py | library | RESULTS | RESULTS×5 | — | 1 | — | — |
 | study | study_phase_t_numerical_errata_and_claim_ledger.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_optimizer_gauge_geometry.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |

@@ -2446,6 +2446,11 @@ CLI runner for Phase T1: neural DAG synthesis ablation, budget curves, fresh fam
 
 - `main() -> None`
 
+### scripts/study_phase_t_mod5_deep_114_and_20shard_replay.py
+Phase T Addendum Entry Point: `MOD5-DEEP-114-ESCALATION-AND-20SHARD-GUARDED-REPLAY-5` (`2026-12-18T`).
+
+- `main() -> None`
+
 ### scripts/study_phase_t_mod5_stage4_audit_and_cad.py
 Phase T2 Entry Point: `MOD5-STAGE4-BILINEAR-CROSS-RATIO-CAD-358-0` (`2026-12-18T`).
 

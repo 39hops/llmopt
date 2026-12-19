@@ -7978,6 +7978,13 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay0.json": {
+   "bytes": 19974,
+   "exists": true,
+   "sha256": "c106676a129266ee1af5964b03d4187016e4b3c14357174eff831006b1f23819",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_18t/phase_t0_numerical_errata_and_claim_ledger0.json": {
    "bytes": 20782,
    "exists": true,
