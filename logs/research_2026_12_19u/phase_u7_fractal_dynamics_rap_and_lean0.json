@@ -1,0 +1,383 @@
+{
+  "all_verdicts_pass": true,
+  "experiment_id": "phase_u7_fractal_dynamics_joint_rap_and_lean_250_2026_12_19u",
+  "module_sha256": "a488e94a254e8ada8ad18e2f3c9a7f4b9f67b7ff3e423cc6dbc97efddeeeb786",
+  "registered_study": "FRACTAL-DYNAMICS-JOINT-RAP-AND-LEAN-250-0",
+  "resource_accounting": {
+    "peak_rss_bytes": 2591309824,
+    "total_wall_s": 1693.122
+  },
+  "scipy_imported": false,
+  "u7_1_complex_maps_vs_training_boundaries_and_controls": [
+    {
+      "adjacent_cell_disagreement": 0.0581,
+      "class_fractions": {
+        "class_0": 0.1259,
+        "class_1": 0.8012,
+        "class_2": 0.0729
+      },
+      "finite_grid_box_slope": 1.2853,
+      "grid_resolution": "48x48",
+      "horizon_T": 200,
+      "inconclusive_fraction": 0.0729,
+      "map_kind": "quadratic_mandelbrot",
+      "naive_magnitude_only_would_misclassify_points": 0
+    },
+    {
+      "adjacent_cell_disagreement": 0.084,
+      "class_fractions": {
+        "class_0": 0.5894,
+        "class_1": 0.0295,
+        "class_2": 0.3811
+      },
+      "finite_grid_box_slope": 1.1596,
+      "grid_resolution": "48x48",
+      "horizon_T": 200,
+      "inconclusive_fraction": 0.3811,
+      "map_kind": "complex_exponential_lambda_exp_z",
+      "naive_magnitude_only_would_misclassify_points": 367
+    },
+    {
+      "adjacent_cell_disagreement": 0.1489,
+      "class_fractions": {
+        "class_0": 0.2066,
+        "class_1": 0.6888,
+        "class_2": 0.1046
+      },
+      "finite_grid_box_slope": 1.2521,
+      "grid_resolution": "48x48",
+      "horizon_T": 200,
+      "inconclusive_fraction": 0.1046,
+      "map_kind": "complex_trig_lambda_sin_z",
+      "naive_magnitude_only_would_misclassify_points": 0
+    },
+    {
+      "adjacent_cell_disagreement": 0.0412,
+      "class_fractions": {
+        "class_0": 0.2487,
+        "class_1": 0.2491,
+        "class_2": 0.4197,
+        "class_3": 0.0825
+      },
+      "finite_grid_box_slope": 1.2593,
+      "grid_resolution": "48x48",
+      "horizon_T": 200,
+      "inconclusive_fraction": 0.4197,
+      "map_kind": "one_weight_quartic_gd",
+      "naive_magnitude_only_would_misclassify_points": 0
+    },
+    {
+      "adjacent_cell_disagreement": 0.0284,
+      "class_fractions": {
+        "class_0": 0.3351,
+        "class_1": 0.6649
+      },
+      "finite_grid_box_slope": 0.955,
+      "grid_resolution": "48x48",
+      "horizon_T": 40,
+      "inconclusive_fraction": 0.0,
+      "map_kind": "euler_unit_rotation_control",
+      "naive_magnitude_only_would_misclassify_points": 0
+    },
+    {
+      "adjacent_cell_disagreement": 0.0284,
+      "class_fractions": {
+        "class_0": 0.3351,
+        "class_1": 0.6649
+      },
+      "finite_grid_box_slope": 0.955,
+      "grid_resolution": "48x48",
+      "horizon_T": 1,
+      "inconclusive_fraction": 0.0,
+      "map_kind": "smooth_circle_boundary_control",
+      "naive_magnitude_only_would_misclassify_points": 0
+    }
+  ],
+  "u7_2_fresh_seed_multihorizon_1200_and_multires_zooms": {
+    "fresh_seeds": [
+      801,
+      802,
+      803
+    ],
+    "multi_resolution_24_32_48_comparison": [
+      {
+        "res_24_T300": 0.7711,
+        "res_24_T600": 1.1449,
+        "res_32_T300": 0.9372,
+        "res_32_T600": 1.2646,
+        "res_48_T300": 0.9105,
+        "res_48_T600": 1.3065,
+        "seed": 801
+      },
+      {
+        "res_24_T300": 0.5698,
+        "res_24_T600": 1.084,
+        "res_32_T300": 0.4755,
+        "res_32_T600": 1.1859,
+        "res_48_T300": 0.4755,
+        "res_48_T600": 1.2524,
+        "seed": 802
+      },
+      {
+        "res_24_T300": 1.6929,
+        "res_24_T600": 1.7161,
+        "res_32_T300": 1.7374,
+        "res_32_T600": 1.7948,
+        "res_48_T300": 1.7397,
+        "res_48_T600": 1.8154,
+        "seed": 803
+      }
+    ],
+    "n_random_boundary_windows": 12,
+    "posthoc_roughest_box_slope_by_horizon": {
+      "T1200": {
+        "ci95": [
+          0.0,
+          1.8065
+        ],
+        "mean": 1.089
+      },
+      "T150": {
+        "ci95": [
+          0.0,
+          1.5966
+        ],
+        "mean": 0.9595
+      },
+      "T300": {
+        "ci95": [
+          1.7025,
+          1.7968
+        ],
+        "mean": 1.7506
+      },
+      "T600": {
+        "ci95": [
+          0.6415,
+          1.8077
+        ],
+        "mean": 1.3728
+      }
+    },
+    "random_area_box_slope_by_horizon": {
+      "T1200": {
+        "ci95": [
+          0.2242,
+          0.9883
+        ],
+        "mean": 0.6012
+      },
+      "T150": {
+        "ci95": [
+          0.07,
+          0.5138
+        ],
+        "mean": 0.2712
+      },
+      "T300": {
+        "ci95": [
+          0.2914,
+          1.1194
+        ],
+        "mean": 0.679
+      },
+      "T600": {
+        "ci95": [
+          0.4254,
+          1.1541
+        ],
+        "mean": 0.7717
+      }
+    },
+    "random_boundary_box_slope_by_horizon": {
+      "T1200": {
+        "ci95": [
+          0.711,
+          1.5093
+        ],
+        "mean": 1.1228
+      },
+      "T150": {
+        "ci95": [
+          0.3138,
+          0.894
+        ],
+        "mean": 0.5939
+      },
+      "T300": {
+        "ci95": [
+          1.1924,
+          1.6209
+        ],
+        "mean": 1.421
+      },
+      "T600": {
+        "ci95": [
+          0.9893,
+          1.4837
+        ],
+        "mean": 1.2374
+      }
+    },
+    "scientific_interpretation_fence": "Finite-grid box-counting slopes measure finite-time, finite-scale transition roughness; no asymptotic Hausdorff dimension is claimed from finite grids."
+  },
+  "u7_3_joint_rap_adaptive_selector_and_locked_regressions": {
+    "heldout_dynamical_interval_8orbit_benchmark": {
+      "bit_step_reduction_x": 1.841,
+      "trajectory_adaptive_bit_steps_charging_retries": 1708800,
+      "trajectory_adaptive_decided_of_8": 8,
+      "uniform_2048b_bit_steps": 3145728,
+      "uniform_2048b_decided_of_8": 8,
+      "uniform_53b_decided_of_8": 4
+    },
+    "joint_rap_observable_12problem_benchmark": {
+      "1_Fixed_Uniform_Binary64Out_106b": {
+        "certified_solved_of_12": 6,
+        "failed_attempts_charged": 6,
+        "false_accepts": 0,
+        "problems_evaluated": 12,
+        "total_charged_bit_ops": 100064,
+        "wall_ms": 6.52
+      },
+      "2_Fixed_Uniform_Binary64Out_256b": {
+        "certified_solved_of_12": 8,
+        "failed_attempts_charged": 4,
+        "false_accepts": 0,
+        "problems_evaluated": 12,
+        "total_charged_bit_ops": 241664,
+        "wall_ms": 5.24
+      },
+      "3_Escalation_Ladder_Binary64Out_64_128_256b": {
+        "certified_solved_of_12": 8,
+        "failed_attempts_charged": 18,
+        "false_accepts": 0,
+        "problems_evaluated": 12,
+        "total_charged_bit_ops": 164864,
+        "wall_ms": 9.016
+      },
+      "4_HighToLow_Regional_Demotion_Binary64Out": {
+        "certified_solved_of_12": 8,
+        "failed_attempts_charged": 12,
+        "false_accepts": 0,
+        "problems_evaluated": 12,
+        "total_charged_bit_ops": 240896,
+        "wall_ms": 7.496
+      },
+      "5_Joint_RAP_Regional_Plus_ExactFraction_Fallback": {
+        "certified_solved_of_12": 12,
+        "failed_attempts_charged": 6,
+        "false_accepts": 0,
+        "problems_evaluated": 12,
+        "total_charged_bit_ops": 208288,
+        "wall_ms": 7.125
+      }
+    },
+    "locked_regressions": {
+      "misiurewicz_c_minus2_minus_2m100_escape_step": 52,
+      "misiurewicz_c_minus2_minus_2m1500_escape_step": 752,
+      "t0_exact_G_sq_fraction": "35163354183929342559713672979571675776911734187/56",
+      "t0_sensitivity_underestimate_factor_x": 503.11544221,
+      "uniform_53b_on_752_status": "UNDECIDED_INTERVAL_STRADDLE"
+    }
+  },
+  "u7_4_lean4_cumulative_250_formal_verification": {
+    "certificates": [
+      {
+        "category": "u0_haar_d4_analysis_synthesis_roundtrip_and_nonsymmetry",
+        "cert_id": "PU_CERT_1",
+        "claim_summary": "Proves 4-point orthonormal Haar analysis-synthesis exact inversion AND explicit non-symmetry witness at x = (1, 2, 3, 4) (where analysis DC..Fine coefficients differ strictly from synthesis).",
+        "status": "VERIFIED",
+        "study_tag": "U0",
+        "theorem_name": "pu_cert_1_u0_haar_d4_analysis_synthesis_roundtrip_and_nonsymmetry"
+      },
+      {
+        "category": "u1_complex_paired_channel_butterfly_unitarity",
+        "cert_id": "PU_CERT_2",
+        "claim_summary": "Proves exact Euclidean norm preservation of the paired-real complex roots-of-unity butterfly (u, v) -> ((u + omega v)/sqrt(2), (u - omega v)/sqrt(2)) whenever c^2 + sn^2 = 1 and s^2 = 1/2.",
+        "status": "VERIFIED",
+        "study_tag": "U1",
+        "theorem_name": "pu_cert_2_u1_complex_paired_channel_butterfly_unitarity"
+      },
+      {
+        "category": "u1_quarter_turn_givens_signed_permutation_sparsity_closure",
+        "cert_id": "PU_CERT_3",
+        "claim_summary": "Proves quarter-turn real Givens rotations (theta in (pi/2)Z) map every basis impulse to at most one non-zero channel (y0 * y1 = 0), and arbitrary left/right diagonal scales (a, b) cannot create mixing.",
+        "status": "VERIFIED",
+        "study_tag": "U1",
+        "theorem_name": "pu_cert_3_u1_quarter_turn_givens_signed_permutation_sparsity_closure"
+      },
+      {
+        "category": "u1_m2_parity_decoupling_vs_m4_fourth_root_channel_coupling",
+        "cert_id": "PU_CERT_4",
+        "claim_summary": "Proves M=2 real roots (sn = 0) leave even-channel real outputs identically 0 under odd-channel impulses (ur = vr = 0), whereas M=4 root +i (c = 0, sn = 1) couples odd->even via zero-mul swap (-vi, vr).",
+        "status": "VERIFIED",
+        "study_tag": "U1",
+        "theorem_name": "pu_cert_4_u1_m2_parity_decoupling_vs_m4_fourth_root_channel_coupling"
+      },
+      {
+        "category": "u2_alman_rao_unfused_crossover_k48_vs_fused_d4096_saving",
+        "cert_id": "PU_CERT_5",
+        "claim_summary": "Proves Alman-Rao (23/24) n k + 2 n unfused operation count cannot beat classical n k for any k <= 48 (N <= 2^48), while fusing diagonals into (a, b) at N = 4096 (k = 12) saves exactly 2,048 adds.",
+        "status": "VERIFIED",
+        "study_tag": "U2",
+        "theorem_name": "pu_cert_5_u2_alman_rao_unfused_crossover_k48_vs_fused_d4096_saving"
+      },
+      {
+        "category": "u3_hcone_hyperplane_split_coverage_and_farkas_soundness",
+        "cert_id": "PU_CERT_6",
+        "claim_summary": "Proves PU_CERT_HCONE_STAGE4 soundness on R^9: (1) splitting along +d and -d covers R^9 with zero gap, and (2) non-negative cone multipliers mu >= 0 satisfying lhs = H^T mu certify <lhs, z> >= 0 on {H z >= 0}.",
+        "status": "VERIFIED",
+        "study_tag": "U3",
+        "theorem_name": "pu_cert_6_u3_hcone_hyperplane_split_coverage_and_farkas_soundness"
+      },
+      {
+        "category": "u4_reserved_fallback_budget_lower_bound",
+        "cert_id": "PU_CERT_7",
+        "claim_summary": "Proves gated macro activation capping specialist evaluations at B_spec <= B - B_res guarantees at least B_res unspecialized base-language evaluations regardless of induced library branching size.",
+        "status": "VERIFIED",
+        "study_tag": "U4",
+        "theorem_name": "pu_cert_7_u4_reserved_fallback_budget_lower_bound"
+      },
+      {
+        "category": "u5_swiglu_linear_up_down_reciprocal_gauge_invariance",
+        "cert_id": "PU_CERT_8",
+        "claim_summary": "Proves exact functional invariance of SwiGLU under reciprocal scaling of the linear up branch and matching down branch for all non-zero scales s != 0.",
+        "status": "VERIFIED",
+        "study_tag": "U5",
+        "theorem_name": "pu_cert_8_u5_swiglu_linear_up_down_reciprocal_gauge_invariance"
+      },
+      {
+        "category": "u6_planar_rotation_composition_and_inductive_power_collapse",
+        "cert_id": "PU_CERT_9",
+        "claim_summary": "Proves by induction on n in Nat that n repeated applications of a 2D Givens rotation collapse identically to a single rotation by the n-fold product pair rotPow p n.",
+        "status": "VERIFIED",
+        "study_tag": "U6",
+        "theorem_name": "pu_cert_9_u6_planar_rotation_composition_and_inductive_power_collapse"
+      },
+      {
+        "category": "u7_exp_lhp_return_witness_and_nondyadic_rounding_floor",
+        "cert_id": "PU_CERT_10",
+        "claim_summary": "Proves (1) for every threshold R > 0 there exists x < 0 with |x| > R (refuting magnitude-only escape on exp(x)), and (2) no dyadic float m / 2^e at any precision e : Nat can equal -17/12.",
+        "status": "VERIFIED",
+        "study_tag": "U7",
+        "theorem_name": "pu_cert_10_u7_exp_lhp_return_witness_and_nondyadic_rounding_floor"
+      }
+    ],
+    "cumulative_lean_propositions_verified": 250,
+    "lean_suite_id": "LEAN-PHASE-U-CUMULATIVE-250",
+    "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+    "new_phase_u_theorems_verified": 10,
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phase_u_compile_wall_s": 12.704,
+    "prior_240_live_reverified": true,
+    "standard_axioms_only": true,
+    "total_cumulative_250_compile_wall_s": 80.097,
+    "zero_native_decide": true,
+    "zero_sorry": true,
+    "zero_warnings": true
+  }
+}

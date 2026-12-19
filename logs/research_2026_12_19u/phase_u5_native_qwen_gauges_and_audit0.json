@@ -1,0 +1,498 @@
+{
+  "all_verdicts_pass": true,
+  "experiment_id": "phase_u5_native_qwen_gauges_zero_regret_audit_and_isolated_butterfly_2026_12_19u",
+  "registered_study": "NATIVE-QWEN-GAUGES-ZERO-REGRET-AUDIT-AND-ISOLATED-BUTTERFLY-0",
+  "resource_accounting": {
+    "peak_rss_bytes": 9141452800,
+    "total_wall_s": 670.922
+  },
+  "scipy_imported": false,
+  "u5_1a_skewed_relu_reproduction_and_granularity_control": {
+    "phase_t6_anchor_verified": {
+      "balanced_per_tensor_int4_acc_pct": 85.95,
+      "recovery_pp": 71.23,
+      "skewed_per_tensor_int4_acc_pct": 14.72
+    },
+    "skewed_400x_relu_by_quantization_granularity": {
+      "group64": {
+        "auto_balanced_acc_pct": 82.23,
+        "charged_payload_bytes": 8704,
+        "gain_pp": 32.13,
+        "skewed_400x_acc_pct": 50.1
+      },
+      "per_channel_row": {
+        "auto_balanced_acc_pct": 81.93,
+        "charged_payload_bytes": 8576,
+        "gain_pp": 63.38,
+        "skewed_400x_acc_pct": 18.55
+      },
+      "per_tensor": {
+        "auto_balanced_acc_pct": 71.88,
+        "charged_payload_bytes": 8200,
+        "gain_pp": 71.48,
+        "skewed_400x_acc_pct": 0.39
+      }
+    },
+    "skewed_400x_relu_float_parity_max_diff": 1.07e-06
+  },
+  "u5_1b_untouched_whole_model_qwen25_05b_swiglu_and_gqa_gauges": {
+    "continued_training_12step_l21_swiglu_transport": {
+      "balanced_covariant_moment_state_final_mse": 0.00669187,
+      "balanced_untransformed_state_final_mse": 0.00402963,
+      "ref_final_mse": 0.00596786,
+      "rel_output_diff_covariant_euclid_adam_vs_ref": 0.005098,
+      "rel_output_diff_untransformed_vs_ref": 0.005328
+    },
+    "float_functional_parity_before_quantization": {
+      "invalid_silu_gate_down_negative_control_24layers": {
+        "eval_tok_per_s": 313.5,
+        "max_float_logit_abs_diff": 21.848278,
+        "mean_24layer_kl_nats": 2.0243947,
+        "mean_perplexity": 102.4865,
+        "mean_top1_top2_margin": 1.72867,
+        "overall_token_flip_rate": 0.566421,
+        "per_domain": {
+          "math_symbolic": {
+            "mean_kl_nats": 2.2648388,
+            "mean_top1_top2_margin": 1.62503,
+            "perplexity": 92.637,
+            "token_flip_rate": 0.610619
+          },
+          "physics_prose": {
+            "mean_kl_nats": 1.9033295,
+            "mean_top1_top2_margin": 1.53832,
+            "perplexity": 205.4439,
+            "token_flip_rate": 0.6
+          },
+          "python_code": {
+            "mean_kl_nats": 1.8610437,
+            "mean_top1_top2_margin": 2.44393,
+            "perplexity": 20.4285,
+            "token_flip_rate": 0.47561
+          },
+          "structured_json": {
+            "mean_kl_nats": 2.0683667,
+            "mean_top1_top2_margin": 1.30739,
+            "perplexity": 283.7612,
+            "token_flip_rate": 0.605882
+          }
+        }
+      },
+      "valid_gqa_v_o_per_kv_channel_24layers": {
+        "eval_tok_per_s": 316.27,
+        "max_float_logit_abs_diff": 19.869598,
+        "mean_24layer_kl_nats": 1.278362,
+        "mean_perplexity": 44.9792,
+        "mean_top1_top2_margin": 1.61339,
+        "overall_token_flip_rate": 0.450185,
+        "per_domain": {
+          "math_symbolic": {
+            "mean_kl_nats": 1.0391627,
+            "mean_top1_top2_margin": 1.52508,
+            "perplexity": 22.739,
+            "token_flip_rate": 0.442478
+          },
+          "physics_prose": {
+            "mean_kl_nats": 1.1667312,
+            "mean_top1_top2_margin": 1.38403,
+            "perplexity": 97.1291,
+            "token_flip_rate": 0.473684
+          },
+          "python_code": {
+            "mean_kl_nats": 1.063513,
+            "mean_top1_top2_margin": 2.31407,
+            "perplexity": 10.271,
+            "token_flip_rate": 0.353659
+          },
+          "structured_json": {
+            "mean_kl_nats": 1.8440414,
+            "mean_top1_top2_margin": 1.23038,
+            "perplexity": 180.4309,
+            "token_flip_rate": 0.535294
+          }
+        }
+      },
+      "valid_swiglu_up_down_reciprocal_24layers": {
+        "eval_tok_per_s": 311.79,
+        "max_float_logit_abs_diff": 0.00026,
+        "mean_24layer_kl_nats": -0.0,
+        "mean_perplexity": 14.7091,
+        "mean_top1_top2_margin": 2.31099,
+        "overall_token_flip_rate": 0.0,
+        "per_domain": {
+          "math_symbolic": {
+            "mean_kl_nats": 0.0,
+            "mean_top1_top2_margin": 1.97282,
+            "perplexity": 7.8681,
+            "token_flip_rate": 0.0
+          },
+          "physics_prose": {
+            "mean_kl_nats": 0.0,
+            "mean_top1_top2_margin": 2.18857,
+            "perplexity": 27.8666,
+            "token_flip_rate": 0.0
+          },
+          "python_code": {
+            "mean_kl_nats": -0.0,
+            "mean_top1_top2_margin": 3.18307,
+            "perplexity": 3.6255,
+            "token_flip_rate": 0.0
+          },
+          "structured_json": {
+            "mean_kl_nats": 0.0,
+            "mean_top1_top2_margin": 1.89951,
+            "perplexity": 58.8878,
+            "token_flip_rate": 0.0
+          }
+        }
+      }
+    },
+    "natural_24layer_swiglu_imbalance_span_min_med_max": [
+      1.659,
+      2.434,
+      22.154
+    ],
+    "real_int4_quantization_payloads_24layers": {
+      "group64": {
+        "balanced_swiglu_up_down_gauge": {
+          "eval_tok_per_s": 320.49,
+          "max_float_logit_abs_diff": 19.700388,
+          "mean_24layer_kl_nats": 0.4377446,
+          "mean_perplexity": 15.7241,
+          "mean_top1_top2_margin": 2.10711,
+          "overall_token_flip_rate": 0.167897,
+          "per_domain": {
+            "math_symbolic": {
+              "mean_kl_nats": 0.4854735,
+              "mean_top1_top2_margin": 1.79732,
+              "perplexity": 7.6438,
+              "token_flip_rate": 0.20354
+            },
+            "physics_prose": {
+              "mean_kl_nats": 0.614472,
+              "mean_top1_top2_margin": 2.01709,
+              "perplexity": 31.6726,
+              "token_flip_rate": 0.157895
+            },
+            "python_code": {
+              "mean_kl_nats": 0.2484328,
+              "mean_top1_top2_margin": 2.88854,
+              "perplexity": 4.8036,
+              "token_flip_rate": 0.097561
+            },
+            "structured_json": {
+              "mean_kl_nats": 0.4026002,
+              "mean_top1_top2_margin": 1.72549,
+              "perplexity": 52.5657,
+              "token_flip_rate": 0.217647
+            }
+          }
+        },
+        "flip_rate_change_balanced_minus_natural": -0.02952,
+        "kl_change_balanced_minus_natural_nats": -0.0461327,
+        "total_24layer_up_down_payload_bytes_with_metadata": 111132672,
+        "untouched_natural_gauge": {
+          "eval_tok_per_s": 320.8,
+          "max_float_logit_abs_diff": 21.967346,
+          "mean_24layer_kl_nats": 0.4838773,
+          "mean_perplexity": 15.9937,
+          "mean_top1_top2_margin": 1.99637,
+          "overall_token_flip_rate": 0.197417,
+          "per_domain": {
+            "math_symbolic": {
+              "mean_kl_nats": 0.5453835,
+              "mean_top1_top2_margin": 1.62643,
+              "perplexity": 8.5698,
+              "token_flip_rate": 0.221239
+            },
+            "physics_prose": {
+              "mean_kl_nats": 0.703648,
+              "mean_top1_top2_margin": 1.92294,
+              "perplexity": 28.1951,
+              "token_flip_rate": 0.231579
+            },
+            "python_code": {
+              "mean_kl_nats": 0.2848452,
+              "mean_top1_top2_margin": 2.70891,
+              "perplexity": 4.8652,
+              "token_flip_rate": 0.121951
+            },
+            "structured_json": {
+              "mean_kl_nats": 0.4016326,
+              "mean_top1_top2_margin": 1.72719,
+              "perplexity": 55.6609,
+              "token_flip_rate": 0.235294
+            }
+          }
+        }
+      },
+      "per_channel_row": {
+        "balanced_swiglu_up_down_gauge": {
+          "eval_tok_per_s": 319.5,
+          "max_float_logit_abs_diff": 19.001637,
+          "mean_24layer_kl_nats": 0.7896063,
+          "mean_perplexity": 24.6687,
+          "mean_top1_top2_margin": 1.8436,
+          "overall_token_flip_rate": 0.321033,
+          "per_domain": {
+            "math_symbolic": {
+              "mean_kl_nats": 0.7795074,
+              "mean_top1_top2_margin": 1.68441,
+              "perplexity": 12.8339,
+              "token_flip_rate": 0.345133
+            },
+            "physics_prose": {
+              "mean_kl_nats": 1.0834436,
+              "mean_top1_top2_margin": 1.63428,
+              "perplexity": 67.9819,
+              "token_flip_rate": 0.452632
+            },
+            "python_code": {
+              "mean_kl_nats": 0.5178251,
+              "mean_top1_top2_margin": 2.44435,
+              "perplexity": 5.96,
+              "token_flip_rate": 0.20122
+            },
+            "structured_json": {
+              "mean_kl_nats": 0.7776492,
+              "mean_top1_top2_margin": 1.61135,
+              "perplexity": 71.2176,
+              "token_flip_rate": 0.347059
+            }
+          }
+        },
+        "flip_rate_change_balanced_minus_natural": 0.00738,
+        "kl_change_balanced_minus_natural_nats": -0.1512171,
+        "total_24layer_up_down_payload_bytes_with_metadata": 104871936,
+        "untouched_natural_gauge": {
+          "eval_tok_per_s": 310.58,
+          "max_float_logit_abs_diff": 22.657181,
+          "mean_24layer_kl_nats": 0.9408234,
+          "mean_perplexity": 27.1806,
+          "mean_top1_top2_margin": 1.83448,
+          "overall_token_flip_rate": 0.313653,
+          "per_domain": {
+            "math_symbolic": {
+              "mean_kl_nats": 0.9710673,
+              "mean_top1_top2_margin": 1.7755,
+              "perplexity": 17.0487,
+              "token_flip_rate": 0.336283
+            },
+            "physics_prose": {
+              "mean_kl_nats": 1.3092145,
+              "mean_top1_top2_margin": 1.51201,
+              "perplexity": 71.8401,
+              "token_flip_rate": 0.421053
+            },
+            "python_code": {
+              "mean_kl_nats": 0.5811374,
+              "mean_top1_top2_margin": 2.49478,
+              "perplexity": 6.0817,
+              "token_flip_rate": 0.237805
+            },
+            "structured_json": {
+              "mean_kl_nats": 0.9018746,
+              "mean_top1_top2_margin": 1.55561,
+              "perplexity": 73.2745,
+              "token_flip_rate": 0.311765
+            }
+          }
+        }
+      },
+      "per_tensor": {
+        "balanced_swiglu_up_down_gauge": {
+          "eval_tok_per_s": 314.72,
+          "max_float_logit_abs_diff": 34.855175,
+          "mean_24layer_kl_nats": 10.6524835,
+          "mean_perplexity": 304077.3268,
+          "mean_top1_top2_margin": 1.1388,
+          "overall_token_flip_rate": 0.976015,
+          "per_domain": {
+            "math_symbolic": {
+              "mean_kl_nats": 9.3402927,
+              "mean_top1_top2_margin": 1.01396,
+              "perplexity": 40196.8879,
+              "token_flip_rate": 0.955752
+            },
+            "physics_prose": {
+              "mean_kl_nats": 10.9915218,
+              "mean_top1_top2_margin": 1.27869,
+              "perplexity": 996345.4918,
+              "token_flip_rate": 0.989474
+            },
+            "python_code": {
+              "mean_kl_nats": 11.9522152,
+              "mean_top1_top2_margin": 1.21093,
+              "perplexity": 619319.4102,
+              "token_flip_rate": 0.981707
+            },
+            "structured_json": {
+              "mean_kl_nats": 10.3259041,
+              "mean_top1_top2_margin": 1.05162,
+              "perplexity": 344682.3712,
+              "token_flip_rate": 0.976471
+            }
+          }
+        },
+        "flip_rate_change_balanced_minus_natural": -0.00738,
+        "kl_change_balanced_minus_natural_nats": -0.5273168,
+        "total_24layer_up_down_payload_bytes_with_metadata": 104595648,
+        "untouched_natural_gauge": {
+          "eval_tok_per_s": 312.13,
+          "max_float_logit_abs_diff": 34.386024,
+          "mean_24layer_kl_nats": 11.1798003,
+          "mean_perplexity": 401173.4916,
+          "mean_top1_top2_margin": 0.98589,
+          "overall_token_flip_rate": 0.983395,
+          "per_domain": {
+            "math_symbolic": {
+              "mean_kl_nats": 10.2597742,
+              "mean_top1_top2_margin": 1.05258,
+              "perplexity": 120925.7933,
+              "token_flip_rate": 0.973451
+            },
+            "physics_prose": {
+              "mean_kl_nats": 10.7305162,
+              "mean_top1_top2_margin": 1.05575,
+              "perplexity": 468069.8804,
+              "token_flip_rate": 0.978947
+            },
+            "python_code": {
+              "mean_kl_nats": 12.5561581,
+              "mean_top1_top2_margin": 0.87437,
+              "perplexity": 938304.1093,
+              "token_flip_rate": 0.987805
+            },
+            "structured_json": {
+              "mean_kl_nats": 11.1727526,
+              "mean_top1_top2_margin": 0.96087,
+              "perplexity": 487703.2549,
+              "token_flip_rate": 0.988235
+            }
+          }
+        }
+      }
+    }
+  },
+  "u5_2_phase_t5_inductive_vs_transductive_zero_regret_audit_27b": {
+    "audit_findings": {
+      "comparator_in_phase_t5": "Discrete 6-arm candidate pool {Unreg, Fixed_0.12, LW, LODO_ValMix, LabelFree_Spectral, Isotropic} \u2014 NOT continuous oracle alpha* in [0, 1].",
+      "did_t5_labelfree_observe_test_inputs_or_labels": "No test labels and no test inputs were observed by LabelFree_Spectral_Fallback, because n_cal <= 896 < 0.25 * 5120 = 1280 triggered isotropic alpha=1.0 fallback on all folds; however, against the fine continuous alpha* in (0.85..0.97) oracle on 4-dev/4-unseen-test splits, worst-case regret is small (~0.0005-0.002) rather than identically zero.",
+      "matched_serialized_bytes_27b_pair": 2703392,
+      "phase_t5_hardcoded_thresholds": "n_total < 0.25 * d and normalized inter-domain Gram dispersion > 0.30 in phase_t_domain_robust_shrinkage.py:106.",
+      "retained_27b_l63_vproj_row_norm_imbalance_ratio": 4.9318
+    },
+    "estimators_unseen_domain_summary": {
+      "Fixed_Alpha_0p12": {
+        "is_strictly_inductive_zero_test_inputs": true,
+        "mean_regret_vs_continuous_alpha_oracle": 0.01252,
+        "mean_unseen_domain_rel_err": 0.275946,
+        "uses_test_labels": false,
+        "worst_regret_continuous_oracle_ci95": [
+          0.016495,
+          0.018532
+        ],
+        "worst_regret_vs_6arm_discrete_pool": 0.016495,
+        "worst_regret_vs_continuous_alpha_oracle": 0.018532
+      },
+      "Inductive_DevCV_Frozen_Mixture": {
+        "is_strictly_inductive_zero_test_inputs": true,
+        "mean_regret_vs_continuous_alpha_oracle": 0.001274,
+        "mean_unseen_domain_rel_err": 0.2647,
+        "uses_test_labels": false,
+        "worst_regret_continuous_oracle_ci95": [
+          0.00325,
+          0.004342
+        ],
+        "worst_regret_vs_6arm_discrete_pool": 0.002588,
+        "worst_regret_vs_continuous_alpha_oracle": 0.004342
+      },
+      "Inductive_LabelFree_Spectral_DevOnly": {
+        "is_strictly_inductive_zero_test_inputs": true,
+        "mean_regret_vs_continuous_alpha_oracle": 0.001227,
+        "mean_unseen_domain_rel_err": 0.264653,
+        "uses_test_labels": false,
+        "worst_regret_continuous_oracle_ci95": [
+          0.00325,
+          0.004342
+        ],
+        "worst_regret_vs_6arm_discrete_pool": 0.004024,
+        "worst_regret_vs_continuous_alpha_oracle": 0.004342
+      },
+      "Inductive_Ledoit_Wolf_DevOnly": {
+        "is_strictly_inductive_zero_test_inputs": true,
+        "mean_regret_vs_continuous_alpha_oracle": 0.013252,
+        "mean_unseen_domain_rel_err": 0.276678,
+        "uses_test_labels": false,
+        "worst_regret_continuous_oracle_ci95": [
+          0.017395,
+          0.019833
+        ],
+        "worst_regret_vs_6arm_discrete_pool": 0.018105,
+        "worst_regret_vs_continuous_alpha_oracle": 0.019833
+      },
+      "Isotropic_Alpha_1": {
+        "is_strictly_inductive_zero_test_inputs": true,
+        "mean_regret_vs_continuous_alpha_oracle": 0.001227,
+        "mean_unseen_domain_rel_err": 0.264653,
+        "uses_test_labels": false,
+        "worst_regret_continuous_oracle_ci95": [
+          0.00325,
+          0.004342
+        ],
+        "worst_regret_vs_6arm_discrete_pool": 0.004024,
+        "worst_regret_vs_continuous_alpha_oracle": 0.004342
+      },
+      "Transductive_TestInput_Unlabeled_Shift": {
+        "is_strictly_inductive_zero_test_inputs": false,
+        "mean_regret_vs_continuous_alpha_oracle": 0.001171,
+        "mean_unseen_domain_rel_err": 0.264597,
+        "uses_test_labels": false,
+        "worst_regret_continuous_oracle_ci95": [
+          0.00325,
+          0.004342
+        ],
+        "worst_regret_vs_6arm_discrete_pool": 0.004024,
+        "worst_regret_vs_continuous_alpha_oracle": 0.004342
+      }
+    },
+    "n_4dev_4unseen_splits_evaluated": 15,
+    "total_unseen_domain_folds": 60
+  },
+  "u5_3_isolated_qwen25_05b_l21_vproj_phase_butterfly_fit": {
+    "arms": {
+      "HigherByte_INT4_Group64_Reference": {
+        "compression_vs_fp16_dense_x": 3.765,
+        "heldout_24layer_e2e_kl_nats": 0.001195,
+        "heldout_layer_output_rel_err": 0.100404,
+        "heldout_token_flip_rate": 0.009009,
+        "serialized_bytes": 60928
+      },
+      "MatchedByte_BinarySign_Group64": {
+        "compression_vs_fp16_dense_x": 12.8,
+        "heldout_24layer_e2e_kl_nats": 0.074722,
+        "heldout_layer_output_rel_err": 0.804792,
+        "heldout_token_flip_rate": 0.135135,
+        "serialized_bytes": 17920
+      },
+      "MatchedByte_LowRank_SVD_r9": {
+        "compression_vs_fp16_dense_x": 12.444,
+        "heldout_24layer_e2e_kl_nats": 0.061574,
+        "heldout_layer_output_rel_err": 0.941937,
+        "heldout_token_flip_rate": 0.099099,
+        "serialized_bytes": 18432
+      },
+      "PhaseButterfly_Complex_M16_r4_7Tiles": {
+        "compression_vs_fp16_dense_x": 12.337,
+        "heldout_24layer_e2e_kl_nats": 0.046619,
+        "heldout_layer_output_rel_err": 0.898042,
+        "heldout_token_flip_rate": 0.101351,
+        "serialized_bytes": 18592
+      }
+    },
+    "dense_fp16_bytes": 229376,
+    "phase_butterfly_fit_wall_s": 3.773,
+    "production_qserve_untouched": true,
+    "target_projection": "Qwen2.5-0.5B Layer 21 v_proj (128 x 896 = 7 exact 128 x 128 tiles, 0 padding)"
+  }
+}

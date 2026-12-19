@@ -2476,6 +2476,46 @@ Phase U0 Entry Point: `PHASE-T4-HAAR-ALIASING-REPAIR-AND-ORIENTATION-REQUALIFICA
 
 - `main() -> None`
 
+### scripts/study_phase_u1_butterfly_language_model.py
+Flagship Phase U1 Driver & Standalone Inference CLI (`PHASE-CONTROLLED-RECURSIVE-BUTTERFLY-AUTOREGRESSIVE-LM-0`).
+
+- `_strip_private_eval_arrays(ev: dict[str, Any]) -> dict[str, Any]`
+- `_apply_ptq_phase_rounding_inplace(model: MLXButterflyCausalLM, n_roots: int) -> None` — Round learned continuous `theta` angles in-place to nearest `2*pi / M` root of unity (`PTQ`).
+- `_clone_model_weights(src: MLXButterflyCausalLM, dst: MLXButterflyCausalLM) -> None`
+- `_perturb_phases_inplace(model: MLXButterflyCausalLM, mode: str, seed: int=999) -> None` — Post-training causal phase interventions (`L62, L73`):
+- `run_cli_inference(ckpt_prefix: Path, tok_path: Path, prompt: str, max_new_tokens: int) -> None`
+- `main() -> None`
+
+### scripts/study_phase_u2_hardware_qualification_and_alman_rao.py
+CLI runner for Phase U2 (`HARDWARE-QUALIFICATION-132X-AND-ALMAN-RAO-0`).
+
+- `main() -> None`
+
+### scripts/study_phase_u3_mod5_bottleneck_and_hcone_acceleration.py
+CLI runner for Phase U3 (`MOD5-101-ORBIT-BOTTLENECK-AND-HCONE-ACCELERATION-0`).
+
+- `main() -> None`
+
+### scripts/study_phase_u4_grammar_induction_and_plateau_routing.py
+CLI runner for Phase U4 (`GRAMMAR-INDUCTION-GATED-ROUTING-AND-REPLAY-PLATEAU-0`).
+
+- `main() -> None`
+
+### scripts/study_phase_u5_native_qwen_gauges_and_zero_regret_audit.py
+CLI runner for Phase U5 (`NATIVE-QWEN-GAUGES-ZERO-REGRET-AUDIT-AND-ISOLATED-BUTTERFLY-0`).
+
+- `main() -> None`
+
+### scripts/study_phase_u6_phase_composition_and_multiscale_memory.py
+CLI runner for Phase U6 (`PHASE-COMPOSITION-POWERS-AND-MULTISCALE-MEMORY-0`).
+
+- `main() -> None`
+
+### scripts/study_phase_u7_fractal_dynamics_rap_and_lean.py
+CLI runner for Phase U7 & Cumulative 250-Proposition Lean 4 Verification (`FRACTAL-DYNAMICS-JOINT-RAP-AND-LEAN-250-0`).
+
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 

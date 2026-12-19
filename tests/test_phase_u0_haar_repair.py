@@ -96,3 +96,53 @@ def test_u0_receipt_and_claim_ledger_superseding_withdrawal_mutations() -> None:
     res_mut = verify_claim_ledger(ledger, REPO_ROOT, override_receipts={u0_rel: bad_u0})
     assert res_mut["all_passed"] is False
     assert "U0_REPAIRED_HAAR_SYNTHESIS_D4096_MAX_EQUIV_ERR" in res_mut["failed_claims"]
+
+
+def test_all_phase_u_receipts_hygiene_and_claim_ledger_mutations() -> None:
+    u_receipts = (
+        "logs/research_2026_12_19u/phase_u0_haar_repair_and_orientation0.json",
+        "logs/research_2026_12_19u/phase_u1_butterfly_language_model0.json",
+        "logs/research_2026_12_19u/phase_u2_hardware_qualification_and_alman_rao0.json",
+        "logs/research_2026_12_19u/phase_u3_mod5_bottleneck_and_hcone0.json",
+        "logs/research_2026_12_19u/phase_u4_grammar_induction_and_plateau_routing0.json",
+        "logs/research_2026_12_19u/phase_u5_native_qwen_gauges_and_audit0.json",
+        "logs/research_2026_12_19u/phase_u6_phase_composition_and_multiscale_memory0.json",
+        "logs/research_2026_12_19u/phase_u7_fractal_dynamics_rap_and_lean0.json",
+    )
+    docs: dict[str, dict] = {}
+    for rel in u_receipts:
+        p = REPO_ROOT / rel
+        assert p.exists(), f"Missing tracked Phase U receipt: {rel}"
+        raw = p.read_text(encoding="utf-8")
+        assert "/Users/" not in raw, f"Host path leaked in {rel}"
+        doc = json.loads(raw)
+        assert doc["scipy_imported"] is False, f"scipy imported in {rel}"
+        docs[rel] = doc
+
+    ledger = json.loads((REPO_ROOT / "docs" / "phase_s_t_claim_ledger.json").read_text(encoding="utf-8"))
+    res_clean = verify_claim_ledger(ledger, REPO_ROOT)
+    assert res_clean["all_passed"] is True, f"Ledger failed: {res_clean['details']}"
+
+    # Adversarial fail-closed mutation 1: U1 phase-shuffle degradation collapsed
+    u1_rel = "logs/research_2026_12_19u/phase_u1_butterfly_language_model0.json"
+    bad_u1 = copy.deepcopy(docs[u1_rel])
+    bad_u1["u1_2_ablations_rank_diags_and_phase_interventions"]["post_training_phase_interventions_and_residual_refit"][
+        "AllLinear_Real_Givens_Indep_r0"
+    ]["phase_shuffled_degradation_nats"] = 0.05
+    m1 = verify_claim_ledger(ledger, REPO_ROOT, override_receipts={u1_rel: bad_u1})
+    assert m1["all_passed"] is False and "U1_PHASE_SHUFFLE_CAUSAL_DEGRADATION_R0" in m1["failed_claims"]
+
+    # Adversarial fail-closed mutation 2: U3 Mod-5 open orbit remainder tampered
+    u3_rel = "logs/research_2026_12_19u/phase_u3_mod5_bottleneck_and_hcone0.json"
+    bad_u3 = copy.deepcopy(docs[u3_rel])
+    bad_u3["cumulative_mod5_status_after_u3"]["exact_remaining_open_orbits"] = 0
+    m2 = verify_claim_ledger(ledger, REPO_ROOT, override_receipts={u3_rel: bad_u3})
+    assert m2["all_passed"] is False and "U3_MOD5_REMAINING_5_OPEN_ORBITS_DMIN_2_TO_3" in m2["failed_claims"]
+
+    # Adversarial fail-closed mutation 3: Lean 250 count dropped
+    u7_rel = "logs/research_2026_12_19u/phase_u7_fractal_dynamics_rap_and_lean0.json"
+    bad_u7 = copy.deepcopy(docs[u7_rel])
+    bad_u7["u7_4_lean4_cumulative_250_formal_verification"]["cumulative_lean_propositions_verified"] = 249
+    m3 = verify_claim_ledger(ledger, REPO_ROOT, override_receipts={u7_rel: bad_u7})
+    assert m3["all_passed"] is False and "LEAN_CUMULATIVE_250_PROPOSITIONS_VERIFIED" in m3["failed_claims"]
+

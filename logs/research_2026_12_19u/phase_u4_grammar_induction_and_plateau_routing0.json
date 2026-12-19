@@ -1,0 +1,558 @@
+{
+  "all_verdicts_pass": true,
+  "experiment_id": "phase_u4_grammar_induction_gated_routing_and_replay_plateau_2026_12_19u",
+  "multifamily_plateau_forks_and_ablations": {
+    "equal_postfork_verifier_budget": 340,
+    "forks": {
+      "1_Continued_Base_Search": {
+        "prefork_forgetting_of_16": 12,
+        "prefork_retention_of_16": 4,
+        "unseen_by_family_of_8": {
+          "A_novel_recurrence": 0,
+          "B_compositional": 0,
+          "C_stride_radix": 0,
+          "D_out_of_language": 4
+        },
+        "unseen_postfork_solved_of_32": 4,
+        "unseen_postfork_solved_pct": 12.5
+      },
+      "2_Queue_Reset_Diversified_Restart": {
+        "prefork_forgetting_of_16": 13,
+        "prefork_retention_of_16": 3,
+        "unseen_by_family_of_8": {
+          "A_novel_recurrence": 1,
+          "B_compositional": 0,
+          "C_stride_radix": 1,
+          "D_out_of_language": 4
+        },
+        "unseen_postfork_solved_of_32": 6,
+        "unseen_postfork_solved_pct": 18.75
+      },
+      "3_Retrieval_Only_Nearest_Trace": {
+        "prefork_forgetting_of_16": 5,
+        "prefork_retention_of_16": 11,
+        "unseen_by_family_of_8": {
+          "A_novel_recurrence": 1,
+          "B_compositional": 0,
+          "C_stride_radix": 2,
+          "D_out_of_language": 6
+        },
+        "unseen_postfork_solved_of_32": 9,
+        "unseen_postfork_solved_pct": 28.12
+      },
+      "4_Scorer_Update_Linear_Only": {
+        "prefork_forgetting_of_16": 10,
+        "prefork_retention_of_16": 6,
+        "unseen_by_family_of_8": {
+          "A_novel_recurrence": 1,
+          "B_compositional": 0,
+          "C_stride_radix": 0,
+          "D_out_of_language": 7
+        },
+        "unseen_postfork_solved_of_32": 8,
+        "unseen_postfork_solved_pct": 25.0
+      },
+      "5_Adapter_Without_Replay_CatastrophicForgetting": {
+        "prefork_forgetting_of_16": 8,
+        "prefork_retention_of_16": 8,
+        "unseen_by_family_of_8": {
+          "A_novel_recurrence": 1,
+          "B_compositional": 0,
+          "C_stride_radix": 4,
+          "D_out_of_language": 1
+        },
+        "unseen_postfork_solved_of_32": 6,
+        "unseen_postfork_solved_pct": 18.75
+      },
+      "6_Adapter_With_Experience_Replay_NoNewComp": {
+        "prefork_forgetting_of_16": 6,
+        "prefork_retention_of_16": 10,
+        "unseen_by_family_of_8": {
+          "A_novel_recurrence": 1,
+          "B_compositional": 0,
+          "C_stride_radix": 3,
+          "D_out_of_language": 7
+        },
+        "unseen_postfork_solved_of_32": 11,
+        "unseen_postfork_solved_pct": 34.38
+      },
+      "7_Shuffled_Feedback_Control": {
+        "prefork_forgetting_of_16": 8,
+        "prefork_retention_of_16": 8,
+        "unseen_by_family_of_8": {
+          "A_novel_recurrence": 1,
+          "B_compositional": 0,
+          "C_stride_radix": 3,
+          "D_out_of_language": 2
+        },
+        "unseen_postfork_solved_of_32": 6,
+        "unseen_postfork_solved_pct": 18.75
+      },
+      "8_Combined_Gated_Library_And_Replay_Adapter": {
+        "prefork_forgetting_of_16": 7,
+        "prefork_retention_of_16": 9,
+        "unseen_by_family_of_8": {
+          "A_novel_recurrence": 1,
+          "B_compositional": 0,
+          "C_stride_radix": 1,
+          "D_out_of_language": 6
+        },
+        "unseen_postfork_solved_of_32": 8,
+        "unseen_postfork_solved_pct": 25.0
+      },
+      "8a_Ablation_Remove_Induced_Library": {
+        "prefork_forgetting_of_16": 11,
+        "prefork_retention_of_16": 5,
+        "unseen_by_family_of_8": {
+          "A_novel_recurrence": 1,
+          "B_compositional": 0,
+          "C_stride_radix": 0,
+          "D_out_of_language": 6
+        },
+        "unseen_postfork_solved_of_32": 7,
+        "unseen_postfork_solved_pct": 21.88
+      },
+      "8b_Ablation_Reset_Adapter_To_RandomInit": {
+        "prefork_forgetting_of_16": 9,
+        "prefork_retention_of_16": 7,
+        "unseen_by_family_of_8": {
+          "A_novel_recurrence": 1,
+          "B_compositional": 0,
+          "C_stride_radix": 3,
+          "D_out_of_language": 1
+        },
+        "unseen_postfork_solved_of_32": 5,
+        "unseen_postfork_solved_pct": 15.62
+      }
+    },
+    "per_task_unseen_overlap_vs_combined": {
+      "1_Continued_Base_Search": {
+        "both_solved": 3,
+        "combined_only": 5,
+        "other_only": 1
+      },
+      "2_Queue_Reset_Diversified_Restart": {
+        "both_solved": 4,
+        "combined_only": 4,
+        "other_only": 2
+      },
+      "3_Retrieval_Only_Nearest_Trace": {
+        "both_solved": 6,
+        "combined_only": 2,
+        "other_only": 3
+      },
+      "4_Scorer_Update_Linear_Only": {
+        "both_solved": 7,
+        "combined_only": 1,
+        "other_only": 1
+      },
+      "5_Adapter_Without_Replay_CatastrophicForgetting": {
+        "both_solved": 3,
+        "combined_only": 5,
+        "other_only": 3
+      },
+      "6_Adapter_With_Experience_Replay_NoNewComp": {
+        "both_solved": 8,
+        "combined_only": 0,
+        "other_only": 3
+      },
+      "7_Shuffled_Feedback_Control": {
+        "both_solved": 4,
+        "combined_only": 4,
+        "other_only": 2
+      },
+      "8_Combined_Gated_Library_And_Replay_Adapter": {
+        "both_solved": 8,
+        "combined_only": 0,
+        "other_only": 0
+      },
+      "8a_Ablation_Remove_Induced_Library": {
+        "both_solved": 7,
+        "combined_only": 1,
+        "other_only": 0
+      },
+      "8b_Ablation_Reset_Adapter_To_RandomInit": {
+        "both_solved": 3,
+        "combined_only": 5,
+        "other_only": 2
+      }
+    },
+    "prefork_retention_tasks_count": 16,
+    "unseen_postfork_final_tasks_count": 32
+  },
+  "registered_study": "GRAMMAR-INDUCTION-GATED-ROUTING-AND-REPLAY-PLATEAU-0",
+  "resource_accounting": {
+    "peak_rss_bytes": 42303488,
+    "total_wall_s": 4.584
+  },
+  "scipy_imported": false,
+  "seven_arm_sealed_transfer_52tasks": {
+    "1_Fixed_Weak_Flat_L0": {
+      "mean_verifier_evals_per_task": 526.52,
+      "per_cohort": {
+        "A_novel_recurrence": {
+          "abstained_cleanly": 15,
+          "false_transfer_count": 0,
+          "n_tasks": 16,
+          "sealed_transfer_solved": 1,
+          "solved_pct": 6.25
+        },
+        "B_compositional": {
+          "abstained_cleanly": 12,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 0,
+          "solved_pct": 0.0
+        },
+        "C_stride_radix": {
+          "abstained_cleanly": 7,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 5,
+          "solved_pct": 41.67
+        },
+        "D_out_of_language": {
+          "abstained_cleanly": 5,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 7,
+          "solved_pct": 58.33
+        }
+      },
+      "total_abstained_cleanly": 39,
+      "total_false_transfer": 0,
+      "total_sealed_solved": 13,
+      "total_solved_pct": 25.0,
+      "total_tasks": 52
+    },
+    "2_Supplied_Recursive_G1_OracleGrammar": {
+      "mean_verifier_evals_per_task": 539.33,
+      "per_cohort": {
+        "A_novel_recurrence": {
+          "abstained_cleanly": 8,
+          "false_transfer_count": 0,
+          "n_tasks": 16,
+          "sealed_transfer_solved": 8,
+          "solved_pct": 50.0
+        },
+        "B_compositional": {
+          "abstained_cleanly": 12,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 0,
+          "solved_pct": 0.0
+        },
+        "C_stride_radix": {
+          "abstained_cleanly": 5,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 7,
+          "solved_pct": 58.33
+        },
+        "D_out_of_language": {
+          "abstained_cleanly": 11,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 1,
+          "solved_pct": 8.33
+        }
+      },
+      "total_abstained_cleanly": 36,
+      "total_false_transfer": 0,
+      "total_sealed_solved": 16,
+      "total_solved_pct": 30.77,
+      "total_tasks": 52
+    },
+    "3_Learned_Grammar_Unconditional_NoGate": {
+      "mean_verifier_evals_per_task": 623.35,
+      "per_cohort": {
+        "A_novel_recurrence": {
+          "abstained_cleanly": 11,
+          "false_transfer_count": 0,
+          "n_tasks": 16,
+          "sealed_transfer_solved": 5,
+          "solved_pct": 31.25
+        },
+        "B_compositional": {
+          "abstained_cleanly": 12,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 0,
+          "solved_pct": 0.0
+        },
+        "C_stride_radix": {
+          "abstained_cleanly": 6,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 6,
+          "solved_pct": 50.0
+        },
+        "D_out_of_language": {
+          "abstained_cleanly": 11,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 1,
+          "solved_pct": 8.33
+        }
+      },
+      "total_abstained_cleanly": 40,
+      "total_false_transfer": 0,
+      "total_sealed_solved": 12,
+      "total_solved_pct": 23.08,
+      "total_tasks": 52
+    },
+    "4_Shuffled_Proposals_Control": {
+      "mean_verifier_evals_per_task": 587.65,
+      "per_cohort": {
+        "A_novel_recurrence": {
+          "abstained_cleanly": 9,
+          "false_transfer_count": 0,
+          "n_tasks": 16,
+          "sealed_transfer_solved": 7,
+          "solved_pct": 43.75
+        },
+        "B_compositional": {
+          "abstained_cleanly": 12,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 0,
+          "solved_pct": 0.0
+        },
+        "C_stride_radix": {
+          "abstained_cleanly": 4,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 8,
+          "solved_pct": 66.67
+        },
+        "D_out_of_language": {
+          "abstained_cleanly": 8,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 4,
+          "solved_pct": 33.33
+        }
+      },
+      "total_abstained_cleanly": 33,
+      "total_false_transfer": 0,
+      "total_sealed_solved": 19,
+      "total_solved_pct": 36.54,
+      "total_tasks": 52
+    },
+    "5_No_Library_Extra_Budget_Control": {
+      "mean_verifier_evals_per_task": 526.52,
+      "per_cohort": {
+        "A_novel_recurrence": {
+          "abstained_cleanly": 15,
+          "false_transfer_count": 0,
+          "n_tasks": 16,
+          "sealed_transfer_solved": 1,
+          "solved_pct": 6.25
+        },
+        "B_compositional": {
+          "abstained_cleanly": 12,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 0,
+          "solved_pct": 0.0
+        },
+        "C_stride_radix": {
+          "abstained_cleanly": 7,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 5,
+          "solved_pct": 41.67
+        },
+        "D_out_of_language": {
+          "abstained_cleanly": 5,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 7,
+          "solved_pct": 58.33
+        }
+      },
+      "total_abstained_cleanly": 39,
+      "total_false_transfer": 0,
+      "total_sealed_solved": 13,
+      "total_solved_pct": 25.0,
+      "total_tasks": 52
+    },
+    "6_Gated_Learned_Grammar_Reserved_L0": {
+      "mean_verifier_evals_per_task": 433.27,
+      "per_cohort": {
+        "A_novel_recurrence": {
+          "abstained_cleanly": 7,
+          "false_transfer_count": 0,
+          "n_tasks": 16,
+          "sealed_transfer_solved": 9,
+          "solved_pct": 56.25
+        },
+        "B_compositional": {
+          "abstained_cleanly": 12,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 0,
+          "solved_pct": 0.0
+        },
+        "C_stride_radix": {
+          "abstained_cleanly": 2,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 10,
+          "solved_pct": 83.33
+        },
+        "D_out_of_language": {
+          "abstained_cleanly": 5,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 7,
+          "solved_pct": 58.33
+        }
+      },
+      "total_abstained_cleanly": 26,
+      "total_false_transfer": 0,
+      "total_sealed_solved": 26,
+      "total_solved_pct": 50.0,
+      "total_tasks": 52
+    },
+    "7_Learned_Specialist_Generalist_Router_Abstain": {
+      "mean_verifier_evals_per_task": 497.15,
+      "per_cohort": {
+        "A_novel_recurrence": {
+          "abstained_cleanly": 9,
+          "false_transfer_count": 0,
+          "n_tasks": 16,
+          "sealed_transfer_solved": 7,
+          "solved_pct": 43.75
+        },
+        "B_compositional": {
+          "abstained_cleanly": 11,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 1,
+          "solved_pct": 8.33
+        },
+        "C_stride_radix": {
+          "abstained_cleanly": 5,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 7,
+          "solved_pct": 58.33
+        },
+        "D_out_of_language": {
+          "abstained_cleanly": 5,
+          "false_transfer_count": 0,
+          "n_tasks": 12,
+          "sealed_transfer_solved": 7,
+          "solved_pct": 58.33
+        }
+      },
+      "total_abstained_cleanly": 30,
+      "total_false_transfer": 0,
+      "total_sealed_solved": 22,
+      "total_solved_pct": 42.31,
+      "total_tasks": 52
+    }
+  },
+  "supplied_base_language_specification": {
+    "absent_capabilities_requiring_discovery": [
+      "divide-and-conquer `halves` and `even_odd` recursive split/combine",
+      "asymmetric 2x2 pair transforms `(u, v) -> (a_u u + a_v v, b_u u + b_v v)`",
+      "3-operation shared `let t = l_u u + l_v v` subexpression reuse",
+      "dyadic boundary/prefix cascade recurrences"
+    ],
+    "base_language": "L0_WeakScalarBitLoop",
+    "supplied_primitives": [
+      "flat bit-stage loop `for s in 0..k-1: a'[i] = c_self*a[i] + c_xor*a[i^2^s] + c_sub*a[i&~2^s]` (<=2 passes, c in {-1,0,1,2})",
+      "pointwise modular quadratic stencil `(c0 + c1*a[i] + c2*a[i]^2 + c3*a[i^1]) mod 1009`"
+    ]
+  },
+  "training_only_schema_induction": {
+    "admitted_schemas": [
+      {
+        "arity_params": 4,
+        "branching_pool_size": 576,
+        "code_bits": 36,
+        "net_mdl_bits_saved_on_train": 3222,
+        "schema_id": "BFLY_2X2",
+        "split_mode": "halves",
+        "train_tasks_solved": 9,
+        "uses_shared_let": false
+      },
+      {
+        "arity_params": 4,
+        "branching_pool_size": 576,
+        "code_bits": 38,
+        "net_mdl_bits_saved_on_train": 1772,
+        "schema_id": "BFLY_2X2",
+        "split_mode": "even_odd",
+        "train_tasks_solved": 5,
+        "uses_shared_let": false
+      },
+      {
+        "arity_params": 4,
+        "branching_pool_size": 576,
+        "code_bits": 42,
+        "net_mdl_bits_saved_on_train": 3216,
+        "schema_id": "SHARED_LET_3OP",
+        "split_mode": "halves",
+        "train_tasks_solved": 9,
+        "uses_shared_let": true
+      },
+      {
+        "arity_params": 4,
+        "branching_pool_size": 576,
+        "code_bits": 44,
+        "net_mdl_bits_saved_on_train": 1766,
+        "schema_id": "SHARED_LET_3OP",
+        "split_mode": "even_odd",
+        "train_tasks_solved": 5,
+        "uses_shared_let": true
+      },
+      {
+        "arity_params": 2,
+        "branching_pool_size": 8,
+        "code_bits": 26,
+        "net_mdl_bits_saved_on_train": 1084,
+        "schema_id": "DYADIC_CASCADE",
+        "split_mode": "halves",
+        "train_tasks_solved": 3,
+        "uses_shared_let": false
+      },
+      {
+        "arity_params": 2,
+        "branching_pool_size": 8,
+        "code_bits": 28,
+        "net_mdl_bits_saved_on_train": 712,
+        "schema_id": "DYADIC_CASCADE",
+        "split_mode": "even_odd",
+        "train_tasks_solved": 2,
+        "uses_shared_let": false
+      }
+    ],
+    "admitted_schemas_count": 6,
+    "induction_wall_s": 0.5765,
+    "linear_like_training_tasks": 21,
+    "metagrammar_bits_charged": 96,
+    "rejected_proposals": [
+      {
+        "reason": "termination_check_failed",
+        "schema_id": "NON_HALVING_SELF_CALL",
+        "split_mode": "none"
+      },
+      {
+        "reason": "cost_bound_or_trivial_failed",
+        "schema_id": "REDUNDANT_IDENTITY_WRAP",
+        "split_mode": "halves"
+      }
+    ],
+    "schema_family_hits_on_train": {
+      "dyadic_cascade": 5,
+      "even_odd_2x2": 5,
+      "halves_2x2": 9,
+      "shared_let_3op": 14
+    },
+    "total_library_plus_metagrammar_bits": 310,
+    "training_tasks_observed": 24
+  }
+}

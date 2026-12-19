@@ -8055,6 +8055,55 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_19u/phase_u1_butterfly_language_model0.json": {
+   "bytes": 244302,
+   "exists": true,
+   "sha256": "b0b4e3442ea94551f29446315fbdee7d485b262e71ede9d535e7cb320fc69872",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_19u/phase_u2_hardware_qualification_and_alman_rao0.json": {
+   "bytes": 62743,
+   "exists": true,
+   "sha256": "f1feef4394bfff63aa4b897e6405b44bb3b80e3a77877acde8aa3098eb46212d",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_19u/phase_u3_mod5_bottleneck_and_hcone0.json": {
+   "bytes": 10421,
+   "exists": true,
+   "sha256": "1637c3cdc8c044e9df4cfacf8a31893e8b5eea6b645575f2e5a86fdea0898194",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_19u/phase_u4_grammar_induction_and_plateau_routing0.json": {
+   "bytes": 16852,
+   "exists": true,
+   "sha256": "cfd2e462426edbf85ef443c2ebc5e4b2a44a0e336ec56c193b0808d7f782abc4",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_19u/phase_u5_native_qwen_gauges_and_audit0.json": {
+   "bytes": 18419,
+   "exists": true,
+   "sha256": "4d3e7b481e65daa14244f8e688100914e4f0a3d7e483c94cda8c6f3d7459775e",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_19u/phase_u6_phase_composition_and_multiscale_memory0.json": {
+   "bytes": 26862,
+   "exists": true,
+   "sha256": "2f8017462524800f58fa7aa819a444ecf01b47190cb1e3c22a519f33f5d2b827",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_19u/phase_u7_fractal_dynamics_rap_and_lean0.json": {
+   "bytes": 13119,
+   "exists": true,
+   "sha256": "a3fd8b7a9ec4afd5655c657f4417be1d706b4465f3c98569a61d832741110ccd",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

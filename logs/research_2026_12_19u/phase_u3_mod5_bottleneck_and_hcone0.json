@@ -1,0 +1,345 @@
+{
+  "all_verdicts_pass": true,
+  "corrupted_certificate_mutation_tests": {
+    "all_6_mutations_rejected_fail_closed": true,
+    "clean_hcone_tree_passes": true,
+    "rejects_negative_L_weight": true,
+    "rejects_negative_mu_cone_weight": true,
+    "rejects_out_of_bounds_cone_row": true,
+    "rejects_perturbed_L_residual_or_gamma": true,
+    "rejects_unreachable_orphan_node": true,
+    "rejects_zero_hyperplane_normal": true
+  },
+  "cumulative_mod5_status_after_u3": {
+    "cumulative_exact_q_verified_closed_orbits": 10148448,
+    "cumulative_stage4_closed_of_358": 353,
+    "exact_remaining_open_orbits": 5,
+    "exact_remaining_open_original_pairs": 750,
+    "rigorous_status_fence": "Keep 2 <= d_min^{1L-add-ReLU}(5) <= 3 pending independent source-level review of PR #33 and complete independent verification of every reduction, boundary case, and remaining exclusion.",
+    "strict_width2_counterexamples_found": 0,
+    "total_live_g400_orbits": 10148453,
+    "unconditional_dmin5_eq_3_promoted": false
+  },
+  "experiment_id": "phase_u3_mod5_101_orbit_bottleneck_and_hcone_acceleration_2026_12_19u",
+  "hcone_z9_hyperplane_acceleration_results": {
+    "cpp23_compile_ms": 840.29,
+    "cpp23_exact_bigint_bareiss_time_ms": 42016.6,
+    "cpp23_hcone_solve_wall_s": 237.866,
+    "cpp23_json_serialize_time_ms": 13.37,
+    "cpp23_lp_time_ms": 195250.72,
+    "hcone_max_depth_cap": 36,
+    "hcone_max_nodes_cap": 4000,
+    "independent_python_int_replay_wall_s": 0.723,
+    "newly_closed_and_python_exact_verified_orbits_of_101": 96,
+    "newly_closed_original_pairs_of_18500": 17750,
+    "open_chambers_extract_wall_s": 14.815,
+    "orbit52_closed_and_verified_in_hcone": true,
+    "orbit52_record": {
+      "hcone_leaves_verified": 2,
+      "hcone_nodes_verified": 3,
+      "open_chambers_closed": 1,
+      "orbit_idx": 52,
+      "original_pairs_represented": 200,
+      "s1": 57075,
+      "s2": 32471070,
+      "solve_ms": 10.294
+    },
+    "remaining_open_orbits_after_u3": 5,
+    "remaining_open_original_pairs_after_u3": 750,
+    "remaining_open_sample_first_15": [
+      {
+        "can_s1": 507375,
+        "can_s2": 33062646,
+        "open_chambers_count": 1,
+        "orbit_idx": 319,
+        "original_pairs_represented": 200,
+        "rays_s1": 29,
+        "rays_s2": 10,
+        "s1": 507375,
+        "s2": 33062646,
+        "shard_id": 18
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33062902,
+        "open_chambers_count": 2,
+        "orbit_idx": 320,
+        "original_pairs_represented": 200,
+        "rays_s1": 29,
+        "rays_s2": 11,
+        "s1": 507375,
+        "s2": 33062902,
+        "shard_id": 18
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33193718,
+        "open_chambers_count": 1,
+        "orbit_idx": 327,
+        "original_pairs_represented": 100,
+        "rays_s1": 29,
+        "rays_s2": 9,
+        "s1": 507375,
+        "s2": 33193718,
+        "shard_id": 18
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33193974,
+        "open_chambers_count": 1,
+        "orbit_idx": 328,
+        "original_pairs_represented": 200,
+        "rays_s1": 29,
+        "rays_s2": 10,
+        "s1": 507375,
+        "s2": 33193974,
+        "shard_id": 18
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33259510,
+        "open_chambers_count": 4,
+        "orbit_idx": 329,
+        "original_pairs_represented": 50,
+        "rays_s1": 29,
+        "rays_s2": 11,
+        "s1": 507375,
+        "s2": 33259510,
+        "shard_id": 18
+      }
+    ],
+    "sample_closed_orbits_first_20": [
+      {
+        "hcone_leaves_verified": 34,
+        "hcone_nodes_verified": 67,
+        "open_chambers_closed": 1,
+        "orbit_idx": 10,
+        "original_pairs_represented": 200,
+        "s1": 131071,
+        "s2": 31388701,
+        "solve_ms": 345.065
+      },
+      {
+        "hcone_leaves_verified": 2,
+        "hcone_nodes_verified": 3,
+        "open_chambers_closed": 1,
+        "orbit_idx": 11,
+        "original_pairs_represented": 200,
+        "s1": 131071,
+        "s2": 32471070,
+        "solve_ms": 10.725
+      },
+      {
+        "hcone_leaves_verified": 735,
+        "hcone_nodes_verified": 1468,
+        "open_chambers_closed": 2,
+        "orbit_idx": 15,
+        "original_pairs_represented": 200,
+        "s1": 262143,
+        "s2": 31388701,
+        "solve_ms": 9415.305
+      },
+      {
+        "hcone_leaves_verified": 2,
+        "hcone_nodes_verified": 3,
+        "open_chambers_closed": 1,
+        "orbit_idx": 26,
+        "original_pairs_represented": 200,
+        "s1": 245735,
+        "s2": 31388701,
+        "solve_ms": 12.251
+      },
+      {
+        "hcone_leaves_verified": 2,
+        "hcone_nodes_verified": 3,
+        "open_chambers_closed": 1,
+        "orbit_idx": 52,
+        "original_pairs_represented": 200,
+        "s1": 57075,
+        "s2": 32471070,
+        "solve_ms": 10.294
+      },
+      {
+        "hcone_leaves_verified": 2,
+        "hcone_nodes_verified": 3,
+        "open_chambers_closed": 1,
+        "orbit_idx": 55,
+        "original_pairs_represented": 200,
+        "s1": 65523,
+        "s2": 32471070,
+        "solve_ms": 11.7
+      },
+      {
+        "hcone_leaves_verified": 6,
+        "hcone_nodes_verified": 11,
+        "open_chambers_closed": 1,
+        "orbit_idx": 61,
+        "original_pairs_represented": 200,
+        "s1": 114671,
+        "s2": 31388701,
+        "solve_ms": 48.758
+      },
+      {
+        "hcone_leaves_verified": 2,
+        "hcone_nodes_verified": 3,
+        "open_chambers_closed": 1,
+        "orbit_idx": 62,
+        "original_pairs_represented": 100,
+        "s1": 122611,
+        "s2": 32471070,
+        "solve_ms": 12.926
+      },
+      {
+        "hcone_leaves_verified": 181,
+        "hcone_nodes_verified": 360,
+        "open_chambers_closed": 2,
+        "orbit_idx": 63,
+        "original_pairs_represented": 200,
+        "s1": 245743,
+        "s2": 31388701,
+        "solve_ms": 2083.216
+      },
+      {
+        "hcone_leaves_verified": 19,
+        "hcone_nodes_verified": 37,
+        "open_chambers_closed": 1,
+        "orbit_idx": 77,
+        "original_pairs_represented": 200,
+        "s1": 524287,
+        "s2": 33418768,
+        "solve_ms": 257.924
+      },
+      {
+        "hcone_leaves_verified": 22,
+        "hcone_nodes_verified": 43,
+        "open_chambers_closed": 1,
+        "orbit_idx": 79,
+        "original_pairs_represented": 200,
+        "s1": 524287,
+        "s2": 33549840,
+        "solve_ms": 288.391
+      },
+      {
+        "hcone_leaves_verified": 104,
+        "hcone_nodes_verified": 206,
+        "open_chambers_closed": 2,
+        "orbit_idx": 81,
+        "original_pairs_represented": 200,
+        "s1": 524287,
+        "s2": 33539056,
+        "solve_ms": 1424.256
+      },
+      {
+        "hcone_leaves_verified": 69,
+        "hcone_nodes_verified": 135,
+        "open_chambers_closed": 3,
+        "orbit_idx": 82,
+        "original_pairs_represented": 200,
+        "s1": 524287,
+        "s2": 33553936,
+        "solve_ms": 936.242
+      },
+      {
+        "hcone_leaves_verified": 7,
+        "hcone_nodes_verified": 12,
+        "open_chambers_closed": 2,
+        "orbit_idx": 89,
+        "original_pairs_represented": 100,
+        "s1": 52979,
+        "s2": 32471070,
+        "solve_ms": 48.905
+      },
+      {
+        "hcone_leaves_verified": 2,
+        "hcone_nodes_verified": 3,
+        "open_chambers_closed": 1,
+        "orbit_idx": 92,
+        "original_pairs_represented": 200,
+        "s1": 65403,
+        "s2": 32441310,
+        "solve_ms": 13.687
+      },
+      {
+        "hcone_leaves_verified": 21,
+        "hcone_nodes_verified": 40,
+        "open_chambers_closed": 2,
+        "orbit_idx": 94,
+        "original_pairs_represented": 200,
+        "s1": 114687,
+        "s2": 31388700,
+        "solve_ms": 234.404
+      },
+      {
+        "hcone_leaves_verified": 99,
+        "hcone_nodes_verified": 197,
+        "open_chambers_closed": 1,
+        "orbit_idx": 95,
+        "original_pairs_represented": 200,
+        "s1": 114687,
+        "s2": 31388701,
+        "solve_ms": 1141.259
+      },
+      {
+        "hcone_leaves_verified": 2,
+        "hcone_nodes_verified": 3,
+        "open_chambers_closed": 1,
+        "orbit_idx": 101,
+        "original_pairs_represented": 200,
+        "s1": 122615,
+        "s2": 32471070,
+        "solve_ms": 9.428
+      },
+      {
+        "hcone_leaves_verified": 92,
+        "hcone_nodes_verified": 183,
+        "open_chambers_closed": 1,
+        "orbit_idx": 112,
+        "original_pairs_represented": 200,
+        "s1": 245759,
+        "s2": 31388701,
+        "solve_ms": 1059.92
+      },
+      {
+        "hcone_leaves_verified": 2,
+        "hcone_nodes_verified": 3,
+        "open_chambers_closed": 1,
+        "orbit_idx": 121,
+        "original_pairs_represented": 200,
+        "s1": 1048575,
+        "s2": 32554465,
+        "solve_ms": 11.534
+      }
+    ],
+    "total_hcone_leaves_python_verified": 6992,
+    "total_hcone_nodes_python_verified": 13851
+  },
+  "historical_receipts_bit_identical": true,
+  "registered_study": "MOD5-101-ORBIT-BOTTLENECK-AND-HCONE-ACCELERATION-0",
+  "resource_accounting": {
+    "peak_rss_bytes": 59375616,
+    "total_wall_s": 254.28
+  },
+  "scipy_imported": false,
+  "vcone_101_bottleneck_profile": {
+    "dyadic_54bit_precision_limited_orbits_count": 0,
+    "entering_open_orbits": 101,
+    "entering_open_original_pairs": 18500,
+    "node_cap_50000_search_limited_orbits_count": 101,
+    "root_cause": "V-cone edge-midpoint bisection halves ray barycentric coordinates `(v_a + v_b)/2`, causing `2^54` denominator overflow at depth 54 along single edges AND failing asymptotically when separating hyperplanes pass through boundary 5-class collision vertices (e.g. orbit 52 at `(h1, h2) = (0, 2)`).",
+    "tier1_15k_cpp_wall_s_recorded": 1234.035,
+    "tier2_50k_cpp_wall_s_recorded": 3713.816,
+    "tier2_total_vcone_nodes_explored": 0,
+    "vcone_baseline_sample_reverified_in_fraction": true
+  },
+  "verified_coverage_entering_u3": {
+    "boundary_orbits_screened": 1743,
+    "boundary_remaining_open": 0,
+    "interior_orbits_screened": 10146710,
+    "stage1_closed_total": 10131716,
+    "stage3_closed_and_100pct_python_verified_total": 16379,
+    "stage4_remaining_open_entering_u3": 101,
+    "stage4_remaining_open_original_pairs_entering_u3": 18500,
+    "stage4_vcone_fraction_verified_of_358": 257,
+    "sum_matches_10148453_exact": true
+  }
+}
