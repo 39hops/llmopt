@@ -1119,11 +1119,11 @@ Census: library 215, reproduce-pinned 10, results-cited 722, spec-cited 74, tool
 | study | study_phase_t_lean_cumulative_verification.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_learned_dag_ablation_and_macros.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_mod5_deep_114_and_20shard_replay.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
-| study | study_phase_t_mod5_stage4_audit_and_cad.py | library | RESULTS | RESULTS×5 | — | 1 | — | — |
+| study | study_phase_t_mod5_stage4_audit_and_cad.py | library | RESULTS | RESULTS×6 | — | 1 | — | — |
 | study | study_phase_t_numerical_errata_and_claim_ledger.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_optimizer_gauge_geometry.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_structured_transformers_and_kernels.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
-| study | study_phase_u0_haar_repair_and_orientation.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
+| study | study_phase_u0_haar_repair_and_orientation.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_physics_distill_lang_bridge_and_qwen_atlas.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_polar_blowup_mod3_blind_singularity_fourier_and_walsh.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |

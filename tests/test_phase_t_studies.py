@@ -282,7 +282,17 @@ def test_t7_misiurewicz_regressions_52_752_and_lean_phase_t_specs() -> None:
     assert r52["status"] == "CERTIFIED_ESCAPED" and r52["escape_step"] == 52
 
     rp100 = evaluate_quadratic_orbit_trajectory_adaptive_iv(c_p100, z0, max_steps=100, escape_radius=4)
-    assert rp100["status"] == "CERTIFIED_BOUNDED" and rp100["escape_step"] is None
+    assert rp100["status"] == "NO_ESCAPE_THROUGH_HORIZON" and rp100["escape_step"] is None
+
+    rp100_trap = evaluate_quadratic_orbit_trajectory_adaptive_iv(
+        c_p100, z0, max_steps=100, escape_radius=4, prove_invariant_trapping=True
+    )
+    assert rp100_trap["status"] == "CERTIFIED_INVARIANT_TRAPPED" and rp100_trap["invariant_trapping_proved"] is True
+
+    r51_no_esc = evaluate_quadratic_orbit_trajectory_adaptive_iv(
+        c_m100, z0, max_steps=51, escape_radius=4, prove_invariant_trapping=True
+    )
+    assert r51_no_esc["status"] == "NO_ESCAPE_THROUGH_HORIZON" and r51_no_esc["invariant_trapping_proved"] is False
 
     r752 = evaluate_quadratic_orbit_trajectory_adaptive_iv(c_m1500, z0, max_steps=800, escape_radius=4)
     assert r752["status"] == "CERTIFIED_ESCAPED" and r752["escape_step"] == 752

@@ -11,6 +11,7 @@ causes `verify_claim_ledger` to fail closed.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -56,6 +57,56 @@ def resolve_json_pointer(doc: Any, pointer: str) -> tuple[bool, Any]:
     return True, cur
 
 
+def _check_scalar_predicate(
+    doc: dict[str, Any],
+    rel_path: str,
+    field_ptr: str,
+    direction: str,
+    thresh: Any,
+    *,
+    scale: float = 1.0,
+    abs_tol: float = 1e-4,
+    label: str = "",
+) -> list[str]:
+    errs: list[str] = []
+    prefix = f"[{label}] " if label else ""
+    if direction not in VALID_DIRECTIONS or direction == "certified_bound_chain":
+        return [f"{prefix}Unsupported scalar direction={direction!r}"]
+    found, val = resolve_json_pointer(doc, field_ptr)
+    if not found:
+        return [f"{prefix}Missing field_path {field_ptr!r} in {rel_path}"]
+
+    if direction == "==":
+        if isinstance(thresh, bool) or isinstance(val, bool):
+            if bool(val) is not bool(thresh) or type(val) is not type(thresh):
+                errs.append(f"{prefix}Boolean/exact mismatch at {field_ptr}: got {val!r}, expected {thresh!r}")
+        else:
+            if val != thresh:
+                errs.append(f"{prefix}Exact value mismatch at {field_ptr}: got {val!r}, expected {thresh!r}")
+        return errs
+
+    try:
+        f_val = float(val) * scale
+        f_thr = float(thresh)
+    except (TypeError, ValueError):
+        return [f"{prefix}Non-numeric comparison at {field_ptr}: val={val!r}, threshold={thresh!r}"]
+    if not (math.isfinite(f_val) and math.isfinite(f_thr)):
+        return [f"{prefix}Non-finite comparison at {field_ptr}: val={f_val}, threshold={f_thr}"]
+
+    if direction == "<=" and not (f_val <= f_thr):
+        errs.append(f"{prefix}Threshold failure at {field_ptr}: {f_val} > {f_thr}")
+    elif direction == ">=" and not (f_val >= f_thr):
+        errs.append(f"{prefix}Threshold failure at {field_ptr}: {f_val} < {f_thr}")
+    elif direction == "<" and not (f_val < f_thr):
+        errs.append(f"{prefix}Threshold failure at {field_ptr}: {f_val} >= {f_thr}")
+    elif direction == ">" and not (f_val > f_thr):
+        errs.append(f"{prefix}Threshold failure at {field_ptr}: {f_val} <= {f_thr}")
+    elif direction == "approx_eq":
+        if abs(f_val - f_thr) > abs_tol:
+            errs.append(f"{prefix}Approx mismatch at {field_ptr}: got {f_val} (scaled), expected {f_thr} +- {abs_tol}")
+    return errs
+
+
 def verify_single_claim_entry(
     claim: dict[str, Any],
     receipt_cache: dict[str, dict[str, Any]],
@@ -91,6 +142,35 @@ def verify_single_claim_entry(
         errors.append(
             f"Benchmark experiment_id mismatch: expected {claim['expected_experiment_id']!r}, got {actual_exp_id!r}"
         )
+
+    # Enforce evaluator source-hash provenance (`evaluation_module_sha256` vs HEAD file bytes or reconciled archive):
+    eval_mod_rel = claim.get("evaluator_module_relpath")
+    if eval_mod_rel:
+        mod_p = repo_root / str(eval_mod_rel)
+        if not mod_p.exists():
+            errors.append(f"Missing evaluator_module_relpath on disk: {eval_mod_rel}")
+        else:
+            head_mod_sha = hashlib.sha256(mod_p.read_bytes()).hexdigest()
+            sha_ptr = str(claim.get("evaluation_module_sha256_path", "evaluation_module_sha256"))
+            found_sha, rec_mod_sha = resolve_json_pointer(doc, sha_ptr)
+            if (not found_sha) or not isinstance(rec_mod_sha, str) or len(rec_mod_sha) != 64:
+                errors.append(f"Receipt {rel_path} missing 64-hex {sha_ptr}")
+            elif bool(claim.get("require_head_module_sha256", True)):
+                if rec_mod_sha != head_mod_sha:
+                    errors.append(
+                        f"Receipt evaluation_module_sha256 {rec_mod_sha[:12]} != HEAD {eval_mod_rel} {head_mod_sha[:12]}"
+                    )
+            else:
+                hist_sha = claim.get("historical_producing_module_sha256")
+                hist_note = claim.get("historical_diff_reconciliation")
+                if not hist_sha or not hist_note:
+                    errors.append(
+                        "require_head_module_sha256=False requires historical_producing_module_sha256 and historical_diff_reconciliation"
+                    )
+                elif rec_mod_sha != str(hist_sha):
+                    errors.append(
+                        f"Historical receipt evaluation_module_sha256 {rec_mod_sha[:12]} != pinned {str(hist_sha)[:12]}"
+                    )
 
     if epistemic == "WITHDRAWN_ERRATA":
         absent_ptr = claim.get("verify_absent_json_path")
@@ -158,48 +238,52 @@ def verify_single_claim_entry(
         errors.append("Missing field_path")
         return {"claim_id": cid, "passed": False, "errors": errors}
 
-    found, val = resolve_json_pointer(doc, field_ptr)
-    if not found:
-        errors.append(f"Missing field_path {field_ptr!r} in {rel_path}")
-        return {"claim_id": cid, "passed": False, "errors": errors}
+    errors.extend(
+        _check_scalar_predicate(
+            doc,
+            rel_path,
+            field_ptr,
+            direction,
+            claim.get("threshold"),
+            scale=float(claim.get("scale_factor", 1.0)),
+            abs_tol=float(claim.get("abs_tol", 1e-4)),
+        )
+    )
 
-    thresh = claim.get("threshold")
-    scale = float(claim.get("scale_factor", 1.0))
-
-    if direction == "==":
-        if isinstance(thresh, bool) or isinstance(val, bool):
-            if bool(val) is not bool(thresh) or type(val) is not type(thresh):
-                errors.append(f"Boolean/exact mismatch at {field_ptr}: got {val!r}, expected {thresh!r}")
-        elif isinstance(thresh, (int, str)) and not isinstance(thresh, bool):
-            if val != thresh:
-                errors.append(f"Exact value mismatch at {field_ptr}: got {val!r}, expected {thresh!r}")
+    # Enforce cross-field assertions (actual loaded model, attempted examples, clocks, per-size results, byte/proof counts):
+    cross_assertions = claim.get("cross_field_assertions", [])
+    if cross_assertions is not None:
+        if not isinstance(cross_assertions, list):
+            errors.append("cross_field_assertions must be a list")
         else:
-            if val != thresh:
-                errors.append(f"Exact value mismatch at {field_ptr}: got {val!r}, expected {thresh!r}")
-    else:
-        try:
-            f_val = float(val) * scale
-            f_thr = float(thresh)
-        except (TypeError, ValueError):
-            errors.append(f"Non-numeric comparison at {field_ptr}: val={val!r}, threshold={thresh!r}")
-            return {"claim_id": cid, "passed": False, "errors": errors}
-        if not (math.isfinite(f_val) and math.isfinite(f_thr)):
-            errors.append(f"Non-finite comparison at {field_ptr}: val={f_val}, threshold={f_thr}")
-            return {"claim_id": cid, "passed": False, "errors": errors}
-
-        if direction == "<=" and not (f_val <= f_thr):
-            errors.append(f"Threshold failure at {field_ptr}: {f_val} > {f_thr}")
-        elif direction == ">=" and not (f_val >= f_thr):
-            errors.append(f"Threshold failure at {field_ptr}: {f_val} < {f_thr}")
-        elif direction == "<" and not (f_val < f_thr):
-            errors.append(f"Threshold failure at {field_ptr}: {f_val} >= {f_thr}")
-        elif direction == ">" and not (f_val > f_thr):
-            errors.append(f"Threshold failure at {field_ptr}: {f_val} <= {f_thr}")
-        elif direction == "approx_eq":
-            abs_tol = float(claim.get("abs_tol", 1e-4))
-            if abs(f_val - f_thr) > abs_tol:
-                errors.append(
-                    f"Approx mismatch at {field_ptr}: got {f_val} (scaled), expected {f_thr} +- {abs_tol}"
+            for c_idx, ca in enumerate(cross_assertions):
+                if not isinstance(ca, dict):
+                    errors.append(f"cross_field_assertions[{c_idx}] must be a dict")
+                    continue
+                ca_rel = str(ca.get("receipt_relpath", rel_path))
+                if ca_rel not in receipt_cache:
+                    ca_full = repo_root / ca_rel
+                    if not ca_full.exists():
+                        errors.append(f"Missing cross-assertion receipt {ca_rel}")
+                        continue
+                    receipt_cache[ca_rel] = json.loads(ca_full.read_text(encoding="utf-8"))
+                ca_doc = receipt_cache[ca_rel]
+                ca_ptr = str(ca.get("field_path", ""))
+                ca_dir = str(ca.get("direction", ""))
+                if not ca_ptr or not ca_dir:
+                    errors.append(f"cross_field_assertions[{c_idx}] requires field_path and direction")
+                    continue
+                errors.extend(
+                    _check_scalar_predicate(
+                        ca_doc,
+                        ca_rel,
+                        ca_ptr,
+                        ca_dir,
+                        ca.get("threshold"),
+                        scale=float(ca.get("scale_factor", 1.0)),
+                        abs_tol=float(ca.get("abs_tol", 1e-4)),
+                        label=f"cross[{c_idx}]",
+                    )
                 )
 
     return {"claim_id": cid, "passed": len(errors) == 0, "errors": errors}
