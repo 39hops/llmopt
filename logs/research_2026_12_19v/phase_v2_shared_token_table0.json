@@ -1,0 +1,1384 @@
+{
+  "experiment_id": "phase_v2_shared_token_table_compression_and_tammes_thomson_2026_12_19v",
+  "evaluation_module_sha256": "aa4ce671bbe1ce7f2cf469befbd60c12f34cd0e0de1d2c735c803e86678708ef",
+  "scipy_imported": false,
+  "byte_offset_audit_d256": {
+    "m4_r0_d256_theoretical_fp16_table_bytes": 1048576,
+    "m4_r0_d256_theoretical_non_embedding_bytes": 59136,
+    "m4_r0_d256_theoretical_total_bytes": 1107712,
+    "m4_r0_d256_embedding_byte_share_pct": 94.6614,
+    "max_possible_compression_without_touching_embeddings_x": 1.056396,
+    "raw_4bit_total_estimate_before_scales_and_metadata_bytes": 321280,
+    "actual_exported_m4_r0_fp16_v1bfly_file_bytes": 1118313,
+    "actual_exported_m4_r0_int4_g64_payload_bytes": 354048,
+    "actual_exported_m4_r0_int4_g64_scales_and_biases_bytes": 32768,
+    "actual_exported_m4_r0_int4_g64_header_manifest_bytes": 10868,
+    "actual_exported_m4_r0_int4_g64_total_file_bytes": 364916,
+    "separate_tokenizer_json_bytes": 124217,
+    "m16_r4_d256_theoretical_total_bytes": 1309696,
+    "m16_r4_d256_embedding_byte_share_pct": 80.0625
+  },
+  "eight_tied_table_arms_on_d256_m16_r4": {
+    "1_Tied_FP16_Baseline": {
+      "tied_table_bytes": 1048576,
+      "total_model_bytes_with_m16_r4_body": 1309696,
+      "total_compression_vs_dense_d256_7344640B_x": 5.608,
+      "materializes_dequantized_table_per_step": false,
+      "stratified_quality": {
+        "overall_nats": 4.166029,
+        "overall_bpb": 2.530915,
+        "prose_nats": 4.68237,
+        "code_nats": 3.895398,
+        "rare_tokens_nats": 5.183683,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 3.670233,
+        "code_identifiers_nats": 3.541372,
+        "byte_fallback_tokens_nats": 3.330756
+      },
+      "stage_latencies_b1": {
+        "embedding_lookup_b1_p50_us": 138.354,
+        "full_vocab_projection_b1_p50_us": 153.105,
+        "greedy_argmax_sampling_p50_us": 140.0,
+        "categorical_sampling_p50_us": 201.605
+      },
+      "tammes_thomson_geometry": {
+        "nearest_neighbor_angle_min_deg": 38.398,
+        "nearest_neighbor_angle_p05_deg": 52.365,
+        "nearest_neighbor_angle_median_deg": 63.834,
+        "mutual_coherence_max_abs_cos": 0.78372,
+        "effective_spectral_rank": 230.21,
+        "mean_l2_norm_by_frequency_quartile": {
+          "Q1_rarest": 1.93579,
+          "Q2_mid": 1.87926,
+          "Q3_mid": 1.85565,
+          "Q4_most_frequent": 1.75175
+        },
+        "closest_angular_token_pairs_top8": [
+          {
+            "token_ids": [
+              139,
+              876
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'mopt'"
+            ],
+            "cosine_similarity": 0.78372,
+            "angle_deg": 38.398
+          },
+          {
+            "token_ids": [
+              353,
+              571
+            ],
+            "tokens_repr": [
+              "'omm'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.78321,
+            "angle_deg": 38.444
+          },
+          {
+            "token_ids": [
+              499,
+              876
+            ],
+            "tokens_repr": [
+              "'easure'",
+              "'mopt'"
+            ],
+            "cosine_similarity": 0.78238,
+            "angle_deg": 38.521
+          },
+          {
+            "token_ids": [
+              480,
+              499
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'easure'"
+            ],
+            "cosine_similarity": 0.77956,
+            "angle_deg": 38.78
+          },
+          {
+            "token_ids": [
+              571,
+              973
+            ],
+            "tokens_repr": [
+              "'\ufffd\ufffd'",
+              "'ULTS'"
+            ],
+            "cosine_similarity": 0.7791,
+            "angle_deg": 38.822
+          },
+          {
+            "token_ids": [
+              973,
+              1937
+            ],
+            "tokens_repr": [
+              "'ULTS'",
+              "'pache'"
+            ],
+            "cosine_similarity": 0.77883,
+            "angle_deg": 38.846
+          },
+          {
+            "token_ids": [
+              140,
+              571
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.77869,
+            "angle_deg": 38.86
+          },
+          {
+            "token_ids": [
+              973,
+              986
+            ],
+            "tokens_repr": [
+              "'ULTS'",
+              "'atri'"
+            ],
+            "cosine_similarity": 0.77781,
+            "angle_deg": 38.94
+          }
+        ]
+      },
+      "excess_overall_nats_vs_fp16_table": 0.0
+    },
+    "2_Tied_INT8_RowScale_g256": {
+      "tied_table_bytes": 532480,
+      "total_model_bytes_with_m16_r4_body": 793600,
+      "total_compression_vs_dense_d256_7344640B_x": 9.255,
+      "materializes_dequantized_table_per_step": false,
+      "stratified_quality": {
+        "overall_nats": 4.166047,
+        "overall_bpb": 2.530927,
+        "prose_nats": 4.682149,
+        "code_nats": 3.895542,
+        "rare_tokens_nats": 5.183331,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 3.670311,
+        "code_identifiers_nats": 3.542046,
+        "byte_fallback_tokens_nats": 3.331424
+      },
+      "stage_latencies_b1": {
+        "embedding_lookup_b1_p50_us": 148.728,
+        "full_vocab_projection_b1_p50_us": 157.792,
+        "greedy_argmax_sampling_p50_us": 130.667,
+        "categorical_sampling_p50_us": 201.104
+      },
+      "tammes_thomson_geometry": {
+        "nearest_neighbor_angle_min_deg": 38.361,
+        "nearest_neighbor_angle_p05_deg": 52.384,
+        "nearest_neighbor_angle_median_deg": 63.833,
+        "mutual_coherence_max_abs_cos": 0.78411,
+        "effective_spectral_rank": 230.211,
+        "mean_l2_norm_by_frequency_quartile": {
+          "Q1_rarest": 1.93578,
+          "Q2_mid": 1.87928,
+          "Q3_mid": 1.8557,
+          "Q4_most_frequent": 1.75174
+        },
+        "closest_angular_token_pairs_top8": [
+          {
+            "token_ids": [
+              139,
+              876
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'mopt'"
+            ],
+            "cosine_similarity": 0.78411,
+            "angle_deg": 38.361
+          },
+          {
+            "token_ids": [
+              353,
+              571
+            ],
+            "tokens_repr": [
+              "'omm'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.78285,
+            "angle_deg": 38.478
+          },
+          {
+            "token_ids": [
+              499,
+              876
+            ],
+            "tokens_repr": [
+              "'easure'",
+              "'mopt'"
+            ],
+            "cosine_similarity": 0.7819,
+            "angle_deg": 38.565
+          },
+          {
+            "token_ids": [
+              480,
+              499
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'easure'"
+            ],
+            "cosine_similarity": 0.77928,
+            "angle_deg": 38.806
+          },
+          {
+            "token_ids": [
+              571,
+              973
+            ],
+            "tokens_repr": [
+              "'\ufffd\ufffd'",
+              "'ULTS'"
+            ],
+            "cosine_similarity": 0.77875,
+            "angle_deg": 38.854
+          },
+          {
+            "token_ids": [
+              140,
+              571
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.77871,
+            "angle_deg": 38.857
+          },
+          {
+            "token_ids": [
+              973,
+              1937
+            ],
+            "tokens_repr": [
+              "'ULTS'",
+              "'pache'"
+            ],
+            "cosine_similarity": 0.77859,
+            "angle_deg": 38.868
+          },
+          {
+            "token_ids": [
+              973,
+              986
+            ],
+            "tokens_repr": [
+              "'ULTS'",
+              "'atri'"
+            ],
+            "cosine_similarity": 0.77732,
+            "angle_deg": 38.984
+          }
+        ]
+      },
+      "excess_overall_nats_vs_fp16_table": 1.8e-05
+    },
+    "3_Tied_INT8_Group64": {
+      "tied_table_bytes": 557056,
+      "total_model_bytes_with_m16_r4_body": 818176,
+      "total_compression_vs_dense_d256_7344640B_x": 8.977,
+      "materializes_dequantized_table_per_step": false,
+      "stratified_quality": {
+        "overall_nats": 4.166008,
+        "overall_bpb": 2.530903,
+        "prose_nats": 4.682453,
+        "code_nats": 3.895323,
+        "rare_tokens_nats": 5.183225,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 3.670405,
+        "code_identifiers_nats": 3.540385,
+        "byte_fallback_tokens_nats": 3.330858
+      },
+      "stage_latencies_b1": {
+        "embedding_lookup_b1_p50_us": 166.229,
+        "full_vocab_projection_b1_p50_us": 157.854,
+        "greedy_argmax_sampling_p50_us": 130.979,
+        "categorical_sampling_p50_us": 198.583
+      },
+      "tammes_thomson_geometry": {
+        "nearest_neighbor_angle_min_deg": 38.434,
+        "nearest_neighbor_angle_p05_deg": 52.336,
+        "nearest_neighbor_angle_median_deg": 63.845,
+        "mutual_coherence_max_abs_cos": 0.78333,
+        "effective_spectral_rank": 230.212,
+        "mean_l2_norm_by_frequency_quartile": {
+          "Q1_rarest": 1.93551,
+          "Q2_mid": 1.87906,
+          "Q3_mid": 1.8554,
+          "Q4_most_frequent": 1.75159
+        },
+        "closest_angular_token_pairs_top8": [
+          {
+            "token_ids": [
+              353,
+              571
+            ],
+            "tokens_repr": [
+              "'omm'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.78333,
+            "angle_deg": 38.434
+          },
+          {
+            "token_ids": [
+              139,
+              876
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'mopt'"
+            ],
+            "cosine_similarity": 0.78324,
+            "angle_deg": 38.442
+          },
+          {
+            "token_ids": [
+              499,
+              876
+            ],
+            "tokens_repr": [
+              "'easure'",
+              "'mopt'"
+            ],
+            "cosine_similarity": 0.78216,
+            "angle_deg": 38.541
+          },
+          {
+            "token_ids": [
+              480,
+              499
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'easure'"
+            ],
+            "cosine_similarity": 0.77939,
+            "angle_deg": 38.795
+          },
+          {
+            "token_ids": [
+              973,
+              1937
+            ],
+            "tokens_repr": [
+              "'ULTS'",
+              "'pache'"
+            ],
+            "cosine_similarity": 0.77909,
+            "angle_deg": 38.822
+          },
+          {
+            "token_ids": [
+              140,
+              571
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.77897,
+            "angle_deg": 38.834
+          },
+          {
+            "token_ids": [
+              973,
+              986
+            ],
+            "tokens_repr": [
+              "'ULTS'",
+              "'atri'"
+            ],
+            "cosine_similarity": 0.77771,
+            "angle_deg": 38.948
+          },
+          {
+            "token_ids": [
+              571,
+              1858
+            ],
+            "tokens_repr": [
+              "'\ufffd\ufffd'",
+              "';>'"
+            ],
+            "cosine_similarity": 0.77701,
+            "angle_deg": 39.013
+          }
+        ]
+      },
+      "excess_overall_nats_vs_fp16_table": -2.1e-05
+    },
+    "4_Tied_INT4_RowScale_g256": {
+      "tied_table_bytes": 270336,
+      "total_model_bytes_with_m16_r4_body": 531456,
+      "total_compression_vs_dense_d256_7344640B_x": 13.82,
+      "materializes_dequantized_table_per_step": false,
+      "stratified_quality": {
+        "overall_nats": 4.185467,
+        "overall_bpb": 2.542725,
+        "prose_nats": 4.697135,
+        "code_nats": 3.917286,
+        "rare_tokens_nats": 5.219279,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 3.686051,
+        "code_identifiers_nats": 3.567439,
+        "byte_fallback_tokens_nats": 3.343089
+      },
+      "stage_latencies_b1": {
+        "embedding_lookup_b1_p50_us": 165.937,
+        "full_vocab_projection_b1_p50_us": 151.583,
+        "greedy_argmax_sampling_p50_us": 114.021,
+        "categorical_sampling_p50_us": 176.729
+      },
+      "tammes_thomson_geometry": {
+        "nearest_neighbor_angle_min_deg": 38.903,
+        "nearest_neighbor_angle_p05_deg": 52.984,
+        "nearest_neighbor_angle_median_deg": 64.188,
+        "mutual_coherence_max_abs_cos": 0.77821,
+        "effective_spectral_rank": 230.653,
+        "mean_l2_norm_by_frequency_quartile": {
+          "Q1_rarest": 1.94708,
+          "Q2_mid": 1.89122,
+          "Q3_mid": 1.86625,
+          "Q4_most_frequent": 1.76327
+        },
+        "closest_angular_token_pairs_top8": [
+          {
+            "token_ids": [
+              499,
+              571
+            ],
+            "tokens_repr": [
+              "'easure'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.77821,
+            "angle_deg": 38.903
+          },
+          {
+            "token_ids": [
+              973,
+              1937
+            ],
+            "tokens_repr": [
+              "'ULTS'",
+              "'pache'"
+            ],
+            "cosine_similarity": 0.77709,
+            "angle_deg": 39.005
+          },
+          {
+            "token_ids": [
+              480,
+              1192
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.77648,
+            "angle_deg": 39.06
+          },
+          {
+            "token_ids": [
+              353,
+              571
+            ],
+            "tokens_repr": [
+              "'omm'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.77612,
+            "angle_deg": 39.093
+          },
+          {
+            "token_ids": [
+              499,
+              876
+            ],
+            "tokens_repr": [
+              "'easure'",
+              "'mopt'"
+            ],
+            "cosine_similarity": 0.77506,
+            "angle_deg": 39.19
+          },
+          {
+            "token_ids": [
+              1,
+              138
+            ],
+            "tokens_repr": [
+              "''",
+              "'\ufffd'"
+            ],
+            "cosine_similarity": 0.77264,
+            "angle_deg": 39.409
+          },
+          {
+            "token_ids": [
+              571,
+              715
+            ],
+            "tokens_repr": [
+              "'\ufffd\ufffd'",
+              "'ripts'"
+            ],
+            "cosine_similarity": 0.77221,
+            "angle_deg": 39.448
+          },
+          {
+            "token_ids": [
+              140,
+              1192
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.77036,
+            "angle_deg": 39.614
+          }
+        ]
+      },
+      "excess_overall_nats_vs_fp16_table": 0.019438
+    },
+    "5_Tied_INT4_Group64": {
+      "tied_table_bytes": 294912,
+      "total_model_bytes_with_m16_r4_body": 556032,
+      "total_compression_vs_dense_d256_7344640B_x": 13.209,
+      "materializes_dequantized_table_per_step": false,
+      "stratified_quality": {
+        "overall_nats": 4.177825,
+        "overall_bpb": 2.538082,
+        "prose_nats": 4.694082,
+        "code_nats": 3.907239,
+        "rare_tokens_nats": 5.21045,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 3.681574,
+        "code_identifiers_nats": 3.574141,
+        "byte_fallback_tokens_nats": 3.345339
+      },
+      "stage_latencies_b1": {
+        "embedding_lookup_b1_p50_us": 170.104,
+        "full_vocab_projection_b1_p50_us": 158.771,
+        "greedy_argmax_sampling_p50_us": 123.645,
+        "categorical_sampling_p50_us": 188.375
+      },
+      "tammes_thomson_geometry": {
+        "nearest_neighbor_angle_min_deg": 38.13,
+        "nearest_neighbor_angle_p05_deg": 52.527,
+        "nearest_neighbor_angle_median_deg": 63.903,
+        "mutual_coherence_max_abs_cos": 0.78661,
+        "effective_spectral_rank": 230.551,
+        "mean_l2_norm_by_frequency_quartile": {
+          "Q1_rarest": 1.93747,
+          "Q2_mid": 1.88097,
+          "Q3_mid": 1.85714,
+          "Q4_most_frequent": 1.75332
+        },
+        "closest_angular_token_pairs_top8": [
+          {
+            "token_ids": [
+              139,
+              876
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'mopt'"
+            ],
+            "cosine_similarity": 0.78661,
+            "angle_deg": 38.13
+          },
+          {
+            "token_ids": [
+              480,
+              499
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'easure'"
+            ],
+            "cosine_similarity": 0.78445,
+            "angle_deg": 38.33
+          },
+          {
+            "token_ids": [
+              571,
+              1858
+            ],
+            "tokens_repr": [
+              "'\ufffd\ufffd'",
+              "';>'"
+            ],
+            "cosine_similarity": 0.78235,
+            "angle_deg": 38.524
+          },
+          {
+            "token_ids": [
+              876,
+              1937
+            ],
+            "tokens_repr": [
+              "'mopt'",
+              "'pache'"
+            ],
+            "cosine_similarity": 0.7789,
+            "angle_deg": 38.84
+          },
+          {
+            "token_ids": [
+              973,
+              1937
+            ],
+            "tokens_repr": [
+              "'ULTS'",
+              "'pache'"
+            ],
+            "cosine_similarity": 0.77845,
+            "angle_deg": 38.881
+          },
+          {
+            "token_ids": [
+              973,
+              986
+            ],
+            "tokens_repr": [
+              "'ULTS'",
+              "'atri'"
+            ],
+            "cosine_similarity": 0.77565,
+            "angle_deg": 39.136
+          },
+          {
+            "token_ids": [
+              140,
+              571
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.77435,
+            "angle_deg": 39.254
+          },
+          {
+            "token_ids": [
+              353,
+              571
+            ],
+            "tokens_repr": [
+              "'omm'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.77433,
+            "angle_deg": 39.256
+          }
+        ]
+      },
+      "excess_overall_nats_vs_fp16_table": 0.011796
+    },
+    "6_Tied_LowRank_r64_FP16": {
+      "tied_table_bytes": 294912,
+      "total_model_bytes_with_m16_r4_body": 556032,
+      "total_compression_vs_dense_d256_7344640B_x": 13.209,
+      "materializes_dequantized_table_per_step": false,
+      "stratified_quality": {
+        "overall_nats": 4.739442,
+        "overall_bpb": 2.879272,
+        "prose_nats": 5.165356,
+        "code_nats": 4.516208,
+        "rare_tokens_nats": 6.219099,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 4.232981,
+        "code_identifiers_nats": 4.134438,
+        "byte_fallback_tokens_nats": 3.835896
+      },
+      "stage_latencies_b1": {
+        "embedding_lookup_b1_p50_us": 149.166,
+        "full_vocab_projection_b1_p50_us": 161.625,
+        "greedy_argmax_sampling_p50_us": 128.208,
+        "categorical_sampling_p50_us": 196.687
+      },
+      "tammes_thomson_geometry": {
+        "nearest_neighbor_angle_min_deg": 17.142,
+        "nearest_neighbor_angle_p05_deg": 35.042,
+        "nearest_neighbor_angle_median_deg": 49.981,
+        "mutual_coherence_max_abs_cos": 0.95558,
+        "effective_spectral_rank": 59.253,
+        "mean_l2_norm_by_frequency_quartile": {
+          "Q1_rarest": 1.57223,
+          "Q2_mid": 1.49086,
+          "Q3_mid": 1.45408,
+          "Q4_most_frequent": 1.35221
+        },
+        "closest_angular_token_pairs_top8": [
+          {
+            "token_ids": [
+              138,
+              353
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'omm'"
+            ],
+            "cosine_similarity": 0.95558,
+            "angle_deg": 17.142
+          },
+          {
+            "token_ids": [
+              353,
+              480
+            ],
+            "tokens_repr": [
+              "'omm'",
+              "'dule'"
+            ],
+            "cosine_similarity": 0.95191,
+            "angle_deg": 17.84
+          },
+          {
+            "token_ids": [
+              480,
+              571
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.95191,
+            "angle_deg": 17.842
+          },
+          {
+            "token_ids": [
+              480,
+              499
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'easure'"
+            ],
+            "cosine_similarity": 0.94848,
+            "angle_deg": 18.471
+          },
+          {
+            "token_ids": [
+              138,
+              876
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'mopt'"
+            ],
+            "cosine_similarity": 0.94708,
+            "angle_deg": 18.724
+          },
+          {
+            "token_ids": [
+              480,
+              1937
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'pache'"
+            ],
+            "cosine_similarity": 0.94673,
+            "angle_deg": 18.785
+          },
+          {
+            "token_ids": [
+              571,
+              715
+            ],
+            "tokens_repr": [
+              "'\ufffd\ufffd'",
+              "'ripts'"
+            ],
+            "cosine_similarity": 0.94462,
+            "angle_deg": 19.158
+          },
+          {
+            "token_ids": [
+              480,
+              559
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'026'"
+            ],
+            "cosine_similarity": 0.94289,
+            "angle_deg": 19.457
+          }
+        ]
+      },
+      "excess_overall_nats_vs_fp16_table": 0.573413
+    },
+    "7_Tied_LowRank_r96_Plus_INT4": {
+      "tied_table_bytes": 172032,
+      "total_model_bytes_with_m16_r4_body": 433152,
+      "total_compression_vs_dense_d256_7344640B_x": 16.956,
+      "materializes_dequantized_table_per_step": false,
+      "stratified_quality": {
+        "overall_nats": 4.530027,
+        "overall_bpb": 2.752049,
+        "prose_nats": 4.988206,
+        "code_nats": 4.289881,
+        "rare_tokens_nats": 5.841616,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 4.023742,
+        "code_identifiers_nats": 3.884579,
+        "byte_fallback_tokens_nats": 3.648704
+      },
+      "stage_latencies_b1": {
+        "embedding_lookup_b1_p50_us": 168.771,
+        "full_vocab_projection_b1_p50_us": 178.77,
+        "greedy_argmax_sampling_p50_us": 124.563,
+        "categorical_sampling_p50_us": 196.937
+      },
+      "tammes_thomson_geometry": {
+        "nearest_neighbor_angle_min_deg": 23.478,
+        "nearest_neighbor_angle_p05_deg": 40.901,
+        "nearest_neighbor_angle_median_deg": 55.029,
+        "mutual_coherence_max_abs_cos": 0.91721,
+        "effective_spectral_rank": 88.607,
+        "mean_l2_norm_by_frequency_quartile": {
+          "Q1_rarest": 1.67746,
+          "Q2_mid": 1.60264,
+          "Q3_mid": 1.57298,
+          "Q4_most_frequent": 1.47392
+        },
+        "closest_angular_token_pairs_top8": [
+          {
+            "token_ids": [
+              571,
+              715
+            ],
+            "tokens_repr": [
+              "'\ufffd\ufffd'",
+              "'ripts'"
+            ],
+            "cosine_similarity": 0.91721,
+            "angle_deg": 23.478
+          },
+          {
+            "token_ids": [
+              876,
+              986
+            ],
+            "tokens_repr": [
+              "'mopt'",
+              "'atri'"
+            ],
+            "cosine_similarity": 0.91142,
+            "angle_deg": 24.298
+          },
+          {
+            "token_ids": [
+              128,
+              130
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'\ufffd'"
+            ],
+            "cosine_similarity": 0.91108,
+            "angle_deg": 24.345
+          },
+          {
+            "token_ids": [
+              480,
+              571
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.90865,
+            "angle_deg": 24.68
+          },
+          {
+            "token_ids": [
+              138,
+              571
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.90727,
+            "angle_deg": 24.87
+          },
+          {
+            "token_ids": [
+              499,
+              571
+            ],
+            "tokens_repr": [
+              "'easure'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.90709,
+            "angle_deg": 24.893
+          },
+          {
+            "token_ids": [
+              973,
+              986
+            ],
+            "tokens_repr": [
+              "'ULTS'",
+              "'atri'"
+            ],
+            "cosine_similarity": 0.90644,
+            "angle_deg": 24.982
+          },
+          {
+            "token_ids": [
+              571,
+              1858
+            ],
+            "tokens_repr": [
+              "'\ufffd\ufffd'",
+              "';>'"
+            ],
+            "cosine_similarity": 0.90444,
+            "angle_deg": 25.252
+          }
+        ]
+      },
+      "excess_overall_nats_vs_fp16_table": 0.363998
+    },
+    "8_Tied_Structured_Butterfly_r80_Shared": {
+      "tied_table_bytes": 369664,
+      "total_model_bytes_with_m16_r4_body": 630784,
+      "total_compression_vs_dense_d256_7344640B_x": 11.644,
+      "materializes_dequantized_table_per_step": false,
+      "stratified_quality": {
+        "overall_nats": 4.608388,
+        "overall_bpb": 2.799654,
+        "prose_nats": 5.059584,
+        "code_nats": 4.371901,
+        "rare_tokens_nats": 5.970557,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 4.104788,
+        "code_identifiers_nats": 4.004756,
+        "byte_fallback_tokens_nats": 3.728655
+      },
+      "stage_latencies_b1": {
+        "embedding_lookup_b1_p50_us": 185.771,
+        "full_vocab_projection_b1_p50_us": 190.0,
+        "greedy_argmax_sampling_p50_us": 130.02,
+        "categorical_sampling_p50_us": 199.792
+      },
+      "tammes_thomson_geometry": {
+        "nearest_neighbor_angle_min_deg": 20.644,
+        "nearest_neighbor_angle_p05_deg": 37.727,
+        "nearest_neighbor_angle_median_deg": 52.926,
+        "mutual_coherence_max_abs_cos": 0.93579,
+        "effective_spectral_rank": 73.934,
+        "mean_l2_norm_by_frequency_quartile": {
+          "Q1_rarest": 1.63125,
+          "Q2_mid": 1.55352,
+          "Q3_mid": 1.51974,
+          "Q4_most_frequent": 1.41985
+        },
+        "closest_angular_token_pairs_top8": [
+          {
+            "token_ids": [
+              138,
+              353
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'omm'"
+            ],
+            "cosine_similarity": 0.93579,
+            "angle_deg": 20.644
+          },
+          {
+            "token_ids": [
+              571,
+              715
+            ],
+            "tokens_repr": [
+              "'\ufffd\ufffd'",
+              "'ripts'"
+            ],
+            "cosine_similarity": 0.93514,
+            "angle_deg": 20.749
+          },
+          {
+            "token_ids": [
+              499,
+              571
+            ],
+            "tokens_repr": [
+              "'easure'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.93372,
+            "angle_deg": 20.978
+          },
+          {
+            "token_ids": [
+              480,
+              571
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.93314,
+            "angle_deg": 21.071
+          },
+          {
+            "token_ids": [
+              138,
+              876
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'mopt'"
+            ],
+            "cosine_similarity": 0.93182,
+            "angle_deg": 21.28
+          },
+          {
+            "token_ids": [
+              876,
+              986
+            ],
+            "tokens_repr": [
+              "'mopt'",
+              "'atri'"
+            ],
+            "cosine_similarity": 0.92922,
+            "angle_deg": 21.687
+          },
+          {
+            "token_ids": [
+              571,
+              1192
+            ],
+            "tokens_repr": [
+              "'\ufffd\ufffd'",
+              "'\ufffd\ufffd'"
+            ],
+            "cosine_similarity": 0.92375,
+            "angle_deg": 22.519
+          },
+          {
+            "token_ids": [
+              715,
+              973
+            ],
+            "tokens_repr": [
+              "'ripts'",
+              "'ULTS'"
+            ],
+            "cosine_similarity": 0.92337,
+            "angle_deg": 22.577
+          }
+        ]
+      },
+      "excess_overall_nats_vs_fp16_table": 0.442359
+    }
+  },
+  "tammes_thomson_weak_angular_penalty_control_d128": {
+    "Unregularized_EqualBudget": {
+      "lambda_angular": 0.0,
+      "train_wall_s": 8.541,
+      "fp16_eval": {
+        "overall_nats": 4.701838,
+        "overall_bpb": 2.856427,
+        "prose_nats": 5.18943,
+        "code_nats": 4.446276,
+        "rare_tokens_nats": 6.218992,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 4.244989,
+        "code_identifiers_nats": 4.026185,
+        "byte_fallback_tokens_nats": 3.806539
+      },
+      "int4_g64_eval": {
+        "overall_nats": 4.717363,
+        "overall_bpb": 2.865858,
+        "prose_nats": 5.202979,
+        "code_nats": 4.462837,
+        "rare_tokens_nats": 6.250494,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 4.262729,
+        "code_identifiers_nats": 4.049844,
+        "byte_fallback_tokens_nats": 3.818891
+      },
+      "angular_geometry": {
+        "nearest_neighbor_angle_min_deg": 33.228,
+        "nearest_neighbor_angle_p05_deg": 47.858,
+        "nearest_neighbor_angle_median_deg": 59.512,
+        "mutual_coherence_max_abs_cos": 0.83649,
+        "effective_spectral_rank": 116.995,
+        "mean_l2_norm_by_frequency_quartile": {
+          "Q1_rarest": 1.86665,
+          "Q2_mid": 1.82563,
+          "Q3_mid": 1.79605,
+          "Q4_most_frequent": 1.71946
+        },
+        "closest_angular_token_pairs_top8": [
+          {
+            "token_ids": [
+              480,
+              499
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'easure'"
+            ],
+            "cosine_similarity": 0.83649,
+            "angle_deg": 33.228
+          },
+          {
+            "token_ids": [
+              480,
+              1924
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "'ICENSE'"
+            ],
+            "cosine_similarity": 0.83126,
+            "angle_deg": 33.772
+          },
+          {
+            "token_ids": [
+              376,
+              590
+            ],
+            "tokens_repr": [
+              "'theorem'",
+              "'lemma'"
+            ],
+            "cosine_similarity": 0.81651,
+            "angle_deg": 35.263
+          },
+          {
+            "token_ids": [
+              587,
+              836
+            ],
+            "tokens_repr": [
+              "'scratch'",
+              "'scripts'"
+            ],
+            "cosine_similarity": 0.81384,
+            "angle_deg": 35.527
+          },
+          {
+            "token_ids": [
+              133,
+              1811
+            ],
+            "tokens_repr": [
+              "'\ufffd'",
+              "'Transparency'"
+            ],
+            "cosine_similarity": 0.81306,
+            "angle_deg": 35.604
+          },
+          {
+            "token_ids": [
+              480,
+              1858
+            ],
+            "tokens_repr": [
+              "'dule'",
+              "';>'"
+            ],
+            "cosine_similarity": 0.81244,
+            "angle_deg": 35.665
+          },
+          {
+            "token_ids": [
+              353,
+              715
+            ],
+            "tokens_repr": [
+              "'omm'",
+              "'ripts'"
+            ],
+            "cosine_similarity": 0.80435,
+            "angle_deg": 36.453
+          },
+          {
+            "token_ids": [
+              876,
+              973
+            ],
+            "tokens_repr": [
+              "'mopt'",
+              "'ULTS'"
+            ],
+            "cosine_similarity": 0.80291,
+            "angle_deg": 36.591
+          }
+        ]
+      }
+    },
+    "Weak_Angular_Repulsion_Penalty": {
+      "lambda_angular": 0.08,
+      "train_wall_s": 8.483,
+      "fp16_eval": {
+        "overall_nats": 4.699407,
+        "overall_bpb": 2.854949,
+        "prose_nats": 5.184939,
+        "code_nats": 4.444924,
+        "rare_tokens_nats": 6.17341,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 4.23996,
+        "code_identifiers_nats": 4.080449,
+        "byte_fallback_tokens_nats": 3.820736
+      },
+      "int4_g64_eval": {
+        "overall_nats": 4.708746,
+        "overall_bpb": 2.860623,
+        "prose_nats": 5.193038,
+        "code_nats": 4.454913,
+        "rare_tokens_nats": 6.193248,
+        "rare_tokens_count": 24368,
+        "repeated_within_64_nats": 4.249319,
+        "code_identifiers_nats": 4.095591,
+        "byte_fallback_tokens_nats": 3.825738
+      },
+      "angular_geometry": {
+        "nearest_neighbor_angle_min_deg": 35.618,
+        "nearest_neighbor_angle_p05_deg": 51.843,
+        "nearest_neighbor_angle_median_deg": 61.026,
+        "mutual_coherence_max_abs_cos": 0.81292,
+        "effective_spectral_rank": 118.317,
+        "mean_l2_norm_by_frequency_quartile": {
+          "Q1_rarest": 1.88493,
+          "Q2_mid": 1.82389,
+          "Q3_mid": 1.79638,
+          "Q4_most_frequent": 1.72105
+        },
+        "closest_angular_token_pairs_top8": [
+          {
+            "token_ids": [
+              587,
+              836
+            ],
+            "tokens_repr": [
+              "'scratch'",
+              "'scripts'"
+            ],
+            "cosine_similarity": 0.81292,
+            "angle_deg": 35.618
+          },
+          {
+            "token_ids": [
+              376,
+              590
+            ],
+            "tokens_repr": [
+              "'theorem'",
+              "'lemma'"
+            ],
+            "cosine_similarity": 0.79863,
+            "angle_deg": 37.001
+          },
+          {
+            "token_ids": [
+              355,
+              416
+            ],
+            "tokens_repr": [
+              "' simp'",
+              "' rw'"
+            ],
+            "cosine_similarity": 0.74277,
+            "angle_deg": 42.032
+          },
+          {
+            "token_ids": [
+              666,
+              908
+            ],
+            "tokens_repr": [
+              "'08'",
+              "'07'"
+            ],
+            "cosine_similarity": 0.74091,
+            "angle_deg": 42.191
+          },
+          {
+            "token_ids": [
+              23,
+              25
+            ],
+            "tokens_repr": [
+              "'6'",
+              "'8'"
+            ],
+            "cosine_similarity": 0.73036,
+            "angle_deg": 43.084
+          },
+          {
+            "token_ids": [
+              22,
+              24
+            ],
+            "tokens_repr": [
+              "'5'",
+              "'7'"
+            ],
+            "cosine_similarity": 0.72253,
+            "angle_deg": 43.736
+          },
+          {
+            "token_ids": [
+              1829,
+              1880
+            ],
+            "tokens_repr": [
+              "'respectTransparency'",
+              "'isDefEq'"
+            ],
+            "cosine_similarity": 0.70524,
+            "angle_deg": 45.151
+          },
+          {
+            "token_ids": [
+              20,
+              21
+            ],
+            "tokens_repr": [
+              "'3'",
+              "'4'"
+            ],
+            "cosine_similarity": 0.69718,
+            "angle_deg": 45.799
+          }
+        ]
+      }
+    },
+    "decision": "RETAINED_NO_RARE_OR_OVERALL_REGRESSION",
+    "optimal_sphere_packing_claimed": false
+  },
+  "all_verdicts_pass": true,
+  "peak_rss_bytes": 919486464,
+  "total_wall_s": 50.704
+}

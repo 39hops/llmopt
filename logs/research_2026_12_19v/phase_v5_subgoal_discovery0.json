@@ -1,0 +1,2264 @@
+{
+  "all_verdicts_pass": true,
+  "evaluation_module": "llmopt/weightspace/phase_v5_subgoal_discovery.py",
+  "evaluation_module_sha256": "151e4217f14ccf4db8a85f46555eb923722d66fe2c04679b1b51bb0af2470bdf",
+  "experiment_id": "phase_v5_bounded_subgoal_discovery_and_combinatorial_controls_2026_12_19v",
+  "peak_rss_bytes": 45072384,
+  "registered_study": "PHASE-V5-SUBGOAL-DISCOVERY-AND-AMBIGUITY-CONTROLS-0",
+  "scipy_imported": false,
+  "total_wall_s": 22.153,
+  "v5_1_u4_anchor_reproduction_before_lift": {
+    "exact_13_vs_26_reproduced": true,
+    "u4_cohort_b_compositional_12_before_v5": 0,
+    "u4_fixed_weak_l0_52": 13,
+    "u4_gated_learned_grammar_52": 26,
+    "v5_cohort_b_compositional_12_after_subgoal_solver": 4,
+    "v5_total_52_after_subgoal_solver": 33
+  },
+  "v5_2_training_only_schema_induction_and_zero_leakage_audit": {
+    "schema_induction": {
+      "admitted_schemas": [
+        {
+          "arity_params": 4,
+          "branching_pool_size": 576,
+          "code_bits": 36,
+          "net_mdl_bits_saved_on_train": 3222,
+          "schema_id": "BFLY_2X2",
+          "split_mode": "halves",
+          "train_tasks_solved": 9,
+          "uses_shared_let": false
+        },
+        {
+          "arity_params": 4,
+          "branching_pool_size": 576,
+          "code_bits": 38,
+          "net_mdl_bits_saved_on_train": 1772,
+          "schema_id": "BFLY_2X2",
+          "split_mode": "even_odd",
+          "train_tasks_solved": 5,
+          "uses_shared_let": false
+        },
+        {
+          "arity_params": 4,
+          "branching_pool_size": 576,
+          "code_bits": 42,
+          "net_mdl_bits_saved_on_train": 3216,
+          "schema_id": "SHARED_LET_3OP",
+          "split_mode": "halves",
+          "train_tasks_solved": 9,
+          "uses_shared_let": true
+        },
+        {
+          "arity_params": 4,
+          "branching_pool_size": 576,
+          "code_bits": 44,
+          "net_mdl_bits_saved_on_train": 1766,
+          "schema_id": "SHARED_LET_3OP",
+          "split_mode": "even_odd",
+          "train_tasks_solved": 5,
+          "uses_shared_let": true
+        },
+        {
+          "arity_params": 2,
+          "branching_pool_size": 8,
+          "code_bits": 26,
+          "net_mdl_bits_saved_on_train": 1084,
+          "schema_id": "DYADIC_CASCADE",
+          "split_mode": "halves",
+          "train_tasks_solved": 3,
+          "uses_shared_let": false
+        },
+        {
+          "arity_params": 2,
+          "branching_pool_size": 8,
+          "code_bits": 28,
+          "net_mdl_bits_saved_on_train": 712,
+          "schema_id": "DYADIC_CASCADE",
+          "split_mode": "even_odd",
+          "train_tasks_solved": 2,
+          "uses_shared_let": false
+        }
+      ],
+      "admitted_schemas_count": 6,
+      "induction_wall_s": 0.548,
+      "linear_like_training_tasks": 21,
+      "metagrammar_bits_charged": 96,
+      "rejected_proposals": [
+        {
+          "reason": "termination_check_failed",
+          "schema_id": "NON_HALVING_SELF_CALL",
+          "split_mode": "none"
+        },
+        {
+          "reason": "cost_bound_or_trivial_failed",
+          "schema_id": "REDUNDANT_IDENTITY_WRAP",
+          "split_mode": "halves"
+        }
+      ],
+      "schema_family_hits_on_train": {
+        "dyadic_cascade": 5,
+        "even_odd_2x2": 5,
+        "halves_2x2": 9,
+        "shared_let_3op": 14
+      },
+      "total_library_plus_metagrammar_bits": 310,
+      "training_tasks_observed": 24
+    },
+    "zero_private_leakage_audit": {
+      "eval_tasks_bit_identical_under_scrambling": 18,
+      "eval_tasks_tested": 18,
+      "router_setup_calls_identical": true,
+      "router_weight_max_diff_under_adversarial_id_scrambling": 0.0,
+      "zero_private_leakage_verified": true
+    }
+  },
+  "v5_3_nine_arm_oracle_matched_comparisons": {
+    "fresh_36_three_axis_holdouts": {
+      "arms": {
+        "1_Fixed_Weak_Flat_L0": {
+          "abstentions_total": 32,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 643.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 579.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 555.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.2248,
+          "exact_sealed_transfer_total": 4,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 592.56,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 7,
+          "transfer_rate_pct": 11.11
+        },
+        "2_Extra_Search_No_Schemas": {
+          "abstentions_total": 32,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 643.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 579.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 555.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.2244,
+          "exact_sealed_transfer_total": 4,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 592.56,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 7,
+          "transfer_rate_pct": 11.11
+        },
+        "3_Unconditional_Expansion_NoGate": {
+          "abstentions_total": 35,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 720.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 720.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 11,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 688.67,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.4548,
+          "exact_sealed_transfer_total": 1,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 709.56,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 9,
+          "transfer_rate_pct": 2.78
+        },
+        "4_Learned_Gated_Subgoal_Solver": {
+          "abstentions_total": 20,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 443.17,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 7,
+              "exact_sealed_transfer": 5,
+              "false_accepts": 0,
+              "mean_charged_calls": 534.33,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 548.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.5091,
+          "exact_sealed_transfer_total": 16,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 508.69,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 44.44
+        },
+        "5_Hand_Authored_Same_Schemas": {
+          "abstentions_total": 18,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 4,
+              "exact_sealed_transfer": 8,
+              "false_accepts": 0,
+              "mean_charged_calls": 402.92,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 6,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 497.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 538.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.5401,
+          "exact_sealed_transfer_total": 18,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 479.53,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 50.0
+        },
+        "6_Shuffled_Schemas_Control": {
+          "abstentions_total": 34,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 720.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 11,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 671.42,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 11,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 712.5,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.523,
+          "exact_sealed_transfer_total": 2,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 701.31,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 11,
+          "transfer_rate_pct": 5.56
+        },
+        "7_No_Neural_Suggestions_SizeOrdered": {
+          "abstentions_total": 19,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 440.83,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 6,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 505.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 546.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.5321,
+          "exact_sealed_transfer_total": 17,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 497.5,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 47.22
+        },
+        "8_Experience_Replay_Curriculum": {
+          "abstentions_total": 18,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 441.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 6,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 485.25,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 7,
+              "exact_sealed_transfer": 5,
+              "false_accepts": 0,
+              "mean_charged_calls": 507.42,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.4735,
+          "exact_sealed_transfer_total": 18,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 477.92,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 23,
+          "transfer_rate_pct": 50.0
+        },
+        "9_Equal_Size_Useless_Library_Control": {
+          "abstentions_total": 32,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 720.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 647.25,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 641.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.1946,
+          "exact_sealed_transfer_total": 4,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 669.61,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 6,
+          "transfer_rate_pct": 11.11
+        }
+      },
+      "router_training_setup_calls": 7259
+    },
+    "u4_52_cohorts": {
+      "arms": {
+        "1_Fixed_Weak_Flat_L0": {
+          "abstentions_total": 39,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 15,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 606.0,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 643.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 7,
+              "exact_sealed_transfer": 5,
+              "false_accepts": 0,
+              "mean_charged_calls": 438.5,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 392.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.2897,
+          "exact_sealed_transfer_total": 13,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 526.52,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 7,
+          "transfer_rate_pct": 25.0
+        },
+        "2_Extra_Search_No_Schemas": {
+          "abstentions_total": 39,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 15,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 606.0,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 643.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 7,
+              "exact_sealed_transfer": 5,
+              "false_accepts": 0,
+              "mean_charged_calls": 438.5,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 392.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.2911,
+          "exact_sealed_transfer_total": 13,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 526.52,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 7,
+          "transfer_rate_pct": 25.0
+        },
+        "3_Unconditional_Expansion_NoGate": {
+          "abstentions_total": 40,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 11,
+              "exact_sealed_transfer": 5,
+              "false_accepts": 0,
+              "mean_charged_calls": 643.62,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 720.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 6,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 547.83,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 11,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 661.83,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.5919,
+          "exact_sealed_transfer_total": 12,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 643.35,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 9,
+          "transfer_rate_pct": 23.08
+        },
+        "4_Learned_Gated_Subgoal_Solver": {
+          "abstentions_total": 19,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 4,
+              "exact_sealed_transfer": 12,
+              "false_accepts": 0,
+              "mean_charged_calls": 305.12,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 566.83,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 2,
+              "exact_sealed_transfer": 10,
+              "false_accepts": 0,
+              "mean_charged_calls": 252.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 447.92,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.6012,
+          "exact_sealed_transfer_total": 33,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 386.21,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 63.46
+        },
+        "5_Hand_Authored_Same_Schemas": {
+          "abstentions_total": 17,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 3,
+              "exact_sealed_transfer": 13,
+              "false_accepts": 0,
+              "mean_charged_calls": 269.12,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 560.17,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 1,
+              "exact_sealed_transfer": 11,
+              "false_accepts": 0,
+              "mean_charged_calls": 207.17,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 429.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.6186,
+          "exact_sealed_transfer_total": 35,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 359.02,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 67.31
+        },
+        "6_Shuffled_Schemas_Control": {
+          "abstentions_total": 38,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 548.38,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 720.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 6,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 592.83,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 693.67,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.6537,
+          "exact_sealed_transfer_total": 14,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 631.77,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 11,
+          "transfer_rate_pct": 26.92
+        },
+        "7_No_Neural_Suggestions_SizeOrdered": {
+          "abstentions_total": 19,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 4,
+              "exact_sealed_transfer": 12,
+              "false_accepts": 0,
+              "mean_charged_calls": 302.12,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 565.5,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 2,
+              "exact_sealed_transfer": 10,
+              "false_accepts": 0,
+              "mean_charged_calls": 248.67,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 444.25,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.605,
+          "exact_sealed_transfer_total": 33,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 383.37,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 63.46
+        },
+        "8_Experience_Replay_Curriculum": {
+          "abstentions_total": 12,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 4,
+              "exact_sealed_transfer": 12,
+              "false_accepts": 0,
+              "mean_charged_calls": 310.69,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 2,
+              "exact_sealed_transfer": 10,
+              "false_accepts": 0,
+              "mean_charged_calls": 310.5,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 1,
+              "exact_sealed_transfer": 11,
+              "false_accepts": 0,
+              "mean_charged_calls": 213.33,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 447.92,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.5718,
+          "exact_sealed_transfer_total": 40,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 319.85,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 23,
+          "transfer_rate_pct": 76.92
+        },
+        "9_Equal_Size_Useless_Library_Control": {
+          "abstentions_total": 40,
+          "budget_mode": "oracle_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 15,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 699.69,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 720.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 583.83,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 447.17,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.2525,
+          "exact_sealed_transfer_total": 12,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 619.37,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 6,
+          "transfer_rate_pct": 23.08
+        }
+      },
+      "router_training_setup_calls": 7259
+    }
+  },
+  "v5_4_nine_arm_wall_clock_matched_comparisons": {
+    "fresh_36_three_axis_holdouts": {
+      "arms": {
+        "1_Fixed_Weak_Flat_L0": {
+          "abstentions_total": 32,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 643.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 579.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 555.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.2266,
+          "exact_sealed_transfer_total": 4,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 592.56,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 7,
+          "transfer_rate_pct": 11.11
+        },
+        "2_Extra_Search_No_Schemas": {
+          "abstentions_total": 32,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 643.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 579.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 555.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.2268,
+          "exact_sealed_transfer_total": 4,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 592.56,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 7,
+          "transfer_rate_pct": 11.11
+        },
+        "3_Unconditional_Expansion_NoGate": {
+          "abstentions_total": 33,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 1280.33,
+              "n_tasks": 12,
+              "timeouts": 12
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 1211.17,
+              "n_tasks": 12,
+              "timeouts": 10
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 11,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 1227.17,
+              "n_tasks": 12,
+              "timeouts": 11
+            }
+          },
+          "elapsed_wall_s": 0.6716,
+          "exact_sealed_transfer_total": 3,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 1239.56,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 33,
+          "total_tasks": 36,
+          "training_retention_24_count": 9,
+          "transfer_rate_pct": 8.33
+        },
+        "4_Learned_Gated_Subgoal_Solver": {
+          "abstentions_total": 18,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 4,
+              "exact_sealed_transfer": 8,
+              "false_accepts": 0,
+              "mean_charged_calls": 528.67,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 6,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 672.33,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 717.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.5703,
+          "exact_sealed_transfer_total": 18,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 639.36,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 50.0
+        },
+        "5_Hand_Authored_Same_Schemas": {
+          "abstentions_total": 18,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 4,
+              "exact_sealed_transfer": 8,
+              "false_accepts": 0,
+              "mean_charged_calls": 508.67,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 6,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 652.33,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 697.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.5669,
+          "exact_sealed_transfer_total": 18,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 619.36,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 50.0
+        },
+        "6_Shuffled_Schemas_Control": {
+          "abstentions_total": 31,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 1223.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 9,
+              "exact_sealed_transfer": 3,
+              "false_accepts": 0,
+              "mean_charged_calls": 1068.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 1135.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.6172,
+          "exact_sealed_transfer_total": 5,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 1142.39,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 11,
+          "transfer_rate_pct": 13.89
+        },
+        "7_No_Neural_Suggestions_SizeOrdered": {
+          "abstentions_total": 18,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 4,
+              "exact_sealed_transfer": 8,
+              "false_accepts": 0,
+              "mean_charged_calls": 524.67,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 6,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 668.33,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 713.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.5757,
+          "exact_sealed_transfer_total": 18,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 635.36,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 50.0
+        },
+        "8_Experience_Replay_Curriculum": {
+          "abstentions_total": 16,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 4,
+              "exact_sealed_transfer": 8,
+              "false_accepts": 0,
+              "mean_charged_calls": 527.17,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 596.17,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 7,
+              "exact_sealed_transfer": 5,
+              "false_accepts": 0,
+              "mean_charged_calls": 648.17,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.5253,
+          "exact_sealed_transfer_total": 20,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 590.5,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 23,
+          "transfer_rate_pct": 55.56
+        },
+        "9_Equal_Size_Useless_Library_Control": {
+          "abstentions_total": 32,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "F1_heldout_algorithm_family": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 1331.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F2_heldout_normalized_semantics": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 1267.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "F3_heldout_hidden_decomposition": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 2,
+              "false_accepts": 0,
+              "mean_charged_calls": 1243.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.3181,
+          "exact_sealed_transfer_total": 4,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 1280.56,
+          "suite": "V5_36_Fresh_ThreeAxis_Holdout",
+          "timeouts_total": 0,
+          "total_tasks": 36,
+          "training_retention_24_count": 6,
+          "transfer_rate_pct": 11.11
+        }
+      },
+      "router_training_setup_calls": 7259
+    },
+    "u4_52_cohorts": {
+      "arms": {
+        "1_Fixed_Weak_Flat_L0": {
+          "abstentions_total": 39,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 15,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 606.0,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 643.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 7,
+              "exact_sealed_transfer": 5,
+              "false_accepts": 0,
+              "mean_charged_calls": 438.5,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 392.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.2887,
+          "exact_sealed_transfer_total": 13,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 526.52,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 7,
+          "transfer_rate_pct": 25.0
+        },
+        "2_Extra_Search_No_Schemas": {
+          "abstentions_total": 39,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 15,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 606.0,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 643.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 7,
+              "exact_sealed_transfer": 5,
+              "false_accepts": 0,
+              "mean_charged_calls": 438.5,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 392.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.2872,
+          "exact_sealed_transfer_total": 13,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 526.52,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 7,
+          "transfer_rate_pct": 25.0
+        },
+        "3_Unconditional_Expansion_NoGate": {
+          "abstentions_total": 31,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 11,
+              "false_accepts": 0,
+              "mean_charged_calls": 948.69,
+              "n_tasks": 16,
+              "timeouts": 5
+            },
+            "B_compositional": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 1294.83,
+              "n_tasks": 12,
+              "timeouts": 12
+            },
+            "C_stride_radix": {
+              "abstentions": 3,
+              "exact_sealed_transfer": 9,
+              "false_accepts": 0,
+              "mean_charged_calls": 759.58,
+              "n_tasks": 12,
+              "timeouts": 3
+            },
+            "D_out_of_language": {
+              "abstentions": 11,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 1196.67,
+              "n_tasks": 12,
+              "timeouts": 11
+            }
+          },
+          "elapsed_wall_s": 0.8504,
+          "exact_sealed_transfer_total": 21,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 1042.15,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 31,
+          "total_tasks": 52,
+          "training_retention_24_count": 9,
+          "transfer_rate_pct": 40.38
+        },
+        "4_Learned_Gated_Subgoal_Solver": {
+          "abstentions_total": 17,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 3,
+              "exact_sealed_transfer": 13,
+              "false_accepts": 0,
+              "mean_charged_calls": 348.62,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 789.5,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 1,
+              "exact_sealed_transfer": 11,
+              "false_accepts": 0,
+              "mean_charged_calls": 253.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 476.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.6503,
+          "exact_sealed_transfer_total": 35,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 457.83,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 67.31
+        },
+        "5_Hand_Authored_Same_Schemas": {
+          "abstentions_total": 17,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 3,
+              "exact_sealed_transfer": 13,
+              "false_accepts": 0,
+              "mean_charged_calls": 328.62,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 771.67,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 1,
+              "exact_sealed_transfer": 11,
+              "false_accepts": 0,
+              "mean_charged_calls": 233.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 456.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.6489,
+          "exact_sealed_transfer_total": 35,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 438.33,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 67.31
+        },
+        "6_Shuffled_Schemas_Control": {
+          "abstentions_total": 33,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 10,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 862.75,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 1223.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 6,
+              "exact_sealed_transfer": 6,
+              "false_accepts": 0,
+              "mean_charged_calls": 844.33,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 931.83,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.7578,
+          "exact_sealed_transfer_total": 19,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 957.58,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 11,
+          "transfer_rate_pct": 36.54
+        },
+        "7_No_Neural_Suggestions_SizeOrdered": {
+          "abstentions_total": 17,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 3,
+              "exact_sealed_transfer": 13,
+              "false_accepts": 0,
+              "mean_charged_calls": 344.62,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 8,
+              "exact_sealed_transfer": 4,
+              "false_accepts": 0,
+              "mean_charged_calls": 787.67,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 1,
+              "exact_sealed_transfer": 11,
+              "false_accepts": 0,
+              "mean_charged_calls": 249.58,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 472.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.6508,
+          "exact_sealed_transfer_total": 35,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 454.33,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 22,
+          "transfer_rate_pct": 67.31
+        },
+        "8_Experience_Replay_Curriculum": {
+          "abstentions_total": 11,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 3,
+              "exact_sealed_transfer": 13,
+              "false_accepts": 0,
+              "mean_charged_calls": 353.31,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 2,
+              "exact_sealed_transfer": 10,
+              "false_accepts": 0,
+              "mean_charged_calls": 366.75,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 1,
+              "exact_sealed_transfer": 11,
+              "false_accepts": 0,
+              "mean_charged_calls": 245.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 476.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.6079,
+          "exact_sealed_transfer_total": 41,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 359.73,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 23,
+          "transfer_rate_pct": 78.85
+        },
+        "9_Equal_Size_Useless_Library_Control": {
+          "abstentions_total": 39,
+          "budget_mode": "wall_matched",
+          "by_cohort": {
+            "A_novel_recurrence": {
+              "abstentions": 15,
+              "exact_sealed_transfer": 1,
+              "false_accepts": 0,
+              "mean_charged_calls": 1294.0,
+              "n_tasks": 16,
+              "timeouts": 0
+            },
+            "B_compositional": {
+              "abstentions": 12,
+              "exact_sealed_transfer": 0,
+              "false_accepts": 0,
+              "mean_charged_calls": 1331.0,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "C_stride_radix": {
+              "abstentions": 7,
+              "exact_sealed_transfer": 5,
+              "false_accepts": 0,
+              "mean_charged_calls": 1126.5,
+              "n_tasks": 12,
+              "timeouts": 0
+            },
+            "D_out_of_language": {
+              "abstentions": 5,
+              "exact_sealed_transfer": 7,
+              "false_accepts": 0,
+              "mean_charged_calls": 1080.08,
+              "n_tasks": 12,
+              "timeouts": 0
+            }
+          },
+          "elapsed_wall_s": 0.4294,
+          "exact_sealed_transfer_total": 13,
+          "false_accepts_total": 0,
+          "mean_charged_calls_per_task": 1214.52,
+          "suite": "U4_52_Sealed_Cohorts",
+          "timeouts_total": 0,
+          "total_tasks": 52,
+          "training_retention_24_count": 6,
+          "transfer_rate_pct": 25.0
+        }
+      },
+      "router_training_setup_calls": 7259
+    }
+  },
+  "v5_5_superpermutation_coverage_control": {
+    "coverage_separated_from_minimality": true,
+    "open_n_ge_6_minimality_claimed": false,
+    "rows_n1_to_n5": [
+      {
+        "covered_of_factorial": "1/1",
+        "exhaustive_shorter_impossibility_checked_locally": true,
+        "independent_enumerator_valid_cover": true,
+        "matches_known_min_length_for_n_le_5": true,
+        "n": 1,
+        "nonminimal_padded_valid_cover_accepted_as_cover_not_minimal": true,
+        "synthesized_length": 1,
+        "truncated_near_cover_rejected_fail_closed": true
+      },
+      {
+        "covered_of_factorial": "2/2",
+        "exhaustive_shorter_impossibility_checked_locally": true,
+        "independent_enumerator_valid_cover": true,
+        "matches_known_min_length_for_n_le_5": true,
+        "n": 2,
+        "nonminimal_padded_valid_cover_accepted_as_cover_not_minimal": true,
+        "synthesized_length": 3,
+        "truncated_near_cover_rejected_fail_closed": true
+      },
+      {
+        "covered_of_factorial": "6/6",
+        "exhaustive_shorter_impossibility_checked_locally": true,
+        "independent_enumerator_valid_cover": true,
+        "matches_known_min_length_for_n_le_5": true,
+        "n": 3,
+        "nonminimal_padded_valid_cover_accepted_as_cover_not_minimal": true,
+        "synthesized_length": 9,
+        "truncated_near_cover_rejected_fail_closed": true
+      },
+      {
+        "covered_of_factorial": "24/24",
+        "exhaustive_shorter_impossibility_checked_locally": false,
+        "independent_enumerator_valid_cover": true,
+        "matches_known_min_length_for_n_le_5": true,
+        "n": 4,
+        "nonminimal_padded_valid_cover_accepted_as_cover_not_minimal": true,
+        "synthesized_length": 33,
+        "truncated_near_cover_rejected_fail_closed": true
+      },
+      {
+        "covered_of_factorial": "120/120",
+        "exhaustive_shorter_impossibility_checked_locally": false,
+        "independent_enumerator_valid_cover": true,
+        "matches_known_min_length_for_n_le_5": true,
+        "n": 5,
+        "nonminimal_padded_valid_cover_accepted_as_cover_not_minimal": true,
+        "synthesized_length": 153,
+        "truncated_near_cover_rejected_fail_closed": true
+      }
+    ]
+  },
+  "v5_6_graph_deck_reconstruction_and_ambiguity_control": {
+    "ambiguous_partial_deck_n4_two_P3_cards": {
+      "is_full_deck": false,
+      "kelly_lemma_edge_sum_consistent": true,
+      "matching_nonisomorphic_count": 5,
+      "n_vertices": 4,
+      "observed_deck_cards": 2,
+      "status": "AMBIGUOUS_MULTIPLE_NONISOMORPHIC_SOLUTIONS",
+      "witnesses": [
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 7,
+          "edge_count": 3
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 13,
+          "edge_count": 3
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 15,
+          "edge_count": 4
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 30,
+          "edge_count": 4
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 31,
+          "edge_count": 5
+        }
+      ]
+    },
+    "ambiguous_partial_deck_n5_two_P4_cards": {
+      "is_full_deck": false,
+      "kelly_lemma_edge_sum_consistent": true,
+      "matching_nonisomorphic_count": 7,
+      "n_vertices": 5,
+      "observed_deck_cards": 2,
+      "status": "AMBIGUOUS_MULTIPLE_NONISOMORPHIC_SOLUTIONS",
+      "witnesses": [
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 29,
+          "edge_count": 4
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 58,
+          "edge_count": 4
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 62,
+          "edge_count": 5
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 185,
+          "edge_count": 5
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 187,
+          "edge_count": 6
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 220,
+          "edge_count": 5
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 221,
+          "edge_count": 6
+        }
+      ]
+    },
+    "exhaustive_full_decks_n3_n4_n5": {
+      "n_3": {
+        "total_isomorphism_classes": 4,
+        "uniquely_reconstructed_from_shuffled_decks": 4
+      },
+      "n_4": {
+        "total_isomorphism_classes": 11,
+        "uniquely_reconstructed_from_shuffled_decks": 11
+      },
+      "n_5": {
+        "total_isomorphism_classes": 34,
+        "uniquely_reconstructed_from_shuffled_decks": 34
+      }
+    },
+    "graph_reconstruction_conjecture_n_ge_3_general_claimed": false,
+    "impossible_corrupted_deck_n4_rejected": {
+      "is_full_deck": true,
+      "kelly_lemma_edge_sum_consistent": false,
+      "matching_nonisomorphic_count": 0,
+      "n_vertices": 4,
+      "observed_deck_cards": 4,
+      "status": "INCONSISTENT_NO_GRAPH_EXISTS",
+      "witnesses": []
+    },
+    "n2_nonreconstructible_complete_deck_witness": {
+      "is_full_deck": true,
+      "kelly_lemma_edge_sum_consistent": true,
+      "matching_nonisomorphic_count": 2,
+      "n_vertices": 2,
+      "observed_deck_cards": 2,
+      "status": "AMBIGUOUS_MULTIPLE_NONISOMORPHIC_SOLUTIONS",
+      "witnesses": [
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "canonical_mask": 0,
+          "edge_count": 0
+        },
+        {
+          "adjacency_matrix": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "canonical_mask": 1,
+          "edge_count": 1
+        }
+      ]
+    }
+  }
+}

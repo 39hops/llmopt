@@ -2521,6 +2521,51 @@ Driver for Phase V0 PR #33 & Phase U independent audit closure (`logs/research_2
 
 - `main() -> int`
 
+### scripts/study_phase_v1_metal_butterfly.py
+Driver for Phase V1 Flagship A: Fused Apple Metal Learned-Phase & Paley-12 Mixed-Hadamard Butterflies.
+
+- `main() -> int`
+
+### scripts/study_phase_v2_shared_token_table.py
+Driver for Phase V2: Shared Token Table Compression & Tammes/Thomson Angular Crowding Diagnostics.
+
+- `main() -> int`
+
+### scripts/study_phase_v3_joint_exported_triad.py
+Run Phase V3: Single Exported Checkpoint Triad, Multi-Seed Deduplicated Confirmation & Qwen/Hybrid Continuations (`2026-12-19V`).
+
+- `main() -> None`
+
+### scripts/study_phase_v4_mod5_final_five.py
+Run Phase V4: Final Five Mod-5 Survivors (`can_s1 = 507375`), `GL_9(Z)` Orbit Transport & `358 / 358` Stage-4 Closure (`2026-12-19V`).
+
+- `main() -> None`
+
+### scripts/study_phase_v5_subgoal_discovery.py
+Run Phase V5: Bounded 2-Stage Subgoal Synthesis & Combinatorial Ambiguity Controls (`2026-12-19V`).
+
+- `main() -> None`
+
+### scripts/study_phase_v6_chart_switching_and_lyapunov.py
+Run Phase V6: Certified Coordinate-Chart Switching & Nonnormal Operator Growth (`2026-12-19V`).
+
+- `main() -> None`
+
+### scripts/study_phase_v7_navier_stokes_recurrence.py
+Driver for Phase V7 Flagship B: Self-Similar Navier-Stokes Logarithmic-Time Recurrence & PDE Controls.
+
+- `main() -> int`
+
+### scripts/study_phase_v8_analytic_continuation_and_flint_hills.py
+Run Phase V8: Analytic Continuation, Flint Hills Stress, Noncommuting SO(3) Powers & Mandelbrot Horizons (`2026-12-19V`).
+
+- `main() -> None`
+
+### scripts/study_phase_v9_checkable_proof_map.py
+Run Phase V9: Human-Checkable Proof Map, Second Checker, Literature Patterns, Self-Discovery & Lean 260/260.
+
+- `main() -> None`
+
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).
 

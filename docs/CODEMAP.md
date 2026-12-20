@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 215, reproduce-pinned 10, results-cited 729, spec-cited 74, tool-referenced 4, UNCITED 121 (of 1153; library rows that are also doc-cited: 209)
+Census: library 215, reproduce-pinned 10, results-cited 729, spec-cited 74, tool-referenced 4, UNCITED 122 (of 1154; library rows that are also doc-cited: 209)
 
 ## scratch/
 
@@ -1131,6 +1131,7 @@ Census: library 215, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | study | study_phase_u5_native_qwen_gauges_and_zero_regret_audit.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | study | study_phase_u6_phase_composition_and_multiscale_memory.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | study | study_phase_u7_fractal_dynamics_rap_and_lean.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
+| study | study_phase_v0_audit_closure.py | UNCITED | — | — | — | — | — | — |
 | study | study_physics_distill_lang_bridge_and_qwen_atlas.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_polar_blowup_mod3_blind_singularity_fourier_and_walsh.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |

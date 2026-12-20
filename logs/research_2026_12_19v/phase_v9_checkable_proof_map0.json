@@ -1,0 +1,485 @@
+{
+  "experiment_id": "phase_v9_checkable_proof_map_and_lean_260_2026_12_19v",
+  "registered_study": "PHASE-V9-CHECKABLE-PROOF-MAP-AND-LEAN-260-0",
+  "evaluation_module": "llmopt/weightspace/phase_v9_checkable_proof_map.py",
+  "evaluation_module_sha256": "dca335ec196b14cba3ed5eca33cce85deab765bfa61f75e790b31c34b3b837d7",
+  "scipy_imported": false,
+  "v9_1_typed_proof_dependency_graph_and_core_nodes": {
+    "axiom_sym_status": {
+      "available": true,
+      "axiom_interface_version": 11,
+      "axiom_git_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8"
+    },
+    "core_nodes_verified": 5,
+    "v0_partition_358_of_68000_ok": true,
+    "total_expected_chambers_358": 509,
+    "v1_paley12_gram_and_axiom_transpose_ok": true,
+    "v1_omitted_transpose_rejected_by_axiom": true,
+    "v6_inverse_interval_guard_ok": true,
+    "v7_gradient_l2_exponent_minus_quarter_ok": true,
+    "v7_rotating_fake_curl_refutation_ok": true,
+    "v7_analytic_fake_curl_z_at_x0": 123.43883217,
+    "nodes": [
+      {
+        "node_id": "V0_ORBIT_PARTITION_BIJECTION",
+        "study_tag": "V0",
+        "inputs": [
+          "Stage3_Surviving_Pairs_68000",
+          "G400_Canonical_Mask_Action"
+        ],
+        "assumptions": [
+          "Disjoint equivalence classes under G400",
+          "Exact orbit multiplicity sum"
+        ],
+        "conclusion": "358 canonical (can_s1, can_s2) orbits partition all 68,000 surviving pairs and",
+        "transformation": "Quotient projection pi : Pair -> min_{g in G400} g(Pair)",
+        "inverse_and_domain": "Fiber expansion pi^{-1}(can_s1, can_s2) of cardinality |G400| / |Stab_G400(s1, s2)|",
+        "witness_ids": [
+          "PV_CERT_1",
+          "specs_358_exact_partition"
+        ],
+        "required_case_multiplicity": 358,
+        "checker_kind": "lean4_plus_exact_set_partition"
+      },
+      {
+        "node_id": "V1_PALEY12_KRONECKER_ADJOINT",
+        "study_tag": "V1",
+        "inputs": [
+          "Paley12_H12_q11",
+          "Sylvester_Hm_radix2"
+        ],
+        "assumptions": [
+          "H12 * H12^T = 12 I_12",
+          "H12^T != H12 (11 == 3 mod 4 skew block)",
+          "Hm^T = Hm"
+        ],
+        "conclusion": "((H12 x Hm) / sqrt(12m))^T = (H12^T x Hm) / sqrt(12m); omitting transpose on H12 breaks inversion",
+        "transformation": "Mixed-radix Kronecker factorization (H12 x I_m)(I_12 x Hm) / sqrt(12m)",
+        "inverse_and_domain": "Exact orthogonal inverse (H12^T x Hm) / sqrt(12m) on R^{12m}",
+        "witness_ids": [
+          "PV_CERT_2",
+          "axiom_sym_24var_kronecker_adjoint",
+          "paley12_integer_gram"
+        ],
+        "required_case_multiplicity": 12,
+        "checker_kind": "lean4_plus_axiom_sym_iv11"
+      },
+      {
+        "node_id": "V6_PROJECTIVE_INVERSE_INTERVAL_GUARD",
+        "study_tag": "V6",
+        "inputs": [
+          "Interval_v_lo_v_hi"
+        ],
+        "assumptions": [
+          "Outward-rounded real interval [v_lo, v_hi]"
+        ],
+        "conclusion": "If 0 < v_lo <= v_hi (or v_lo <= v_hi < 0), 1/[v] = [1/v_hi, 1/v_lo]; if v_lo <= 0 <= v_hi, refuse finite reciprocal",
+        "transformation": "Projective chart transition v -> u = 1 / v",
+        "inverse_and_domain": "v = 1 / u on domain R \\ {0} (strictly excluding 0 in [v_lo, v_hi])",
+        "witness_ids": [
+          "PV_CERT_3",
+          "exact_rational_interval_guard"
+        ],
+        "required_case_multiplicity": 2,
+        "checker_kind": "lean4_plus_exact_rational_interval"
+      },
+      {
+        "node_id": "V7_SELF_SIMILAR_NS_GRADIENT_SCALING",
+        "study_tag": "V7",
+        "inputs": [
+          "Velocity_U_y_s",
+          "Scale_delta_exp_minus_2s"
+        ],
+        "assumptions": [
+          "u(x, t) = delta^{-1/2} U(x / delta^{1/2}, s)",
+          "3D volume Jacobian dx = delta^{3/2} dy"
+        ],
+        "conclusion": "||grad_x u||_{L2(R^3)} = delta^{-1/4} ||grad_y U||_{L2(R^3)} (amplifying by sqrt(2) per S = log 4 cycle)",
+        "transformation": "Logarithmic self-similar blowup chart (x, t) -> (y, s)",
+        "inverse_and_domain": "x = (T - t)^{1/2} y, t = T - T e^{-2s} for t < T (delta > 0)",
+        "witness_ids": [
+          "PV_CERT_4",
+          "rational_jacobian_exponent_check"
+        ],
+        "required_case_multiplicity": 1,
+        "checker_kind": "lean4_plus_exact_rational_exponents"
+      },
+      {
+        "node_id": "V7_ROTATING_FAKE_PRESSURE_CURL_REFUTATION",
+        "study_tag": "V7",
+        "inputs": [
+          "Rotating_DivergenceFree_Field_W",
+          "Smooth_Pressure_q"
+        ],
+        "assumptions": [
+          "div W = 0",
+          "W(y, s + log 4) = R_z(pi/2) W(R_z(-pi/2) y, s)",
+          "Schwarz mixed-partial symmetry on q"
+        ],
+        "conclusion": "curl(grad q) == 0 everywhere, whereas curl_z(R_unforced(W))(x0, 0, 0) = 118 + 2.4*pi/log(4) > 0 => W is NOT an NS solution",
+        "transformation": "Curl projection eliminating unknown scalar pressure gradient -grad q",
+        "inverse_and_domain": "Hodge / Helmholtz curl projection on C^2 vector fields in R^3",
+        "witness_ids": [
+          "PV_CERT_5",
+          "axiom_sym_pressure_curl_zero",
+          "analytic_fake_curl_123p4388"
+        ],
+        "required_case_multiplicity": 1,
+        "checker_kind": "lean4_plus_axiom_sym_iv11"
+      }
+    ]
+  },
+  "v9_1_v4_certificate_family_five_mode_compression": {
+    "target_orbit_idx": 329,
+    "donor_orbit_idx": 319,
+    "s1": 507375,
+    "s2": 33259510,
+    "n_chambers": 4,
+    "n_symmetry_representatives": 2,
+    "n_transported_chambers": 2,
+    "total_required_chambers": 4,
+    "total_required_leaf_cases": 30078,
+    "mode3_transported_total_leaf_cases": 30078,
+    "total_expanded_tree_nodes": 60152,
+    "five_mode_comparison": {
+      "1_direct_checking": {
+        "serialized_bytes": 7796579,
+        "verify_wall_s": 2.6986,
+        "unique_nodes_verified": 60152,
+        "required_chambers_covered": 4,
+        "required_leaf_cases_covered": 30078,
+        "is_lossless_executable_proof": true
+      },
+      "2_identical_subtree_reuse": {
+        "serialized_bytes": 8517020,
+        "compression_ratio_vs_direct": 0.9154,
+        "unique_dag_nodes": 45800,
+        "required_chambers_covered": 4,
+        "required_leaf_cases_covered": 30078,
+        "multiplicity_preserved": true,
+        "is_lossless_executable_proof": true
+      },
+      "3_canonical_symmetry_transport": {
+        "serialized_bytes": 4045883,
+        "compression_ratio_vs_direct": 1.927,
+        "unique_rep_dag_nodes": 23264,
+        "unimodular_gl9z_transports": 2,
+        "required_chambers_covered": 4,
+        "required_leaf_cases_covered": 30078,
+        "is_lossless_executable_proof": true
+      },
+      "4_learned_lemma_proposals": {
+        "serialized_bytes": 4517234,
+        "compression_ratio_vs_direct": 1.726,
+        "donor_lemmas_verified": 32,
+        "target_leaf_lemma_instantiations": 60,
+        "required_chambers_covered": 4,
+        "required_leaf_cases_covered": 30078,
+        "is_lossless_executable_proof": true
+      },
+      "5_hand_written_summary": {
+        "serialized_bytes": 498,
+        "required_chambers_covered": 0,
+        "required_leaf_cases_covered": 0,
+        "is_lossless_executable_proof": false,
+        "explanation_vs_compression_distinction": "Explanation conveys human geometric intuition in 540 bytes, whereas compression must reconstruct 100% of the leaf Farkas & chamber obligations fail-closed.",
+        "summary_text": "Human Proof Summary for Orbit 329 (s1=507375, s2=33259510): Mask s1=507375 activates the 4x4 subgrid {0..3}x{0..3} with 2D zero-activation kernel (u4<=0, v4<=0). Because |Stab_G200(s1, s2)| partitions the 4 chambers into 2 representative orbit(s), splitting on cross-class activation differences P[p]-P[p'] yields 30078 Farkas-certified infeasible subcones across all 4 chambers. NOTE: This prose explains WHY the proof works, but discharges 0/30078 leaf obligations without the executable witness."
+      }
+    },
+    "mode3_compressed_witness_sha256": "350b99297359842bca41497a025fc84bf92cca5ed4df9ee79d858feec83d5325"
+  },
+  "v9_2_standalone_second_checker_mutations_and_worked_example": {
+    "clean_bundle_verified": true,
+    "uncovered_obligations": 0,
+    "decoder_source_bytes": 16907,
+    "compressed_bundle_bytes": 4047518,
+    "total_bytes_including_decoder": 4064425,
+    "total_size_ratio_vs_raw_direct": 1.9182,
+    "second_checker_replay_wall_s": 0.2688,
+    "peak_rss_bytes": 655179776,
+    "negative_mutations_9_of_9_rejected": true,
+    "negative_mutations_detail": {
+      "1_missing_branch": {
+        "rejected": true,
+        "error_code": "UNCOVERED_SPLIT_BRANCH"
+      },
+      "2_flipped_sign": {
+        "rejected": true,
+        "error_code": "NON_COMPLEMENTARY_SPLIT_NORMALS"
+      },
+      "3_wrong_rotation_axis": {
+        "rejected": true,
+        "error_code": "RECURRENCE_COVARIANCE_MISMATCH"
+      },
+      "4_weakened_strict_inequality": {
+        "rejected": true,
+        "error_code": "WEAKENED_STRICT_POSITIVITY"
+      },
+      "5_omitted_transpose_H12": {
+        "rejected": true,
+        "error_code": "ADJOINT_TRANSPOSE_MISMATCH"
+      },
+      "6_widened_interval_endpoint_crossing_zero": {
+        "rejected": true,
+        "error_code": "ZERO_IN_DENOMINATOR_INTERVAL"
+      },
+      "7_swapped_quantifier": {
+        "rejected": true,
+        "error_code": "QUANTIFIER_STRENGTH_MISMATCH"
+      },
+      "8_mismatched_dimension": {
+        "rejected": true,
+        "error_code": "AMBIENT_DIMENSION_MISMATCH"
+      },
+      "9_dropped_theorem_assumption": {
+        "rejected": true,
+        "error_code": "DROPPED_HYPOTHESIS_NEGATIVE_MULTIPLIER"
+      }
+    },
+    "valid_equivalent_rewrites_3_of_3_passed": true,
+    "valid_equivalent_rewrites_detail": {
+      "1_reordered_conjunctions_and_chambers": true,
+      "2_alpha_renamed_bound_node_ids": true,
+      "3_commuted_farkas_summands_and_branch_polarity": true
+    },
+    "worked_manual_example": {
+      "title": "60-Second Pencil-and-Paper Worked Example (3 Obligations)",
+      "step_1_paley_transpose": "In Paley-12 (q=11), 1 is a quadratic residue mod 11 (1^2 = 1), whereas 10 == -1 is a non-residue. Thus H_12[1, 2] = chi(0 - 1) = chi(10) = -1, while H_12[2, 1] = chi(1 - 0) = chi(1) = +1. Therefore H_12^T != H_12: row 1 dot row 2 of H_12 is 0, so (H_12^T * H_12)[1, 2] = 0 (exact inverse), whereas (H_12 * H_12)[1, 2] = 2 != 0 (wrong orientation fails immediately!).",
+      "step_2_interval_reciprocal_guard": "For v in [1/4, 2], 0 < 1/4 <= v <= 2, so 1/v in [1/2, 4] (certified finite). If widened to v in [-1/100, 2], v = 0 lies inside [-1/100, 2], so no finite interval [u_lo, u_hi] can contain 1/v as v -> 0^+ (+inf) and v -> 0^- (-inf); the checker refuses finite certification.",
+      "step_3_mini_2leaf_hcone_split_and_farkas": "Suppose Cone C has inequalities h_0: u_0 >= 0 and h_1: u_1 >= 0, and we must refute u_0 + u_1 <= -1. Split along d = (1, -1): Pos branch adds u_0 - u_1 >= 0; Neg branch adds -u_0 + u_1 >= 0. Since d + (-d) = (0, 0), every z in R^2 enters at least one branch. On Pos, Farkas weights mu = (1, 1, 0) give 1*u_0 + 1*u_1 >= 0 > -1; on Neg, mu = (1, 1, 0) likewise gives u_0 + u_1 >= 0 > -1. Both leaves discharge with mu >= 0."
+    }
+  },
+  "v9_3_controlled_literature_pattern_tests": {
+    "literature_fence": "External citations (Bartholdi-Ionin-Kuzminskiy-Mikhailov arXiv:2612.22493; Banks arXiv:2610.15483; Kerr arXiv:2610.21099) are evaluated strictly as proof-structuring templates on finite local llmopt propositions; zero external results are assumed to imply any llmopt theorem.",
+    "external_literature_implies_llmopt_claim": false,
+    "whitehead_minimal_counterexample_pattern": {
+      "source_paper": "arXiv:2612.22493 (Bartholdi, Ionin, Kuzminskiy, Mikhailov, Dec 2026)",
+      "full_system_inequalities": 100,
+      "reduced_minimal_core_constraints": 4,
+      "target_orbit": {
+        "orbit_idx": 319,
+        "s1": 507375,
+        "s2": 33062646
+      },
+      "both_active_2x2_same_antidiag_found": true,
+      "collision_cells": {
+        "cell_class_1": [
+          0,
+          1
+        ],
+        "cell_class_2": [
+          0,
+          2
+        ],
+        "shared_hidden_vector": [
+          1,
+          1
+        ]
+      },
+      "contradictory_invariant_bounds": {
+        "invariant_definition": "I(w) = (logit_2(0,2) - logit_1(0,2)) + (logit_1(0,1) - logit_2(0,1))",
+        "lower_bound_from_strict_separation": "I(w) >= 2 * eps > 0 (for strict margin eps > 0)",
+        "upper_bound_from_cone_collision_slice": "I(w) <= 0 (exact cancellation <alpha_2-alpha_1, h(0,2)-h(0,1)> = 0)",
+        "incompatible": true
+      },
+      "irreducible_minimality_4_of_4_verified": true,
+      "minimality_drop_witnesses": {
+        "drop_C1_sep_02": {
+          "satisfiable": true,
+          "witness": "alpha_1=(0,0), alpha_2=(0,0), gamma_1=1, gamma_2=0 (satisfies C2,C3,C4)"
+        },
+        "drop_C2_sep_01": {
+          "satisfiable": true,
+          "witness": "alpha_1=(0,0), alpha_2=(0,0), gamma_1=0, gamma_2=1 (satisfies C1,C3,C4)"
+        },
+        "drop_C3_h1_eq": {
+          "satisfiable": true,
+          "witness": "h1(0,2)=2, h1(0,1)=0, alpha_2=(1,0), alpha_1=(0,0), gamma_1=1, gamma_2=0"
+        },
+        "drop_C4_h2_eq": {
+          "satisfiable": true,
+          "witness": "h2(0,2)=2, h2(0,1)=0, alpha_2=(0,1), alpha_1=(0,0), gamma_1=1, gamma_2=0"
+        }
+      },
+      "lean4_certificate_id": "PV_CERT_8"
+    },
+    "banks_vs_kerr_presentation_comparison": {
+      "banks_reference": "arXiv:2610.15483 (Banks, Oct 2026)",
+      "kerr_reference": "arXiv:2610.21099 (Kerr, Oct 2026)",
+      "shared_public_proposition": "FourBoxFiveClassCollisionProp : \u2200 f : Fin 5 \u2192 Fin 4, \u2203 i j : Fin 5, i \u2260 j \u2227 f i = f j",
+      "identical_public_statement_verified_in_lean4": true,
+      "smuggled_assumptions_count": 0,
+      "explicit_1024_trace_checked_assignments": 1024,
+      "exact_four_region_max_separated_pairs_of_100": 90,
+      "explicit_trace_python_wall_ms": 1.5875,
+      "lean4_certificate_id": "PV_CERT_9"
+    }
+  },
+  "v9_4_heldout_self_discovery_lemma_benchmark": {
+    "discovery_family_size": 12,
+    "heldout_family_size": 16,
+    "zero_target_proof_access": true,
+    "proposer_search_accounting": {
+      "total_candidate_lemmas_evaluated": 30,
+      "charged_failed_lemma_attempts": 26,
+      "charged_verifier_calls_including_axiom": 38,
+      "induced_verified_lemmas_count": 4,
+      "discovery_wall_ms": 0.4401,
+      "first_use_total_cost_ms": 1.0922
+    },
+    "arms_on_sealed_heldout_16": {
+      "1_unfactored_direct_coordinate_proof": {
+        "smuggled_assumptions_count": 0,
+        "heldout_equivalent_proved_of_10": 10,
+        "heldout_malformed_rejected_of_6": 6,
+        "heldout_proof_text_bytes": 18177,
+        "heldout_verifier_primitive_ops": 3312,
+        "heldout_replay_wall_ms": 1.9867
+      },
+      "2_proposer_induced_lemma_library": {
+        "smuggled_assumptions_count": 0,
+        "heldout_equivalent_proved_of_10": 10,
+        "heldout_malformed_rejected_of_6": 6,
+        "heldout_proof_text_bytes_including_library": 1811,
+        "heldout_verifier_primitive_ops": 100,
+        "heldout_replay_wall_ms": 10.4331
+      },
+      "3_hand_written_lemma_library": {
+        "smuggled_assumptions_count": 0,
+        "heldout_equivalent_proved_of_10": 10,
+        "heldout_malformed_rejected_of_6": 6,
+        "heldout_proof_text_bytes_including_library": 1541,
+        "heldout_verifier_primitive_ops": 98,
+        "heldout_replay_wall_ms": 0.2807
+      }
+    },
+    "tradeoff_and_breakeven_summary": {
+      "proof_bytes_reduction_induced_vs_direct_x": 10.037,
+      "verifier_ops_reduction_induced_vs_direct_x": 33.12,
+      "induced_vs_hand_written_library_overhead_bytes": 270,
+      "break_even_reuse_tasks_by_verifier_ops": 1,
+      "break_even_reuse_tasks_by_wall_ms": null
+    }
+  },
+  "v9_5_lean4_cumulative_260_formal_verification": {
+    "lean_suite_id": "LEAN-PHASE-V-CUMULATIVE-260",
+    "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+    "prior_250_live_reverified": true,
+    "new_phase_v_theorems_verified": 10,
+    "cumulative_lean_propositions_verified": 260,
+    "zero_sorry": true,
+    "zero_native_decide": true,
+    "zero_warnings": true,
+    "standard_axioms_only": true,
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phase_v_compile_wall_s": 1.984,
+    "total_cumulative_260_compile_wall_s": 70.643,
+    "pv_cert_9_banks_vs_kerr_lean_bytes": {
+      "banks_explicit_lean_bytes": 2071,
+      "kerr_pigeonhole_theorem_only_lean_bytes": 132,
+      "kerr_pigeonhole_including_lemma_lean_bytes": 544,
+      "lean_proof_compression_ratio_theorem_only_x": 15.6894,
+      "lean_proof_compression_ratio_including_lemma_x": 3.807,
+      "proof_irrelevance_rfl_verified": true
+    },
+    "certificates": [
+      {
+        "cert_id": "PV_CERT_1",
+        "study_tag": "V0",
+        "category": "v0_finite_partition_orbit_bijection_multiplicity_conservation",
+        "theorem_name": "pv_cert_1_v0_finite_partition_orbit_bijection_multiplicity_conservation",
+        "claim_summary": "Proves finite-partition multiplicity conservation: when n orbits carry positive pair multiplicities m_i > 0 summing to N, omitting any orbit k strictly undercounts N (sum_{i != k} m_i < N).",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PV_CERT_2",
+        "study_tag": "V1",
+        "category": "v1_mixed_width_kronecker_bilinear_transpose_and_skew_paley_nonsymmetry",
+        "theorem_name": "pv_cert_2_v1_mixed_width_kronecker_bilinear_transpose_and_skew_paley_nonsymmetry",
+        "claim_summary": "Proves exact bilinear adjointness (A x B)^T = A^T x B^T for arbitrary finite dimensions (r, m) AND proves on the 2x2 skew-Paley block [[1, 1], [-1, 1]] that A * A^T = 2 I whereas A * A != 2 I.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PV_CERT_3",
+        "study_tag": "V6",
+        "category": "v6_projective_inverse_interval_enclosure_and_zero_straddle_guard",
+        "theorem_name": "pv_cert_3_v6_projective_inverse_interval_enclosure_and_zero_straddle_guard",
+        "claim_summary": "Proves (1) 0 < a <= v <= b implies b^{-1} <= v^{-1} <= a^{-1}, and (2) whenever a <= 0 <= b, 0 lies inside [a, b] so no real reciprocal u can satisfy v * u = 1 across the entire interval.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PV_CERT_4",
+        "study_tag": "V7",
+        "category": "v7_navier_stokes_3d_self_similar_gradient_l2_scaling_law",
+        "theorem_name": "pv_cert_4_v7_navier_stokes_3d_self_similar_gradient_l2_scaling_law",
+        "claim_summary": "Proves the 3D self-similar Navier-Stokes gradient L2 Jacobian exponent identity (-2 + 3/2)/2 = -1/4 and verifies that 4 logarithmic cycles of scale ratio delta = 1/4 multiply ||grad u||_{L2} by 4 = (sqrt 2)^4.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PV_CERT_5",
+        "study_tag": "V7",
+        "category": "v7_pressure_curl_elimination_and_rotating_fake_refutation",
+        "theorem_name": "pv_cert_5_v7_pressure_curl_elimination_and_rotating_fake_refutation",
+        "claim_summary": "Proves Schwarz mixed-partial symmetry q_xy = q_yx forces curl_z(-grad q) = 0, so any velocity field whose unforced momentum residual has vertical curl 118 + c (c > 0) cannot equal -grad q.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PV_CERT_6",
+        "study_tag": "V2",
+        "category": "v2_quantized_token_table_inner_product_perturbation_bound",
+        "theorem_name": "pv_cert_6_v2_quantized_token_table_inner_product_perturbation_bound",
+        "claim_summary": "Proves coordinate-wise affine quantization rounding |w_j - w_hat_j| <= s_j / 2 bounds logit error |<x, w> - <x, w_hat>| <= (1/2) * sum_j s_j * |x_j|.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PV_CERT_7",
+        "study_tag": "V4",
+        "category": "v4_unimodular_gl9z_gauge_transport_farkas_soundness",
+        "theorem_name": "pv_cert_7_v4_unimodular_gl9z_gauge_transport_farkas_soundness",
+        "claim_summary": "Proves unimodular gauge-transport Farkas soundness on R^9: if lhs' = M_inv^T lhs and lhs = H^T mu with mu >= 0, then <lhs', z'> >= 0 holds for every transported cone point z' with H (M_inv z') >= 0.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PV_CERT_8",
+        "study_tag": "V9",
+        "category": "v9_whitehead_pattern_incompatible_invariant_bounds_refutation",
+        "theorem_name": "pv_cert_8_v9_whitehead_pattern_incompatible_invariant_bounds_refutation",
+        "claim_summary": "Proves the Whitehead minimal-counterexample dual-bound refutation on V4's 2-cell collision slice: strict separation requires I(w) >= 2*eps > 0 while equal hidden activations force I(w) = 0.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PV_CERT_9",
+        "study_tag": "V9",
+        "category": "v9_banks_explicit_vs_kerr_pigeonhole_same_statement_equivalence",
+        "theorem_name": "pv_cert_9_v9_banks_explicit_vs_kerr_pigeonhole_same_statement_equivalence",
+        "claim_summary": "Proves the BYTE-IDENTICAL public proposition FourBoxFiveClassCollisionProp via (1) an explicit pairwise case-split proof and (2) a 3-line Fintype.exists_ne_map_eq_of_card_lt pigeonhole proof.",
+        "status": "VERIFIED"
+      },
+      {
+        "cert_id": "PV_CERT_10",
+        "study_tag": "V8",
+        "category": "v8_noncommuting_so3_quarter_turn_power_splitting_failure",
+        "theorem_name": "pv_cert_10_v8_noncommuting_so3_quarter_turn_power_splitting_failure",
+        "claim_summary": "Proves on 3D integer quarter-turn SO(3) rotations Rx(pi/2) and Rz(pi/2) that (Rx * Rz)^2 != Rx^2 * Rz^2 at basis vector e_1 = (1, 0, 0) (giving (0, -1, 0) vs (-1, 0, 0)), refuting naive exponent splitting.",
+        "status": "VERIFIED"
+      }
+    ]
+  },
+  "verdicts": {
+    "typed_proof_map_5_core_nodes_and_v4_family_verified": true,
+    "five_compression_modes_compared_with_multiplicity_preserved": true,
+    "standalone_second_checker_zero_uncovered_and_9_of_9_mutations_rejected": true,
+    "whitehead_and_banks_vs_kerr_patterns_verified_with_literature_fence": true,
+    "heldout_self_discovery_zero_smuggled_assumptions_and_full_coverage": true,
+    "lean4_cumulative_260_of_260_verified_zero_sorry_zero_native_decide": true
+  },
+  "resource_accounting": {
+    "peak_rss_bytes": 979910656,
+    "total_wall_s": 210.077
+  },
+  "all_verdicts_pass": true
+}

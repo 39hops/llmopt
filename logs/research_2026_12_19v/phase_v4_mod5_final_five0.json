@@ -1,0 +1,470 @@
+{
+  "all_verdicts_pass": true,
+  "evaluation_module": "llmopt/weightspace/phase_v4_mod5_final_five.py",
+  "evaluation_module_sha256": "2b0cda129f8ca0553e8a92f57f4631433560fe2d1c7b0ac86a92c6b1755f47f9",
+  "experiment_id": "phase_v4_mod5_final_five_gl9z_transport_and_358_closure_2026_12_19v",
+  "peak_rss_bytes": 1952022528,
+  "registered_study": "PHASE-V4-MOD5-FINAL-FIVE-AND-COMPLETE-STAGE4-CLOSURE-0",
+  "scipy_imported": false,
+  "total_wall_s": 787.791,
+  "v4_1_shared_mask_507375_geometry_and_collision_audit": {
+    "boundary_collision_ray_witness_319": {
+      "cross_class_2d_hidden_activation_collisions": {
+        "(0,2)": [
+          {
+            "c": 4,
+            "cell": 4,
+            "r": 0,
+            "residue_class": 4
+          },
+          {
+            "c": 1,
+            "cell": 6,
+            "r": 1,
+            "residue_class": 2
+          },
+          {
+            "c": 2,
+            "cell": 7,
+            "r": 1,
+            "residue_class": 3
+          },
+          {
+            "c": 1,
+            "cell": 11,
+            "r": 2,
+            "residue_class": 3
+          },
+          {
+            "c": 2,
+            "cell": 12,
+            "r": 2,
+            "residue_class": 4
+          },
+          {
+            "c": 0,
+            "cell": 20,
+            "r": 4,
+            "residue_class": 4
+          }
+        ],
+        "(0,3)": [
+          {
+            "c": 4,
+            "cell": 9,
+            "r": 1,
+            "residue_class": 0
+          },
+          {
+            "c": 4,
+            "cell": 14,
+            "r": 2,
+            "residue_class": 1
+          },
+          {
+            "c": 1,
+            "cell": 21,
+            "r": 4,
+            "residue_class": 0
+          },
+          {
+            "c": 2,
+            "cell": 22,
+            "r": 4,
+            "residue_class": 1
+          }
+        ],
+        "(1,1)": [
+          {
+            "c": 1,
+            "cell": 1,
+            "r": 0,
+            "residue_class": 1
+          },
+          {
+            "c": 2,
+            "cell": 2,
+            "r": 0,
+            "residue_class": 2
+          },
+          {
+            "c": 0,
+            "cell": 5,
+            "r": 1,
+            "residue_class": 1
+          },
+          {
+            "c": 0,
+            "cell": 10,
+            "r": 2,
+            "residue_class": 2
+          }
+        ],
+        "(2,0)": [
+          {
+            "c": 0,
+            "cell": 0,
+            "r": 0,
+            "residue_class": 0
+          },
+          {
+            "c": 3,
+            "cell": 8,
+            "r": 1,
+            "residue_class": 4
+          },
+          {
+            "c": 3,
+            "cell": 13,
+            "r": 2,
+            "residue_class": 0
+          },
+          {
+            "c": 1,
+            "cell": 16,
+            "r": 3,
+            "residue_class": 4
+          },
+          {
+            "c": 2,
+            "cell": 17,
+            "r": 3,
+            "residue_class": 0
+          }
+        ]
+      },
+      "z1_in_cone_507375": true,
+      "z1_star_int": [
+        2,
+        1,
+        1,
+        3,
+        -1,
+        -1,
+        -1,
+        1,
+        -3
+      ],
+      "z2_in_cone_33062646": true,
+      "z2_star_int": [
+        0,
+        1,
+        1,
+        -1,
+        2,
+        1,
+        1,
+        -1,
+        2
+      ]
+    },
+    "enumeration_vs_geometry_separation": {
+      "count_in_101_entering_u3": 36,
+      "count_in_358_stage3_survivors": 36,
+      "count_in_final_5_survivors": 5,
+      "hypergeometric_enrichment_p_vs_358": 7.91e-06,
+      "hypergeometric_enrichment_p_vs_entering_101": 0.004759,
+      "s1_507375_grid_meaning": "Exact 4x4 active subgrid {0,1,2,3} x {0,1,2,3} (row 4 and col 4 inactive, 16 active / 9 inactive cells).",
+      "share_in_101_pct": 35.64,
+      "share_in_358_pct": 10.06,
+      "u3_sibling_closures_among_36": 31,
+      "vcone_closures_among_36_up_to_50k": 0,
+      "why_all_in_shard_18_and_adjacent_ids": "Outer-mask shard-bucketing & sort artifact: all 36 Stage-3 survivors with outer G_200-canonical mask s1 = 507375 reside in Shard 18 at consecutive orbit_idx 294..329 by outer-loop shard assignment."
+    },
+    "five_survivors_by_canonical_masks": [
+      {
+        "all_open_chambers_aligned_pi_eq_sig": true,
+        "can_s1": 507375,
+        "can_s2": 33062646,
+        "independent_stabilizer_chamber_orbits": 1,
+        "joint_g200_stabilizer_order": 1,
+        "open_chambers_count": 1,
+        "orbit_idx": 319,
+        "orbit_size_check_200_over_stab": true,
+        "original_pairs": 200,
+        "rank_G2": 9,
+        "rank_P2": 9,
+        "s1_active_faces": 16,
+        "s2_active_faces": 18,
+        "shard_id": 18
+      },
+      {
+        "all_open_chambers_aligned_pi_eq_sig": true,
+        "can_s1": 507375,
+        "can_s2": 33062902,
+        "independent_stabilizer_chamber_orbits": 2,
+        "joint_g200_stabilizer_order": 1,
+        "open_chambers_count": 2,
+        "orbit_idx": 320,
+        "orbit_size_check_200_over_stab": true,
+        "original_pairs": 200,
+        "rank_G2": 9,
+        "rank_P2": 9,
+        "s1_active_faces": 16,
+        "s2_active_faces": 19,
+        "shard_id": 18
+      },
+      {
+        "all_open_chambers_aligned_pi_eq_sig": true,
+        "can_s1": 507375,
+        "can_s2": 33193718,
+        "independent_stabilizer_chamber_orbits": 1,
+        "joint_g200_stabilizer_order": 2,
+        "open_chambers_count": 1,
+        "orbit_idx": 327,
+        "orbit_size_check_200_over_stab": true,
+        "original_pairs": 100,
+        "rank_G2": 9,
+        "rank_P2": 9,
+        "s1_active_faces": 16,
+        "s2_active_faces": 19,
+        "shard_id": 18
+      },
+      {
+        "all_open_chambers_aligned_pi_eq_sig": true,
+        "can_s1": 507375,
+        "can_s2": 33193974,
+        "independent_stabilizer_chamber_orbits": 1,
+        "joint_g200_stabilizer_order": 1,
+        "open_chambers_count": 1,
+        "orbit_idx": 328,
+        "orbit_size_check_200_over_stab": true,
+        "original_pairs": 200,
+        "rank_G2": 9,
+        "rank_P2": 9,
+        "s1_active_faces": 16,
+        "s2_active_faces": 20,
+        "shard_id": 18
+      },
+      {
+        "all_open_chambers_aligned_pi_eq_sig": true,
+        "can_s1": 507375,
+        "can_s2": 33259510,
+        "independent_stabilizer_chamber_orbits": 2,
+        "joint_g200_stabilizer_order": 4,
+        "open_chambers_count": 4,
+        "orbit_idx": 329,
+        "orbit_size_check_200_over_stab": true,
+        "original_pairs": 50,
+        "rank_G2": 9,
+        "rank_P2": 9,
+        "s1_active_faces": 16,
+        "s2_active_faces": 21,
+        "shard_id": 18
+      }
+    ],
+    "s1_507375_cone_and_stabilizer_structure": {
+      "dead_ker_P1_gauge_columns": [
+        4,
+        8
+      ],
+      "g200_stabilizer_order": 8,
+      "lineality_dim_in_v0_eq_0_gauge": 0,
+      "rank_G1_in_R9": 9,
+      "rank_P1_activation_map": 7,
+      "two_dim_zero_activation_degeneracy_subcone_verified": true
+    }
+  },
+  "v4_2_heldback_split_policy_and_orbit_transport_benchmark": {
+    "cost_per_verified_closure_speedup_x": 1.8947,
+    "heldback_orbit_ids": [
+      294,
+      297,
+      303,
+      304,
+      311,
+      312,
+      313,
+      316
+    ],
+    "u3_original_split_policy": {
+      "cost_ms_per_independently_verified_closure": 566.695,
+      "cpp_solve_wall_s": 4.5,
+      "independently_verified_closures": 8,
+      "inverse_roundtrips_verified": 0,
+      "orbits_attempted": 8,
+      "python_exact_verify_wall_s": 0.033,
+      "total_nodes_verified": 690,
+      "total_verified_wall_s": 4.534,
+      "transported_chambers_verified": 0
+    },
+    "v4_cross_class_dead_coord_plus_gl9z_transport": {
+      "cost_ms_per_independently_verified_closure": 299.093,
+      "cpp_solve_wall_s": 2.362,
+      "independently_verified_closures": 8,
+      "inverse_roundtrips_verified": 4,
+      "orbits_attempted": 8,
+      "python_exact_verify_wall_s": 0.031,
+      "total_nodes_verified": 566,
+      "total_verified_wall_s": 2.393,
+      "transported_chambers_verified": 4
+    }
+  },
+  "v4_3_final_five_closure_and_bijection_validation": {
+    "bijection_validator_report": {
+      "entering_orbits_count": 5,
+      "entering_original_pairs": 750,
+      "explicit_unknown_count": 0,
+      "explicit_unknown_ids_sorted": [],
+      "explicit_unknown_original_pairs": 0,
+      "invalid_rejected_count": 0,
+      "invalid_rejected_rows": [],
+      "tier_label": "v4_final5_hcone_cap35000",
+      "verified_chambers_total": 9,
+      "verified_closed_count": 5,
+      "verified_closed_original_pairs": 750,
+      "verified_leaves_total": 49597,
+      "verified_nodes_total": 99185
+    },
+    "per_orbit_verified_summary": [
+      {
+        "can_s1": 507375,
+        "can_s2": 33062646,
+        "chambers_verified": 1,
+        "leaves_verified": 1957,
+        "nodes_verified": 3913,
+        "orbit_idx": 319,
+        "original_pairs": 200
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33062902,
+        "chambers_verified": 2,
+        "leaves_verified": 3202,
+        "nodes_verified": 6402,
+        "orbit_idx": 320,
+        "original_pairs": 200
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33193718,
+        "chambers_verified": 1,
+        "leaves_verified": 4423,
+        "nodes_verified": 8845,
+        "orbit_idx": 327,
+        "original_pairs": 100
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33193974,
+        "chambers_verified": 1,
+        "leaves_verified": 9937,
+        "nodes_verified": 19873,
+        "orbit_idx": 328,
+        "original_pairs": 200
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33259510,
+        "chambers_verified": 4,
+        "leaves_verified": 30078,
+        "nodes_verified": 60152,
+        "orbit_idx": 329,
+        "original_pairs": 50
+      }
+    ],
+    "solver_summary": {
+      "cost_ms_per_independently_verified_closure": 104546.86,
+      "cpp_solve_wall_s": 516.017,
+      "independently_verified_closures": 5,
+      "inverse_roundtrips_verified": 2,
+      "orbits_attempted": 5,
+      "python_exact_verify_wall_s": 6.718,
+      "total_nodes_verified": 99185,
+      "total_verified_wall_s": 522.734,
+      "transported_chambers_verified": 2
+    },
+    "validator_14_check_mutation_suite": {
+      "clean_genuine_stream_passes": true,
+      "failed_resume_never_pollutes_aggregate": true,
+      "reject_absent_file": true,
+      "reject_closed_with_empty_tree_list": true,
+      "reject_duplicated_orbit_row": true,
+      "reject_empty_file": true,
+      "reject_extra_unexpected_orbit_row": true,
+      "reject_missing_chamber_replaced_by_duplicate_preserving_count": true,
+      "reject_missing_orbit_row": true,
+      "reject_partially_missing_one_chamber": true,
+      "reject_redirected_orbit_id": true,
+      "reject_stale_or_missing_cache_binding": true,
+      "reject_swapped_s1_s2_masks": true,
+      "reject_truncated_json_line": true
+    }
+  },
+  "v4_4_constructive_width2_primal_search_exact_fraction": {
+    "best_global_candidate_exact_fraction_verified_witness": false,
+    "best_global_candidate_min_exact_margin_float": -0.625263158,
+    "best_global_candidate_strict_inequalities_of_100": 90,
+    "four_class_coarsening_90_of_100_ceiling_observed": true,
+    "per_orbit_targeted_primal_checks": [
+      {
+        "can_s1": 507375,
+        "can_s2": 33062646,
+        "max_strict_inequalities_satisfied_of_100": 25,
+        "orbit_idx": 319,
+        "restarts": 128,
+        "valid_width2_witness_found": false
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33062902,
+        "max_strict_inequalities_satisfied_of_100": 25,
+        "orbit_idx": 320,
+        "restarts": 128,
+        "valid_width2_witness_found": false
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33193718,
+        "max_strict_inequalities_satisfied_of_100": 51,
+        "orbit_idx": 327,
+        "restarts": 128,
+        "valid_width2_witness_found": false
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33193974,
+        "max_strict_inequalities_satisfied_of_100": 25,
+        "orbit_idx": 328,
+        "restarts": 128,
+        "valid_width2_witness_found": false
+      },
+      {
+        "can_s1": 507375,
+        "can_s2": 33259510,
+        "max_strict_inequalities_satisfied_of_100": 25,
+        "orbit_idx": 329,
+        "restarts": 128,
+        "valid_width2_witness_found": false
+      }
+    ],
+    "targeted_chamber_restarts_total": 640,
+    "unconstrained_restarts": 512,
+    "valid_width2_witnesses_count": 0
+  },
+  "v4_5_complete_reduction_manifest_and_theorem_fence": {
+    "step_1_model_definition": "1-layer width-2 additive ReLU classifier on Z_5 x Z_5: y(r,c)_k = w_{1,k} max(0, u_{1,r}+v_{1,c}) + w_{2,k} max(0, u_{2,r}+v_{2,c}) + b_k, strict classification y(r,c)_{(r+c) mod 5} > y(r,c)_w for all 25 cells and 4 wrong classes (100 strict inequalities).",
+    "step_2_translation_gauge_to_R9": "Shift u_{s,r} <- u_{s,r} + v_{s,0}, v_{s,c} <- v_{s,c} - v_{s,0} fixes v_{s,0} = 0 losslessly, embedding each neuron's pre-activations in R^9 = (u_0..u_4, v_1..v_4).",
+    "step_3_sign_mask_cone_cover": "R^9 x R^9 is covered by 2^25 x 2^25 closed polyhedral activation cones Cone(s_1) x Cone(s_2) where u_r + v_c >= 0 on 1-bits and u_r + v_c <= 0 on 0-bits.",
+    "step_4_g400_symmetry_quotient": "G_400 = (Z_5^2 rtimes (Z_5^x x Z_2)) x S_2 permutes grid coordinates, residue classes, and neuron swap equivariantly, partitioning unordered mask pairs into Stage-0 dead pairs (jointly inactive cells hit >= 2 classes -> bias contradiction), 1,743 boundary/equal orbits (0 open), and 10,148,453 live distinct orbits.",
+    "step_5_stage1_and_stage3_cover": "Stage-1 pre-multiplication-guarded Farkas certificates cover 10,131,716 orbits (2,033 Python-sampled + 20-shard C++ guarded replay), leaving 16,737 survivors = 16,379 Python-bijection-verified Stage-3 Weyl trees + 358 Stage-4 orbits (68,000 original pairs), plus 120 constructive Fraction 1-neuron degenerate-face proofs.",
+    "step_6_complete_stage4_disjoint_cover": {
+      "cumulative_stage4_verified_orbits_of_358": 358,
+      "cumulative_stage4_verified_original_pairs_of_68000": 68000,
+      "invalid_certificates_accepted": 0,
+      "remaining_stage4_unknown_orbits": 0,
+      "remaining_stage4_unknown_original_pairs": 0,
+      "t2_vcone_cap750_verified_orbits": 244,
+      "t_addendum_vcone_cap15000_verified_orbits": 13,
+      "u3_hcone_cap4000_verified_orbits": 96,
+      "v4_hcone_cap35000_plus_gl9z_transport_verified_orbits": 5,
+      "width2_witnesses_found": 0
+    },
+    "step_7_theorem_promotion_fence": {
+      "all_358_stage4_orbits_independently_python_verified": true,
+      "reason_fence_retained": "All 5/5 final Stage-4 open orbits (750/750 pairs -> 358/358 Stage-4 complete, 0 remaining Stage-4 keys) are now closed and 100% verified in pure-Python arbitrary-precision int/Fraction. Per V0.1 & PR #33 review governance, unconditional theorem promotion awaits independent external review of PR #33 and full Python/Lean replay of the 10,131,716 C++-guarded Stage-1 certificates.",
+      "retained_public_bound": "2 <= d_min^{1L-add-ReLU}(5) <= 3",
+      "unconditional_dmin5_eq_3_promoted_in_this_commit": false
+    }
+  }
+}

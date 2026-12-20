@@ -1,0 +1,425 @@
+{
+  "experiment_id": "phase_v7_self_similar_navier_stokes_recurrence_and_pde_controls_2026_12_19v",
+  "evaluation_module_sha256": "72343953829f339c0a53415b11d58ab61d5b85b9d2b91a8be833031f594c2fae",
+  "scipy_imported": false,
+  "external_literature_and_provenance_pins": {
+    "alpoge_buckmaster_manuscript": {
+      "authors": "Levent Alpoge and Tristan Buckmaster",
+      "title": "Finite-time blow-up for the Navier-Stokes equations",
+      "url": "https://wcook04.github.io/library/navier-stokes/pdf/paper.pdf",
+      "pinned_version_date": "November 2026 preprint (equations 1.1-1.5, Theorem 1.1, Theorem 7.1)",
+      "external_forcing": "Unforced (f == 0) 3D incompressible Navier-Stokes",
+      "profile_structure": "Logarithmic-time periodic self-similar profile modulo O(3) spatial/vector isometry",
+      "local_certificate_data_status": "UNAVAILABLE_NO_LOCAL_CERTIFICATE_BLOB"
+    },
+    "separate_openai_release_not_conflated": {
+      "title": "On the Navier-Stokes Millennium Prize Problem",
+      "url": "https://openai.com/index/navier-stokes-solution/",
+      "pinned_version_date": "September 2026 research post",
+      "external_forcing": "Smooth externally FORCED 3D Navier-Stokes (Clay statement parts C/D) \u2014 distinct hypotheses, never conflated with Alpoge-Buckmaster unforced profile formulation"
+    }
+  },
+  "five_level_epistemic_separation": {
+    "1_coordinate_regularity": "Verified: smooth Taylor-Green flow satisfies W -> 0 as t -> artificial T; coordinate rescaling never implies physical blowup.",
+    "2_observed_recurrence": "Verified: blind early-window O(3) search recovers (x0, T=1.0, S=log 4, R=Rz(90 deg)) and predicts held-out cycles 2-4 to < 1e-12 while rejecting decaying, drifting, and shuffled-time flows.",
+    "3_discrete_equation_consistency": "Verified: rotating curl control passes recurrence (5.28e-16) and div=0 (< 1e-10) yet is decisively REJECTED by pressure-free momentum curl 118 + 2.4*pi/log(4) = 123.43883217; 3D Fourier ladder matches independent 4th-order FD curl residual and energy balance.",
+    "4_verified_error_bounds": "Verified: O(h^2) stencil convergence on curl residual, 32^3 -> 64^3 (& 128^3 short) spectral convergence on common interior y-window, and step-doubling solver accept/reject bounds.",
+    "5_theorem_level_claims": "NO finite-time blowup theorem is claimed from finite simulations or growing vorticity plots; external computer-assisted profile certificate data are marked UNAVAILABLE_NO_LOCAL_CERTIFICATE_BLOB."
+  },
+  "derivation_and_delta_minus_quarter_scaling": {
+    "pde_chain_rule_physical_vs_rescaled_max_err": 2.188444092610098e-09,
+    "o3_operator_covariance_max_err": {
+      "proper_rotation_SO3": 8.142427843083055e-10,
+      "improper_reflection_O3_det_minus1": 6.902357019278327e-10
+    },
+    "gradient_l2_3d_jacobian_factor": "dx = delta^(3/2) dy, |grad_x u|^2 = delta^(-2) |grad_y W|^2 => ||grad_x u||_{L2(Omega_x(delta))} = delta^(-1/4) ||grad_y W||_{L2(Omega_y)}",
+    "global_extension_condition": "Extending ||grad_y W||_{L2(Omega_y)} to R^3 requires grad_y W in L^2(R^3) (e.g. |grad_y W(y)| = O(|y|^(-3/2 - eps)) as |y| -> inf); boundedness of W on a compact window never implies physical blowup or global finite energy.",
+    "s_log4_cycle_factors": {
+      "remaining_time_factor": 0.25,
+      "characteristic_length_factor": 0.5,
+      "pointwise_velocity_factor": 2.0,
+      "3d_gradient_l2_norm_factor_measured": 1.414213562373,
+      "3d_gradient_l2_norm_factor_exact_sqrt2": 1.414213562373
+    },
+    "axiom_polynomial_check": "not_checked"
+  },
+  "v7a_1_and_2_recurrence_and_negative_pde_controls": {
+    "calibration_single_pair_q0p13": {
+      "candidate_degrees": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "calibration_rel_residuals": [
+        0.90185621299417,
+        0.0,
+        0.883389254787388,
+        0.859771029771419
+      ],
+      "frozen_selected_degrees": 90
+    },
+    "heldout_and_adversarial_recurrence_suite": {
+      "exact_frozen_90deg_heldout_max": 5.386709309386542e-16,
+      "identity_0deg_on_rotating_field": 0.890213720573497,
+      "amplitude_drift_0p05": 0.04877057549928608,
+      "wrong_period_log3p5": 0.1469113451043125,
+      "wrong_center_shifted_pts": 1.728475554214774e-16,
+      "scrambled_phases": 0.1193684280843082,
+      "additive_noise_0p03": 0.2788089628636934,
+      "slowly_precessing_0p08rad": 0.07825438418712903,
+      "improper_reflection_R_on_rotating": 1.8375530494728551,
+      "axisymmetric_all_4_rotation_residuals": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axisymmetric_status": "NON_IDENTIFIABLE_ROTATION_SYMMETRY"
+    },
+    "critical_negative_pde_control": {
+      "max_abs_divergence": 9.506284648352903e-11,
+      "analytic_decomposition_at_s0_y_0p37_0_0": {
+        "ds_curl_z": 5.4388321702,
+        "dilation_curl_z": 6.0,
+        "minus_laplacian_curl_z": 112.0,
+        "advection_stretching_curl_z": 0.0,
+        "exact_total_118_plus_2p4pi_over_log4": 123.4388321702
+      },
+      "stencils_h": [
+        0.004,
+        0.002,
+        0.001,
+        0.0005,
+        0.00025
+      ],
+      "measured_curl_z_by_h": [
+        123.43085771,
+        123.43683849,
+        123.43833375,
+        123.43870756,
+        123.43880101
+      ],
+      "abs_errors_by_h": [
+        0.007974463,
+        0.001993676,
+        0.000498421,
+        0.000124605,
+        3.1162e-05
+      ],
+      "second_order_convergence_verified": true,
+      "unforced_pipeline_verdict": "REJECTED_NOT_UNFORCED_NAVIER_STOKES_SOLUTION",
+      "explicit_manufactured_forcing_arm": {
+        "arm_label": "MANUFACTURED_EXTERNAL_FORCING_REQUIRED",
+        "forced_momentum_curl_z_residual": 0.0
+      },
+      "curl_alone_insufficient_boundary_control": {
+        "description": "Constant nonzero residual (1,0,0) on periodic [0,2pi]^3 has curl == 0 everywhere, yet fails periodic pressure integrability because integral_{T^3} grad q dx == 0 (k=0 Helmholtz projection norm == 1.0).",
+        "pointwise_curl_norm": 0.0,
+        "periodic_helmholtz_residual_norm": 1.0,
+        "rejected_by_periodic_projection_check": true
+      }
+    }
+  },
+  "v7a_3_and_4_positive_controls_and_3d_fourier_ladder": {
+    "taylor_green_2d_const_z_positive_control": {
+      "t_end_0p40_linf_err_vs_exact": 5.551115123125783e-16,
+      "independent_fd4_vorticity_residual_l2": 3.167821471583899e-06,
+      "multiple_artificial_T_no_fake_blowup": {
+        "T_0.5": {
+          "rescaled_W_linf_at_fracs_0p2_0p6_0p9_0p98": [
+            0.48653,
+            0.314714,
+            0.144096,
+            0.061869
+          ],
+          "physical_max_vorticity_decaying": [
+            1.960397,
+            1.883529,
+            1.827862,
+            1.813298
+          ],
+          "fake_coordinate_blowup_rejected": true
+        },
+        "T_1.0": {
+          "rescaled_W_linf_at_fracs_0p2_0p6_0p9_0p98": [
+            0.725936,
+            0.44023,
+            0.190296,
+            0.080318
+          ],
+          "physical_max_vorticity_decaying": [
+            1.921579,
+            1.773841,
+            1.67054,
+            1.644024
+          ],
+          "fake_coordinate_blowup_rejected": true
+        },
+        "T_2.0": {
+          "rescaled_W_linf_at_fracs_0p2_0p6_0p9_0p98": [
+            1.058782,
+            0.594346,
+            0.233146,
+            0.094788
+          ],
+          "physical_max_vorticity_decaying": [
+            1.846233,
+            1.573256,
+            1.395353,
+            1.351408
+          ],
+          "fake_coordinate_blowup_rejected": true
+        }
+      }
+    },
+    "burgers_1d_preshock_steepening_t0p75": {
+      "inviscid_measured_max_abs_ux": 3.999991,
+      "inviscid_analytic_max_abs_ux": 4.0,
+      "viscous_nu0p04_regularized_max_abs_ux": 2.931755,
+      "viscous_blunts_steepening_verified": true
+    },
+    "truly_3d_fourier_ladder_and_interior_window": {
+      "runs": {
+        "underresolved_12cubed_no_dealias": {
+          "grid_N": 12,
+          "dt": 0.02,
+          "dealiased_2_3_rule": false,
+          "dtype": "fp64",
+          "cfl_final": 0.03837,
+          "energy_initial": 23.2547075,
+          "energy_final": 23.7008211,
+          "viscous_dissipation_integral": 1.410322,
+          "forcing_work_integral": 1.8563647,
+          "energy_balance_defect": 7.0883e-05,
+          "enstrophy_initial": 69.7641225,
+          "enstrophy_final": 71.3081244,
+          "max_vorticity_initial": 1.5,
+          "max_vorticity_final": 1.508954,
+          "max_abs_divergence_final": 1.6473682934381363e-17,
+          "spectral_tail_energy_fraction_final": 1.0215563049496865e-05,
+          "independent_fd4_vorticity_residual_l2": 0.00155041,
+          "wall_s": 0.044
+        },
+        "32cubed_dt0p02_fp64": {
+          "grid_N": 32,
+          "dt": 0.02,
+          "dealiased_2_3_rule": true,
+          "dtype": "fp64",
+          "cfl_final": 0.10231,
+          "energy_initial": 23.2547075,
+          "energy_final": 23.7008211,
+          "viscous_dissipation_integral": 1.410322,
+          "forcing_work_integral": 1.8563647,
+          "energy_balance_defect": 7.0883e-05,
+          "enstrophy_initial": 69.7641225,
+          "enstrophy_final": 71.3081244,
+          "max_vorticity_initial": 1.5,
+          "max_vorticity_final": 1.508954,
+          "max_abs_divergence_final": 2.531669261622785e-19,
+          "spectral_tail_energy_fraction_final": 2.746126602851214e-16,
+          "independent_fd4_vorticity_residual_l2": 6.149e-05,
+          "wall_s": 0.574
+        },
+        "32cubed_dt0p01_fp64": {
+          "grid_N": 32,
+          "dt": 0.01,
+          "dealiased_2_3_rule": true,
+          "dtype": "fp64",
+          "cfl_final": 0.05116,
+          "energy_initial": 23.2547075,
+          "energy_final": 23.7008211,
+          "viscous_dissipation_integral": 1.410319,
+          "forcing_work_integral": 1.8564148,
+          "energy_balance_defect": 1.7721e-05,
+          "enstrophy_initial": 69.7641225,
+          "enstrophy_final": 71.3081244,
+          "max_vorticity_initial": 1.5,
+          "max_vorticity_final": 1.508954,
+          "max_abs_divergence_final": 1.9993829680032746e-19,
+          "spectral_tail_energy_fraction_final": 2.748901788343128e-16,
+          "independent_fd4_vorticity_residual_l2": 4.863e-05,
+          "wall_s": 1.13
+        },
+        "32cubed_dt0p01_fp32": {
+          "grid_N": 32,
+          "dt": 0.01,
+          "dealiased_2_3_rule": true,
+          "dtype": "fp32",
+          "cfl_final": 0.05116,
+          "energy_initial": 23.2547036,
+          "energy_final": 23.7008116,
+          "viscous_dissipation_integral": 1.4103185,
+          "forcing_work_integral": 1.8564145,
+          "energy_balance_defect": 1.2067e-05,
+          "enstrophy_initial": 69.7641144,
+          "enstrophy_final": 71.3080978,
+          "max_vorticity_initial": 1.500001,
+          "max_vorticity_final": 1.508955,
+          "max_abs_divergence_final": 1.6812640168950566e-10,
+          "spectral_tail_energy_fraction_final": 7.671277235981515e-16,
+          "independent_fd4_vorticity_residual_l2": 4.98e-05,
+          "wall_s": 0.879
+        },
+        "64cubed_dt0p01_fp64": {
+          "grid_N": 64,
+          "dt": 0.01,
+          "dealiased_2_3_rule": true,
+          "dtype": "fp64",
+          "cfl_final": 0.10254,
+          "energy_initial": 23.2547075,
+          "energy_final": 23.7008211,
+          "viscous_dissipation_integral": 1.410319,
+          "forcing_work_integral": 1.8564148,
+          "energy_balance_defect": 1.7721e-05,
+          "enstrophy_initial": 69.7641225,
+          "enstrophy_final": 71.3081244,
+          "max_vorticity_initial": 1.5,
+          "max_vorticity_final": 1.508954,
+          "max_abs_divergence_final": 2.5141848762520233e-19,
+          "spectral_tail_energy_fraction_final": 2.2950512576484545e-31,
+          "independent_fd4_vorticity_residual_l2": 8.79e-06,
+          "wall_s": 9.815
+        }
+      },
+      "short_128cubed_confirmation": {
+        "grid_N": 128,
+        "steps": 4,
+        "dt": 0.005,
+        "max_abs_divergence": 3.1135298576874786e-21,
+        "enstrophy_t0p02": 69.9056351,
+        "spectral_tail_energy_fraction": 7.75946318722496e-34,
+        "wall_s": 13.917
+      },
+      "common_interior_y_window_convergence": {
+        "window_y_bounds": [
+          -0.6,
+          0.6
+        ],
+        "expanding_physical_torus_halfwidth_in_y_at_delta0p4": 4.9673,
+        "max_diff_32cubed_vs_64cubed": 1.8608600771408135e-11,
+        "max_diff_dt0p02_vs_dt0p01": 4.827083177616487e-11,
+        "max_diff_fp32_vs_fp64": 4.927633709406187e-08,
+        "underresolved_12cubed_diff_vs_64cubed": 2.5180730812979224e-07
+      }
+    }
+  },
+  "v7b_blind_discovery_and_v1_structured_mixer": {
+    "blind_early_window_recurrence_discovery": {
+      "denominator_floor": 0.05,
+      "mdl_penalty_per_param": 0.012,
+      "hidden_recurrent_flow": {
+        "mdl_scores_early_window": {
+          "0_No_Recurrence_Null": 0.18,
+          "1_Equal_Physical_Dt": 0.686748,
+          "2_Pure_Scaling_Identity_R": 0.662764,
+          "3_Scaling_Plus_O3_Isometry": 0.072,
+          "4_Unrestricted_Linear_Component_Fit": 0.453427
+        },
+        "selected_hypothesis": "3_Scaling_Plus_O3_Isometry",
+        "discovered_parameters": {
+          "x0": [
+            0.15,
+            -0.1,
+            0.0
+          ],
+          "T": 1.0,
+          "S": 1.386294,
+          "R_name": "Rz_90"
+        },
+        "heldout_later_cycles_no_refit_max_rel_err": 0.0
+      },
+      "shuffled_time_false_discovery_control": {
+        "mdl_scores_early_window": {
+          "0_No_Recurrence_Null": 0.18,
+          "1_Equal_Physical_Dt": 0.686748,
+          "2_Pure_Scaling_Identity_R": 0.580695,
+          "3_Scaling_Plus_O3_Isometry": 0.373768,
+          "4_Unrestricted_Linear_Component_Fit": 0.461655
+        },
+        "selected_hypothesis": "0_No_Recurrence_Null",
+        "discovered_parameters": null,
+        "heldout_later_cycles_no_refit_max_rel_err": null
+      },
+      "decaying_smooth_flow_zero_floor_control": {
+        "mdl_scores_early_window": {
+          "0_No_Recurrence_Null": 0.18,
+          "1_Equal_Physical_Dt": 1.014648,
+          "2_Pure_Scaling_Identity_R": 1.062857,
+          "3_Scaling_Plus_O3_Isometry": 1.074857,
+          "4_Unrestricted_Linear_Component_Fit": 1.168012
+        },
+        "selected_hypothesis": "0_No_Recurrence_Null",
+        "discovered_parameters": null,
+        "heldout_later_cycles_no_refit_max_rel_err": null
+      },
+      "nonrecurrent_drifting_flow_control": {
+        "mdl_scores_early_window": {
+          "0_No_Recurrence_Null": 0.18,
+          "1_Equal_Physical_Dt": 0.695972,
+          "2_Pure_Scaling_Identity_R": 0.719918,
+          "3_Scaling_Plus_O3_Isometry": 0.237965,
+          "4_Unrestricted_Linear_Component_Fit": 0.583884
+        },
+        "selected_hypothesis": "0_No_Recurrence_Null",
+        "discovered_parameters": null,
+        "heldout_later_cycles_no_refit_max_rel_err": null
+      },
+      "coarse_vs_fine_disagreement_gate_status": "UNRESOLVED_UNDER_REFINEMENT"
+    },
+    "v1_structured_mixer_subspace_predictor_and_solver_gate": {
+      "note_channel_vs_physical_R": "Channel-space V1 butterfly acts purely on fixed resolved Fourier mode amplitudes to propose 1-step residuals/step sizes; physical O(3) spatial transformation R, Leray pressure projection, reality, and divergence constraints remain strictly in the PDE solver.",
+      "resolved_mode_64d_residual_predictors": {
+        "Identity_Persistence": {
+          "param_bytes_fp16": 0,
+          "heldout_rel_l2_err": 1.0
+        },
+        "LowRank_r4": {
+          "param_bytes_fp16": 1024,
+          "heldout_rel_l2_err": 2.057644
+        },
+        "Fixed_FWHT_Diag_LR4": {
+          "param_bytes_fp16": 1152,
+          "heldout_rel_l2_err": 2.058063
+        },
+        "V1_Structured_M16_Butterfly_Diag_LR4": {
+          "param_bytes_fp16": 1192,
+          "heldout_rel_l2_err": 2.065281
+        },
+        "Dense_64x64": {
+          "param_bytes_fp16": 8192,
+          "heldout_rel_l2_err": 2.783336
+        }
+      },
+      "solver_accept_reject_adaptive_stepper": {
+        "fixed_conservative_dt0p005": {
+          "accepted_steps": 40,
+          "rejected_steps_charged": 0,
+          "fallback_invocations": 0,
+          "total_rhs_evals_charged_incl_rejects": 160,
+          "final_rel_l2_err_vs_dt0p002_ref": 1e-09,
+          "final_max_abs_divergence": 9.344292773564071e-17
+        },
+        "aggressive_bad_proposer_dt0p10": {
+          "accepted_steps": 31,
+          "rejected_steps_charged": 30,
+          "fallback_invocations": 30,
+          "total_rhs_evals_charged_incl_rejects": 492,
+          "final_rel_l2_err_vs_dt0p002_ref": 8.7e-08,
+          "final_max_abs_divergence": 3.890829961344869e-17
+        },
+        "v1_structured_mixer_proposer_with_solver_gate": {
+          "accepted_steps": 25,
+          "rejected_steps_charged": 0,
+          "fallback_invocations": 0,
+          "total_rhs_evals_charged_incl_rejects": 300,
+          "final_rel_l2_err_vs_dt0p002_ref": 0.0,
+          "final_max_abs_divergence": 1.0103520167923624e-16
+        }
+      }
+    }
+  },
+  "all_verdicts_pass": true,
+  "peak_rss_bytes": 2688712704,
+  "total_wall_s": 32.534
+}

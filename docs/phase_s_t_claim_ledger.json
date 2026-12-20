@@ -1227,6 +1227,312 @@
           "threshold": 750
         }
       ]
+    },
+    {
+      "claim_id": "V1_FUSED_METAL_BUTTERFLY_DECODE_AND_REVERSIBLE_TRAIN_SPEEDUP",
+      "study_id": "V1",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Fused Apple Metal threadgroup-staged complex M=16 butterfly kernels accelerate trained 4-block d=256 LM KV-cached decode 9.356x vs eager MLX (0 token flips, 0 fallbacks, honestly 0.770x vs dense GEMV at d=256 before crossing over at d>=1024), accelerate reversible O(1)-activation 4-block d=256 training 5.026x, and reach 4.5618 nats at exact non-power-of-two width d=192 via Paley-12 Hadamard (H_12^T != H_12 verified).",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v1_metal_butterfly0.json",
+      "expected_experiment_id": "phase_v1_fused_apple_metal_learned_butterfly_and_paley12_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v1_metal_butterfly.py",
+      "require_head_module_sha256": true,
+      "field_path": "v1_2_to_v1_4_operator_grid_choreographies_and_e2e_decode/trained_4block_lm_e2e_kv_cached_decode_and_prefill/d256_m16_r4/short_ctx32_gen48/speedup_fused_metal_vs_eager_mlx_x",
+      "unit": "speedup_x",
+      "direction": ">=",
+      "threshold": 8.0,
+      "cross_field_assertions": [
+        {
+          "field_path": "v1_2_to_v1_4_operator_grid_choreographies_and_e2e_decode/trained_4block_lm_e2e_kv_cached_decode_and_prefill/d256_m16_r4/short_ctx32_gen48/free_gen_token_flips_of_48",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "v1_5_reversible_metal_backward_and_full_training_speedup/full_4block_training_wall_comparison_50steps/4block_d256_complex_m16_r4/training_speedup_x",
+          "direction": ">=",
+          "threshold": 4.5
+        },
+        {
+          "field_path": "v1_7_paley12_mixed_hadamard_192_384_768/four_block_d192_lm_comparison_180steps/Learned_PairRot_Paley12_Hadamard_r4_d192/sealed_test_loss_nats",
+          "direction": "<=",
+          "threshold": 4.60
+        }
+      ]
+    },
+    {
+      "claim_id": "V2_ZERO_MATERIALIZATION_TIED_INT4_G64_VS_LOWRANK_CROWDING",
+      "study_id": "V2",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Confirmed 94.6614% tied FP16 embedding byte share on d=256 M4/r0 (364,916 B actual INT4 .v1bfly on disk); zero-materialization Tied_INT4_Group64 (556,032 B = 13.21x vs Dense_d256) loses only +0.0118 nats (4.1660 -> 4.1778) whereas byte-matched LowRank_r64 degrades +0.5734 nats due to high effective spectral rank (230.21/256) and Tammes/Thomson angular crowding.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v2_shared_token_table0.json",
+      "expected_experiment_id": "phase_v2_shared_token_table_compression_and_tammes_thomson_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v2_shared_token_table.py",
+      "require_head_module_sha256": true,
+      "field_path": "eight_tied_table_arms_on_d256_m16_r4/5_Tied_INT4_Group64/materializes_dequantized_table_per_step",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": false,
+      "cross_field_assertions": [
+        {
+          "field_path": "byte_offset_audit_d256/actual_exported_m4_r0_int4_g64_total_file_bytes",
+          "direction": "==",
+          "threshold": 364916
+        },
+        {
+          "field_path": "eight_tied_table_arms_on_d256_m16_r4/5_Tied_INT4_Group64/stratified_quality/overall_nats",
+          "direction": "<=",
+          "threshold": 4.20
+        },
+        {
+          "field_path": "eight_tied_table_arms_on_d256_m16_r4/1_Tied_FP16_Baseline/tammes_thomson_geometry/effective_spectral_rank",
+          "direction": ">=",
+          "threshold": 220.0
+        }
+      ]
+    },
+    {
+      "claim_id": "V3_SINGLE_ARTIFACT_5SEED_QUALITY_AND_HONEST_TRIAD_VERDICT",
+      "study_id": "V3",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "On a near-duplicate-purged confirmation split (max Jaccard 0.2461 < 0.25), single SHA-locked 572,809 B .v1bfly artifact (12.8314x smaller than Tuned_Dense_d256) beats Tuned_Dense_d256 (-0.3900 nats, 5/5 seeds) and Fixed_FWHT_r4 (-0.3543 nats, 5/5 seeds) and runs 9.1484x faster than eager MLX across 6 interleaved fresh subprocess pairs, while reaching 0.9447x vs SLC-resident Dense_d256 FP16 GEMV so the joint 3-way win over same-width dense GEMV at d=256 is explicitly NOT claimed.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v3_joint_exported_triad0.json",
+      "expected_experiment_id": "phase_v3_joint_exported_checkpoint_triad_and_continuations_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v3_joint_exported_triad.py",
+      "require_head_module_sha256": true,
+      "field_path": "v3_2_paired_multiseed_training_and_confirmation/primary_contrast_5_paired_seeds/primary_quality_criterion_passed",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "v3_3_locked_single_artifact_manifest/promoted_artifact_file_bytes",
+          "direction": "==",
+          "threshold": 572809
+        },
+        {
+          "field_path": "v3_4_interleaved_fresh_process_benchmarks/fused_metal_vs_eager_mlx_same_artifact_b1/e2e_speed_ratio_median_x",
+          "direction": ">=",
+          "threshold": 8.5
+        },
+        {
+          "field_path": "v3_4_interleaved_fresh_process_benchmarks/fused_metal_vs_tuned_dense_d256_b1/e2e_speed_ratio_median_x",
+          "direction": "approx_eq",
+          "threshold": 0.9447,
+          "abs_tol": 0.05
+        },
+        {
+          "field_path": "v3_3_locked_single_artifact_manifest/joint_three_way_claim_vs_tuned_dense_d256_b1_earned",
+          "direction": "==",
+          "threshold": false
+        },
+        {
+          "field_path": "v3_5_qwen05b_bias_aware_gauges_and_early_mid_late_butterfly/production_qserve_untouched",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V4_MOD5_FINAL_5_CLOSED_358_OF_358_STAGE4_AND_GOVERNANCE_FENCE",
+      "study_id": "V4",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Skipping dead ker(P_1) gauge coordinates on the 4x4 subgrid mask s1=507375, splitting on cross-class collisions, and applying unimodular GL_9(Z) G_200-stabilizer orbit transport (1.8947x held-back speedup) closes and pure-Python-int bijection-verifies all 5/5 final Stage-4 survivors (750/750 pairs -> 358/358 Stage-4 complete, 0 remaining Stage-4 open keys, 14/14 validator checks pass) while strictly retaining 2 <= d_min(5) <= 3 pending external PR #33 review and Stage-1 stream replay.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v4_mod5_final_five0.json",
+      "expected_experiment_id": "phase_v4_mod5_final_five_gl9z_transport_and_358_closure_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v4_mod5_final_five.py",
+      "require_head_module_sha256": true,
+      "field_path": "v4_5_complete_reduction_manifest_and_theorem_fence/step_6_complete_stage4_disjoint_cover/cumulative_stage4_verified_orbits_of_358",
+      "unit": "orbits_of_358",
+      "direction": "==",
+      "threshold": 358,
+      "cross_field_assertions": [
+        {
+          "field_path": "v4_5_complete_reduction_manifest_and_theorem_fence/step_6_complete_stage4_disjoint_cover/cumulative_stage4_verified_original_pairs_of_68000",
+          "direction": "==",
+          "threshold": 68000
+        },
+        {
+          "field_path": "v4_5_complete_reduction_manifest_and_theorem_fence/step_6_complete_stage4_disjoint_cover/remaining_stage4_unknown_orbits",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "v4_5_complete_reduction_manifest_and_theorem_fence/step_7_theorem_promotion_fence/unconditional_dmin5_eq_3_promoted_in_this_commit",
+          "direction": "==",
+          "threshold": false
+        },
+        {
+          "field_path": "v4_4_constructive_width2_primal_search_exact_fraction/valid_width2_witnesses_count",
+          "direction": "==",
+          "threshold": 0
+        }
+      ]
+    },
+    {
+      "claim_id": "V5_BLINDED_SUBGOAL_SYNTHESIS_AND_AMBIGUITY_CONTROLS",
+      "study_id": "V5",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Zero-leakage blinded 2-stage subgoal synthesis reproduces U4's 13/52 -> 26/52 first, lifts U4 to 33/52 (Cohort B: 0/12 -> 4/12), solves 16/36 (18/36 with experience replay, matching 18/36 hand-authored vs 4/36 fixed L0 and 1/36 ungated, 0 false accepts across all 9 arms), and preserves all non-isomorphic witnesses on ambiguous graph decks.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v5_subgoal_discovery0.json",
+      "expected_experiment_id": "phase_v5_bounded_subgoal_discovery_and_combinatorial_controls_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v5_subgoal_discovery.py",
+      "require_head_module_sha256": true,
+      "field_path": "v5_3_nine_arm_oracle_matched_comparisons/fresh_36_three_axis_holdouts/arms/4_Learned_Gated_Subgoal_Solver/exact_sealed_transfer_total",
+      "unit": "tasks_of_36",
+      "direction": "==",
+      "threshold": 16,
+      "cross_field_assertions": [
+        {
+          "field_path": "v5_1_u4_anchor_reproduction_before_lift/exact_13_vs_26_reproduced",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "v5_3_nine_arm_oracle_matched_comparisons/fresh_36_three_axis_holdouts/arms/8_Experience_Replay_Curriculum/exact_sealed_transfer_total",
+          "direction": "==",
+          "threshold": 18
+        },
+        {
+          "field_path": "v5_3_nine_arm_oracle_matched_comparisons/fresh_36_three_axis_holdouts/arms/4_Learned_Gated_Subgoal_Solver/false_accepts_total",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "v5_6_graph_deck_reconstruction_and_ambiguity_control/n2_nonreconstructible_complete_deck_witness/matching_nonisomorphic_count",
+          "direction": "==",
+          "threshold": 2
+        }
+      ]
+    },
+    {
+      "claim_id": "V6_GAIN_AWARE_CHART_SWITCHING_8_OF_8_AND_ZERO_STRADDLE_GUARD",
+      "study_id": "V6",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Training-calibrated gain-aware projective/log-time/ETD chart + regional precision selector achieves 8/8 certified finite outward enclosures and 2/2 singular abstentions (0 missed oracle enclosures, 0 false finite certifications, strict 0-in-[v] refusal) at 5.36x lower verified bit-cost than precision escalation alone.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v6_chart_switching_and_lyapunov0.json",
+      "expected_experiment_id": "phase_v6_certified_chart_switching_and_nonnormal_operator_growth_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v6_chart_switching_and_lyapunov.py",
+      "require_head_module_sha256": true,
+      "field_path": "v6_3_heldout_six_policy_comparison/policy_summaries/5_Learned_Gain_Aware_Combined_Selector/certified_finite_count",
+      "unit": "tasks_of_8",
+      "direction": "==",
+      "threshold": 8,
+      "cross_field_assertions": [
+        {
+          "field_path": "v6_3_heldout_six_policy_comparison/policy_summaries/5_Learned_Gain_Aware_Combined_Selector/correct_singular_abstentions_count",
+          "direction": "==",
+          "threshold": 2
+        },
+        {
+          "field_path": "v6_3_heldout_six_policy_comparison/policy_summaries/5_Learned_Gain_Aware_Combined_Selector/false_finite_certifications",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "v6_2_inverse_domain_zero_crossing_guard/straddling_zero_v_refused/u_physical_certified_finite",
+          "direction": "==",
+          "threshold": false
+        }
+      ]
+    },
+    {
+      "claim_id": "V7_NAVIER_STOKES_RECURRENCE_DISCOVERY_AND_FAKE_CURL_REJECTION",
+      "study_id": "V7",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Self-similar Navier-Stokes pipeline verifies 3D delta^{-1/4} gradient L2 scaling (sqrt(2) per S=log 4 cycle), blindly recovers hidden O(3) logarithmic recurrence (0.0 held-out error while abstaining on shuffled/decaying/drifting flows), and decisively rejects the divergence-free rotating fake via pressure-free momentum curl 118 + 2.4*pi/log(4) = 123.43883217.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v7_navier_stokes_recurrence0.json",
+      "expected_experiment_id": "phase_v7_self_similar_navier_stokes_recurrence_and_pde_controls_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v7_navier_stokes_recurrence.py",
+      "require_head_module_sha256": true,
+      "field_path": "v7a_1_and_2_recurrence_and_negative_pde_controls/critical_negative_pde_control/analytic_decomposition_at_s0_y_0p37_0_0/exact_total_118_plus_2p4pi_over_log4",
+      "unit": "curl_z_residual",
+      "direction": "approx_eq",
+      "threshold": 123.43883217,
+      "abs_tol": 1e-4,
+      "cross_field_assertions": [
+        {
+          "field_path": "v7b_blind_discovery_and_v1_structured_mixer/blind_early_window_recurrence_discovery/hidden_recurrent_flow/selected_hypothesis",
+          "direction": "==",
+          "threshold": "3_Scaling_Plus_O3_Isometry"
+        },
+        {
+          "field_path": "external_literature_and_provenance_pins/alpoge_buckmaster_manuscript/local_certificate_data_status",
+          "direction": "==",
+          "threshold": "UNAVAILABLE_NO_LOCAL_CERTIFICATE_BLOB"
+        },
+        {
+          "field_path": "all_verdicts_pass",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V8_ZETA_CONTINUATION_FLINT_HILLS_ENCLOSURE_AND_LATE_ESCAPES",
+      "study_id": "V8",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Domain-guarded outward-interval Euler-Maclaurin/xi reflection encloses Riemann zeta across Re(s)<=1 and trivial zeros, certifies Flint Hills S(2000) and >2^53 pi-convergent terms without convergence claims, holds noncommuting SO(3) 10^15 powers to <1e-14 via Rodrigues + 256-bit Payne-Hanek, and finds 144 certified later Mandelbrot escapes between T=100 and T=2400.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v8_analytic_continuation_and_flint_hills0.json",
+      "expected_experiment_id": "phase_v8_analytic_continuation_flint_hills_and_sensitivity_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v8_analytic_continuation_and_flint_hills.py",
+      "require_head_module_sha256": true,
+      "field_path": "v8_2_flint_hills_finite_cutoff_stress_test/fixed_cutoff_N2000/certified_iv_encloses_300b_oracle",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "v8_2_flint_hills_finite_cutoff_stress_test/infinite_series_convergence_inferred",
+          "direction": "==",
+          "threshold": false
+        },
+        {
+          "field_path": "v8_3_noncommuting_rotations_and_multihorizon_mandelbrot/multi_horizon_mandelbrot_boundary_controls/total_later_escapes_T100_to_T2400",
+          "direction": "==",
+          "threshold": 144
+        }
+      ]
+    },
+    {
+      "claim_id": "V9_STANDALONE_SECOND_CHECKER_AND_LEAN_260_CUMULATIVE",
+      "study_id": "V9_LEAN_E_TO_V",
+      "epistemic_class": "PROVED_LEAN",
+      "summary": "Standalone second checker reconstructs 100% of orbit 329's 4-chamber 30,078-leaf compressed witness (1.918x smaller including 16.9 KB decoder source, 0.268s replay, 0 uncovered obligations, 9/9 negative mutations rejected, 3/3 equivalent rewrites passed), verifies Whitehead & Banks-vs-Kerr methodology tests and 10.04x self-discovered lemma text compression, and live-compiles 260/260 cumulative Lean 4 propositions (PV_CERT_1..10 + 250 prior, 0 sorry, 0 native_decide, 0 warnings).",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v9_checkable_proof_map0.json",
+      "expected_experiment_id": "phase_v9_checkable_proof_map_and_lean_260_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v9_checkable_proof_map.py",
+      "require_head_module_sha256": true,
+      "field_path": "v9_5_lean4_cumulative_260_formal_verification/cumulative_lean_propositions_verified",
+      "unit": "propositions",
+      "direction": "==",
+      "threshold": 260,
+      "cross_field_assertions": [
+        {
+          "field_path": "v9_2_standalone_second_checker_mutations_and_worked_example/uncovered_obligations",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "v9_2_standalone_second_checker_mutations_and_worked_example/negative_mutations_9_of_9_rejected",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "v9_2_standalone_second_checker_mutations_and_worked_example/valid_equivalent_rewrites_3_of_3_passed",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "v9_5_lean4_cumulative_260_formal_verification/zero_sorry",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "v9_5_lean4_cumulative_260_formal_verification/zero_native_decide",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
     }
   ]
 }
