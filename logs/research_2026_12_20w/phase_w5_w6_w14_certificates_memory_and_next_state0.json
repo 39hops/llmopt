@@ -1,0 +1,1032 @@
+{
+  "all_verdicts_pass": true,
+  "evaluation_module": "llmopt/weightspace/phase_w5_w6_w14_certificates_memory_and_next_state.py",
+  "evaluation_module_sha256": "04d5ccb3b7fcc821fce641c86b23a20088bb73b26d9da3b0a54918825a75ed7a",
+  "experiment_id": "phase_w5_w6_w14_certificates_memory_and_next_state_2026_12_20w",
+  "model_id": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "model_revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+  "peak_rss_bytes": 1481719808,
+  "qserve_untouched": true,
+  "registered_study": "PHASE-W5-W6-W14-CERTIFICATES-MEMORY-NEXT-STATE-0",
+  "scipy_imported": false,
+  "total_wall_s": 24.142,
+  "verdicts": {
+    "qserve_untouched_and_no_scipy": true,
+    "w14_all_4_counterexample_categories_and_3_models_verified": true,
+    "w14_speculative_rollback_restores_usable_next_state_while_stale_and_discarded_drift": true,
+    "w5_negative_mutations_all_caught": true,
+    "w5_preexecution_and_hindsight_zero_false_certificates": true,
+    "w5_vocab_covering_and_exact_winners_pass": true,
+    "w6_prefix_collisions_disprove_universal_shortcut_sufficiency": true,
+    "w6_u6_v3_hybrid_beats_pure_ema_on_delayed_recall": true
+  },
+  "w14_usable_next_state_and_counterexample_loop": {
+    "hybrid_kv_rnn_conv_rollback_parity": {
+      "conv_buffer_max_abs_err": 0.0,
+      "kv_max_abs_err": 0.0,
+      "logit_max_abs_err": 0.0,
+      "pos_exact": true,
+      "rnn_state_max_abs_err": 0.0
+    },
+    "tied_recurrent_and_w13_butterfly_counterexamples": {
+      "tied_recurrent_window4_prefix_dependence_max_logit_diff": 0.05409,
+      "w13_reloaded_d512_butterfly_lm": {
+        "artifact_sha256": "c53d109b8d29e721ea732e75e6f4c1929e20b74e423947704869cd134094de51",
+        "minimized_collision_pair": {
+          "minimized_prefix_A": [
+            27,
+            58,
+            89,
+            120,
+            151,
+            182,
+            55,
+            88,
+            121,
+            144
+          ],
+          "minimized_prefix_B": [
+            729,
+            772,
+            815,
+            858,
+            901,
+            944,
+            55,
+            88,
+            121,
+            144
+          ],
+          "shared_window4_code": [
+            55,
+            88,
+            121,
+            144
+          ],
+          "true_5tok_A": [
+            49,
+            434,
+            27,
+            141,
+            141
+          ],
+          "true_5tok_B": [
+            49,
+            526,
+            15,
+            348,
+            27
+          ],
+          "window4_shortcut_5tok": [
+            49,
+            15,
+            141,
+            141,
+            141
+          ]
+        },
+        "reloaded_artifact": "logs/phase_w13_2026_12_20w/ladder_checkpoints/w13_locked_d512_butterfly_m16_r4_int4g64_s101.v1bfly"
+      }
+    },
+    "w14_1_minimized_failure_pairs_qwen05b": {
+      "1_same_next_token_different_subsequent": {
+        "5tok_continuation_A": " a 42-bit",
+        "5tok_continuation_B": " a new type of game",
+        "minimized_len_A": 5,
+        "minimized_len_B": 5,
+        "shared_next_token_id": 264,
+        "shared_next_token_text": " a",
+        "text_A": "Variable42 target is",
+        "text_B": "Variable99 target is",
+        "verified_same_first_divergent_later": true
+      },
+      "2_different_next_token_similar_latent_features": {
+        "last_token_L18_cosine_similarity": 0.97516,
+        "minimized_len_A": 7,
+        "minimized_len_B": 7,
+        "next_token_A": " beta",
+        "next_token_B": " True",
+        "verified_distinct_next_token": true
+      },
+      "3_high_confidence_shortcut_error": {
+        "prompt_tail_text": ":\n{\"status\": \"VERIFIED\", \"checked",
+        "prompt_tokens": 37,
+        "shortcut_L18_pred_id": 118174,
+        "shortcut_L18_pred_tok": "\u6216\u591a",
+        "shortcut_L18_prob": 0.9785,
+        "true_L24_target_id": 8734,
+        "true_L24_target_tok": "_or",
+        "workload": "structured_json"
+      },
+      "4_changed_followup_question_post_encoding": {
+        "full_kv_q1_decoded": "104, beta_id=7",
+        "full_kv_q2_decoded": "779, routine status normal across",
+        "shortcut_fails_changed_question": true,
+        "sliding_window_q1_decoded": "10000000",
+        "sliding_window_q2_decoded": "10000000"
+      }
+    },
+    "w14_2_six_continuation_policies_comparison": {
+      "1_True_Continuation": {
+        "cache_position_offset": 37,
+        "exact_1_token_match": true,
+        "exact_4_future_tokens_match": true,
+        "exact_8_future_tokens_match": true,
+        "expected_offset": 37,
+        "last_layer_kv_max_abs_err": 0.0,
+        "next_step_logit_max_abs_err": 0.0,
+        "position_matches_reference": true
+      },
+      "2_Discarded_Writes": {
+        "cache_position_offset": 35,
+        "exact_1_token_match": true,
+        "exact_4_future_tokens_match": true,
+        "exact_8_future_tokens_match": true,
+        "expected_offset": 37,
+        "last_layer_kv_max_abs_err": "SHAPE_MISMATCH",
+        "next_step_logit_max_abs_err": 0.709961,
+        "position_matches_reference": false
+      },
+      "3_Stale_State_NoRollback": {
+        "cache_position_offset": 39,
+        "exact_1_token_match": true,
+        "exact_4_future_tokens_match": false,
+        "exact_8_future_tokens_match": false,
+        "expected_offset": 37,
+        "last_layer_kv_max_abs_err": "SHAPE_MISMATCH",
+        "next_step_logit_max_abs_err": 12.390625,
+        "position_matches_reference": false
+      },
+      "4_Selective_Reconstruction": {
+        "cache_position_offset": 37,
+        "exact_1_token_match": true,
+        "exact_4_future_tokens_match": true,
+        "exact_8_future_tokens_match": true,
+        "expected_offset": 37,
+        "last_layer_kv_max_abs_err": 3.542725,
+        "next_step_logit_max_abs_err": 0.90625,
+        "position_matches_reference": true
+      },
+      "5_Exact_Recomputation": {
+        "cache_position_offset": 37,
+        "exact_1_token_match": true,
+        "exact_4_future_tokens_match": true,
+        "exact_8_future_tokens_match": true,
+        "expected_offset": 37,
+        "last_layer_kv_max_abs_err": 0.011719,
+        "next_step_logit_max_abs_err": 0.086212,
+        "position_matches_reference": true
+      },
+      "6_Speculative_Verification_With_Rollback": {
+        "cache_position_offset": 37,
+        "exact_1_token_match": true,
+        "exact_4_future_tokens_match": true,
+        "exact_8_future_tokens_match": true,
+        "expected_offset": 37,
+        "last_layer_kv_max_abs_err": 0.015625,
+        "next_step_logit_max_abs_err": 0.121094,
+        "position_matches_reference": true
+      }
+    },
+    "w14_3_training_proposer_cheapest_sufficient_state": {
+      "cheapest_tested_state_by_requirement": {
+        "1_immediate_answer_ge85pct": "Compressed_Selective_Retrieval",
+        "4_future_tokens_ge85pct": "Full_KV_Cache",
+        "8_future_tokens_exact_100pct": "Full_KV_Cache",
+        "changed_late_question_supported": "Compressed_Selective_Retrieval"
+      },
+      "state_matrix_on_heldout_families": {
+        "Compressed_Selective_Retrieval": {
+          "changed_question_exact_pass": true,
+          "exact_1_token_rate": 1.0,
+          "exact_4_future_tokens_rate": 0.4286,
+          "exact_8_future_tokens_rate": 0.2857,
+          "mean_state_bytes": 477170.3,
+          "mean_total_query_ms": 62.356
+        },
+        "Full_KV_Cache": {
+          "changed_question_exact_pass": false,
+          "exact_1_token_rate": 1.0,
+          "exact_4_future_tokens_rate": 1.0,
+          "exact_8_future_tokens_rate": 1.0,
+          "mean_state_bytes": 1306038.9,
+          "mean_total_query_ms": 77.624
+        },
+        "Quantized_INT4_KV": {
+          "changed_question_exact_pass": true,
+          "exact_1_token_rate": 0.8571,
+          "exact_4_future_tokens_rate": 0.5714,
+          "exact_8_future_tokens_rate": 0.4286,
+          "mean_state_bytes": 408137.1,
+          "mean_total_query_ms": 82.916
+        },
+        "Sliding_Window_KV": {
+          "changed_question_exact_pass": false,
+          "exact_1_token_rate": 0.2857,
+          "exact_4_future_tokens_rate": 0.0,
+          "exact_8_future_tokens_rate": 0.0,
+          "mean_state_bytes": 368640.0,
+          "mean_total_query_ms": 54.038
+        }
+      }
+    }
+  },
+  "w5_winner_only_and_certificates": {
+    "part1_isolated_vocab_search": {
+      "negative_controls_and_edge_cases": {
+        "broken_covering_radii_induce_false_winners": 1,
+        "common_logit_offset_cancels_in_pairwise_certificate": true,
+        "near_tie_within_2delta_abstains": true,
+        "omitted_contender_cluster_induces_false_winners": 80,
+        "repeated_row_delta0_picks_lowest_index": true,
+        "repeated_row_positive_delta_abstains": true
+      },
+      "qwen05b_real_unembedding_slice_V16384_d896": {
+        "breakeven_reuse_queries": "NO_BREAKEVEN_DENSE_SIMD_GEMV_FASTER_THAN_IRREGULAR_GATHER",
+        "build_wall_ms": 218.451,
+        "certified_cluster_d0_total_ms": 902.428,
+        "covering_check": {
+          "max_radius_violation": 0.0,
+          "partition_exact_cover": true,
+          "radii_valid": true,
+          "total_covered_rows": 16384
+        },
+        "exact_winner_matches_d0": 24,
+        "mean_row_prune_fraction_d0": 0.0,
+        "n_real_hidden_queries": 24,
+        "tuned_dense_argmax_total_ms": 12.959
+      },
+      "synthetic_fp32_V4096_d256": {
+        "build_wall_ms": 16.833,
+        "certified_cluster_d0_total_ms": 253.637,
+        "covering_check": {
+          "max_radius_violation": 0.0,
+          "partition_exact_cover": true,
+          "radii_valid": true,
+          "total_covered_rows": 4096
+        },
+        "delta_0p04_certified_count_of_100": 74,
+        "delta_0p04_false_certificates": 0,
+        "exact_winner_matches_d0": 200,
+        "mean_row_prune_fraction_d0": 0.5395,
+        "n_queries": 200,
+        "tuned_dense_argmax_total_ms": 5.345
+      }
+    },
+    "part2_late_block_skipping_L18_to_23": {
+      "baseline_full_24layer_per_pos_ms": 11.846,
+      "calibrated_threshold_tau": 1.01,
+      "hindsight_full_target_delta_diagnostic_NO_SAVED_PASS": {
+        "certified_fraction": 0.0,
+        "false_certificates": 0
+      },
+      "n_dev_calibration_positions": 16,
+      "n_test_positions": 48,
+      "n_train_positions": 64,
+      "policies": {
+        "1_Raw_Early_Top1_AlwaysSkip": {
+          "abstention_rate": 0.0,
+          "coverage": 1.0,
+          "mean_latency_incl_fallback_ms": 7.758,
+          "overall_token_error_risk": 0.9583,
+          "policy": "1_Raw_Early_Top1_AlwaysSkip",
+          "selective_risk_on_accepted": 0.9583,
+          "worst_subgroup": "decision_reversing_perturbations",
+          "worst_subgroup_accuracy": 0.0
+        },
+        "2_Direct_Margin_Head_gt2p0": {
+          "abstention_rate": 1.0,
+          "coverage": 0.0,
+          "mean_latency_incl_fallback_ms": 11.846,
+          "overall_token_error_risk": 0.0,
+          "policy": "2_Direct_Margin_Head_gt2p0",
+          "selective_risk_on_accepted": 0.0,
+          "worst_subgroup": "decision_reversing_perturbations",
+          "worst_subgroup_accuracy": 1.0
+        },
+        "3_Learned_Confidence_Head_gt0p75": {
+          "abstention_rate": 1.0,
+          "coverage": 0.0,
+          "mean_latency_incl_fallback_ms": 11.846,
+          "overall_token_error_risk": 0.0,
+          "policy": "3_Learned_Confidence_Head_gt0p75",
+          "selective_risk_on_accepted": 0.0,
+          "worst_subgroup": "decision_reversing_perturbations",
+          "worst_subgroup_accuracy": 1.0
+        },
+        "4_Calibrated_Selective_Classification_95UCB": {
+          "abstention_rate": 1.0,
+          "coverage": 0.0,
+          "mean_latency_incl_fallback_ms": 11.846,
+          "overall_token_error_risk": 0.0,
+          "policy": "4_Calibrated_Selective_Classification_95UCB",
+          "selective_risk_on_accepted": 0.0,
+          "worst_subgroup": "decision_reversing_perturbations",
+          "worst_subgroup_accuracy": 1.0
+        },
+        "5_Draft_Plus_Full_Verification": {
+          "abstention_rate": 0.0,
+          "coverage": 1.0,
+          "mean_latency_incl_fallback_ms": 11.846,
+          "overall_token_error_risk": 0.0,
+          "policy": "5_Draft_Plus_Full_Verification",
+          "selective_risk_on_accepted": 0.0,
+          "worst_subgroup": "all_exact",
+          "worst_subgroup_accuracy": 1.0
+        },
+        "6_Mathematical_PreExecution_Delta_Certificate": {
+          "abstention_rate": 1.0,
+          "coverage": 0.0,
+          "mean_latency_incl_fallback_ms": 11.846,
+          "overall_token_error_risk": 0.0,
+          "policy": "6_Mathematical_PreExecution_Delta_Certificate",
+          "selective_risk_on_accepted": 0.0,
+          "worst_subgroup": "decision_reversing_perturbations",
+          "worst_subgroup_accuracy": 1.0
+        }
+      },
+      "preexecution_delta_bound_l2": 392.046,
+      "risk_vs_coverage_curve": [
+        {
+          "coverage": 1.0,
+          "selective_risk": 0.9583,
+          "threshold": 0.0
+        },
+        {
+          "coverage": 0.0208,
+          "selective_risk": 1.0,
+          "threshold": 0.3
+        },
+        {
+          "coverage": 0.0208,
+          "selective_risk": 1.0,
+          "threshold": 0.5
+        },
+        {
+          "coverage": 0.0,
+          "selective_risk": 0.0,
+          "threshold": 0.7
+        },
+        {
+          "coverage": 0.0,
+          "selective_risk": 0.0,
+          "threshold": 0.85
+        },
+        {
+          "coverage": 0.0,
+          "selective_risk": 0.0,
+          "threshold": 0.95
+        }
+      ],
+      "statistical_calibration_statement": "Split Clopper-Pearson 1-sided 95% upper risk bound (target <= 0.25) calibrated strictly on prompt-disjoint `dev` positions assuming exchangeable prompt draws; abstentions execute L18..23."
+    }
+  },
+  "w6_memory_without_full_kv": {
+    "explicit_prefix_collisions": {
+      "recurrent_ema_exact_linear_kernel_collision": {
+        "compressed_ema_state_max_abs_diff": 4.440892098500626e-16,
+        "exact_collision_verified": true,
+        "inputs_distinct_l2": 2.345772
+      },
+      "sliding_window_exact_code_collision": {
+        "compressed_window_token_codes_identical": true,
+        "full_kv_decoded_A": "3141. The system remained",
+        "full_kv_decoded_B": "9827. The system remained",
+        "prefixes_distinct": true,
+        "sliding_window_decoded": "______.\nA. 12",
+        "sliding_window_outputs_identical": true,
+        "universal_sufficiency_disproved": true
+      }
+    },
+    "frozen_qwen05b_kv_policies": {
+      "Compressed_Selective_Retrieval": {
+        "mean_gen_8tok_ms": 29.871,
+        "mean_prefill_ms": 32.017,
+        "mean_retained_bytes": 477170.3,
+        "per_workload": [
+          {
+            "decoded_8tok": " constant.\n\nA) True\nB)",
+            "gen_8tok_ms": 29.67,
+            "prefill_ms": 31.156,
+            "prefix_tokens": 101,
+            "retained_bytes": 467604,
+            "task_answer_pass": true,
+            "workload": "1_compressible_prose"
+          },
+          {
+            "decoded_8tok": "872\nAnswer: B\n\n",
+            "gen_8tok_ms": 30.055,
+            "prefill_ms": 33.997,
+            "prefix_tokens": 114,
+            "retained_bytes": 432584,
+            "task_answer_pass": true,
+            "workload": "2_random_kv_associations"
+          },
+          {
+            "decoded_8tok": "ZX-94-Q7] sensors",
+            "gen_8tok_ms": 29.73,
+            "prefill_ms": 31.295,
+            "prefix_tokens": 97,
+            "retained_bytes": 418436,
+            "task_answer_pass": true,
+            "workload": "3_exact_delayed_copy"
+          },
+          {
+            "decoded_8tok": " Yes\nAnswer:\n\nYes or No:",
+            "gen_8tok_ms": 30.325,
+            "prefill_ms": 31.933,
+            "prefix_tokens": 102,
+            "retained_bytes": 479896,
+            "task_answer_pass": true,
+            "workload": "4_negation_reversal"
+          },
+          {
+            "decoded_8tok": "a or _cfg_v2_9",
+            "gen_8tok_ms": 29.726,
+            "prefill_ms": 32.109,
+            "prefix_tokens": 102,
+            "retained_bytes": 676504,
+            "task_answer_pass": false,
+            "workload": "5_code_identifiers"
+          },
+          {
+            "decoded_8tok": "1111\nAnswer in English",
+            "gen_8tok_ms": 29.769,
+            "prefill_ms": 31.639,
+            "prefix_tokens": 130,
+            "retained_bytes": 434440,
+            "task_answer_pass": false,
+            "workload": "6_distractor_flood"
+          },
+          {
+            "alt_late_question_decoded": "908, port_A=5",
+            "alt_late_question_pass": true,
+            "decoded_8tok": "551, port_B=9",
+            "gen_8tok_ms": 29.824,
+            "prefill_ms": 31.993,
+            "prefix_tokens": 98,
+            "retained_bytes": 430728,
+            "task_answer_pass": true,
+            "workload": "7_changed_late_question"
+          }
+        ],
+        "task_accuracy": 0.75,
+        "task_pass_count": 6,
+        "total_task_queries": 8
+      },
+      "Full_KV_Cache": {
+        "mean_gen_8tok_ms": 30.249,
+        "mean_prefill_ms": 47.705,
+        "mean_retained_bytes": 1306038.9,
+        "per_workload": [
+          {
+            "decoded_8tok": " constant. What does this imply about the",
+            "gen_8tok_ms": 30.385,
+            "prefill_ms": 46.948,
+            "prefix_tokens": 101,
+            "retained_bytes": 1241088,
+            "task_answer_pass": true,
+            "workload": "1_compressible_prose"
+          },
+          {
+            "decoded_8tok": "872, key_charlie=",
+            "gen_8tok_ms": 30.806,
+            "prefill_ms": 48.687,
+            "prefix_tokens": 114,
+            "retained_bytes": 1400832,
+            "task_answer_pass": true,
+            "workload": "2_random_kv_associations"
+          },
+          {
+            "decoded_8tok": "ZX-94-Q7]. Meanwhile",
+            "gen_8tok_ms": 29.543,
+            "prefill_ms": 45.426,
+            "prefix_tokens": 97,
+            "retained_bytes": 1191936,
+            "task_answer_pass": true,
+            "workload": "3_exact_delayed_copy"
+          },
+          {
+            "decoded_8tok": " Yes\nAnswer Yes or No: Is",
+            "gen_8tok_ms": 29.621,
+            "prefill_ms": 46.222,
+            "prefix_tokens": 102,
+            "retained_bytes": 1253376,
+            "task_answer_pass": true,
+            "workload": "4_negation_reversal"
+          },
+          {
+            "decoded_8tok": "a or _cfg_v2_9",
+            "gen_8tok_ms": 29.821,
+            "prefill_ms": 45.981,
+            "prefix_tokens": 102,
+            "retained_bytes": 1253376,
+            "task_answer_pass": false,
+            "workload": "5_code_identifiers"
+          },
+          {
+            "decoded_8tok": "1. **Identify the primary mission",
+            "gen_8tok_ms": 31.37,
+            "prefill_ms": 53.881,
+            "prefix_tokens": 130,
+            "retained_bytes": 1597440,
+            "task_answer_pass": false,
+            "workload": "6_distractor_flood"
+          },
+          {
+            "alt_late_question_decoded": "100, port_A=5",
+            "alt_late_question_pass": false,
+            "decoded_8tok": "551, port_B=9",
+            "gen_8tok_ms": 30.197,
+            "prefill_ms": 46.789,
+            "prefix_tokens": 98,
+            "retained_bytes": 1204224,
+            "task_answer_pass": true,
+            "workload": "7_changed_late_question"
+          }
+        ],
+        "task_accuracy": 0.625,
+        "task_pass_count": 5,
+        "total_task_queries": 8
+      },
+      "Full_Prefix_Recomputation": {
+        "mean_gen_8tok_ms": 255.227,
+        "mean_prefill_ms": 35.045,
+        "mean_retained_bytes": 425.1,
+        "per_workload": [
+          {
+            "decoded_8tok": " constant. What does this imply about the",
+            "gen_8tok_ms": 239.177,
+            "prefill_ms": 34.021,
+            "prefix_tokens": 101,
+            "retained_bytes": 404,
+            "task_answer_pass": true,
+            "workload": "1_compressible_prose"
+          },
+          {
+            "decoded_8tok": "872, key_charlie=",
+            "gen_8tok_ms": 255.999,
+            "prefill_ms": 34.213,
+            "prefix_tokens": 114,
+            "retained_bytes": 456,
+            "task_answer_pass": true,
+            "workload": "2_random_kv_associations"
+          },
+          {
+            "decoded_8tok": "ZX-94-Q7]. Meanwhile",
+            "gen_8tok_ms": 237.5,
+            "prefill_ms": 33.438,
+            "prefix_tokens": 97,
+            "retained_bytes": 388,
+            "task_answer_pass": true,
+            "workload": "3_exact_delayed_copy"
+          },
+          {
+            "decoded_8tok": " Yes\nAnswer Yes or No: Is",
+            "gen_8tok_ms": 239.903,
+            "prefill_ms": 33.805,
+            "prefix_tokens": 102,
+            "retained_bytes": 408,
+            "task_answer_pass": true,
+            "workload": "4_negation_reversal"
+          },
+          {
+            "decoded_8tok": "a or _cfg_v2_9",
+            "gen_8tok_ms": 279.04,
+            "prefill_ms": 34.063,
+            "prefix_tokens": 102,
+            "retained_bytes": 408,
+            "task_answer_pass": false,
+            "workload": "5_code_identifiers"
+          },
+          {
+            "decoded_8tok": "1. **Identify the primary mission",
+            "gen_8tok_ms": 297.587,
+            "prefill_ms": 42.174,
+            "prefix_tokens": 130,
+            "retained_bytes": 520,
+            "task_answer_pass": false,
+            "workload": "6_distractor_flood"
+          },
+          {
+            "alt_late_question_decoded": "100, port_A=5",
+            "alt_late_question_pass": false,
+            "decoded_8tok": "551, port_B=9",
+            "gen_8tok_ms": 237.386,
+            "prefill_ms": 33.601,
+            "prefix_tokens": 98,
+            "retained_bytes": 392,
+            "task_answer_pass": true,
+            "workload": "7_changed_late_question"
+          }
+        ],
+        "task_accuracy": 0.625,
+        "task_pass_count": 5,
+        "total_task_queries": 8
+      },
+      "Multi_Frequency_EMA_Banks": {
+        "mean_gen_8tok_ms": 29.572,
+        "mean_prefill_ms": 64.288,
+        "mean_retained_bytes": 86016.0,
+        "per_workload": [
+          {
+            "decoded_8tok": " in the process, in the process,",
+            "gen_8tok_ms": 30.479,
+            "prefill_ms": 62.736,
+            "prefix_tokens": 101,
+            "retained_bytes": 86016,
+            "task_answer_pass": false,
+            "workload": "1_compressible_prose"
+          },
+          {
+            "decoded_8tok": "brockbrekningningningning",
+            "gen_8tok_ms": 30.093,
+            "prefill_ms": 64.983,
+            "prefix_tokens": 114,
+            "retained_bytes": 86016,
+            "task_answer_pass": false,
+            "workload": "2_random_kv_associations"
+          },
+          {
+            "decoded_8tok": " [ [ [ [ [ [ [ [",
+            "gen_8tok_ms": 29.106,
+            "prefill_ms": 61.83,
+            "prefix_tokens": 97,
+            "retained_bytes": 86016,
+            "task_answer_pass": false,
+            "workload": "3_exact_delayed_copy"
+          },
+          {
+            "decoded_8tok": " authorized operation_ valve_  _ ",
+            "gen_8tok_ms": 28.913,
+            "prefill_ms": 62.759,
+            "prefix_tokens": 102,
+            "retained_bytes": 86016,
+            "task_answer_pass": false,
+            "workload": "4_negation_reversal"
+          },
+          {
+            "decoded_8tok": "_9_9_9_9",
+            "gen_8tok_ms": 29.363,
+            "prefill_ms": 63.079,
+            "prefix_tokens": 102,
+            "retained_bytes": 86016,
+            "task_answer_pass": false,
+            "workload": "5_code_identifiers"
+          },
+          {
+            "decoded_8tok": " 4-digit Primary mission pin? ",
+            "gen_8tok_ms": 29.48,
+            "prefill_ms": 71.7,
+            "prefix_tokens": 130,
+            "retained_bytes": 86016,
+            "task_answer_pass": false,
+            "workload": "6_distractor_flood"
+          },
+          {
+            "alt_late_question_decoded": "========",
+            "alt_late_question_pass": false,
+            "decoded_8tok": " A A A A A A A A",
+            "gen_8tok_ms": 29.572,
+            "prefill_ms": 62.928,
+            "prefix_tokens": 98,
+            "retained_bytes": 86016,
+            "task_answer_pass": false,
+            "workload": "7_changed_late_question"
+          }
+        ],
+        "task_accuracy": 0.0,
+        "task_pass_count": 0,
+        "total_task_queries": 8
+      },
+      "Quantized_INT4_KV": {
+        "mean_gen_8tok_ms": 29.696,
+        "mean_prefill_ms": 52.999,
+        "mean_retained_bytes": 408137.1,
+        "per_workload": [
+          {
+            "decoded_8tok": " constant, what happens to the temperature of",
+            "gen_8tok_ms": 29.772,
+            "prefill_ms": 51.357,
+            "prefix_tokens": 101,
+            "retained_bytes": 387840,
+            "task_answer_pass": true,
+            "workload": "1_compressible_prose"
+          },
+          {
+            "decoded_8tok": "872, key_charlie=",
+            "gen_8tok_ms": 29.774,
+            "prefill_ms": 54.126,
+            "prefix_tokens": 114,
+            "retained_bytes": 437760,
+            "task_answer_pass": true,
+            "workload": "2_random_kv_associations"
+          },
+          {
+            "decoded_8tok": "ZX-94-Q7] for",
+            "gen_8tok_ms": 29.709,
+            "prefill_ms": 51.798,
+            "prefix_tokens": 97,
+            "retained_bytes": 372480,
+            "task_answer_pass": true,
+            "workload": "3_exact_delayed_copy"
+          },
+          {
+            "decoded_8tok": " Yes\nAnswer:\n\nYes or No:",
+            "gen_8tok_ms": 29.795,
+            "prefill_ms": 51.114,
+            "prefix_tokens": 102,
+            "retained_bytes": 391680,
+            "task_answer_pass": true,
+            "workload": "4_negation_reversal"
+          },
+          {
+            "decoded_8tok": "a or _cfg_v2_9",
+            "gen_8tok_ms": 29.281,
+            "prefill_ms": 50.97,
+            "prefix_tokens": 102,
+            "retained_bytes": 391680,
+            "task_answer_pass": false,
+            "workload": "5_code_identifiers"
+          },
+          {
+            "decoded_8tok": " Answer the following question using the information above",
+            "gen_8tok_ms": 29.725,
+            "prefill_ms": 60.087,
+            "prefix_tokens": 130,
+            "retained_bytes": 499200,
+            "task_answer_pass": false,
+            "workload": "6_distractor_flood"
+          },
+          {
+            "alt_late_question_decoded": "908, port_A=5",
+            "alt_late_question_pass": true,
+            "decoded_8tok": "551, port_B=9",
+            "gen_8tok_ms": 29.816,
+            "prefill_ms": 51.542,
+            "prefix_tokens": 98,
+            "retained_bytes": 376320,
+            "task_answer_pass": true,
+            "workload": "7_changed_late_question"
+          }
+        ],
+        "task_accuracy": 0.75,
+        "task_pass_count": 6,
+        "total_task_queries": 8
+      },
+      "Recurrent_Sufficient_Stats": {
+        "mean_gen_8tok_ms": 29.728,
+        "mean_prefill_ms": 62.292,
+        "mean_retained_bytes": 61440.0,
+        "per_workload": [
+          {
+            "decoded_8tok": " in the adibism process, where",
+            "gen_8tok_ms": 29.101,
+            "prefill_ms": 61.907,
+            "prefix_tokens": 101,
+            "retained_bytes": 61440,
+            "task_answer_pass": false,
+            "workload": "1_compressible_prose"
+          },
+          {
+            "decoded_8tok": "brbblingblingblingblingblingbling",
+            "gen_8tok_ms": 29.748,
+            "prefill_ms": 64.776,
+            "prefix_tokens": 114,
+            "retained_bytes": 61440,
+            "task_answer_pass": false,
+            "workload": "2_random_kv_associations"
+          },
+          {
+            "decoded_8tok": " [ [ [ [ [ [ [ [",
+            "gen_8tok_ms": 29.931,
+            "prefill_ms": 60.749,
+            "prefix_tokens": 97,
+            "retained_bytes": 61440,
+            "task_answer_pass": false,
+            "workload": "3_exact_delayed_copy"
+          },
+          {
+            "decoded_8tok": " authorized operation_     ",
+            "gen_8tok_ms": 29.524,
+            "prefill_ms": 61.375,
+            "prefix_tokens": 102,
+            "retained_bytes": 61440,
+            "task_answer_pass": false,
+            "workload": "4_negation_reversal"
+          },
+          {
+            "decoded_8tok": "_9_9_9_9",
+            "gen_8tok_ms": 29.632,
+            "prefill_ms": 58.749,
+            "prefix_tokens": 102,
+            "retained_bytes": 61440,
+            "task_answer_pass": false,
+            "workload": "5_code_identifiers"
+          },
+          {
+            "decoded_8tok": "        ",
+            "gen_8tok_ms": 30.601,
+            "prefill_ms": 67.797,
+            "prefix_tokens": 130,
+            "retained_bytes": 61440,
+            "task_answer_pass": false,
+            "workload": "6_distractor_flood"
+          },
+          {
+            "alt_late_question_decoded": "========",
+            "alt_late_question_pass": false,
+            "decoded_8tok": "::::::::",
+            "gen_8tok_ms": 29.56,
+            "prefill_ms": 60.691,
+            "prefix_tokens": 98,
+            "retained_bytes": 61440,
+            "task_answer_pass": false,
+            "workload": "7_changed_late_question"
+          }
+        ],
+        "task_accuracy": 0.0,
+        "task_pass_count": 0,
+        "total_task_queries": 8
+      },
+      "Sliding_Window_KV": {
+        "mean_gen_8tok_ms": 29.793,
+        "mean_prefill_ms": 24.054,
+        "mean_retained_bytes": 368640.0,
+        "per_workload": [
+          {
+            "decoded_8tok": " constant. The process is a reversible process",
+            "gen_8tok_ms": 30.348,
+            "prefill_ms": 23.336,
+            "prefix_tokens": 101,
+            "retained_bytes": 368640,
+            "task_answer_pass": true,
+            "workload": "1_compressible_prose"
+          },
+          {
+            "decoded_8tok": "1, key_grand_prix=",
+            "gen_8tok_ms": 29.809,
+            "prefill_ms": 26.338,
+            "prefix_tokens": 114,
+            "retained_bytes": 368640,
+            "task_answer_pass": false,
+            "workload": "2_random_kv_associations"
+          },
+          {
+            "decoded_8tok": "Standard diagnostic telemetry remained nominal across auxiliary thermal",
+            "gen_8tok_ms": 30.696,
+            "prefill_ms": 23.128,
+            "prefix_tokens": 97,
+            "retained_bytes": 368640,
+            "task_answer_pass": false,
+            "workload": "3_exact_delayed_copy"
+          },
+          {
+            "decoded_8tok": " No, Operator_7 is not authorized",
+            "gen_8tok_ms": 29.244,
+            "prefill_ms": 24.178,
+            "prefix_tokens": 102,
+            "retained_bytes": 368640,
+            "task_answer_pass": true,
+            "workload": "4_negation_reversal"
+          },
+          {
+            "decoded_8tok": "00000000",
+            "gen_8tok_ms": 29.863,
+            "prefill_ms": 23.455,
+            "prefix_tokens": 102,
+            "retained_bytes": 368640,
+            "task_answer_pass": false,
+            "workload": "5_code_identifiers"
+          },
+          {
+            "decoded_8tok": "11111111",
+            "gen_8tok_ms": 29.046,
+            "prefill_ms": 23.303,
+            "prefix_tokens": 130,
+            "retained_bytes": 368640,
+            "task_answer_pass": false,
+            "workload": "6_distractor_flood"
+          },
+          {
+            "alt_late_question_decoded": "1, port_A=1, port",
+            "alt_late_question_pass": false,
+            "decoded_8tok": "1, port_B=1, port",
+            "gen_8tok_ms": 29.545,
+            "prefill_ms": 24.637,
+            "prefix_tokens": 98,
+            "retained_bytes": 368640,
+            "task_answer_pass": false,
+            "workload": "7_changed_late_question"
+          }
+        ],
+        "task_accuracy": 0.25,
+        "task_pass_count": 2,
+        "total_task_queries": 8
+      }
+    },
+    "session_length_scaling": {
+      "L_256": {
+        "Full_KV_Cache": {
+          "gen_8tok_ms": 29.699,
+          "prefill_ms": 71.614,
+          "retained_bytes": 3047424
+        },
+        "Full_Prefix_Recomputation": {
+          "gen_8tok_ms": 470.34,
+          "prefill_ms": 66.276,
+          "retained_bytes": 992
+        },
+        "Quantized_INT4_KV": {
+          "gen_8tok_ms": 30.907,
+          "prefill_ms": 76.862,
+          "retained_bytes": 952320
+        },
+        "Sliding_Window_KV": {
+          "gen_8tok_ms": 29.221,
+          "prefill_ms": 17.088,
+          "retained_bytes": 368640
+        }
+      },
+      "L_512": {
+        "Full_KV_Cache": {
+          "gen_8tok_ms": 30.991,
+          "prefill_ms": 136.131,
+          "retained_bytes": 6193152
+        },
+        "Full_Prefix_Recomputation": {
+          "gen_8tok_ms": 919.347,
+          "prefill_ms": 128.79,
+          "retained_bytes": 2016
+        },
+        "Quantized_INT4_KV": {
+          "gen_8tok_ms": 33.277,
+          "prefill_ms": 143.462,
+          "retained_bytes": 1935360
+        },
+        "Sliding_Window_KV": {
+          "gen_8tok_ms": 30.724,
+          "prefill_ms": 16.838,
+          "retained_bytes": 368640
+        }
+      },
+      "L_64": {
+        "Full_KV_Cache": {
+          "gen_8tok_ms": 30.558,
+          "prefill_ms": 24.238,
+          "retained_bytes": 688128
+        },
+        "Full_Prefix_Recomputation": {
+          "gen_8tok_ms": 139.761,
+          "prefill_ms": 18.548,
+          "retained_bytes": 224
+        },
+        "Quantized_INT4_KV": {
+          "gen_8tok_ms": 29.727,
+          "prefill_ms": 29.55,
+          "retained_bytes": 215040
+        },
+        "Sliding_Window_KV": {
+          "gen_8tok_ms": 29.322,
+          "prefill_ms": 16.931,
+          "retained_bytes": 368640
+        }
+      }
+    },
+    "shortcut_to_full_path_switch_cost": {
+      "failed_shortcut_attempt_ms": 56.045,
+      "full_prefix_kv_rebuild_and_decode_ms": 62.804,
+      "rebuilt_full_kv_bytes": 626688,
+      "recovered_exact_answer_A": true,
+      "retained_raw_text_ids_overhead_bytes": 204,
+      "shortcut_kv_bytes": 368640,
+      "total_switched_query_ms": 118.849
+    },
+    "trained_replacement_architectures_associative_recall": {
+      "Full_2Layer_Attention": {
+        "held_out_delayed_associative_recall_acc": 0.974,
+        "inference_state_vectors_at_L29": 58,
+        "state_bytes_fp16_d48": 5568,
+        "train_wall_ms": 319.32
+      },
+      "Multi_Frequency_3Bank_EMA": {
+        "held_out_delayed_associative_recall_acc": 0.3229,
+        "inference_state_vectors_at_L29": 3,
+        "state_bytes_fp16_d48": 288,
+        "train_wall_ms": 215.23
+      },
+      "Recurrent_Single_EMA": {
+        "held_out_delayed_associative_recall_acc": 0.2917,
+        "inference_state_vectors_at_L29": 1,
+        "state_bytes_fp16_d48": 96,
+        "train_wall_ms": 194.18
+      },
+      "U6_V3_3Bank_1Attn_Hybrid": {
+        "held_out_delayed_associative_recall_acc": 0.7396,
+        "inference_state_vectors_at_L29": 32,
+        "state_bytes_fp16_d48": 3072,
+        "train_wall_ms": 298.71
+      }
+    }
+  }
+}

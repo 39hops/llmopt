@@ -1,0 +1,223 @@
+{
+  "all_verdicts_pass": true,
+  "evaluation_module": "llmopt/weightspace/phase_w15_nonlinear_flow_prediction.py",
+  "evaluation_module_sha256": "563d5f38904966a678247d30d318f8ef335f062acd9c217a96ccbedd61f11dd8",
+  "experiment_id": "phase_w15_nonlinear_flow_prediction_2026_12_20w",
+  "peak_rss_bytes": 1926299648,
+  "predictors_and_validated_solver": {
+    "heldout_new_mode_k321_defeats_learned_triad_basis": {
+      "degradation_factor_outside_basis": 2.71,
+      "linear_viscous_full_grid_err_on_k321": 0.025453,
+      "triad_rel_err_on_in_basis_unseen_flow": 0.009184,
+      "triad_rel_err_on_unseen_k321_mode": 0.024857,
+      "validated_solver_on_k321_rejections_and_fallback": {
+        "accepted_fast_steps": 0,
+        "endpoint_rel_l2_err": 1.4129080530998473e-07,
+        "final_diagnostics": {
+          "cfl_dt_limit": 0.10988,
+          "energy": 0.32420042,
+          "enstrophy": 2.92687274,
+          "high_freq_tail_fraction": 4.7e-05,
+          "max_divergence": 1.6447839325974122e-16,
+          "max_vorticity": 5.282177,
+          "viscous_dt_limit": 0.21418
+        },
+        "rhs_calls": 96,
+        "solver_rejections": 16,
+        "wall_ms": 601.911
+      }
+    },
+    "single_step_6_predictors_on_unseen_nu_phase": {
+      "1_Persistence": {
+        "extra_rhs_calls": 0,
+        "predict_and_reconstruct_ms": 0.022,
+        "rel_l2_err_on_unseen_nu_phase": 0.011311
+      },
+      "2_Linear_Viscous_Mode_Evolution": {
+        "extra_rhs_calls": 0,
+        "predict_and_reconstruct_ms": 0.157,
+        "rel_l2_err_on_unseen_nu_phase": 0.011016
+      },
+      "3_Standard_AB2_Extrapolation": {
+        "extra_rhs_calls": 1,
+        "predict_and_reconstruct_ms": 6.405,
+        "rel_l2_err_on_unseen_nu_phase": 6e-06
+      },
+      "4_Sparse_Quadratic_Fourier_Triad": {
+        "extra_rhs_calls": 0,
+        "predict_and_reconstruct_ms": 1.063,
+        "rel_l2_err_on_unseen_nu_phase": 0.009184
+      },
+      "5_Implicit_Degree2_Polynomial_Kernel": {
+        "extra_rhs_calls": 0,
+        "predict_and_reconstruct_ms": 0.592,
+        "rel_l2_err_on_unseen_nu_phase": 0.007256
+      },
+      "6_V1_Hadamard_Butterfly_Residual": {
+        "extra_rhs_calls": 0,
+        "predict_and_reconstruct_ms": 1.949,
+        "rel_l2_err_on_unseen_nu_phase": 0.009396
+      }
+    },
+    "skip_interpretation_scope": "Empirical validated solver reduction in 3D FFT RHS evaluations at ~1e-3 intervening & endpoint accuracy via Fourier-triad warm-started predictor-corrector steps; does NOT establish a multi-cycle physical skip or any Navier-Stokes singularity result.",
+    "validated_solver_ablation_on_unseen_flow_T0p40": {
+      "1_Baseline_Fixed_RK4": {
+        "accepted_fast_steps": 0,
+        "endpoint_rel_l2_err": 5.777391924021667e-09,
+        "final_diagnostics": {
+          "cfl_dt_limit": 0.15698,
+          "energy": 0.17962995,
+          "enstrophy": 0.6252486,
+          "high_freq_tail_fraction": 0.0,
+          "max_divergence": 6.89191870910841e-17,
+          "max_vorticity": 2.629847,
+          "viscous_dt_limit": 0.21418
+        },
+        "intervening_midpoint_rel_l2_err": 3.4861763298062677e-09,
+        "rhs_calls": 64,
+        "solver_rejections": 0,
+        "wall_ms": 408.095
+      },
+      "2_Ablation_State_Predictor_Only_NoSkipGate": {
+        "accepted_fast_steps": 0,
+        "endpoint_rel_l2_err": 0.0017347857305190127,
+        "final_diagnostics": {
+          "cfl_dt_limit": 0.15684,
+          "energy": 0.17972271,
+          "enstrophy": 0.62576293,
+          "high_freq_tail_fraction": 0.0,
+          "max_divergence": 6.05982325924783e-17,
+          "max_vorticity": 2.633173,
+          "viscous_dt_limit": 0.21418
+        },
+        "intervening_midpoint_rel_l2_err": 0.0009002777684559459,
+        "rhs_calls": 33,
+        "solver_rejections": 0,
+        "wall_ms": 219.324
+      },
+      "3_Ablation_Adaptive_StepSize_NoStatePredictor": {
+        "accepted_fast_steps": 0,
+        "endpoint_rel_l2_err": 6.798737252918186e-06,
+        "final_diagnostics": {
+          "cfl_dt_limit": 0.15698,
+          "energy": 0.17962965,
+          "enstrophy": 0.62524838,
+          "high_freq_tail_fraction": 0.0,
+          "max_divergence": 6.345525835733787e-17,
+          "max_vorticity": 2.62981,
+          "viscous_dt_limit": 0.21418
+        },
+        "intervening_midpoint_rel_l2_err": 3.7893383096500608e-06,
+        "rhs_calls": 64,
+        "solver_rejections": 0,
+        "wall_ms": 409.177
+      },
+      "4_Validated_Triad_Predictor_Corrector_With_Fallback": {
+        "accepted_fast_steps": 16,
+        "endpoint_rel_l2_err": 0.0026176380229637193,
+        "final_diagnostics": {
+          "cfl_dt_limit": 0.15677,
+          "energy": 0.17977018,
+          "enstrophy": 0.62602386,
+          "high_freq_tail_fraction": 0.0,
+          "max_divergence": 3.207702569937572e-17,
+          "max_vorticity": 2.635023,
+          "viscous_dt_limit": 0.21418
+        },
+        "intervening_midpoint_rel_l2_err": 0.0013570546281067878,
+        "rhs_calls": 25,
+        "solver_rejections": 0,
+        "wall_ms": 182.917
+      }
+    }
+  },
+  "registered_study": "PHASE-W15-NONLINEAR-FLOW-PREDICTION-VALIDATED-SOLVER-0",
+  "scipy_imported": false,
+  "spatial_and_temporal_refinement_ladders": {
+    "multimode_ns_temporal_refinement_32cubed": {
+      "fourth_order_ratio": 17.28,
+      "rel_l2_dt0p02_vs_dt0p01": 8.994431465748926e-10,
+      "rel_l2_dt0p04_vs_dt0p01": 1.55440353733463e-08
+    },
+    "separate_forced_kolmogorov_control_32cubed": {
+      "cfl_dt_limit": 0.20144,
+      "energy": 0.1192797,
+      "enstrophy": 0.3584491,
+      "high_freq_tail_fraction": 0.0,
+      "max_divergence": 7.515443227095196e-17,
+      "max_vorticity": 1.940836,
+      "viscous_dt_limit": 0.12851
+    },
+    "taylor_green_spatial_ladder_32_64_128": {
+      "N_128cubed": {
+        "energy_balance_residual": 1.13e-07,
+        "final_diagnostics": {
+          "cfl_dt_limit": 0.0497,
+          "energy": 0.12203508,
+          "enstrophy": 0.36634173,
+          "high_freq_tail_fraction": 0.0,
+          "max_divergence": 1.0211252047710132e-19,
+          "max_vorticity": 1.973076,
+          "viscous_dt_limit": 0.00803
+        },
+        "rhs_calls": 8,
+        "wall_ms": 6617.54
+      },
+      "N_32cubed": {
+        "energy_balance_residual": 1.13e-07,
+        "final_diagnostics": {
+          "cfl_dt_limit": 0.19882,
+          "energy": 0.12203508,
+          "enstrophy": 0.36634173,
+          "high_freq_tail_fraction": 0.0,
+          "max_divergence": 5.848000291951446e-20,
+          "max_vorticity": 1.973076,
+          "viscous_dt_limit": 0.12851
+        },
+        "rhs_calls": 8,
+        "wall_ms": 73.57
+      },
+      "N_64cubed": {
+        "energy_balance_residual": 1.13e-07,
+        "final_diagnostics": {
+          "cfl_dt_limit": 0.09941,
+          "energy": 0.12203508,
+          "enstrophy": 0.36634173,
+          "high_freq_tail_fraction": 0.0,
+          "max_divergence": 8.567885022575277e-20,
+          "max_vorticity": 1.973076,
+          "viscous_dt_limit": 0.03213
+        },
+        "rhs_calls": 8,
+        "wall_ms": 639.07
+      }
+    },
+    "underresolved_8cubed_undealiased_negative_control": {
+      "cfl_dt_limit": 0.27266,
+      "energy": 1.10398562,
+      "enstrophy": 4.48563167,
+      "high_freq_tail_fraction": 0.32478,
+      "max_divergence": 2.028000163634136e-16,
+      "max_vorticity": 6.164604,
+      "viscous_dt_limit": 102.80838
+    },
+    "viscous_burgers_3d_temporal_refinement_rel_err": 3.456439304127313e-08
+  },
+  "total_wall_s": 15.142,
+  "v7_fake_90deg_control_verification": {
+    "analytic_pressure_free_curl_z": 123.43883217,
+    "curl_agreement_err": 7.694280611758586e-06,
+    "divergence_fd_at_0p37": 0.0,
+    "finite_difference_pressure_free_curl_z": 123.43884,
+    "nontrivial_rotation_diff": 5.873819,
+    "recurrence_90deg_max_err": 1.4210854715202004e-14,
+    "rejected_as_unforced_pde_solution": true
+  },
+  "verdicts": {
+    "no_scipy_imported": true,
+    "sparse_quadratic_fourier_triad_beats_linear_and_persistence_and_fails_on_unseen_k321": true,
+    "spatial_32_64_128_and_temporal_refinement_and_underresolved_control_verified": true,
+    "v7_90deg_fake_control_curl_123p43883217_independently_rejected": true,
+    "validated_solver_performs_fewer_rhs_calls_than_rk4_at_controlled_intervening_error": true
+  }
+}

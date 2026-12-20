@@ -1,0 +1,122 @@
+{
+  "all_verdicts_pass": true,
+  "evaluation_module": "llmopt/weightspace/phase_w_lean_formal_certificates.py",
+  "evaluation_module_sha256": "a3f5dc3435651d3c64210c6cee6d3d0b61f22a70333897db9bf56e5a44f291bb",
+  "experiment_id": "phase_w_lean_formal_certificates_2026_12_20w",
+  "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "negative_formal_mutations": [
+    {
+      "mutation_id": "PW_MUT_1_dropped_eps_accumulation",
+      "rejected_as_expected": true,
+      "returncode": 1
+    },
+    {
+      "mutation_id": "PW_MUT_2_weakened_2eps_gap_to_1eps",
+      "rejected_as_expected": true,
+      "returncode": 1
+    },
+    {
+      "mutation_id": "PW_MUT_3_dropped_collision_hypothesis",
+      "rejected_as_expected": true,
+      "returncode": 1
+    }
+  ],
+  "new_phase_w_certificates": [
+    {
+      "category": "w1_nonlinear_fastforward_geometric_error_propagation",
+      "cert_id": "PW_CERT_1",
+      "claim_summary": "If e(k+1) <= L * e(k) + eps for all k with L >= 0, then for every horizon n, e(n) <= L^n * e(0) + eps * sum_{j < n} L^j.",
+      "hypotheses_and_implementation_gap": "Assumes non-negative real gain bound L >= 0 and per-step defect bound eps >= 0 holding at every visited trajectory point; deployed floating-point checks require validating domain enclosure first.",
+      "status": "VERIFIED",
+      "study_tag": "W1",
+      "theorem_name": "pw_cert_1_w1_fastforward_error_propagation"
+    },
+    {
+      "category": "w4a_centered_logit_2eps_unique_greedy_winner_invariance",
+      "cert_id": "PW_CERT_2",
+      "claim_summary": "If |(l_i - c) - lhat_i| <= eps and |(l_j - c) - lhat_j| <= eps and lhat_i - lhat_j > 2 * eps, then true logit l_i strictly beats l_j (common offset c cancels identically).",
+      "hypotheses_and_implementation_gap": "Applies to real-valued logits with common scalar offset c; certifying greedy argmax under IEEE fp16/fp32 requires absorbing inner-product roundoff into eps.",
+      "status": "VERIFIED",
+      "study_tag": "W4a",
+      "theorem_name": "pw_cert_2_w4a_centered_logit_2eps_winner_invariance"
+    },
+    {
+      "category": "w5_vocab_cluster_upper_lower_argmax_pruning_soundness",
+      "cert_id": "PW_CERT_3",
+      "claim_summary": "Proves that whenever a cluster's Cauchy-Schwarz + float32 rounding upper bound lies strictly below a candidate winner's lower bound, every competitor logit in that cluster is strictly below the winner.",
+      "hypotheses_and_implementation_gap": "Assumes verified covering radius r_m >= ||w_j - c_m||_2, max bias b_max >= b_j, perturbation delta >= ||h - h_hat||_2, and float32 rounding margins eta_cand, eta_m.",
+      "status": "VERIFIED",
+      "study_tag": "W5",
+      "theorem_name": "pw_cert_3_w5_cluster_pruning_soundness"
+    },
+    {
+      "category": "w8_w10c_affine_koopman_observable_induction_and_quadratic_invariant",
+      "cert_id": "PW_CERT_4",
+      "claim_summary": "Proves (1) q(F(x)) = q(x) + k implies q(F^n(x)) = q(x) + n*k for all n, and (2) for X = x^2 + y, Y = x^4 + 2*x^2*y + y^2 - x^2 + y + k, the observable q(x,y) = y - x^2 satisfies q(X,Y) = q(x,y) + k.",
+      "hypotheses_and_implementation_gap": "Exact algebraic induction on any invariant domain where q(F(x)) = q(x) + k holds; finite trace agreement alone does not establish the hypothesis without symbolic polynomial verification.",
+      "status": "VERIFIED",
+      "study_tag": "W8_W10C",
+      "theorem_name": "pw_cert_4_w8_w10c_affine_koopman_induction_and_invariant"
+    },
+    {
+      "category": "w6_w10a_w11_code_collision_deterministic_decoder_impossibility",
+      "cert_id": "PW_CERT_5",
+      "claim_summary": "If two inputs x1, x2 produce the same compressed code E(x1) = E(x2) while requiring different answers g(x1) != g(x2), no deterministic decoder D can satisfy D(E(x)) = g(x) for all x.",
+      "hypotheses_and_implementation_gap": "Applies unconditionally to any deterministic map (including arbitrary-bandwidth RKHS kernels, KV windows, or compressed latent summaries) operating solely on the collided representation E(x).",
+      "status": "VERIFIED",
+      "study_tag": "W6_W10A_W11",
+      "theorem_name": "pw_cert_5_code_collision_decoder_impossibility"
+    },
+    {
+      "category": "w12_w16a_cyclic_ring_local_potential_telescoping_cancellation",
+      "cert_id": "PW_CERT_6",
+      "claim_summary": "For any periodic site sequence with Phi(L) = Phi(0), sum_{i < L} (Phi(i + 1) - Phi(i)) = 0.",
+      "hypotheses_and_implementation_gap": "Certifies that any local cellular-automaton recurrence residual expressible as Phi(w_{i+1}) - Phi(w_i) sums to zero on every periodic ring of length L >= 1 (where wrap-around satisfies Phi(L) = Phi(0)).",
+      "status": "VERIFIED",
+      "study_tag": "W12_W16a",
+      "theorem_name": "pw_cert_6_cyclic_potential_telescoping_zero"
+    },
+    {
+      "category": "w16c_rule136_second_difference_run_multiplicity_recovery",
+      "cert_id": "PW_CERT_7",
+      "claim_summary": "Proves that for N(t) = sum_{j < M+2} a(j) * max(0, j - t) over integers, the second difference N(k - 1) - 2*N(k) + N(k + 1) recovers the exact run multiplicity a(k) for every 1 <= k <= M.",
+      "hypotheses_and_implementation_gap": "Applies to non-all-ones periodic Rule 136 rings where one-run lengths j erode by 1 per step (N(t) = sum_{j} a_j * max(0, j - t)); all-ones ring has constant N(t) = n with second difference 0.",
+      "status": "VERIFIED",
+      "study_tag": "W16c",
+      "theorem_name": "pw_cert_7_w16c_rule136_second_difference_multiplicity_recovery"
+    },
+    {
+      "category": "w9_bimodal_z23_quadratic_roots_invalid_rounded_midpoint",
+      "cert_id": "PW_CERT_8",
+      "claim_summary": "For every r in 1..10, r and 23 - r are distinct valid roots mod 23 ((r^2) % 23 = ((23-r)^2) % 23), while neither midpoint rounding 11 nor 12 is a valid root.",
+      "hypotheses_and_implementation_gap": "Finite algebraic certificate over Z_23 verifying that every bimodal residue pair {r, 23 - r} for 1 <= r <= 10 has invalid rounded midpoints 11 and 12.",
+      "status": "VERIFIED",
+      "study_tag": "W9",
+      "theorem_name": "pw_cert_8_w9_bimodal_z23_invalid_midpoint"
+    }
+  ],
+  "new_phase_w_compile_wall_s": 11.906,
+  "new_phase_w_observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_phase_w_theorems_count": 8,
+  "new_phase_w_zero_native_decide": true,
+  "new_phase_w_zero_sorry": true,
+  "new_phase_w_zero_warnings": true,
+  "peak_rss_bytes": 268615680,
+  "prior_cumulative_260_reverification": {
+    "prior_verified_count": 260,
+    "total_with_new_phase_w": 268
+  },
+  "registered_study": "PHASE-W-LEAN4-FORMAL-CERTIFICATES-PW1-TO-PW8-0",
+  "scipy_imported": false,
+  "total_wall_s": 89.595,
+  "verdicts": {
+    "all_3_negative_formal_mutations_rejected_by_lean4": true,
+    "all_8_new_pw_cert_theorems_compiled_cleanly": true,
+    "no_scipy_imported": true,
+    "prior_260_propositions_live_reverified_separately": true
+  }
+}

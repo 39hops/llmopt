@@ -1533,6 +1533,301 @@
           "threshold": true
         }
       ]
+    },
+    {
+      "claim_id": "W0_STANDALONE_STAGE1_10131716_ORBITS_PURE_PYTHON_VERIFIED",
+      "study_id": "W0_MOD5_STAGE1_STREAM_REPLAY",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Standalone zero-solver-import pure-Python exact integer replay reconstructs all 329,462 Mod-5 masks and 54,272,769,453 pairs and verifies all 10,131,716 Stage-1 closed G_400 orbits (40,526,864 quadrants at 474,583.4 orbits/s) + 16,379 Stage-3 + 358 Stage-4 = 10,148,453 live orbits with zero skipped/missing/duplicate/extra/rejected rows while keeping 2 <= d_min(5) <= 3 ON_HOLD_PENDING_EXTERNAL_PR33_SOURCE_AUDIT.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay0.json",
+      "expected_experiment_id": "phase_w0_corrected_source_audit_and_mod5_stage1_full_stream_replay_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w0_audit_and_stage1_stream_replay.py",
+      "require_head_module_sha256": true,
+      "field_path": "w0b_mod5_stage1_full_stream_replay/stage1_stream_replay_summary/verified_stage1_orbits",
+      "unit": "orbits",
+      "direction": "==",
+      "threshold": 10131716,
+      "cross_field_assertions": [
+        {
+          "field_path": "w0b_mod5_stage1_full_stream_replay/stage1_stream_replay_summary/total_verified_live_orbits",
+          "direction": "==",
+          "threshold": 10148453
+        },
+        {
+          "field_path": "w0b_mod5_stage1_full_stream_replay/stage1_stream_replay_summary/skipped_rows",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "w0b_mod5_stage1_full_stream_replay/stage1_stream_replay_summary/missing_rows",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "w0b_mod5_stage1_full_stream_replay/scoped_theorem_candidate_on_hold/theorem_promotion_status",
+          "direction": "==",
+          "threshold": "ON_HOLD_PENDING_EXTERNAL_PR33_SOURCE_AUDIT"
+        }
+      ]
+    },
+    {
+      "claim_id": "W13_METAL_BUTTERFLY_D512_AND_D768_JOINT_TRIAD_WIN",
+      "study_id": "W13_METAL_BUTTERFLY_TRIAD_LADDER",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Single SHA-locked exported .v1bfly checkpoints earn full 3-way joint quality + file-size + live batch-1 E2E decode throughput wins against Tuned_Dense_FP16 at both d=512 (1,131,854 B, 24.10x smaller, -1.0369 nats, 1.2172x speed) and mixed-radix Paley-12 d=768 (1,689,453 B, 35.39x smaller, -1.4372 nats, 1.4763x speed), while leaving d=1024 honestly unclaimed on quality CI.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder0.json",
+      "expected_experiment_id": "phase_w13_metal_butterfly_triad_width_ladder_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w13_metal_butterfly_triad_ladder.py",
+      "require_head_module_sha256": true,
+      "field_path": "w13b_width_ladder_and_live_timings/locked_artifact_triad_verdicts/d512/joint_triad_win_vs_tuned_dense_fp16",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "w13b_width_ladder_and_live_timings/locked_artifact_triad_verdicts/d512/locked_butterfly_bytes",
+          "direction": "==",
+          "threshold": 1131854
+        },
+        {
+          "field_path": "w13b_width_ladder_and_live_timings/locked_artifact_triad_verdicts/d768/joint_triad_win_vs_tuned_dense_fp16",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "w13b_width_ladder_and_live_timings/locked_artifact_triad_verdicts/d1024/joint_triad_win_vs_tuned_dense_fp16",
+          "direction": "==",
+          "threshold": false
+        }
+      ]
+    },
+    {
+      "claim_id": "W10_MINIMUM_SUFFICIENT_BITS_AND_AXIOM_MANIFEST_CHECKER",
+      "study_id": "W10_MINIMUM_SUFFICIENT_AND_CHECKER",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Proves exact per-query minimum bit lower bounds (1/1/5/5/5/11 bits with constructive collision pairs 1 bit below), verifies standalone versioned-manifest C++23 Axiom answer checking across 5 task classes (rejecting 9/9 negative mutations; 121.49 us proof beats 1,197.78 us direct at n=4000), and recovers 12/12 blind closing observables with 0/6 lookalike false accepts.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w10_minimum_sufficient_and_axiom_checker0.json",
+      "expected_experiment_id": "phase_w10_minimum_sufficient_representation_and_axiom_checker_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w10_minimum_sufficient_and_axiom_checker.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "w10b_independent_manifest_checker/cost_of_proof_vs_direct_calculation/proof_beats_direct_at_n4000",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "w10c_axiom_probe_and_blind_observable_discovery/blind_18_system_discovery_vs_verification/formula_plus_axiom_false_accepts_of_6",
+          "direction": "==",
+          "threshold": 0
+        }
+      ]
+    },
+    {
+      "claim_id": "W4_LIVE_QWEN_PROMPT_LOOKUP_SPEEDUP_VS_KOOPMAN_WALL_LOSS",
+      "study_id": "W4_LIVE_QWEN_SKIPPING",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "On live frozen Qwen2.5-0.5B-Instruct-4bit (0 unexplained non-tie divergences), 0-parameter Prompt_Lookup_Ngram_k4 with causal block verification and KV rollback avoids 28.83/63 serial steps for 1.0575x live E2E speedup, whereas Parallel_Koopman_Forecast_k4 avoids 6.08/63 steps and loses live wall time (0.4434x on 0.5B, 0.7772x on Qwen3-30B-A3B-4bit).",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping0.json",
+      "expected_experiment_id": "phase_w4_live_qwen_koopman_computational_skipping_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w4_live_qwen_koopman_skipping.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "w4b_w4c_live_generation_benchmarks/arms_summary_12_heldout_prompts_64tok/Prompt_Lookup_Ngram_k4/e2e_speed_ratio_vs_ordinary_mean_x",
+          "direction": ">",
+          "threshold": 1.0
+        },
+        {
+          "field_path": "w4b_w4c_live_generation_benchmarks/arms_summary_12_heldout_prompts_64tok/Parallel_Koopman_Forecast_k4/e2e_speed_ratio_vs_ordinary_mean_x",
+          "direction": "<",
+          "threshold": 1.0
+        }
+      ]
+    },
+    {
+      "claim_id": "W5_W6_W14_CERTIFICATES_PREFIX_COLLISIONS_AND_ROLLBACK_CONTINUITY",
+      "study_id": "W5_W6_W14_CERTIFICATES_MEMORY_NEXT_STATE",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Spherical vocab covering certificates prune 53.95% clustered rows with 0 false certificates (catching 6/6 negative mutations incl. Accelerate sdot-vs-sgemv 1-ULP tie), explicit prefix collisions disprove universal sliding-window/EMA shortcut sufficiency while U6/V3 3-bank+1-attn hybrid beats pure EMA on delayed recall, and speculative verification with rollback restores exact usable next-state continuity.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w5_w6_w14_certificates_memory_and_next_state0.json",
+      "expected_experiment_id": "phase_w5_w6_w14_certificates_memory_and_next_state_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w5_w6_w14_certificates_memory_and_next_state.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "verdicts/w5_preexecution_and_hindsight_zero_false_certificates",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "verdicts/w14_speculative_rollback_restores_usable_next_state_while_stale_and_discarded_drift",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "W7_W8_W9_CONTINUOUS_LATENT_KOOPMAN_AND_BIMODAL_HYPOTHESES",
+      "study_id": "W7_W8_W9_CONTINUOUS_KOOPMAN_MULTIFUTURE",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Tied continuous latent reasoning reaches 87.50% verified accuracy (85.8k answers/s), beating VQ latents (15.6%-25.0%) and equal-wall untied Transformer (40.94%), low-dim Koopman lift [y - x^2, k, 1] certifies 100% answers through unseen h=16 at >5.3M answers/s despite 0.541 full-state MSE, and M=4 hypothesis sets preserve >98% bimodal Z_23 roots where single-mean latents collapse 100%.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture0.json",
+      "expected_experiment_id": "phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "verdicts/w7_all_6_causal_interventions_and_zero_leakage_verified",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "verdicts/w8_unseen_h16_linear_answer_evolution_certified_despite_high_full_state_error",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "verdicts/w9_single_mean_collapses_while_multihypothesis_and_branching_preserve_both_modes",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "W1_W2_W3_W11_W12_FASTFORWARD_HYSTERESIS_AND_KEDMD_AXIOM",
+      "study_id": "W1_W2_W3_W11_W12_FASTFORWARD_KEDMD",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Verifies 10^9-step fast-forward error bounds with honest 19-fold Alpoege-Buckmaster period-uncertainty abstention, 0.0 ms-regret W2 hysteresis controller (4 switches, 0 failures), autonomous (0, inf) reciprocal conjugacy selection, d=1000 167,668,501-monomial implicit cubic kernels, and SVD-factored rank-15 degree-4 kEDMD Residual DMD < 1e-12 with C++23 Axiom rational distillation (Q* = 1,823).",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd0.json",
+      "expected_experiment_id": "phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "w2_learned_representation_switching/policies/Learned_W2_Hysteresis_Controller/regret_vs_hindsight_oracle_ms",
+          "direction": "==",
+          "threshold": 0.0
+        },
+        {
+          "field_path": "w12_implicit_koopman_kedmd_and_axiom_distillation/axiom_cpp23_verification_true_system/status",
+          "direction": "==",
+          "threshold": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "claim_id": "W15_NONLINEAR_3D_FLOW_SOLVER_GATED_FOURIER_TRIAD",
+      "study_id": "W15_NONLINEAR_3D_FLOW",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Independently rejects V7's 90-deg solenoidal fake via pressure-free curl 123.4388, verifies 32^3..128^3 Taylor-Green and 3D dealiased Navier-Stokes spatial/temporal ladders, and cuts 3D FFT RHS evaluations from 64 to 25 (2.56x fewer calls, 2.23x faster wall) on unseen in-basis flow via solver-gated Sparse_Quadratic_Fourier_Triad prediction while rejecting out-of-basis k=(3,2,1).",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction0.json",
+      "expected_experiment_id": "phase_w15_nonlinear_flow_prediction_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w15_nonlinear_flow_prediction.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "verdicts/v7_90deg_fake_control_curl_123p43883217_independently_rejected",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "verdicts/validated_solver_performs_fewer_rhs_calls_than_rk4_at_controlled_intervening_error",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "W16_CLEAN_ROOM_BLIND_PROPOSER_ECA_REPLICATION_AND_RULE136",
+      "study_id": "W16_ECA_BLIND_AND_RULE136",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Isolated python3 -I clean-room blind proposer (1d40e4f8..., executed before evaluator_only extraction) synthesizes horizon-filtered cyclic segment multisets without hints, replicates all 4 ECA archives + 9 gate/mutation ablations, and achieves 149.88 bits vs 74-bit exact partition lower bound at n=1024, h=16 while running 668x faster than Paths at Q=1 and 13.55x faster than bit-parallel direct at Q=1000.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_0.json",
+      "expected_experiment_id": "phase_w16_eca_replication_blind_structures_and_rule136_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w16_eca_replication_gate_ablations_and_rule136.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "verdicts/w16a_all_4_archives_replicated_with_exact_target_numbers",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "verdicts/w16b_clean_room_blind_proposer_rediscovered_forgetting_and_transferred_to_new_rules",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "verdicts/w16c_rule136_131070_rings_and_partition_table_and_cost_crossover_verified",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "W_LEAN4_PW_CERT_1_TO_8_AND_268_CUMULATIVE",
+      "study_id": "W_LEAN_E_TO_W",
+      "epistemic_class": "PROVED_LEAN",
+      "summary": "Compiles 8 new Phase W Lean 4 theorems (PW_CERT_1..PW_CERT_8, 11.906s, 0 sorry, 0 native_decide, 0 warnings, standard axioms only, rejecting 3/3 negative formal mutations fail-closed) and separately live-reverifies all 260 prior Phase E-V propositions (268/268 total).",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w_lean_formal_certificates0.json",
+      "expected_experiment_id": "phase_w_lean_formal_certificates_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w_lean_formal_certificates.py",
+      "require_head_module_sha256": true,
+      "field_path": "new_phase_w_theorems_count",
+      "unit": "propositions",
+      "direction": "==",
+      "threshold": 8,
+      "cross_field_assertions": [
+        {
+          "field_path": "new_phase_w_zero_sorry",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "new_phase_w_zero_native_decide",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "verdicts/all_3_negative_formal_mutations_rejected_by_lean4",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "prior_cumulative_260_reverification/total_with_new_phase_w",
+          "direction": "==",
+          "threshold": 268
+        }
+      ]
     }
   ]
 }

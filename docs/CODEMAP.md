@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 215, reproduce-pinned 10, results-cited 729, spec-cited 74, tool-referenced 4, UNCITED 122 (of 1154; library rows that are also doc-cited: 209)
+Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool-referenced 4, UNCITED 141 (of 1174; library rows that are also doc-cited: 210)
 
 ## scratch/
 
@@ -1021,6 +1021,7 @@ Census: library 215, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | repro | repro_moe_gt1.py | reproduce-pinned | REPRODUCE, RESULTS | REPRODUCE×1, RESULTS×3 | — | — | — | — |
 | results | results_query.py | library | RESULTS, specs, TOOLING | RESULTS×2, specs×25, TOOLING×9 | — | 5 | — | — |
 | rjob | rjob.py | results-cited | RESULTS, specs, TOOLING | RESULTS×3, specs×3, TOOLING×6 | — | 3 | — | — |
+| run | run_w16b_blind_clean_subprocess.py | UNCITED | — | — | — | — | — | — |
 | sol | sol_enrich_results.py | library | specs | specs×3 | 1 | — | — | — |
 | sol | sol_generate_tables.py | spec-cited | specs | specs×3 | — | — | — | — |
 | step | step_grpo.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
@@ -1132,6 +1133,25 @@ Census: library 215, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | study | study_phase_u6_phase_composition_and_multiscale_memory.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | study | study_phase_u7_fractal_dynamics_rap_and_lean.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | study | study_phase_v0_audit_closure.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_v1_metal_butterfly.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_v2_shared_token_table.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_v3_joint_exported_triad.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_v4_mod5_final_five.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_v5_subgoal_discovery.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_v6_chart_switching_and_lyapunov.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_v7_navier_stokes_recurrence.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_v8_analytic_continuation_and_flint_hills.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_v9_checkable_proof_map.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_w0_audit_and_stage1_stream_replay.py | library | RESULTS | RESULTS×1 | — | 1 | — | — |
+| study | study_phase_w10_minimum_sufficient_and_axiom_checker.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_w13_metal_butterfly_triad_ladder.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_w15_nonlinear_flow_prediction.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_w16_eca_replication_gate_ablations_and_rule136.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_w4_live_qwen_koopman_skipping.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_w5_w6_w14_certificates_memory_and_next_state.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture.py | UNCITED | — | — | — | — | — | — |
+| study | study_phase_w_lean_formal_certificates.py | UNCITED | — | — | — | — | — | — |
 | study | study_physics_distill_lang_bridge_and_qwen_atlas.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_polar_blowup_mod3_blind_singularity_fourier_and_walsh.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_quotient_coverage1_and_slt_llc1.py | results-cited | RESULTS | RESULTS×4 | — | — | 1 | — |

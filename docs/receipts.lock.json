@@ -8244,6 +8244,83 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay0.json": {
+   "bytes": 85006,
+   "exists": true,
+   "sha256": "18ed2350ef0bf0200c9af7f170d1a3c489db5ee0def39188802833886ab1d43b",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w10_minimum_sufficient_and_axiom_checker0.json": {
+   "bytes": 7979,
+   "exists": true,
+   "sha256": "285274f3bb480807744e7e8453331411f2991500bccd76c1a9678beea6f18712",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder0.json": {
+   "bytes": 91694,
+   "exists": true,
+   "sha256": "bc6bd63c9978358b21330a8ea13de9d7b60ed1b2da5ec46b66872ef03a92ee0b",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction0.json": {
+   "bytes": 8325,
+   "exists": true,
+   "sha256": "ebcec3f2f64524802f88ee77614a3c3f41708c6407efd1419e31c17ec792d962",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_0.json": {
+   "bytes": 9187,
+   "exists": true,
+   "sha256": "3eaecd125f505bad610bda1c7e0a869c0509db254bdd3e5bf333adffd092e715",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w16b_blind_clean_room_receipt0.json": {
+   "bytes": 18702,
+   "exists": true,
+   "sha256": "41f5739be086b681e9c7cf3babcceab46592ac347804bf73443da674e02eb4c8",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd0.json": {
+   "bytes": 22514,
+   "exists": true,
+   "sha256": "6a7cd1e9efacd8165f7c069fe77f00b16e659a1da14ee46889df7420eadb3971",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping0.json": {
+   "bytes": 148046,
+   "exists": true,
+   "sha256": "eae69ae9610913badba84504c31876c2638bd9ae5490193a8c05f2306e5855c8",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w5_w6_w14_certificates_memory_and_next_state0.json": {
+   "bytes": 35395,
+   "exists": true,
+   "sha256": "24d9d4e1c05ccb38537c713a025e896b17478ac929b481483f8263d26ebd83c5",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture0.json": {
+   "bytes": 16801,
+   "exists": true,
+   "sha256": "7d513150f8591646a30a2e12eb22f2908fcf69e6cd354873211e2fe281d47816",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w_lean_formal_certificates0.json": {
+   "bytes": 6925,
+   "exists": true,
+   "sha256": "febb7f0fd2e66b852dc40d53ec10dc7e8c8f02d627c29324086865fc69ef4e29",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,

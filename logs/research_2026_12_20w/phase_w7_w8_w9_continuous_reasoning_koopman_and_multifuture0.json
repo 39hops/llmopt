@@ -1,0 +1,500 @@
+{
+  "all_verdicts_pass": true,
+  "evaluation_module": "llmopt/weightspace/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture.py",
+  "evaluation_module_sha256": "5d34b18af2244ec2df0a66157e5c50f27bf77fe0e1deca2dbf38527dca69ad82",
+  "experiment_id": "phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture_2026_12_20w",
+  "peak_rss_bytes": 166133760,
+  "registered_study": "PHASE-W7-W8-W9-CONTINUOUS-REASONING-KOOPMAN-MULTIFUTURE-0",
+  "scipy_imported": false,
+  "total_wall_s": 85.703,
+  "verdicts": {
+    "no_scipy_imported": true,
+    "w7_all_6_causal_interventions_and_zero_leakage_verified": true,
+    "w7_continuous_latent_beats_noloop_and_reservoir_and_transfers_to_paraphrases": true,
+    "w7_graph_path_witnesses_independently_certified": true,
+    "w8_exact_rational_sparse_recurrence_and_nonnormal_counterexamples_verified": true,
+    "w8_unseen_h16_linear_answer_evolution_certified_despite_high_full_state_error": true,
+    "w9_single_mean_collapses_while_multihypothesis_and_branching_preserve_both_modes": true
+  },
+  "w7_continuous_latent_reasoning": {
+    "architecture_comparison_arith": [
+      {
+        "held_out_id_verified_acc": 0.875,
+        "held_out_ood_len78_acc": 0.1406,
+        "inference_batch320_ms": 3.803,
+        "latent_state_bytes_per_example": 384,
+        "param_count": 193208,
+        "train_steps": 1900,
+        "train_wall_ms": 8143.19,
+        "variant": "1_Tied_Continuous_Latent_JointLoss",
+        "verified_answers_per_sec": 73622.8
+      },
+      {
+        "held_out_id_verified_acc": 0.1938,
+        "held_out_ood_len78_acc": 0.0906,
+        "inference_batch320_ms": 2.905,
+        "latent_state_bytes_per_example": 384,
+        "param_count": 193208,
+        "train_steps": 1900,
+        "train_wall_ms": 7171.93,
+        "variant": "2_Tied_Continuous_Latent_AnswerOnlyLoss",
+        "verified_answers_per_sec": 21341.6
+      },
+      {
+        "dev_frozen_halt_threshold": 0.85,
+        "held_out_id_verified_acc": 0.8656,
+        "inference_batch320_ms": 5.644,
+        "mean_ponder_steps_on_test": 5.9,
+        "variant": "3_Tied_Continuous_Latent_DevFrozen_Adaptive"
+      },
+      {
+        "held_out_id_verified_acc": 0.1562,
+        "held_out_ood_len78_acc": 0.125,
+        "inference_batch320_ms": 3.272,
+        "latent_state_bytes_per_example": 4,
+        "param_count": 194744,
+        "train_steps": 1900,
+        "train_wall_ms": 9770.08,
+        "variant": "4_VQ_Latent_K16",
+        "verified_answers_per_sec": 15281.6
+      },
+      {
+        "held_out_id_verified_acc": 0.25,
+        "held_out_ood_len78_acc": 0.1625,
+        "inference_batch320_ms": 3.318,
+        "latent_state_bytes_per_example": 6,
+        "param_count": 199352,
+        "train_steps": 1900,
+        "train_wall_ms": 9705.9,
+        "variant": "5_VQ_Latent_K64",
+        "verified_answers_per_sec": 24114.2
+      },
+      {
+        "held_out_id_verified_acc": 0.1625,
+        "held_out_ood_len78_acc": 0.1219,
+        "inference_batch320_ms": 3.389,
+        "latent_state_bytes_per_example": 8,
+        "param_count": 217784,
+        "train_steps": 1900,
+        "train_wall_ms": 9606.36,
+        "variant": "6_VQ_Latent_K256",
+        "verified_answers_per_sec": 15343.4
+      },
+      {
+        "held_out_id_verified_acc": 0.1656,
+        "held_out_ood_len78_acc": 0.1313,
+        "inference_batch320_ms": 2.956,
+        "latent_state_bytes_per_example": 384,
+        "param_count": 230168,
+        "train_steps": 1900,
+        "train_wall_ms": 8546.56,
+        "variant": "7_Byte_Patch4_Continuous_Latent",
+        "verified_answers_per_sec": 17932.2
+      },
+      {
+        "held_out_id_verified_acc": 0.2188,
+        "held_out_ood_len78_acc": 0.1812,
+        "inference_batch320_ms": 0.873,
+        "latent_state_bytes_per_example": 384,
+        "param_count": 193208,
+        "train_steps": 1900,
+        "train_wall_ms": 3042.02,
+        "variant": "8_No_Loop_FFN_0Steps",
+        "verified_answers_per_sec": 80206.3
+      },
+      {
+        "held_out_id_verified_acc": 0.4219,
+        "held_out_ood_len78_acc": 0.1437,
+        "inference_batch320_ms": 4.185,
+        "param_count": 151859,
+        "train_steps": 2257,
+        "train_wall_ms": 8144.36,
+        "variant": "9_Conventional_Untied_Transformer_EqualTrainWall",
+        "verified_answers_per_sec": 32259.0
+      },
+      {
+        "held_out_id_verified_acc": 0.8812,
+        "held_out_ood_len78_acc": 0.1313,
+        "inference_batch320_ms": 2.293,
+        "param_count": 113971,
+        "train_wall_ms": 3362.46,
+        "variant": "10_Discrete_Scratchpad_Autoregressive",
+        "verified_answers_per_sec": 122985.2
+      },
+      {
+        "held_out_id_verified_acc": 0.1344,
+        "variant": "11_Random_Frozen_Latent_Reservoir"
+      },
+      {
+        "held_out_id_verified_acc": 0.3375,
+        "inference_batch320_ms": 2.558,
+        "variant": "12_Masked_Denoising_Iterative_3Pass"
+      }
+    ],
+    "causal_interventions": {
+      "1_shuffled_latents_across_examples_acc": 0.0688,
+      "2_accuracy_by_loop_step": {
+        "step_0": 0.1094,
+        "step_1": 0.0813,
+        "step_2": 0.1062,
+        "step_4": 0.4938,
+        "step_6": 0.875
+      },
+      "3_swap_same_answer_different_evidence_acc": 0.875,
+      "4_perturb_answer_subspace_norm18_acc": 0.4906,
+      "4_perturb_orthogonal_nuisance_subspace_norm18_acc": 0.875,
+      "5_no_input_control_acc": 0.1094,
+      "6_shuffled_label_trained_test_acc": 0.1062,
+      "baseline_unperturbed_acc": 0.875
+    },
+    "honest_continuity_vs_vector_quantization": {
+      "continuity_beats_small_codebook_vq16": true,
+      "continuous_id_acc": 0.875,
+      "vq16_id_acc": 0.1562,
+      "vq256_id_acc": 0.1625,
+      "vq256_ties_continuity": false,
+      "vq64_id_acc": 0.25
+    },
+    "paraphrase_and_notation_transfer": {
+      "natural_language_paraphrase_heldout_acc": 0.9469,
+      "zeroshot_unseen_postfix_syntax_acc_honest_limit": 0.1625
+    },
+    "secondary_4_task_families": {
+      "ambiguous_late_disambiguation": {
+        "held_out_acc": 0.0625
+      },
+      "delayed_associative_retrieval": {
+        "held_out_acc": 0.3125
+      },
+      "graph_reachability_with_witness": {
+        "answer_only_batch_ms": 1.849,
+        "held_out_reachability_acc": 0.9125,
+        "independently_certified_path_witness_rate": 0.8,
+        "witness_decode_and_verify_extra_ms": 0.435
+      },
+      "nonlinear_recurrence_query_observable": {
+        "held_out_acc": 0.3625
+      }
+    }
+  },
+  "w8_and_w14_4_koopman_linear_answer_evolution": {
+    "certified_answer_with_high_full_state_error_witness": {
+      "h16_full_state_mse": 0.5407,
+      "h16_verified_answer_acc": 1.0,
+      "lift": "3_Symmetry_Invariant_LowDim_[y-x2,k,1]"
+    },
+    "exact_rational_sparse_recurrence_reconstruction": {
+      "reconstructed_coefficients_q_and_k": [
+        "0",
+        "-1",
+        "0",
+        "0",
+        "0",
+        "3"
+      ],
+      "symbolic_121_grid_exact_zero_residual": true
+    },
+    "observable_lift_sweep_incl_unseen_h12_h16": {
+      "1_Identity_Affine_[z,k,1]": {
+        "horizons": {
+          "h_1": {
+            "full_state_reconstruction_mse": 0.0174,
+            "verified_answer_acc": 0.8133
+          },
+          "h_12": {
+            "full_state_reconstruction_mse": 0.12527,
+            "verified_answer_acc": 0.6767
+          },
+          "h_16": {
+            "full_state_reconstruction_mse": 0.41537,
+            "verified_answer_acc": 0.4433
+          },
+          "h_2": {
+            "full_state_reconstruction_mse": 0.02553,
+            "verified_answer_acc": 0.8367
+          },
+          "h_4": {
+            "full_state_reconstruction_mse": 0.03484,
+            "verified_answer_acc": 0.8333
+          },
+          "h_8": {
+            "full_state_reconstruction_mse": 0.06555,
+            "verified_answer_acc": 0.7633
+          }
+        },
+        "lift_dim": 12,
+        "operator_cond_number": 3.818,
+        "verified_answers_per_sec": 5527422.1
+      },
+      "2_Polynomial_Deg2_[z,z2,xy,k,1]": {
+        "horizons": {
+          "h_1": {
+            "full_state_reconstruction_mse": 0.01039,
+            "verified_answer_acc": 1.0
+          },
+          "h_12": {
+            "full_state_reconstruction_mse": 0.11528,
+            "verified_answer_acc": 1.0
+          },
+          "h_16": {
+            "full_state_reconstruction_mse": 0.40386,
+            "verified_answer_acc": 1.0
+          },
+          "h_2": {
+            "full_state_reconstruction_mse": 0.01322,
+            "verified_answer_acc": 1.0
+          },
+          "h_4": {
+            "full_state_reconstruction_mse": 0.02111,
+            "verified_answer_acc": 1.0
+          },
+          "h_8": {
+            "full_state_reconstruction_mse": 0.05271,
+            "verified_answer_acc": 1.0
+          }
+        },
+        "lift_dim": 18,
+        "operator_cond_number": 9693.485,
+        "verified_answers_per_sec": 8076283.0
+      },
+      "3_Symmetry_Invariant_LowDim_[y-x2,k,1]": {
+        "horizons": {
+          "h_1": {
+            "full_state_reconstruction_mse": 0.33359,
+            "verified_answer_acc": 1.0
+          },
+          "h_12": {
+            "full_state_reconstruction_mse": 0.45722,
+            "verified_answer_acc": 1.0
+          },
+          "h_16": {
+            "full_state_reconstruction_mse": 0.5407,
+            "verified_answer_acc": 1.0
+          },
+          "h_2": {
+            "full_state_reconstruction_mse": 0.27445,
+            "verified_answer_acc": 1.0
+          },
+          "h_4": {
+            "full_state_reconstruction_mse": 0.25753,
+            "verified_answer_acc": 1.0
+          },
+          "h_8": {
+            "full_state_reconstruction_mse": 0.34097,
+            "verified_answer_acc": 1.0
+          }
+        },
+        "lift_dim": 3,
+        "operator_cond_number": 2.618,
+        "verified_answers_per_sec": 10334930.1
+      },
+      "4_Delay_Coordinate_[z_t,z_{t-1},k,1]": {
+        "horizons": {
+          "h_1": {
+            "full_state_reconstruction_mse": 0.0163,
+            "verified_answer_acc": 0.8233
+          },
+          "h_12": {
+            "full_state_reconstruction_mse": 0.12278,
+            "verified_answer_acc": 0.7267
+          },
+          "h_16": {
+            "full_state_reconstruction_mse": 0.35932,
+            "verified_answer_acc": 0.5267
+          },
+          "h_2": {
+            "full_state_reconstruction_mse": 0.0241,
+            "verified_answer_acc": 0.8433
+          },
+          "h_4": {
+            "full_state_reconstruction_mse": 0.03349,
+            "verified_answer_acc": 0.8533
+          },
+          "h_8": {
+            "full_state_reconstruction_mse": 0.06416,
+            "verified_answer_acc": 0.7867
+          }
+        },
+        "lift_dim": 16,
+        "operator_cond_number": 107.007,
+        "verified_answers_per_sec": 7470306.1
+      },
+      "5_Random_Nonlinear_Features": {
+        "horizons": {
+          "h_1": {
+            "full_state_reconstruction_mse": 2.61771,
+            "verified_answer_acc": 0.12
+          },
+          "h_12": {
+            "full_state_reconstruction_mse": 50.01402,
+            "verified_answer_acc": 0.03
+          },
+          "h_16": {
+            "full_state_reconstruction_mse": 91.84329,
+            "verified_answer_acc": 0.0733
+          },
+          "h_2": {
+            "full_state_reconstruction_mse": 2.71748,
+            "verified_answer_acc": 0.0733
+          },
+          "h_4": {
+            "full_state_reconstruction_mse": 4.02419,
+            "verified_answer_acc": 0.0467
+          },
+          "h_8": {
+            "full_state_reconstruction_mse": 16.01689,
+            "verified_answer_acc": 0.05
+          }
+        },
+        "lift_dim": 25,
+        "operator_cond_number": 236244.11,
+        "verified_answers_per_sec": 411507.6
+      },
+      "6_Constant_Uninformative_Readout": {
+        "horizons": {
+          "h_1": {
+            "full_state_reconstruction_mse": 6.98794,
+            "verified_answer_acc": 0.0433
+          },
+          "h_12": {
+            "full_state_reconstruction_mse": 69.18303,
+            "verified_answer_acc": 0.0633
+          },
+          "h_16": {
+            "full_state_reconstruction_mse": 117.0267,
+            "verified_answer_acc": 0.05
+          },
+          "h_2": {
+            "full_state_reconstruction_mse": 5.38364,
+            "verified_answer_acc": 0.05
+          },
+          "h_4": {
+            "full_state_reconstruction_mse": 6.35736,
+            "verified_answer_acc": 0.0567
+          },
+          "h_8": {
+            "full_state_reconstruction_mse": 25.97803,
+            "verified_answer_acc": 0.0433
+          }
+        },
+        "lift_dim": 1,
+        "operator_cond_number": 1.0,
+        "verified_answers_per_sec": 756677.5
+      }
+    },
+    "smallest_counterexamples_to_overstrong_guarantees": {
+      "identical_lift_distinct_query_answer": {
+        "divergent_x1_values": [
+          7,
+          13
+        ],
+        "shared_invariant_lift_q": 5,
+        "state_A": [
+          1,
+          6
+        ],
+        "state_B": [
+          2,
+          9
+        ]
+      },
+      "nonnormal_jordan_transient_growth_rho_0p9": {
+        "operator_2norms_at_n_1_4_10_40": [
+          4.1932,
+          11.7008,
+          15.5047,
+          2.6278
+        ],
+        "spectral_radius": 0.9,
+        "transient_amplification_above_1": true
+      }
+    },
+    "w14_4_w2_hysteresis_skip_vs_full_rollout": {
+      "no_switch_full_6step_verified_acc": 0.875,
+      "no_switch_verified_answers_per_sec": 85847.9,
+      "w2_hysteresis_koopman_skip_fraction": 0.025,
+      "w2_hysteresis_verified_acc": 0.8531,
+      "w2_hysteresis_verified_answers_per_sec": 60446.2
+    },
+    "w7_neural_trajectory_7_operators": {
+      "1_Single_Koopman_K4": {
+        "latent_state_mse": 1.57264,
+        "verified_acc_at_h4_from_z2": 0.1062,
+        "verified_answers_per_sec": 345908.9
+      },
+      "2_Phase_Dependent_K2to6": {
+        "latent_state_mse": 1.44588,
+        "verified_acc_at_h4_from_z2": 0.0875,
+        "verified_answers_per_sec": 377105.9
+      },
+      "3_Input_Controlled_Koopman_K4": {
+        "latent_state_mse": 1.48116,
+        "verified_acc_at_h4_from_z2": 0.125,
+        "verified_answers_per_sec": 175792.7
+      },
+      "4_Direct_Horizon4_Head": {
+        "latent_state_mse": 1.38571,
+        "verified_acc_at_h4_from_z2": 0.1094,
+        "verified_answers_per_sec": 685158.9
+      },
+      "5_LowRank_r16_Operator": {
+        "latent_state_mse": 1.4028,
+        "verified_acc_at_h4_from_z2": 0.1094,
+        "verified_answers_per_sec": 687955.8
+      },
+      "6_Block_Rotation_Orthogonal": {
+        "latent_state_mse": 2.47037,
+        "verified_acc_at_h4_from_z2": 0.0969,
+        "verified_answers_per_sec": 1553243.0
+      },
+      "7_V1_Hadamard_Butterfly_Operator": {
+        "latent_state_mse": 1.49862,
+        "verified_acc_at_h4_from_z2": 0.1187,
+        "verified_answers_per_sec": 27139.6
+      },
+      "noncommutation_frobenius_norm_K2K3_minus_K3K2": 23.44971
+    }
+  },
+  "w9_multiple_futures_and_selective_decoding": {
+    "methods": {
+      "1_Single_Latent_Mean": {
+        "both_modes_survive_rate": 0.0,
+        "invalid_midpoint_collapse_rate": 1.0,
+        "ms_per_verified_correct_answer": "INFINITE_COLLAPSED",
+        "post_disambiguation_exact_acc": 0.0,
+        "pre_disambiguation_valid_solution_rate": 0.0,
+        "total_wall_ms": 0.599
+      },
+      "2_Weighted_M4_Hypothesis_Set": {
+        "both_modes_survive_rate": 1.0,
+        "invalid_midpoint_collapse_rate": 0.0,
+        "ms_per_verified_correct_answer": 0.0146,
+        "post_disambiguation_exact_acc": 1.0,
+        "pre_disambiguation_valid_solution_rate": 1.0,
+        "total_wall_ms": 2.342
+      },
+      "3_Reserved_Fallback_Branching": {
+        "both_modes_survive_rate": 1.0,
+        "invalid_midpoint_collapse_rate": 0.0,
+        "ms_per_verified_correct_answer": 0.0039,
+        "post_disambiguation_exact_acc": 1.0,
+        "pre_disambiguation_valid_solution_rate": 1.0,
+        "total_wall_ms": 0.63
+      },
+      "4_Latent_Energy_EBM_4Seed": {
+        "both_modes_survive_rate": 0.8688,
+        "ms_per_verified_correct_answer": 0.0544,
+        "post_disambiguation_exact_acc": 0.9313,
+        "total_wall_ms": 8.112
+      },
+      "5_Discrete_Token_Beam4": {
+        "both_modes_survive_rate": 1.0,
+        "ms_per_verified_correct_answer": 0.0093,
+        "post_disambiguation_exact_acc": 1.0,
+        "total_wall_ms": 1.492
+      }
+    },
+    "n_bimodal_test_instances": 160,
+    "ranking_vs_truth_note": "Exact quadratic-residue branches are pruned by independent modular verification (`W10.B`), whereas open-ended candidate likelihood/energy ranking before disambiguation reflects prior plausibility only and makes zero truth claim."
+  }
+}

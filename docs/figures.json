@@ -238,7 +238,7 @@
     "parts": [
       {
         "label": "Replicated",
-        "value": 78,
+        "value": 79,
         "entity": "champion",
         "note": "holds at n≥3 paired seeds"
       },
@@ -267,7 +267,7 @@
         "note": "withdrawn in writing"
       }
     ],
-    "fence": "docs/FINDINGS.md · 569 curated claims · recounted from the source at build time",
+    "fence": "docs/FINDINGS.md · 570 curated claims · recounted from the source at build time",
     "fence_ids": []
   }
 }

@@ -1,0 +1,580 @@
+{
+  "anonymous_input_sha256": "4a1b305bd94071058bb67917db3176241e2208483517b083f3e62c30e835d6b3",
+  "blind_output_sha256": "abb9e3e23c54cc77ca5555935ca084ffcb60a5474f75c40f75c9d3d77d26f021",
+  "blind_proposer_output": {
+    "blind_proposer_module": "llmopt/weightspace/phase_w16_blind_structure_proposer.py",
+    "blind_proposer_sha256": "1d40e4f845b5a71d8eff04c2bcb1900a0c9c69051bb7c8254c3139776305d061",
+    "clean_allowlist_enforced": true,
+    "n_tasks": 20,
+    "results": [
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "1",
+            "rejected_program": "bit=1,delta=-1,unif=False,thresh=0"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=1), thresh=0))",
+          "forgotten_max_length_at_encode": 0,
+          "include_uniform_flag": true,
+          "step_delta": -1,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-1)",
+          "target_bit": 1,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 7.847,
+        "task_uid": "anon_task_01",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "1",
+            "rejected_program": "bit=1,delta=-1,unif=False,thresh=1"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=1), thresh=1))",
+          "forgotten_max_length_at_encode": 1,
+          "include_uniform_flag": true,
+          "step_delta": -1,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-1)",
+          "target_bit": 1,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 5.102,
+        "task_uid": "anon_task_02",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "1",
+            "rejected_program": "bit=1,delta=-1,unif=False,thresh=4"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=1), thresh=4))",
+          "forgotten_max_length_at_encode": 4,
+          "include_uniform_flag": true,
+          "step_delta": -1,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-1)",
+          "target_bit": 1,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 6.328,
+        "task_uid": "anon_task_03",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "1",
+            "rejected_program": "bit=1,delta=-1,unif=False,thresh=16"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=1), thresh=16))",
+          "forgotten_max_length_at_encode": 16,
+          "include_uniform_flag": true,
+          "step_delta": -1,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-1)",
+          "target_bit": 1,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 11.709,
+        "task_uid": "anon_task_04",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "1",
+            "rejected_program": "bit=1,delta=-1,unif=False,thresh=64"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=1), thresh=64))",
+          "forgotten_max_length_at_encode": 64,
+          "include_uniform_flag": true,
+          "step_delta": -1,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-1)",
+          "target_bit": 1,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 32.405,
+        "task_uid": "anon_task_05",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "1",
+            "rejected_program": "bit=1,delta=-1,unif=False,thresh=4"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=1), thresh=4))",
+          "forgotten_max_length_at_encode": 4,
+          "include_uniform_flag": true,
+          "step_delta": -1,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-1)",
+          "target_bit": 1,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 6.177,
+        "task_uid": "anon_task_06",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "0",
+            "rejected_program": "bit=0,delta=-1,unif=False,thresh=4"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "L_minus_sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=0), thresh=4))",
+          "forgotten_max_length_at_encode": 4,
+          "include_uniform_flag": true,
+          "step_delta": -1,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-1)",
+          "target_bit": 0,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 6.363,
+        "task_uid": "anon_task_07",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "1111",
+            "rejected_program": "bit=1,delta=-1,unif=False,thresh=2"
+          },
+          {
+            "counterexample_ring": "1111",
+            "rejected_program": "bit=1,delta=-1,unif=False,thresh=0"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "two_times_count_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=1), thresh=2))",
+          "forgotten_max_length_at_encode": 2,
+          "include_uniform_flag": true,
+          "step_delta": -1,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-1)",
+          "target_bit": 1,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 18.428,
+        "task_uid": "anon_task_08",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "1",
+            "rejected_program": "bit=1,delta=-1,unif=False,thresh=3"
+          },
+          {
+            "counterexample_ring": "01111",
+            "rejected_program": "bit=1,delta=-1,unif=True,thresh=3"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=1), thresh=6))",
+          "forgotten_max_length_at_encode": 6,
+          "include_uniform_flag": true,
+          "step_delta": -2,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-2)",
+          "target_bit": 1,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 6.518,
+        "task_uid": "anon_task_09",
+        "verified_all_L_all_t": true
+      },
+      {
+        "affine_coeffs_L_and_lags": [
+          "0",
+          "1"
+        ],
+        "discovered_class": "tier1_scalar_affine_recurrence",
+        "lag_order": 1,
+        "proposer_wall_ms": 2.03,
+        "task_uid": "anon_task_10",
+        "verified_all_L_all_t": true
+      },
+      {
+        "affine_coeffs_L_and_lags": [
+          "1",
+          "-1"
+        ],
+        "discovered_class": "tier1_scalar_affine_recurrence",
+        "lag_order": 1,
+        "proposer_wall_ms": 2.008,
+        "task_uid": "anon_task_11",
+        "verified_all_L_all_t": true
+      },
+      {
+        "affine_coeffs_L_and_lags": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "discovered_class": "tier1_scalar_affine_recurrence",
+        "lag_order": 4,
+        "proposer_wall_ms": 10.934,
+        "task_uid": "anon_task_12",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "1",
+            "rejected_program": "bit=1,delta=-1,unif=False,thresh=4"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=1), thresh=4))",
+          "forgotten_max_length_at_encode": 4,
+          "include_uniform_flag": true,
+          "step_delta": -1,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-1)",
+          "target_bit": 1,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 7.51,
+        "task_uid": "anon_task_13",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "1",
+            "rejected_program": "bit=1,delta=-2,unif=False,thresh=4"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=1), thresh=4))",
+          "forgotten_max_length_at_encode": 4,
+          "include_uniform_flag": true,
+          "step_delta": -2,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-2)",
+          "target_bit": 1,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 6.705,
+        "task_uid": "anon_task_14",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "0",
+            "rejected_program": "bit=0,delta=-1,unif=False,thresh=3"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "L_minus_sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=0), thresh=3))",
+          "forgotten_max_length_at_encode": 3,
+          "include_uniform_flag": true,
+          "step_delta": -1,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-1)",
+          "target_bit": 0,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 7.034,
+        "task_uid": "anon_task_15",
+        "verified_all_L_all_t": true
+      },
+      {
+        "affine_coeffs_L_and_lags": [
+          "0",
+          "1"
+        ],
+        "discovered_class": "tier1_scalar_affine_recurrence",
+        "lag_order": 1,
+        "proposer_wall_ms": 2.05,
+        "task_uid": "anon_task_16",
+        "verified_all_L_all_t": true
+      },
+      {
+        "cegis_refinements": [
+          {
+            "counterexample_ring": "0",
+            "rejected_program": "bit=0,delta=-2,unif=False,thresh=4"
+          }
+        ],
+        "discovered_class": "tier2_synthesized_sparse_segment_multiset",
+        "program_ast": {
+          "decoder": "L_minus_sum_elements",
+          "encoder": "compress_sorted_rle(filter_gt(group_cyclic_runs(ring, bit=0), thresh=4))",
+          "forgotten_max_length_at_encode": 4,
+          "include_uniform_flag": true,
+          "step_delta": -2,
+          "step_update": "map_add_const_and_filter_pos(lengths, delta=-2)",
+          "target_bit": 0,
+          "unif_opp_to_target": false,
+          "unif_target_to_target": true
+        },
+        "proposer_wall_ms": 5.647,
+        "task_uid": "anon_task_17",
+        "verified_all_L_all_t": true
+      },
+      {
+        "discovered_class": "tier3_finite_horizon_with_collision_witness",
+        "enriched_2site_and_counter_resolves_L_le_10_step4": true,
+        "enriched_collision_if_any": null,
+        "fallback_representation": "packed_raw_ring_bits",
+        "four_scalar_readings_collision": null,
+        "proposer_wall_ms": 23.051,
+        "task_uid": "anon_task_18",
+        "tier2_cegis_attempts": [],
+        "verified_all_L_all_t": false
+      },
+      {
+        "discovered_class": "tier3_finite_horizon_with_collision_witness",
+        "enriched_2site_and_counter_resolves_L_le_10_step4": false,
+        "enriched_collision_if_any": {
+          "divergent_next_values": [
+            7,
+            5
+          ],
+          "ring_A": "0001101111",
+          "ring_B": "0001110111",
+          "ring_length": 10
+        },
+        "fallback_representation": "packed_raw_ring_bits",
+        "four_scalar_readings_collision": {
+          "divergent_next_values": [
+            6,
+            7
+          ],
+          "ring_A": "000100111",
+          "ring_B": "000111001",
+          "ring_length": 9,
+          "shared_4_readings": [
+            4,
+            6,
+            4,
+            4
+          ]
+        },
+        "proposer_wall_ms": 22.095,
+        "task_uid": "anon_task_19",
+        "tier2_cegis_attempts": [],
+        "verified_all_L_all_t": false
+      },
+      {
+        "discovered_class": "tier3_finite_horizon_with_collision_witness",
+        "enriched_2site_and_counter_resolves_L_le_10_step4": false,
+        "enriched_collision_if_any": {
+          "divergent_next_values": [
+            8,
+            10
+          ],
+          "ring_A": "0000010001",
+          "ring_B": "0000100001",
+          "ring_length": 10
+        },
+        "fallback_representation": "packed_raw_ring_bits",
+        "four_scalar_readings_collision": {
+          "divergent_next_values": [
+            8,
+            10
+          ],
+          "ring_A": "0000010001",
+          "ring_B": "0000100001",
+          "ring_length": 10,
+          "shared_4_readings": [
+            2,
+            4,
+            6,
+            6
+          ]
+        },
+        "proposer_wall_ms": 22.827,
+        "task_uid": "anon_task_20",
+        "tier2_cegis_attempts": [],
+        "verified_all_L_all_t": false
+      }
+    ],
+    "total_wall_ms": 212.972
+  },
+  "evaluator_side_task_key_map": {
+    "anon_task_01": {
+      "arity": 3,
+      "hidden_label": "eca_right_erosion_h0",
+      "min_h": 0,
+      "obs": "popcount_ones"
+    },
+    "anon_task_02": {
+      "arity": 3,
+      "hidden_label": "eca_right_erosion_h1",
+      "min_h": 1,
+      "obs": "popcount_ones"
+    },
+    "anon_task_03": {
+      "arity": 3,
+      "hidden_label": "eca_right_erosion_h4",
+      "min_h": 4,
+      "obs": "popcount_ones"
+    },
+    "anon_task_04": {
+      "arity": 3,
+      "hidden_label": "eca_right_erosion_h16",
+      "min_h": 16,
+      "obs": "popcount_ones"
+    },
+    "anon_task_05": {
+      "arity": 3,
+      "hidden_label": "eca_right_erosion_h64",
+      "min_h": 64,
+      "obs": "popcount_ones"
+    },
+    "anon_task_06": {
+      "arity": 3,
+      "hidden_label": "reflected_left_erosion_h4",
+      "min_h": 4,
+      "obs": "popcount_ones"
+    },
+    "anon_task_07": {
+      "arity": 3,
+      "hidden_label": "color_conjugate_zero_erosion_h4",
+      "min_h": 4,
+      "obs": "popcount_ones"
+    },
+    "anon_task_08": {
+      "arity": 3,
+      "hidden_label": "boundary_count_erosion_h2",
+      "min_h": 2,
+      "obs": "adjacent_xor_edges"
+    },
+    "anon_task_09": {
+      "arity": 3,
+      "hidden_label": "two_sided_erosion_delta_minus2_h3",
+      "min_h": 3,
+      "obs": "popcount_ones"
+    },
+    "anon_task_10": {
+      "arity": 3,
+      "hidden_label": "shift_conservation_170",
+      "min_h": 0,
+      "obs": "popcount_ones"
+    },
+    "anon_task_11": {
+      "arity": 3,
+      "hidden_label": "complement_alternating_85",
+      "min_h": 0,
+      "obs": "popcount_ones"
+    },
+    "anon_task_12": {
+      "arity": 3,
+      "hidden_label": "lag_recurrence_rule38",
+      "min_h": 0,
+      "obs": "popcount_ones"
+    },
+    "anon_task_13": {
+      "arity": 4,
+      "hidden_label": "arity4_two_site_and_h4",
+      "min_h": 4,
+      "obs": "popcount_ones"
+    },
+    "anon_task_14": {
+      "arity": 4,
+      "hidden_label": "arity4_three_site_and_delta_minus2_h2",
+      "min_h": 2,
+      "obs": "popcount_ones"
+    },
+    "anon_task_15": {
+      "arity": 4,
+      "hidden_label": "arity4_two_site_or_dual_zero_runs_h3",
+      "min_h": 3,
+      "obs": "popcount_ones"
+    },
+    "anon_task_16": {
+      "arity": 4,
+      "hidden_label": "arity4_shift_invariant",
+      "min_h": 0,
+      "obs": "popcount_ones"
+    },
+    "anon_task_17": {
+      "arity": 3,
+      "hidden_label": "stress_run_merging_dual_zero_254",
+      "min_h": 2,
+      "obs": "popcount_ones"
+    },
+    "anon_task_18": {
+      "arity": 3,
+      "hidden_label": "stress_parity_cancelling_xor_90",
+      "min_h": 0,
+      "obs": "popcount_ones"
+    },
+    "anon_task_19": {
+      "arity": 3,
+      "hidden_label": "stress_chaotic_nonlinear_30",
+      "min_h": 0,
+      "obs": "popcount_ones"
+    },
+    "anon_task_20": {
+      "arity": 3,
+      "hidden_label": "stress_turing_complete_110",
+      "min_h": 0,
+      "obs": "popcount_ones"
+    }
+  },
+  "executed_before_evaluator_only_inspection": true,
+  "experiment_id": "phase_w16b_blind_clean_room_proposer_run_2026_12_20w",
+  "files_present_in_clean_room": [
+    "anonymous_tasks.json",
+    "blind_outputs.json",
+    "blind_proposer.py"
+  ],
+  "proposer_source_sha256": "1d40e4f845b5a71d8eff04c2bcb1900a0c9c69051bb7c8254c3139776305d061",
+  "python_isolated_flag": "-I",
+  "subprocess_env_keys": [
+    "PATH"
+  ],
+  "subprocess_returncode": 0,
+  "total_wall_s": 0.247
+}

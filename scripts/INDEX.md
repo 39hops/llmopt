@@ -1552,6 +1552,13 @@ rjob — job-ID-based remote/local run management (2026-08-01).
 - `clean(jid)`
 - `main()`
 
+### scripts/run_w16b_blind_clean_subprocess.py
+Execute Phase W16b Blind Proposer in an Isolated Clean Subprocess BEFORE Touching `evaluator_only/`.
+
+- `_bits_from_int(val: int, width: int) -> list[int]` — Convert rule integer `val` to truth-table bit array `[tt[0], tt[1], ..., tt[width-1]]`
+- `build_anonymous_blind_suite() -> tuple[dict[str, Any], dict[str, dict[str, Any]]]` — Construct 20 anonymous truth-table tasks spanning:
+- `main() -> int`
+
 ### scripts/sol_enrich_results.py
 Build Sol's maturity-enriched, read-only copy of the results index.
 
@@ -2565,6 +2572,56 @@ Run Phase V8: Analytic Continuation, Flint Hills Stress, Noncommuting SO(3) Powe
 Run Phase V9: Human-Checkable Proof Map, Second Checker, Literature Patterns, Self-Discovery & Lean 260/260.
 
 - `main() -> None`
+
+### scripts/study_phase_w0_audit_and_stage1_stream_replay.py
+Driver for Phase W0 (`W0a` Corrected-Source Audit Package + `W0b` `MOD5-STAGE1-FULL-STREAM-REPLAY-0`).
+
+- `main() -> None`
+
+### scripts/study_phase_w10_minimum_sufficient_and_axiom_checker.py
+Driver for Phase W10 (`Minimum Sufficient Representation & Independent Axiom Answer Checker`).
+
+- `main() -> None`
+
+### scripts/study_phase_w13_metal_butterfly_triad_ladder.py
+Driver for Phase W13 (`W13a` V3 Baseline & Crossed Vocab + `W13b` `METAL-BUTTERFLY-TRIAD-D512-0` Width Ladder).
+
+- `main() -> None`
+
+### scripts/study_phase_w15_nonlinear_flow_prediction.py
+CLI driver for Phase W15 (`Nonlinear 3D Flow Prediction with Independent Solver Acceptance`).
+
+- `main() -> int`
+
+### scripts/study_phase_w16_eca_replication_gate_ablations_and_rule136.py
+CLI driver for Phase W16 (`4-Archive ECA Replication, Gate Ablations, Clean-Room Blind Proposer & Rule 136`).
+
+- `main() -> int`
+
+### scripts/study_phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd.py
+CLI driver for Phase W1, W2, W3, W11, and W12 (`Fast-Forwarding, Controller, Discovery, Implicit Kernels & kEDMD`).
+
+- `main() -> int`
+
+### scripts/study_phase_w4_live_qwen_koopman_skipping.py
+Driver for Phase W4 (`Can a Koopman Model Accelerate an Actual LLM?` on live Qwen2.5-0.5B + Qwen3-30B-A3B).
+
+- `main() -> None`
+
+### scripts/study_phase_w5_w6_w14_certificates_memory_and_next_state.py
+CLI driver for Phase W5, W6, and W14 (`Winner Certificates, KV Memory Policies & Next-State Counterexamples`).
+
+- `main() -> int`
+
+### scripts/study_phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture.py
+CLI driver for Phase W7, W8, W9, and W14.4 (`Continuous Latent Reasoning, Koopman Answer Evolution & Multiple Futures`).
+
+- `main() -> int`
+
+### scripts/study_phase_w_lean_formal_certificates.py
+CLI driver for Phase W Lean 4 Formal Certificates (`PW_CERT_1` through `PW_CERT_8`).
+
+- `main() -> int`
 
 ### scripts/study_physics_distill_lang_bridge_and_qwen_atlas.py
 Phase E Priorities 7 & 8 (`§9 MATH-IR-PHYSICS-DISTILL-1`, `§11 LANGUAGE-COMPRESSION-BRIDGE-0`, and `§12 QWEN38-BILINEAR-ATLAS-1`).

@@ -1,7 +1,7 @@
 # Session Handoff — `2026-12-19-1-phase-v-representation-metal-and-navier-stokes`
 
 - **Date / Machine:** `2026-12-19`, Mac (`Apple M3 Pro`, 36 GB unified memory, `applegpu_g15s`).
-- **Active Branch:** `feat/phase-v-representation-metal-and-navier-stokes` (local only; PR #33 local repair branch `feat/phase-t-discovery-search-controls-and-errata` @ `0c5eff37a481862459a5c8ba9883a1502343b018` preserved unmerged and unpushed per relay governance; `llmopt/lab/qserve.py` and `/Users/artin/code/axiom` @ `69c6c0babffb` `IV=11` untouched).
+- **Active Branch:** `feat/phase-v-representation-metal-and-navier-stokes` (local only; PR #33 local repair branch `feat/phase-t-discovery-search-controls-and-errata` @ `0c5eff37a481862459a5c8ba9883a1502343b018` preserved unmerged and unpushed per relay governance; `llmopt/lab/qserve.py` and sibling `../axiom` @ `69c6c0babffb` `IV=11` untouched).
 - **RESULTS.md Anchors:**
   - `AMENDMENT PR33-INDEPENDENT-AUDIT-CLOSURE-2026-12-19V` (`RESULTS.md` L90793)
   - `AMENDMENT PHASE-U-V0-INTEGRATION-AND-EXIT-GATE-2026-12-19V` (`RESULTS.md` L90810)

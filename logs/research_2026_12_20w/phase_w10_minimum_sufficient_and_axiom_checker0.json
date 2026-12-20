@@ -1,0 +1,272 @@
+{
+  "all_verdicts_pass": true,
+  "evaluation_module": "llmopt/weightspace/phase_w10_minimum_sufficient_and_axiom_checker.py",
+  "evaluation_module_sha256": "f05656a3f885b2e5dcb30383e90445f4ab3115d6fae89eedcccf5a36bd7b7e4b",
+  "experiment_id": "phase_w10_minimum_sufficient_representation_and_axiom_checker_2026_12_20w",
+  "peak_rss_bytes": 39387136,
+  "registered_study": "PHASE-W10-MINIMUM-SUFFICIENT-AND-AXIOM-CHECKER-0",
+  "scipy_imported": false,
+  "total_wall_s": 6.753,
+  "w10a_question_vs_state_lower_bounds": {
+    "per_query_lower_bounds": [
+      {
+        "achieved_zero_error_bits": 1,
+        "decoder_lookup_metadata_bytes": 16,
+        "distinct_required_answers": 2,
+        "external_memory_bytes": 0,
+        "model_weights_bytes": 0,
+        "one_bit_below_lower_bound_bits": 0,
+        "pigeonhole_collision_witness": {
+          "answer_a": "0",
+          "answer_b": "1",
+          "code": 0,
+          "state_a": [
+            -4,
+            -4,
+            -4,
+            -2
+          ],
+          "state_b": [
+            -4,
+            -3,
+            -4,
+            -2
+          ]
+        },
+        "proved_min_code_bits": 1,
+        "query_name": "1_sign",
+        "state_space_cardinality": 2048
+      },
+      {
+        "achieved_zero_error_bits": 1,
+        "decoder_lookup_metadata_bytes": 16,
+        "distinct_required_answers": 2,
+        "external_memory_bytes": 0,
+        "model_weights_bytes": 0,
+        "one_bit_below_lower_bound_bits": 0,
+        "pigeonhole_collision_witness": {
+          "answer_a": "0",
+          "answer_b": "1",
+          "code": 0,
+          "state_a": [
+            -4,
+            -4,
+            -4,
+            -2
+          ],
+          "state_b": [
+            -4,
+            -2,
+            -4,
+            -2
+          ]
+        },
+        "proved_min_code_bits": 1,
+        "query_name": "2_threshold_ge_4",
+        "state_space_cardinality": 2048
+      },
+      {
+        "achieved_zero_error_bits": 5,
+        "decoder_lookup_metadata_bytes": 200,
+        "distinct_required_answers": 25,
+        "external_memory_bytes": 0,
+        "model_weights_bytes": 0,
+        "one_bit_below_lower_bound_bits": 4,
+        "pigeonhole_collision_witness": {
+          "answer_a": "-2",
+          "answer_b": "7",
+          "code": 6,
+          "state_a": [
+            -4,
+            -4,
+            -4,
+            -2
+          ],
+          "state_b": [
+            -4,
+            -1,
+            -4,
+            -2
+          ]
+        },
+        "proved_min_code_bits": 5,
+        "query_name": "3_value_q_t3",
+        "state_space_cardinality": 2048
+      },
+      {
+        "achieved_zero_error_bits": 5,
+        "decoder_lookup_metadata_bytes": 256,
+        "distinct_required_answers": 32,
+        "external_memory_bytes": 0,
+        "model_weights_bytes": 0,
+        "one_bit_below_lower_bound_bits": 4,
+        "pigeonhole_collision_witness": {
+          "answer_a": "(-1, -2)",
+          "answer_b": "(0, -2)",
+          "code": 1,
+          "state_a": [
+            -4,
+            -1,
+            -4,
+            -2
+          ],
+          "state_b": [
+            -4,
+            0,
+            -4,
+            -2
+          ]
+        },
+        "proved_min_code_bits": 5,
+        "query_name": "4_witness_x1_x3_pair",
+        "state_space_cardinality": 2048
+      },
+      {
+        "achieved_zero_error_bits": 5,
+        "decoder_lookup_metadata_bytes": 256,
+        "distinct_required_answers": 32,
+        "external_memory_bytes": 0,
+        "model_weights_bytes": 0,
+        "one_bit_below_lower_bound_bits": 4,
+        "pigeonhole_collision_witness": {
+          "answer_a": "(-10, -3, -3)",
+          "answer_b": "(-9, -2, -2)",
+          "code": 1,
+          "state_a": [
+            -4,
+            -4,
+            -4,
+            -2
+          ],
+          "state_b": [
+            -4,
+            -4,
+            -4,
+            -1
+          ]
+        },
+        "proved_min_code_bits": 5,
+        "query_name": "5_future_4step_branch_continuation",
+        "state_space_cardinality": 2048
+      },
+      {
+        "achieved_zero_error_bits": 11,
+        "decoder_lookup_metadata_bytes": 16384,
+        "distinct_required_answers": 2048,
+        "external_memory_bytes": 0,
+        "model_weights_bytes": 0,
+        "one_bit_below_lower_bound_bits": 10,
+        "pigeonhole_collision_witness": {
+          "answer_a": "(3, -1, 2, 1)",
+          "answer_b": "(-4, -1, 2, 1)",
+          "code": 795,
+          "state_a": [
+            -4,
+            -4,
+            1,
+            -2
+          ],
+          "state_b": [
+            -3,
+            -4,
+            -4,
+            -2
+          ]
+        },
+        "proved_min_code_bits": 11,
+        "query_name": "6_entire_state_t3",
+        "state_space_cardinality": 2048
+      }
+    ],
+    "question_revealed_after_5bit_compression": {
+      "aligned_late_query_100pct_recoverable": true,
+      "aligned_late_query_q_t7_collisions": 0,
+      "joint_both_queries_required_bits": 11,
+      "orthogonal_late_query_collision_witness": {
+        "compressed_5bit_code": 0,
+        "state_a": [
+          -4,
+          -4,
+          -4,
+          -2
+        ],
+        "state_b": [
+          -4,
+          -4,
+          -3,
+          -2
+        ],
+        "surprise_answer_a": -12,
+        "surprise_answer_b": -14
+      },
+      "orthogonal_late_query_r_collisions": 1984
+    },
+    "state_space_bits": 11
+  },
+  "w10b_independent_manifest_checker": {
+    "cost_of_proof_vs_direct_calculation": {
+      "direct_calculation_n3_us": 0.385,
+      "direct_calculation_n4000_us": 1197.78,
+      "proof_beats_direct_at_n4000": true,
+      "proof_costs_more_than_direct_at_n3": true,
+      "symbolic_proof_check_us": 121.49
+    },
+    "five_task_classes_results": {
+      "exact_linear_system": "VERIFIED",
+      "global_minimum_sos": "VERIFIED",
+      "greedy_token_cluster_cover": "VERIFIED",
+      "natural_language_checked_subclaims": 1,
+      "natural_language_partial_formal": "UNKNOWN",
+      "repeated_dynamics_axiom_cpp": "VERIFIED",
+      "repeated_dynamics_python": "VERIFIED"
+    },
+    "mutations_rejected": {
+      "mutate_claimed_conclusion": true,
+      "mutate_constant": true,
+      "mutate_domain": true,
+      "mutate_evidence_coverage": true,
+      "mutate_exponent": true,
+      "mutate_input": true,
+      "mutate_strict_inequality": true,
+      "rank_deficient_linear_system_uniqueness": true,
+      "valid_witness_for_wrong_task": true
+    }
+  },
+  "w10c_axiom_probe_and_blind_observable_discovery": {
+    "blind_18_system_discovery_vs_verification": {
+      "formula_plus_axiom_false_accepts_of_6": 0,
+      "formula_plus_axiom_honest_abstentions_of_6": 6,
+      "formula_plus_axiom_true_recovered_of_12": 12,
+      "lookalike_non_closing_systems": 6,
+      "total_blind_systems": 18,
+      "trace_only_spurious_false_accepts_on_lookalikes_of_6": 6,
+      "trace_only_unseen_correct_of_18": 12,
+      "true_closing_systems": 12
+    },
+    "bundled_axiom_probe_control": {
+      "empirical_billion_step_speed_ratio_claimed": false,
+      "o2_matches_ubsan_verbatim": true,
+      "release_o2_passed": true,
+      "ubsan_o1_passed": true
+    }
+  },
+  "w10d_mathematical_reasoning_methods": {
+    "random_chain_observable_shift": {
+      "non_primitive_set_with_2_and_4_exceeds_1_disproof": true,
+      "primes_hit_sum_equals_exact_1": true,
+      "primes_primitive_set_chain_hit_sum": "1",
+      "top_half_33_to_64_primitive_hit_sum_le_1": true
+    },
+    "relation_preserving_map": {
+      "relation_dropping_map_rejected_by_disproof_test": true,
+      "valid_homomorphism_preserves_selected_relations": true
+    },
+    "shared_large_term_cancellation": {
+      "naive_float64_abs_error": 0.8831168831168831,
+      "naive_float64_difference": 0.0,
+      "precision_gain_orders_of_magnitude": 16.36,
+      "symbolic_cancelled_float64_abs_error": 3.892989826607692e-17,
+      "true_rational_difference": "68/77"
+    }
+  }
+}
