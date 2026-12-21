@@ -26,6 +26,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
+import re
 import tempfile
 from typing import Any, Callable
 
@@ -36,6 +37,38 @@ class Mod5ValidationError(ValueError):
 
 class Mod5CacheBindingError(Mod5ValidationError):
     """Raised when a cached Mod-5 certificate stream's metadata does not match expected inputs/code/caps."""
+
+
+_CANONICAL_DECIMAL_INT_RE = re.compile(r"^(0|-?[1-9][0-9]*)\Z")
+
+
+def require_strict_int(
+    val: Any,
+    field_name: str,
+    *,
+    allow_canonical_decimal_str: bool = False,
+    min_val: int | None = None,
+    max_val: int | None = None,
+) -> int:
+    """Reject booleans, floats, and malformed strings before integer conversion (`0` silent truncation)."""
+    if isinstance(val, bool):
+        raise Mod5ValidationError(f"Field `{field_name}` must be an integer, not bool ({val!r})")
+    if isinstance(val, int):
+        iv = val
+    elif allow_canonical_decimal_str and isinstance(val, str):
+        if not _CANONICAL_DECIMAL_INT_RE.match(val):
+            raise Mod5ValidationError(f"Field `{field_name}` is not a canonical signed decimal integer string: {val!r}")
+        iv = int(val, 10)
+    else:
+        raise Mod5ValidationError(
+            f"Field `{field_name}` must be a strict int"
+            f"{' or canonical decimal string' if allow_canonical_decimal_str else ''}, got {type(val).__name__} ({val!r})"
+        )
+    if min_val is not None and iv < min_val:
+        raise Mod5ValidationError(f"Field `{field_name}`={iv} below minimum {min_val}")
+    if max_val is not None and iv > max_val:
+        raise Mod5ValidationError(f"Field `{field_name}`={iv} exceeds maximum {max_val}")
+    return iv
 
 
 # Precompute the 200 spatial permutations of G_200 = (Z_5^2 \rtimes (Z_5^x \times Z_2)) on the 5x5 grid:
@@ -302,12 +335,20 @@ def verify_cache_binding_metadata(
     if not stream_path.exists():
         raise Mod5CacheBindingError(f"Cached certificate stream missing: {stream_path.name}")
     actual_stream_sha = hashlib.sha256(stream_path.read_bytes()).hexdigest()
-    if "expected_stream_sha256" in expected_binding:
+    has_pinned_stream_sha = "expected_stream_sha256" in expected_binding
+    if has_pinned_stream_sha:
         if actual_stream_sha != expected_binding["expected_stream_sha256"]:
             raise Mod5CacheBindingError(
                 f"Pinned historical stream SHA-256 mismatch on {stream_path.name}: "
                 f"{actual_stream_sha[:12]} != {expected_binding['expected_stream_sha256'][:12]}"
             )
+    else:
+        # Replacement / resumed streams without a pinned historical stream SHA MUST supply full provenance!
+        for req_key in ("schema_version", "inputs_sha256", "max_nodes_cap", "solver_code_sha256"):
+            if req_key not in expected_binding or expected_binding[req_key] in (None, ""):
+                raise Mod5CacheBindingError(
+                    f"Replacement stream {stream_path.name} missing required provenance binding key `{req_key}`"
+                )
     doc = sidecar_doc
     if doc is None:
         sp = cache_sidecar_path(stream_path)
@@ -316,11 +357,13 @@ def verify_cache_binding_metadata(
                 doc = json.loads(sp.read_text(encoding="utf-8"))
             except Exception as exc:
                 raise Mod5CacheBindingError(f"Corrupt cache sidecar {sp.name}: {exc}") from exc
-        elif "expected_stream_sha256" not in expected_binding:
+        elif not has_pinned_stream_sha:
             raise Mod5CacheBindingError(f"Missing required cache binding sidecar {sp.name}")
 
     if doc is not None:
         for key in ("schema_version", "inputs_sha256", "max_nodes_cap", "solver_code_sha256"):
+            if not has_pinned_stream_sha and key not in doc:
+                raise Mod5CacheBindingError(f"Sidecar for {stream_path.name} missing required provenance field `{key}`")
             if key in expected_binding and doc.get(key) != expected_binding[key]:
                 raise Mod5CacheBindingError(
                     f"Stale/mismatched cache binding field `{key}` on {stream_path.name}: "
@@ -359,16 +402,21 @@ def validate_stage4_orbit_row_bijection(
     if not isinstance(row["closed"], bool):
         raise Mod5ValidationError(f"Field `closed` must be a boolean, got {type(row['closed']).__name__}")
 
-    oid = int(row["orbit_idx"])
+    oid = require_strict_int(row["orbit_idx"], "orbit_idx", min_val=0)
     if oid != spec.orbit_idx:
         raise Mod5ValidationError(f"Orbit ID mismatch: row has {oid}, expected {spec.orbit_idx}")
-    row_s1, row_s2 = int(row["s1"]), int(row["s2"])
+    row_s1 = require_strict_int(row["s1"], "s1", min_val=0, max_val=MASK_25_ALL)
+    row_s2 = require_strict_int(row["s2"], "s2", min_val=0, max_val=MASK_25_ALL)
     if (row_s1, row_s2) != (spec.s1, spec.s2):
         raise Mod5ValidationError(
             f"Mask pair mismatch on orbit {oid}: row has ({row_s1}, {row_s2}), expected ({spec.s1}, {spec.s2})"
         )
     if "can_s1" in row or "can_s2" in row:
-        if (int(row.get("can_s1", -1)), int(row.get("can_s2", -1))) != (spec.can_s1, spec.can_s2):
+        if "can_s1" not in row or "can_s2" not in row:
+            raise Mod5ValidationError(f"Partial canonical mask fields on orbit {oid}")
+        rc1 = require_strict_int(row["can_s1"], "can_s1", min_val=0, max_val=MASK_25_ALL)
+        rc2 = require_strict_int(row["can_s2"], "can_s2", min_val=0, max_val=MASK_25_ALL)
+        if (rc1, rc2) != (spec.can_s1, spec.can_s2):
             raise Mod5ValidationError(f"Canonical mask mismatch on orbit {oid}")
     if g400_canonical_pair_py(row_s1, row_s2) != (spec.can_s1, spec.can_s2):
         raise Mod5ValidationError(f"Recomputed G_400 canonical pair mismatch on orbit {oid}")
@@ -399,14 +447,23 @@ def validate_stage4_orbit_row_bijection(
         )
 
     supplied_keys: list[ChamberKey] = []
+    parsed_perms: list[tuple[list[int], list[int]]] = []
     for idx_t, pt in enumerate(trees):
         if not isinstance(pt, dict) or "inv_pi" not in pt or "inv_sig" not in pt or "nodes" not in pt:
             raise Mod5ValidationError(f"Malformed chamber tree #{idx_t} on orbit {oid}")
-        ip = tuple(int(x) for x in pt["inv_pi"])
-        isg = tuple(int(x) for x in pt["inv_sig"])
+        raw_pi, raw_sig = pt["inv_pi"], pt["inv_sig"]
+        if not isinstance(raw_pi, (list, tuple)) or not isinstance(raw_sig, (list, tuple)):
+            raise Mod5ValidationError(f"Chamber permutations must be lists/tuples in tree #{idx_t} on orbit {oid}")
+        if len(raw_pi) != 5 or len(raw_sig) != 5:
+            raise Mod5ValidationError(f"Chamber permutation length != 5 in tree #{idx_t} on orbit {oid}")
+        ip = tuple(require_strict_int(x, f"inv_pi[{j}]", min_val=0, max_val=4) for j, x in enumerate(raw_pi))
+        isg = tuple(require_strict_int(x, f"inv_sig[{j}]", min_val=0, max_val=4) for j, x in enumerate(raw_sig))
         if sorted(ip) != [0, 1, 2, 3, 4] or sorted(isg) != [0, 1, 2, 3, 4]:
             raise Mod5ValidationError(f"Invalid S_5 permutation in chamber tree #{idx_t} on orbit {oid}")
+        if not isinstance(pt["nodes"], list):
+            raise Mod5ValidationError(f"Field `nodes` must be a list in tree #{idx_t} on orbit {oid}")
         supplied_keys.append((ip, isg))
+        parsed_perms.append((list(ip), list(isg)))
 
     if len(supplied_keys) != len(set(supplied_keys)):
         raise Mod5ValidationError(f"Duplicate chamber `(inv_pi, inv_sig)` entries on closed orbit {oid}")
@@ -421,9 +478,7 @@ def validate_stage4_orbit_row_bijection(
 
     leaves_tot = 0
     nodes_tot = 0
-    for pt in trees:
-        ip_list = [int(x) for x in pt["inv_pi"]]
-        isg_list = [int(x) for x in pt["inv_sig"]]
+    for pt, (ip_list, isg_list) in zip(trees, parsed_perms):
         res = tree_verifier_fn(spec, ip_list, isg_list, pt["nodes"])
         if not res.get("verified", False):
             raise Mod5ValidationError(
@@ -492,7 +547,7 @@ def validate_stage4_stream_bijection(
             raise Mod5ValidationError(f"Truncated or malformed JSON at {jsonl_path.name}:{line_no}: {exc}") from exc
         if not isinstance(row, dict) or "orbit_idx" not in row:
             raise Mod5ValidationError(f"Missing `orbit_idx` at {jsonl_path.name}:{line_no}")
-        oid = int(row["orbit_idx"])
+        oid = require_strict_int(row["orbit_idx"], "orbit_idx", min_val=0)
         if oid in seen_ids:
             raise Mod5ValidationError(f"Duplicate `orbit_idx={oid}` at {jsonl_path.name}:{line_no}")
         if oid not in target_domain:
@@ -615,7 +670,10 @@ def validate_stage3_partition_identity_bijection(
                     tree_obj = json.loads(s)
                 except Exception as exc:
                     raise Mod5ValidationError(f"Malformed JSON in {s3_path.name}:{line_no}: {exc}") from exc
-                s1, s2 = int(tree_obj["s1"]), int(tree_obj["s2"])
+                if not isinstance(tree_obj, dict) or "s1" not in tree_obj or "s2" not in tree_obj:
+                    raise Mod5ValidationError(f"Missing `s1`/`s2` in {s3_path.name}:{line_no}")
+                s1 = require_strict_int(tree_obj["s1"], "s1", min_val=0, max_val=MASK_25_ALL)
+                s2 = require_strict_int(tree_obj["s2"], "s2", min_val=0, max_val=MASK_25_ALL)
                 if is_stage0_dead_py(s1, s2):
                     raise Mod5ValidationError(f"Stage-0 dead pair ({s1},{s2}) in Stage-3 certs {s3_path.name}:{line_no}")
                 ckey = g400_canonical_pair_py(s1, s2)
@@ -641,10 +699,18 @@ def validate_stage3_partition_identity_bijection(
 
         part_open_can: set[tuple[int, int]] = set()
         for op in open_orbits_by_partition[part]:
-            os1, os2 = int(op["s1"]), int(op["s2"])
+            if not isinstance(op, dict) or "s1" not in op or "s2" not in op:
+                raise Mod5ValidationError(f"Malformed open orbit record in {part}: {op!r}")
+            os1 = require_strict_int(op["s1"], "open.s1", min_val=0, max_val=MASK_25_ALL)
+            os2 = require_strict_int(op["s2"], "open.s2", min_val=0, max_val=MASK_25_ALL)
             ckey = g400_canonical_pair_py(os1, os2)
-            if "can_s1" in op and (int(op["can_s1"]), int(op["can_s2"])) != ckey:
-                raise Mod5ValidationError(f"Open orbit canonical mismatch in {part}: {op}")
+            if "can_s1" in op or "can_s2" in op:
+                if "can_s1" not in op or "can_s2" not in op:
+                    raise Mod5ValidationError(f"Partial canonical open orbit fields in {part}: {op!r}")
+                oc1 = require_strict_int(op["can_s1"], "open.can_s1", min_val=0, max_val=MASK_25_ALL)
+                oc2 = require_strict_int(op["can_s2"], "open.can_s2", min_val=0, max_val=MASK_25_ALL)
+                if (oc1, oc2) != ckey:
+                    raise Mod5ValidationError(f"Open orbit canonical mismatch in {part}: {op}")
             if ckey in part_open_can:
                 raise Mod5ValidationError(f"Duplicate open orbit key {ckey} in {part}")
             if ckey in part_s3_can:
@@ -831,6 +897,22 @@ def run_stage4_stream_mutation_suite(
         binding_override=stale_binding,
     )
 
-    # 13. Transactional immunity: verify sentinel_aggregate was NEVER modified across any failed mutation!
+    # 13. Float / boolean coercion mutations (`7 -> 7.5`, `s1 -> s1 + 0.5`, `inv_pi[0] -> 0.5`, `bool` in numeric field):
+    mf_oid = copy.deepcopy(valid_objs)
+    mf_oid[c0_pos]["orbit_idx"] = float(mf_oid[c0_pos]["orbit_idx"]) + 0.5
+    mf_s1 = copy.deepcopy(valid_objs)
+    mf_s1[c0_pos]["s1"] = float(mf_s1[c0_pos]["s1"]) + 0.5
+    mf_pi = copy.deepcopy(valid_objs)
+    mf_pi[c0_pos][tree_list_key][0]["inv_pi"][0] = 0.5
+    mb_pi = copy.deepcopy(valid_objs)
+    mb_pi[c0_pos][tree_list_key][0]["inv_pi"][1] = True
+    results["reject_float_and_bool_numeric_coercion"] = (
+        _expect_fail([json.dumps(r) for r in mf_oid])
+        and _expect_fail([json.dumps(r) for r in mf_s1])
+        and _expect_fail([json.dumps(r) for r in mf_pi])
+        and _expect_fail([json.dumps(r) for r in mb_pi])
+    )
+
+    # 14. Transactional immunity: verify sentinel_aggregate was NEVER modified across any failed mutation!
     results["failed_resume_never_pollutes_aggregate"] = sentinel_aggregate == {-999: {"sentinel": True}}
     return results

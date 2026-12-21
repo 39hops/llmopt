@@ -499,7 +499,7 @@
       "claim_id": "T5_QWEN27B_LABELFREE_SPECTRAL_FALLBACK_ZERO_REGRET",
       "study_id": "T5",
       "epistemic_class": "MEASURED_EMPIRICAL",
-      "summary": "On 5,120-D Qwen3.8-27B across 8 held-out domains (n_cal=896 << d=5120), LabelFree_Spectral_Fallback (0 test labels) achieves 0.264998 mean L63 error and 0.0 worst-domain regret.",
+      "summary": "On 5,120-D Qwen3.8-27B across 8 held-out domains (n_cal=896 << d=5120), LabelFree_Spectral_Fallback (0 test labels) selects alpha=1.0 on 8/8 folds — executing the exact same action as Pure_Isotropic_Fallback (0.0 error difference / exact tie at 0.264998 mean L63 error and 0.0 discrete-pool regret).",
       "receipt_relpath": "logs/research_2026_12_18t/phase_t5_domain_robust_shrinkage0.json",
       "expected_experiment_id": "phase_t5_domain_robust_shrinkage_shared_subspace_2026_12_18t",
       "field_path": "qwen38_27b_8domain_lodo_5120d/aggregate_and_worst_domain_regret_summary/LabelFree_Spectral_Fallback/worst_domain_l63_regret",
@@ -682,7 +682,9 @@
       "receipt_relpath": "logs/research_2026_12_18t/phase_t2_mod5_stage4_audit_and_cad_v0_repaired0.json",
       "expected_experiment_id": "phase_t2_mod5_stage4_audit_and_bilinear_cad_2026_12_18t",
       "evaluator_module_relpath": "llmopt/weightspace/phase_t_mod5_stage4_audit_and_cad.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "f6938aa6c0b44bb0edffcb166395a147a24c5ef4c793ca474daf4db25b91198d",
+      "historical_diff_reconciliation": "Archived 0c5eff37 V0.1 receipt before PR33 Round-2 strict anti-float/bool integer certificate schema hardening; superseded by phase_t2_mod5_stage4_audit_and_cad_v1_strict_schema0.json (V1_T2_STRICT_TYPED_SCHEMA_244_OF_358_CLOSURES).",
       "field_path": "stage4_simplex_surjection_exact_rational_exclusions/orbits_closed_and_verified_in_python_fraction_of_358",
       "unit": "orbits_of_358",
       "direction": "==",
@@ -708,7 +710,9 @@
       "receipt_relpath": "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay_v0_repaired0.json",
       "expected_experiment_id": "phase_t_addendum_mod5_deep_114_and_20shard_replay_2026_12_18t",
       "evaluator_module_relpath": "llmopt/weightspace/phase_t_mod5_deep_114_and_20shard_replay.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "1ef130699e486a1eefccbecb61658e6bd2c72b87873a83e2bc9b3f4b6b0806b3",
+      "historical_diff_reconciliation": "Archived 0c5eff37 V0.1 Addendum receipt before PR33 Round-2 strict anti-float/bool integer schema, replacement-stream 4-field provenance binding, and single pinned_tier2_50000_sha cleanup; superseded by addendum_mod5_deep_114_and_20shard_replay_v1_strict_schema0.json (V1_T2_ADDENDUM_STRICT_SCHEMA_AND_PROVENANCE_257_CLOSURES).",
       "field_path": "stage4_deep_114_escalation_and_counterexample_audit/cumulative_stage4_closed_and_fraction_verified_of_358",
       "unit": "orbits_of_358",
       "direction": "==",
@@ -749,7 +753,9 @@
       "receipt_relpath": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json",
       "expected_experiment_id": "phase_t3_flagship_algorithm_discovery_plateau_and_self_opt_v0_repaired_2026_12_19v",
       "evaluator_module_relpath": "llmopt/weightspace/phase_t_algorithm_discovery_plateau_and_self_opt.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "37d3e033b2b12214a04f81ceae17165eb48a4bcb2b6461edb7843f85e043a1b6",
+      "historical_diff_reconciliation": "Archived 0c5eff37 V0.2/V0.3 receipt before PR33 Round-2 single decrementing 1,100-check allowance across candidate, refinement, and ambiguity checks; superseded by phase_t3_flagship_discovery_plateau_and_self_opt_v1_strict_budget0.json (V1_T3_STRICT_1100_EVAL_ALLOWANCE_ZERO_OVERCAP).",
       "field_path": "t3_a_and_b1_b2_discovery_vs_recall_and_grammar_ablation/v0_2_native_343_vectors_ubsan_and_o3_qualification/all_ubsan_and_release_343_and_boundaries_pass",
       "unit": "boolean",
       "direction": "==",
@@ -795,7 +801,9 @@
       "receipt_relpath": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json",
       "expected_experiment_id": "phase_t3_flagship_algorithm_discovery_plateau_and_self_opt_v0_repaired_2026_12_19v",
       "evaluator_module_relpath": "llmopt/weightspace/phase_t_algorithm_discovery_plateau_and_self_opt.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "37d3e033b2b12214a04f81ceae17165eb48a4bcb2b6461edb7843f85e043a1b6",
+      "historical_diff_reconciliation": "Archived 0c5eff37 V0.2/V0.3 receipt before PR33 Round-2 single decrementing 1,100-check allowance across candidate, refinement, and ambiguity checks; superseded by phase_t3_flagship_discovery_plateau_and_self_opt_v1_strict_budget0.json (V1_T3_STRICT_1100_EVAL_ALLOWANCE_ZERO_OVERCAP).",
       "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/wall_matched_monotonic_deadline_branches/4b_Live_MLX_LoRA_Adapter_Qwen25_05B/forgetting_on_prefork_solved",
       "unit": "forgotten_tasks_of_10",
       "direction": "==",
@@ -960,6 +968,109 @@
         },
         {
           "field_path": "zero_sorry",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V1_T2_STRICT_TYPED_SCHEMA_244_OF_358_CLOSURES",
+      "study_id": "T2_V1",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "PR33 Round-2 T2 strict typed integer certificate schema rejects float/bool coercion and duplicate indices before set/array construction, verifying 244/358 cap=750 closures and retaining 114 open orbits (2 <= d_min(5) <= 3).",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t2_mod5_stage4_audit_and_cad_v1_strict_schema0.json",
+      "expected_experiment_id": "phase_t2_mod5_stage4_audit_and_bilinear_cad_2026_12_18t",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_mod5_stage4_audit_and_cad.py",
+      "require_head_module_sha256": true,
+      "field_path": "stage4_simplex_surjection_exact_rational_exclusions/orbits_closed_and_verified_in_python_fraction_of_358",
+      "unit": "orbits_of_358",
+      "direction": "==",
+      "threshold": 244,
+      "cross_field_assertions": [
+        {
+          "field_path": "certified_mod5_width_bound/total_live_orbits_remaining_open",
+          "direction": "==",
+          "threshold": 114
+        },
+        {
+          "field_path": "all_verdicts_pass",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V1_T2_ADDENDUM_STRICT_SCHEMA_AND_PROVENANCE_257_CLOSURES",
+      "study_id": "T2_ADDENDUM_V1",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "PR33 Round-2 T-Addendum enforces strict anti-float/bool integer certificate schema (14/14 stream mutations rejected) and 4-field replacement-stream provenance hashes across 16,379 Stage-3 trees and 257/358 Stage-4 closures (101 open orbits = 18,500 pairs).",
+      "receipt_relpath": "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay_v1_strict_schema0.json",
+      "expected_experiment_id": "phase_t_addendum_mod5_deep_114_and_20shard_replay_2026_12_18t",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_mod5_deep_114_and_20shard_replay.py",
+      "require_head_module_sha256": true,
+      "field_path": "stage4_deep_114_escalation_and_counterexample_audit/cumulative_stage4_closed_and_fraction_verified_of_358",
+      "unit": "orbits_of_358",
+      "direction": "==",
+      "threshold": 257,
+      "cross_field_assertions": [
+        {
+          "field_path": "stage4_deep_114_escalation_and_counterexample_audit/tier1_cap15000_bijection_mutation_suite/reject_float_and_bool_numeric_coercion",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "guarded_20shard_and_boundary_replay/stage3_identity_bijection_verification/stage3_closed_identities_bijection_verified",
+          "direction": "==",
+          "threshold": 16379
+        },
+        {
+          "field_path": "stage4_deep_114_escalation_and_counterexample_audit/exact_remaining_open_orbits_of_358",
+          "direction": "==",
+          "threshold": 101
+        }
+      ]
+    },
+    {
+      "claim_id": "V1_T3_STRICT_1100_EVAL_ALLOWANCE_ZERO_OVERCAP",
+      "study_id": "T3_V1",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "PR33 Round-2 T3 passes one decrementing 1,100-check allowance into candidate, refinement, and ambiguity checks with incomplete-verification refusal, eliminating all over-cap retention rows (DEV_T15 1289->1100, DEV_T08 1320->1100, DEV_T10 1121-><=1100), retaining per-example unseen rows, and confirming 0/10 MLX LoRA forgetting.",
+      "receipt_relpath": "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v1_strict_budget0.json",
+      "expected_experiment_id": "phase_t3_flagship_algorithm_discovery_plateau_and_self_opt_v0_repaired_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_t_algorithm_discovery_plateau_and_self_opt.py",
+      "require_head_module_sha256": true,
+      "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/evaluation_matched_branches/4b_Live_MLX_LoRA_Adapter_Qwen25_05B/forgetting_on_prefork_solved",
+      "unit": "forgotten_tasks_of_10",
+      "direction": "==",
+      "threshold": 0,
+      "cross_field_assertions": [
+        {
+          "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/fixed_round_2_fork_comparison/evaluation_matched_branches/4a_Trained_Small_Scorer_Base_Frozen/retention_audit/per_example_predictions_16/15/public_vec_evals",
+          "direction": "<=",
+          "threshold": 1100
+        },
+        {
+          "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/evaluation_matched_branches/2_Frozen_Model_Plus_Verified_Library/retention_audit/per_example_predictions_16/8/public_vec_evals",
+          "direction": "<=",
+          "threshold": 1100
+        },
+        {
+          "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/evaluation_matched_branches/5_Combined_Dev_Best_Library_Policy_Scorer/retention_audit/per_example_predictions_16/10/public_vec_evals",
+          "direction": "<=",
+          "threshold": 1100
+        },
+        {
+          "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/evaluation_matched_branches/5_Combined_Dev_Best_Library_Policy_Scorer/sealed_fresh_compositional_8_verified",
+          "direction": "==",
+          "threshold": 2
+        },
+        {
+          "field_path": "t3_c_plateau_hypothesis_equal_compute_forks/operational_plateau_fork_comparison/evaluation_matched_branches/5_Combined_Dev_Best_Library_Policy_Scorer/sealed_family_shift_6_verified",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "t3_a_and_b1_b2_discovery_vs_recall_and_grammar_ablation/v0_2_native_343_vectors_ubsan_and_o3_qualification/all_ubsan_and_release_343_and_boundaries_pass",
           "direction": "==",
           "threshold": true
         }
