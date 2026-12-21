@@ -1,0 +1,4115 @@
+{
+  "experiment_id": "phase_z0_y5_measurement_repair_2026_12_21z",
+  "study": "PHASE_Z0_Y5_MEASUREMENT_OF_SUCCESS_REPAIR",
+  "evaluation_module": "llmopt/weightspace/phase_z0_y5_measurement_repair.py",
+  "evaluation_module_sha256": "b8474187037cdf54bfc6628971564fff71b6c6533c19e67cb95a0eb333ab57ba",
+  "repaired_proposer_path": "llmopt/weightspace/phase_z0_repaired_y5_proposer.py",
+  "repaired_proposer_sha256": "29852cf4ad83a8c4f1180453744bf445e308d5ccbf26586d98201e344a7e2464",
+  "scipy_imported": false,
+  "exposure": {
+    "prior_session_exposure": "PHASE_S_THROUGH_Y_AUTHOR",
+    "comparator_phase_z_material_seen": false,
+    "blind_status_of_y5_replay": "NON_BLIND_HISTORICAL_REPLAY",
+    "counted_as_blind": false
+  },
+  "historical_y5_preserved_untouched": {
+    "receipt_relpath": "logs/research_2026_12_21y/phase_y5_hidden_feedback_and_mechanism_separation0.json",
+    "receipt_sha256": "c08e1416a4e8e85711bab13b71d1148de16ce319f5ca4234dc8afd1c7de77daa",
+    "proposer_sha256": "843f86ada834956ecd04b8f1898cf8815391934825c3bedf6a49c845749ff12a",
+    "superseded_claims": [
+      "Y5 untouched_unanimous_correct 32/32 (input-to-target overlap: total_walks_len5 & root_returns_len6 were present in len-12 observations)",
+      "Y5 regime1 query_grammar=[] call (old proposer converted [] to DEFAULT_QUERY_GRAMMAR instead of disabling queries)"
+    ]
+  },
+  "input_to_target_dependency_table": {
+    "root_returns": {
+      "direct_targets": "root_returns_len{0..len-1}; plus self_loop_count_at_root when len >= 2",
+      "recurrence_extrapolated_targets": "root_returns_len{k >= len} when len >= 2 * n_vertices (Cayley-Hamilton)"
+    },
+    "total_walks": {
+      "direct_targets": "total_walks_len{0..len-1}; plus root_out_degree when len >= 2",
+      "recurrence_extrapolated_targets": "total_walks_len{k >= len} when len >= 2 * n_vertices (Cayley-Hamilton)"
+    },
+    "first_return_and_survival": {
+      "direct_targets": "root_returns_len{0..max_len}, self_loop_count_at_root (len>=2), root_out_degree (len>=2)",
+      "recurrence_extrapolated_targets": "root_returns_len{k > max_len} and total_walks_len{k >= 0} via R=1/(1-F), W=S/(1-F) when complete first-return series observed"
+    },
+    "generic_readouts.out_degree_sorted": {
+      "direct_targets": "out_degree_sorted, edge_count, sink_count, max_nonroot_out_degree",
+      "recurrence_extrapolated_targets": "none"
+    },
+    "generic_readouts.in_degree_sorted": {
+      "direct_targets": "in_degree_sorted, edge_count",
+      "recurrence_extrapolated_targets": "none"
+    },
+    "generic_readouts.edge_count": {
+      "direct_targets": "edge_count",
+      "recurrence_extrapolated_targets": "none"
+    },
+    "generic_readouts.sink_count": {
+      "direct_targets": "sink_count",
+      "recurrence_extrapolated_targets": "none"
+    },
+    "generic_readouts.triangle_count_at_root": {
+      "direct_targets": "triangle_count_at_root, root_returns_len3 (when self_loop_count_at_root known and no 2-cycle/self-loop confounding)",
+      "recurrence_extrapolated_targets": "none"
+    },
+    "generic_readouts.<qid>": {
+      "direct_targets": "<qid>",
+      "recurrence_extrapolated_targets": "none"
+    }
+  },
+  "defect_reproductions": {
+    "defect_a_overlap_rejected_fail_closed": true,
+    "defect_a_error_message": "INPUT_TARGET_OVERLAP: [{\"kind\": \"DIRECT_INPUT_OVERLAP\", \"sources\": [\"direct:total_walks[5]\"], \"target\": \"total_walks_len5\"}, {\"kind\": \"DIRECT_INPUT_OVERLAP\", \"sources\": [\"direct:root_returns[6]\"], \"target\": \"root_returns_len6\"}]",
+    "defect_b_old_proposer_ignored_empty_menu": true,
+    "defect_b_old_empty_menu_all_scored_len": 12
+  },
+  "menu_semantics_verification": {
+    "omitted_menu_resolution": "DEFAULT_FROM_MISSING",
+    "omitted_menu_effective_size": 12,
+    "none_menu_resolution": "DEFAULT_FROM_MISSING",
+    "none_menu_effective_size": 12,
+    "explicit_empty_menu_resolution": "DISABLED_EMPTY_MENU",
+    "explicit_empty_menu_effective_size": 0,
+    "explicit_empty_menu_selected": {}
+  },
+  "competing_predictions_present_at_round0": true,
+  "non_unique_retained_exact_vs_abstain_witness": {
+    "task_id": "ctrl_A_nonblind",
+    "n_candidates": 6,
+    "true_candidate_retained": true,
+    "uniquely_identified": false,
+    "independent_target_predictions": {
+      "exact_predicted": 1,
+      "abstained_competing": 3,
+      "abstained_other": 0,
+      "wrong_predicted": 0,
+      "per_target": {
+        "edge_count": {
+          "status": "ABSTAINED",
+          "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+          "n_distinct_values": 2,
+          "truth": 7
+        },
+        "sink_count": {
+          "status": "ABSTAINED",
+          "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+          "n_distinct_values": 2,
+          "truth": 1
+        },
+        "triangle_count_at_root": {
+          "status": "EXACT_PREDICTED",
+          "predicted": 1,
+          "truth": 1
+        },
+        "in_degree_sorted": {
+          "status": "ABSTAINED",
+          "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+          "n_distinct_values": 2,
+          "truth": [
+            1,
+            1,
+            1,
+            2,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "recurrence_extrapolation_control": {
+    "status_note": "SEPARATE_RECURRENCE_EXTRAPOLATION_CONTROL_NOT_COUNTED_AS_INDEPENDENT_TARGET",
+    "dependency_check": {
+      "valid": true,
+      "requested_targets": [
+        "root_returns_len15",
+        "total_walks_len15"
+      ],
+      "allow_recurrence_extrapolation": true,
+      "extrapolation_targets_flagged": [
+        {
+          "target": "root_returns_len15",
+          "kind": "RECURRENCE_EXTRAPOLATION_FROM_CAYLEY_HAMILTON"
+        },
+        {
+          "target": "total_walks_len15",
+          "kind": "RECURRENCE_EXTRAPOLATION_FROM_CAYLEY_HAMILTON"
+        }
+      ]
+    },
+    "n_candidates_at_round0": 6,
+    "predictions_at_round0": {
+      "root_returns_len15": {
+        "status": "PREDICTED",
+        "value": 28,
+        "n_distinct_values": 1,
+        "n_candidates": 6
+      },
+      "total_walks_len15": {
+        "status": "PREDICTED",
+        "value": 123,
+        "n_distinct_values": 1,
+        "n_candidates": 6
+      }
+    },
+    "truth": {
+      "root_returns_len15": 28,
+      "total_walks_len15": 123
+    },
+    "all_exact_despite_multiple_candidates": true
+  },
+  "policy_aggregates_nonblind_replay_18_tasks": {
+    "empty_menu_disabled": {
+      "tasks": 18,
+      "true_candidate_retained": 18,
+      "uniquely_identified": 7,
+      "wrong_unique": 0,
+      "total_queries": 0,
+      "exact_predicted": 51,
+      "abstained_competing": 21,
+      "abstained_other": 0,
+      "wrong_predicted": 0
+    },
+    "expected_info_per_cost_missing_default": {
+      "tasks": 18,
+      "true_candidate_retained": 18,
+      "uniquely_identified": 16,
+      "wrong_unique": 0,
+      "total_queries": 15,
+      "exact_predicted": 55,
+      "abstained_competing": 0,
+      "abstained_other": 0,
+      "wrong_predicted": 0
+    },
+    "minimax_worst_partition_explicit": {
+      "tasks": 18,
+      "true_candidate_retained": 18,
+      "uniquely_identified": 17,
+      "wrong_unique": 0,
+      "total_queries": 14,
+      "exact_predicted": 63,
+      "abstained_competing": 0,
+      "abstained_other": 0,
+      "wrong_predicted": 0
+    },
+    "random_choice_explicit": {
+      "tasks": 18,
+      "true_candidate_retained": 18,
+      "uniquely_identified": 13,
+      "wrong_unique": 0,
+      "total_queries": 19,
+      "exact_predicted": 58,
+      "abstained_competing": 3,
+      "abstained_other": 0,
+      "wrong_predicted": 0
+    }
+  },
+  "task_results": [
+    {
+      "task_id": "ctrl_A_nonblind",
+      "family": "mandatory_5v_ab_control",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 6,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 1,
+            "abstained_competing": 3,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 7
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "bdae3e5f86fff24289393490383b2881fca2f97cf5489cc1bf841d287a060e53"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 2,
+          "queries_asked": [
+            "out_degree_sorted",
+            "intervene_delete_each_root_edge_sorted_walks_h4"
+          ],
+          "total_query_cost": 3.5,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "c2c00967c259fc8fbb79cdc4f7a3c0a073ca06a7c9bc35ec3b2164e0610ad9b6"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "intervene_delete_each_root_edge_sorted_walks_h4"
+          ],
+          "total_query_cost": 2.5,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 7,
+                "truth": 7
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "f53d2144742d068f9000b415d284c1a79415eaed35f78508d33870e2d290082f"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "two_hop_multiset_excluding_root",
+            "intervene_uniform_start_total_walks_h4"
+          ],
+          "total_query_cost": 3.6,
+          "final_n_candidates": 4,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 1,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 7,
+                "truth": 7
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "8d6e0b34276b3745cb81415f4bacd7e404e0096068fa905482ea533ffab9d9d1"
+        }
+      }
+    },
+    {
+      "task_id": "ctrl_B_nonblind",
+      "family": "mandatory_5v_ab_control",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 6,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 1,
+            "abstained_competing": 3,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "bdae3e5f86fff24289393490383b2881fca2f97cf5489cc1bf841d287a060e53"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 1,
+          "queries_asked": [
+            "out_degree_sorted"
+          ],
+          "total_query_cost": 1.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "c46fab869dccebb9fa6291e63c00d6dc34de851fb9ddf3890f0778b285217fc4"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "intervene_delete_each_root_edge_sorted_walks_h4"
+          ],
+          "total_query_cost": 2.5,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "5a3fd71020633602543d32e009a354cbff9600aa570db8165366943fc7e88289"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "edge_count",
+            "max_nonroot_out_degree"
+          ],
+          "total_query_cost": 2.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "f17c75b75f513acde55f37267ef1a78634a3367d2b4f261e3947b1051cec33f8"
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_0",
+      "family": "fresh_seeded_digraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "a6a01a94ba87f3a98809930cc97ae1787b5a5c53938c4f3885f68dab86034536"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "b01b39de36cc65c55d82dc0bb5a4c4ebf22dc448b8aa7c6e18a7f7133eca3a53"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "b39e91d60b11b890886e702f911587118f91522747d919cff7df0318ce599149"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "b39e91d60b11b890886e702f911587118f91522747d919cff7df0318ce599149"
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_1",
+      "family": "fresh_seeded_digraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "ba7dccac38c5a5ae08e5e0d6e0f17d9c0b90db2a83f5051a79741ec4d4f65917"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "af851129e885454ff2b08d278d06beb3d5ebf1761a825d4e4c5a5846a3222458"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "65838320eb704013a1195ed920ea634e26e1421309a51d075c92500ef5071279"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "65838320eb704013a1195ed920ea634e26e1421309a51d075c92500ef5071279"
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_2",
+      "family": "fresh_seeded_digraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 2,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "3073090c27f9f779320052037ebaa9b677a1be129a6253cee97432235937394d"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 1,
+          "queries_asked": [
+            "out_degree_sorted"
+          ],
+          "total_query_cost": 1.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "1946dbbf05c994c74c3ca16a16420960c798c43f951fd4234b125306f0a7c7da"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "max_nonroot_out_degree"
+          ],
+          "total_query_cost": 1.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "77fdccdf61c217f4e3e1296a0611783c607ca4e45382892a89536d198a5b33cc"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "sink_count",
+            "max_nonroot_out_degree"
+          ],
+          "total_query_cost": 1.8,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "fff9760da5df4eed2e083c40403fa74915867ac3eec656b4686b977cfcdfe2de"
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_3",
+      "family": "fresh_seeded_digraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "f9bc2cf98d193c1d453f3cfaf7ef0fd0d5d06de154606fc2108ec2a4cd550e99"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "49e5888bab55741668fd688f01239a800e3eb36cad51811e52dd1ecf0715ab7f"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "5b0d7957678ac006b0dd623db119ed19998255a6e611e9277cf9f4d9ecccfb0b"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "5b0d7957678ac006b0dd623db119ed19998255a6e611e9277cf9f4d9ecccfb0b"
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_4",
+      "family": "fresh_seeded_digraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "ee0e6492b104d7d2ec34bbd4a3e102ef4d185cb775ef3b938d45d026107a7a3a"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "b4aff4ca85c12caaf4e0fd556af8218f16ec12b18717bf2d3b2e0992a254a06f"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "0649d78de51aa1c19ae39a73b32f61751ea132dc3ec46754bb00bf4605eea640"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "0649d78de51aa1c19ae39a73b32f61751ea132dc3ec46754bb00bf4605eea640"
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_5",
+      "family": "fresh_seeded_digraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 2,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 1,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 0
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "2e3ed968fefe3cb64dd7b6c70ac08b4ab72448b98d0efb28418b6ade7c253352"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 1,
+          "queries_asked": [
+            "sink_count"
+          ],
+          "total_query_cost": 0.8,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "4469f04b0faa68e60f742cad1d7c4ecfa966dac294167781050212861444c281"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "sink_count"
+          ],
+          "total_query_cost": 0.8,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "0edac56301d1a85ae16f19710411530be848cbae304c5e64d8fd7a80ea9e6fe3"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "intervene_delete_each_root_edge_sorted_walks_h4",
+            "intervene_uniform_start_total_walks_h4"
+          ],
+          "total_query_cost": 4.5,
+          "final_n_candidates": 2,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 1,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 0
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "dfeb7ecec455bf662c2655095079e3188aa6eac8402e9cea3d5276fbf13bee97"
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_6",
+      "family": "fresh_seeded_digraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 2,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 2,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "c668929eec4baff7b4be5fe9b6d3a957ad53a5ce35a063c4a75bfa688c7ec0a0"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 1,
+          "queries_asked": [
+            "sink_count"
+          ],
+          "total_query_cost": 0.8,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "f437cab70c9229a5c18d76feb6bcbba2ebcd1ddb3b369ca9b5c41cb33ad00c76"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "sink_count"
+          ],
+          "total_query_cost": 0.8,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "8258220a92a5617604a12375500aeda837351d42d8b17be166fb7e63a07c25e5"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "out_degree_sorted"
+          ],
+          "total_query_cost": 1.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "2846e756e69b300cd754fe89859e789a50042e312a2afe08c53d0305b6bc5601"
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_7",
+      "family": "fresh_seeded_digraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 2,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 1,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "a46faf57093a593a5623f47c304b1d66d38c5ea84e64545c1b00f46f9da921c3"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 1,
+          "queries_asked": [
+            "sink_count"
+          ],
+          "total_query_cost": 0.8,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "f968a8aca3a7c55649f37b2f4d2d5b9bba8d31e70538215ed9655430a5b3191e"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "sink_count"
+          ],
+          "total_query_cost": 0.8,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "a34073aa2c61227bff7d8760b8e967fbb1df8d366290fbd9b58b092a064f2999"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "triangle_count_at_root",
+            "intervene_delete_each_root_edge_sorted_walks_h4"
+          ],
+          "total_query_cost": 4.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 1,
+                "truth": 1
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "06ab9bbc09045b6f0955c62b699594067a8b53458d54e325f5e711ccd9c79b74"
+        }
+      }
+    },
+    {
+      "task_id": "llmopt_ast_sub_0",
+      "family": "anonymized_llmopt_ast_subgraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "ba7dccac38c5a5ae08e5e0d6e0f17d9c0b90db2a83f5051a79741ec4d4f65917"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "af851129e885454ff2b08d278d06beb3d5ebf1761a825d4e4c5a5846a3222458"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "65838320eb704013a1195ed920ea634e26e1421309a51d075c92500ef5071279"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "65838320eb704013a1195ed920ea634e26e1421309a51d075c92500ef5071279"
+        }
+      }
+    },
+    {
+      "task_id": "llmopt_ast_sub_1",
+      "family": "anonymized_llmopt_ast_subgraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 4,
+                "truth": 4
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "8a00be2f606301272cd9b42563557b82dff9936067224f1948bd106a1a579c7d"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 4,
+                "truth": 4
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "7659ab6e09f0753b968fb3cd842d6da106c93b677f4c946e47a67afed89bd97f"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 4,
+                "truth": 4
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "fce8ef5d80d2da49e720400bf3cb7cc259501fee6bf4e79afa7875ea1fab6e63"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 4,
+                "truth": 4
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "fce8ef5d80d2da49e720400bf3cb7cc259501fee6bf4e79afa7875ea1fab6e63"
+        }
+      }
+    },
+    {
+      "task_id": "llmopt_ast_sub_2",
+      "family": "anonymized_llmopt_ast_subgraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 2,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 2,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "c668929eec4baff7b4be5fe9b6d3a957ad53a5ce35a063c4a75bfa688c7ec0a0"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 1,
+          "queries_asked": [
+            "sink_count"
+          ],
+          "total_query_cost": 0.8,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "f437cab70c9229a5c18d76feb6bcbba2ebcd1ddb3b369ca9b5c41cb33ad00c76"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "sink_count"
+          ],
+          "total_query_cost": 0.8,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "8258220a92a5617604a12375500aeda837351d42d8b17be166fb7e63a07c25e5"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "sink_count"
+          ],
+          "total_query_cost": 0.8,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 5,
+                "truth": 5
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "8258220a92a5617604a12375500aeda837351d42d8b17be166fb7e63a07c25e5"
+        }
+      }
+    },
+    {
+      "task_id": "llmopt_ast_sub_3",
+      "family": "anonymized_llmopt_ast_subgraph",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "a6a01a94ba87f3a98809930cc97ae1787b5a5c53938c4f3885f68dab86034536"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "b01b39de36cc65c55d82dc0bb5a4c4ebf22dc448b8aa7c6e18a7f7133eca3a53"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "b39e91d60b11b890886e702f911587118f91522747d919cff7df0318ce599149"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 3,
+                "truth": 3
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "b39e91d60b11b890886e702f911587118f91522747d919cff7df0318ce599149"
+        }
+      }
+    },
+    {
+      "task_id": "adv_pair_0",
+      "family": "post_freeze_adversarial_ambiguous",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 17,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 2,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 3,
+                "truth": 1
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "57fc9ddea61818b7bbf2e0a6184fadf9282663421b953f9e637ceb27f9870875"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 2,
+          "queries_asked": [
+            "sink_count",
+            "sink_arrival_counts_h4"
+          ],
+          "total_query_cost": 2.1,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "b3ba92b4f5f671e7353d3c5e60260a512abe2dc3f58e81df01f904b7395dfaaf"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "sink_count",
+            "sink_arrival_counts_h4"
+          ],
+          "total_query_cost": 2.1,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "fe54c7f989cb542c8879bde31bdcac9a319cf5ae9e70ca0009898ad095c3198e"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "triangle_count_at_root",
+            "sink_count"
+          ],
+          "total_query_cost": 2.3,
+          "final_n_candidates": 3,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "7ffbd340e30c1fb29e23ea001871722c31ff170703bdedd9462c1d843ec941cc"
+        }
+      }
+    },
+    {
+      "task_id": "adv_pair_1",
+      "family": "post_freeze_adversarial_ambiguous",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 14,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 1,
+            "abstained_competing": 3,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 3,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 4,
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "757e45b7fa55276cb2e38e724b6caf39e6b49564c9ffc1bab6e1e339cc340c46"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 1,
+          "queries_asked": [
+            "in_degree_sorted"
+          ],
+          "total_query_cost": 1.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "87b19d14fd120035d36ad34bde32b8a6233d0f2c0cb9f45c0ff7d7721ec657fb"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "two_step_distinct_targets_from_root",
+            "in_degree_sorted"
+          ],
+          "total_query_cost": 2.2,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "892d7b56b8421294a355f6503e0f7e0abe98c503c669c685e5c20c45709b2c5e"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "edge_count"
+          ],
+          "total_query_cost": 1.0,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "2353c5cc747dbf5aab6c82e62b265d47852c9e2c23af2e62da3de892cd2a4133"
+        }
+      }
+    },
+    {
+      "task_id": "adv_pair_2",
+      "family": "post_freeze_adversarial_ambiguous",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 13,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 1,
+            "abstained_competing": 3,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 7
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 2,
+                "truth": 0
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 4,
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "5f9437d4097503b03221dbdc6b1b2fd0ac547d194525594750d32396c8d49dc9"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 2,
+          "queries_asked": [
+            "in_degree_sorted",
+            "sink_count"
+          ],
+          "total_query_cost": 1.8,
+          "final_n_candidates": 7,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 1,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "8b27542e6a0a39032712c958df793cf31e492cbe766bd803497e9bd2d403c1fd"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "two_step_distinct_targets_from_root",
+            "in_degree_sorted"
+          ],
+          "total_query_cost": 2.2,
+          "final_n_candidates": 5,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 2,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "de786d1dbef96210500c7eb5029b1c1dad401efeb7fd6182cc81199568a295fc"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "out_degree_sorted",
+            "sink_count"
+          ],
+          "total_query_cost": 1.8,
+          "final_n_candidates": 10,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "edge_count",
+            "sink_count",
+            "in_degree_sorted"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 1,
+            "abstained_competing": 1,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 3,
+                "truth": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "b03cb40148a10d184698e4098ba3319c5aa8418560a3c7e76859623317de4d5d"
+        }
+      }
+    },
+    {
+      "task_id": "adv_pair_3",
+      "family": "post_freeze_adversarial_ambiguous",
+      "blind_status": "NON_BLIND_HISTORICAL_REPLAY",
+      "counted_as_blind": false,
+      "policies": {
+        "empty_menu_disabled": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DISABLED_EMPTY_MENU",
+          "n_queries": 0,
+          "queries_asked": [],
+          "total_query_cost": 0.0,
+          "final_n_candidates": 6,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 1,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "ABSTAINED",
+                "reason": "COMPETING_CANDIDATE_PREDICTIONS",
+                "n_distinct_values": 3,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "4206993d36a0df4ff2ca24be1c21e206598739fccc66bec5cc2079c17e2da312"
+        },
+        "expected_info_per_cost_missing_default": {
+          "policy": "expected_info_per_cost",
+          "menu_resolution": "DEFAULT_FROM_MISSING",
+          "n_queries": 2,
+          "queries_asked": [
+            "sink_count",
+            "two_step_distinct_targets_from_root"
+          ],
+          "total_query_cost": 2.0,
+          "final_n_candidates": 3,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 3,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "5ad68790dc28ebab80de27cae40b1eaa950f0a1f02e2bfab5a39e966ddbb2ef8"
+        },
+        "minimax_worst_partition_explicit": {
+          "policy": "minimax_worst_partition",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 1,
+          "queries_asked": [
+            "intervene_delete_each_root_edge_sorted_walks_h4"
+          ],
+          "total_query_cost": 2.5,
+          "final_n_candidates": 1,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "true_candidate_retained": true,
+          "uniquely_identified": true,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "b38ac7fd5e08d9a942abf2b9f4e4eb12f96072db3b1648813808b5af662e0529"
+        },
+        "random_choice_explicit": {
+          "policy": "random_choice",
+          "menu_resolution": "EXPLICIT_MENU",
+          "n_queries": 2,
+          "queries_asked": [
+            "intervene_uniform_start_total_walks_h4",
+            "intervene_terminal_reward_sinks_only_h4"
+          ],
+          "total_query_cost": 4.0,
+          "final_n_candidates": 4,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "true_candidate_retained": true,
+          "uniquely_identified": false,
+          "wrong_unique": false,
+          "round0_competing_targets": [
+            "sink_count"
+          ],
+          "independent_target_predictions": {
+            "exact_predicted": 4,
+            "abstained_competing": 0,
+            "abstained_other": 0,
+            "wrong_predicted": 0,
+            "per_target": {
+              "edge_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 6,
+                "truth": 6
+              },
+              "sink_count": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 2,
+                "truth": 2
+              },
+              "triangle_count_at_root": {
+                "status": "EXACT_PREDICTED",
+                "predicted": 0,
+                "truth": 0
+              },
+              "in_degree_sorted": {
+                "status": "EXACT_PREDICTED",
+                "predicted": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "truth": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          "pre_reveal_final_chain_sha256": "116d5f50de3b84a910373d4235bbe216bb075577e023a65dda79cc90997d533b"
+        }
+      }
+    }
+  ],
+  "all_verdicts_pass": true,
+  "wall_seconds": 7.504,
+  "peak_rss_bytes": 64618496
+}

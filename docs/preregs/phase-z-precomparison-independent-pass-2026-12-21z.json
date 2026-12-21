@@ -1,0 +1,35 @@
+{
+  "prereg_id": "PHASE-Z-PRECOMPARISON-INDEPENDENT-PASS-2026-12-21Z",
+  "base_commit_phase_y": "a5db4bf926deabf0898bf831cde15c09d9b1c104",
+  "branch": "feat/phase-z-precomparison-independent-pass",
+  "frozen_before_holdout_5v_and_6v_scoring": true,
+  "exposure": {
+    "prior_session_exposure": "PHASE_S_THROUGH_Y_AUTHOR",
+    "comparator_phase_z_material_seen": false,
+    "holdout_5v_passed_to_proposer": false,
+    "cohort_6v_constructed_or_peeked_before_freeze": false
+  },
+  "prescore_manifest_relpath": "logs/research_2026_12_21z/phase_z1_prescore_freeze_manifest0.json",
+  "prescore_manifest_sha256": "4c43b547a3f95d14f29d57670abc28cfa8921554e01d0121133d6e0485804afc",
+  "frozen_learned_menu_sha256": "cb7fd188467e4e4abf8edcfab0f15e7d0d5c55f81b9622115e68c76b70a8e129",
+  "pinned_module_sha256": {
+    "llmopt/weightspace/phase_z1_blind_proposer.py": "3f6ec5e2966341aac12d7e8c35f9273a4b804bc9fa5ae55ec57741d08c582f40",
+    "llmopt/weightspace/phase_z1_cohort_and_certificates.py": "ac9d5867ef563dfbfcec1cfaf7a0c69742394df96acb8aa7af0d66df5bdca59e",
+    "llmopt/weightspace/phase_z1_independent_replay_checker.py": "af87eef0ecac8af0f4a3ba69871eec7718f0d7d9f52252edf8560042d9fe5084",
+    "llmopt/weightspace/phase_z1_postscore_evaluator.py": "95888de2bba70a70599d5e109f4415d495bc54347e41e2c23d9f6abcdd5b7014"
+  },
+  "non_negotiable_rules": {
+    "no_scipy": true,
+    "no_push_in_precomparison_stage": true,
+    "pr33_remains_open_unmerged": true,
+    "mod5_dmin5_status": "ON_HOLD_PENDING_EXTERNAL_REVIEW",
+    "blind_proposer_isolated_python3_I": true,
+    "historical_receipts_immutable": true,
+    "axiom_and_main_untouched": true
+  },
+  "receipts": [
+    "logs/research_2026_12_21z/phase_z0_y5_measurement_repair0.json",
+    "logs/research_2026_12_21z/phase_z1_prescore_freeze_manifest0.json",
+    "logs/research_2026_12_21z/phase_z1_independent_challenge_postscore0.json"
+  ]
+}
