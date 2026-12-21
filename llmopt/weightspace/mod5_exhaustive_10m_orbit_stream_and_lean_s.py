@@ -308,14 +308,37 @@ def solve_ray_weyl_farkas_leaf_exact_fraction(
 
 def verify_stage3_tree_exact_fraction(s1: int, s2: int, tree_obj: dict[str, Any]) -> dict[str, Any]:
     """Recursively verify 100% of a Stage-3 Diagonal-Blowup Weyl-Ray witness tree from root `0`
-    in pure Python `fractions.Fraction`, enforcing cycle-free tree structure, exhaustive `(v <= 0, v >= 0)`
-    diagonal branch coverage, and exact rational dual non-negativity + zero residual at every leaf."""
-    if not isinstance(tree_obj, dict) or "nodes" not in tree_obj or not tree_obj["nodes"]:
+    in pure Python `fractions.Fraction`, enforcing cycle-free tree structure, strict integer schema
+    (zero float/bool coercion), exhaustive `(v <= 0, v >= 0)` diagonal branch coverage, and exact
+    rational dual non-negativity + zero residual at every leaf."""
+    if (
+        isinstance(s1, bool)
+        or not isinstance(s1, int)
+        or isinstance(s2, bool)
+        or not isinstance(s2, int)
+        or not (0 <= s1 <= 0x1FFFFFF and 0 <= s2 <= 0x1FFFFFF)
+    ):
+        return {"verified": False, "reason": "invalid_mask_type_or_range"}
+    if not isinstance(tree_obj, dict) or "nodes" not in tree_obj or not isinstance(tree_obj["nodes"], list) or not tree_obj["nodes"]:
         return {"verified": False, "reason": "empty_or_malformed_tree"}
+    if "s1" in tree_obj and (isinstance(tree_obj["s1"], bool) or not isinstance(tree_obj["s1"], int) or tree_obj["s1"] != s1):
+        return {"verified": False, "reason": "mismatched_or_non_int_tree_s1"}
+    if "s2" in tree_obj and (isinstance(tree_obj["s2"], bool) or not isinstance(tree_obj["s2"], int) or tree_obj["s2"] != s2):
+        return {"verified": False, "reason": "mismatched_or_non_int_tree_s2"}
+
+    def _s3_strict_int(v: Any) -> int | None:
+        if isinstance(v, bool) or not isinstance(v, int):
+            return None
+        return v
 
     nodes: dict[int, dict[str, Any]] = {}
+    n_total = len(tree_obj["nodes"])
     for nd in tree_obj["nodes"]:
-        nid = int(nd["id"])
+        if not isinstance(nd, dict) or "id" not in nd or "kind" not in nd:
+            return {"verified": False, "reason": "malformed_node_object"}
+        nid = _s3_strict_int(nd["id"])
+        if nid is None or not (0 <= nid < n_total):
+            return {"verified": False, "reason": "invalid_node_id"}
         if nid in nodes:
             return {"verified": False, "reason": "duplicate_node_id"}
         nodes[nid] = nd
@@ -332,17 +355,36 @@ def verify_stage3_tree_exact_fraction(s1: int, s2: int, tree_obj: dict[str, Any]
             return False
         visited.add(nid)
         nd = nodes[nid]
-        kind = int(nd["kind"])
+        kind = _s3_strict_int(nd["kind"])
+        if kind is None:
+            return False
         if kind == 0:
-            supp = [int(x) for x in nd.get("supp", [])]
+            raw_supp = nd.get("supp")
+            if not isinstance(raw_supp, list):
+                return False
+            supp: list[int] = []
+            seen_s: set[int] = set()
+            for x in raw_supp:
+                xi = _s3_strict_int(x)
+                if xi is None or xi < 0 or xi in seen_s:
+                    return False
+                seen_s.add(xi)
+                supp.append(xi)
             if solve_ray_weyl_farkas_leaf_exact_fraction(s1, s2, le_a, le_b, supp):
                 farkas_leaves_ok += 1
                 return True
             return False
 
-        lid, rid = int(nd.get("left", -1)), int(nd.get("right", -1))
-        p1, p2 = int(nd.get("p1", -1)), int(nd.get("p2", -1))
-        if not (0 <= p1 < 5 and 0 <= p2 < 5 and p1 != p2 and lid >= 0 and rid >= 0 and lid != rid):
+        for rk in ("left", "right", "p1", "p2"):
+            if rk not in nd:
+                return False
+        lid = _s3_strict_int(nd["left"])
+        rid = _s3_strict_int(nd["right"])
+        p1 = _s3_strict_int(nd["p1"])
+        p2 = _s3_strict_int(nd["p2"])
+        if lid is None or rid is None or p1 is None or p2 is None:
+            return False
+        if not (0 <= p1 < 5 and 0 <= p2 < 5 and p1 != p2 and 0 <= lid < n_total and 0 <= rid < n_total and lid != rid):
             return False
         if kind == 2:
             if le_a[p1][p2] or le_a[p2][p1]:

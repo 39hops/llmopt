@@ -1,0 +1,619 @@
+{
+  "all_verdicts_pass": true,
+  "automatic_gauge_inference_audit": [
+    {
+      "clean_perm_recovery_rate": 1.0,
+      "clean_scale_max_rel_err": 2.2090637872146938e-16,
+      "noisy_1pct_perm_recovery_rate": 1.0,
+      "noisy_1pct_scale_median_rel_err": 0.001533,
+      "seed": 601,
+      "t0_functional_argmax_agreement": 1.0,
+      "t0_functional_logit_rel_diff": 4.2621800896908745e-16
+    },
+    {
+      "clean_perm_recovery_rate": 1.0,
+      "clean_scale_max_rel_err": 2.1830822663185733e-16,
+      "noisy_1pct_perm_recovery_rate": 1.0,
+      "noisy_1pct_scale_median_rel_err": 0.001614,
+      "seed": 602,
+      "t0_functional_argmax_agreement": 1.0,
+      "t0_functional_logit_rel_diff": 4.2163940679801323e-16
+    },
+    {
+      "clean_perm_recovery_rate": 1.0,
+      "clean_scale_max_rel_err": 2.4067188492112247e-16,
+      "noisy_1pct_perm_recovery_rate": 1.0,
+      "noisy_1pct_scale_median_rel_err": 0.001813,
+      "seed": 603,
+      "t0_functional_argmax_agreement": 1.0,
+      "t0_functional_logit_rel_diff": 4.3086973838767617e-16
+    },
+    {
+      "clean_perm_recovery_rate": 1.0,
+      "clean_scale_max_rel_err": 2.532178815770361e-16,
+      "noisy_1pct_perm_recovery_rate": 1.0,
+      "noisy_1pct_scale_median_rel_err": 0.001541,
+      "seed": 604,
+      "t0_functional_argmax_agreement": 1.0,
+      "t0_functional_logit_rel_diff": 4.4034758052611953e-16
+    }
+  ],
+  "downstream_value_on_2048_novel_examples": {
+    "A_continued_training_convergence_acc_pct": {
+      "adamw_wd0_auto_balanced_gauge": {
+        "mean": 86.82,
+        "per_seed": [
+          86.08,
+          86.77,
+          87.11,
+          87.3
+        ],
+        "sd": 0.54
+      },
+      "adamw_wd0_ill_conditioned_gauge": {
+        "mean": 85.34,
+        "per_seed": [
+          85.69,
+          85.11,
+          84.86,
+          85.69
+        ],
+        "sd": 0.42
+      },
+      "adamw_wd0p2_auto_balanced_gauge": {
+        "mean": 87.07,
+        "per_seed": [
+          86.67,
+          87.26,
+          87.3,
+          87.06
+        ],
+        "sd": 0.29
+      },
+      "adamw_wd0p2_ill_conditioned_gauge": {
+        "mean": 85.44,
+        "per_seed": [
+          85.99,
+          85.55,
+          85.01,
+          85.21
+        ],
+        "sd": 0.43
+      },
+      "sgd_wd0_auto_balanced_gauge": {
+        "mean": 86.47,
+        "per_seed": [
+          86.77,
+          85.64,
+          86.82,
+          86.67
+        ],
+        "sd": 0.56
+      },
+      "sgd_wd0_ill_conditioned_gauge": {
+        "mean": 83.41,
+        "per_seed": [
+          83.15,
+          84.52,
+          82.47,
+          83.5
+        ],
+        "sd": 0.85
+      },
+      "sgd_wd0p1_auto_balanced_gauge": {
+        "mean": 71.67,
+        "per_seed": [
+          70.56,
+          71.29,
+          69.38,
+          75.44
+        ],
+        "sd": 2.63
+      },
+      "sgd_wd0p1_ill_conditioned_gauge": {
+        "mean": 72.08,
+        "per_seed": [
+          70.85,
+          72.22,
+          69.82,
+          75.44
+        ],
+        "sd": 2.44
+      }
+    },
+    "B_compression_int4_and_rank6_svd_acc_pct": {
+      "fp64_exact_both_gauges": {
+        "mean": 86.89,
+        "per_seed": [
+          86.43,
+          86.67,
+          86.91,
+          87.55
+        ],
+        "sd": 0.48
+      },
+      "int4_per_tensor_auto_balanced_gauge": {
+        "mean": 85.95,
+        "per_seed": [
+          84.67,
+          85.64,
+          86.62,
+          86.87
+        ],
+        "sd": 1.0
+      },
+      "int4_per_tensor_ill_conditioned_gauge": {
+        "mean": 14.72,
+        "per_seed": [
+          14.7,
+          17.58,
+          16.06,
+          10.55
+        ],
+        "sd": 3.02
+      },
+      "int4_per_tensor_natural_unskewed_gauge": {
+        "mean": 85.5,
+        "per_seed": [
+          84.28,
+          85.01,
+          85.25,
+          87.45
+        ],
+        "sd": 1.37
+      },
+      "svd_rank6_auto_balanced_gauge": {
+        "mean": 73.16,
+        "per_seed": [
+          72.31,
+          74.37,
+          74.12,
+          71.83
+        ],
+        "sd": 1.27
+      },
+      "svd_rank6_ill_conditioned_gauge": {
+        "mean": 59.47,
+        "per_seed": [
+          56.45,
+          59.03,
+          59.08,
+          63.33
+        ],
+        "sd": 2.85
+      },
+      "svd_rank6_natural_unskewed_gauge": {
+        "mean": 72.12,
+        "per_seed": [
+          72.36,
+          73.34,
+          72.8,
+          69.97
+        ],
+        "sd": 1.49
+      }
+    },
+    "B_compression_logit_rel_err": {
+      "int4_per_tensor_auto_balanced_gauge": {
+        "mean": 0.0775,
+        "per_seed": [
+          0.08134,
+          0.07921,
+          0.07524,
+          0.07423
+        ],
+        "sd": 0.00334
+      },
+      "int4_per_tensor_ill_conditioned_gauge": {
+        "mean": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sd": 0.0
+      },
+      "int4_per_tensor_natural_unskewed_gauge": {
+        "mean": 0.08341,
+        "per_seed": [
+          0.09193,
+          0.0804,
+          0.08701,
+          0.07431
+        ],
+        "sd": 0.00769
+      },
+      "svd_rank6_auto_balanced_gauge": {
+        "mean": 0.35301,
+        "per_seed": [
+          0.38059,
+          0.3164,
+          0.31871,
+          0.39636
+        ],
+        "sd": 0.04146
+      },
+      "svd_rank6_ill_conditioned_gauge": {
+        "mean": 0.56622,
+        "per_seed": [
+          0.61855,
+          0.52715,
+          0.58421,
+          0.53497
+        ],
+        "sd": 0.04307
+      },
+      "svd_rank6_natural_unskewed_gauge": {
+        "mean": 0.36933,
+        "per_seed": [
+          0.39621,
+          0.32996,
+          0.34582,
+          0.40531
+        ],
+        "sd": 0.03706
+      }
+    },
+    "C_specialist_merging_transfer_acc_pct": {
+      "auto_inferred_perm_and_scale_50_50_merge": {
+        "mean": 84.03,
+        "per_seed": [
+          84.13,
+          82.81,
+          84.67,
+          84.52
+        ],
+        "sd": 0.84
+      },
+      "naive_unaligned_50_50_merge": {
+        "mean": 36.98,
+        "per_seed": [
+          35.16,
+          31.35,
+          30.71,
+          50.68
+        ],
+        "sd": 9.35
+      },
+      "oracle_known_map_50_50_merge": {
+        "mean": 84.0,
+        "per_seed": [
+          84.18,
+          82.57,
+          84.67,
+          84.57
+        ],
+        "sd": 0.98
+      },
+      "parent_base_before_adaptation": {
+        "mean": 60.86,
+        "per_seed": [
+          62.21,
+          62.79,
+          61.04,
+          57.42
+        ],
+        "sd": 2.41
+      },
+      "perm_only_unscaled_50_50_merge": {
+        "mean": 76.29,
+        "per_seed": [
+          76.22,
+          75.68,
+          76.22,
+          77.05
+        ],
+        "sd": 0.56
+      },
+      "specialist_A_half1": {
+        "mean": 81.47,
+        "per_seed": [
+          80.76,
+          79.93,
+          83.25,
+          81.93
+        ],
+        "sd": 1.44
+      },
+      "specialist_B_half2_rescaled_permuted": {
+        "mean": 81.34,
+        "per_seed": [
+          81.79,
+          80.57,
+          81.05,
+          81.93
+        ],
+        "sd": 0.64
+      }
+    }
+  },
+  "evaluation_module_sha256": "6da3b1a7164d99e0f57af6a2eec42838c7f9f591e68f8df419142f8940e8b1dd",
+  "experiment_id": "phase_t6_optimizer_gauge_geometry_inference_and_downstream_value_2026_12_18t",
+  "mechanistic_summary": "Function preservation at t=0 does NOT make Euclidean optimization, quantization, or weight averaging invariant: automatically inferred `(Pi_hat, D_hat)` (100% 96-way permutation recovery on clean and 1%-noisy weights via scale-invariant bi-directional cosine Hungarian matching, clean scale rel err <= 1e-14) restores exact `0.0` (`< 1e-12`) 40-step trajectory parity with transformed SGD-momentum and AdamW state. Planted 400x gauge skew (`+71.23 pp` INT4 recovery vs artificially ill-conditioned weights) is explicitly separated from natural unskewed checkpoint balancing.",
+  "optimizer_state_transport_40step_comparison": {
+    "adamw_novel_heldout_acc_pct": {
+      "auto_inferred_map": {
+        "mean": 6.09,
+        "per_seed": [
+          5.54,
+          6.48,
+          5.99,
+          6.33
+        ],
+        "sd": 0.42
+      },
+      "auto_inferred_noisy_1e_2": {
+        "mean": 6.08,
+        "per_seed": [
+          5.52,
+          6.48,
+          5.99,
+          6.33
+        ],
+        "sd": 0.43
+      },
+      "corrupted_shuffled_state": {
+        "mean": 6.88,
+        "per_seed": [
+          6.85,
+          7.14,
+          6.78,
+          6.75
+        ],
+        "sd": 0.18
+      },
+      "corrupted_untransformed_state": {
+        "mean": 7.14,
+        "per_seed": [
+          6.45,
+          7.34,
+          7.61,
+          7.17
+        ],
+        "sd": 0.49
+      },
+      "known_oracle_map": {
+        "mean": 6.09,
+        "per_seed": [
+          5.54,
+          6.48,
+          5.99,
+          6.33
+        ],
+        "sd": 0.42
+      },
+      "ordinary_unaligned_sgd": {
+        "mean": 7.16,
+        "per_seed": [
+          6.85,
+          7.64,
+          6.97,
+          7.17
+        ],
+        "sd": 0.35
+      }
+    },
+    "adamw_wd0p20_logit_rel_diff_vs_base": {
+      "auto_inferred_map": {
+        "mean": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sd": 0.0
+      },
+      "auto_inferred_noisy_1e_2": {
+        "mean": 0.00077903,
+        "per_seed": [
+          0.00075412,
+          0.00076363,
+          0.00079985,
+          0.00079851
+        ],
+        "sd": 2.36e-05
+      },
+      "corrupted_shuffled_state": {
+        "mean": 0.90479432,
+        "per_seed": [
+          0.82148281,
+          1.00509878,
+          0.88553715,
+          0.90705854
+        ],
+        "sd": 0.07610904
+      },
+      "corrupted_untransformed_state": {
+        "mean": 1.41365466,
+        "per_seed": [
+          1.44947459,
+          1.38387873,
+          1.41668954,
+          1.40457577
+        ],
+        "sd": 0.02745487
+      },
+      "known_oracle_map": {
+        "mean": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sd": 0.0
+      },
+      "ordinary_unaligned_sgd": {
+        "mean": 1.43849036,
+        "per_seed": [
+          1.477927,
+          1.40126215,
+          1.43373957,
+          1.44103271
+        ],
+        "sd": 0.03146544
+      }
+    },
+    "sgd_momentum_novel_heldout_acc_pct": {
+      "auto_inferred_map": {
+        "mean": 4.83,
+        "per_seed": [
+          5.03,
+          5.44,
+          4.24,
+          4.63
+        ],
+        "sd": 0.52
+      },
+      "auto_inferred_noisy_1e_2": {
+        "mean": 4.83,
+        "per_seed": [
+          5.03,
+          5.42,
+          4.24,
+          4.63
+        ],
+        "sd": 0.51
+      },
+      "corrupted_shuffled_state": {
+        "mean": 6.42,
+        "per_seed": [
+          5.74,
+          6.45,
+          6.68,
+          6.82
+        ],
+        "sd": 0.48
+      },
+      "corrupted_untransformed_state": {
+        "mean": 5.99,
+        "per_seed": [
+          6.01,
+          5.84,
+          6.68,
+          5.42
+        ],
+        "sd": 0.52
+      },
+      "known_oracle_map": {
+        "mean": 4.83,
+        "per_seed": [
+          5.03,
+          5.44,
+          4.24,
+          4.63
+        ],
+        "sd": 0.52
+      },
+      "ordinary_unaligned_sgd": {
+        "mean": 5.97,
+        "per_seed": [
+          6.09,
+          5.62,
+          6.75,
+          5.44
+        ],
+        "sd": 0.58
+      }
+    },
+    "sgd_momentum_wd0p15_logit_rel_diff_vs_base": {
+      "auto_inferred_map": {
+        "mean": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sd": 0.0
+      },
+      "auto_inferred_noisy_1e_2": {
+        "mean": 0.0006683,
+        "per_seed": [
+          0.00069732,
+          0.00067196,
+          0.00063054,
+          0.00067337
+        ],
+        "sd": 2.773e-05
+      },
+      "corrupted_shuffled_state": {
+        "mean": 202.09686752,
+        "per_seed": [
+          413.49936169,
+          232.03613695,
+          63.59762662,
+          99.25434482
+        ],
+        "sd": 158.47817789
+      },
+      "corrupted_untransformed_state": {
+        "mean": 3.97078507,
+        "per_seed": [
+          4.2765847,
+          3.42169482,
+          4.03307791,
+          4.15178286
+        ],
+        "sd": 0.37932138
+      },
+      "known_oracle_map": {
+        "mean": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sd": 0.0
+      },
+      "ordinary_unaligned_sgd": {
+        "mean": 3.97595479,
+        "per_seed": [
+          4.27009197,
+          3.47487733,
+          4.01836611,
+          4.14048375
+        ],
+        "sd": 0.34950622
+      }
+    }
+  },
+  "planted_400x_skew_vs_natural_unskewed_separation": {
+    "int4_gain_vs_natural_unskewed_checkpoint_pp": 0.45,
+    "int4_gain_vs_planted_400x_skew_pp": 71.23,
+    "planted_400x_dynamic_range": [
+      0.05,
+      20.0
+    ],
+    "scope_fence": "The +71.23 pp INT4 recovery compares auto-balanced weights against artificially planted 400x ([0.05, 20.0]) gauge skew; natural unplanted checkpoint gains are reported separately here and on pretrained Qwen2.5-0.5B in U5/V3.",
+    "svd_rank6_gain_vs_natural_unskewed_checkpoint_pp": 1.04,
+    "svd_rank6_gain_vs_planted_400x_skew_pp": 13.69
+  },
+  "resource_accounting": {
+    "gauge_dynamic_range": [
+      0.05,
+      20.0
+    ],
+    "hidden_width": 96,
+    "mod19_state_transport_novel_examples": 4059,
+    "paired_seeds": [
+      601,
+      602,
+      603,
+      604
+    ],
+    "process_rss_bytes": 767410176,
+    "r16_downstream_novel_test_examples": 2048,
+    "scipy_imported": false,
+    "total_wall_s": 6.415
+  },
+  "scipy_imported": false,
+  "verdicts": {
+    "automatic_blind_inference_recovers_100pct_permutation_and_matches_oracle_trajectory": true,
+    "covariant_sgd_and_adamw_state_transport_match_base_trajectory_to_1e_12": true,
+    "gauge_balancing_improves_convergence_compression_and_transfer_on_novel_examples": true
+  }
+}

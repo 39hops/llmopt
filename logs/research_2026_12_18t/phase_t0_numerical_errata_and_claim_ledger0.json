@@ -1,0 +1,405 @@
+{
+  "all_verdicts_pass": true,
+  "environment_and_code_pins": {
+    "axiom_head": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+    "axiom_interface_version": 11,
+    "cpp_compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+    "evaluation_module_sha256": "4c3a2e91184356da220e640b12e41fe54ee77998668b6f309b457fe251f20dc3",
+    "lean_toolchain": "Lean (version 4.33.0-rc2, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+    "phase_r_baseline_commit": "5ec6aace4aa5ac2e2c741097ddb2eba835109347",
+    "phase_s_baseline_commit": "d6f26865412ea4dad2f16b728e2995f7c8f4da59",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python_version": "3.12.4",
+    "retained_model_pins": {
+      "kimi_k3_k31_revision": "0352df43ab9ad7b90c37b473adbcdda2d4a7a66b",
+      "new_external_bytes_downloaded": 0,
+      "qwen25_05b_4bit_revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+      "qwen25_05b_config_sha256": "b045e57ea90b8f1b35f89f954b176a5c1faa02bd0af2c89bcec191239d66cef4",
+      "qwen38_27b_vendor_revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+    }
+  },
+  "experiment_id": "phase_t0_numerical_errata_and_claim_ledger_2026_12_18t",
+  "historical_receipt_immutability": {
+    "locked_december_receipts_bit_identical": 121,
+    "locked_december_receipts_total": 121,
+    "phase_s_6_receipts_bit_identical": 6
+  },
+  "resource_accounting": {
+    "llm_model_calls": 0,
+    "peak_python_heap_bytes": 2159773838,
+    "process_rss_bytes": 6978289664,
+    "scipy_imported": false,
+    "wall_s": 70.886
+  },
+  "scipy_imported": false,
+  "t0_1_and_t0_2_exact_g_sq_and_outward_bound_repair": {
+    "adversarial_and_fail_closed_fixtures": {
+      "adv_A_tol_5e11_qr_106b_phase_s_false_accept_now_rejected": {
+        "phase_s_broken_bound": 4.096045107626547e-12,
+        "qr_106b_exact_err": 5.885161247221049e-10,
+        "repaired_106b_accepted": false,
+        "repaired_106b_bound": 2.0607835744758627e-09,
+        "repaired_128b_accepted": true,
+        "repaired_128b_bound": 9.10121915091306e-16,
+        "repaired_128b_exact_err": 2.220446049250313e-16,
+        "tol": 5e-11
+      },
+      "adv_B_nondyadic_minus17_over_12_binary64_conversion_floor": {
+        "accepted_at_1e15_above_binary64_ulp": true,
+        "float_conversion_err": 7.401486830834377e-17,
+        "rejected_at_1e17_below_binary64_ulp": true,
+        "true_g_exact": "-17/12"
+      },
+      "adv_C_inconsistent_least_squares_normal_residual_cert": {
+        "qr_160b_accepted": true,
+        "qr_160b_certified_bound": 1.9820273359753943e-11,
+        "qr_160b_exact_err": 1.2434497875801753e-14
+      },
+      "fail_closed_nonfinite_rejected": true,
+      "fail_closed_rank_deficient_rejected": true,
+      "fail_closed_stale_cache_rejected": true
+    },
+    "came_v5_separate_16query_40x40_recheck": {
+      "all_16_satisfy_exact_err_le_bound_le_1e10": true,
+      "max_exact_err_to_bound_ratio": 1.0
+    },
+    "design_matrix_assumptions_checked": {
+      "consistent_vs_inconsistent_scope": "G^2 = c^T(Phi^T Phi)^-1 c bounds |c^T(x_hat - x*)| via ||Phi x_hat - y||_2; for inconsistent y not in col(Phi), ||Phi x_hat - y||_2 >= ||r*||_2 > 0 stalls while H^2 = ||(Phi^T Phi)^-1 c||_2^2 paired with normal residual ||Phi^T(Phi x_hat - y)||_2 converges to 0.",
+      "det_PhiT_Phi_positive": true,
+      "full_column_rank_exact_Q": 4
+    },
+    "exact_G_float": 2.5058272865437836e+22,
+    "exact_G_sq_denominator": 56,
+    "exact_G_sq_fraction": "35163354183929342559713672979571675776911734187/56",
+    "exact_G_sq_numerator": "35163354183929342559713672979571675776911734187",
+    "matches_expected_35163354_over_56": true,
+    "phase_s_4_bound_failures_reproduced": {
+      "HighToLow_Regional_Demotion_QR": {
+        "bound_valid_in_phase_s": false,
+        "err_still_met_1e8_tol": true,
+        "phase_s_recorded_bound": 4.096045107626547e-12,
+        "phase_s_recorded_true_err": 5.885161535545727e-10,
+        "underestimate_factor": 143.679
+      },
+      "Uniform_Promote_Householder_QR": {
+        "bound_valid_in_phase_s": false,
+        "err_still_met_1e8_tol": true,
+        "phase_s_recorded_bound": 4.096045107626547e-12,
+        "phase_s_recorded_true_err": 5.885161535545727e-10,
+        "underestimate_factor": 143.679
+      },
+      "Uniform_Promote_Normal_Equations": {
+        "bound_valid_in_phase_s": false,
+        "err_still_met_1e8_tol": true,
+        "phase_s_recorded_bound": 2.5178988935045074e-15,
+        "phase_s_recorded_true_err": 1.266793815250261e-12,
+        "underestimate_factor": 503.115
+      },
+      "Uniform_Promote_SVD_Factored": {
+        "bound_valid_in_phase_s": false,
+        "err_still_met_1e8_tol": true,
+        "phase_s_recorded_bound": 7.827884419381763e-12,
+        "phase_s_recorded_true_err": 1.9951367804625783e-10,
+        "underestimate_factor": 25.488
+      }
+    },
+    "phase_s_hardcoded_multiplier_1p35_ldexp_65": 4.980620899901579e+19,
+    "phase_s_underestimate_factor_G_over_mult": 503.11544221,
+    "repaired_joint_R_A_p_strategies_at_1e8": {
+      "Exact_Factored_Rational_Elimination": {
+        "bound_chain_valid": true,
+        "certified_bound": 0.0,
+        "exact_returned_err_vs_Q": 0.0,
+        "failed_trials_charged": 0,
+        "returned_float": -1.75,
+        "selected_p_vec": [
+          "exact_Q",
+          "exact_Q",
+          "exact_Q"
+        ],
+        "total_charged_wall_us": 2664.42
+      },
+      "HighToLow_Regional_Demotion_QR": {
+        "bound_chain_valid": true,
+        "certified_bound": 2.0607835744758627e-09,
+        "exact_returned_err_vs_Q": 5.885161247221049e-10,
+        "failed_trials_charged": 2,
+        "phase_s_old_selected_p_vec": [
+          106,
+          106,
+          80
+        ],
+        "returned_float": -1.7500000005885161,
+        "selected_p_vec": [
+          106,
+          106,
+          80
+        ],
+        "selection_changed_vs_phase_s": false,
+        "steady_state_exec_plus_check_us": 3204.17,
+        "total_charged_wall_us": 21070.96
+      },
+      "Uniform_Promote_Householder_QR": {
+        "bound_chain_valid": true,
+        "certified_bound": 2.0607835744758627e-09,
+        "exact_returned_err_vs_Q": 5.885161247221049e-10,
+        "failed_trials_charged": 2,
+        "phase_s_old_selected_p_vec": [
+          106,
+          106,
+          106
+        ],
+        "returned_float": -1.7500000005885161,
+        "selected_p_vec": [
+          106,
+          106,
+          106
+        ],
+        "selection_changed_vs_phase_s": false,
+        "total_charged_wall_us": 9612.91
+      },
+      "Uniform_Promote_Normal_Equations": {
+        "bound_chain_valid": true,
+        "certified_bound": 1.2668231594032182e-12,
+        "exact_returned_err_vs_Q": 1.2667644710973036e-12,
+        "failed_trials_charged": 4,
+        "phase_s_old_selected_p_vec": [
+          160,
+          160,
+          160
+        ],
+        "returned_float": -1.7500000000012668,
+        "selected_p_vec": [
+          160,
+          160,
+          160
+        ],
+        "selection_changed_vs_phase_s": false,
+        "total_charged_wall_us": 12917.67
+      },
+      "Uniform_Promote_SVD_Factored": {
+        "bound_chain_valid": true,
+        "certified_bound": 3.93832959205788e-09,
+        "exact_returned_err_vs_Q": 1.9951373886328838e-10,
+        "failed_trials_charged": 2,
+        "phase_s_old_selected_p_vec": [
+          106,
+          106,
+          106
+        ],
+        "returned_float": -1.7500000001995137,
+        "selected_p_vec": [
+          106,
+          106,
+          106
+        ],
+        "selection_changed_vs_phase_s": false,
+        "total_charged_wall_us": 29444.67
+      }
+    }
+  },
+  "t0_3_reconciliation_withdrawals_and_mutation_gates": {
+    "five_point_5x2_coefficient_study": {
+      "first_hit_bits_normaleq_le_1e8": 176,
+      "first_hit_bits_qr_le_1e8": 139,
+      "monotone_min_bits_normaleq_le_1e8": 178,
+      "monotone_min_bits_qr_le_1e8": 141,
+      "normaleq_140b_rel_err_c2": 1333.8532608695652,
+      "qr_140b_exceeds_1e8": true,
+      "qr_140b_rel_err_c2": 1.0369464299940523e-08,
+      "qr_141b_rel_err_c2": 1.7156458861506719e-09,
+      "svd_140b_rel_err_c2": 8.363497423319628e-09
+    },
+    "split_gate_and_mutation_test_audit": {
+      "neon_gate_clean_pass": true,
+      "phase_s_l2158_conflated_gate_falsely_passed_qr_mutation": true,
+      "qr_gate_clean_pass": true,
+      "split_neon_gate_catches_neon_limb_mutation": true,
+      "split_neon_gate_isolated_from_qr_mutation": true,
+      "split_qr_gate_catches_qr_mutation": true,
+      "split_qr_gate_isolated_from_neon_mutation": true
+    },
+    "withdrawal_verification": "Zero occurrences across all locked JSON receipts and Python/C++ sources; formally withdrawn.",
+    "withdrawn_unbacked_phase_s_report_l99_claims": [
+      "Householder_QR @ 140b (0.339 ms)",
+      "LazyFactored @ 128b (0.145 ms)",
+      "Uniform_NormalEq_180b (0.422 ms)",
+      "Greedy_NormalEq (0.618 ms)"
+    ]
+  },
+  "t0_4_terminology_generators_shrinkage_and_impact": {
+    "decoder_architecture_audit": {
+      "correction": "1-block causal character decoder (1 attention + 1 FFN sublayer), correcting Phase S prose '2-layer decoder'.",
+      "ffn_sublayers": 1,
+      "parameter_tensors_count": 8,
+      "self_attention_sublayers": 1,
+      "transformer_blocks": 1
+    },
+    "dependency_impact_table": [
+      {
+        "affected_phase_s_artifact": "phase_s_audit_errata0_came_v5_and_alg_precision_geom0.json (joint_R_A_p_observable_cost_optimization)",
+        "audit_id": "T0.1_T0.2_RAP_6x4_Observable_Bound",
+        "defect_confirmed": "Hardcoded 1.35*2^65 underestimated exact sqrt(c^T(Phi^T Phi)^-1 c) by 503.11544x and omitted outward sqrt + binary64 conversion; all 4 float strategies recorded bound < actual_err.",
+        "downstream_decision_impact": "At eps=1e-8, all 4 Phase S selected precisions (QR 106b, SVD 106b, NormalEq 160b, Regional [106,106,80]) remain unchanged after 503.1x upward bound repair (QR bound 4.096e-12 -> 2.061e-9 <= 1e-8); at adversarial eps=5e-11, Phase S falsely accepted 106b (err 5.885e-10) whereas repaired verifier promotes to 128b. CAME_v5 16-query 40x40 engine unaffected (0/16 misses).",
+        "lean_theorems_affected": "NONE (PS_CERT_1 proved the abstract triangle inequality; defect was in Python constant & float evaluation)."
+      },
+      {
+        "affected_phase_s_artifact": "Phase S report \u00a72.1 L93, \u00a72.2 L99 & phase_s_audit_repro_and_precision_geometry.py L2158",
+        "audit_id": "T0.3_5pt_vs_6row_and_LazyFactored_Prose",
+        "defect_confirmed": "5-pt QR at 140b has rel_err 1.036946e-8 > 1e-8 (first hit 139b, monotone threshold 141b vs 176b/178b NormalEq); report \u00a72.2 L99 figures (QR 140b 0.339ms, LazyFactored 128b 0.145ms, Uniform_NormalEq_180b 0.422ms, Greedy_NormalEq 0.618ms) have zero receipt backing; gate L2158 checked NEON only.",
+        "downstream_decision_impact": "Unbacked report L99 timing/LazyFactored prose WITHDRAWN; replaced by locked receipt timings (Exact Q ~197us, QR 106b, NormalEq 160b on 6-row observable) and exact 5-pt monotone threshold 141b vs 178b; gate split into mutation-tested QR and NEON checks.",
+        "lean_theorems_affected": "NONE"
+      },
+      {
+        "affected_phase_s_artifact": "Phase S report \u00a71 L33/L67, \u00a74 L17/L131 & RESULTS.md Suite S2/S4 prose",
+        "audit_id": "T0.4_Decoder_Depth_Generator_Bytes_and_Fixed_Shrinkage",
+        "defect_confirmed": "TorchTinyCausalDecoder has 1 transformer block (1 attn + 1 FFN sublayer), not 2 blocks; _generator_compressed_code_bits compressed non-executable pseudocode (472-976b vs 3552-5040b standalone bit-exact generators); Suite S4 hardcoded shrink=0.15 (0.5B) and 0.12 (27B) rather than analytical Ledoit-Wolf.",
+        "downstream_decision_impact": "Wording amended to 1-block causal decoder and fixed scalar shrinkage (with true analytical Ledoit-Wolf uncentered alpha_LW=0.0655-0.0919 on 0.5B and 0.0391 on 27B now measured side-by-side; L21 error improves from 0.08121 unregularized to 0.054627 under estimated LW and 0.046147 under fixed 0.15; 27B OOD remains worst under empirical covariance vs isotropic 0.262895).",
+        "lean_theorems_affected": "NONE (PS_CERT_6 permutation invariance unaffected)."
+      }
+    ],
+    "fixed_shrinkage_vs_estimated_ledoit_wolf_audit": {
+      "qwen25_05b_layers_2_11_21": {
+        "L11": {
+          "d_in": 896,
+          "estimated_ledoit_wolf_alpha_centered": 0.171113,
+          "estimated_ledoit_wolf_alpha_uncentered": 0.065545,
+          "estimated_lw_heldout_rel_err": 0.354168,
+          "fixed_0p15_heldout_rel_err": 0.352627,
+          "n_cal_tokens": 223,
+          "phase_s_hardcoded_shrink": 0.15
+        },
+        "L2": {
+          "d_in": 896,
+          "estimated_ledoit_wolf_alpha_centered": 0.227631,
+          "estimated_ledoit_wolf_alpha_uncentered": 0.091872,
+          "estimated_lw_heldout_rel_err": 0.017501,
+          "fixed_0p15_heldout_rel_err": 0.020233,
+          "n_cal_tokens": 223,
+          "phase_s_hardcoded_shrink": 0.15
+        },
+        "L21": {
+          "d_in": 896,
+          "estimated_ledoit_wolf_alpha_centered": 0.070833,
+          "estimated_ledoit_wolf_alpha_uncentered": 0.077462,
+          "estimated_lw_heldout_rel_err": 0.054627,
+          "fixed_0p15_heldout_rel_err": 0.046147,
+          "n_cal_tokens": 223,
+          "phase_s_hardcoded_shrink": 0.15
+        }
+      },
+      "qwen38_27b_5120d_ood": {
+        "d_in": 5120,
+        "estimated_ledoit_wolf_alpha_uncentered": 0.039077,
+        "estimated_lw_ood_rel_err": 0.277688,
+        "fixed_0p12_ood_rel_err": 0.275361,
+        "isotropic_svd_ood_rel_err": 0.262895,
+        "n_cal_tokens": 432,
+        "phase_s_hardcoded_shrink": 0.12
+      }
+    },
+    "generator_description_length_audit": {
+      "all_7_standalone_generators_bit_exact": true,
+      "audit_finding": "Phase S _generator_compressed_code_bits compressed non-executable 1-line pseudocode snippets (omitting 4 of 8 Mandelbrot_DevBest boundary boxes, helper definitions, and target_std coupling to PILOT_BASE_WEIGHTS). Standalone bit-exact generators require 3552\u20135040 compressed bits (or 2024 bits for pure analytic DCT without w_base.std()), leaving R2..R4 parameter-dominated rankings unchanged.",
+      "per_family_comparison": {
+        "Dense_Gaussian": {
+          "bit_exact_reproduced": true,
+          "exact_repro_max_abs_diff_seed301": 0.0,
+          "phase_s_compressed_pseudocode_bits": 472,
+          "standalone_executable_utf8_bytes": 847,
+          "standalone_executable_zlib_plus_seed64_bits": 4048
+        },
+        "Entry_Shuffled": {
+          "bit_exact_reproduced": true,
+          "exact_repro_max_abs_diff_seed301": 0.0,
+          "phase_s_compressed_pseudocode_bits": 616,
+          "standalone_executable_utf8_bytes": 794,
+          "standalone_executable_zlib_plus_seed64_bits": 3960
+        },
+        "Fourier_DCT": {
+          "bit_exact_reproduced": true,
+          "exact_repro_max_abs_diff_seed301": 0.0,
+          "phase_s_compressed_pseudocode_bits": 528,
+          "standalone_executable_utf8_bytes": 924,
+          "standalone_executable_zlib_plus_seed64_bits": 4224
+        },
+        "Mandelbrot_DevBest": {
+          "bit_exact_reproduced": true,
+          "exact_repro_max_abs_diff_seed301": 0.0,
+          "phase_s_compressed_pseudocode_bits": 968,
+          "standalone_executable_utf8_bytes": 1089,
+          "standalone_executable_zlib_plus_seed64_bits": 5040
+        },
+        "Mandelbrot_Original": {
+          "bit_exact_reproduced": true,
+          "exact_repro_max_abs_diff_seed301": 0.0,
+          "phase_s_compressed_pseudocode_bits": 976,
+          "standalone_executable_utf8_bytes": 700,
+          "standalone_executable_zlib_plus_seed64_bits": 3552
+        },
+        "Random_Orthogonal": {
+          "bit_exact_reproduced": true,
+          "exact_repro_max_abs_diff_seed301": 0.0,
+          "phase_s_compressed_pseudocode_bits": 600,
+          "standalone_executable_utf8_bytes": 884,
+          "standalone_executable_zlib_plus_seed64_bits": 4240
+        },
+        "Sierpinski_Kronecker": {
+          "bit_exact_reproduced": true,
+          "exact_repro_max_abs_diff_seed301": 0.0,
+          "phase_s_compressed_pseudocode_bits": 664,
+          "standalone_executable_utf8_bytes": 962,
+          "standalone_executable_zlib_plus_seed64_bits": 4312
+        }
+      },
+      "pure_analytic_dct_vs_wbase_std_max_diff": 2.220446049250313e-16,
+      "pure_analytic_dct_without_mandelbrot_std_zlib_bits": 2024
+    },
+    "runtime_vs_proof_scope_table": [
+      {
+        "binary_runtime_scope": "Python mpmath + mpmath.iv + exact Fraction verifier; ARM64 NEON 66-limb C++23 kernel.",
+        "checked_finite_instances": "6x4 observable exact G^2 = 35163354183929342559713672979571675776911734187/56; 16-query 40x40 CAME_v5; 5-pt 5x2 sweep.",
+        "empirical_boundary": "Single-instance precision choices depend on condition number and RHS alignment; outward interval + exact squared rational check enforces returned_err <= bound <= tol per query.",
+        "lean_4_proved_scope": "PS_CERT_1..PS_CERT_3: abstract rational triangle inequality, carry-save positional identity, exact 8x12 rational submatrix ranks.",
+        "suite": "S1 / T0 (Precision Geometry & CAME_v5)"
+      },
+      {
+        "binary_runtime_scope": "PyTorch / NumPy 1-block causal character decoder (d=64, d_ff=128) on local Markdown/code corpora.",
+        "checked_finite_instances": "7 standalone executable Python generators verified bit-exact (0.0 float64 diff) on seed 301 across 8 tensors of 1-block causal decoder.",
+        "empirical_boundary": "Frozen linear-probe memorization advantage does not imply trained language-model BPC superiority once weights or diagonals/low-rank adapters train.",
+        "lean_4_proved_scope": "PS_CERT_6: exact trace/Frobenius invariance under entry permutation.",
+        "suite": "S2 / T4 (Structured & Fractal Weight Priors)"
+      },
+      {
+        "binary_runtime_scope": "NumPy/PyTorch fp64 eigensolve + fp16 shared basis + int3 block-64 residual quantization.",
+        "checked_finite_instances": "Analytical Ledoit-Wolf vs fixed scalar shrinkage vs leave-one-domain-out validation vs label-free isotropic fallback on Qwen2.5-0.5B (24 layers) and Qwen3.8-27B (L59/L63).",
+        "empirical_boundary": "Shrinkage lowers in-distribution error when calibration matches test, but severe domain shift can still favor isotropic SVD; unseen-domain safety has uncertainty intervals, not a universal guarantee.",
+        "lean_4_proved_scope": "PS_CERT_9: PSD Loewner lower bound (1-alpha)S + alpha*mu*I >= alpha*mu*I.",
+        "suite": "S4 / T5 (Shared-Subspace Covariance Shrinkage)"
+      },
+      {
+        "binary_runtime_scope": "Bounded depth<=6/7 bidirectional meet-in-the-middle symbolic search with optional PyTorch scorer/proposer and frozen training-mined macros.",
+        "checked_finite_instances": "Exhaustive 12,100-point safe-grid semantic equivalence check on 64 Phase S tasks + 72 fresh Phase T1 tasks.",
+        "empirical_boundary": "On depth<=6 F_11 tasks, exact symbolic search + CSE carries 100% of Phase S accuracy (neural first-K ties 18/24, 12/12, 16/16, 12/12); macro gain depends on structural match vs branching overhead.",
+        "lean_4_proved_scope": "PS_CERT_10..PS_CERT_11: diamond 1-evaluation reuse arithmetic identity over Z/11Z and 2-witness non-identifiability.",
+        "suite": "S5 / T1 (Observational DAG & Macro Induction)"
+      },
+      {
+        "binary_runtime_scope": "C++23 multi-threaded exact rational/i128 solver (repaired SAFE_LIM = 1<<58 overflow guard) + arbitrary-precision Python Fraction verifier.",
+        "checked_finite_instances": "54,272,769,453 mask pairs -> 10,148,453 D_5 x S_2 orbits; independent Python Fraction verification of regenerated Farkas certificates.",
+        "empirical_boundary": "Bound remains 2 <= d_min(5) <= 3 unless 100% of open aligned-Weyl orbits close with exact rational certificates or one 25/25 width-2 witness is verified.",
+        "lean_4_proved_scope": "PS_CERT_12..PS_CERT_15: finite witness Farkas exclusions and Stage-0 disjointness lemmas.",
+        "suite": "S6 / T2 (Mod-5 Width-2 Additive ReLU Census)"
+      }
+    ]
+  },
+  "total_wall_s": 70.886,
+  "verdicts": {
+    "adversarial_false_accept_and_fail_closed_guards_verified": true,
+    "all_121_prior_december_and_6_phase_s_receipts_immutable": true,
+    "came_v5_16_queries_and_all_repaired_rap_cases_satisfy_err_le_bound_le_tol": true,
+    "exact_rational_g_sq_matches_expected_and_503x_underestimate_reproduced": true,
+    "split_qr_and_neon_gates_pass_clean_and_catch_independent_mutations": true,
+    "terminology_standalone_generators_and_analytical_ledoit_wolf_verified": true
+  }
+}

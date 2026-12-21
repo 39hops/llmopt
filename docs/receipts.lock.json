@@ -7978,6 +7978,167 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay0.json": {
+   "bytes": 19974,
+   "exists": true,
+   "sha256": "c106676a129266ee1af5964b03d4187016e4b3c14357174eff831006b1f23819",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay_v0_repaired0.json": {
+   "bytes": 22604,
+   "exists": true,
+   "sha256": "c081945470c7c07fa83f64f493c85c920024e3bc8ed4e23aac0e504e8fd77892",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay_v1_strict_schema0.json": {
+   "bytes": 22711,
+   "exists": true,
+   "sha256": "2dd46dbeb64b4abea7bd6157f7cd425f553150e3c0a65d798d192c9416ad3d3a",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t0_numerical_errata_and_claim_ledger0.json": {
+   "bytes": 20782,
+   "exists": true,
+   "sha256": "d12b1caf626c1a40676d2c008fff1ccc7422dcffaae4f8c723692a8c26552a12",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t1_learned_dag_ablation_and_macros0.json": {
+   "bytes": 44202,
+   "exists": true,
+   "sha256": "da84497e0d7545d4aa4077a5aa5f2c4116b3a6520c32baff487c001624218102",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t1_learned_dag_ablation_and_macros_v0_repaired0.json": {
+   "bytes": 50599,
+   "exists": true,
+   "sha256": "198f99e9d20aef4cc89a97749c115ebac4ede328b3fa1e705014303b6bf415f9",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t2_mod5_stage4_audit_and_cad0.json": {
+   "bytes": 10126,
+   "exists": true,
+   "sha256": "646a4bce3236eb6b38d1a1f20f56f93c1bce3c9611f136d869963e899e25827c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t2_mod5_stage4_audit_and_cad_v0_repaired0.json": {
+   "bytes": 10832,
+   "exists": true,
+   "sha256": "391e2df555904d693c0045c913c127ac1f707afc5cd75a43e97305fa1272aaeb",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t2_mod5_stage4_audit_and_cad_v1_strict_schema0.json": {
+   "bytes": 10886,
+   "exists": true,
+   "sha256": "712c1d10d019439ebcab6639dac14b1c6643d627b9a9d18fe3481017e00ae166",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt0.json": {
+   "bytes": 53114,
+   "exists": true,
+   "sha256": "d1ece56ffc713f74ebc9b6983ef3766c634c0655811e72dea7097c6a52bf1394",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v0_repaired0.json": {
+   "bytes": 453180,
+   "exists": true,
+   "sha256": "951dc97e160fa98d11c89422042631ea76f90c6f44e4986866cd488fcda263a8",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v1_strict_budget0.json": {
+   "bytes": 602428,
+   "exists": true,
+   "sha256": "6ae80abd6c8241f4786bc94fb63a6e2d958f8eeb82fcac62ca3ae1b524444eca",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t4_structured_transformers_and_kernels0.json": {
+   "bytes": 39278,
+   "exists": true,
+   "sha256": "966f9c334835991214ae8aec0b878a92e65df92e5fd51acf9df9cc34e6ae9057",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t4_structured_transformers_and_kernels_v0_repaired0.json": {
+   "bytes": 40137,
+   "exists": true,
+   "sha256": "9baf22c8e93a94486aba3c54c67a34373667721e655e2ad40e79c8ec3ac548b2",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t5_domain_robust_shrinkage0.json": {
+   "bytes": 33309,
+   "exists": true,
+   "sha256": "be75a7f26f6cafd0cf3c9db36044c722461ec87434b7a8638b53fe727f9b22d5",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t5_domain_robust_shrinkage_v0_repaired0.json": {
+   "bytes": 34411,
+   "exists": true,
+   "sha256": "9eccac79f66d001285f1f5301e1ed250f296ae7da04310e346e687678b26f1d5",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t6_optimizer_gauge_geometry0.json": {
+   "bytes": 13166,
+   "exists": true,
+   "sha256": "4211e6f13ebd045bea616bb46c92cbe88af735c9c25e2f6e1ebdf165e86bb2b9",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t6_optimizer_gauge_geometry_v0_repaired0.json": {
+   "bytes": 14064,
+   "exists": true,
+   "sha256": "173c0d83f3c939914d407ed22e61a0fd6a6ee94ebe3aa719c202f634c3849b72",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t7_boundary_sampling_and_adaptive_precision0.json": {
+   "bytes": 17968,
+   "exists": true,
+   "sha256": "87d7819495da870cf322329a999963edabff71703aecf7c23f178928943deb1c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t7_boundary_sampling_and_adaptive_precision_v0_repaired0.json": {
+   "bytes": 20070,
+   "exists": true,
+   "sha256": "2dc0a7267270d802c149fb6e1c501bf821d1cda0aad4a4d1430f0e4ddff46b7b",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t_lean_cumulative_240_verification0.json": {
+   "bytes": 7553,
+   "exists": true,
+   "sha256": "ab413ac8deb0c7d54cf4c611c84358c19dc70c6410e18a61277d71ad35fa74d6",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t_lean_cumulative_240_verification_v0_repaired0.json": {
+   "bytes": 8807,
+   "exists": true,
+   "sha256": "2d649f3d2df94988c2f716ad9d0d3dc5a1dbd7cc4608414cf1d155c895a3c4c3",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_19u/phase_u0_haar_repair_and_orientation0.json": {
+   "bytes": 14094,
+   "exists": true,
+   "sha256": "cc194c330ce52805fed590daa40cb2d02ae146fa5cd4a2d38e548c4eb5aeb8a3",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,
