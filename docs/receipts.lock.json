@@ -2,10 +2,12 @@
  "_doc": "sha256 of every receipt path cited by docs/RESULTS.md. A booked receipt is evidence; changing one silently rewrites the record. Regenerate with scripts/gen_receipt_lock.py.",
  "_last_accept": {
   "paths": [
-   "logs/research_2026_12_13n/compositional_gauge0_input_geom0_error_gram0_and_qwen_prov2.json",
-   "logs/research_2026_12_13n/cross_arch_atlas0_kimi_k3_k31_experts0_and_provenance0.json"
+   "logs/research_2026_12_21x/phase_x1_future_token_prediction_cost0.json",
+   "logs/research_2026_12_21x/phase_x5_surprise_option_preservation0.json",
+   "logs/research_2026_12_21x/phase_x9_whole_computation_optimizer0.json",
+   "logs/research_2026_12_21x/phase_x_integrated_discovery_verify_optimize0.json"
   ],
-  "reason": "Phase N PR #25 pre-merge lazy safetensors import fix for core-deps CI"
+  "reason": "Refresh uncommitted Phase X1/X5/X9/integrated receipts after ruff lint fixes prior to Commit 2"
  },
  "receipts": {
   "logs/archive/ceiling_probe.log": {
@@ -8338,10 +8340,9 @@
   "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay_v2_x0_reconciled0.json": {
    "bytes": 93890,
    "exists": true,
-   "local_only": true,
    "sha256": "efeba7c19cc11b567f6a0c4d59f9f392def7698b119491f1c2f28718aa649cc6",
    "source": "results",
-   "tracked": false
+   "tracked": true
   },
   "logs/research_2026_12_20w/phase_w10_minimum_sufficient_and_axiom_checker0.json": {
    "bytes": 7979,
@@ -8367,10 +8368,9 @@
   "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder_v2_x0_repaired0.json": {
    "bytes": 19639,
    "exists": true,
-   "local_only": true,
    "sha256": "c86afc5a6a333a0e98c769f965b3c97982277e29d5d9707dd8594528ecf8014c",
    "source": "results",
-   "tracked": false
+   "tracked": true
   },
   "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction0.json": {
    "bytes": 8325,
@@ -8389,10 +8389,9 @@
   "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction_v2_x0_repaired0.json": {
    "bytes": 70373,
    "exists": true,
-   "local_only": true,
    "sha256": "e6748f7eea6e9616a963d0ca6aebc97dfbe3437794ddf436b1032b9b55c2cb4e",
    "source": "results",
-   "tracked": false
+   "tracked": true
   },
   "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_0.json": {
    "bytes": 9187,
@@ -8411,10 +8410,9 @@
   "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_v2_x0_repaired0.json": {
    "bytes": 16199,
    "exists": true,
-   "local_only": true,
    "sha256": "485cd2cc5dfceba9b3152427f2b5e49519b54d1575b12ae03d8fedb1b03e5974",
    "source": "results",
-   "tracked": false
+   "tracked": true
   },
   "logs/research_2026_12_20w/phase_w16b_blind_clean_room_receipt0.json": {
    "bytes": 18702,
@@ -8454,10 +8452,9 @@
   "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping_v2_x0_repaired0.json": {
    "bytes": 428980,
    "exists": true,
-   "local_only": true,
    "sha256": "9d935a970fa94611e545878503499b68906c7c6f45c6deb4bdd3998ca91f3851",
    "source": "results",
-   "tracked": false
+   "tracked": true
   },
   "logs/research_2026_12_20w/phase_w5_w6_w14_certificates_memory_and_next_state0.json": {
    "bytes": 35395,
@@ -8476,10 +8473,9 @@
   "logs/research_2026_12_20w/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture_v1_x0_repaired0.json": {
    "bytes": 17153,
    "exists": true,
-   "local_only": true,
    "sha256": "fad8c2c76d9bb7ade694d167e45ad18fa4fd73e58fa803a9afdb2e247882cc53",
    "source": "results",
-   "tracked": false
+   "tracked": true
   },
   "logs/research_2026_12_20w/phase_w_lean_formal_certificates0.json": {
    "bytes": 6925,
@@ -8491,8 +8487,111 @@
   "logs/research_2026_12_21x/phase_x0_audit_closure0.json": {
    "bytes": 7010,
    "exists": true,
-   "local_only": true,
    "sha256": "97efb6c6b2cb6d10bee1c947136661c89ca00cf36a1957c5dc0a1dc1e477f1fb",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21x/phase_x10_axiom_answer_checker0.json": {
+   "bytes": 3177,
+   "exists": true,
+   "local_only": true,
+   "sha256": "24b38fa2d8071d77d18df363ec215b358ab95b1f22b1959d747d570b2a8d0590",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x1_future_token_prediction_cost0.json": {
+   "bytes": 25855,
+   "exists": true,
+   "local_only": true,
+   "sha256": "fe1568e6434c4abda728a810a128d5595d3b63415fb2c104ab1e9e7812249efa",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x2_direct_decision_and_rival_sets0.json": {
+   "bytes": 40415,
+   "exists": true,
+   "local_only": true,
+   "sha256": "2438160de17419bc2decbcfe58dcf1206c3f856f71343a426d9226c5261ecfbe",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x3_continuous_vs_discrete_scratch0.json": {
+   "bytes": 60854,
+   "exists": true,
+   "local_only": true,
+   "sha256": "a95144278f191b3283ebe17a669c30c25e34177e6f5631c0836ec27e422e2cd7",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x4_paley_rotations_and_mixed_widths0.json": {
+   "bytes": 40716,
+   "exists": true,
+   "local_only": true,
+   "sha256": "2a7bfd5d82c4ddee1f524e0f5d58387f0efc143990e2b3fec15b18a0e3ecc5c4",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x5_surprise_option_preservation0.json": {
+   "bytes": 57798,
+   "exists": true,
+   "local_only": true,
+   "sha256": "398b491ff11b9b907131d232cf87589823158425b3c449bb20d40baca811157d",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x6_blind_answer_dynamics_discovery0.json": {
+   "bytes": 22113,
+   "exists": true,
+   "local_only": true,
+   "sha256": "9e8dabc9595125b6a25b8b886e7e45cc81ff64c6b156288c4fea68e24abfc813",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x6_clean_room_blind_outputs0.json": {
+   "bytes": 95238,
+   "exists": true,
+   "local_only": true,
+   "sha256": "17149558303426a5a882fddb252eff1565f3eaac0da0987f279558e0632d3dd4",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x7_fluids_matched_accuracy0.json": {
+   "bytes": 75764,
+   "exists": true,
+   "local_only": true,
+   "sha256": "011242a5160c9cf840239ac80ba531d010bbc424acf65504729da261ded4ea23",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x8_measurement_and_representation_switching0.json": {
+   "bytes": 6877,
+   "exists": true,
+   "local_only": true,
+   "sha256": "9346d8d5797c21c321764ae3c4310cf783a6f414c06a9d2aa9d5edc9df233fbd",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x9_whole_computation_optimizer0.json": {
+   "bytes": 63306,
+   "exists": true,
+   "local_only": true,
+   "sha256": "4db0e370b79c7795d06fbaacf17954f1edfdb674e08986cf507fcff800d69ab3",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x_integrated_discovery_verify_optimize0.json": {
+   "bytes": 9838,
+   "exists": true,
+   "local_only": true,
+   "sha256": "d46f69220d89798778fa1ebdd00b993c1b2bc787bab90f3ef95d43853fe8b4d0",
+   "source": "results",
+   "tracked": false
+  },
+  "logs/research_2026_12_21x/phase_x_lean_formal_certificates0.json": {
+   "bytes": 6891,
+   "exists": true,
+   "local_only": true,
+   "sha256": "4226960adcd06ca8f557f23dd9211f8f0a0950b85ebc0cac41179eb3b41b3ee0",
    "source": "results",
    "tracked": false
   },

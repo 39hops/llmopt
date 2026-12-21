@@ -1,0 +1,256 @@
+{
+  "all_verdicts_pass": true,
+  "binary64_vs_decimal_input_divergence": [
+    {
+      "binary64_input_256bit_verdict": "INVARIANT_TRAPPING",
+      "decimal_256bit_verdict": "INVARIANT_TRAPPING",
+      "diverged": false,
+      "point": "trapped_origin"
+    },
+    {
+      "binary64_input_256bit_verdict": "INVARIANT_TRAPPING",
+      "decimal_256bit_verdict": "INVARIANT_TRAPPING",
+      "diverged": false,
+      "point": "trapped_disk_edge"
+    },
+    {
+      "binary64_input_256bit_verdict": "PROVED_ESCAPE",
+      "decimal_256bit_verdict": "PROVED_ESCAPE",
+      "diverged": false,
+      "point": "escape_fast"
+    },
+    {
+      "binary64_input_256bit_verdict": "FINITE_SURVIVAL",
+      "decimal_256bit_verdict": "FINITE_SURVIVAL",
+      "diverged": false,
+      "point": "near_cusp_1e-6"
+    },
+    {
+      "binary64_input_256bit_verdict": "PROVED_ESCAPE",
+      "decimal_256bit_verdict": "PROVED_ESCAPE",
+      "diverged": false,
+      "point": "repelling_escape_m2"
+    },
+    {
+      "binary64_input_256bit_verdict": "FINITE_SURVIVAL",
+      "decimal_256bit_verdict": "FINITE_SURVIVAL",
+      "diverged": false,
+      "point": "feigenbaum_boundary"
+    },
+    {
+      "binary64_input_256bit_verdict": "FINITE_SURVIVAL",
+      "decimal_256bit_verdict": "FINITE_SURVIVAL",
+      "diverged": false,
+      "point": "period2_bulb_inside"
+    },
+    {
+      "binary64_input_256bit_verdict": "INVARIANT_TRAPPING",
+      "decimal_256bit_verdict": "FINITE_SURVIVAL",
+      "diverged": true,
+      "point": "binary_vs_dec_cusp_0p25_p_1e17"
+    }
+  ],
+  "causal_adaptive_iv_charged_retries": {
+    "rows": {
+      "binary_vs_dec_cusp_0p25_p_1e17": {
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "FINITE_SURVIVAL",
+        "wall_ms": 4.318
+      },
+      "escape_fast": {
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "PROVED_ESCAPE",
+        "wall_ms": 0.113
+      },
+      "feigenbaum_boundary": {
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "FINITE_SURVIVAL",
+        "wall_ms": 4.3
+      },
+      "near_cusp_1e-6": {
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "FINITE_SURVIVAL",
+        "wall_ms": 44.674
+      },
+      "period2_bulb_inside": {
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "FINITE_SURVIVAL",
+        "wall_ms": 3.998
+      },
+      "repelling_escape_m2": {
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "PROVED_ESCAPE",
+        "wall_ms": 0.03
+      },
+      "trapped_disk_edge": {
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "INVARIANT_TRAPPING",
+        "wall_ms": 0.015
+      },
+      "trapped_origin": {
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "INVARIANT_TRAPPING",
+        "wall_ms": 0.023
+      }
+    },
+    "total_retries": 0
+  },
+  "evaluation_module": "llmopt/weightspace/phase_x8_measurement_and_representation_switching.py",
+  "evaluation_module_sha256": "eae1b76799b9f661fe842deb6610e180513b57ffc378dd6d223a7dab1ccc1e08",
+  "experiment_id": "phase_x8_measurement_and_representation_switching_2026_12_21x",
+  "fixed_53bit_iv": {
+    "binary_vs_dec_cusp_0p25_p_1e17": {
+      "bits": 53,
+      "verdict": "FINITE_SURVIVAL",
+      "wall_ms": 4.406
+    },
+    "escape_fast": {
+      "bits": 53,
+      "verdict": "PROVED_ESCAPE",
+      "wall_ms": 0.14
+    },
+    "feigenbaum_boundary": {
+      "bits": 53,
+      "verdict": "FINITE_SURVIVAL",
+      "wall_ms": 4.37
+    },
+    "near_cusp_1e-6": {
+      "bits": 53,
+      "verdict": "FINITE_SURVIVAL",
+      "wall_ms": 45.605
+    },
+    "period2_bulb_inside": {
+      "bits": 53,
+      "verdict": "FINITE_SURVIVAL",
+      "wall_ms": 3.952
+    },
+    "repelling_escape_m2": {
+      "bits": 53,
+      "verdict": "PROVED_ESCAPE",
+      "wall_ms": 0.033
+    },
+    "trapped_disk_edge": {
+      "bits": 53,
+      "verdict": "INVARIANT_TRAPPING",
+      "wall_ms": 0.017
+    },
+    "trapped_origin": {
+      "bits": 53,
+      "verdict": "INVARIANT_TRAPPING",
+      "wall_ms": 0.05
+    }
+  },
+  "locked_v8_regression_check": {
+    "exact_match": true,
+    "expected_horizon_escapes": {
+      "T_100": 466,
+      "T_2400": 669,
+      "T_300": 592,
+      "T_900": 652
+    },
+    "expected_late_escapes": 203,
+    "measured_late_escapes": 203,
+    "measured_sum_across_3_windows": {
+      "T_100": 466,
+      "T_2400": 669,
+      "T_300": 592,
+      "T_900": 652
+    }
+  },
+  "orbit_recentering_perturbation": {
+    "final_width": 8.359979375427429e-14,
+    "status": "FINITE_SURVIVAL"
+  },
+  "peak_rss_bytes": 21479424,
+  "projective_chart_vs_float64_overflow": {
+    "naive_float64_overflowed_within_10_steps": true,
+    "projective_w_1_over_z": {
+      "chart_switches": 1,
+      "status": "PROVED_ESCAPE"
+    }
+  },
+  "registered_study": "PHASE-X8-PRECISION-RECENTERING-AND-PROJECTIVE-CHARTS-0",
+  "scipy_imported": false,
+  "total_wall_s": 0.293,
+  "verdicts": {
+    "adaptive_reduces_unknowns_vs_fixed53": true,
+    "all_4_verdict_classes_represented": true,
+    "locked_v8_regression_466_592_652_669_203_present": true,
+    "no_scipy_imported": true,
+    "projective_chart_prevents_float64_overflow": true
+  },
+  "x9_cost_records": {
+    "causal_adaptive": {
+      "A_ms_total": 0.0,
+      "C_ms_total": 57.47154075652361,
+      "D_ms": 0.0,
+      "E_ms_total": 0.0,
+      "R_ms_total": 0.0,
+      "S_ms_total": 0.0,
+      "U_ms_total": 0.0,
+      "V_ms": 0.0,
+      "abstained": false,
+      "amortization_scope": "from_scratch",
+      "failure_reason": null,
+      "feasible": true,
+      "max_latency_ms": 0.0,
+      "memory_mb_s": 0.0,
+      "method_id": "X8_Causal_Adaptive_IV_ChargedRetries",
+      "n_events": 8,
+      "n_inputs": 8,
+      "objective_ms": 57.471541,
+      "p95_latency_ms": 0.0,
+      "peak_bytes": 0,
+      "total_wall_ms": 57.471541,
+      "units": {
+        "lambda_ms_per_mb_s": 0.5,
+        "memory_time": "MB*s",
+        "peak_bytes": "bytes",
+        "rho_tail_ms_per_ms": 2.0,
+        "slo_p95_ms": 10.0,
+        "time": "ms"
+      },
+      "valid": true
+    },
+    "fixed_53bit": {
+      "A_ms_total": 0.0,
+      "C_ms_total": 58.57416521757841,
+      "D_ms": 0.0,
+      "E_ms_total": 0.0,
+      "R_ms_total": 0.0,
+      "S_ms_total": 0.0,
+      "U_ms_total": 0.0,
+      "V_ms": 0.0,
+      "abstained": false,
+      "amortization_scope": "from_scratch",
+      "failure_reason": null,
+      "feasible": true,
+      "max_latency_ms": 0.0,
+      "memory_mb_s": 0.0,
+      "method_id": "X8_Fixed_53bit_IV",
+      "n_events": 8,
+      "n_inputs": 8,
+      "objective_ms": 58.574165,
+      "p95_latency_ms": 0.0,
+      "peak_bytes": 0,
+      "total_wall_ms": 58.574165,
+      "units": {
+        "lambda_ms_per_mb_s": 0.5,
+        "memory_time": "MB*s",
+        "peak_bytes": "bytes",
+        "rho_tail_ms_per_ms": 2.0,
+        "slo_p95_ms": 10.0,
+        "time": "ms"
+      },
+      "valid": true
+    }
+  }
+}

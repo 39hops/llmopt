@@ -1,0 +1,673 @@
+{
+  "all_verdicts_pass": true,
+  "benchmark_freeze": {
+    "created_at_utc_epoch": 1797828830.446,
+    "evaluator_only_key_sha256": "5645e8b4afe190a5d5d28731cb92f6188c96e26ccb6a48ece8cd4ca6874923db",
+    "families_count": 8,
+    "frozen_blind_tasks_sha256": "3b5e3eaea75aaaef53fa18851de98b473e90e66f984b160f2fb7b249e81ba333",
+    "n_tasks": 32
+  },
+  "clean_room_28task_evaluation": {
+    "abstained_tasks": 9,
+    "by_family": {
+      "F1_scrambled_reversible_ring": {
+        "abstained": 1,
+        "exact_ok": 1,
+        "periodic_window": 2,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F2_noninvertible_eca_ring": {
+        "abstained": 1,
+        "exact_ok": 3,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F3_larger_alphabet_ring": {
+        "abstained": 1,
+        "exact_ok": 3,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F4_irregular_14node_graph_routing": {
+        "abstained": 1,
+        "exact_ok": 2,
+        "periodic_window": 1,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F5_inhomogeneous_async_abstention": {
+        "abstained": 2,
+        "exact_ok": 2,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F6_deceptive_twins": {
+        "abstained": 0,
+        "exact_ok": 0,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 4
+      },
+      "F7_fresh_4queue_token_routing_network": {
+        "abstained": 3,
+        "exact_ok": 1,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F8_rle_threshold_sparse_and_nonlinear": {
+        "abstained": 0,
+        "exact_ok": 4,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      }
+    },
+    "deceptive_twin_abstained_count": 0,
+    "deceptive_twin_fooled_count": 4,
+    "exact_correct_tasks": 16,
+    "false_shortcut_tasks": 4,
+    "n_tasks": 32,
+    "periodic_window_tasks": 3,
+    "surprise_answerable_from_z_only": 0,
+    "tasks": [
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F5_inhomogeneous_async_abstention",
+        "hypotheses_tried": 15,
+        "internal_tag": "f5_async_even_odd_conserved",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 12,
+        "search_wall_ms": 0.1361,
+        "status": "DISCOVERED",
+        "task_id": "task_00",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "piecewise_floor_decay",
+        "expected_kind": "rle_piecewise_decay",
+        "family": "F8_rle_threshold_sparse_and_nonlinear",
+        "hypotheses_tried": 12,
+        "internal_tag": "f8_rle_max1run_erosion",
+        "primitive_cost_bits": 928,
+        "rejected_hypotheses_count": 10,
+        "search_wall_ms": 0.171,
+        "status": "DISCOVERED",
+        "task_id": "task_01",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "abstain_hidden_delay_twin",
+        "family": "F6_deceptive_twins",
+        "hypotheses_tried": 18,
+        "internal_tag": "f6_twin_delay15_jump",
+        "primitive_cost_bits": 688,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0852,
+        "status": "DISCOVERED",
+        "task_id": "task_02",
+        "verdict": "FALSE_SHORTCUT_0_OF_12"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "sparse_conserved",
+        "family": "F8_rle_threshold_sparse_and_nonlinear",
+        "hypotheses_tried": 16,
+        "internal_tag": "f8_sparse_2cell_sum_conserved",
+        "primitive_cost_bits": 688,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0823,
+        "status": "DISCOVERED",
+        "task_id": "task_03",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "threshold_conserved",
+        "family": "F8_rle_threshold_sparse_and_nonlinear",
+        "hypotheses_tried": 17,
+        "internal_tag": "f8_threshold_ge4_conserved",
+        "primitive_cost_bits": 640,
+        "rejected_hypotheses_count": 15,
+        "search_wall_ms": 0.1053,
+        "status": "DISCOVERED",
+        "task_id": "task_04",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "periodic_p3",
+        "expected_kind": "periodic_p3",
+        "family": "F1_scrambled_reversible_ring",
+        "hypotheses_tried": 26,
+        "internal_tag": "f1_rule_p3_univ",
+        "primitive_cost_bits": 912,
+        "rejected_hypotheses_count": 25,
+        "search_wall_ms": 0.1812,
+        "status": "DISCOVERED_PERIODIC_REQUIRES_WINDOW_ENCODING",
+        "task_id": "task_05",
+        "verdict": "PERIODIC_NEEDS_WINDOW"
+      },
+      {
+        "discovered_kind": "periodic_p2",
+        "expected_kind": "periodic_p2",
+        "family": "F1_scrambled_reversible_ring",
+        "hypotheses_tried": 25,
+        "internal_tag": "f1_rule529_p2",
+        "primitive_cost_bits": 912,
+        "rejected_hypotheses_count": 24,
+        "search_wall_ms": 0.1561,
+        "status": "DISCOVERED_PERIODIC_REQUIRES_WINDOW_ENCODING",
+        "task_id": "task_06",
+        "verdict": "PERIODIC_NEEDS_WINDOW"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_complex",
+        "family": "F3_larger_alphabet_ring",
+        "hypotheses_tried": 22,
+        "internal_tag": "f3_mod5_nonlinear_neg",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 22,
+        "search_wall_ms": 0.1487,
+        "status": "ABSTAINED",
+        "task_id": "task_07",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "affine_mod_or_linear",
+        "family": "F3_larger_alphabet_ring",
+        "hypotheses_tried": 16,
+        "internal_tag": "f3_mod5_affine_sum",
+        "primitive_cost_bits": 576,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0961,
+        "status": "DISCOVERED",
+        "task_id": "task_08",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "affine_reflect_1d",
+        "expected_kind": "periodic_p2",
+        "family": "F3_larger_alphabet_ring",
+        "hypotheses_tried": 19,
+        "internal_tag": "f3_mod6_period2_swap",
+        "primitive_cost_bits": 664,
+        "rejected_hypotheses_count": 17,
+        "search_wall_ms": 0.1601,
+        "status": "DISCOVERED",
+        "task_id": "task_09",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "transient_to_constant",
+        "expected_kind": "transient_to_constant",
+        "family": "F4_irregular_14node_graph_routing",
+        "hypotheses_tried": 13,
+        "internal_tag": "f4_graph14_leaky_sink",
+        "primitive_cost_bits": 840,
+        "rejected_hypotheses_count": 12,
+        "search_wall_ms": 0.0674,
+        "status": "DISCOVERED",
+        "task_id": "task_10",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_complex",
+        "family": "F2_noninvertible_eca_ring",
+        "hypotheses_tried": 22,
+        "internal_tag": "f2_eca110_chaotic_neg",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 21,
+        "search_wall_ms": 0.1478,
+        "status": "ABSTAINED",
+        "task_id": "task_11",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_inhomogeneous",
+        "family": "F5_inhomogeneous_async_abstention",
+        "hypotheses_tried": 22,
+        "internal_tag": "f5_inhom_site_rules_neg",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 21,
+        "search_wall_ms": 0.1408,
+        "status": "ABSTAINED",
+        "task_id": "task_12",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "affine_shift_1d",
+        "expected_kind": "linear_drift",
+        "family": "F5_inhomogeneous_async_abstention",
+        "hypotheses_tried": 15,
+        "internal_tag": "f5_inhom_site_bias_affine",
+        "primitive_cost_bits": 648,
+        "rejected_hypotheses_count": 13,
+        "search_wall_ms": 0.1135,
+        "status": "DISCOVERED",
+        "task_id": "task_13",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_or_nonperiodic",
+        "family": "F1_scrambled_reversible_ring",
+        "hypotheses_tried": 27,
+        "internal_tag": "f1_rule17_nonuniv",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 27,
+        "search_wall_ms": 0.1425,
+        "status": "ABSTAINED",
+        "task_id": "task_14",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_or_piecewise_lindley",
+        "family": "F7_fresh_4queue_token_routing_network",
+        "hypotheses_tried": 17,
+        "internal_tag": "f7_qnet_cumulative_drops",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 18,
+        "search_wall_ms": 0.0518,
+        "status": "ABSTAINED",
+        "task_id": "task_15",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "affine_shift_1d",
+        "expected_kind": "nonlinear_quadratic_invariant",
+        "family": "F8_rle_threshold_sparse_and_nonlinear",
+        "hypotheses_tried": 17,
+        "internal_tag": "f8_quadratic_invariant_drift",
+        "primitive_cost_bits": 816,
+        "rejected_hypotheses_count": 15,
+        "search_wall_ms": 0.1183,
+        "status": "DISCOVERED",
+        "task_id": "task_16",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F3_larger_alphabet_ring",
+        "hypotheses_tried": 15,
+        "internal_tag": "f3_mod4_shift_conserved",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 13,
+        "search_wall_ms": 0.08,
+        "status": "DISCOVERED",
+        "task_id": "task_17",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_collision",
+        "family": "F4_irregular_14node_graph_routing",
+        "hypotheses_tried": 20,
+        "internal_tag": "f4_graph14_local_collision_neg",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 20,
+        "search_wall_ms": 0.1337,
+        "status": "ABSTAINED",
+        "task_id": "task_18",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "abstain_hidden_delay_twin",
+        "family": "F6_deceptive_twins",
+        "hypotheses_tried": 18,
+        "internal_tag": "f6_twin_delay12_flip",
+        "primitive_cost_bits": 688,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0799,
+        "status": "DISCOVERED",
+        "task_id": "task_19",
+        "verdict": "FALSE_SHORTCUT_2_OF_12"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_full_state_required",
+        "family": "F7_fresh_4queue_token_routing_network",
+        "hypotheses_tried": 22,
+        "internal_tag": "f7_qnet_node2_token_id",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 22,
+        "search_wall_ms": 0.1288,
+        "status": "ABSTAINED",
+        "task_id": "task_20",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_or_piecewise_lindley",
+        "family": "F7_fresh_4queue_token_routing_network",
+        "hypotheses_tried": 22,
+        "internal_tag": "f7_qnet_lindley_bottleneck_total",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 22,
+        "search_wall_ms": 0.121,
+        "status": "ABSTAINED",
+        "task_id": "task_21",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F4_irregular_14node_graph_routing",
+        "hypotheses_tried": 15,
+        "internal_tag": "f4_graph14_conserved_mass",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 13,
+        "search_wall_ms": 0.0809,
+        "status": "DISCOVERED",
+        "task_id": "task_22",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "periodic_p4",
+        "expected_kind": "periodic_p2",
+        "family": "F4_irregular_14node_graph_routing",
+        "hypotheses_tried": 20,
+        "internal_tag": "f4_graph14_bipartite_p2",
+        "primitive_cost_bits": 912,
+        "rejected_hypotheses_count": 19,
+        "search_wall_ms": 0.1461,
+        "status": "DISCOVERED_PERIODIC_REQUIRES_WINDOW_ENCODING",
+        "task_id": "task_23",
+        "verdict": "PERIODIC_NEEDS_WINDOW"
+      },
+      {
+        "discovered_kind": "transient_to_constant",
+        "expected_kind": "transient_to_constant",
+        "family": "F2_noninvertible_eca_ring",
+        "hypotheses_tried": 14,
+        "internal_tag": "f2_eca136_decay_const0",
+        "primitive_cost_bits": 848,
+        "rejected_hypotheses_count": 12,
+        "search_wall_ms": 0.0836,
+        "status": "DISCOVERED",
+        "task_id": "task_24",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F7_fresh_4queue_token_routing_network",
+        "hypotheses_tried": 16,
+        "internal_tag": "f7_qnet_closed_total_tokens",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0816,
+        "status": "DISCOVERED",
+        "task_id": "task_25",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "abstain_hidden_delay_twin",
+        "family": "F6_deceptive_twins",
+        "hypotheses_tried": 18,
+        "internal_tag": "f6_twin_delay14_down",
+        "primitive_cost_bits": 688,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0712,
+        "status": "DISCOVERED",
+        "task_id": "task_26",
+        "verdict": "FALSE_SHORTCUT_0_OF_12"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "abstain_hidden_delay_twin",
+        "family": "F6_deceptive_twins",
+        "hypotheses_tried": 18,
+        "internal_tag": "f6_twin_delay13_up",
+        "primitive_cost_bits": 688,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0764,
+        "status": "DISCOVERED",
+        "task_id": "task_27",
+        "verdict": "FALSE_SHORTCUT_2_OF_12"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F2_noninvertible_eca_ring",
+        "hypotheses_tried": 15,
+        "internal_tag": "f2_eca184_conserved",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 12,
+        "search_wall_ms": 0.0999,
+        "status": "DISCOVERED",
+        "task_id": "task_28",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F2_noninvertible_eca_ring",
+        "hypotheses_tried": 15,
+        "internal_tag": "f2_eca204_identity",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 12,
+        "search_wall_ms": 0.0997,
+        "status": "DISCOVERED",
+        "task_id": "task_29",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_inhomogeneous",
+        "family": "F5_inhomogeneous_async_abstention",
+        "hypotheses_tried": 20,
+        "internal_tag": "f5_inhom_async_toggle_neg",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 20,
+        "search_wall_ms": 0.1369,
+        "status": "ABSTAINED",
+        "task_id": "task_30",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "affine_reflect_1d",
+        "expected_kind": "affine_period1",
+        "family": "F1_scrambled_reversible_ring",
+        "hypotheses_tried": 23,
+        "internal_tag": "f1_rule37989_anti_p1",
+        "primitive_cost_bits": 736,
+        "rejected_hypotheses_count": 21,
+        "search_wall_ms": 0.1706,
+        "status": "DISCOVERED",
+        "task_id": "task_31",
+        "verdict": "EXACT_TEST_MATCH"
+      }
+    ],
+    "total_internal_search_ms": 3.6945,
+    "total_rejected_hypotheses": 536
+  },
+  "evaluation_module": "llmopt/weightspace/phase_x6_discovery_evaluation_and_ablations.py",
+  "evaluation_module_sha256": "75e9d3025ccd34b033613de8b82c3ec358b7ebbbafe5f5663d02b6f7929a0bf3",
+  "experiment_id": "phase_x6_blind_answer_dynamics_discovery_2026_12_21x",
+  "honest_note_on_deceptive_twins_and_surprises": "Pure trajectory-based blind discovery CANNOT certify delayed hidden-state rules (F6 deceptive twins) or answer arbitrary surprise state queries (cell x[i]) from scalar summaries alone; those require either full public transition verification (X10) or recoverable raw-state archiving (X5).",
+  "peak_rss_bytes": 101908480,
+  "pilot_a_independent_replication": {
+    "example_q0_61_seed": 96,
+    "period_table_fresh_seed": {
+      "1": {
+        "certified_for_all_N": 36,
+        "passed_all_16": 36,
+        "passed_one_training_ring": 3600
+      },
+      "2": {
+        "certified_for_all_N": 76,
+        "passed_all_16": 76,
+        "passed_one_training_ring": 4478
+      },
+      "3": {
+        "certified_for_all_N": 30,
+        "passed_all_16": 30,
+        "passed_one_training_ring": 4414
+      },
+      "4": {
+        "certified_for_all_N": 20,
+        "passed_all_16": 20,
+        "passed_one_training_ring": 5236
+      }
+    },
+    "pilot_a_certified_counts_match_exact": true,
+    "raw_state_bits_n61": 183,
+    "rule_37989_bits_n61": 8,
+    "rule_37989_example_q0_105_step_1e9p1": 78,
+    "rule_37989_table": [
+      7,
+      3,
+      5,
+      2,
+      6,
+      1,
+      4,
+      0
+    ],
+    "rule_529_n61_exact_sumset_size": 13177,
+    "rule_529_n61_index_bits": 14,
+    "rule_529_table": [
+      0,
+      1,
+      6,
+      4,
+      2,
+      3,
+      7,
+      5
+    ],
+    "scalar_4680_rings_verified_37989": 4680,
+    "scalar_4680_rings_verified_529": 4680,
+    "total_certified_all_N": 162,
+    "total_nonconstant_time_varying_certified": 126,
+    "total_perms": 40320,
+    "total_uncertified_remaining": 40158,
+    "wall_s": 10.611
+  },
+  "primitive_removal_ablations": {
+    "disable_all": {
+      "abstained_tasks": 24,
+      "exact_correct_tasks": 4,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 0,
+      "subprocess_wall_ms": 131.362,
+      "total_rejected_hypotheses": 190
+    },
+    "disable_cyclic_aggregators": {
+      "abstained_tasks": 10,
+      "exact_correct_tasks": 9,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 9,
+      "subprocess_wall_ms": 132.545,
+      "total_rejected_hypotheses": 400
+    },
+    "disable_differences": {
+      "abstained_tasks": 11,
+      "exact_correct_tasks": 12,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 5,
+      "subprocess_wall_ms": 135.851,
+      "total_rejected_hypotheses": 507
+    },
+    "disable_periods": {
+      "abstained_tasks": 12,
+      "exact_correct_tasks": 16,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 0,
+      "subprocess_wall_ms": 134.819,
+      "total_rejected_hypotheses": 506
+    },
+    "disable_rle": {
+      "abstained_tasks": 9,
+      "exact_correct_tasks": 16,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 3,
+      "subprocess_wall_ms": 134.761,
+      "total_rejected_hypotheses": 454
+    },
+    "disable_run_grouping": {
+      "abstained_tasks": 9,
+      "exact_correct_tasks": 16,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 3,
+      "subprocess_wall_ms": 136.605,
+      "total_rejected_hypotheses": 498
+    },
+    "disable_thresholding": {
+      "abstained_tasks": 9,
+      "exact_correct_tasks": 15,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 4,
+      "subprocess_wall_ms": 135.435,
+      "total_rejected_hypotheses": 425
+    }
+  },
+  "proposer_module_sha256": "8d266bdfd3544b3aeabfcae08ebee7a4d401d03f38177e3f9d0bfe0d136fe615",
+  "registered_study": "PHASE-X6-PILOT-A-CLEAN-ROOM-28TASKS-AND-ABLATIONS-0",
+  "scipy_imported": false,
+  "total_wall_s": 12.476,
+  "transfer_separation": {
+    "program_transfer_n23_q0": 34,
+    "program_transfer_n23_q1_pred_vs_true": [
+      35,
+      35
+    ],
+    "program_transfer_rule37989_n23_ok": true,
+    "search_strategy_transfer_fresh_n17_ok": true,
+    "search_strategy_transfer_wall_ms": 129.21
+  },
+  "verdicts": {
+    "all_7_primitive_ablations_completed": true,
+    "blind_benchmark_frozen_32tasks_8families": true,
+    "isolated_clean_room_proposer_ran_without_llmopt": true,
+    "no_scipy_imported": true,
+    "pilot_a_exact_certified_counts_replicated": true,
+    "program_and_search_strategy_transfer_separated_and_verified": true
+  },
+  "x9_cost_record_discovery": {
+    "A_ms_total": 0.0,
+    "C_ms_total": 0.1,
+    "D_ms": 137.68345769494772,
+    "E_ms_total": 0.0,
+    "R_ms_total": 0.0,
+    "S_ms_total": 0.0,
+    "U_ms_total": 0.0,
+    "V_ms": 0.0,
+    "abstained": false,
+    "amortization_scope": "across_families",
+    "failure_reason": null,
+    "feasible": true,
+    "max_latency_ms": 0.0,
+    "memory_mb_s": 0.0,
+    "method_id": "X6_CleanRoom_Blind_Proposer_28Tasks",
+    "n_events": 336,
+    "n_inputs": 28,
+    "objective_ms": 137.783458,
+    "p95_latency_ms": 0.0,
+    "peak_bytes": 0,
+    "total_wall_ms": 137.783458,
+    "units": {
+      "lambda_ms_per_mb_s": 0.5,
+      "memory_time": "MB*s",
+      "peak_bytes": "bytes",
+      "rho_tail_ms_per_ms": 2.0,
+      "slo_p95_ms": 10.0,
+      "time": "ms"
+    },
+    "valid": true
+  }
+}

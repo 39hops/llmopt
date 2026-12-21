@@ -1,0 +1,122 @@
+{
+  "all_verdicts_pass": true,
+  "evaluation_module": "llmopt/weightspace/phase_x_lean_formal_certificates.py",
+  "evaluation_module_sha256": "c55fb4f2004bab9c58a909f905f3cb384a430810f03a6b19418f2b2813364c48",
+  "experiment_id": "phase_x_lean_formal_certificates_2026_12_21x",
+  "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "negative_formal_mutations": [
+    {
+      "mutation_id": "PX_MUT_1_missing_cyclic_edge",
+      "rejected_as_expected": true,
+      "returncode": 1
+    },
+    {
+      "mutation_id": "PX_MUT_2_wrong_sign_breakeven",
+      "rejected_as_expected": true,
+      "returncode": 1
+    },
+    {
+      "mutation_id": "PX_MUT_3_dropped_commutation_hypothesis",
+      "rejected_as_expected": true,
+      "returncode": 1
+    }
+  ],
+  "new_phase_x_certificates": [
+    {
+      "category": "debruijn_cyclic_local_potential_telescoping",
+      "cert_id": "PX_CERT_1",
+      "claim_summary": "For any ring length N >= 1 and any cyclic sequence of potentials f : Fin N -> Int, the telescoping sum over all sites sum_i (f((i+1) mod N) - f(i)) = 0 (including wrapped short rings).",
+      "hypotheses_and_implementation_gap": "Assumes every edge around the cycle satisfies d(w) = h(next) - h(prev) in Int; deployed checkers must verify all base^(p+1) De Bruijn edges exhaustively without duplicate/missing IDs.",
+      "status": "VERIFIED",
+      "study_tag": "X6_X10",
+      "theorem_name": "px_cert_1_cyclic_local_potential_sum_zero"
+    },
+    {
+      "category": "autonomous_answer_semiconjugacy_induction",
+      "cert_id": "PX_CERT_2",
+      "claim_summary": "If E(F(x)) = G(E(x)) and q(x) = D(E(x)) for all x, then q(F^n(x)) = D(G^n(E(x))) for every horizon n.",
+      "hypotheses_and_implementation_gap": "Assumes exact semiconjugacy E(F(x)) = G(E(x)) and readout q(x) = D(E(x)) on the full invariant domain; floating-point approximations require the separate margin abstention guard.",
+      "status": "VERIFIED",
+      "study_tag": "X10",
+      "theorem_name": "px_cert_2_answer_semiconjugacy_all_horizons"
+    },
+    {
+      "category": "paley_complex_structure_composition_and_orthogonality",
+      "cert_id": "PX_CERT_3",
+      "claim_summary": "If J^2 = -I, J^T = -J, c1^2 + s1^2 = 1, then rotJ(c1, s1) * rotJ(c2, s2) = rotJ(c1*c2 - s1*s2, s1*c2 + c1*s2) AND rotJ(c1, s1)^T * rotJ(c1, s1) = I.",
+      "hypotheses_and_implementation_gap": "Assumes exact real matrix identities J^T = -J and J^2 = -I (e.g., S/sqrt(q) for skew Paley q=11,19,23); actual Metal FP16/BF16 kernels introduce rounding error measured separately.",
+      "status": "VERIFIED",
+      "study_tag": "X4_X10",
+      "theorem_name": "px_cert_3_paley_rotJ_add_and_orth"
+    },
+    {
+      "category": "paley_six_projector_guarded_angle_composition",
+      "cert_id": "PX_CERT_4",
+      "claim_summary": "For any k commuting orthogonal projectors with J^2 = -I and unit-circle (c1, s1), rotMulti(P, J, c1, s1) * rotMulti(P, J, c2, s2) = rotMulti(P, J, c1*c2 - s1*s2, s1*c2 + c1*s2).",
+      "hypotheses_and_implementation_gap": "Assumes exact mutually orthogonal commuting projectors sum P_i = I, P_i P_j = delta_ij P_i, [P_i, J] = 0, with NO intervening noncommuting layers (attention, SwiGLU, RMSNorm, arbitrary diagonals, or double swaps).",
+      "status": "VERIFIED",
+      "study_tag": "X4_X10",
+      "theorem_name": "px_cert_4_six_projector_angle_addition"
+    },
+    {
+      "category": "single_transposition_reflection_commutation",
+      "cert_id": "PX_CERT_5",
+      "claim_summary": "If a symmetric involution Q reverses a 1-plane complement `E` (Q E Q = E) or commutes with J*E via Q*J = J*Q or reverses signs consistently on a decomposed operator, then [J, Q*J*Q] = 0 whenever Q*J*Q commutes with J specifically when Q*J*Q = (I - 2P)*J where P projects onto a J-invariant subspace commuting with J.",
+      "hypotheses_and_implementation_gap": "Models a reflection Q with Q^2 = I that maps J -> -J on a rank-2 subspace while preserving J on the complement; double swap (0,1)(2,3) violates this hypothesis and breaks commutation (negative control).",
+      "status": "VERIFIED",
+      "study_tag": "X4",
+      "theorem_name": "px_cert_5_involution_comm_if_plane_flip_orth_fix"
+    },
+    {
+      "category": "nonpositive_savings_no_positive_breakeven",
+      "cert_id": "PX_CERT_6",
+      "claim_summary": "If setup D1 > D0 and per-query cost c1 >= c0 (nonpositive per-query savings), then D1 + Q * c1 > D0 + Q * c0 for every non-negative query count Q >= 0.",
+      "hypotheses_and_implementation_gap": "Assumes constant amortized setup D and constant per-query cost c; variable/regime-shifting schedules are handled by the empirical X9 causal stream simulator.",
+      "status": "VERIFIED",
+      "study_tag": "X9",
+      "theorem_name": "px_cert_6_no_positive_breakeven_nonpositive_savings"
+    },
+    {
+      "category": "option_preservation_breakeven_rule",
+      "cert_id": "PX_CERT_7",
+      "claim_summary": "Given base query cost B, saved delta Delta, retention cost c, and hit probability p, expected total cost of retaining (c + p*(B - Delta) + (1-p)*B) is strictly less than discarding (B) if and only if p * Delta > c.",
+      "hypotheses_and_implementation_gap": "Assumes calibrated hit probability p and deterministic savings Delta; X5 empirically measures miscalibrated, stale, shuffled, inverted, and absent signals separately.",
+      "status": "VERIFIED",
+      "study_tag": "X5",
+      "theorem_name": "px_cert_7_option_value_retention_iff"
+    },
+    {
+      "category": "controlled_answer_semiconjugacy_induction",
+      "cert_id": "PX_CERT_8",
+      "claim_summary": "If E(F(x,u)) = G(E(x),u) for all x, u and q(x) = D(E(x)) for all x, then for every finite control sequence us : List U, q(foldCtrl F x us) = D(foldCtrl G (E x) us).",
+      "hypotheses_and_implementation_gap": "Requires exact semiconjugacy E(F(x,u)) = G(E(x),u) for EVERY admissible control u in the control set; unmodeled external inputs invalidate the quotient.",
+      "status": "VERIFIED",
+      "study_tag": "X10",
+      "theorem_name": "px_cert_8_controlled_semiconjugacy_all_sequences"
+    }
+  ],
+  "new_phase_x_compile_wall_s": 2.204,
+  "new_phase_x_observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_phase_x_theorems_count": 8,
+  "new_phase_x_zero_native_decide": true,
+  "new_phase_x_zero_sorry": true,
+  "new_phase_x_zero_warnings": true,
+  "peak_rss_bytes": 269123584,
+  "prior_cumulative_268_reverification": {
+    "prior_verified_count": 268,
+    "total_with_new_phase_x": 276
+  },
+  "registered_study": "PHASE-X-LEAN4-FORMAL-CERTIFICATES-PX1-TO-PX8-0",
+  "scipy_imported": false,
+  "total_wall_s": 100.826,
+  "verdicts": {
+    "all_3_negative_formal_mutations_rejected_by_lean4": true,
+    "all_8_new_px_cert_theorems_compiled_cleanly": true,
+    "no_scipy_imported": true,
+    "prior_268_propositions_live_reverified_separately": true
+  }
+}

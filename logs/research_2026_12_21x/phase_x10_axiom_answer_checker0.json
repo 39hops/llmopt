@@ -1,0 +1,115 @@
+{
+  "all_9_mutations_rejected": true,
+  "all_verdicts_pass": true,
+  "approximate_rollout_checks": {
+    "abstained_margin": {
+      "e_horizon_float": 1.27,
+      "margin_float": 0.5,
+      "reason": "OBSERVABLE_MARGIN_BELOW_2X_PROPAGATED_ERROR",
+      "status": "UNKNOWN"
+    },
+    "verified_margin": {
+      "e_horizon_float": 0.006,
+      "margin_float": 0.5,
+      "status": "VERIFIED"
+    }
+  },
+  "axiom_cpp23_dual_check": {
+    "all_pass": true,
+    "available": true,
+    "axiom_git_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+    "axiom_header": "ax/core/rational.hpp",
+    "bad_mutation_o2": "REJECTED",
+    "bad_readout_o2": "REJECTED",
+    "compile_o2_and_ubsan_ms": 3210.086,
+    "true_o2": "VERIFIED",
+    "true_ubsan": "VERIFIED"
+  },
+  "collision_falsifier": {
+    "control": "None",
+    "q_F_x": "0",
+    "q_F_y": "1",
+    "reason": "COLLISION_FALSIFIER_FOUND",
+    "status": "REJECTED",
+    "x": "(0, 0)",
+    "y": "(0, 1)"
+  },
+  "controlled_bisimulation_ok": {
+    "controls_checked": 2,
+    "quotient_classes": 4,
+    "states_checked": 12,
+    "status": "VERIFIED"
+  },
+  "evaluation_module": "llmopt/weightspace/phase_x10_axiom_answer_checker.py",
+  "evaluation_module_sha256": "94684e93412afda0650d5f5c91f442ac2233a819f226dc4dfd57760f94725e3a",
+  "experiment_id": "phase_x10_axiom_answer_checker_2026_12_21x",
+  "manifest_version": "X10_ANSWER_MANIFEST_v1",
+  "nine_negative_mutations": {
+    "1_missing_edge": {
+      "reason": "MISSING_EDGE_IN_WITNESS",
+      "status": "REJECTED"
+    },
+    "2_modified_readout": {
+      "q_pred": "1",
+      "q_true": "0",
+      "reason": "READOUT_MISMATCH",
+      "state": "(0, 0)",
+      "status": "REJECTED"
+    },
+    "3_weakened_domain": {
+      "reason": "WEAKENED_OR_ALTERED_DOMAIN",
+      "status": "REJECTED"
+    },
+    "4_swapped_permutation": {
+      "edges_total": 512,
+      "reason": "POTENTIAL_TELESCOPING_EDGE_MISMATCH",
+      "status": "REJECTED"
+    },
+    "5_missing_plane": {
+      "reason": "MISSING_OR_DUPLICATE_PROJECTOR_PLANE",
+      "status": "REJECTED"
+    },
+    "6_wrong_transpose": {
+      "reason": "WRONG_TRANSPOSE_OMITTED_ON_SKEW_PALEY",
+      "status": "REJECTED"
+    },
+    "7_noncommuting_reorder": {
+      "reason": "NONCOMMUTING_MIDDLE_PERMUTATION_INVALIDATES_ANGLE_ADDITION",
+      "status": "REJECTED"
+    },
+    "8_duplicate_witness": {
+      "reason": "DUPLICATE_WITNESS_EDGE",
+      "status": "REJECTED"
+    },
+    "9_hidden_original_state_reread": {
+      "reason": "HIDDEN_ORIGINAL_STATE_REREAD_IN_AST",
+      "status": "REJECTED"
+    }
+  },
+  "paley12_six_projectors_exact_int": {
+    "rank_two_projectors": 6,
+    "status": "VERIFIED"
+  },
+  "peak_rss_bytes": 44122112,
+  "pilot_a_certificates": {
+    "rule_37989": {
+      "edges_verified": 512,
+      "nonzero_edge_residuals": 288,
+      "status": "VERIFIED",
+      "vertices_verified": 64
+    },
+    "rule_529": {
+      "edges_verified": 512,
+      "nonzero_edge_residuals": 288,
+      "status": "VERIFIED",
+      "vertices_verified": 64
+    }
+  },
+  "python_poly_reduction_ok": {
+    "ambient_vars": 4,
+    "reduced_vars": 2,
+    "status": "VERIFIED"
+  },
+  "scipy_imported": false,
+  "total_wall_s": 3.745
+}

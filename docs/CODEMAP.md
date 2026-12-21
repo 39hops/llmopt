@@ -1142,7 +1142,7 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | study | study_phase_v7_navier_stokes_recurrence.py | UNCITED | — | — | — | — | — | — |
 | study | study_phase_v8_analytic_continuation_and_flint_hills.py | UNCITED | — | — | — | — | — | — |
 | study | study_phase_v9_checkable_proof_map.py | UNCITED | — | — | — | — | — | — |
-| study | study_phase_w0_audit_and_stage1_stream_replay.py | library | RESULTS | RESULTS×2 | — | 1 | — | — |
+| study | study_phase_w0_audit_and_stage1_stream_replay.py | library | RESULTS | RESULTS×3 | — | 1 | — | — |
 | study | study_phase_w10_minimum_sufficient_and_axiom_checker.py | UNCITED | — | — | — | — | — | — |
 | study | study_phase_w13_metal_butterfly_triad_ladder.py | UNCITED | — | — | — | — | — | — |
 | study | study_phase_w15_nonlinear_flow_prediction.py | UNCITED | — | — | — | — | — | — |
