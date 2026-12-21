@@ -1,0 +1,271 @@
+{
+  "experiment_id": "PHASE-Z13-BALANCED-CONFIRM-SUPPLEMENT-MANIFEST-0",
+  "phase": "Z",
+  "track": "Z13",
+  "sealed_before_z13_scoring": true,
+  "in_repo_prose_gap_recorded": {
+    "declared_min": 16,
+    "in_repo_untouched_prose_found": 3,
+    "gap_reason": "Strict 32-token span & 5-word Jaccard < 0.25 exclusion against v3/Y0/Y9 left only 3 in-repo prose docs; resolved by adding 16 untouched PSF-licensed Python Language Reference topics."
+  },
+  "license_basis": "PSF-2.0 Python stdlib pydoc_data.topics prose + first-party repo Python code",
+  "n_prose": 16,
+  "n_code": 16,
+  "n_docs": 32,
+  "domain_minimum_met": true,
+  "total_tokens": 75773,
+  "exact_sha256_collisions": 0,
+  "exact_32token_span_collisions": 0,
+  "purged_sha": 0,
+  "purged_32token_span": 3,
+  "purged_5word_jaccard_ge_025": 0,
+  "max_stride1_5word_jaccard_cross": 0.0,
+  "max_stride1_5word_jaccard_within": 0.00224,
+  "docs": [
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "assignment",
+      "sha256": "e26d33938b3b9b2d993d5c537c9a3795c4b843c7917228361fdea8efd544a77e",
+      "n_tokens": 3825,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "async",
+      "sha256": "c04bad83d12bebb9579e8323b9de9ed41828edfc2b3ddbe55563cc15e536f14c",
+      "n_tokens": 1170,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "attribute-access",
+      "sha256": "678f7f353a8c03718423a95fecaa609a683174267530ef3ca0b79a5d67e10eb7",
+      "n_tokens": 5018,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "binary",
+      "sha256": "b28169868978743bfeb2da61a40e81ef6bc0b8e27fd520963034f680feee527d",
+      "n_tokens": 1334,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "calls",
+      "sha256": "40343c78c4b8acf19d17f8556355ab53845240c09d4c6b26c9c1c374dfa64c0e",
+      "n_tokens": 2547,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "class",
+      "sha256": "98bb4c8334ee24d584f4178af06554e4f79880918742a6d8a2285292c77a9c4d",
+      "n_tokens": 1198,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "comparisons",
+      "sha256": "28c5bc9ce8aa19eb91be0ecaef7d5b5382446f1b6c98343ea4186f96e910e7be",
+      "n_tokens": 3920,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "context-managers",
+      "sha256": "ed3abea7533be1cc10442f34054a5f4f9f7cccc0e49b0fe5eddc452829fb05b5",
+      "n_tokens": 591,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "customization",
+      "sha256": "2ac0e979c7773bc50d2a1b3409f91b5cbf958d2fb9bc51420122b54a19fb0dd8",
+      "n_tokens": 4923,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "debugger",
+      "sha256": "a1963ffcf045cff9375ba80340d47e186cd74da3955e649a92fd97bdc0cd0dd3",
+      "n_tokens": 7922,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "dict",
+      "sha256": "19bf511cc16c1d24a62ae3add87349b2d30eac18aa0ba5c097e57c49fb3fa5a4",
+      "n_tokens": 792,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "exceptions",
+      "sha256": "ecfdab12fa1978b6322c47d6668462ee34da4886a477bac79a7b7c7825c56881",
+      "n_tokens": 748,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "for",
+      "sha256": "2d32f0cfa6bea58430df1f85222315f253571ef005776116b82aeacd999b0c20",
+      "n_tokens": 639,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "formatstrings",
+      "sha256": "a9f9274899f82a530984577098fb53acb338e461e23fa3e39b59f37c8a8917c0",
+      "n_tokens": 9164,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "global",
+      "sha256": "d80bc76594e3cb168de02e466fa2ae57fbf93dff2642645c9815cf630380256b",
+      "n_tokens": 540,
+      "eos_id": 0
+    },
+    {
+      "domain": "prose",
+      "source_kind": "psf_pydoc_data_topics",
+      "topic_key": "id-classes",
+      "sha256": "c8882873395fee6c1e0164ca3f801660fb84111035129c27e17d2cf800a6326d",
+      "n_tokens": 631,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_ckpt_manifest.py",
+      "sha256": "878897155c27dcb781fe2bfb469a14236251717674fba6715ee3c91209f8deda",
+      "n_tokens": 782,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_ckpt_plan.py",
+      "sha256": "ce6f383d5a66e20fbd16fd14e094a25c99a35602107c8766e4769763c32e9bbb",
+      "n_tokens": 6488,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_codegen.py",
+      "sha256": "42fd8d8225a575a3cd7aaa04a130e70efe832f0c572c32a56baa18dd81a9af1f",
+      "n_tokens": 1028,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_codemap_inventory.py",
+      "sha256": "313d473d7629669f68dceab6cb6fe40b8b96c66fc1a4a7a0a0bfe9eec6196d60",
+      "n_tokens": 800,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_complex_ffn.py",
+      "sha256": "cd5b2f7f7166fff135ab708a82a5ffee6f848b205fadfb774b295d5ecdee6097",
+      "n_tokens": 845,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_compression_poc.py",
+      "sha256": "f04d60f73616e2a35d2eb9d5ea694bfa1449ee08acdcb36d395b3ac9f4b8d71c",
+      "n_tokens": 1604,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_deterministic_decode.py",
+      "sha256": "107ee82af7dcaafaa65a3be2ad4b3941253ec006f8d6607b742fb0e7bf75479a",
+      "n_tokens": 625,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_docs_integrity.py",
+      "sha256": "b41442aabdc260d4625908df8c0e310dc5a7fd91d50cee273f8e788ec9d17fb7",
+      "n_tokens": 3794,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_engine.py",
+      "sha256": "2be14539fba8f6a64a380b2d368cf1c0acb811668570e7b63f7650398eb6cf5b",
+      "n_tokens": 703,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_eval.py",
+      "sha256": "96f3d9465c87953774cd5d481a443495e4ab96a9fe0f00aeda747949857cfe1a",
+      "n_tokens": 1819,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_exact_gemm.py",
+      "sha256": "8bf631d746e1ec0ded1510f58eac950602a4a339b197a3e48320664ab9dfe4bd",
+      "n_tokens": 752,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_figure_values.py",
+      "sha256": "8e617ae8c0f1009038258494d91d277c71e34c38413a207f533837e72f3751d4",
+      "n_tokens": 2263,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_first_moment_erasure.py",
+      "sha256": "dc02c2308e7b60ef17ccdd72b43e70ce83026dc4c11d7966680ffc452952f1d9",
+      "n_tokens": 4502,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_fsm.py",
+      "sha256": "93831a1370466cd16d9837a22f39403466b7c44bd582d8e283ba145f9eb50f0a",
+      "n_tokens": 1183,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_gravmoe_artifact_input.py",
+      "sha256": "a15976839812b707da81c0e50f319f19e6c60ad325da540b663c3dd060de8b0a",
+      "n_tokens": 2148,
+      "eos_id": 0
+    },
+    {
+      "domain": "code",
+      "rel": "tests/test_hash.py",
+      "sha256": "cb1f644cabf6595badd7487bae06943ac36a1b0511d7f5b8ae8fa150be987492",
+      "n_tokens": 1475,
+      "eos_id": 0
+    }
+  ],
+  "manifest_sha256": "87a1255a84149cd703935ff8414ed1d57ae90b7f9edfd491864263be72bb6e41",
+  "evaluation_module": "llmopt/weightspace/phase_z13_seal_psf_prose_cohort.py",
+  "evaluation_module_sha256": "b3b0c69d374ff508289efd811414424774189cde0dd25ccb46705b11391370cc",
+  "scipy_imported": false,
+  "runtime_s": 0.148
+}
