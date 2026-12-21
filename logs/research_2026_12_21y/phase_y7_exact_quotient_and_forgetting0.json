@@ -1,0 +1,105 @@
+{
+  "study": "PHASE_Y7_EXACT_QUOTIENT_AND_FORGETTING",
+  "scipy_imported": false,
+  "part_a_exact_moore_quotient": {
+    "automaton_72": {
+      "raw_states": 72,
+      "quotient_blocks_for_mod4": 4,
+      "refinement_ms": 0.0665,
+      "raw_bytes_est": 804,
+      "quotient_bytes_est": 32,
+      "withheld_mod2_check": {
+        "factors_through_quotient": true,
+        "status": "PROVED_FACTORS_THROUGH_SUMMARY",
+        "n_blocks_checked": 4
+      },
+      "withheld_flag_check": {
+        "factors_through_quotient": false,
+        "status": "COLLISION_WITNESS_FOUND",
+        "witness_state_1": "(0, 0, 0)",
+        "witness_state_2": "(0, 1, 0)",
+        "shared_quotient_block": 0,
+        "answer_1": "0",
+        "answer_2": "1"
+      },
+      "withheld_tag_check": {
+        "factors_through_quotient": false,
+        "status": "COLLISION_WITNESS_FOUND",
+        "witness_state_1": "(0, 0, 0)",
+        "witness_state_2": "(0, 0, 1)",
+        "shared_quotient_block": 0,
+        "answer_1": "1",
+        "answer_2": "0"
+      },
+      "refined_quotient_blocks_with_flag": 8,
+      "refinement_cost_ms_with_flag": 0.0604
+    },
+    "y5_discrete_hypothesis_quotient": {
+      "set_id": "mandatory_ab_control",
+      "n_hypotheses": 6,
+      "n_raw_states": 30,
+      "n_quotient_blocks": 17,
+      "new_question_out_degree_check": {
+        "factors_through_quotient": false,
+        "status": "COLLISION_WITNESS_FOUND",
+        "witness_state_1": "(0, 1)",
+        "witness_state_2": "(3, 2)",
+        "shared_quotient_block": 1,
+        "answer_1": "0",
+        "answer_2": "1"
+      }
+    }
+  },
+  "part_b_mlx_withheld_question_forgetting": {
+    "continuous": {
+      "train_ms": 209.74,
+      "main_task_mod4_acc": 0.6484,
+      "post_freeze_withheld_parity_probe_acc": 0.8242,
+      "post_freeze_withheld_ge8_probe_acc": 0.875,
+      "probe_scope_note": "Linear probe failure is INCONCLUSIVE about nonlinear irrecoverability; compare against collision witnesses.",
+      "intervention_latent_mean_abs_logit_diff": 2.44861,
+      "intervention_sham_mean_abs_logit_diff": 0.0,
+      "intervention_input_mean_abs_logit_diff": 3.19984,
+      "access_regime_bytes_per_example": {
+        "Full_History": 16,
+        "Causal_Restricted": 16,
+        "Summary_Only": 128,
+        "Charged_Archive_Recovery_extra_ms": 0.08
+      }
+    },
+    "discrete": {
+      "train_ms": 201.08,
+      "main_task_mod4_acc": 0.6484,
+      "post_freeze_withheld_parity_probe_acc": 0.7773,
+      "post_freeze_withheld_ge8_probe_acc": 0.8594,
+      "probe_scope_note": "Linear probe failure is INCONCLUSIVE about nonlinear irrecoverability; compare against collision witnesses.",
+      "intervention_latent_mean_abs_logit_diff": 2.43653,
+      "intervention_sham_mean_abs_logit_diff": 0.0,
+      "intervention_input_mean_abs_logit_diff": 3.03181,
+      "access_regime_bytes_per_example": {
+        "Full_History": 16,
+        "Causal_Restricted": 16,
+        "Summary_Only": 4,
+        "Charged_Archive_Recovery_extra_ms": 0.08
+      }
+    },
+    "vq": {
+      "train_ms": 247.64,
+      "main_task_mod4_acc": 0.5391,
+      "post_freeze_withheld_parity_probe_acc": 0.5977,
+      "post_freeze_withheld_ge8_probe_acc": 0.6328,
+      "probe_scope_note": "Linear probe failure is INCONCLUSIVE about nonlinear irrecoverability; compare against collision witnesses.",
+      "intervention_latent_mean_abs_logit_diff": 2.21581,
+      "intervention_sham_mean_abs_logit_diff": 0.0,
+      "intervention_input_mean_abs_logit_diff": 1.73829,
+      "access_regime_bytes_per_example": {
+        "Full_History": 16,
+        "Causal_Restricted": 16,
+        "Summary_Only": 1,
+        "Charged_Archive_Recovery_extra_ms": 0.08
+      }
+    }
+  },
+  "wall_seconds": 0.68,
+  "peak_rss_bytes": 61063168
+}

@@ -1,0 +1,2406 @@
+{
+  "study": "PHASE_Y5_HIDDEN_FEEDBACK_AND_MECHANISM_SEPARATION",
+  "scipy_imported": false,
+  "blind_isolation": {
+    "mode": "python3 -I",
+    "env": {
+      "PATH": "/usr/bin:/bin"
+    },
+    "proposer_sha256": "843f86ada834956ecd04b8f1898cf8815391934825c3bedf6a49c845749ff12a",
+    "all_queries_rooted_isomorphism_invariant": true,
+    "evaluator_probe_absent_from_blind_grammar": true
+  },
+  "development_encodings_hub": {
+    "hub_module": "encodings",
+    "hub_idx": 139,
+    "out_degree": 3,
+    "first_returns_steps_0_to_5": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "two_step_direct_return_partners": [
+      "codecs"
+    ],
+    "three_step_cycle_count_sample": 1,
+    "three_step_cycle_sample": [
+      [
+        "encodings.mbcs",
+        "codecs"
+      ]
+    ],
+    "minimal_4v_cycle_realization": {
+      "graph": [
+        [
+          1,
+          2
+        ],
+        [
+          0
+        ],
+        [
+          3
+        ],
+        [
+          0
+        ]
+      ],
+      "first_returns": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "nonisomorphic_5v_pair_same_z2_plus_z3": {
+      "A_edges": 7,
+      "B_edges": 6,
+      "why_polynomial_alone_fails": "x^3 - x - 1 only encodes total first-return counts z^2 + z^3 back to the root; it cannot distinguish shared-path branching, extra dead-end/sink edges, or delayed feedback that never create new root-returning walks."
+    },
+    "extra_check_r2_first_returns": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "mandatory_5v_ab_ambiguity_control": {
+    "counted_as_blind_discovery": false,
+    "A": [
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        0
+      ],
+      []
+    ],
+    "B": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        4
+      ],
+      []
+    ],
+    "A_edges": 7,
+    "B_edges": 6,
+    "evaluator_only_probe_A_B": [
+      1,
+      0
+    ],
+    "permanent_equality_proof": {
+      "n1": 5,
+      "n2": 5,
+      "joint_cayley_hamilton_order_bound": 10,
+      "verified_horizons": 65,
+      "permanent_all_h_root_returns_equal": true,
+      "permanent_all_h_total_walks_equal": true,
+      "first_return_series_equal": true,
+      "first_return_F_z_coeffs": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "nonreturn_prefix_S_z_coeffs": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "rational_gf_identity_exact_all_checked": true,
+      "sample_r_0_to_10": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "sample_t_0_to_10": [
+        1,
+        3,
+        3,
+        4,
+        6,
+        7,
+        10,
+        13,
+        17,
+        23,
+        30
+      ],
+      "r_at_10": 7
+    },
+    "regime1_scalar_trace_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+    "regime1_n_candidates": 6,
+    "regime2_first_return_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+    "regime2_n_candidates": 6,
+    "regime2_contains_both_A_and_B": true,
+    "regime2_linear_dim": 0,
+    "regime3_chosen_generic_query": "out_degree_sorted",
+    "regime3_generic_query_values_A_B": [
+      [
+        0,
+        1,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        3
+      ]
+    ],
+    "regime3_separates_A_from_B": true,
+    "regime3_dp_optimal_tree": {
+      "computed": true,
+      "separable_by_grammar": true,
+      "expected_cost": 2.25,
+      "first_query": "out_degree_sorted"
+    },
+    "surviving_discrete_hypotheses_for_Y2_Y7": [
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        [],
+        [],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        [],
+        [
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        [],
+        [
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        []
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        [],
+        [
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        [],
+        [
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        []
+      ]
+    ]
+  },
+  "suite_summary": {
+    "total_tasks": 16,
+    "fresh_seeded": 8,
+    "anonymized_llmopt_ast": 4,
+    "post_freeze_adversarial_pairs": 4,
+    "wrong_uniqueness_declarations_total": 0,
+    "policy_aggregates": {
+      "expected_info_per_cost": {
+        "total_cost": 11.100000000000001,
+        "total_queries": 12.0,
+        "covered": 16,
+        "wrong_unique": 0,
+        "unique_end": 14,
+        "untouched_ok": 32,
+        "untouched_tot": 32
+      },
+      "minimax_worst_partition": {
+        "total_cost": 13.2,
+        "total_queries": 12.0,
+        "covered": 16,
+        "wrong_unique": 0,
+        "unique_end": 15,
+        "untouched_ok": 32,
+        "untouched_tot": 32
+      },
+      "random_choice": {
+        "total_cost": 26.1,
+        "total_queries": 17.0,
+        "covered": 16,
+        "wrong_unique": 0,
+        "unique_end": 13,
+        "untouched_ok": 32,
+        "untouched_tot": 32
+      }
+    },
+    "one_successful_reconstruction_task": "fresh_seed_0"
+  },
+  "info_gained_per_cost_curve": [
+    {
+      "task_id": "fresh_seed_2",
+      "family": "fresh_seeded_digraph",
+      "bits_gained": 1.0,
+      "cost": 1.0,
+      "bits_per_cost": 1.0,
+      "n_start": 2,
+      "n_end": 1
+    },
+    {
+      "task_id": "fresh_seed_5",
+      "family": "fresh_seeded_digraph",
+      "bits_gained": 1.0,
+      "cost": 0.8,
+      "bits_per_cost": 1.25,
+      "n_start": 2,
+      "n_end": 1
+    },
+    {
+      "task_id": "fresh_seed_6",
+      "family": "fresh_seeded_digraph",
+      "bits_gained": 1.0,
+      "cost": 0.8,
+      "bits_per_cost": 1.25,
+      "n_start": 2,
+      "n_end": 1
+    },
+    {
+      "task_id": "fresh_seed_7",
+      "family": "fresh_seeded_digraph",
+      "bits_gained": 1.0,
+      "cost": 0.8,
+      "bits_per_cost": 1.25,
+      "n_start": 2,
+      "n_end": 1
+    },
+    {
+      "task_id": "llmopt_ast_sub_2",
+      "family": "anonymized_llmopt_ast_subgraph",
+      "bits_gained": 1.0,
+      "cost": 0.8,
+      "bits_per_cost": 1.25,
+      "n_start": 2,
+      "n_end": 1
+    },
+    {
+      "task_id": "adv_pair_0",
+      "family": "post_freeze_adversarial_ambiguous",
+      "bits_gained": 4.0875,
+      "cost": 2.1,
+      "bits_per_cost": 1.9464,
+      "n_start": 17,
+      "n_end": 1
+    },
+    {
+      "task_id": "adv_pair_1",
+      "family": "post_freeze_adversarial_ambiguous",
+      "bits_gained": 3.8074,
+      "cost": 1.0,
+      "bits_per_cost": 3.8074,
+      "n_start": 14,
+      "n_end": 1
+    },
+    {
+      "task_id": "adv_pair_2",
+      "family": "post_freeze_adversarial_ambiguous",
+      "bits_gained": 0.8931,
+      "cost": 1.8,
+      "bits_per_cost": 0.4962,
+      "n_start": 13,
+      "n_end": 7
+    },
+    {
+      "task_id": "adv_pair_3",
+      "family": "post_freeze_adversarial_ambiguous",
+      "bits_gained": 1.0,
+      "cost": 2.0,
+      "bits_per_cost": 0.5,
+      "n_start": 6,
+      "n_end": 3
+    }
+  ],
+  "task_results": [
+    {
+      "task_id": "fresh_seed_0",
+      "family": "fresh_seeded_digraph",
+      "n_vertices": 4,
+      "n_edges": 3,
+      "regime1_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+      "regime1_n_candidates": 1,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_1",
+      "family": "fresh_seeded_digraph",
+      "n_vertices": 4,
+      "n_edges": 3,
+      "regime1_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+      "regime1_n_candidates": 1,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_2",
+      "family": "fresh_seeded_digraph",
+      "n_vertices": 4,
+      "n_edges": 6,
+      "regime1_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+      "regime1_n_candidates": 2,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 2,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "out_degree_sorted"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 1.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "max_nonroot_out_degree"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 1.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "edge_count",
+            "intervene_delete_each_root_edge_sorted_walks_h4"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 3.5,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 3.5,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_3",
+      "family": "fresh_seeded_digraph",
+      "n_vertices": 4,
+      "n_edges": 6,
+      "regime1_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+      "regime1_n_candidates": 1,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_4",
+      "family": "fresh_seeded_digraph",
+      "n_vertices": 5,
+      "n_edges": 5,
+      "regime1_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+      "regime1_n_candidates": 1,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_5",
+      "family": "fresh_seeded_digraph",
+      "n_vertices": 5,
+      "n_edges": 6,
+      "regime1_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+      "regime1_n_candidates": 2,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 4,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "sink_count"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 0.8,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "sink_count"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 0.8,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "out_degree_sorted"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 1.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_6",
+      "family": "fresh_seeded_digraph",
+      "n_vertices": 4,
+      "n_edges": 5,
+      "regime1_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+      "regime1_n_candidates": 2,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "sink_count"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 0.8,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "sink_count"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 0.8,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "edge_count",
+            "sink_count"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 1.8,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 1.8,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "fresh_seed_7",
+      "family": "fresh_seeded_digraph",
+      "n_vertices": 4,
+      "n_edges": 5,
+      "regime1_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+      "regime1_n_candidates": 2,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 2,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "sink_count"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 0.8,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "sink_count"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 0.8,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "two_step_distinct_targets_from_root",
+            "intervene_delete_each_root_edge_sorted_walks_h4"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 3.7,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.2,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 3.7,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "llmopt_ast_sub_0",
+      "family": "anonymized_llmopt_ast_subgraph",
+      "n_vertices": 4,
+      "n_edges": 3,
+      "regime1_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+      "regime1_n_candidates": 1,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "llmopt_ast_sub_1",
+      "family": "anonymized_llmopt_ast_subgraph",
+      "n_vertices": 4,
+      "n_edges": 4,
+      "regime1_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+      "regime1_n_candidates": 1,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "llmopt_ast_sub_2",
+      "family": "anonymized_llmopt_ast_subgraph",
+      "n_vertices": 4,
+      "n_edges": 5,
+      "regime1_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+      "regime1_n_candidates": 2,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "sink_count"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 0.8,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "sink_count"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 0.8,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "intervene_uniform_start_total_walks_h4",
+            "sink_arrival_counts_h4"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 3.3,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 2.0,
+              "n_candidates": 2,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 3.3,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "llmopt_ast_sub_3",
+      "family": "anonymized_llmopt_ast_subgraph",
+      "n_vertices": 4,
+      "n_edges": 3,
+      "regime1_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+      "regime1_n_candidates": 1,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": false,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [],
+          "n_queries": 0,
+          "total_query_cost": 0.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "adv_pair_0",
+      "family": "post_freeze_adversarial_ambiguous",
+      "n_vertices": 5,
+      "n_edges": 6,
+      "regime1_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+      "regime1_n_candidates": 17,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": true,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "sink_count",
+            "sink_arrival_counts_h4"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 2.1,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 17,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 3,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 2.1,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "sink_count",
+            "sink_arrival_counts_h4"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 2.1,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 17,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 3,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 2.1,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 6,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "interventions_or_queries_asked": [
+            "intervene_delete_each_root_edge_sorted_walks_h4",
+            "intervene_uniform_start_total_walks_h4"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 4.5,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 17,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 2.5,
+              "n_candidates": 6,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 4.5,
+              "n_candidates": 6,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "separable_by_grammar": false,
+            "expected_cost": null,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "adv_pair_1",
+      "family": "post_freeze_adversarial_ambiguous",
+      "n_vertices": 5,
+      "n_edges": 6,
+      "regime1_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+      "regime1_n_candidates": 14,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": true,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "in_degree_sorted"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 1.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 14,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "two_step_distinct_targets_from_root",
+            "in_degree_sorted"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 2.2,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 14,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.2,
+              "n_candidates": 7,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 2.2,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "two_step_distinct_targets_from_root",
+            "sink_count"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 2.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 14,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.2,
+              "n_candidates": 7,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 2.0,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "adv_pair_2",
+      "family": "post_freeze_adversarial_ambiguous",
+      "n_vertices": 5,
+      "n_edges": 7,
+      "regime1_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+      "regime1_n_candidates": 13,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 1,
+      "has_permanent_twin_witness": true,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 7,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "interventions_or_queries_asked": [
+            "in_degree_sorted",
+            "sink_count"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 1.8,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 13,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.0,
+              "n_candidates": 9,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 1.8,
+              "n_candidates": 7,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "separable_by_grammar": false,
+            "expected_cost": null,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 5,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "interventions_or_queries_asked": [
+            "two_step_distinct_targets_from_root",
+            "in_degree_sorted"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 2.2,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 13,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 1.2,
+              "n_candidates": 6,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 2.2,
+              "n_candidates": 5,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "separable_by_grammar": false,
+            "expected_cost": null,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 10,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "interventions_or_queries_asked": [
+            "sink_count",
+            "intervene_delete_each_root_edge_sorted_walks_h4"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 3.3,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 13,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 10,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 3.3,
+              "n_candidates": 10,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "separable_by_grammar": false,
+            "expected_cost": null,
+            "first_query": null
+          }
+        }
+      }
+    },
+    {
+      "task_id": "adv_pair_3",
+      "family": "post_freeze_adversarial_ambiguous",
+      "n_vertices": 5,
+      "n_edges": 6,
+      "regime1_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+      "regime1_n_candidates": 6,
+      "regime1_budget_exhausted": false,
+      "regime1_d_lin": 2,
+      "has_permanent_twin_witness": true,
+      "policies": {
+        "expected_info_per_cost": {
+          "policy": "expected_info_per_cost",
+          "final_candidates": 3,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "interventions_or_queries_asked": [
+            "sink_count",
+            "two_step_distinct_targets_from_root"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 2.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 6,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 0.8,
+              "n_candidates": 4,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 2.0,
+              "n_candidates": 3,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "separable_by_grammar": false,
+            "expected_cost": null,
+            "first_query": null
+          }
+        },
+        "minimax_worst_partition": {
+          "policy": "minimax_worst_partition",
+          "final_candidates": 1,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET",
+          "interventions_or_queries_asked": [
+            "intervene_delete_each_root_edge_sorted_walks_h4"
+          ],
+          "n_queries": 1,
+          "total_query_cost": 2.5,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 6,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 2.5,
+              "n_candidates": 1,
+              "uniqueness_status": "UNIQUE_WITHIN_DECLARED_BUDGET"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "expected_cost": 0.0,
+            "first_query": null
+          }
+        },
+        "random_choice": {
+          "policy": "random_choice",
+          "final_candidates": 4,
+          "true_model_covered": true,
+          "wrong_uniqueness_declaration": false,
+          "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS",
+          "interventions_or_queries_asked": [
+            "intervene_uniform_start_total_walks_h4",
+            "max_nonroot_out_degree"
+          ],
+          "n_queries": 2,
+          "total_query_cost": 3.0,
+          "untouched_unanimous_correct": 2,
+          "untouched_unanimous_total": 2,
+          "trace": [
+            {
+              "round": 0,
+              "cum_cost": 0.0,
+              "n_candidates": 6,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 1,
+              "cum_cost": 2.0,
+              "n_candidates": 6,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            },
+            {
+              "round": 2,
+              "cum_cost": 3.0,
+              "n_candidates": 4,
+              "uniqueness_status": "PROVED_AMBIGUOUS_MULTIPLE_REALIZATIONS"
+            }
+          ],
+          "last_dp_optimal": {
+            "computed": true,
+            "separable_by_grammar": false,
+            "expected_cost": null,
+            "first_query": null
+          }
+        }
+      }
+    }
+  ],
+  "exported_discrete_hypothesis_sets_for_Y2_Y7": [
+    {
+      "set_id": "mandatory_ab_control",
+      "n_vertices": 5,
+      "hypotheses": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          [],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          [
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          [
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          []
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          [
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          [
+            4
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            4
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "set_id": "fresh_seed_2",
+      "n_vertices": 4,
+      "hypotheses": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          []
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "set_id": "fresh_seed_5",
+      "n_vertices": 5,
+      "hypotheses": [
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "set_id": "fresh_seed_6",
+      "n_vertices": 4,
+      "hypotheses": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          [],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "set_id": "fresh_seed_7",
+      "n_vertices": 4,
+      "hypotheses": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          [],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ]
+    }
+  ],
+  "wall_seconds": 6.709,
+  "peak_rss_bytes": 62193664
+}

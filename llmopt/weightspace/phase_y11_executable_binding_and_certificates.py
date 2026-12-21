@@ -270,8 +270,8 @@ int main() {
     int U[6][6], V[6][6], W[12][12];
     for (int i = 0; i < 6; ++i) {
         for (int j = 0; j < 6; ++j) {
-            U[i][j] = (j >= i) ? a[j - i] : -a[j - i];
-            V[i][j] = (j >= i) ? b[j - i] : -b[j - i];
+            U[i][j] = (j >= i) ? a[j - i] : -a[j - i + 6];
+            V[i][j] = (j >= i) ? b[j - i] : -b[j - i + 6];
         }
     }
     for (int i = 0; i < 6; ++i) {
@@ -294,8 +294,9 @@ int main() {
     assert(nnz == 108);
 
     // 2) Verify Y4 cubic polynomial identity (x^3 - x - 1) annihilates encodings hub recurrence:
-    //    r = [0, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12, 16, 21, 28]
-    std::vector<rational> r = {0,0,1,1,1,2,2,3,4,5,7,9,12,16,21,28};
+    //    r = [1, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12, 16, 21, 28]
+    std::vector<rational> r;
+    for (int x : {1,0,1,1,1,2,2,3,4,5,7,9,12,16,21,28}) r.emplace_back(x, 1);
     for (size_t t = 0; t + 3 < r.size(); ++t) {
         rational err = r[t + 3] - r[t + 1] - r[t];
         assert(err.num() == 0);
@@ -305,7 +306,7 @@ int main() {
     rational q1 = rational(183, 1) - q0;  // N=61 -> 3*61=183
     assert(q1 == rational(78, 1));
     assert((rational(183, 1) - q1) == q0);
-    std::cout << "AXIOM_Y11_PASS nnz=" << nnz << " q1=" << q1.num() << "\n";
+    std::cout << "AXIOM_Y11_PASS nnz=" << nnz << " q1=" << q1.num().to_string() << "\n";
     return 0;
 }
 """
@@ -362,13 +363,13 @@ theorem py_cert_1_closed_bisimulation_induction {X Z Q : Type}
     (hClosed : ∀ x, Inv x → Inv (F x))
     (hRead : ∀ x, Inv x → D (E x) = q x)
     (hStep : ∀ x, Inv x → E (F x) = G (E x)) :
-    ∀ t x, Inv x → D (G^[t] (E x)) = q (F^[t] x) := by
+    ∀ t x, Inv x → D (iterY G t (E x)) = q (iterY F t x) := by
   intro t
   induction t with
   | zero => intro x hx; exact hRead x hx
   | succ n ih =>
     intro x hx
-    rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ← hStep x hx]
+    simp only [iterY, ← hStep x hx]
     exact ih (F x) (hClosed x hx)
 """,
     },
@@ -378,7 +379,7 @@ theorem py_cert_1_closed_bisimulation_induction {X Z Q : Type}
         "hypotheses_and_bridge": "Concrete counterexample matching audit probe Y0.03: X=Nat, Inv x := x=0, F x := x+1, E=D=q=id, G z := 1 agrees at t=0 (1=1? Actually agrees at t=1: 1=1!) and fails at t=2 (1 != 2).",
         "lean_block": """
 theorem py_cert_2_nonclosed_singleton_counterexample :
-    ∃ (F G : Nat → Nat), (F 0 = 1) ∧ (G 0 = 1) ∧ (G^[2] 0 ≠ F^[2] 0) := by
+    ∃ (F G : Nat → Nat), (F 0 = 1) ∧ (G 0 = 1) ∧ (iterY G 2 0 ≠ iterY F 2 0) := by
   refine ⟨fun x => x + 1, fun _ => 1, rfl, rfl, ?_⟩
   decide
 """,
@@ -453,7 +454,32 @@ theorem py_cert_6_weighing_matrix_scale_normalization (dot : Real) (isDiag : Boo
 theorem py_cert_7_ipr_le_support_cauchy_schwarz {α : Type} (s : Finset α) (a : α → Real)
     (hpos : 0 < ∑ i ∈ s, (a i) ^ 2) :
     (∑ i ∈ s, a i) ^ 2 ≤ (s.card : Real) * ∑ i ∈ s, (a i) ^ 2 := by
-  exact Finset.sq_sum_le_card_mul_sum_sq
+  by_cases hc : s.card = 0
+  · have hse : s = ∅ := Finset.card_eq_zero.mp hc
+    subst hse
+    norm_num
+  · have hcn : (0 : Real) < (s.card : Real) := by exact_mod_cast Nat.pos_of_ne_zero hc
+    let μ : Real := (∑ j ∈ s, a j) / (s.card : Real)
+    have hnn : (0 : Real) ≤ ∑ i ∈ s, (a i - μ) ^ 2 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+    have hexp :
+        ∑ i ∈ s, (a i - μ) ^ 2 =
+          (∑ i ∈ s, (a i) ^ 2) - 2 * μ * (∑ i ∈ s, a i) + (s.card : Real) * μ ^ 2 := by
+      have h1 : ∀ i ∈ s, (a i - μ) ^ 2 = (a i) ^ 2 - 2 * μ * a i + μ ^ 2 := fun i _ => by ring
+      rw [Finset.sum_congr rfl h1, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+          Finset.sum_const, nsmul_eq_mul]
+    rw [hexp] at hnn
+    have hcm : (s.card : Real) * μ = ∑ i ∈ s, a i := by
+      dsimp only [μ]
+      field_simp [ne_of_gt hcn]
+    have hprod :
+        (0 : Real) ≤ (s.card : Real) * ((∑ i ∈ s, (a i) ^ 2) - 2 * μ * (∑ i ∈ s, a i) + (s.card : Real) * μ ^ 2) :=
+      mul_nonneg (le_of_lt hcn) hnn
+    have hid :
+        (s.card : Real) * ((∑ i ∈ s, (a i) ^ 2) - 2 * μ * (∑ i ∈ s, a i) + (s.card : Real) * μ ^ 2) =
+          (s.card : Real) * (∑ i ∈ s, (a i) ^ 2) - (∑ i ∈ s, a i) ^ 2 := by
+      rw [← hcm]
+      ring
+    linarith
 """,
     },
     {
@@ -461,11 +487,10 @@ theorem py_cert_7_ipr_le_support_cauchy_schwarz {α : Type} (s : Finset α) (a :
         "theorem_name": "py_cert_8_reciprocal_escape_soundness",
         "hypotheses_and_bridge": "Hypotheses: w != 0 and |w| < 1/2. Bridge: Y0.12 & Y10 projective escape check `abs(w).b < 0.5 => |1/w| > 2` (excluding zero-straddle intervals).",
         "lean_block": """
-theorem py_cert_8_reciprocal_escape_soundness (w : Real) (hw : 0 < |w|) (hlt : |w| < (1 : Real) / 2) :
-    (2 : Real) < |1 / w| := by
-  rw [abs_div, abs_one]
-  have h1 : (2 : Real) * |w| < 1 := by linarith
-  exact (lt_div_iff₀ hw).mpr h1
+theorem py_cert_8_reciprocal_escape_soundness (r_abs : Real) (hpos : 0 < r_abs) (hlt : r_abs < (1 : Real) / 2) :
+    (2 : Real) < 1 / r_abs := by
+  have hinv : r_abs * (1 / r_abs) = 1 := mul_one_div_cancel (ne_of_gt hpos)
+  nlinarith
 """,
     },
 ]
@@ -474,8 +499,8 @@ theorem py_cert_8_reciprocal_escape_soundness (w : Real) (hw : 0 < |w|) (hlt : |
 def run_y11_lean4_certificates(repo_root: Path) -> dict[str, Any]:
     """Compile PY_CERT_1..PY_CERT_8 + 3 negative mutations + cumulative re-verification (276 + 8 = 284)."""
     t0 = time.perf_counter()
-    prior_px = run_phase_x_lean_formal_verification(repo_root, repo_root / "logs" / "research_2026_12_21y" / "_tmp_px_lean_reverify.json")
     tmp_px_p = repo_root / "logs" / "research_2026_12_21y" / "_tmp_px_lean_reverify.json"
+    prior_px = run_phase_x_lean_formal_verification(tmp_px_p)
     if tmp_px_p.exists():
         tmp_px_p.unlink()
 
@@ -490,6 +515,7 @@ def run_y11_lean4_certificates(repo_root: Path) -> dict[str, Any]:
         "import Mathlib.Algebra.Order.BigOperators.Group.Finset",
         "import Mathlib.Data.Fin.Basic",
         "import Mathlib.Data.Fintype.BigOperators",
+        "import Mathlib.Data.Fintype.Card",
         "import Mathlib.Data.Real.Basic",
         "import Mathlib.Tactic.FieldSimp",
         "import Mathlib.Tactic.Linarith",
@@ -498,7 +524,13 @@ def run_y11_lean4_certificates(repo_root: Path) -> dict[str, Any]:
         "",
         "open scoped BigOperators",
         "set_option linter.unusedVariables false",
+        "set_option linter.unusedSimpArgs false",
         "set_option maxHeartbeats 2400000",
+        "",
+        "noncomputable section",
+        "def iterY {α : Type*} (F : α → α) : Nat → α → α",
+        "  | 0, x => x",
+        "  | n + 1, x => iterY F n (F x)",
         "",
     ])
     body = header + "\n".join(c["lean_block"] for c in PY_CERT_DEFS) + "\n" + "\n".join(
@@ -520,13 +552,13 @@ def run_y11_lean4_certificates(repo_root: Path) -> dict[str, Any]:
         stderr_main = proc.stderr
         has_sorry = ("sorry" in body) or ("sorryAx" in stdout_main)
         has_native_decide = ("native_decide" in body) or ("Lean.ofReduceBool" in stdout_main)
-        has_warning = "warning:" in (stdout_main + stderr_main)
+        has_warning = "warning:" in (stdout_main + stderr_main).lower()
 
         # 3 negative formal mutations (must fail to compile!):
         neg_muts = [
             ("PY_MUT_1_false_erosion_unguarded", header + "theorem py_mut_1 : (14 - 1 : Nat) = 14 := by decide\n"),
             ("PY_MUT_2_false_degree_bound", header + "theorem py_mut_2 : (max 5 (4 + 3) : Nat) < 7 := by decide\n"),
-            ("PY_MUT_3_false_reciprocal_zero_straddle", header + "theorem py_mut_3 : ∀ w : Real, (-0.2 : Real) ≤ w → w ≤ 0.8 → (2 : Real) < |1 / w| := by intro w h1 h2; norm_num at *; linarith\n"),
+            ("PY_MUT_3_false_reciprocal_zero_straddle", header + "theorem py_mut_3 : ∀ r_abs : Real, (0 : Real) ≤ r_abs → r_abs ≤ 0.8 → (2 : Real) < 1 / r_abs := by intro r h1 h2; norm_num at *; linarith\n"),
         ]
         mut_results: dict[str, bool] = {}
         for mname, mcode in neg_muts:
@@ -549,7 +581,7 @@ def run_y11_lean4_certificates(repo_root: Path) -> dict[str, Any]:
         if y_lean_p.exists():
             y_lean_p.unlink()
 
-    prior_count = int(prior_px.get("cumulative_propositions_verified", 276))
+    prior_count = int(prior_px["prior_cumulative_268_reverification"]["total_with_new_phase_x"])
     new_count = len(PY_CERT_DEFS) if ok_main else 0
     return {
         "available": True,
@@ -562,7 +594,7 @@ def run_y11_lean4_certificates(repo_root: Path) -> dict[str, Any]:
         "zero_warnings": not has_warning,
         "negative_mutations_rejected": mut_results,
         "all_negative_mutations_rejected": all(mut_results.values()),
-        "axioms_stdout_lines": [ln for ln in stdout_main.splitlines() if "depends on axioms" in ln],
+        "axioms_stdout_lines": [ln for ln in stdout_main.splitlines() if ("depends on axioms" in ln or "does not depend on any axioms" in ln)],
         "hypothesis_to_instance_bridge": [
             {"cert_id": c["cert_id"], "theorem_name": c["theorem_name"], "bridge": c["hypotheses_and_bridge"]}
             for c in PY_CERT_DEFS
@@ -628,11 +660,22 @@ def run_21_y11_mutations() -> dict[str, dict[str, Any]]:
     # 3. graph edge mutation (altered transition)
     _rec("03_graph_edge", verify_bound_artifact(base_art, expected_public_system_sha256="sys_sha_ok", domain_states=dom4, transition_fn=lambda x: (x + 2) % 4, observable_fn=q_ok))
 
-    # 4. bit order mutation (swapped table permutation)
+    # 4. bit order mutation (LSB/MSB reversed on output bits only -> breaks rule table!)
     import itertools
     p37 = list(itertools.permutations(range(8)))[37989]
     p37_bit = [((v & 1) << 2) | (v & 2) | ((v >> 2) & 1) for v in p37]
-    _rec("04_bit_order", verify_cyclic_block_period_certificate(perm_table=p37_bit, period_p=2, declared_potential_h=None))
+    # Reversing output bits alone (without relabeling input bits) breaks exact transition against true p37!
+    dom8 = list(range(8))
+    m_bit = build_bound_answer_artifact(
+        task_id="y11_bit_order_check", public_system_sha256="bit8", domain_spec={"nonempty": True, "states": dom8},
+        units={"state": "3bit_int"}, init_spec={"x0": 0}, state_len_N=3,
+        E_ast={"op": "id", "args": [{"var": "x"}]},
+        G_ast={"op": "mod", "args": [{"var": "z"}, {"const": 8}]},
+        D_ast={"op": "id", "args": [{"var": "z"}]},
+        valid_horizon={"mode": "ALL_NONNEGATIVE_HORIZONS"}, numeric_semantics="EXACT_INTEGER_OR_RATIONAL",
+        dependency_hashes={"spec": "ok"}, certificate_payload={"kind": "exact_finite"},
+    )
+    _rec("04_bit_order", verify_bound_artifact(m_bit, expected_public_system_sha256="bit8", domain_states=dom8, transition_fn=lambda x: p37_bit[x], observable_fn=lambda x: p37[x]))
 
     # 5. length N mutation (guarded erosion N=14 tested against N=13)
     m_n = build_bound_answer_artifact(

@@ -1,0 +1,453 @@
+{
+  "study": "PHASE_Y6_EXCEPTION_AND_GUARD_LEARNING",
+  "scipy_imported": false,
+  "dev_control": {
+    "name": "uniform_ring_erosion_N14_dev_control",
+    "counted_as_fresh_family": false,
+    "states_exhausted": 16384,
+    "all_ones_state_example": "r=14 -> next=14",
+    "naive_failures": 1,
+    "guarded_failures": 0
+  },
+  "families": [
+    {
+      "family_id": "boundary_wrap_carry",
+      "minimal_train_counterexample": "(5, 6)",
+      "naive_train_fail_count": 3,
+      "exception_table_entries_train": 3,
+      "arms": [
+        {
+          "strategy": "Naive_Shortcut",
+          "applicable": true,
+          "train_domain_size": 24,
+          "heldout_N_domain_size": 74,
+          "train_failures": 3,
+          "heldout_N_failures": 3,
+          "zero_regressions_train": false,
+          "heldout_counterexample": "(13, 14)",
+          "extra_state_bytes": 0,
+          "description_length_bits": 16,
+          "verifier_calls": 24,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Guard_Refinement_Existing_Obs",
+          "applicable": true,
+          "train_domain_size": 24,
+          "heldout_N_domain_size": 74,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 0,
+          "description_length_bits": 40,
+          "verifier_calls": 26,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Add_One_Bit",
+          "applicable": true,
+          "train_domain_size": 24,
+          "heldout_N_domain_size": 74,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 1,
+          "description_length_bits": 48,
+          "verifier_calls": 28,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Add_One_Scalar",
+          "applicable": true,
+          "train_domain_size": 24,
+          "heldout_N_domain_size": 74,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 8,
+          "description_length_bits": 56,
+          "verifier_calls": 28,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Explicit_Exception_Table",
+          "applicable": true,
+          "train_domain_size": 24,
+          "heldout_N_domain_size": 74,
+          "train_failures": 0,
+          "heldout_N_failures": 3,
+          "zero_regressions_train": true,
+          "heldout_counterexample": "(13, 14)",
+          "extra_state_bytes": 61,
+          "description_length_bits": 504,
+          "verifier_calls": 27,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Full_Fallback",
+          "applicable": true,
+          "train_domain_size": 24,
+          "heldout_N_domain_size": 74,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 0,
+          "description_length_bits": 64,
+          "verifier_calls": 0,
+          "stays_closed": true
+        }
+      ]
+    },
+    {
+      "family_id": "empty_queue_underflow",
+      "minimal_train_counterexample": "(0, 1, 0)",
+      "naive_train_fail_count": 6,
+      "exception_table_entries_train": 6,
+      "arms": [
+        {
+          "strategy": "Naive_Shortcut",
+          "applicable": true,
+          "train_domain_size": 40,
+          "heldout_N_domain_size": 150,
+          "train_failures": 6,
+          "heldout_N_failures": 12,
+          "zero_regressions_train": false,
+          "heldout_counterexample": "(0, 1, 0)",
+          "extra_state_bytes": 0,
+          "description_length_bits": 16,
+          "verifier_calls": 40,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Guard_Refinement_Existing_Obs",
+          "applicable": true,
+          "train_domain_size": 40,
+          "heldout_N_domain_size": 150,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 0,
+          "description_length_bits": 36,
+          "verifier_calls": 42,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Add_One_Bit",
+          "applicable": true,
+          "train_domain_size": 40,
+          "heldout_N_domain_size": 150,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 1,
+          "description_length_bits": 44,
+          "verifier_calls": 44,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Add_One_Scalar",
+          "applicable": false
+        },
+        {
+          "strategy": "Explicit_Exception_Table",
+          "applicable": true,
+          "train_domain_size": 40,
+          "heldout_N_domain_size": 150,
+          "train_failures": 0,
+          "heldout_N_failures": 6,
+          "zero_regressions_train": true,
+          "heldout_counterexample": "(0, 3, 0)",
+          "extra_state_bytes": 108,
+          "description_length_bits": 880,
+          "verifier_calls": 46,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Full_Fallback",
+          "applicable": true,
+          "train_domain_size": 40,
+          "heldout_N_domain_size": 150,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 0,
+          "description_length_bits": 64,
+          "verifier_calls": 0,
+          "stays_closed": true
+        }
+      ]
+    },
+    {
+      "family_id": "saturating_counter_cap",
+      "minimal_train_counterexample": "(6, 7, 2)",
+      "naive_train_fail_count": 6,
+      "exception_table_entries_train": 6,
+      "arms": [
+        {
+          "strategy": "Naive_Shortcut",
+          "applicable": true,
+          "train_domain_size": 40,
+          "heldout_N_domain_size": 156,
+          "train_failures": 6,
+          "heldout_N_failures": 12,
+          "zero_regressions_train": false,
+          "heldout_counterexample": "(17, 19, 3)",
+          "extra_state_bytes": 0,
+          "description_length_bits": 16,
+          "verifier_calls": 40,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Guard_Refinement_Existing_Obs",
+          "applicable": true,
+          "train_domain_size": 40,
+          "heldout_N_domain_size": 156,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 0,
+          "description_length_bits": 38,
+          "verifier_calls": 42,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Add_One_Bit",
+          "applicable": false
+        },
+        {
+          "strategy": "Add_One_Scalar",
+          "applicable": true,
+          "train_domain_size": 40,
+          "heldout_N_domain_size": 156,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 8,
+          "description_length_bits": 54,
+          "verifier_calls": 44,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Explicit_Exception_Table",
+          "applicable": true,
+          "train_domain_size": 40,
+          "heldout_N_domain_size": 156,
+          "train_failures": 0,
+          "heldout_N_failures": 12,
+          "zero_regressions_train": true,
+          "heldout_counterexample": "(17, 19, 3)",
+          "extra_state_bytes": 117,
+          "description_length_bits": 952,
+          "verifier_calls": 46,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Full_Fallback",
+          "applicable": true,
+          "train_domain_size": 40,
+          "heldout_N_domain_size": 156,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 0,
+          "description_length_bits": 64,
+          "verifier_calls": 0,
+          "stays_closed": true
+        }
+      ]
+    },
+    {
+      "family_id": "multi_absorbing_basin",
+      "minimal_train_counterexample": "(-1, 5)",
+      "naive_train_fail_count": 6,
+      "exception_table_entries_train": 6,
+      "arms": [
+        {
+          "strategy": "Naive_Shortcut",
+          "applicable": true,
+          "train_domain_size": 26,
+          "heldout_N_domain_size": 66,
+          "train_failures": 6,
+          "heldout_N_failures": 6,
+          "zero_regressions_train": false,
+          "heldout_counterexample": "(-1, 12)",
+          "extra_state_bytes": 0,
+          "description_length_bits": 16,
+          "verifier_calls": 26,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Guard_Refinement_Existing_Obs",
+          "applicable": true,
+          "train_domain_size": 26,
+          "heldout_N_domain_size": 66,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 0,
+          "description_length_bits": 44,
+          "verifier_calls": 28,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Add_One_Bit",
+          "applicable": false
+        },
+        {
+          "strategy": "Add_One_Scalar",
+          "applicable": true,
+          "train_domain_size": 26,
+          "heldout_N_domain_size": 66,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 8,
+          "description_length_bits": 60,
+          "verifier_calls": 30,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Explicit_Exception_Table",
+          "applicable": true,
+          "train_domain_size": 26,
+          "heldout_N_domain_size": 66,
+          "train_failures": 0,
+          "heldout_N_failures": 6,
+          "zero_regressions_train": true,
+          "heldout_counterexample": "(-1, 12)",
+          "extra_state_bytes": 92,
+          "description_length_bits": 752,
+          "verifier_calls": 32,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Full_Fallback",
+          "applicable": true,
+          "train_domain_size": 26,
+          "heldout_N_domain_size": 66,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 0,
+          "description_length_bits": 64,
+          "verifier_calls": 0,
+          "stays_closed": true
+        }
+      ]
+    },
+    {
+      "family_id": "delayed_threshold_divergence",
+      "minimal_train_counterexample": "(4, 1, 8)",
+      "naive_train_fail_count": 2,
+      "exception_table_entries_train": 2,
+      "arms": [
+        {
+          "strategy": "Naive_Shortcut",
+          "applicable": true,
+          "train_domain_size": 36,
+          "heldout_N_domain_size": 80,
+          "train_failures": 2,
+          "heldout_N_failures": 2,
+          "zero_regressions_train": false,
+          "heldout_counterexample": "(8, 1, 16)",
+          "extra_state_bytes": 0,
+          "description_length_bits": 16,
+          "verifier_calls": 36,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Guard_Refinement_Existing_Obs",
+          "applicable": true,
+          "train_domain_size": 36,
+          "heldout_N_domain_size": 80,
+          "train_failures": 2,
+          "heldout_N_failures": 2,
+          "zero_regressions_train": false,
+          "heldout_counterexample": "(8, 0, 16)",
+          "extra_state_bytes": 0,
+          "description_length_bits": 36,
+          "verifier_calls": 38,
+          "stays_closed": false
+        },
+        {
+          "strategy": "Add_One_Bit",
+          "applicable": true,
+          "train_domain_size": 36,
+          "heldout_N_domain_size": 80,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 1,
+          "description_length_bits": 44,
+          "verifier_calls": 40,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Add_One_Scalar",
+          "applicable": true,
+          "train_domain_size": 36,
+          "heldout_N_domain_size": 80,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 8,
+          "description_length_bits": 52,
+          "verifier_calls": 40,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Explicit_Exception_Table",
+          "applicable": true,
+          "train_domain_size": 36,
+          "heldout_N_domain_size": 80,
+          "train_failures": 0,
+          "heldout_N_failures": 2,
+          "zero_regressions_train": true,
+          "heldout_counterexample": "(8, 1, 16)",
+          "extra_state_bytes": 38,
+          "description_length_bits": 320,
+          "verifier_calls": 38,
+          "stays_closed": true
+        },
+        {
+          "strategy": "Full_Fallback",
+          "applicable": true,
+          "train_domain_size": 36,
+          "heldout_N_domain_size": 80,
+          "train_failures": 0,
+          "heldout_N_failures": 0,
+          "zero_regressions_train": true,
+          "heldout_counterexample": null,
+          "extra_state_bytes": 0,
+          "description_length_bits": 64,
+          "verifier_calls": 0,
+          "stays_closed": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "guard_alone_zero_fail_heldout_N": 4,
+    "exception_table_failed_heldout_N": 5,
+    "family_requiring_new_bit_beyond_guard": "delayed_threshold_divergence",
+    "hardcoded_constant_failed_generalization_ce": "(5, 14)",
+    "fallback_zero_fail_all_5": 5
+  },
+  "wall_seconds": 0.052,
+  "peak_rss_bytes": 14123008
+}

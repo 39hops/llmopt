@@ -8694,52 +8694,88 @@
       "tracked": true
     },
     "logs/research_2026_12_21y/phase_y10_matched_accuracy_fluids_and_precision0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 27822,
+      "exists": true,
+      "sha256": "9e29fb5ac27f518bc3b3613297625312c777cc2c88158704c62a09edee3819ec",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y11_executable_binding_and_certificates0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 8724,
+      "exists": true,
+      "sha256": "9e2438b332dab5660ef37b045bbcefe5d1ee166225c559734fa16369696414a9",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y12_live_challenge_runtime0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 19550,
+      "exists": true,
+      "sha256": "56a27b3b74325336b82d341fba6ad9d6b91d08d65514cbd66e78f7754592e7da",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y1_measurement_invention_and_library0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 11979,
+      "exists": true,
+      "sha256": "42c6723f788c90353df5f0e7d2c781a484cc5b91559fb61ebbdedd3cf0f896ec",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y2_conditional_option_pricing_service0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 7770,
+      "exists": true,
+      "sha256": "9022c7df3ecd23d05836cbd906169f316dca8128867e090a8f6c5c5fe06fb248",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y3_uncertainty_aware_selector0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 3027,
+      "exists": true,
+      "sha256": "afa6a3f87225d5081c5f75aee6d9ca29de8ea285f23a8b95010ed436656c9cea",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y4_factorized_graph_answer_dynamics0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 32393,
+      "exists": true,
+      "sha256": "62ab73e66da577a669e9eac7e34cb914bf76f387a3e09f6381007f78d094d3ce",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y5_hidden_feedback_and_mechanism_separation0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 66911,
+      "exists": true,
+      "sha256": "c08e1416a4e8e85711bab13b71d1148de16ce319f5ca4234dc8afd1c7de77daa",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y6_exception_and_guard_learning0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 14437,
+      "exists": true,
+      "sha256": "5a3fbbf0e3656777c05d95b911cc3bc896a72911b988e4b647aebf169c610278",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y7_exact_quotient_and_forgetting0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 3772,
+      "exists": true,
+      "sha256": "4bd36a3713321823e75d6e204a2fa7c7e7af7b672ea3e0766bc82d7759de4862",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y8_structured_operator_search_and_mixing0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 68879,
+      "exists": true,
+      "sha256": "c0923c941f24a096e64b418e0b934bc6531eaba87c99c9cf140c009b4e09d403",
+      "source": "results",
+      "tracked": true
     },
     "logs/research_2026_12_21y/phase_y9_long_horizon_exported_metal_models0.json": {
-      "exists": false,
-      "source": "prereg"
+      "bytes": 81930,
+      "exists": true,
+      "sha256": "21a38b066f806fff443fcc52ca318d25fb78149755d5cc027dbae78071ae5e48",
+      "source": "results",
+      "tracked": true
     },
     "logs/revive/crown_gates.log": {
       "bytes": 596,

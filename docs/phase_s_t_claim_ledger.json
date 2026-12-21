@@ -2775,6 +2775,105 @@
           "threshold": "ON_HOLD_PENDING_EXTERNAL_REVIEW"
         }
       ]
+    },
+    {
+      "claim_id": "Y11_21_SEPARATE_FAIL_CLOSED_MUTATIONS_PASS",
+      "study_id": "Y11",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "All 21 separate fail-closed artifact, domain, bit-order, matrix, cache-key, schema, and zero-straddle mutations are rejected or scoped UNKNOWN with checked fallback.",
+      "receipt_relpath": "logs/research_2026_12_21y/phase_y11_executable_binding_and_certificates0.json",
+      "expected_experiment_id": "phase_y11_executable_binding_and_certificates_2026_12_21y",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_y11_executable_binding_and_certificates.py",
+      "require_head_module_sha256": true,
+      "field_path": "verdicts/all_21_mutations_rejected_or_unknown",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "Y11_AXIOM_CPP23_O2_AND_ASAN_UBSAN_PASS",
+      "study_id": "Y11",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Axiom C++23 ax::rational bridge passes both -O2 and ASan+UBSan verifying W(12,9) orthogonality (108 nnz) and Padovan recurrence.",
+      "receipt_relpath": "logs/research_2026_12_21y/phase_y11_executable_binding_and_certificates0.json",
+      "expected_experiment_id": "phase_y11_executable_binding_and_certificates_2026_12_21y",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_y11_executable_binding_and_certificates.py",
+      "require_head_module_sha256": true,
+      "field_path": "axiom_cpp23_bridge/all_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "Y11_LEAN4_PY_CERT_1_TO_8_AND_284_CUMULATIVE",
+      "study_id": "Y11",
+      "epistemic_class": "PROVED_LEAN",
+      "summary": "Lean 4 compiles PY_CERT_1..PY_CERT_8 (0 sorry, 0 native_decide, 0 warnings, 3/3 negative mutations rejected) and live-reverifies 276 prior props -> 284/284 cumulative.",
+      "receipt_relpath": "logs/research_2026_12_21y/phase_y11_executable_binding_and_certificates0.json",
+      "expected_experiment_id": "phase_y11_executable_binding_and_certificates_2026_12_21y",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_y11_executable_binding_and_certificates.py",
+      "require_head_module_sha256": true,
+      "field_path": "lean4_certificates/cumulative_propositions_verified",
+      "unit": "theorems",
+      "direction": "==",
+      "threshold": 284,
+      "cross_field_assertions": [
+        {
+          "field_path": "lean4_certificates/zero_sorry",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "lean4_certificates/zero_native_decide",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "lean4_certificates/zero_warnings",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "lean4_certificates/all_negative_mutations_rejected",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "Y12_LIVE_6_WORKLOADS_CONTINUOUS_TIMER_EXACT",
+      "study_id": "Y12",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Frozen Y12 6-workload live challenge reconciles continuous 11-bucket timer with 0 ns diff across all Q tiers and 5 paired reps.",
+      "receipt_relpath": "logs/research_2026_12_21y/phase_y12_live_challenge_runtime0.json",
+      "expected_experiment_id": "phase_y12_live_challenge_runtime_2026_12_21y",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_y12_live_challenge_runtime.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "timer_reconciliation_sample_w2_cold/exact_reconciliation_ns_diff",
+          "direction": "==",
+          "threshold": 0
+        }
+      ]
+    },
+    {
+      "claim_id": "Y12_OUT_OF_FAMILY_CLEAN_ABSTENTION",
+      "study_id": "Y12",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Y12 Workload 6 (unsupported modular mixing) abstains cleanly rather than emitting an unverified shortcut.",
+      "receipt_relpath": "logs/research_2026_12_21y/phase_y12_live_challenge_runtime0.json",
+      "expected_experiment_id": "phase_y12_live_challenge_runtime_2026_12_21y",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_y12_live_challenge_runtime.py",
+      "require_head_module_sha256": true,
+      "field_path": "workloads/W6_out_of_family_unsupported/abstained_cleanly",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
     }
   ]
 }

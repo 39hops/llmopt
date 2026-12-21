@@ -1,0 +1,232 @@
+{
+  "all_verdicts_pass": true,
+  "axiom_cpp23_bridge": {
+    "all_pass": true,
+    "available": true,
+    "axiom_head_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+    "modes": {
+      "ASan_UBSan": {
+        "passed": true,
+        "stderr": "",
+        "stdout": "AXIOM_Y11_PASS nnz=108 q1=78"
+      },
+      "O2": {
+        "passed": true,
+        "stderr": "",
+        "stdout": "AXIOM_Y11_PASS nnz=108 q1=78"
+      }
+    }
+  },
+  "canonical_artifact_schema": "Y11_BOUND_ANSWER_ARTIFACT_v1",
+  "evaluation_module": "llmopt/weightspace/phase_y11_executable_binding_and_certificates.py",
+  "evaluation_module_sha256": "2cc74b8f15dd9395319b1bb4bb35c61644df4c7b4a00047b6af32e901c296399",
+  "experiment_id": "phase_y11_executable_binding_and_certificates_2026_12_21y",
+  "lean4_certificates": {
+    "all_negative_mutations_rejected": true,
+    "available": true,
+    "axioms_stdout_lines": [
+      "'py_cert_1_closed_bisimulation_induction' does not depend on any axioms",
+      "'py_cert_2_nonclosed_singleton_counterexample' does not depend on any axioms",
+      "'py_cert_3_lcm_degree_and_linear_annihilator' depends on axioms: [propext]",
+      "'py_cert_4_guarded_cyclic_erosion_invariant' depends on axioms: [propext, Quot.sound]",
+      "'py_cert_5_mandatory_5vertex_renewal_recurrence' depends on axioms: [propext, Quot.sound]",
+      "'py_cert_6_weighing_matrix_scale_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'py_cert_7_ipr_le_support_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'py_cert_8_reciprocal_escape_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "compiled_ok": true,
+    "cumulative_propositions_verified": 284,
+    "hypothesis_to_instance_bridge": [
+      {
+        "bridge": "Hypotheses: domain predicate Inv closed under F (forall x, Inv x -> Inv (F x)), D(E x)=q x, E(F x)=G(E x). Bridge: Y11 verify_bound_artifact checks domain closure and one-step commutation explicitly on concrete finite domains.",
+        "cert_id": "PY_CERT_1",
+        "theorem_name": "py_cert_1_closed_bisimulation_induction"
+      },
+      {
+        "bridge": "Concrete counterexample matching audit probe Y0.03: X=Nat, Inv x := x=0, F x := x+1, E=D=q=id, G z := 1 agrees at t=0 (1=1? Actually agrees at t=1: 1=1!) and fails at t=2 (1 != 2).",
+        "cert_id": "PY_CERT_2",
+        "theorem_name": "py_cert_2_nonclosed_singleton_counterexample"
+      },
+      {
+        "bridge": "Hypotheses: linear operators A, B1, B2 with p1=0 on b1, p2=0 on b2, and L factoring through both. Bridge: Y4 stdlib graph 140+5+3=148 with max individual extra degree max(5, 4+3)=7 < 8.",
+        "cert_id": "PY_CERT_3",
+        "theorem_name": "py_cert_3_lcm_degree_and_linear_annihilator"
+      },
+      {
+        "bridge": "Hypotheses: r <= N. Bridge: Y0.04 & Y6 guarded erosion G_guard(r, N) = if r == N then N else r - 1 stays inside [0, N] and preserves r=N fixed (resolving [1]*14 bug).",
+        "cert_id": "PY_CERT_4",
+        "theorem_name": "py_cert_4_guarded_cyclic_erosion_invariant"
+      },
+      {
+        "bridge": "Hypotheses: two return sequences matching first 3 steps and obeying r_{t+3}=r_{t+1}+r_t. Bridge: Y5 mandatory 5-vertex (A, B) root-return & all-walk equality for all h >= 0.",
+        "cert_id": "PY_CERT_5",
+        "theorem_name": "py_cert_5_mandatory_5vertex_renewal_recurrence"
+      },
+      {
+        "bridge": "Hypotheses: integer dot product equals 9 on diagonal and 0 off diagonal. Bridge: Y8 W(12,9)/3 satisfies (W/3)(W^T/3) = I_12 with support 108.",
+        "cert_id": "PY_CERT_6",
+        "theorem_name": "py_cert_6_weighing_matrix_scale_normalization"
+      },
+      {
+        "bridge": "Hypotheses: nonnegative weights sq_i = w_i^2 on a finite support S. Bridge: Y8 layer-4 transpose-shuffle IPR (268.79) <= exact signed support count (639..693, mean 664.88).",
+        "cert_id": "PY_CERT_7",
+        "theorem_name": "py_cert_7_ipr_le_support_cauchy_schwarz"
+      },
+      {
+        "bridge": "Hypotheses: w != 0 and |w| < 1/2. Bridge: Y0.12 & Y10 projective escape check `abs(w).b < 0.5 => |1/w| > 2` (excluding zero-straddle intervals).",
+        "cert_id": "PY_CERT_8",
+        "theorem_name": "py_cert_8_reciprocal_escape_soundness"
+      }
+    ],
+    "negative_mutations_rejected": {
+      "PY_MUT_1_false_erosion_unguarded": true,
+      "PY_MUT_2_false_degree_bound": true,
+      "PY_MUT_3_false_reciprocal_zero_straddle": true
+    },
+    "new_propositions_count": 8,
+    "prior_cumulative_reverified": 276,
+    "stderr_head": "",
+    "wall_s": 89.32,
+    "zero_native_decide": true,
+    "zero_sorry": true,
+    "zero_warnings": true
+  },
+  "mutations_21": {
+    "01_intercept": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": null,
+      "status": "REJECTED"
+    },
+    "02_sign": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "SEMICONJUGACY_MISMATCH",
+      "status": "REJECTED"
+    },
+    "03_graph_edge": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "SEMICONJUGACY_MISMATCH",
+      "status": "REJECTED"
+    },
+    "04_bit_order": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "READOUT_MISMATCH",
+      "status": "REJECTED"
+    },
+    "05_length_N": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "SEMICONJUGACY_MISMATCH",
+      "status": "REJECTED"
+    },
+    "06_domain_nonclosed": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "DOMAIN_NOT_CLOSED_UNDER_TRANSITION",
+      "status": "REJECTED"
+    },
+    "07_control_empty": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "EMPTY_CONTROL_SET",
+      "status": "REJECTED"
+    },
+    "08_terminal_reward": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "READOUT_MISMATCH",
+      "status": "REJECTED"
+    },
+    "09_threshold": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "READOUT_MISMATCH",
+      "status": "REJECTED"
+    },
+    "10_matrix_entry": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "W_WT_NE_9I",
+      "status": "REJECTED"
+    },
+    "11_permutation": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "POTENTIAL_TELESCOPING_EDGE_MISMATCH",
+      "status": "REJECTED"
+    },
+    "12_transpose": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "WRONG_TRANSPOSE_OMITTED_ON_SKEW_PALEY",
+      "status": "REJECTED"
+    },
+    "13_negative_numeric_bound": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "INVALID_NEGATIVE_ERROR_BOUND_eps_step",
+      "status": "REJECTED"
+    },
+    "14_cache_key_family_horizon": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "CROSS_FAMILY_CACHE_MISS_ENFORCED",
+      "status": "REJECTED"
+    },
+    "15_input_version": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "STALE_INPUT_VERSION_MISS_ENFORCED",
+      "status": "REJECTED"
+    },
+    "16_receipt_sha": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "ARTIFACT_SHA256_TAMPERED",
+      "status": "REJECTED"
+    },
+    "17_compiled_binary_ast_mismatch": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "DEPLOYED_BINARY_DISAGREES_WITH_CHECKED_AST",
+      "status": "REJECTED"
+    },
+    "18_missing_output": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "['DISCOVERED_QUERY_ID_MISMATCH:t0']",
+      "status": "REJECTED"
+    },
+    "19_duplicate_output": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "['DISCOVERED_QUERY_ID_MISMATCH:t0']",
+      "status": "REJECTED"
+    },
+    "20_dropped_empty_outputs": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "['DISCOVERED_QUERY_ID_MISMATCH:t0']",
+      "status": "REJECTED"
+    },
+    "21_reciprocal_zero_straddle": {
+      "fallback_checked": true,
+      "passed_fail_closed": true,
+      "reason": "ZERO_STRADDLE_NOT_ESCAPE",
+      "status": "UNKNOWN"
+    }
+  },
+  "peak_rss_bytes": 273678336,
+  "registered_study": "PHASE-Y11-EXECUTABLE-BINDING-21MUTS-AXIOM-LEAN284-0",
+  "scipy_imported": false,
+  "total_wall_s": 93.082,
+  "verdicts": {
+    "all_21_mutations_rejected_or_unknown": true,
+    "axiom_cpp23_O2_and_sanitizers_pass": true,
+    "lean4_py_cert_1_to_8_clean_and_284_cumulative": true,
+    "no_scipy_imported": true
+  }
+}

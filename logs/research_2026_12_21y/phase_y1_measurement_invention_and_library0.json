@@ -1,0 +1,493 @@
+{
+  "study": "PHASE_Y1_MEASUREMENT_INVENTION_AND_LIBRARY",
+  "scipy_imported": false,
+  "blind_isolation": {
+    "mode": "python3 -I",
+    "inventor_sha256": "c53a0ee6886a031bdf151adf5229af94a7c5a83b874e24f6a1732f6068ae9411"
+  },
+  "invention_phase_train": {
+    "tasks": [
+      {
+        "train_task": "tr_graph_fib",
+        "solved": true,
+        "invented": [
+          "inv_two_step_rec"
+        ],
+        "evals": 22
+      },
+      {
+        "train_task": "tr_queue_d2_i1",
+        "solved": true,
+        "invented": [
+          "inv_clamped_drain_loop"
+        ],
+        "evals": 25
+      },
+      {
+        "train_task": "tr_ring_s2_m11",
+        "solved": true,
+        "invented": [
+          "inv_mod_affine_loop"
+        ],
+        "evals": 24
+      },
+      {
+        "train_task": "tr_nl_q1_m13",
+        "solved": true,
+        "invented": [
+          "inv_quad_mod_loop"
+        ],
+        "evals": 27
+      }
+    ],
+    "frozen_library_names": [
+      "inv_clamped_drain_loop",
+      "inv_mod_affine_loop",
+      "inv_quad_mod_loop",
+      "inv_two_step_rec"
+    ],
+    "frozen_library_bytes": 173,
+    "total_invention_evals": 98,
+    "total_invention_search_ms": 0.2027
+  },
+  "transfer_six_arms": {
+    "weak_base": {
+      "exact_solves": 1,
+      "false_transfers": 0,
+      "abstentions": 7,
+      "total_tasks": 8,
+      "total_evals": 147,
+      "total_prog_ast_bytes": 37,
+      "library_charged_bytes": 0,
+      "total_search_ms": 0.1639,
+      "charged_upfront_invention_evals": 0,
+      "tasks": [
+        {
+          "task_id": "te_graph_c21",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0213
+        },
+        {
+          "task_id": "te_graph_c12",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0217
+        },
+        {
+          "task_id": "te_queue_d3_i1",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0209
+        },
+        {
+          "task_id": "te_queue_d1_i0",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0191
+        },
+        {
+          "task_id": "te_ring_s3_m17",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0187
+        },
+        {
+          "task_id": "te_ring_sm1_m19",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.018
+        },
+        {
+          "task_id": "te_nl_b1_c2_m17",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0222
+        },
+        {
+          "task_id": "te_linear_base_only",
+          "outcome": "EXACT",
+          "evals": 7,
+          "prog_bytes": 37,
+          "search_ms": 0.022
+        }
+      ]
+    },
+    "enriched_supplied": {
+      "exact_solves": 8,
+      "false_transfers": 0,
+      "abstentions": 0,
+      "total_tasks": 8,
+      "total_evals": 239,
+      "total_prog_ast_bytes": 334,
+      "library_charged_bytes": 0,
+      "total_search_ms": 0.2181,
+      "charged_upfront_invention_evals": 0,
+      "tasks": [
+        {
+          "task_id": "te_graph_c21",
+          "outcome": "EXACT",
+          "evals": 40,
+          "prog_bytes": 46,
+          "search_ms": 0.0308
+        },
+        {
+          "task_id": "te_graph_c12",
+          "outcome": "EXACT",
+          "evals": 38,
+          "prog_bytes": 46,
+          "search_ms": 0.03
+        },
+        {
+          "task_id": "te_queue_d3_i1",
+          "outcome": "EXACT",
+          "evals": 34,
+          "prog_bytes": 46,
+          "search_ms": 0.0294
+        },
+        {
+          "task_id": "te_queue_d1_i0",
+          "outcome": "EXACT",
+          "evals": 27,
+          "prog_bytes": 46,
+          "search_ms": 0.0266
+        },
+        {
+          "task_id": "te_ring_s3_m17",
+          "outcome": "EXACT",
+          "evals": 25,
+          "prog_bytes": 31,
+          "search_ms": 0.027
+        },
+        {
+          "task_id": "te_ring_sm1_m19",
+          "outcome": "EXACT",
+          "evals": 22,
+          "prog_bytes": 32,
+          "search_ms": 0.0237
+        },
+        {
+          "task_id": "te_nl_b1_c2_m17",
+          "outcome": "EXACT",
+          "evals": 46,
+          "prog_bytes": 50,
+          "search_ms": 0.0331
+        },
+        {
+          "task_id": "te_linear_base_only",
+          "outcome": "EXACT",
+          "evals": 7,
+          "prog_bytes": 37,
+          "search_ms": 0.0175
+        }
+      ]
+    },
+    "frozen_learned_library": {
+      "exact_solves": 8,
+      "false_transfers": 0,
+      "abstentions": 0,
+      "total_tasks": 8,
+      "total_evals": 126,
+      "total_prog_ast_bytes": 569,
+      "library_charged_bytes": 285,
+      "total_search_ms": 0.4338,
+      "charged_upfront_invention_evals": 98,
+      "tasks": [
+        {
+          "task_id": "te_graph_c21",
+          "outcome": "EXACT",
+          "evals": 5,
+          "prog_bytes": 72,
+          "search_ms": 0.0461
+        },
+        {
+          "task_id": "te_graph_c12",
+          "outcome": "EXACT",
+          "evals": 3,
+          "prog_bytes": 72,
+          "search_ms": 0.0432
+        },
+        {
+          "task_id": "te_queue_d3_i1",
+          "outcome": "EXACT",
+          "evals": 14,
+          "prog_bytes": 85,
+          "search_ms": 0.0525
+        },
+        {
+          "task_id": "te_queue_d1_i0",
+          "outcome": "EXACT",
+          "evals": 7,
+          "prog_bytes": 85,
+          "search_ms": 0.0503
+        },
+        {
+          "task_id": "te_ring_s3_m17",
+          "outcome": "EXACT",
+          "evals": 20,
+          "prog_bytes": 70,
+          "search_ms": 0.0544
+        },
+        {
+          "task_id": "te_ring_sm1_m19",
+          "outcome": "EXACT",
+          "evals": 17,
+          "prog_bytes": 71,
+          "search_ms": 0.0628
+        },
+        {
+          "task_id": "te_nl_b1_c2_m17",
+          "outcome": "EXACT",
+          "evals": 26,
+          "prog_bytes": 77,
+          "search_ms": 0.0599
+        },
+        {
+          "task_id": "te_linear_base_only",
+          "outcome": "EXACT",
+          "evals": 34,
+          "prog_bytes": 37,
+          "search_ms": 0.0646
+        }
+      ]
+    },
+    "shuffled_library": {
+      "exact_solves": 8,
+      "false_transfers": 0,
+      "abstentions": 0,
+      "total_tasks": 8,
+      "total_evals": 129,
+      "total_prog_ast_bytes": 567,
+      "library_charged_bytes": 285,
+      "total_search_ms": 0.4278,
+      "charged_upfront_invention_evals": 0,
+      "tasks": [
+        {
+          "task_id": "te_graph_c21",
+          "outcome": "EXACT",
+          "evals": 17,
+          "prog_bytes": 73,
+          "search_ms": 0.0534
+        },
+        {
+          "task_id": "te_graph_c12",
+          "outcome": "EXACT",
+          "evals": 15,
+          "prog_bytes": 73,
+          "search_ms": 0.0548
+        },
+        {
+          "task_id": "te_queue_d3_i1",
+          "outcome": "EXACT",
+          "evals": 26,
+          "prog_bytes": 79,
+          "search_ms": 0.0612
+        },
+        {
+          "task_id": "te_queue_d1_i0",
+          "outcome": "EXACT",
+          "evals": 19,
+          "prog_bytes": 79,
+          "search_ms": 0.0585
+        },
+        {
+          "task_id": "te_ring_s3_m17",
+          "outcome": "EXACT",
+          "evals": 5,
+          "prog_bytes": 73,
+          "search_ms": 0.0423
+        },
+        {
+          "task_id": "te_ring_sm1_m19",
+          "outcome": "EXACT",
+          "evals": 2,
+          "prog_bytes": 74,
+          "search_ms": 0.0406
+        },
+        {
+          "task_id": "te_nl_b1_c2_m17",
+          "outcome": "EXACT",
+          "evals": 11,
+          "prog_bytes": 79,
+          "search_ms": 0.0518
+        },
+        {
+          "task_id": "te_linear_base_only",
+          "outcome": "EXACT",
+          "evals": 34,
+          "prog_bytes": 37,
+          "search_ms": 0.0652
+        }
+      ]
+    },
+    "extra_budget_base": {
+      "exact_solves": 1,
+      "false_transfers": 0,
+      "abstentions": 7,
+      "total_tasks": 8,
+      "total_evals": 147,
+      "total_prog_ast_bytes": 37,
+      "library_charged_bytes": 0,
+      "total_search_ms": 0.1406,
+      "charged_upfront_invention_evals": 0,
+      "tasks": [
+        {
+          "task_id": "te_graph_c21",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0176
+        },
+        {
+          "task_id": "te_graph_c12",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0171
+        },
+        {
+          "task_id": "te_queue_d3_i1",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.018
+        },
+        {
+          "task_id": "te_queue_d1_i0",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0186
+        },
+        {
+          "task_id": "te_ring_s3_m17",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0183
+        },
+        {
+          "task_id": "te_ring_sm1_m19",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0173
+        },
+        {
+          "task_id": "te_nl_b1_c2_m17",
+          "outcome": "ABSTAIN",
+          "evals": 20,
+          "prog_bytes": 0,
+          "search_ms": 0.0186
+        },
+        {
+          "task_id": "te_linear_base_only",
+          "outcome": "EXACT",
+          "evals": 7,
+          "prog_bytes": 37,
+          "search_ms": 0.0151
+        }
+      ]
+    },
+    "learned_plus_reserved": {
+      "exact_solves": 8,
+      "false_transfers": 0,
+      "abstentions": 0,
+      "total_tasks": 8,
+      "total_evals": 126,
+      "total_prog_ast_bytes": 569,
+      "library_charged_bytes": 285,
+      "total_search_ms": 0.4352,
+      "charged_upfront_invention_evals": 98,
+      "tasks": [
+        {
+          "task_id": "te_graph_c21",
+          "outcome": "EXACT",
+          "evals": 5,
+          "prog_bytes": 72,
+          "search_ms": 0.0449
+        },
+        {
+          "task_id": "te_graph_c12",
+          "outcome": "EXACT",
+          "evals": 3,
+          "prog_bytes": 72,
+          "search_ms": 0.0435
+        },
+        {
+          "task_id": "te_queue_d3_i1",
+          "outcome": "EXACT",
+          "evals": 14,
+          "prog_bytes": 85,
+          "search_ms": 0.0514
+        },
+        {
+          "task_id": "te_queue_d1_i0",
+          "outcome": "EXACT",
+          "evals": 7,
+          "prog_bytes": 85,
+          "search_ms": 0.049
+        },
+        {
+          "task_id": "te_ring_s3_m17",
+          "outcome": "EXACT",
+          "evals": 20,
+          "prog_bytes": 70,
+          "search_ms": 0.0562
+        },
+        {
+          "task_id": "te_ring_sm1_m19",
+          "outcome": "EXACT",
+          "evals": 17,
+          "prog_bytes": 71,
+          "search_ms": 0.0573
+        },
+        {
+          "task_id": "te_nl_b1_c2_m17",
+          "outcome": "EXACT",
+          "evals": 26,
+          "prog_bytes": 77,
+          "search_ms": 0.0678
+        },
+        {
+          "task_id": "te_linear_base_only",
+          "outcome": "EXACT",
+          "evals": 34,
+          "prog_bytes": 37,
+          "search_ms": 0.0651
+        }
+      ]
+    }
+  },
+  "primitive_ablations": {
+    "drop_inv_two_step_rec": {
+      "exact_solves": 6,
+      "delta_vs_full": -2
+    },
+    "drop_inv_clamped_drain_loop": {
+      "exact_solves": 6,
+      "delta_vs_full": -2
+    },
+    "drop_inv_mod_affine_loop": {
+      "exact_solves": 6,
+      "delta_vs_full": -2
+    },
+    "drop_inv_quad_mod_loop": {
+      "exact_solves": 7,
+      "delta_vs_full": -1
+    },
+    "drop_ALL_DROPPED": {
+      "exact_solves": 1,
+      "delta_vs_full": -7
+    }
+  },
+  "wall_seconds": 2.101,
+  "peak_rss_bytes": 17842176
+}
