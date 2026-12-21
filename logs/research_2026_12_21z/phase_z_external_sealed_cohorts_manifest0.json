@@ -1,0 +1,568 @@
+{
+  "experiment_id": "PHASE-Z-EXTERNAL-SEALED-COHORTS-MANIFEST-0",
+  "phase": "Z",
+  "sealed_before_confirmation_scoring": true,
+  "scipy_imported": false,
+  "evaluation_module": "llmopt/weightspace/phase_z_prereg_and_external_cohorts.py",
+  "evaluation_module_sha256": "070d1a757c5535523c4054cdf70b8d0a43b7de0092a2d82604cd9812b9d588cf",
+  "external_graph_cohort_z_v1": {
+    "inaccessible_to_z2_until_frozen": true,
+    "6v_9e_external": {
+      "n_vertices": 6,
+      "exact_edges": 9,
+      "max_edges": 9,
+      "n_samples_drawn": 18000,
+      "n_unique_reachable_graphs": 5136,
+      "n_collision_pairs_sealed": 48,
+      "pairs": [
+        [
+          435500,
+          22708280
+        ],
+        [
+          22708280,
+          30090461236
+        ],
+        [
+          1220702,
+          2157215804
+        ],
+        [
+          4298798,
+          192946236
+        ],
+        [
+          192946236,
+          4299164026
+        ],
+        [
+          4819250,
+          570622776
+        ],
+        [
+          4819250,
+          10838084124
+        ],
+        [
+          570622776,
+          10838084124
+        ],
+        [
+          5278490,
+          27917812530
+        ],
+        [
+          5966104,
+          236456240
+        ],
+        [
+          9013350,
+          5381292838
+        ],
+        [
+          9081176,
+          620799052
+        ],
+        [
+          9278728,
+          625901584
+        ],
+        [
+          9999388,
+          189794360
+        ],
+        [
+          9999388,
+          8589977942
+        ],
+        [
+          9999388,
+          9673646136
+        ],
+        [
+          189794360,
+          8589977942
+        ],
+        [
+          189794360,
+          9673646136
+        ],
+        [
+          8589977942,
+          9673646136
+        ],
+        [
+          12715354,
+          553822236
+        ],
+        [
+          12715354,
+          20405329958
+        ],
+        [
+          553822236,
+          20405329958
+        ],
+        [
+          22183990,
+          138936694
+        ],
+        [
+          138936694,
+          21475262522
+        ],
+        [
+          22194690,
+          672765968
+        ],
+        [
+          22194690,
+          11346905104
+        ],
+        [
+          672765968,
+          11346905104
+        ],
+        [
+          672765968,
+          21491788290
+        ],
+        [
+          11346905104,
+          21491788290
+        ],
+        [
+          33731124,
+          42176534
+        ],
+        [
+          33731124,
+          47456300
+        ],
+        [
+          42176534,
+          47456300
+        ],
+        [
+          37889636,
+          22557131786
+        ],
+        [
+          38942760,
+          542193704
+        ],
+        [
+          63078414,
+          10742673464
+        ],
+        [
+          64094250,
+          7180910614
+        ],
+        [
+          64094250,
+          26843645974
+        ],
+        [
+          7180910614,
+          26843645974
+        ],
+        [
+          68335108,
+          17252397060
+        ],
+        [
+          68454962,
+          2156464220
+        ],
+        [
+          605065778,
+          2156464220
+        ],
+        [
+          75997208,
+          32212261894
+        ],
+        [
+          101064796,
+          21508689972
+        ],
+        [
+          117447224,
+          9732620338
+        ],
+        [
+          126484760,
+          2753429528
+        ],
+        [
+          134941004,
+          23689693714
+        ],
+        [
+          135800364,
+          26449282070
+        ],
+        [
+          142870294,
+          559480876
+        ]
+      ]
+    },
+    "7v_le8e_external": {
+      "n_vertices": 7,
+      "exact_edges": null,
+      "max_edges": 8,
+      "n_samples_drawn": 18000,
+      "n_unique_reachable_graphs": 398,
+      "n_collision_pairs_sealed": 10,
+      "pairs": [
+        [
+          34087974,
+          549769445418
+        ],
+        [
+          34087974,
+          175921893999186
+        ],
+        [
+          549769445418,
+          175921893999186
+        ],
+        [
+          138813986,
+          178199266852884
+        ],
+        [
+          10871678980,
+          141565343334464
+        ],
+        [
+          2207648317454,
+          11270531056692
+        ],
+        [
+          2336596459580,
+          149533614932586
+        ],
+        [
+          8813407896582,
+          9225590016036
+        ],
+        [
+          9105373659680,
+          70370925277188
+        ],
+        [
+          141288854790696,
+          150359289888780
+        ]
+      ]
+    },
+    "anon_stdlib_import_subgraphs": [
+      {
+        "cohort_id": "stdlib_ast_anon",
+        "n_vertices": 6,
+        "n_edges": 10,
+        "adjacency": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            4
+          ],
+          [
+            2
+          ],
+          [],
+          []
+        ],
+        "sha256": "27a76c57d92f33fcbd4dfaffb64cb3fedc74859adfac68777ebae6f0ad026ca1"
+      },
+      {
+        "cohort_id": "stdlib_zipfile_anon",
+        "n_vertices": 6,
+        "n_edges": 6,
+        "adjacency": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [],
+          [],
+          [
+            1
+          ],
+          [],
+          []
+        ],
+        "sha256": "bd86911334cee18506b936fff003c560bc16235c7a8550de88f1c48c9f55475d"
+      },
+      {
+        "cohort_id": "stdlib_email_anon",
+        "n_vertices": 8,
+        "n_edges": 11,
+        "adjacency": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [],
+          [
+            7
+          ],
+          [
+            4
+          ],
+          []
+        ],
+        "sha256": "995efd6138fbc6b9443e16a7f67f45c84e7bd8c097ef10d6c625e72cb8ffa259"
+      }
+    ]
+  },
+  "z13_sealed_balanced_lm_confirm_v1": {
+    "split_name": "z13_sealed_balanced_lm_confirm_v1",
+    "license_basis": "first-party repository licensed prose and Python code, untouched by v3/Y0/Y9 splits",
+    "domain_minimum_declared": {
+      "prose": 16,
+      "code": 16
+    },
+    "n_prose": 3,
+    "n_code": 16,
+    "n_docs": 19,
+    "domain_minimum_met": false,
+    "total_tokens": 38111,
+    "exact_sha256_collisions": 0,
+    "exact_32token_span_collisions": 0,
+    "purged_sha_collisions": 164,
+    "purged_32token_span_collisions": 36,
+    "purged_5word_jaccard_ge_025": 0,
+    "max_stride1_5word_jaccard_cross": 0.00748,
+    "max_stride1_5word_jaccard_within": 0.00403,
+    "tokenizer_vocab_size": 2048,
+    "docs": [
+      {
+        "domain": "prose",
+        "rel": "docs/superpowers/specs/2026-07-20-mass-targeted-training.md",
+        "sha256": "6fabe10b10d12cad82638a03f70cbb87b29bd683efcc601fbd4b44f1180b17e9",
+        "n_tokens": 1123,
+        "eos_id": 0
+      },
+      {
+        "domain": "prose",
+        "rel": "docs/superpowers/specs/2026-07-26-results-index.md",
+        "sha256": "4d0e2b1b06d40d6b7eef590c6aaf8bd772a809bc2ffd5cdf07319df90285062c",
+        "n_tokens": 1321,
+        "eos_id": 0
+      },
+      {
+        "domain": "prose",
+        "rel": "docs/superpowers/specs/INDEX.md",
+        "sha256": "eb3f9a00b4b7b2ab2e1aaeac1b21b56ead55f848d64113a82fdf09a71d7a1dea",
+        "n_tokens": 4856,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_ckpt_manifest.py",
+        "sha256": "878897155c27dcb781fe2bfb469a14236251717674fba6715ee3c91209f8deda",
+        "n_tokens": 782,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_ckpt_plan.py",
+        "sha256": "ce6f383d5a66e20fbd16fd14e094a25c99a35602107c8766e4769763c32e9bbb",
+        "n_tokens": 6488,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_codegen.py",
+        "sha256": "42fd8d8225a575a3cd7aaa04a130e70efe832f0c572c32a56baa18dd81a9af1f",
+        "n_tokens": 1028,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_codemap_inventory.py",
+        "sha256": "313d473d7629669f68dceab6cb6fe40b8b96c66fc1a4a7a0a0bfe9eec6196d60",
+        "n_tokens": 800,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_complex_ffn.py",
+        "sha256": "cd5b2f7f7166fff135ab708a82a5ffee6f848b205fadfb774b295d5ecdee6097",
+        "n_tokens": 845,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_compression_poc.py",
+        "sha256": "f04d60f73616e2a35d2eb9d5ea694bfa1449ee08acdcb36d395b3ac9f4b8d71c",
+        "n_tokens": 1604,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_deterministic_decode.py",
+        "sha256": "107ee82af7dcaafaa65a3be2ad4b3941253ec006f8d6607b742fb0e7bf75479a",
+        "n_tokens": 625,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_docs_integrity.py",
+        "sha256": "b41442aabdc260d4625908df8c0e310dc5a7fd91d50cee273f8e788ec9d17fb7",
+        "n_tokens": 3794,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_engine.py",
+        "sha256": "2be14539fba8f6a64a380b2d368cf1c0acb811668570e7b63f7650398eb6cf5b",
+        "n_tokens": 703,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_eval.py",
+        "sha256": "96f3d9465c87953774cd5d481a443495e4ab96a9fe0f00aeda747949857cfe1a",
+        "n_tokens": 1819,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_exact_gemm.py",
+        "sha256": "8bf631d746e1ec0ded1510f58eac950602a4a339b197a3e48320664ab9dfe4bd",
+        "n_tokens": 752,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_figure_values.py",
+        "sha256": "8e617ae8c0f1009038258494d91d277c71e34c38413a207f533837e72f3751d4",
+        "n_tokens": 2263,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_first_moment_erasure.py",
+        "sha256": "dc02c2308e7b60ef17ccdd72b43e70ce83026dc4c11d7966680ffc452952f1d9",
+        "n_tokens": 4502,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_fsm.py",
+        "sha256": "93831a1370466cd16d9837a22f39403466b7c44bd582d8e283ba145f9eb50f0a",
+        "n_tokens": 1183,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_gravmoe_artifact_input.py",
+        "sha256": "a15976839812b707da81c0e50f319f19e6c60ad325da540b663c3dd060de8b0a",
+        "n_tokens": 2148,
+        "eos_id": 0
+      },
+      {
+        "domain": "code",
+        "rel": "tests/test_hash.py",
+        "sha256": "cb1f644cabf6595badd7487bae06943ac36a1b0511d7f5b8ae8fa150be987492",
+        "n_tokens": 1475,
+        "eos_id": 0
+      }
+    ],
+    "manifest_sha256": "8f1f2c5513e2a4ae5d4f02a02ba49c716d17eb6eafc7eab83702e38fa0b36e9a"
+  },
+  "z17_integrated_challenge_protocol_v1": {
+    "protocol_id": "z17_integrated_challenge_protocol_v1",
+    "episodes": [
+      {
+        "id": "EP1_hidden_long_horizon_shared_dynamics",
+        "kind": "shared_recurrence_lcm"
+      },
+      {
+        "id": "EP2_residual_class_graph_ambiguity",
+        "kind": "multi_pebble_forward_collision"
+      },
+      {
+        "id": "EP3_deceptive_delayed_break_rule",
+        "kind": "delayed_divergence_guard_fallback"
+      },
+      {
+        "id": "EP4_collision_driven_self_updating_quotient",
+        "kind": "closed_quotient_n96"
+      },
+      {
+        "id": "EP5_near_cardioid_chart_vs_waiting",
+        "kind": "algebraic_chart_switch"
+      },
+      {
+        "id": "EP6_shifting_demand_conditional_options",
+        "kind": "demand_reversal_memory_service"
+      },
+      {
+        "id": "EP7_tiny_horizon_stay_put_wins",
+        "kind": "stay_put_direct_optimal"
+      },
+      {
+        "id": "EP8_provably_unidentifiable_refuse_budget",
+        "kind": "impossibility_stop_and_refuse"
+      }
+    ],
+    "decision_log_fields": [
+      "visible",
+      "believed_missing",
+      "chosen_action",
+      "price",
+      "new_evidence",
+      "predicted_gain",
+      "realized_gain",
+      "fallback"
+    ],
+    "baselines": [
+      "strongest_direct",
+      "lazy_cache",
+      "fixed_rich_grammar",
+      "unrestricted_offline_oracle",
+      "equally_funded_random_edit_search"
+    ],
+    "ablations_one_at_a_time": [
+      "minus_diagnosis",
+      "minus_invention",
+      "minus_transfer",
+      "minus_verification",
+      "minus_memory_options",
+      "minus_cost_awareness"
+    ]
+  },
+  "runtime_s": 5.68
+}

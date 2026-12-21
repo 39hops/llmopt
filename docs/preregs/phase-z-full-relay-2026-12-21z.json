@@ -1,0 +1,67 @@
+{
+  "prereg_id": "phase-z-full-relay-2026-12-21z",
+  "phase": "Z",
+  "pre_comparison_freeze_preserved": {
+    "pre_score_commit": "473d1414a89ad1818aedd3bf693c5bcc4c7bf234",
+    "post_score_commit": "541c4429c8c6ea2ecfdf042307771c7790f31966"
+  },
+  "z0_audit_gate_commit_precedes_prereg": true,
+  "external_cohorts_manifest": "logs/research_2026_12_21z/phase_z_external_sealed_cohorts_manifest0.json",
+  "external_cohorts_manifest_sha256": "4a85d533458bcfc944325af88c6d7fa825fd7bba22b9e812c6003c3cca726e19",
+  "z13_protocol": {
+    "vocab_size": 2048,
+    "d_model": 768,
+    "n_layers": 4,
+    "n_heads": 12,
+    "seeds_paired": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "checkpoints_steps": [
+      60,
+      160,
+      640
+    ],
+    "longer_horizon_catchup_steps": 1280,
+    "matched_wall_budget_s": 10.0,
+    "arms": [
+      "W12_k9_Metal_Fixed",
+      "W12_k9_Metal_Transpose",
+      "W12_11_S12_Fixed",
+      "Haar_Orth12_Fixed",
+      "Paley12_64x6",
+      "LowRank_r12_ByteMatched",
+      "Dense_FP16_True",
+      "Dense_INT4g64_Fused",
+      "Dense_ByteMatched_True",
+      "LowRank_r6_ByteMatched_True"
+    ],
+    "scoring_contract": "Identical full-document Z0.3 artifact-consuming .safetensors reload at ALL checkpoints; token-weighted & doc-weighted NLL reported separately for combined, prose, and code.",
+    "holm_bonferroni_primary_family": {
+      "anchor": "W12_k9_Metal_Transpose",
+      "horizon_steps": 640,
+      "metric": "token_weighted_nll_combined_prose_code",
+      "n_contrasts": 9,
+      "alpha": 0.05
+    },
+    "stopping_rule": "Fixed step/wall budgets; no early peeking or test-split selection."
+  },
+  "hardware_protocol": {
+    "platform": "Apple Silicon Mac (36 GiB unified memory)",
+    "serialized_fresh_subprocesses": true,
+    "method_order_rotation": true,
+    "sync_rule": "mx.eval(...) every timed iteration",
+    "memory_limit_policy": "Preflight check before Qwen3-30B-A3B-4bit (~17 GB); abort cleanly if free mem insufficient.",
+    "production_promotion": false
+  },
+  "rejection_and_claim_criteria": {
+    "mod5_status": "ON_HOLD_PENDING_EXTERNAL_REVIEW (2 <= d_min(5) <= 3)",
+    "pr33_status": "OPEN, unmerged, autoMergeRequest: null",
+    "finite_mandelbrot_horizon_never_certifies_trapping": true,
+    "bounded_w16_13_search_implies_no_nonexistence_theorem": true,
+    "after_reveal_14_residual_analysis_kept_separate_from_frozen_scores": true
+  }
+}
