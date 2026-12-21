@@ -2205,10 +2205,9 @@ def run_deep_114_escalation_and_counterexample_search(
         )
 
     deep_solver_sha = hashlib.sha256(build_deep_stage4_escalation_cpp_source().encode("utf-8")).hexdigest()
+    cap750_solver_sha = hashlib.sha256(CPP_T2_STAGE4_AND_AUDIT_ENGINE.encode("utf-8")).hexdigest()
     pinned_cap750_sha = "d319f8162fdf3c2511ebc5000b70f52a1c56bcdca86c181af42cfe346b6330b1"
     pinned_tier1_15000_sha = "13675ba2f6feca76756fcb0c35d572038c96c1e88abc2b1b70c371a59705e8ea"
-    pinned_tier2_50000_sha = "b2f49f578ca610d7910d2810abbadccec467eaa37bfccfe046bac306315e0129"
-    # Use exact computed SHA-256 for frozen historical tier2 (`b2f49f578ca610d7910d2810abbadccec467eaa37bfccfe042bac306315e0129`):
     pinned_tier2_50000_sha = "b2f49f578ca610d7910d2810abbadccec467eaa37bfccfe042bac306315e0129"
 
     # 1. Baseline `cap=750` validation through unified fail-closed bijection validator (`replaces vulnerable L1863 loop!`):
@@ -2217,10 +2216,19 @@ def run_deep_114_escalation_and_counterexample_search(
     cap750_nodes = 0
     cap750_mutation_suite: dict[str, bool] = {}
     if resume:
+        with tempfile.TemporaryDirectory() as td_in0:
+            in_750_tmp = Path(td_in0) / "s4_750_in.txt"
+            _write_stage4_input_file(in_750_tmp, opens_358, chambers_by_key, rays_by_mask)
+            cap750_inputs_sha = _sha256_file(in_750_tmp)
         cap750_binding: dict[str, Any] = (
             {"expected_stream_sha256": pinned_cap750_sha}
             if _sha256_file(frozen_cap750_jsonl) == pinned_cap750_sha
-            else {"max_nodes_cap": 750, "schema_version": STAGE4_CACHE_SCHEMA_VERSION}
+            else {
+                "schema_version": STAGE4_CACHE_SCHEMA_VERSION,
+                "inputs_sha256": cap750_inputs_sha,
+                "max_nodes_cap": 750,
+                "solver_code_sha256": cap750_solver_sha,
+            }
         )
         base_val = validate_stage4_stream_bijection(
             frozen_cap750_jsonl,

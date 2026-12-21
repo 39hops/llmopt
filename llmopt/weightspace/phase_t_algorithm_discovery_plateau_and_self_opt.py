@@ -1255,12 +1255,17 @@ def verify_prog_on_public_contract(
     contract: PublicTaskContract,
     *,
     is_g0: bool = False,
+    max_evals: int | None = None,
 ) -> tuple[bool, tuple[int, list[int], list[int], list[int]] | None, int]:
     """Run candidate AST against public `(x, y)` pairs at `n in {4, 8, 16, 32}` ONLY.
+    If `max_evals` is exhausted before all public pairs are verified, halts immediately and returns
+    `(False, None, ev_used)` so incomplete verification can never pass as verified.
     Returns `(all_fit, first_counterexample_or_None, public_vec_evals)`."""
     ev_used = 0
     for n in (4, 8, 16, 32):
         for x_in, y_true in contract.train_io[n]:
+            if max_evals is not None and ev_used >= max_evals:
+                return False, None, ev_used
             ev_used += 1
             y_hat, _, _ = (
                 exec_g0_prog_exact_int(prog, x_in)  # type: ignore[arg-type]
@@ -1276,25 +1281,42 @@ def check_public_ambiguity_g1(
     winner: ArrayProgG1,
     contract: PublicTaskContract,
     pool_sample: list[ArrayProgG1],
-) -> tuple[bool, str | None, int]:
+    *,
+    max_evals: int | None = None,
+) -> tuple[bool, str | None, int, bool]:
     """Fail-closed ambiguity check using ONLY `contract.train_io` (`n in {4, 8, 16, 32}`) and fixed random
-    general-position probe vectors at `n = 16`: if a second syntactically distinct `G1` program fits 100% of
-    public training examples while disagreeing with `winner` on general-position `n = 16` probes, abstain!"""
+    general-position probe vectors at `n = 16`, bounded by decrementing `max_evals`.
+    Returns `(is_ambiguous, witness_sexpr, evals_used, completed)`."""
     rng = np.random.default_rng(2026121877)
     probes_16 = [rng.integers(-7, 8, size=16).tolist() for _ in range(4)]
-    w_probe = [exec_g1_prog_exact_int(winner, p)[0] for p in probes_16]
-    ev = 4
+    w_probe: list[list[int]] = []
+    ev = 0
+    for p in probes_16:
+        if max_evals is not None and ev >= max_evals:
+            return False, None, ev, False
+        w_probe.append(exec_g1_prog_exact_int(winner, p)[0])
+        ev += 1
+
     for alt in pool_sample:
         if alt.to_sexpr() == winner.to_sexpr():
             continue
-        ok_alt, _, e_u = verify_prog_on_public_contract(alt, contract, is_g0=False)
+        if max_evals is not None and ev >= max_evals:
+            return False, None, ev, False
+        rem = None if max_evals is None else (max_evals - ev)
+        ok_alt, ce_alt, e_u = verify_prog_on_public_contract(alt, contract, is_g0=False, max_evals=rem)
         ev += e_u
+        if not ok_alt and ce_alt is None:
+            return False, None, ev, False
         if ok_alt:
-            alt_probe = [exec_g1_prog_exact_int(alt, p)[0] for p in probes_16]
-            ev += 4
+            alt_probe: list[list[int]] = []
+            for p in probes_16:
+                if max_evals is not None and ev >= max_evals:
+                    return False, None, ev, False
+                alt_probe.append(exec_g1_prog_exact_int(alt, p)[0])
+                ev += 1
             if alt_probe != w_probe:
-                return True, alt.to_sexpr(), ev
-    return False, None, ev
+                return True, alt.to_sexpr(), ev, True
+    return False, None, ev, True
 
 
 class IsolatedLocalMLXProposer:
@@ -1425,29 +1447,45 @@ def solve_task_symbolic_g1(
     order = ordered_indices if ordered_indices is not None else list(range(len(g1_pool)))
     amb_check_pool = g1_pool[:320]
 
+    if max_vec_evals <= 0:
+        return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, 0, 0, (time.perf_counter() - t0) * 1000.0, None)
+
     # 1. Search single-stage ordered `G1` pool (reserving budget for library / 2-stage composition if unsolved):
-    single_stage_cap = (max_vec_evals // 2) if library_progs else ((max_vec_evals * 3) // 4)
+    single_stage_cap = (max_vec_evals // 2) if library_progs else max(min(max_vec_evals, 950), (max_vec_evals * 3) // 4)
     best_prog: ArrayProgG1 | None = None
     ttf_ms: float | None = None
+    refinement_incomplete = False
     for idx in order:
-        if ev >= single_stage_cap:
+        if ev >= single_stage_cap or ev >= max_vec_evals:
             break
         cand = g1_pool[idx]
-        ok, _, e_u = verify_prog_on_public_contract(cand, contract, is_g0=False)
+        ok, _, e_u = verify_prog_on_public_contract(cand, contract, is_g0=False, max_evals=max_vec_evals - ev)
         ev += e_u
         if ok:
             if best_prog is None:
                 best_prog = cand
                 ttf_ms = (time.perf_counter() - t0) * 1000.0
-                # Continue briefly (`<= 80` extra checks) to see if a lower-op `let`-reuse schedule also verifies!
+                # Continue briefly to see if a lower-op `let`-reuse schedule also verifies within remaining allowance:
                 for idx2 in order[:220]:
                     c2 = g1_pool[idx2]
-                    if c2.stages[0].let_terms and ev < max_vec_evals:
-                        ok2, _, eu2 = verify_prog_on_public_contract(c2, contract, is_g0=False)
+                    if c2.stages[0].let_terms:
+                        if ev >= max_vec_evals:
+                            refinement_incomplete = True
+                            break
+                        ok2, ce2, eu2 = verify_prog_on_public_contract(
+                            c2, contract, is_g0=False, max_evals=max_vec_evals - ev
+                        )
                         ev += eu2
+                        if not ok2 and ce2 is None:
+                            refinement_incomplete = True
+                            break
                         if ok2:
+                            if max_vec_evals - ev < 2:
+                                refinement_incomplete = True
+                                break
                             _, ops1, _ = exec_g1_prog_exact_int(best_prog, contract.train_io[32][0][0])
                             _, ops2, _ = exec_g1_prog_exact_int(c2, contract.train_io[32][0][0])
+                            ev += 2
                             if ops2 < ops1:
                                 best_prog = c2
                 break
@@ -1469,7 +1507,9 @@ def solve_task_symbolic_g1(
                 ):
                     if ev >= max_vec_evals:
                         break
-                    ok, _, eu = verify_prog_on_public_contract(comp, contract, is_g0=False)
+                    ok, _, eu = verify_prog_on_public_contract(
+                        comp, contract, is_g0=False, max_evals=max_vec_evals - ev
+                    )
                     ev += eu
                     if ok:
                         best_prog = comp
@@ -1490,7 +1530,9 @@ def solve_task_symbolic_g1(
                 if ev >= max_vec_evals:
                     break
                 comp = ArrayProgG1((b1.stages[0], b2.stages[0]))
-                ok, _, eu = verify_prog_on_public_contract(comp, contract, is_g0=False)
+                ok, _, eu = verify_prog_on_public_contract(
+                    comp, contract, is_g0=False, max_evals=max_vec_evals - ev
+                )
                 ev += eu
                 if ok:
                     best_prog = comp
@@ -1500,9 +1542,15 @@ def solve_task_symbolic_g1(
                 break
 
     if best_prog is not None:
-        is_amb, wit_s, eu_a = check_public_ambiguity_g1(best_prog, contract, amb_check_pool)
+        if refinement_incomplete:
+            return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, ev, 0, (time.perf_counter() - t0) * 1000.0, None)
+        is_amb, wit_s, eu_a, amb_done = check_public_ambiguity_g1(
+            best_prog, contract, amb_check_pool, max_evals=max_vec_evals - ev
+        )
         ev += eu_a
         el = (time.perf_counter() - t0) * 1000.0
+        if not amb_done:
+            return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, ev, 0, el, None)
         if is_amb:
             return DiscoveryRunResult("ABSTAIN_AMBIGUOUS", None, None, ev, 0, el, None, wit_s)
         return DiscoveryRunResult("VERIFIED", best_prog.to_sexpr(), best_prog, ev, 0, el, ttf_ms)
@@ -1517,28 +1565,47 @@ def solve_task_symbolic_g0_flat(
     max_vec_evals: int = 4500,
 ) -> DiscoveryRunResult:
     t0 = time.perf_counter()
+    if max_vec_evals <= 0:
+        return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, 0, 0, (time.perf_counter() - t0) * 1000.0, None)
     ev = 0
     for cand in g0_pool:
         if ev >= max_vec_evals:
             break
-        ok, _, eu = verify_prog_on_public_contract(cand, contract, is_g0=True)
+        ok, _, eu = verify_prog_on_public_contract(cand, contract, is_g0=True, max_evals=max_vec_evals - ev)
         ev += eu
         if ok:
             ttf = (time.perf_counter() - t0) * 1000.0
-            # Check G0 ambiguity against first 180 single-stage flat loops:
+            # Check G0 ambiguity against first 180 single-stage flat loops under the same decrementing allowance:
             rng = np.random.default_rng(2026121877)
             probes_16 = [rng.integers(-7, 8, size=16).tolist() for _ in range(4)]
-            w_p = [exec_g0_prog_exact_int(cand, p)[0] for p in probes_16]
-            ev += 4
+            w_p: list[list[int]] = []
+            for p in probes_16:
+                if ev >= max_vec_evals:
+                    return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, ev, 0, (time.perf_counter() - t0) * 1000.0, None)
+                w_p.append(exec_g0_prog_exact_int(cand, p)[0])
+                ev += 1
             for alt in g0_pool[:180]:
                 if alt.to_sexpr() == cand.to_sexpr():
                     continue
-                ok_a, _, eua = verify_prog_on_public_contract(alt, contract, is_g0=True)
+                if ev >= max_vec_evals:
+                    return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, ev, 0, (time.perf_counter() - t0) * 1000.0, None)
+                ok_a, ce_a, eua = verify_prog_on_public_contract(alt, contract, is_g0=True, max_evals=max_vec_evals - ev)
                 ev += eua
-                if ok_a and [exec_g0_prog_exact_int(alt, p)[0] for p in probes_16] != w_p:
-                    return DiscoveryRunResult(
-                        "ABSTAIN_AMBIGUOUS", None, None, ev, 0, (time.perf_counter() - t0) * 1000.0, None, alt.to_sexpr()
-                    )
+                if not ok_a and ce_a is None:
+                    return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, ev, 0, (time.perf_counter() - t0) * 1000.0, None)
+                if ok_a:
+                    alt_p: list[list[int]] = []
+                    for p in probes_16:
+                        if ev >= max_vec_evals:
+                            return DiscoveryRunResult(
+                                "UNSOLVED_BUDGET", None, None, ev, 0, (time.perf_counter() - t0) * 1000.0, None
+                            )
+                        alt_p.append(exec_g0_prog_exact_int(alt, p)[0])
+                        ev += 1
+                    if alt_p != w_p:
+                        return DiscoveryRunResult(
+                            "ABSTAIN_AMBIGUOUS", None, None, ev, 0, (time.perf_counter() - t0) * 1000.0, None, alt.to_sexpr()
+                        )
             return DiscoveryRunResult("VERIFIED", cand.to_sexpr(), cand, ev, 0, (time.perf_counter() - t0) * 1000.0, ttf)
     return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, ev, 0, (time.perf_counter() - t0) * 1000.0, None)
 
@@ -1598,25 +1665,46 @@ def solve_task_llm_arm(
         if cands:
             any_parsed = True
         for c in cands:
+            if ev >= max_vec_evals:
+                break
             seed_skeletons.append(c)
-            ok, ce, eu = verify_prog_on_public_contract(c, contract, is_g0=False)
+            ok, ce, eu = verify_prog_on_public_contract(c, contract, is_g0=False, max_evals=max_vec_evals - ev)
             ev += eu
             if ok:
                 ttf = (time.perf_counter() - t0) * 1000.0
                 best_c = c
+                ref_inc = False
                 if mode != "llm_proposal_only_verified_no_symbolic_fallback":
                     for c2 in g1_pool[:250]:
-                        if c2.stages[0].let_terms and ev < max_vec_evals:
-                            ok2, _, eu2 = verify_prog_on_public_contract(c2, contract, is_g0=False)
+                        if c2.stages[0].let_terms:
+                            if ev >= max_vec_evals:
+                                ref_inc = True
+                                break
+                            ok2, ce2, eu2 = verify_prog_on_public_contract(
+                                c2, contract, is_g0=False, max_evals=max_vec_evals - ev
+                            )
                             ev += eu2
+                            if not ok2 and ce2 is None:
+                                ref_inc = True
+                                break
                             if ok2:
+                                if max_vec_evals - ev < 2:
+                                    ref_inc = True
+                                    break
                                 _, o1, _ = exec_g1_prog_exact_int(best_c, contract.train_io[32][0][0])
                                 _, o2, _ = exec_g1_prog_exact_int(c2, contract.train_io[32][0][0])
+                                ev += 2
                                 if o2 < o1:
                                     best_c = c2
-                is_amb, wit_s, eu_a = check_public_ambiguity_g1(best_c, contract, amb_pool)
+                if ref_inc:
+                    return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, ev, llm_c, (time.perf_counter() - t0) * 1000.0, None)
+                is_amb, wit_s, eu_a, amb_done = check_public_ambiguity_g1(
+                    best_c, contract, amb_pool, max_evals=max_vec_evals - ev
+                )
                 ev += eu_a
                 el = (time.perf_counter() - t0) * 1000.0
+                if not amb_done:
+                    return DiscoveryRunResult("UNSOLVED_BUDGET", None, None, ev, llm_c, el, None)
                 if is_amb:
                     return DiscoveryRunResult("ABSTAIN_AMBIGUOUS", None, None, ev, llm_c, el, None, wit_s)
                 return DiscoveryRunResult("VERIFIED", best_c.to_sexpr(), best_c, ev, llm_c, el, ttf)
@@ -3031,10 +3119,16 @@ def run_plateau_hypothesis_experiment(
                 if ev_t >= per_task_round_eval_cap:
                     break
                 cand = g1_pool[cand_i]
-                ok, _, eu = verify_prog_on_public_contract(cand, contract, is_g0=False)
+                ok, _, eu = verify_prog_on_public_contract(
+                    cand, contract, is_g0=False, max_evals=per_task_round_eval_cap - ev_t
+                )
                 ev_t += eu
                 if ok:
-                    _, ops32, _ = exec_g1_prog_exact_int(cand, contract.train_io[32][0][0])
+                    if ev_t < per_task_round_eval_cap:
+                        _, ops32, _ = exec_g1_prog_exact_int(cand, contract.train_io[32][0][0])
+                        ev_t += 1
+                    else:
+                        ops32 = cand.ast_complexity()
                     if contract.anon_id not in solved_dev or ops32 < best_ops_dev[contract.anon_id]:
                         solved_dev[contract.anon_id] = cand
                         best_ops_dev[contract.anon_id] = ops32
@@ -3213,10 +3307,19 @@ def run_plateau_hypothesis_experiment(
                             )
                             continue
                         for pr in props:
-                            ok_p, _, eu_p = verify_prog_on_public_contract(pr, ct, is_g0=False)
+                            if ev_used >= eval_cap_per_task:
+                                break
+                            ok_p, _, eu_p = verify_prog_on_public_contract(
+                                pr, ct, is_g0=False, max_evals=eval_cap_per_task - ev_used
+                            )
                             ev_used += eu_p
                             if ok_p:
-                                found_p = pr
+                                is_amb_p, _, eu_amb_p, amb_done_p = check_public_ambiguity_g1(
+                                    pr, ct, g1_pool[:320], max_evals=eval_cap_per_task - ev_used
+                                )
+                                ev_used += eu_amb_p
+                                if amb_done_p and not is_amb_p:
+                                    found_p = pr
                                 break
 
                 if found_p is None:
@@ -3425,9 +3528,11 @@ def run_plateau_hypothesis_experiment(
                     "sealed_fresh_compositional_8_verified": sc_res["solved_verified"],
                     "sealed_fresh_compositional_8_attempted": sc_res["attempted"],
                     "sealed_fresh_compositional_8_timeout_unattempted": sc_res["timeout_unattempted"] + sc_res["timeout_during_task"],
+                    "sealed_fresh_compositional_8_per_example": sc_res["per_example"],
                     "sealed_family_shift_6_verified": ss_res["solved_verified"],
                     "sealed_family_shift_6_attempted": ss_res["attempted"],
                     "sealed_family_shift_6_timeout_unattempted": ss_res["timeout_unattempted"] + ss_res["timeout_during_task"],
+                    "sealed_family_shift_6_per_example": ss_res["per_example"],
                     "llm_calls_charged": sc_res["llm_calls"] + ss_res["llm_calls"],
                     "public_vec_evals_charged_search": sc_res["public_vec_evals"] + ss_res["public_vec_evals"],
                     "public_vec_evals_total": sc_res["public_vec_evals"] + ss_res["public_vec_evals"] + dev_ret_suite["public_vec_evals"],

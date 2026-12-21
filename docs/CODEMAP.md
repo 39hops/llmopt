@@ -1120,7 +1120,7 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | study | study_phase_t_lean_cumulative_verification.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_learned_dag_ablation_and_macros.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_mod5_deep_114_and_20shard_replay.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
-| study | study_phase_t_mod5_stage4_audit_and_cad.py | library | RESULTS | RESULTS×6 | — | 1 | — | — |
+| study | study_phase_t_mod5_stage4_audit_and_cad.py | library | RESULTS | RESULTS×7 | — | 1 | — | — |
 | study | study_phase_t_numerical_errata_and_claim_ledger.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_optimizer_gauge_geometry.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_structured_transformers_and_kernels.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |

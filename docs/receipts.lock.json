@@ -7992,6 +7992,13 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_18t/addendum_mod5_deep_114_and_20shard_replay_v1_strict_schema0.json": {
+   "bytes": 22711,
+   "exists": true,
+   "sha256": "2dd46dbeb64b4abea7bd6157f7cd425f553150e3c0a65d798d192c9416ad3d3a",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_18t/phase_t0_numerical_errata_and_claim_ledger0.json": {
    "bytes": 20782,
    "exists": true,
@@ -8027,6 +8034,13 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_18t/phase_t2_mod5_stage4_audit_and_cad_v1_strict_schema0.json": {
+   "bytes": 10886,
+   "exists": true,
+   "sha256": "712c1d10d019439ebcab6639dac14b1c6643d627b9a9d18fe3481017e00ae166",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt0.json": {
    "bytes": 53114,
    "exists": true,
@@ -8038,6 +8052,13 @@
    "bytes": 453180,
    "exists": true,
    "sha256": "951dc97e160fa98d11c89422042631ea76f90c6f44e4986866cd488fcda263a8",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_18t/phase_t3_flagship_discovery_plateau_and_self_opt_v1_strict_budget0.json": {
+   "bytes": 602428,
+   "exists": true,
+   "sha256": "6ae80abd6c8241f4786bc94fb63a6e2d958f8eeb82fcac62ca3ae1b524444eca",
    "source": "results",
    "tracked": true
   },

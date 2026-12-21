@@ -385,8 +385,31 @@ def verify_stage4_bisection_tree_exact_fraction(
         replaces `va <- mid` in `left` child and `vb <- mid` in `right` child (covering `conv(V)` with ZERO gap by
         `PT_CERT_SIMPLEX_SURJECTION_COVER`), and verifies both subtrees!
     """
-    if not nodes_ser:
+    if not isinstance(nodes_ser, list) or not nodes_ser:
         return {"verified": False, "leaves_verified": 0, "reason": "empty_tree"}
+    if (
+        not isinstance(inv_pi, (list, tuple))
+        or not isinstance(inv_sig, (list, tuple))
+        or len(inv_pi) != 5
+        or len(inv_sig) != 5
+        or any(isinstance(x, bool) or not isinstance(x, int) for x in inv_pi)
+        or any(isinstance(x, bool) or not isinstance(x, int) for x in inv_sig)
+        or sorted(inv_pi) != [0, 1, 2, 3, 4]
+        or sorted(inv_sig) != [0, 1, 2, 3, 4]
+    ):
+        return {"verified": False, "leaves_verified": 0, "reason": "invalid_chamber_permutation"}
+
+    def _strict_tree_int(val: Any, *, allow_dec_str: bool = False) -> int | None:
+        if isinstance(val, bool):
+            return None
+        if isinstance(val, int):
+            return val
+        if allow_dec_str and isinstance(val, str):
+            if val == "0" or (val.startswith("-") and len(val) > 1 and val[1] != "0" and val[1:].isdigit()) or (
+                len(val) >= 1 and val[0] != "0" and val.isdigit()
+            ):
+                return int(val, 10)
+        return None
 
     visited: set[int] = set()
     leaves_ok = 0
@@ -397,26 +420,40 @@ def verify_stage4_bisection_tree_exact_fraction(
             return False
         visited.add(nid)
         nd = nodes_ser[nid]
+        if not isinstance(nd, dict):
+            return False
         kind = nd.get("kind")
         if kind == "leaf":
+            if "nz" not in nd or not isinstance(nd["nz"], list):
+                return False
             l_int = [0] * 100
-            for pair in nd.get("nz", []):
-                if len(pair) != 2:
+            seen_idx: set[int] = set()
+            for pair in nd["nz"]:
+                if not isinstance(pair, (list, tuple)) or len(pair) != 2:
                     return False
-                m_idx, val = int(pair[0]), int(pair[1])
-                if not (0 <= m_idx < 100) or val <= 0:
+                m_idx = _strict_tree_int(pair[0], allow_dec_str=False)
+                val = _strict_tree_int(pair[1], allow_dec_str=True)
+                if m_idx is None or val is None:
                     return False
+                if not (0 <= m_idx < 100) or val <= 0 or m_idx in seen_idx:
+                    return False
+                seen_idx.add(m_idx)
                 l_int[m_idx] = val
             if not verify_stage4_leaf_lambda_exact_fraction(l_int, v1, v2, inv_pi, inv_sig):
                 return False
             leaves_ok += 1
             return True
         if kind == "split":
-            side = int(nd.get("side", 0))
-            va = int(nd.get("va", -1))
-            vb = int(nd.get("vb", -1))
-            lc = int(nd.get("left", -1))
-            rc = int(nd.get("right", -1))
+            for req_k in ("side", "va", "vb", "left", "right"):
+                if req_k not in nd:
+                    return False
+            side = _strict_tree_int(nd["side"], allow_dec_str=False)
+            va = _strict_tree_int(nd["va"], allow_dec_str=False)
+            vb = _strict_tree_int(nd["vb"], allow_dec_str=False)
+            lc = _strict_tree_int(nd["left"], allow_dec_str=False)
+            rc = _strict_tree_int(nd["right"], allow_dec_str=False)
+            if side is None or va is None or vb is None or lc is None or rc is None or lc == rc:
+                return False
             if side == 1:
                 if not (0 <= va < len(v1) and 0 <= vb < len(v1) and va != vb):
                     return False
