@@ -1,0 +1,404 @@
+{
+  "experiment_id": "PHASE-Z0-COMPLETE-AUDIT-GATE-0",
+  "phase": "Z",
+  "track": "Z0",
+  "claim_status": "PROVED_WITH_PRE_FIX_AND_POST_FIX_REGRESSIONS",
+  "evaluation_module": "llmopt/weightspace/phase_z0_complete_audit_repairs.py",
+  "evaluation_module_sha256": "3b2c2212879a18b7c4e126e2c4c84ed521153575a3055cb4186017a1483327f4",
+  "scipy_imported": false,
+  "runtime_s": 2.322,
+  "all_verdicts_pass": true,
+  "gates": {
+    "Z0.1_Y5": {
+      "gate": "Z0.1_Y5",
+      "supersedes_receipt": "logs/research_2026_12_21y/phase_y5_hidden_feedback_and_mechanism_separation0.json",
+      "prior_z0_receipt_preserved": "logs/research_2026_12_21z/phase_z0_y5_measurement_repair0.json",
+      "held_out_credit_withdrawn_for": [
+        "total_walks_len5",
+        "root_returns_len6"
+      ],
+      "prefix_failures_reproduced": {
+        "empty_menu_ran_12_queries": true,
+        "unequal_trace_lengths_dropped_true_graph": true,
+        "in_trace_overlap_detected": true
+      },
+      "postfix_results": {
+        "empty_menu_n_scored_queries": 0,
+        "empty_menu_mode": "DISABLED_EMPTY_MENU",
+        "unequal_trace_n_candidates": 6,
+        "unknown_menu_id_rejected": true,
+        "target_input_overlap_rejected": true,
+        "zero_candidates_class": "UNSAT_NO_CANDIDATE",
+        "one_candidate_class": "UNIQUE",
+        "many_candidates_class": "AMBIGUOUS_MANY",
+        "many_candidates_count": 6,
+        "truncated_candidates_class": "AMBIGUOUS_OR_BUDGET_LIMITED",
+        "truncated_abstains": true,
+        "missing_prediction_flagged": true
+      },
+      "all_pass": true
+    },
+    "Z0.2_Y4": {
+      "gate": "Z0.2_Y4",
+      "supersedes_receipt": "logs/research_2026_12_21y/phase_y4_factorized_graph_answer_dynamics0.json",
+      "prefix_failures_reproduced": {
+        "duplicate_benchmark_detected_ms_shared_lin_vs_ms_pooled_lcm": true,
+        "out_lcm_omitted_from_equality_assert": true
+      },
+      "duplicate_call_noise_control": {
+        "is_noise_control": true,
+        "call_a_ms": 0.1663,
+        "call_b_ms": 0.1651,
+        "delta_ms_pure_noise": 0.0011
+      },
+      "real_mixed_endpoint_lcm_pooling": {
+        "n_endpoints": 5,
+        "endpoints": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "lcm_degree_exact_z": 8,
+        "all_5_endpoints_annihilated_exact_z": true,
+        "n_queries": 100,
+        "out_lcm_exact_match_all_100": true,
+        "linear_ms": 0.1787,
+        "binary_ms": 0.1756,
+        "byte_charges_linear": {
+          "coeff_bytes": 11,
+          "initial_condition_bytes": 414,
+          "basis_weight_bytes": 61
+        },
+        "byte_charges_binary": {
+          "coeff_bytes": 11,
+          "initial_condition_bytes": 414,
+          "basis_weight_bytes": 61
+        }
+      },
+      "y4_684_exact_z_audit": {
+        "graph_n_nodes": 359,
+        "check_mode": "receipt_small_examples_verified_plus_exact_z_lcm_5ep_check",
+        "small_examples_exact_z_verified": 0,
+        "small_examples_checked": 5,
+        "y4_288_to_144_endpoints": [
+          "__hello__",
+          "__phello__",
+          "__phello__.spam",
+          "_collections_abc",
+          "_compat_pickle"
+        ],
+        "y4_288_to_144_degrees_mod_p": [
+          1,
+          1,
+          1,
+          144,
+          141
+        ],
+        "y4_288_to_144_is_byte_count": false,
+        "note": "phase_y4 recorded sum_of_degrees=288 -> lcm_degree=144 mod p=1000003 (polynomial degree, NOT byte count); exact integer verification covers small endpoints & G_mix.",
+        "ep_z_ok_sample": {
+          "0": true,
+          "1": true,
+          "3": true,
+          "4": true,
+          "5": true
+        }
+      },
+      "all_pass": true
+    },
+    "Z0.3_Z0.4_Y9": {
+      "gate": "Z0.3_Z0.4_Y9",
+      "supersedes_receipt": "logs/research_2026_12_21y/phase_y9_long_horizon_exported_metal_models0.json",
+      "prefix_failures_reproduced": {
+        "sliced_argmax_missed_col777": true,
+        "sliced_argmax_missed_pos180": true,
+        "empty_logits_returned_zero_diffs": true,
+        "reload_ignored_shared_w12_9_packed2b": true,
+        "eval_quick_truncated_to_256": true
+      },
+      "postfix_streamed_checks": {
+        "empty_rejected": true,
+        "nonfinite_rejected": true,
+        "col777_diff_count": 1,
+        "pos180_diff_count": 1
+      },
+      "seven_tampering_mutations": {
+        "1_winner_outside_col15_detected": true,
+        "2_late_position_180_detected": true,
+        "3_orientation_mutated_rejected": true,
+        "4_packed_w9_signs_mutated_rejected": true,
+        "5_s12_payload_mutated_rejected": true,
+        "6_arm_metadata_mutated_rejected": true,
+        "7_regenerated_base_mutated_rejected": true
+      },
+      "z0_4_original_scope": {
+        "original_y9_n_code": 16,
+        "original_y9_n_prose": 0,
+        "scope_preserved": "16_code_0_prose_only"
+      },
+      "z0_4_contract_enforced_in": "llmopt/weightspace/phase_z13_balanced_lm_confirmation.py",
+      "all_pass": true
+    },
+    "Z0.5_Y10": {
+      "gate": "Z0.5_Y10",
+      "supersedes_receipt": "logs/research_2026_12_21y/phase_y10_matched_accuracy_fluids_and_precision0.json",
+      "prefix_omitted_no_escape_tag": true,
+      "counts": {
+        "CERTIFIED_ESCAPED": 669,
+        "CERTIFIED_INVARIANT_TRAPPED": 510,
+        "NO_ESCAPE_THROUGH_HORIZON": 21,
+        "UNKNOWN": 0
+      },
+      "total": 1200,
+      "unrecognized_tag_rejected": true,
+      "lost_grid_point_rejected": true,
+      "no_escape_survivors_21": [
+        {
+          "window": "fresh_seahorse_crevice",
+          "cx": "-0.7451578947368421",
+          "cy": "0.11821052631578947",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_seahorse_crevice",
+          "cx": "-0.7449473684210526",
+          "cy": "0.11821052631578947",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2496842105263157",
+          "cy": "0.018210526315789472",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2494736842105263",
+          "cy": "0.018210526315789472",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2494736842105263",
+          "cy": "0.018421052631578946",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2494736842105263",
+          "cy": "0.018842105263157893",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2494736842105263",
+          "cy": "0.019052631578947366",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2494736842105263",
+          "cy": "0.01926315789473684",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2494736842105263",
+          "cy": "0.019894736842105264",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2494736842105263",
+          "cy": "0.020105263157894737",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2494736842105263",
+          "cy": "0.02031578947368421",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2494736842105263",
+          "cy": "0.021157894736842105",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2492631578947369",
+          "cy": "0.019473684210526313",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2492631578947369",
+          "cy": "0.019684210526315787",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2492631578947369",
+          "cy": "0.019894736842105264",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2492631578947369",
+          "cy": "0.020105263157894737",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2492631578947369",
+          "cy": "0.021157894736842105",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2492631578947369",
+          "cy": "0.021368421052631578",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2492631578947369",
+          "cy": "0.021789473684210525",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2490526315789474",
+          "cy": "0.021789473684210525",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        },
+        {
+          "window": "fresh_period2_neck_filament",
+          "cx": "-1.2490526315789474",
+          "cy": "0.022",
+          "status": "NO_ESCAPE_THROUGH_HORIZON",
+          "escape_step": -1
+        }
+      ],
+      "all_pass": true
+    },
+    "Z0.6_Y12": {
+      "gate": "Z0.6_Y12",
+      "supersedes_receipt": "logs/research_2026_12_21y/phase_y12_live_challenge_runtime0.json",
+      "prefix_failures_reproduced": {
+        "hardcoded_literal_39_in_warm_path": true,
+        "cold_and_causal_shared_branch": true
+      },
+      "postfix_results": {
+        "art13_a": -1,
+        "art13_b": 39,
+        "art17_b": 51,
+        "slope_mutation_rejected": true,
+        "ring_size_change_refused_old_artifact": true,
+        "unseen_initial_states_n13_all_exact": true,
+        "n17_fresh_discovery_exact": true,
+        "causal_switched_at_query": 6,
+        "cold_ms": 0.4861,
+        "warm_ms": 0.3779,
+        "causal_ms": 0.8901,
+        "warm_contains_literal_39": false
+      },
+      "all_pass": true
+    },
+    "Z0.7_Y1_Y2_Y3": {
+      "gate": "Z0.7_Y1_Y2_Y3",
+      "supersedes_receipts": [
+        "logs/research_2026_12_21y/phase_y1_blind_library_inventor0.json",
+        "logs/research_2026_12_21y/phase_y2_conditional_option_pricing_service0.json",
+        "logs/research_2026_12_21y/phase_y3_uncertainty_aware_selector0.json"
+      ],
+      "prefix_failures_reproduced": {
+        "y1_field_name_hints_M_and_y1": true,
+        "y3_order_est_conditioned_on_disc_ok": true,
+        "y3_fixed_threshold_oracle_min_d_c": true
+      },
+      "postfix_results": {
+        "y1_real_lib_solves": true,
+        "y1_ablated_wrong_mod_fails": true,
+        "y1_equal_byte_random_fails": true,
+        "y2_measured_disk_ledger": {
+          "ledger_kind": "MEASURED_DISK_SQLITE_ZLIB",
+          "raw_bytes": 1947,
+          "stored_bytes": 603,
+          "db_file_bytes": 12288,
+          "encode_and_commit_ms": 0.3699,
+          "seek_and_decode_ms": 0.0265
+        },
+        "y2_modeled_simulator_ledger": {
+          "ledger_kind": "MODELED_SIMULATOR_PRICE_ONLY",
+          "note": "Historical Y2 service prices are synthetic simulation parameters, NOT wall-clock measurements."
+        },
+        "y3_causal_hankel_rank_p2": 2,
+        "y3_causal_hankel_rank_p4": 9,
+        "y3_causal_mean_ms": 37.0467,
+        "y3_oracle_min_mean_ms_reference_only": 19.7,
+        "y3_causal_uses_zero_realized_min": true
+      },
+      "all_pass": true
+    },
+    "Z0.8_INFRASTRUCTURE": {
+      "gate": "Z0.8_INFRASTRUCTURE",
+      "receipts_lock_total_entries": 1389,
+      "missing_local_only_legacy_count": 14,
+      "missing_tracked_count": 0,
+      "missing_local_only_sample": [
+        "logs/liverun/writerdfa1-discovery.jsonl",
+        "logs/liverun/writerdfa1-post.jsonl",
+        "logs/qwenalttok/alttok_observations.json",
+        "logs/qwenalttok/alttok_observations_offline.json",
+        "logs/qwenalttok/alttok_rows.jsonl",
+        "logs/writercaf1/births.jsonl",
+        "logs/writerdfa1/act.json",
+        "logs/writerdfa1/align.json",
+        "logs/writerdfa1/births.jsonl",
+        "logs/writerdfa1/census.json"
+      ],
+      "precomparison_frozen_receipt_shas": {
+        "phase_z0_y5_measurement_repair0.json": "6fc41ac846a51dc6fada655f8ca105660ce1954cd5e1b6b683feb4a4a88fa9c6",
+        "phase_z1_prescore_freeze_manifest0.json": "4c43b547a3f95d14f29d57670abc28cfa8921554e01d0121133d6e0485804afc",
+        "phase_z1_independent_challenge_postscore0.json": "8a41271f61a200c781a8f3127cf14a58ffd53f00225ae65ff91a159d5d72d583"
+      },
+      "tool_versions": {
+        "python": "3.12.4",
+        "numpy": "2.5.1",
+        "platform": "darwin",
+        "mlx": "0.31.2"
+      },
+      "worktree_portability_tests_patched": [
+        "tests/test_locator.py",
+        "tests/test_phase_r_compositional_precision_multiscale_and_quotients.py",
+        "tests/test_phase_v9_checkable_proof_map.py"
+      ],
+      "remote_ci_note": "Actual GitHub Actions status recorded at push time; missing CI is never labeled green.",
+      "all_pass": true
+    }
+  }
+}

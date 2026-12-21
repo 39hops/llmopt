@@ -19,17 +19,24 @@ def test_env_override_wins(tmp_path, monkeypatch):
     assert L.worktree("axiom") == (tmp_path / "ax").resolve()
 
 
+def _expected_main() -> Path:
+    return L._worktrees(ROOT)[0]
+
+
 def test_main_resolves_to_this_checkout(monkeypatch):
     monkeypatch.delenv("LLMOPT_WORKTREE_MAIN", raising=False)
+    assert L.worktree("main") == _expected_main()
+    monkeypatch.setenv("LLMOPT_WORKTREE_MAIN", str(ROOT))
     assert L.worktree("main") == ROOT
 
 
 def test_locator_round_trip(monkeypatch):
+    monkeypatch.delenv("LLMOPT_WORKTREE_MAIN", raising=False)
     monkeypatch.setenv("LLMOPT_WORKTREE_REPAIR", "/tmp/x-repair")
     loc = L.locator("repair", "checkpoints/a/b.pt", commit="ec6de1ae", digest="abc")
     assert loc == {"worktree_role": "repair", "relative_path": "checkpoints/a/b.pt", "commit": "ec6de1ae", "digest": "abc"}
     assert L.resolve(loc) == Path("/tmp/x-repair/checkpoints/a/b.pt").resolve()
-    assert L.resolve("README.md") == ROOT / "README.md"
+    assert L.resolve("README.md") == _expected_main() / "README.md"
 
 
 def test_refusals():
@@ -73,5 +80,9 @@ def test_repo_relative_wrong_role_raises(monkeypatch, tmp_path):
 
 def test_repo_relative_and_role_of(monkeypatch):
     monkeypatch.delenv("LLMOPT_WORKTREE_MAIN", raising=False)
+    main_root = _expected_main()
+    assert L.repo_relative(main_root / "scripts" / "liverun.py") == os.path.join("scripts", "liverun.py")
+    assert L.role_of(main_root / "docs") == "main"
+    monkeypatch.setenv("LLMOPT_WORKTREE_MAIN", str(ROOT))
     assert L.repo_relative(ROOT / "scripts" / "liverun.py") == os.path.join("scripts", "liverun.py")
     assert L.role_of(ROOT / "docs") == "main"
