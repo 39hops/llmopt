@@ -1,0 +1,62 @@
+{
+  "prereg_id": "PHASE-Y-FACTORIZED-ANSWER-DYNAMICS-AND-VERIFIED-RUNTIME-2026-12-21Y",
+  "base_commit_phase_x": "85045b98fcd6fc6edcbd61952fd1b4e2316251c2",
+  "y0_gate_commit": "c11326bc0085dcbf7fca05802d1a58da33453259",
+  "branch": "feat/phase-y-factorized-answer-dynamics-and-verified-runtime",
+  "frozen_before_confirmation_splits_opened": true,
+  "machine": "Apple Silicon Mac (36 GB unified memory, exclusive sequential timing)",
+  "non_negotiable_rules": {
+    "no_scipy": true,
+    "no_chemistry_or_biology": true,
+    "pr33_remains_open_unmerged": true,
+    "mod5_dmin5_status": "ON_HOLD_PENDING_EXTERNAL_REVIEW",
+    "blind_proposers_isolated_python3_I": true,
+    "historical_receipts_immutable": true
+  },
+  "seeds": {
+    "stable_string_prefix": "phase-y-<study>-<split>-<seed>",
+    "paired_lm_seeds_5": [101, 202, 303, 404, 505],
+    "y12_paired_timing_reps": 5
+  },
+  "epistemic_split_policy": {
+    "development_only_sources": [
+      "all Phase S-X receipts and corpora",
+      "evaluator/graph 684-module stdlib graph",
+      "evaluator/controls 5-vertex (A, B) fixture",
+      "evaluator/controls W(12,9) 64x12 CPU control"
+    ],
+    "fresh_confirmation_splits": {
+      "Y4": "llmopt static AST module dependency digraph + low-compressibility expander-core digraph + degree-preserving stub controls",
+      "Y5": "fresh seeded generators + anonymized llmopt subgraphs + post-freeze adversarial cospectral/sink family",
+      "Y9": "y9_fresh_post_selection_confirm (0 exact SHA-256 and 0 stride-1 5-word Jaccard >= 0.25 collisions vs all prior train/dev splits, code vs prose separated)"
+    }
+  },
+  "decision_thresholds_and_failure_criteria": {
+    "Y1": "Compare 6 arms (weak base, enriched supplied, frozen learned library, shuffled library, extra-budget base, learned library + reserved base budget); report false transfers and total cost.",
+    "Y2": "Never average mutually exclusive discrete Y5 hypotheses; measure physical zlib/lzma disk I/O.",
+    "Y3": "Faster median with slower mean CANNOT claim an expected-cost win.",
+    "Y4": "Refuse order 128 via mod-1,000,003 Hankel witness; certify 148/140/241 and all 684 standalone minimal polynomials; report concrete query where lower degree loses wall time.",
+    "Y5": "0 wrong uniqueness declarations on ambiguous pairs; mandatory (A, B) fixture never counted as blind discovery; prove permanent all-h equality via joint realization.",
+    "Y6": "0 regressions on prior states; held-out N counterexamples reported honestly.",
+    "Y7": "Questions withheld until encoder freezes; true latent vs sham vs input perturbations; collision witnesses for non-factorization.",
+    "Y8": "Development-only shortlist selection before opening Y9 confirmation split; exact integer verification for every weighing/orthogonal candidate.",
+    "Y9": "5 paired seeds on decisive 160/640-step confirmation; fresh-subprocess reload for EVERY seed; Holm-Bonferroni multiplicity correction; real FP16 & fused mx.quantized_matmul INT4g64.",
+    "Y10": "Fixed T=0.20 across 16^3, 32^3, 64^3; trajectory derivative defect; no singularity claim; 1024-bit outward containment checks.",
+    "Y11": "21/21 separate fail-closed mutations; Axiom C++23 -O2 & ASan+UBSan; Lean 4 PY_CERT_1..8 (284/284 cumulative, 0 sorry, 0 native_decide).",
+    "Y12": "Continuous 11-bucket timer exact reconciliation (0 double counting); separate LM tok/s from graph/ring metrics; clean abstention on out-of-family workload."
+  },
+  "receipts": [
+    "logs/research_2026_12_21y/phase_y1_measurement_invention_and_library0.json",
+    "logs/research_2026_12_21y/phase_y2_conditional_option_pricing_service0.json",
+    "logs/research_2026_12_21y/phase_y3_uncertainty_aware_selector0.json",
+    "logs/research_2026_12_21y/phase_y4_factorized_graph_answer_dynamics0.json",
+    "logs/research_2026_12_21y/phase_y5_hidden_feedback_and_mechanism_separation0.json",
+    "logs/research_2026_12_21y/phase_y6_exception_and_guard_learning0.json",
+    "logs/research_2026_12_21y/phase_y7_exact_quotient_and_forgetting0.json",
+    "logs/research_2026_12_21y/phase_y8_structured_operator_search_and_mixing0.json",
+    "logs/research_2026_12_21y/phase_y9_long_horizon_exported_metal_models0.json",
+    "logs/research_2026_12_21y/phase_y10_matched_accuracy_fluids_and_precision0.json",
+    "logs/research_2026_12_21y/phase_y11_executable_binding_and_certificates0.json",
+    "logs/research_2026_12_21y/phase_y12_live_challenge_runtime0.json"
+  ]
+}

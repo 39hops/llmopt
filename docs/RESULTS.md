@@ -91026,3 +91026,13 @@ Amends: `VERDICT PHASE-W-FORGET-AND-VERIFY-2026-12-20W`, `VERDICT PHASE-V-REPRES
   - `logs/research_2026_12_21y/phase_x8_measurement_and_representation_switching_v1_y0_repaired0.json` (`work_interval_prec` sets/restores both `mp.mp.prec` and `mp.iv.prec`; narrow-boundary fixture `retries=1` with verified narrower enclosure; contiguous chart-switch step trace; reciprocal `0`-straddle returns `UNKNOWN`).
   - `logs/research_2026_12_21y/phase_x9_whole_computation_optimizer_v1_y0_repaired0.json` and `logs/research_2026_12_21y/phase_x_integrated_discovery_verify_optimize_v1_y0_repaired0.json` (WITHDRAWS `2.60x` live speedup interpretation; scripted sim `14.2855 vs 38.275 ms`, cold redecision `163.884 ms`; live 11-rep CPU ring-37989 medians: `direct=31.311`, `rolling=1.390`, `cold=113.380`, `known_period=0.0182`, `warm_certified=0.00958 ms`; intercept mutation `27->25` `REJECTED` despite period-2 holding; real `F6` twin rejected by `X10` with `40/40` executed fallback answers verified).
   - `logs/research_2026_12_21y/phase_x10_axiom_answer_checker_v1_y0_repaired0.json` (rejects nonclosed singleton `{0}`, empty `controls=[]`, negative error `-5`, and AST-vs-callback mismatch).
+
+## PRE-REG PHASE-Y-FACTORIZED-ANSWER-DYNAMICS-AND-VERIFIED-RUNTIME-2026-12-21Y: Freeze Y1-Y12 experimental design and Y11/Y12 runtime infrastructure (2026-12-21, Mac)
+
+- **Design file:** `docs/preregs/phase-y-experimental-design-2026-12-21y.json` (committed BEFORE opening any fresh `Y4`, `Y5`, or `Y9` confirmation split).
+- **Base / Gate commits:** Phase X audited base `85045b98fcd6fc6edcbd61952fd1b4e2316251c2`; Y0 mandatory repair gate `c11326bc0085dcbf7fca05802d1a58da33453259`.
+- **Shared Y11/Y12 infrastructure frozen here:**
+  - `llmopt/weightspace/phase_y11_executable_binding_and_certificates.py` (`BoundAnswerArtifact`, pure-AST `compile_checked_ast`, `verify_bound_artifact`, Axiom C++23 `-O2`/ASan+UBSan bridge, Lean 4 `PY_CERT_1..PY_CERT_8` targeting `284/284` cumulative, `21` separate fail-closed mutations).
+  - `llmopt/weightspace/phase_y12_live_challenge_runtime.py` (`ContinuousServiceTimer` 11-bucket exact reconciler, zero double counting, separate external audit counter, 6 unseen live challenge workloads).
+- **Frozen rules:** No `scipy` (`"scipy_imported": false`), strict blind isolation (`python3 -I`, stripped `PATH`), exclusive sequential hardware timings, 5 paired LM seeds (`101, 202, 303, 404, 505`), fresh-subprocess reload for every seed, `Mod-5` minimum-width theorem strictly `ON_HOLD_PENDING_EXTERNAL_REVIEW`, PR #33 kept `OPEN` and unmerged.
+- **Declared receipts (12 pending under `logs/research_2026_12_21y/`):** `phase_y1_measurement_invention_and_library0.json` through `phase_y12_live_challenge_runtime0.json`.
