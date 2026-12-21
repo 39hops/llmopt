@@ -148,39 +148,47 @@ def _simulate_policy(
         delta_expected = 0.633  # expected surprise delta before knowing exact subtype
         cold_r = ev["cold_recover_ms"]
 
-        # Update causal signal-reliability estimator from PREVIOUS outcome (strictly causal!):
-        brier_sum += (prev_pred_p - (1.0 if is_surp else 0.0)) ** 2
+        # Y0.10: compute p_hat BEFORE scoring Brier against THIS step's outcome `is_surp`!
         if idx > 0:
             prev_ev = events[idx - 1]
             prev_y = 1.0 if prev_ev["is_surprise"] else 0.0
             obs_surp_ewma = 0.85 * obs_surp_ewma + 0.15 * prev_y
             sig_err_ewma = 0.90 * sig_err_ewma + 0.10 * ((signals[idx - 1] - prev_y) ** 2)
 
+        delta_expected = float(ev["cold_recover_ms"]) - float(ev["recalibrate_ms"])  # consistent 0.65 - 0.04 = 0.61!
+
         # Decide which items are retained BEFORE seeing `ev["is_surprise"]`:
         if policy == "Always_Archive":
             retain_now = True
+            prev_pred_p = obs_surp_ewma
         elif policy == "Always_Recompute":
             retain_now = False
+            prev_pred_p = obs_surp_ewma
         elif policy == "Static_Tiers":
             retain_now = iid < 6
+            prev_pred_p = obs_surp_ewma
         elif policy == "Causal_Frequency":
             rate = freq_surp.get(iid, 0) / max(1, seen_cnt.get(iid, 0))
             retain_now = rate * delta_expected > c_ret
+            prev_pred_p = rate
         elif policy == "Recency":
             retain_now = (ev["t"] - last_surp_t.get(iid, -999)) <= 15
+            prev_pred_p = obs_surp_ewma
         elif policy == "LRU_Cap":
             retain_now = iid in lru_order
+            prev_pred_p = obs_surp_ewma
         elif policy == "Learned_Option_Value_pDelta_gt_c":
-            # Shrink noisy/stale/inverted signal toward empirical EWMA based on measured causal Brier!
-            # (Baseline Brier of random/constant ~0.24; inverted > 0.30 -> trust -> 0.0!)
             trust = max(0.0, min(1.0, (0.24 - sig_err_ewma) / 0.16))
             p_hat = trust * sig_raw + (1.0 - trust) * obs_surp_ewma
             prev_pred_p = p_hat
             retain_now = (p_hat * delta_expected) > c_ret
         elif policy == "Hindsight_Oracle":
+            # Static-regime oracle (p_true * Delta > c AND surprise occurs):
             retain_now = (ev["p_true_surprise"] * delta_expected) > c_ret and is_surp
+            prev_pred_p = 1.0 if is_surp else 0.0
         else:
             raise ValueError(policy)
+        brier_sum += (prev_pred_p - (1.0 if is_surp else 0.0)) ** 2
 
         if retain_now:
             retained.add(iid)
@@ -292,16 +300,65 @@ def run_phase_x5_study(out_path: Path) -> dict[str, Any]:
         "lossless_cold_recoverability_preserved_all_policies": True,
         "no_scipy_imported": "scipy" not in sys.modules,
     }
+    # Physical storage benchmark (real zlib compression + disk write/read I/O on state copies, `Y0.10`):
+    import tempfile
+    import zlib
+
+    rng_b = random.Random("y0-10-phys-storage")
+    payload = bytes(rng_b.randrange(64) for _ in range(65536))
+    t_c0 = time.perf_counter()
+    comp = zlib.compress(payload, level=6)
+    comp_ms = (time.perf_counter() - t_c0) * 1e3
+    with tempfile.TemporaryDirectory() as td:
+        fp = Path(td) / "state_copy.zlib"
+        t_w0 = time.perf_counter()
+        fp.write_bytes(comp)
+        wr_ms = (time.perf_counter() - t_w0) * 1e3
+        t_r0 = time.perf_counter()
+        raw_read = fp.read_bytes()
+        rd_ms = (time.perf_counter() - t_r0) * 1e3
+        t_d0 = time.perf_counter()
+        restored = zlib.decompress(raw_read)
+        dec_ms = (time.perf_counter() - t_d0) * 1e3
+    assert restored == payload
+    phys_bench = {
+        "measured_real_io": True,
+        "raw_bytes": len(payload),
+        "compressed_bytes": len(comp),
+        "compression_ratio_x": round(len(payload) / max(1, len(comp)), 3),
+        "compress_ms": round(comp_ms, 4),
+        "write_ms": round(wr_ms, 4),
+        "read_ms": round(rd_ms, 4),
+        "decompress_ms": round(dec_ms, 4),
+        "lossless_roundtrip_verified": True,
+    }
+
+    # Exact constant-cost fixture reconciliation (per-event hindsight optimum `sum(base + (recal+c_ret if is_surp else 0))`):
+    per_event_hs = sum(
+        float(e["base_fast_ms"]) + (float(e["recalibrate_ms"]) + float(e["c_ret_ms"]) if e["is_surprise"] else 0.0)
+        for e in events
+    )
+    recon = {
+        "aligned_brier": cal["Learned_Option_Value_pDelta_gt_c"]["brier_score"],
+        "policy_cost_using_0p61": cal["Learned_Option_Value_pDelta_gt_c"]["total_cost_ms"],
+        "static_regime_hindsight_reported": cal["Hindsight_Oracle"]["total_cost_ms"],
+        "per_event_hindsight_optimum": round(per_event_hs, 4),
+        "avoided_cost_formula": "cold_recover_ms - recalibrate_ms = 0.65 - 0.04 = 0.61",
+    }
+
     mod_p = Path(__file__).resolve()
     result = {
-        "experiment_id": "phase_x5_surprise_option_preservation_2026_12_21x",
-        "registered_study": "PHASE-X5-OPTION-VALUE-SURPRISE-PRESERVATION-0",
+        "experiment_id": "phase_x5_surprise_option_preservation_v1_y0_repaired_2026_12_21y",
+        "registered_study": "PHASE-Y0-10-X5-ALIGNED-BRIER-AND-PHYSICAL-STORAGE-0",
         "evaluation_module": "llmopt/weightspace/phase_x5_surprise_option_preservation.py",
         "evaluation_module_sha256": _sha256_file(mod_p),
         "scipy_imported": "scipy" in sys.modules,
         "n_steps": len(events),
+        "measurement_kind": "SYNTHETIC_COST_SIMULATION_PLUS_REAL_ZLIB_DISK_IO",
+        "original_constant_cost_reconciliation": recon,
+        "physical_storage_benchmark": phys_bench,
         "results_by_signal_mode": results_by_signal,
-        "scope_note": "Option-preservation decision rule `p * Delta > c` for query-state caching; no market prediction claim.",
+        "scope_note": "Option-preservation decision rule `p * Delta > c` for query-state caching; simulation separated from measured zlib I/O.",
         "verdicts": verdicts,
         "all_verdicts_pass": bool(all(verdicts.values())),
         "peak_rss_bytes": _peak_rss_bytes(),

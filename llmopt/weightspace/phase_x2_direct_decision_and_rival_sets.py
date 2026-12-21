@@ -57,6 +57,106 @@ def _argmax_lowest_tie(logits: np.ndarray, tol: float = 0.0) -> int:
     return int(np.flatnonzero(logits >= mx_v - tol)[0])
 
 
+def _select_best_orig_id_tie(orig_ids: np.ndarray, scores: np.ndarray) -> tuple[int, float]:
+    """Select `(orig_vocab_id, score)` maximizing `score` and breaking exact ties by MINIMUM original vocab ID."""
+    mx_v = float(np.max(scores))
+    tie_mask = scores == mx_v
+    best_id = int(np.min(orig_ids[tie_mask]))
+    return best_id, mx_v
+
+
+def _conservative_dot_fp_bound(W_f32: np.ndarray, b_f32: np.ndarray, h_f32: np.ndarray, *, extra_proj_err: float = 0.0) -> float:
+    """Conservative floating-point error bound covering float32 matmul accumulation + bias + optional projection."""
+    d = int(W_f32.shape[1])
+    eps32 = float(np.finfo(np.float32).eps)
+    gamma = ((d + 4) * eps32) / max(0.5, 1.0 - (d + 4) * eps32)
+    h_l1 = float(np.sum(np.abs(h_f32.astype(np.float64))))
+    w_max_abs = float(np.max(np.abs(W_f32.astype(np.float64))))
+    b_max_abs = float(np.max(np.abs(b_f32.astype(np.float64)))) if b_f32.size else 0.0
+    return float(gamma * (h_l1 * w_max_abs + b_max_abs) * 4.0 + extra_proj_err + eps32 * (1.0 + b_max_abs))
+
+
+def certify_and_select_lowest_id_tie(
+    W: np.ndarray,
+    bias: np.ndarray,
+    h: np.ndarray,
+    shortlist_ids: np.ndarray,
+    *,
+    method: str = "spherical",
+    pca_rank: int = 16,
+    round_eps: float = 0.0,
+) -> dict[str, Any]:
+    """Certified rival-set selection with lowest-original-ID tie breaking and fail-closed FP bounds (`Y0.02`)."""
+    W_f32 = np.asarray(W, dtype=np.float32)
+    b_f32 = np.asarray(bias, dtype=np.float32)
+    h_f32 = np.asarray(h, dtype=np.float32)
+    sl_ids = np.asarray(shortlist_ids, dtype=np.int64)
+    if not (np.all(np.isfinite(W_f32)) and np.all(np.isfinite(b_f32)) and np.all(np.isfinite(h_f32))):
+        return {"status": "NONFINITE_INPUT_FAIL_CLOSED", "winner_id": None, "fell_back_to_dense": False, "certified": False}
+    V, d = W_f32.shape
+    sl_ids = np.unique(sl_ids)
+    if sl_ids.size == 0 or int(np.min(sl_ids)) < 0 or int(np.max(sl_ids)) >= V:
+        full_scores = W_f32.astype(np.float64) @ h_f32.astype(np.float64) + b_f32.astype(np.float64)
+        return {"status": "FALLBACK_INVALID_SHORTLIST", "winner_id": _argmax_lowest_tie(full_scores), "fell_back_to_dense": True, "certified": False}
+
+    # Exact float64 shortlist scores to eliminate float32 cancellation inside shortlist tie check:
+    sc = W_f32[sl_ids].astype(np.float64) @ h_f32.astype(np.float64) + b_f32[sl_ids].astype(np.float64)
+    if not np.all(np.isfinite(sc)):
+        return {"status": "NONFINITE_INPUT_FAIL_CLOSED", "winner_id": None, "fell_back_to_dense": False, "certified": False}
+    best_id, best_val = _select_best_orig_id_tie(sl_ids, sc)
+    fp_bound = max(float(round_eps), _conservative_dot_fp_bound(W_f32, b_f32, h_f32))
+
+    # Fail closed if another candidate inside the shortlist is within `2 * fp_bound` of best_val
+    # (unless strictly exact tie already handled with lowest original ID!):
+    near_sl = np.flatnonzero((sc >= best_val - 2.0 * fp_bound) & (sl_ids != best_id))
+    sl_ambig = any(float(sc[idx]) != best_val for idx in near_sl)
+
+    excl_mask = np.ones((V,), dtype=bool)
+    excl_mask[sl_ids] = False
+    if not np.any(excl_mask):
+        return {"status": "CERTIFIED", "winner_id": best_id, "fell_back_to_dense": False, "certified": True, "fp_bound": fp_bound}
+
+    if method == "spherical":
+        h_norm = float(np.linalg.norm(h_f32.astype(np.float64)))
+        norms = np.linalg.norm(W_f32.astype(np.float64), axis=1)
+        ub_all = norms * h_norm + b_f32.astype(np.float64)
+        max_excl_ub = float(np.max(ub_all[excl_mask]))
+        ok_cert = (not sl_ambig) and np.isfinite(max_excl_ub) and (max_excl_ub < best_val - fp_bound)
+    elif method == "pca":
+        k_eff = max(1, min(int(pca_rank), d, V))
+        _, _, Vt = np.linalg.svd(W_f32.astype(np.float64), full_matrices=False)
+        Pk = Vt[:k_eff]
+        W_f64 = W_f32.astype(np.float64)
+        h_f64 = h_f32.astype(np.float64)
+        W_proj = W_f64 @ Pk.T
+        W_res = W_f64 - (W_proj @ Pk)
+        res_norms = np.linalg.norm(W_res, axis=1)
+        hp = Pk @ h_f64
+        h_perp_norm = float(np.linalg.norm(h_f64 - Pk.T @ hp))
+        approx = W_proj @ hp + b_f32.astype(np.float64)
+        # Account for non-orthogonality / roundoff in `Pk`:
+        ortho_err = float(np.linalg.norm(Pk @ Pk.T - np.eye(k_eff)))
+        proj_pad = ortho_err * float(np.max(np.linalg.norm(W_f64, axis=1))) * float(np.linalg.norm(h_f64))
+        ub_all = approx + res_norms * h_perp_norm + proj_pad
+        max_excl_ub = float(np.max(ub_all[excl_mask]))
+        ok_cert = (not sl_ambig) and np.isfinite(max_excl_ub) and (max_excl_ub < best_val - fp_bound)
+    else:
+        raise ValueError(f"Unknown method={method!r}")
+
+    if ok_cert:
+        return {"status": "CERTIFIED", "winner_id": best_id, "fell_back_to_dense": False, "certified": True, "fp_bound": fp_bound}
+    full_scores = W_f32.astype(np.float64) @ h_f32.astype(np.float64) + b_f32.astype(np.float64)
+    if not np.all(np.isfinite(full_scores)):
+        return {"status": "NONFINITE_INPUT_FAIL_CLOSED", "winner_id": None, "fell_back_to_dense": True, "certified": False}
+    return {
+        "status": "FALLBACK_DENSE_EXACT",
+        "winner_id": _argmax_lowest_tie(full_scores),
+        "fell_back_to_dense": True,
+        "certified": False,
+        "fp_bound": fp_bound,
+    }
+
+
 def _benchmark_regime(
     name: str,
     W: np.ndarray,
@@ -68,19 +168,22 @@ def _benchmark_regime(
     round_eps: float = 1e-4,
     state_repair_ms_per_tok: float = 0.02,
 ) -> dict[str, Any]:
-    """Evaluate all 5 decision methods on matrix `W [V, d]`, bias `[V]`, hidden queries `H [Q, d]`."""
+    """Evaluate all 5 decision methods on matrix `W [V, d]`, bias `[V]`, hidden queries `H [Q, d]`
+    with matched per-query argmax timing, conservative FP bounds, and lowest-original-ID tie breaking (`Y0.02`)."""
     V, d = W.shape
     Q = H.shape[0]
     W_f32 = W.astype(np.float32, copy=False)
     b_f32 = bias.astype(np.float32, copy=False)
     H_f32 = H.astype(np.float32, copy=False)
+    fp_margin = max(float(round_eps), float(np.max([_conservative_dot_fp_bound(W_f32, b_f32, H_f32[i]) for i in range(Q)])))
 
     # Precompute setup costs (D_ms) honestly:
     t0 = time.perf_counter()
-    norms = np.linalg.norm(W_f32, axis=1).astype(np.float32)
+    norms = np.linalg.norm(W_f32.astype(np.float64), axis=1)
     norm_order = np.argsort(-norms)
     norms_sorted = norms[norm_order]
-    b_sorted_by_norm = b_f32[norm_order]
+    b_sorted_by_norm = b_f32.astype(np.float64)[norm_order]
+    b_max = float(np.max(b_f32.astype(np.float64)))
     sph_setup_ms = (time.perf_counter() - t0) * 1e3
 
     # Exact low-dim SVD/PCA subspace on subsample of W:
@@ -89,44 +192,54 @@ def _benchmark_regime(
     idx_sub = rng_s.choice(V, size=min(V, 4096), replace=False)
     Ws = W_f32[idx_sub] - W_f32[idx_sub].mean(axis=0, keepdims=True)
     _, _, Vt = np.linalg.svd(Ws, full_matrices=False)
-    Pk = Vt[:pca_rank].astype(np.float32)  # [k, d]
+    k_eff = max(1, min(pca_rank, Vt.shape[0]))
+    Pk = Vt[:k_eff].astype(np.float32)  # [k, d]
     W_proj = (W_f32 @ Pk.T).astype(np.float32)  # [V, k]
     W_res = W_f32 - (W_proj @ Pk)
-    res_norms = np.linalg.norm(W_res, axis=1).astype(np.float32)
-    # Build shortlist seed = union of top norm tokens (deterministic) + top PCA projections evaluated live:
+    res_norms = np.linalg.norm(W_res.astype(np.float64), axis=1)
+    ortho_err = float(np.linalg.norm(Pk.astype(np.float64) @ Pk.astype(np.float64).T - np.eye(k_eff)))
+    max_w_norm = float(np.max(norms))
     pca_setup_ms = (time.perf_counter() - t0) * 1e3
 
-    # 1) Exact Dense Full GEMV reference:
+    # 1) Exact Dense Full GEMV reference (batched INCLUDING argmax AND matched per-query loop INCLUDING argmax!):
     t0 = time.perf_counter()
     dense_logits = H_f32 @ W_f32.T + b_f32[None, :]
-    dense_wall_ms = (time.perf_counter() - t0) * 1e3
     gold_ids = [_argmax_lowest_tie(dense_logits[i]) for i in range(Q)]
-    # Measure exact top-2 margins:
-    part = np.partition(dense_logits, -2, axis=1)
-    margins = part[:, -1] - part[:, -2]
+    dense_wall_ms = (time.perf_counter() - t0) * 1e3
+    t0_pq = time.perf_counter()
+    gold_pq = [_argmax_lowest_tie(W_f32 @ H_f32[i] + b_f32) for i in range(Q)]
+    dense_per_query_ms = (time.perf_counter() - t0_pq) * 1e3
+    _ = gold_pq
+    if V >= 2:
+        part = np.partition(dense_logits, -2, axis=1)
+        margins = part[:, -1] - part[:, -2]
+    else:
+        margins = np.full((Q,), np.inf)
     near_tie_count = int(np.sum(margins <= 0.02))
 
     # Build rival shortlist candidates using top-K in PCA projection (charged to shortlist methods!):
     t0_sl = time.perf_counter()
     H_proj = H_f32 @ Pk.T  # [Q, k]
     approx_scores = H_proj @ W_proj.T + b_f32[None, :]  # [Q, V]
-    sl_ids_mat = np.argpartition(-approx_scores, shortlist_k, axis=1)[:, :shortlist_k]
+    k_sl = min(shortlist_k, V)
+    if k_sl < V:
+        sl_ids_mat = np.argpartition(-approx_scores, k_sl, axis=1)[:, :k_sl]
+    else:
+        sl_ids_mat = np.tile(np.arange(V, dtype=np.int64), (Q, 1))
     sl_select_ms = (time.perf_counter() - t0_sl) * 1e3
 
     # 2) Shortlist_Unverified_Approx:
     t0 = time.perf_counter()
     unv_ok = 0
-    unv_ids: list[int] = []
     for i in range(Q):
         s_idx = sl_ids_mat[i]
         sc = W_f32[s_idx] @ H_f32[i] + b_f32[s_idx]
-        pred = int(s_idx[_argmax_lowest_tie(sc)])
-        unv_ids.append(pred)
+        pred, _ = _select_best_orig_id_tie(s_idx, sc)
         if pred == gold_ids[i]:
             unv_ok += 1
     unv_eval_ms = (time.perf_counter() - t0) * 1e3
 
-    # 3) Shortlist_Plus_Full_Fallback (verifies every output via full dense fallback unless proved; here always verifies -> 100% exact):
+    # 3) Shortlist_Plus_Full_Fallback:
     t0 = time.perf_counter()
     fb_ok = 0
     for i in range(Q):
@@ -136,7 +249,7 @@ def _benchmark_regime(
             fb_ok += 1
     fb_eval_ms = (time.perf_counter() - t0) * 1e3
 
-    # 4) Spherical_Norm_CauchySchwarz_Cert:
+    # 4) Spherical_Norm_CauchySchwarz_Cert (lowest-original-ID tie break + conservative FP bound!):
     t0 = time.perf_counter()
     sph_certified = 0
     sph_ok = 0
@@ -144,31 +257,27 @@ def _benchmark_regime(
     sph_proof_ms = 0.0
     for i in range(Q):
         h_i = H_f32[i]
-        h_norm = float(np.linalg.norm(h_i))
+        h_norm = float(np.linalg.norm(h_i.astype(np.float64)))
         s_idx = sl_ids_mat[i]
         s_set = set(s_idx.tolist())
         tp0 = time.perf_counter()
-        sc = W_f32[s_idx] @ h_i + b_f32[s_idx]
-        best_pos = _argmax_lowest_tie(sc)
-        best_id = int(s_idx[best_pos])
-        best_val = float(sc[best_pos])
-        # Check exclusion certificate: highest upper bound among j NOT in s_set!
-        # Since norms_sorted is descending, scan until `norms_sorted[r] * h_norm + b_max_rem < best_val - round_eps`:
-        # Compute exact max bound over excluded indices:
+        sc = W_f32[s_idx].astype(np.float64) @ h_i.astype(np.float64) + b_f32[s_idx].astype(np.float64)
+        best_id, best_val = _select_best_orig_id_tie(s_idx, sc)
+        fp_b = max(float(round_eps), _conservative_dot_fp_bound(W_f32, b_f32, h_i))
+        near_sl = np.flatnonzero((sc >= best_val - 2.0 * fp_b) & (s_idx != best_id))
+        sl_ambig = any(float(sc[pos]) != best_val for pos in near_sl)
         ub_all = norms_sorted * h_norm + b_sorted_by_norm
-        # Exclude shortlist entries accurately:
-        ok_cert = True
-        for rank_idx in range(V):
-            tok_j = int(norm_order[rank_idx])
-            if tok_j in s_set:
-                continue
-            if float(ub_all[rank_idx]) >= best_val - round_eps:
-                # Could beat best_id (or tie with lower id) — fail closed to fallback!
-                ok_cert = False
-                break
-            # Because b may vary, only break early when remaining `norm * h_norm + max(b)` < best_val - round_eps:
-            if float(norms_sorted[rank_idx] * h_norm + np.max(b_f32)) < best_val - round_eps:
-                break
+        ok_cert = not sl_ambig
+        if ok_cert:
+            for rank_idx in range(V):
+                tok_j = int(norm_order[rank_idx])
+                if tok_j in s_set:
+                    continue
+                if float(ub_all[rank_idx]) >= best_val - fp_b:
+                    ok_cert = False
+                    break
+                if float(norms_sorted[rank_idx] * h_norm + b_max) < best_val - fp_b:
+                    break
         sph_proof_ms += (time.perf_counter() - tp0) * 1e3
         if ok_cert:
             sph_certified += 1
@@ -181,7 +290,7 @@ def _benchmark_regime(
             sph_ok += 1
     sph_total_ms = (time.perf_counter() - t0) * 1e3
 
-    # 5) LowDim_PCA_Residual_Cert:
+    # 5) LowDim_PCA_Residual_Cert (lowest-original-ID tie break + conservative projection/dot FP bound!):
     t0 = time.perf_counter()
     pca_certified = 0
     pca_ok = 0
@@ -189,18 +298,21 @@ def _benchmark_regime(
     pca_proof_ms = 0.0
     for i in range(Q):
         h_i = H_f32[i]
+        h_i64 = h_i.astype(np.float64)
         hp_i = Pk @ h_i
-        h_perp_norm = float(np.linalg.norm(h_i - Pk.T @ hp_i))
+        h_perp_norm = float(np.linalg.norm(h_i64 - (Pk.T @ hp_i).astype(np.float64)))
         s_idx = sl_ids_mat[i]
         tp0 = time.perf_counter()
-        sc = W_f32[s_idx] @ h_i + b_f32[s_idx]
-        best_pos = _argmax_lowest_tie(sc)
-        best_id = int(s_idx[best_pos])
-        best_val = float(sc[best_pos])
-        ub = approx_scores[i] + res_norms * h_perp_norm
+        sc = W_f32[s_idx].astype(np.float64) @ h_i64 + b_f32[s_idx].astype(np.float64)
+        best_id, best_val = _select_best_orig_id_tie(s_idx, sc)
+        proj_pad = ortho_err * max_w_norm * float(np.linalg.norm(h_i64))
+        fp_b = max(float(round_eps), _conservative_dot_fp_bound(W_f32, b_f32, h_i, extra_proj_err=proj_pad))
+        near_sl = np.flatnonzero((sc >= best_val - 2.0 * fp_b) & (s_idx != best_id))
+        sl_ambig = any(float(sc[pos]) != best_val for pos in near_sl)
+        ub = approx_scores[i].astype(np.float64) + res_norms * h_perp_norm + proj_pad
         ub[s_idx] = -np.inf
         max_excl_ub = float(np.max(ub))
-        ok_cert = max_excl_ub < best_val - round_eps
+        ok_cert = (not sl_ambig) and np.isfinite(max_excl_ub) and (max_excl_ub < best_val - fp_b)
         pca_proof_ms += (time.perf_counter() - tp0) * 1e3
         if ok_cert:
             pca_certified += 1
@@ -212,6 +324,7 @@ def _benchmark_regime(
         if pred == gold_ids[i]:
             pca_ok += 1
     pca_total_ms = (time.perf_counter() - t0) * 1e3
+    _ = fp_margin
 
     repair_total = Q * state_repair_ms_per_tok
 
@@ -261,6 +374,7 @@ def _benchmark_regime(
         "median_margin": round(float(np.median(margins)), 6),
         "methods": {
             "Dense_Full_GEMV": _entry("Dense_Full_GEMV", 0.0, dense_wall_ms, 0.0, 0.0, Q, Q, 0, True),
+            "Dense_Full_GEMV_PerQuery": _entry("Dense_Full_GEMV_PerQuery", 0.0, dense_per_query_ms, 0.0, 0.0, Q, Q, 0, True),
             "Shortlist_Unverified_Approx": _entry(
                 "Shortlist_Unverified_Approx", pca_setup_ms, sl_select_ms + unv_eval_ms, 0.0, 0.0, unv_ok, 0, W_proj.nbytes, False
             ),

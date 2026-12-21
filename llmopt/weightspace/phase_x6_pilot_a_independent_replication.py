@@ -773,17 +773,17 @@ def generate_and_freeze_blind_benchmark(out_dir: Path) -> dict[str, Any]:
             surprise_fn=lambda st: st[4],
         )
     )
-    # Task 8.2: Threshold exceedance `#{i : st[i] >= 4}` strictly conserved under cyclic shift + subgroup relabel
+    # Task 8.2: Threshold exceedance `#{i : st[i] >= 3}` strictly conserved under cyclic shift + subgroup relabel
     pairs.append(
         _make_task_records(
             rng,
-            internal_tag="f8_threshold_ge4_conserved",
+            internal_tag="f8_threshold_ge3_conserved",
             family="F8_rle_threshold_sparse_and_nonlinear",
             expected_kind="threshold_conserved",
             state_len=12,
             alphabet_size=6,
             step_fn=lambda st: [((v + 1) % 3) + 3 if v >= 3 else (v + 1) % 3 for v in st[1:] + st[:1]],
-            q_fn=lambda st: sum(1 for v in st if v >= 4 or v == 3),
+            q_fn=lambda st: sum(1 for v in st if v >= 3),
             surprise_fn=lambda st: st[2],
         )
     )

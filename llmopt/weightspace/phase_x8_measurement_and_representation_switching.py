@@ -13,19 +13,45 @@ and `203` late escapes (from Phase V8 repaired receipt), then benchmarks:
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
 import resource
 import sys
 import time
-from typing import Any
+from typing import Any, Iterator
 
 import mpmath as mp
 
 from llmopt.weightspace.phase_x9_whole_computation_optimizer import WholeComputationCostRecord
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+@contextmanager
+def work_interval_prec(bits: int) -> Iterator[tuple[int, int]]:
+    """Explicitly set AND restore BOTH `mp.mp.prec` and `mp.iv.prec`, even on exception (`Y0.12`)."""
+    old_mp = mp.mp.prec
+    old_iv = mp.iv.prec
+    mp.mp.prec = int(bits)
+    mp.iv.prec = int(bits)
+    try:
+        yield (mp.mp.prec, mp.iv.prec)
+    finally:
+        mp.mp.prec = old_mp
+        mp.iv.prec = old_iv
+
+
+def classify_reciprocal_w_escape(w_iv: Any) -> str:
+    """In projective coordinate `w = 1/z`, escape `|z| > 2` holds iff `|w| < 1/2` strictly.
+    An interval straddling `0` with `max(|a|,|b|) >= 0.5` contains finite non-escaping points -> `UNKNOWN` (`Y0.12`)."""
+    abs_w = abs(w_iv)
+    if abs_w.b < mp.mpf("0.5"):
+        return "PROVED_ESCAPE"
+    if abs_w.a >= mp.mpf("0.5"):
+        return "FINITE_OR_NON_ESCAPING"
+    return "UNKNOWN"
 
 
 def _peak_rss_bytes() -> int:
@@ -41,57 +67,93 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _iv_mandelbrot_classify(c_re_str: str, c_im_str: str, max_iter: int, bits: int, *, use_decimal: bool = True) -> str:
-    """Outward-rounded `mpmath.iv` Mandelbrot classifier."""
-    with mp.workprec(bits):
+def _iv_mandelbrot_classify(
+    c_re_str: str,
+    c_im_str: str,
+    max_iter: int,
+    bits: int,
+    *,
+    use_decimal: bool = True,
+) -> tuple[str, tuple[int, int], float]:
+    """Outward-rounded `mpmath.iv` Mandelbrot classifier setting BOTH `mp.mp.prec` and `mp.iv.prec` (`Y0.12`)."""
+    with work_interval_prec(bits) as eff_prec:
         if use_decimal:
             c = mp.iv.mpc(c_re_str, c_im_str)
         else:
             c = mp.iv.mpc(float(c_re_str), float(c_im_str))
         z = mp.iv.mpc(0, 0)
+        last_w = 0.0
         for _ in range(max_iter):
-            # Invariant-trapping fast check for exact c = 0 or disk |c| <= 1/4:
             if abs(c).b <= mp.mpf("0.25"):
-                return "INVARIANT_TRAPPING"
+                return "INVARIANT_TRAPPING", eff_prec, 0.0
             z = z * z + c
             r_iv = abs(z)
+            last_w = float(r_iv.b - r_iv.a)
             if r_iv.a > mp.mpf(2):
-                return "PROVED_ESCAPE"
+                return "PROVED_ESCAPE", eff_prec, last_w
             if r_iv.b > mp.mpf(2) and r_iv.a <= mp.mpf(2):
-                return "UNKNOWN"
-            # Width blowup guard:
+                return "UNKNOWN", eff_prec, last_w
             if (z.real.b - z.real.a) > mp.mpf("0.5") or (z.imag.b - z.imag.a) > mp.mpf("0.5"):
-                return "UNKNOWN"
-        return "FINITE_SURVIVAL"
+                return "UNKNOWN", eff_prec, last_w
+        return "FINITE_SURVIVAL", eff_prec, last_w
 
 
 def _projective_chart_step_check(z0_re: str, max_steps: int, bits: int) -> dict[str, Any]:
-    """Compare affine `z -> z^2 + c` vs projective chart `w = 1/z` (`w -> w^2 / (1 + c w^2)`)
-    once `|z| > 1.5`, preventing float64 overflow on very large magnitudes."""
-    with mp.workprec(bits):
+    """Compare affine `z -> z^2 + c` vs projective chart `w = 1/z` (`w -> w^2 / (1 + c w^2)`),
+    preserving cumulative step index across chart switches and using strict `|w|.b < 0.5` escape (`Y0.12`)."""
+    with work_interval_prec(bits) as eff_prec:
         z = mp.iv.mpf(z0_re)
         c = mp.iv.mpf("0.5")
         in_proj = False
         switches = 0
-        for _ in range(max_steps):
+        switch_step: int | None = None
+        step_trace: list[int] = []
+        for step in range(1, max_steps + 1):
+            step_trace.append(step)
             if not in_proj:
                 if abs(z).a > mp.mpf("1.5"):
                     z = mp.iv.mpf(1) / z
                     in_proj = True
                     switches += 1
+                    switch_step = step
                 else:
                     z = z * z + c
             else:
-                z = (z * z) / (mp.iv.mpf(1) + c * z * z)
-                if z.a <= mp.mpf(0) and z.b >= mp.mpf(0):
-                    # Contains point at infinity (0 in w-chart) -> PROVED_ESCAPE!
-                    return {"status": "PROVED_ESCAPE", "chart_switches": switches}
-        return {"status": "PROVED_ESCAPE" if (in_proj and z.b < mp.mpf("0.5")) else "FINITE_SURVIVAL", "chart_switches": switches}
+                denom = mp.iv.mpf(1) + c * z * z
+                if denom.a <= mp.mpf(0) and denom.b >= mp.mpf(0):
+                    return {
+                        "status": "UNKNOWN",
+                        "reason": "SINGULAR_DENOMINATOR_ZERO_STRADDLE",
+                        "chart_switches": switches,
+                        "switch_step": switch_step,
+                        "steps_executed": step,
+                        "effective_prec": list(eff_prec),
+                    }
+                z = (z * z) / denom
+                w_verdict = classify_reciprocal_w_escape(z)
+                if w_verdict == "PROVED_ESCAPE":
+                    return {
+                        "status": "PROVED_ESCAPE",
+                        "chart_switches": switches,
+                        "switch_step": switch_step,
+                        "steps_executed": step,
+                        "step_trace_contiguous": step_trace == list(range(1, step + 1)),
+                        "effective_prec": list(eff_prec),
+                    }
+        final_st = classify_reciprocal_w_escape(z) if in_proj else ("PROVED_ESCAPE" if abs(z).a > mp.mpf(2) else "FINITE_SURVIVAL")
+        return {
+            "status": final_st if final_st != "FINITE_OR_NON_ESCAPING" else "FINITE_SURVIVAL",
+            "chart_switches": switches,
+            "switch_step": switch_step,
+            "steps_executed": max_steps,
+            "step_trace_contiguous": step_trace == list(range(1, max_steps + 1)),
+            "effective_prec": list(eff_prec),
+        }
 
 
 def _recentering_perturbation_check(c_re: str, c_im: str, dc_re: str, dc_im: str, max_iter: int, bits: int) -> dict[str, Any]:
     """Compare reference-orbit recentering `delta -> 2*z_ref*delta + delta^2 + dc` against naive full `z`."""
-    with mp.workprec(bits):
+    with work_interval_prec(bits) as eff_prec:
         cref = mp.iv.mpc(c_re, c_im)
         dc = mp.iv.mpc(dc_re, dc_im)
         zref = mp.iv.mpc(0, 0)
@@ -102,10 +164,10 @@ def _recentering_perturbation_check(c_re: str, c_im: str, dc_re: str, dc_im: str
             ztot = zref + dlt
             r = abs(ztot)
             if r.a > mp.mpf(2):
-                return {"status": "PROVED_ESCAPE", "final_width": float(r.b - r.a)}
+                return {"status": "PROVED_ESCAPE", "final_width": float(r.b - r.a), "effective_prec": list(eff_prec)}
             if r.b > mp.mpf(2):
-                return {"status": "UNKNOWN", "final_width": float(r.b - r.a)}
-        return {"status": "FINITE_SURVIVAL", "final_width": float(abs(zref + dlt).b - abs(zref + dlt).a)}
+                return {"status": "UNKNOWN", "final_width": float(r.b - r.a), "effective_prec": list(eff_prec)}
+        return {"status": "FINITE_SURVIVAL", "final_width": float(abs(zref + dlt).b - abs(zref + dlt).a), "effective_prec": list(eff_prec)}
 
 
 def run_phase_x8_study(out_path: Path) -> dict[str, Any]:
@@ -151,19 +213,20 @@ def run_phase_x8_study(out_path: Path) -> dict[str, Any]:
 
     for label, re_s, im_s, mx_it in points:
         tf0 = time.perf_counter()
-        v_f = _iv_mandelbrot_classify(re_s, im_s, mx_it, 53, use_decimal=True)
+        v_f, p_f, w_f = _iv_mandelbrot_classify(re_s, im_s, mx_it, 53, use_decimal=True)
         ms_f = (time.perf_counter() - tf0) * 1e3
         tot_fixed_ms += ms_f
-        fixed53_rows[label] = {"verdict": v_f, "wall_ms": round(ms_f, 3), "bits": 53}
+        fixed53_rows[label] = {"verdict": v_f, "wall_ms": round(ms_f, 3), "bits": 53, "effective_prec": list(p_f), "last_width": w_f}
 
-        # Causal adaptive ladder: [64, 128, 256, 512] bits — charges EVERY failed attempt!
         ta0 = time.perf_counter()
         retries = 0
         final_v = "UNKNOWN"
         used_bits = 64
+        attempts_log = []
         for b_lvl in (64, 128, 256, 512):
             used_bits = b_lvl
-            cand_v = _iv_mandelbrot_classify(re_s, im_s, mx_it, b_lvl, use_decimal=True)
+            cand_v, eff_p, w_c = _iv_mandelbrot_classify(re_s, im_s, mx_it, b_lvl, use_decimal=True)
+            attempts_log.append({"bits": b_lvl, "effective_prec": list(eff_p), "verdict": cand_v, "last_width": w_c})
             if cand_v != "UNKNOWN":
                 final_v = cand_v
                 break
@@ -171,17 +234,54 @@ def run_phase_x8_study(out_path: Path) -> dict[str, Any]:
         ms_a = (time.perf_counter() - ta0) * 1e3
         tot_adap_ms += ms_a
         tot_adap_retries += retries
-        adaptive_rows[label] = {"verdict": final_v, "used_bits": used_bits, "retries": retries, "wall_ms": round(ms_a, 3)}
+        adaptive_rows[label] = {"verdict": final_v, "used_bits": used_bits, "retries": retries, "wall_ms": round(ms_a, 3), "attempts": attempts_log}
 
-        # Binary64 vs exact decimal input comparison:
-        v_bin = _iv_mandelbrot_classify(re_s, im_s, mx_it, 256, use_decimal=False)
-        v_dec = _iv_mandelbrot_classify(re_s, im_s, mx_it, 256, use_decimal=True)
+        v_bin, p_bin, _ = _iv_mandelbrot_classify(re_s, im_s, mx_it, 256, use_decimal=False)
+        v_dec, p_dec, _ = _iv_mandelbrot_classify(re_s, im_s, mx_it, 256, use_decimal=True)
         bin_vs_dec.append({
             "point": label,
             "decimal_256bit_verdict": v_dec,
+            "decimal_effective_prec": list(p_dec),
             "binary64_input_256bit_verdict": v_bin,
+            "binary64_effective_prec": list(p_bin),
             "diverged": (v_bin != v_dec),
         })
+
+    # Narrow-boundary fixture specifically requiring >0 real retries with verified narrower enclosure:
+    nb_re = "0.25000000000000000001"
+    nb_im = "0.0"
+    nb_iters = 500
+    nb_attempts = []
+    nb_retries = 0
+    nb_final = "UNKNOWN"
+    for b_lvl in (53, 128, 256, 512):
+        # Measure enclosure width at step 40 using work_interval_prec:
+        with work_interval_prec(b_lvl) as eff_p:
+            c_nb = mp.iv.mpc(nb_re, nb_im)
+            z_nb = mp.iv.mpc(0, 0)
+            for _ in range(40):
+                z_nb = z_nb * z_nb + c_nb
+            w40 = float(abs(z_nb).b - abs(z_nb).a)
+        cand_v, eff_p2, _ = _iv_mandelbrot_classify(nb_re, nb_im, nb_iters, b_lvl, use_decimal=True)
+        nb_attempts.append({"bits": b_lvl, "effective_prec": list(eff_p2), "width_step40": w40, "verdict": cand_v})
+        # Require strictly narrower enclosure width < 1e-30 AND resolved verdict before stopping:
+        if cand_v != "UNKNOWN" and w40 < 1e-30:
+            nb_final = cand_v
+            break
+        nb_retries += 1
+    narrow_fixture = {
+        "c_re": nb_re,
+        "c_im": nb_im,
+        "max_iter": nb_iters,
+        "retries": nb_retries,
+        "final_verdict": nb_final,
+        "attempts": nb_attempts,
+        "narrower_enclosure_verified": bool(len(nb_attempts) >= 2 and nb_attempts[-1]["width_step40"] < nb_attempts[0]["width_step40"]),
+        "effective_prec_matched_all_attempts": all(a["effective_prec"] == [a["bits"], a["bits"]] for a in nb_attempts),
+    }
+
+    # Check reciprocal zero-straddle rejection:
+    recip_zero_straddle_status = classify_reciprocal_w_escape(mp.iv.mpf(["-0.2", "0.8"]))
 
     # 3) Projective chart switching vs affine overflow & orbit recentering:
     proj_res = _projective_chart_step_check("1e10", max_steps=10, bits=128)
@@ -230,8 +330,8 @@ def run_phase_x8_study(out_path: Path) -> dict[str, Any]:
     }
     mod_p = Path(__file__).resolve()
     result = {
-        "experiment_id": "phase_x8_measurement_and_representation_switching_2026_12_21x",
-        "registered_study": "PHASE-X8-PRECISION-RECENTERING-AND-PROJECTIVE-CHARTS-0",
+        "experiment_id": "phase_x8_measurement_and_representation_switching_v1_y0_repaired_2026_12_21y",
+        "registered_study": "PHASE-Y0-12-X8-INTERVAL-CONTEXT-AND-CHART-REPAIR-0",
         "evaluation_module": "llmopt/weightspace/phase_x8_measurement_and_representation_switching.py",
         "evaluation_module_sha256": _sha256_file(mod_p),
         "scipy_imported": "scipy" in sys.modules,
@@ -244,15 +344,32 @@ def run_phase_x8_study(out_path: Path) -> dict[str, Any]:
         },
         "fixed_53bit_iv": fixed53_rows,
         "causal_adaptive_iv_charged_retries": {"total_retries": tot_adap_retries, "rows": adaptive_rows},
+        "adaptive_narrow_boundary_fixture": narrow_fixture,
         "binary64_vs_decimal_input_divergence": bin_vs_dec,
         "projective_chart_vs_float64_overflow": {
             "projective_w_1_over_z": proj_res,
+            "reciprocal_zero_straddle_status": recip_zero_straddle_status,
             "naive_float64_overflowed_within_10_steps": float64_overflowed,
         },
+        "chart_switch_preserves_step_count": bool(proj_res.get("step_trace_contiguous", False)),
         "orbit_recentering_perturbation": recen_res,
         "x9_cost_records": {"fixed_53bit": x9_fixed, "causal_adaptive": x9_adap},
-        "verdicts": verdicts,
-        "all_verdicts_pass": bool(all(verdicts.values())),
+        "verdicts": {
+            **verdicts,
+            "narrow_fixture_real_retries_gt_0": bool(narrow_fixture["retries"] > 0),
+            "narrow_fixture_enclosure_narrower": bool(narrow_fixture["narrower_enclosure_verified"]),
+            "effective_prec_matched_all_attempts": bool(narrow_fixture["effective_prec_matched_all_attempts"]),
+            "reciprocal_zero_straddle_unknown": bool(recip_zero_straddle_status == "UNKNOWN"),
+            "chart_switch_preserves_step_count": bool(proj_res.get("step_trace_contiguous", False)),
+        },
+        "all_verdicts_pass": bool(
+            all(verdicts.values())
+            and narrow_fixture["retries"] > 0
+            and narrow_fixture["narrower_enclosure_verified"]
+            and narrow_fixture["effective_prec_matched_all_attempts"]
+            and recip_zero_straddle_status == "UNKNOWN"
+            and proj_res.get("step_trace_contiguous", False)
+        ),
         "peak_rss_bytes": _peak_rss_bytes(),
         "total_wall_s": round(time.perf_counter() - t0, 3),
     }

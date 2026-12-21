@@ -1,0 +1,126 @@
+{
+  "all_mutation_checks_rejected": true,
+  "all_verdicts_pass": true,
+  "closed_count": 6,
+  "collected_pytest_nodes_verified_count": 6,
+  "evaluation_module": "llmopt/weightspace/phase_x0_audit_closure.py",
+  "evaluation_module_sha256": "6ffc17d90e6f912179803e00597ee448887ea3ad46998a0cd39cacd94b1a54ab",
+  "experiment_id": "phase_x0_audit_closure_v1_y0_repaired_2026_12_21y",
+  "findings": [
+    {
+      "area": "PR #33 T3 strict integer validation and boundary preservation",
+      "corrected_behavior": "Verified `parse_strict_decimal_int_str`, T3 780-row budget evidence, and bound real collected node ID; PR #33 (`3678f11e`) remains OPEN & unmerged.",
+      "finding_id": "X0.1",
+      "mod5_theorem_status": "ON_HOLD_PENDING_EXTERNAL_REVIEW",
+      "original_failure": "Old X0 closure recorded a wrong test node name and relied on summary flags.",
+      "pytest_node_verified_collected": true,
+      "regression_test": "tests/test_phase_x0_audit_regressions.py::test_x0_1_strict_int_boundaries_and_t3_780_rows",
+      "status": "CLOSED",
+      "superseding_receipt": null,
+      "underlying_data_checks_passed": true
+    },
+    {
+      "area": "W0 `.ws1b` header prose & portable-vs-private 162 chunk SHA-256 verification",
+      "corrected_behavior": "Portable `<IIBB` 10 B manifest check passed (`162` chunks, `1,063,790,502 B`). Current host private stream status: `LOCAL_PRIVATE_STREAM_NOT_PRESENT` (historical local receipt recorded `VERIFIED_ALL_162_CHUNKS_SHA256`).",
+      "finding_id": "X0.2",
+      "local_private_162_chunk_status": "LOCAL_PRIVATE_STREAM_NOT_PRESENT",
+      "mod5_theorem_status": "ON_HOLD_PENDING_EXTERNAL_REVIEW",
+      "original_failure": "Old closure had wrong node ID and mixed portable manifest checks with local private stream availability.",
+      "portable_manifest_verified": true,
+      "pytest_node_verified_collected": true,
+      "regression_test": "tests/test_phase_x0_audit_regressions.py::test_x0_2_w0_prefix_schema_prose_and_local_manifest_verifier",
+      "status": "CLOSED",
+      "superseding_receipt": "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay_v2_x0_reconciled0.json",
+      "superseding_receipt_sha256": "efeba7c19cc11b567f6a0c4d59f9f392def7698b119491f1c2f28718aa649cc6",
+      "underlying_data_checks_passed": true
+    },
+    {
+      "area": "W4 exact-prefix replay & divergence classification",
+      "corrected_behavior": "Verified exact-prefix tuple lookup, divergence classification, and forced-prefix microbench (`k=4 speedup=1.5598x`).",
+      "finding_id": "X0.3",
+      "original_failure": "Old closure had wrong node ID.",
+      "pytest_node_verified_collected": true,
+      "regression_test": "tests/test_phase_x0_audit_regressions.py::test_x0_3_w4_exact_prefix_keyed_replay_and_divergence_fields",
+      "status": "CLOSED",
+      "superseding_receipt": "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping_v2_x0_repaired0.json",
+      "superseding_receipt_sha256": "9d935a970fa94611e545878503499b68906c7c6f45c6deb4bdd3998ca91f3851",
+      "underlying_data_checks_passed": true
+    },
+    {
+      "area": "W13 strict resume provenance (incl. config SHA & deps) & W8 supplied-invariant tag",
+      "corrected_behavior": "W13 d512 5-seed CI95={'ci95_high': -0.859699, 'ci95_low': -1.155967, 'df': 4, 'mean_diff': -1.007833, 'n_seeds': 5, 'p_two_sided': 4.6e-05, 'raw_p_two_sided': 4.62581188334088e-05, 'sd_diff': 0.119303, 'se_diff': 0.053354, 't_crit_975': 2.77644511, 't_stat': -18.8896}; W8 lift tagged `SUPPLIED_INVARIANT_POSITIVE_CONTROL`.",
+      "finding_id": "X0.4",
+      "original_failure": "Old closure had wrong node ID; resume validator now also checks `training_config_sha256` and `dependency_versions` when supplied.",
+      "pytest_node_verified_collected": true,
+      "regression_test": "tests/test_phase_x0_audit_regressions.py::test_x0_4_w13_strict_resume_validation_and_w8_positive_control_label",
+      "secondary_superseding_receipt": "logs/research_2026_12_20w/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture_v1_x0_repaired0.json",
+      "secondary_superseding_receipt_sha256": "fad8c2c76d9bb7ade694d167e45ad18fa4fd73e58fa803a9afdb2e247882cc53",
+      "status": "CLOSED",
+      "superseding_receipt": "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder_v2_x0_repaired0.json",
+      "superseding_receipt_sha256": "c86afc5a6a333a0e98c769f965b3c97982277e29d5d9707dd8594528ecf8014c",
+      "underlying_data_checks_passed": true
+    },
+    {
+      "area": "W16 exact 274-bit DP max & round-trip codec",
+      "corrected_behavior": "Live-recomputed `compute_exact_max_filtered_rle_bits(1024, 16) = 274` bits (`equal_56x17_bits=16`).",
+      "finding_id": "X0.5",
+      "original_failure": "Old closure had wrong node ID.",
+      "pytest_node_verified_collected": true,
+      "regression_test": "tests/test_phase_x0_audit_regressions.py::test_x0_5_w16_exact_274bit_dp_max_and_packed_roundtrip",
+      "status": "CLOSED",
+      "superseding_receipt": "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_v2_x0_repaired0.json",
+      "superseding_receipt_sha256": "485cd2cc5dfceba9b3152427f2b5e49519b54d1575b12ae03d8fedb1b03e5974",
+      "underlying_data_checks_passed": true
+    },
+    {
+      "area": "W16 causal growing cache & W15 zero forced floor acceptance",
+      "corrected_behavior": "Verified W16 `9_Causal_Growing_Direct_Cache` + all-ring schedules and W15 zero forced floor acceptances.",
+      "finding_id": "X0.6",
+      "original_failure": "Old closure had wrong node ID.",
+      "pytest_node_verified_collected": true,
+      "regression_test": "tests/test_phase_x0_audit_regressions.py::test_x0_6_w16_causal_cache_all_ring_schedules_and_w15_zero_forced_accept",
+      "secondary_superseding_receipt": "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_v2_x0_repaired0.json",
+      "secondary_superseding_receipt_sha256": "485cd2cc5dfceba9b3152427f2b5e49519b54d1575b12ae03d8fedb1b03e5974",
+      "status": "CLOSED",
+      "superseding_receipt": "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction_v2_x0_repaired0.json",
+      "superseding_receipt_sha256": "e6748f7eea6e9616a963d0ca6aebc97dfbe3437794ddf436b1032b9b55c2cb4e",
+      "underlying_data_checks_passed": true
+    }
+  ],
+  "findings_count": 6,
+  "mod5_minimum_width_theorem_status": "ON_HOLD_PENDING_EXTERNAL_REVIEW",
+  "mutation_checks": {
+    "inconsistent_pass_flag": {
+      "errors": [
+        "X0.1: CLOSED flag inconsistent with underlying_data_checks_passed",
+        "INCONSISTENT_TOP_LEVEL_PASS_FLAG"
+      ],
+      "rejected": true
+    },
+    "missing_evidence": {
+      "errors": [
+        "X0.2: missing receipt logs/does_not_exist_y0_mutation.json",
+        "INCONSISTENT_TOP_LEVEL_PASS_FLAG"
+      ],
+      "rejected": true
+    },
+    "nonexistent_test_node": {
+      "errors": [
+        "X0.1: nonexistent pytest node ID 'tests/test_phase_x0_audit_regressions.py::test_nonexistent_fake_node'",
+        "INCONSISTENT_TOP_LEVEL_PASS_FLAG"
+      ],
+      "rejected": true
+    },
+    "stale_artifact_sha256": {
+      "errors": [
+        "X0.3: stale SHA for logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping_v2_x0_repaired0.json",
+        "INCONSISTENT_TOP_LEVEL_PASS_FLAG"
+      ],
+      "rejected": true
+    }
+  },
+  "pr33_expected_state": "OPEN_UNMERGED_AUTOMERGE_NULL",
+  "registered_study": "PHASE-Y0-01-X0-CLOSURE-REPAIR-0",
+  "scipy_imported": false,
+  "total_wall_s": 0.898
+}

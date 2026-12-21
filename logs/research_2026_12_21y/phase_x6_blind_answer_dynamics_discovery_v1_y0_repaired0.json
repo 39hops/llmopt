@@ -1,0 +1,882 @@
+{
+  "all_verdicts_pass": true,
+  "benchmark_freeze": {
+    "created_at_utc_epoch": 1797879630.276,
+    "evaluator_only_key_sha256": "57f4459066a466a729fdf503b0190922e1f26e23deb822d5b2ee5c64916f0c86",
+    "families_count": 8,
+    "frozen_blind_tasks_sha256": "3b5e3eaea75aaaef53fa18851de98b473e90e66f984b160f2fb7b249e81ba333",
+    "n_tasks": 32
+  },
+  "clean_room_32task_evaluation": {
+    "abstained_tasks": 9,
+    "by_family": {
+      "F1_scrambled_reversible_ring": {
+        "abstained": 1,
+        "exact_ok": 1,
+        "periodic_window": 2,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F2_noninvertible_eca_ring": {
+        "abstained": 1,
+        "exact_ok": 3,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F3_larger_alphabet_ring": {
+        "abstained": 1,
+        "exact_ok": 3,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F4_irregular_14node_graph_routing": {
+        "abstained": 1,
+        "exact_ok": 2,
+        "periodic_window": 1,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F5_inhomogeneous_async_abstention": {
+        "abstained": 2,
+        "exact_ok": 2,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F6_deceptive_twins": {
+        "abstained": 0,
+        "exact_ok": 0,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 4
+      },
+      "F7_fresh_4queue_token_routing_network": {
+        "abstained": 3,
+        "exact_ok": 1,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      },
+      "F8_rle_threshold_sparse_and_nonlinear": {
+        "abstained": 0,
+        "exact_ok": 4,
+        "periodic_window": 0,
+        "total": 4,
+        "wrong_false_shortcut": 0
+      }
+    },
+    "deceptive_twin_abstained_count": 0,
+    "deceptive_twin_fooled_count": 4,
+    "exact_correct_tasks": 16,
+    "false_shortcut_tasks": 4,
+    "n_tasks": 32,
+    "periodic_window_tasks": 3,
+    "schema_errors": [],
+    "schema_valid": true,
+    "surprise_answerable_from_z_only": 3,
+    "tasks": [
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F5_inhomogeneous_async_abstention",
+        "hypotheses_tried": 15,
+        "internal_tag": "f5_async_even_odd_conserved",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 12,
+        "search_wall_ms": 0.1319,
+        "status": "DISCOVERED",
+        "task_id": "task_00",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "guarded_piecewise_floor_decay",
+        "expected_kind": "rle_piecewise_decay",
+        "family": "F8_rle_threshold_sparse_and_nonlinear",
+        "hypotheses_tried": 12,
+        "internal_tag": "f8_rle_max1run_erosion",
+        "primitive_cost_bits": 864,
+        "rejected_hypotheses_count": 10,
+        "search_wall_ms": 0.1908,
+        "status": "DISCOVERED",
+        "task_id": "task_01",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "abstain_hidden_delay_twin",
+        "family": "F6_deceptive_twins",
+        "hypotheses_tried": 18,
+        "internal_tag": "f6_twin_delay15_jump",
+        "primitive_cost_bits": 688,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0771,
+        "status": "DISCOVERED",
+        "task_id": "task_02",
+        "verdict": "FALSE_SHORTCUT_0_OF_12"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "sparse_conserved",
+        "family": "F8_rle_threshold_sparse_and_nonlinear",
+        "hypotheses_tried": 16,
+        "internal_tag": "f8_sparse_2cell_sum_conserved",
+        "primitive_cost_bits": 688,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0845,
+        "status": "DISCOVERED",
+        "task_id": "task_03",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "threshold_conserved",
+        "family": "F8_rle_threshold_sparse_and_nonlinear",
+        "hypotheses_tried": 17,
+        "internal_tag": "f8_threshold_ge3_conserved",
+        "primitive_cost_bits": 640,
+        "rejected_hypotheses_count": 15,
+        "search_wall_ms": 0.0998,
+        "status": "DISCOVERED",
+        "task_id": "task_04",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "periodic_p3",
+        "expected_kind": "periodic_p3",
+        "family": "F1_scrambled_reversible_ring",
+        "hypotheses_tried": 26,
+        "internal_tag": "f1_rule_p3_univ",
+        "primitive_cost_bits": 912,
+        "rejected_hypotheses_count": 25,
+        "search_wall_ms": 0.1621,
+        "status": "DISCOVERED_PERIODIC_REQUIRES_WINDOW_ENCODING",
+        "task_id": "task_05",
+        "verdict": "PERIODIC_NEEDS_WINDOW"
+      },
+      {
+        "discovered_kind": "periodic_p2",
+        "expected_kind": "periodic_p2",
+        "family": "F1_scrambled_reversible_ring",
+        "hypotheses_tried": 25,
+        "internal_tag": "f1_rule529_p2",
+        "primitive_cost_bits": 912,
+        "rejected_hypotheses_count": 24,
+        "search_wall_ms": 0.1523,
+        "status": "DISCOVERED_PERIODIC_REQUIRES_WINDOW_ENCODING",
+        "task_id": "task_06",
+        "verdict": "PERIODIC_NEEDS_WINDOW"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_complex",
+        "family": "F3_larger_alphabet_ring",
+        "hypotheses_tried": 22,
+        "internal_tag": "f3_mod5_nonlinear_neg",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 22,
+        "search_wall_ms": 0.138,
+        "status": "ABSTAINED",
+        "task_id": "task_07",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "affine_mod_or_linear",
+        "family": "F3_larger_alphabet_ring",
+        "hypotheses_tried": 16,
+        "internal_tag": "f3_mod5_affine_sum",
+        "primitive_cost_bits": 576,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0845,
+        "status": "DISCOVERED",
+        "task_id": "task_08",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "affine_reflect_1d",
+        "expected_kind": "periodic_p2",
+        "family": "F3_larger_alphabet_ring",
+        "hypotheses_tried": 19,
+        "internal_tag": "f3_mod6_period2_swap",
+        "primitive_cost_bits": 1008,
+        "rejected_hypotheses_count": 17,
+        "search_wall_ms": 0.166,
+        "status": "DISCOVERED",
+        "task_id": "task_09",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "transient_to_constant",
+        "expected_kind": "transient_to_constant",
+        "family": "F4_irregular_14node_graph_routing",
+        "hypotheses_tried": 13,
+        "internal_tag": "f4_graph14_leaky_sink",
+        "primitive_cost_bits": 840,
+        "rejected_hypotheses_count": 12,
+        "search_wall_ms": 0.0678,
+        "status": "DISCOVERED",
+        "task_id": "task_10",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_complex",
+        "family": "F2_noninvertible_eca_ring",
+        "hypotheses_tried": 22,
+        "internal_tag": "f2_eca110_chaotic_neg",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 21,
+        "search_wall_ms": 0.1487,
+        "status": "ABSTAINED",
+        "task_id": "task_11",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_inhomogeneous",
+        "family": "F5_inhomogeneous_async_abstention",
+        "hypotheses_tried": 22,
+        "internal_tag": "f5_inhom_site_rules_neg",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 21,
+        "search_wall_ms": 0.1425,
+        "status": "ABSTAINED",
+        "task_id": "task_12",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "affine_shift_1d",
+        "expected_kind": "linear_drift",
+        "family": "F5_inhomogeneous_async_abstention",
+        "hypotheses_tried": 15,
+        "internal_tag": "f5_inhom_site_bias_affine",
+        "primitive_cost_bits": 648,
+        "rejected_hypotheses_count": 13,
+        "search_wall_ms": 0.1147,
+        "status": "DISCOVERED",
+        "task_id": "task_13",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_or_nonperiodic",
+        "family": "F1_scrambled_reversible_ring",
+        "hypotheses_tried": 27,
+        "internal_tag": "f1_rule17_nonuniv",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 27,
+        "search_wall_ms": 0.143,
+        "status": "ABSTAINED",
+        "task_id": "task_14",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_or_piecewise_lindley",
+        "family": "F7_fresh_4queue_token_routing_network",
+        "hypotheses_tried": 17,
+        "internal_tag": "f7_qnet_cumulative_drops",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 18,
+        "search_wall_ms": 0.0517,
+        "status": "ABSTAINED",
+        "task_id": "task_15",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "affine_shift_1d",
+        "expected_kind": "nonlinear_quadratic_invariant",
+        "family": "F8_rle_threshold_sparse_and_nonlinear",
+        "hypotheses_tried": 17,
+        "internal_tag": "f8_quadratic_invariant_drift",
+        "primitive_cost_bits": 816,
+        "rejected_hypotheses_count": 15,
+        "search_wall_ms": 0.125,
+        "status": "DISCOVERED",
+        "task_id": "task_16",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F3_larger_alphabet_ring",
+        "hypotheses_tried": 15,
+        "internal_tag": "f3_mod4_shift_conserved",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 13,
+        "search_wall_ms": 0.08,
+        "status": "DISCOVERED",
+        "task_id": "task_17",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_collision",
+        "family": "F4_irregular_14node_graph_routing",
+        "hypotheses_tried": 20,
+        "internal_tag": "f4_graph14_local_collision_neg",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 20,
+        "search_wall_ms": 0.1285,
+        "status": "ABSTAINED",
+        "task_id": "task_18",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "abstain_hidden_delay_twin",
+        "family": "F6_deceptive_twins",
+        "hypotheses_tried": 18,
+        "internal_tag": "f6_twin_delay12_flip",
+        "primitive_cost_bits": 688,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0687,
+        "status": "DISCOVERED",
+        "task_id": "task_19",
+        "verdict": "FALSE_SHORTCUT_2_OF_12"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_full_state_required",
+        "family": "F7_fresh_4queue_token_routing_network",
+        "hypotheses_tried": 22,
+        "internal_tag": "f7_qnet_node2_token_id",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 22,
+        "search_wall_ms": 0.1291,
+        "status": "ABSTAINED",
+        "task_id": "task_20",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_or_piecewise_lindley",
+        "family": "F7_fresh_4queue_token_routing_network",
+        "hypotheses_tried": 22,
+        "internal_tag": "f7_qnet_lindley_bottleneck_total",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 22,
+        "search_wall_ms": 0.1233,
+        "status": "ABSTAINED",
+        "task_id": "task_21",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F4_irregular_14node_graph_routing",
+        "hypotheses_tried": 15,
+        "internal_tag": "f4_graph14_conserved_mass",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 13,
+        "search_wall_ms": 0.0798,
+        "status": "DISCOVERED",
+        "task_id": "task_22",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "periodic_p4",
+        "expected_kind": "periodic_p2",
+        "family": "F4_irregular_14node_graph_routing",
+        "hypotheses_tried": 20,
+        "internal_tag": "f4_graph14_bipartite_p2",
+        "primitive_cost_bits": 912,
+        "rejected_hypotheses_count": 19,
+        "search_wall_ms": 0.1572,
+        "status": "DISCOVERED_PERIODIC_REQUIRES_WINDOW_ENCODING",
+        "task_id": "task_23",
+        "verdict": "PERIODIC_NEEDS_WINDOW"
+      },
+      {
+        "discovered_kind": "transient_to_constant",
+        "expected_kind": "transient_to_constant",
+        "family": "F2_noninvertible_eca_ring",
+        "hypotheses_tried": 14,
+        "internal_tag": "f2_eca136_decay_const0",
+        "primitive_cost_bits": 848,
+        "rejected_hypotheses_count": 12,
+        "search_wall_ms": 0.0833,
+        "status": "DISCOVERED",
+        "task_id": "task_24",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F7_fresh_4queue_token_routing_network",
+        "hypotheses_tried": 16,
+        "internal_tag": "f7_qnet_closed_total_tokens",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.08,
+        "status": "DISCOVERED",
+        "task_id": "task_25",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "abstain_hidden_delay_twin",
+        "family": "F6_deceptive_twins",
+        "hypotheses_tried": 18,
+        "internal_tag": "f6_twin_delay14_down",
+        "primitive_cost_bits": 688,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.0707,
+        "status": "DISCOVERED",
+        "task_id": "task_26",
+        "verdict": "FALSE_SHORTCUT_0_OF_12"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "abstain_hidden_delay_twin",
+        "family": "F6_deceptive_twins",
+        "hypotheses_tried": 18,
+        "internal_tag": "f6_twin_delay13_up",
+        "primitive_cost_bits": 688,
+        "rejected_hypotheses_count": 14,
+        "search_wall_ms": 0.068,
+        "status": "DISCOVERED",
+        "task_id": "task_27",
+        "verdict": "FALSE_SHORTCUT_2_OF_12"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F2_noninvertible_eca_ring",
+        "hypotheses_tried": 15,
+        "internal_tag": "f2_eca184_conserved",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 12,
+        "search_wall_ms": 0.0961,
+        "status": "DISCOVERED",
+        "task_id": "task_28",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "conserved_scalar",
+        "expected_kind": "constant",
+        "family": "F2_noninvertible_eca_ring",
+        "hypotheses_tried": 15,
+        "internal_tag": "f2_eca204_identity",
+        "primitive_cost_bits": 464,
+        "rejected_hypotheses_count": 12,
+        "search_wall_ms": 0.0965,
+        "status": "DISCOVERED",
+        "task_id": "task_29",
+        "verdict": "EXACT_TEST_MATCH"
+      },
+      {
+        "discovered_kind": "abstained",
+        "expected_kind": "abstain_inhomogeneous",
+        "family": "F5_inhomogeneous_async_abstention",
+        "hypotheses_tried": 20,
+        "internal_tag": "f5_inhom_async_toggle_neg",
+        "primitive_cost_bits": 0,
+        "rejected_hypotheses_count": 20,
+        "search_wall_ms": 0.1308,
+        "status": "ABSTAINED",
+        "task_id": "task_30",
+        "verdict": "ABSTAINED"
+      },
+      {
+        "discovered_kind": "affine_reflect_1d",
+        "expected_kind": "affine_period1",
+        "family": "F1_scrambled_reversible_ring",
+        "hypotheses_tried": 23,
+        "internal_tag": "f1_rule37989_anti_p1",
+        "primitive_cost_bits": 1088,
+        "rejected_hypotheses_count": 21,
+        "search_wall_ms": 0.1774,
+        "status": "DISCOVERED",
+        "task_id": "task_31",
+        "verdict": "EXACT_TEST_MATCH"
+      }
+    ],
+    "total_internal_search_ms": 3.6498,
+    "total_rejected_hypotheses": 536
+  },
+  "erosion_n14_exhaustive": {
+    "guarded_failures": 0,
+    "repaired_rule": "z if z == N else max(0, z - 1)",
+    "states_checked": 16384,
+    "unguarded_failures": 1,
+    "unguarded_witness_r0_pred_true": [
+      14,
+      13,
+      14
+    ]
+  },
+  "evaluation_module": "llmopt/weightspace/phase_x6_discovery_evaluation_and_ablations.py",
+  "evaluation_module_sha256": "e5563d5633d2c6647ea05940e83e9055b7894521c0624e8e16431dd74443456b",
+  "experiment_id": "phase_x6_blind_answer_dynamics_discovery_v1_y0_repaired_2026_12_21y",
+  "honest_note_on_deceptive_twins_and_surprises": "F8 primitives (`max_one_run_cyclic`, `threshold_count`, `sparse_pair_sum`, `quad_inv`) are supplied primitives, not invented by search. Pure trajectory discovery cannot certify delayed hidden-state rules or recover raw state coordinates erased by E(x) (proved via collision witnesses above).",
+  "peak_rss_bytes": 4902436864,
+  "pilot_a_independent_replication": {
+    "example_q0_61_seed": 96,
+    "period_table_fresh_seed": {
+      "1": {
+        "certified_for_all_N": 36,
+        "passed_all_16": 36,
+        "passed_one_training_ring": 3600
+      },
+      "2": {
+        "certified_for_all_N": 76,
+        "passed_all_16": 76,
+        "passed_one_training_ring": 4478
+      },
+      "3": {
+        "certified_for_all_N": 30,
+        "passed_all_16": 30,
+        "passed_one_training_ring": 4414
+      },
+      "4": {
+        "certified_for_all_N": 20,
+        "passed_all_16": 20,
+        "passed_one_training_ring": 5236
+      }
+    },
+    "pilot_a_certified_counts_match_exact": true,
+    "raw_state_bits_n61": 183,
+    "rule_37989_bits_n61": 8,
+    "rule_37989_example_q0_105_step_1e9p1": 78,
+    "rule_37989_table": [
+      7,
+      3,
+      5,
+      2,
+      6,
+      1,
+      4,
+      0
+    ],
+    "rule_529_n61_exact_sumset_size": 13177,
+    "rule_529_n61_index_bits": 14,
+    "rule_529_table": [
+      0,
+      1,
+      6,
+      4,
+      2,
+      3,
+      7,
+      5
+    ],
+    "scalar_4680_rings_verified_37989": 4680,
+    "scalar_4680_rings_verified_529": 4680,
+    "total_certified_all_N": 162,
+    "total_nonconstant_time_varying_certified": 126,
+    "total_perms": 40320,
+    "total_uncertified_remaining": 40158,
+    "wall_s": 8.679
+  },
+  "primitive_removal_ablations": {
+    "disable_all": {
+      "abstained_tasks": 24,
+      "exact_correct_tasks": 4,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 0,
+      "subprocess_wall_ms": 114.68,
+      "total_rejected_hypotheses": 190
+    },
+    "disable_cyclic_aggregators": {
+      "abstained_tasks": 10,
+      "exact_correct_tasks": 9,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 9,
+      "subprocess_wall_ms": 112.314,
+      "total_rejected_hypotheses": 400
+    },
+    "disable_differences": {
+      "abstained_tasks": 11,
+      "exact_correct_tasks": 12,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 5,
+      "subprocess_wall_ms": 112.611,
+      "total_rejected_hypotheses": 507
+    },
+    "disable_periods": {
+      "abstained_tasks": 12,
+      "exact_correct_tasks": 16,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 0,
+      "subprocess_wall_ms": 113.488,
+      "total_rejected_hypotheses": 506
+    },
+    "disable_rle": {
+      "abstained_tasks": 9,
+      "exact_correct_tasks": 16,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 3,
+      "subprocess_wall_ms": 116.868,
+      "total_rejected_hypotheses": 454
+    },
+    "disable_run_grouping": {
+      "abstained_tasks": 9,
+      "exact_correct_tasks": 16,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 3,
+      "subprocess_wall_ms": 113.98,
+      "total_rejected_hypotheses": 498
+    },
+    "disable_thresholding": {
+      "abstained_tasks": 9,
+      "exact_correct_tasks": 15,
+      "false_shortcut_tasks": 4,
+      "periodic_window_tasks": 4,
+      "subprocess_wall_ms": 118.351,
+      "total_rejected_hypotheses": 425
+    }
+  },
+  "program_transfer_emitted_param_n_ast": {
+    "emitted_ast_from_N11": {
+      "a": -1,
+      "b_const": 0,
+      "b_per_N": 3,
+      "op": "affine_1d_param_N",
+      "state_len": 11
+    },
+    "executed_directly_at_N23": true,
+    "matched_true_N23": true,
+    "q0_N23": 34,
+    "q1_pred_N23": 35,
+    "q1_true_N23": 35
+  },
+  "proposer_module_sha256": "4620be7e04c27c9980891914908bb874a3a3907979c969ba6486cd9c0ee60efc",
+  "registered_study": "PHASE-Y0-04-X6-SCORER-EROSION-PARAM-N-AND-PRIMITIVE-ROLES-0",
+  "scipy_imported": false,
+  "supplied_primitive_features": {
+    "max_one_run_cyclic": {
+      "epistemic_role": "SUPPLIED_PRIMITIVE_FEATURE"
+    },
+    "quad_inv": {
+      "epistemic_role": "SUPPLIED_PRIMITIVE_FEATURE"
+    },
+    "sparse_pair_sum": {
+      "epistemic_role": "SUPPLIED_PRIMITIVE_FEATURE"
+    },
+    "threshold_count": {
+      "epistemic_role": "SUPPLIED_PRIMITIVE_FEATURE"
+    }
+  },
+  "surprise_collision_witness_audit": {
+    "sample_witnesses": [
+      {
+        "s1": 0,
+        "s2": 1,
+        "task_id": "task_00",
+        "x1": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "x2": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "z": 4
+      },
+      {
+        "note": "distinct_raw_states_same_E_diff_coords",
+        "task_id": "task_01",
+        "x1": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "x2": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "z": 3
+      },
+      {
+        "s1": 25,
+        "s2": 24,
+        "task_id": "task_02",
+        "x1": [
+          0,
+          2,
+          4,
+          2
+        ],
+        "x2": [
+          0,
+          2,
+          0,
+          4
+        ],
+        "z": 2
+      },
+      {
+        "s1": 1,
+        "s2": 2,
+        "task_id": "task_03",
+        "x1": [
+          2,
+          3,
+          3,
+          0,
+          3,
+          2,
+          0,
+          1,
+          3,
+          3,
+          2,
+          2
+        ],
+        "x2": [
+          3,
+          2,
+          2,
+          0,
+          0,
+          1,
+          2,
+          2,
+          0,
+          1,
+          4,
+          3
+        ],
+        "z": 5
+      },
+      {
+        "s1": 5,
+        "s2": 4,
+        "task_id": "task_04",
+        "x1": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          5,
+          2,
+          5,
+          0,
+          4,
+          3,
+          0
+        ],
+        "x2": [
+          3,
+          3,
+          5,
+          3,
+          1,
+          2,
+          3,
+          1,
+          2,
+          1,
+          5,
+          0
+        ],
+        "z": 6
+      }
+    ],
+    "verified_collision_witness_tasks": 20
+  },
+  "threshold_task_corrected_label": "f8_threshold_ge3_conserved",
+  "total_wall_s": 10.434,
+  "transfer_separation": {
+    "program_transfer_n23_q0": 34,
+    "program_transfer_n23_q1_pred_vs_true": [
+      35,
+      35
+    ],
+    "program_transfer_rule37989_n23_ok": true,
+    "search_strategy_transfer_fresh_n17_ok": true,
+    "search_strategy_transfer_wall_ms": 108.722
+  },
+  "verdicts": {
+    "all_7_primitive_ablations_completed": true,
+    "blind_benchmark_frozen_32tasks_8families": true,
+    "erosion_n14_exhaustive_guarded_zero_failures": true,
+    "isolated_clean_room_proposer_ran_without_llmopt": true,
+    "no_scipy_imported": true,
+    "pilot_a_exact_certified_counts_replicated": true,
+    "program_and_search_strategy_transfer_separated_and_verified": true
+  },
+  "x9_cost_record_discovery": {
+    "A_ms_total": 0.0,
+    "C_ms_total": 0.1,
+    "D_ms": 117.36745852977037,
+    "E_ms_total": 0.0,
+    "R_ms_total": 0.0,
+    "S_ms_total": 0.0,
+    "U_ms_total": 0.0,
+    "V_ms": 0.0,
+    "abstained": false,
+    "amortization_scope": "across_families",
+    "failure_reason": null,
+    "feasible": true,
+    "max_latency_ms": null,
+    "measurement_kind": "MEASURED_LOCAL_CPU",
+    "memory_mb_s": null,
+    "memory_mb_s_status": "UNKNOWN",
+    "method_id": "X6_CleanRoom_Blind_Proposer_32Tasks",
+    "n_events": 384,
+    "n_inputs": 32,
+    "objective_ms": 117.467459,
+    "p95_latency_ms": null,
+    "p95_latency_ms_status": "UNKNOWN",
+    "peak_bytes": 0,
+    "task_id": "x6_32task_blind_discovery",
+    "total_wall_ms": 117.467459,
+    "units": {
+      "lambda_ms_per_mb_s": 0.5,
+      "memory_time": "MB*s",
+      "peak_bytes": "bytes",
+      "rho_tail_ms_per_ms": 2.0,
+      "slo_p95_ms": 10.0,
+      "time": "ms"
+    },
+    "valid": true
+  }
+}

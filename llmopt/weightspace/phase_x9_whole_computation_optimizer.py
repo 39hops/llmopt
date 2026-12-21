@@ -37,10 +37,12 @@ class WholeComputationCostRecord:
     C_ms_total: float = 0.0  # query execution
     A_ms_total: float = 0.0  # per-answer verification / audit
     R_ms_total: float = 0.0  # recovery / fallback / cold archive restore
-    memory_mb_s: float = 0.0
+    memory_mb_s: float | None = None
     peak_bytes: int = 0
-    p95_latency_ms: float = 0.0
-    max_latency_ms: float = 0.0
+    p95_latency_ms: float | None = None
+    max_latency_ms: float | None = None
+    task_id: str = "unspecified"
+    measurement_kind: str = "UNSPECIFIED"
     n_inputs: int = 1
     n_events: int = 1
     valid: bool = True
@@ -72,8 +74,9 @@ class WholeComputationCostRecord:
             return math.inf
         if capacity_cap_bytes is not None and self.peak_bytes > capacity_cap_bytes:
             return math.inf
-        tail_excess = max(0.0, self.p95_latency_ms - slo_p95_ms)
-        return self.total_wall_ms + lambda_ms_per_mb_s * self.memory_mb_s + rho_tail * tail_excess
+        mem_term = 0.0 if self.memory_mb_s is None else lambda_ms_per_mb_s * self.memory_mb_s
+        tail_excess = 0.0 if self.p95_latency_ms is None else max(0.0, self.p95_latency_ms - slo_p95_ms)
+        return self.total_wall_ms + mem_term + rho_tail * tail_excess
 
     def to_dict(
         self,
@@ -93,6 +96,8 @@ class WholeComputationCostRecord:
         )
         d["objective_ms"] = None if not math.isfinite(obj) else round(obj, 6)
         d["feasible"] = bool(math.isfinite(obj))
+        d["memory_mb_s_status"] = "UNKNOWN" if self.memory_mb_s is None else "MEASURED"
+        d["p95_latency_ms_status"] = "UNKNOWN" if self.p95_latency_ms is None else "MEASURED"
         d["units"] = {
             "time": "ms",
             "memory_time": "MB*s",
@@ -147,21 +152,33 @@ def extract_pareto_frontier(
     records: list[WholeComputationCostRecord],
     *,
     capacity_cap_bytes: int | None = None,
+    require_same_task: bool = False,
 ) -> list[str]:
-    """Return IDs of feasible valid records on the `(total_wall_ms, memory_mb_s, p95_latency_ms)` Pareto frontier."""
+    """Return IDs of feasible valid records on the `(total_wall_ms, memory_mb_s, p95_latency_ms)` Pareto frontier.
+    Unmeasured `None` metrics are treated conservatively as `+inf` during domination checks so missing values never masquerade as 0."""
     feas = [
         r
         for r in records
         if r.valid and (capacity_cap_bytes is None or r.peak_bytes <= capacity_cap_bytes)
     ]
+    if require_same_task and len({r.task_id for r in feas}) > 1:
+        raise ValueError("Refusing cross-task Pareto frontier comparison; pass identical task_id records.")
     frontier: list[str] = []
     for a in feas:
-        va = (a.total_wall_ms, a.memory_mb_s, a.p95_latency_ms)
+        va = (
+            a.total_wall_ms,
+            math.inf if a.memory_mb_s is None else a.memory_mb_s,
+            math.inf if a.p95_latency_ms is None else a.p95_latency_ms,
+        )
         dominated = False
         for b in feas:
             if a is b:
                 continue
-            vb = (b.total_wall_ms, b.memory_mb_s, b.p95_latency_ms)
+            vb = (
+                b.total_wall_ms,
+                math.inf if b.memory_mb_s is None else b.memory_mb_s,
+                math.inf if b.p95_latency_ms is None else b.p95_latency_ms,
+            )
             if all(bi <= ai for bi, ai in zip(vb, va)) and any(bi < ai for bi, ai in zip(vb, va)):
                 dominated = True
                 break
@@ -229,12 +246,12 @@ def simulate_causal_query_stream_policy(
     # Track causal state ONLY (no peeking ahead unless policy_name == "Hindsight_Oracle")
     discovered_families: set[str] = set()
     failed_families: set[str] = set()
-    encoded_inputs_shortcut: set[int] = set()
-    cached_horizon: dict[int, int] = {}
-    seen_input_counts: dict[int, int] = {}
+    encoded_inputs_shortcut: set[tuple[str, str, int, int]] = set()
+    cached_horizon: dict[tuple[str, str, int, int], int] = {}
+    seen_input_counts: dict[tuple[str, str, int, int], int] = {}
     seen_family_counts: dict[str, int] = {}
     recent_query_kinds: list[str] = []
-    current_mode_by_input: dict[int, str] = {}
+    current_mode_by_input: dict[tuple[str, str, int, int], str] = {}
 
     tot_D = tot_V = tot_E = tot_U = tot_S = tot_C = tot_A = tot_R = 0.0
     mem_mb_s = 0.0
@@ -244,26 +261,36 @@ def simulate_causal_query_stream_policy(
     abstentions = 0
     failed_shortcuts_rejected = 0
 
-    # Hindsight statistics ONLY for Hindsight_Oracle baseline:
     if policy_name == "Hindsight_Oracle":
-        hs_fam_hits: dict[str, int] = {}
-        hs_fam_savings: dict[str, float] = {}
+        hs_fam_savings_vs_best_non_sc: dict[str, float] = {}
         hs_fam_setup: dict[str, float] = {}
-        hs_surprise_cnt: dict[str, int] = {}
+        hs_fam_surprise: dict[str, int] = {}
+        hs_cache_h: dict[tuple[str, str, int, int], int] = {}
         for ev in events:
             fid = str(ev["family_id"])
+            tid = str(ev.get("task_id", fid))
+            iid = int(ev["input_id"])
+            ver = int(ev.get("input_version", 0))
+            ck = (fid, tid, iid, ver)
+            h_ev = int(ev["horizon"])
             if ev["query_kind"] == "surprise_state":
-                hs_surprise_cnt[fid] = hs_surprise_cnt.get(fid, 0) + 1
-            elif ev["shortcut_available"] and ev["shortcut_verified"]:
-                hs_fam_hits[fid] = hs_fam_hits.get(fid, 0) + 1
-                hs_fam_savings[fid] = hs_fam_savings.get(fid, 0.0) + max(
-                    0.0, float(ev["direct_ms"]) - float(ev["shortcut_C_ms"]) - float(ev["shortcut_A_ms"])
+                hs_fam_surprise[fid] = hs_fam_surprise.get(fid, 0) + 1
+            elif ev["shortcut_available"] and ev["shortcut_verified"] and int(ev["shortcut_peak_bytes"]) <= capacity_cap_bytes:
+                prev_h = hs_cache_h.get(ck, -1)
+                lazy_c = float(ev["cached_hit_ms"]) + (float(ev["cached_step_ms"]) * (h_ev - max(0, prev_h)) if h_ev > prev_h else 0.0)
+                if int(ev["cached_peak_bytes"]) <= capacity_cap_bytes:
+                    hs_cache_h[ck] = max(prev_h, h_ev)
+                    alt_c = min(float(ev["direct_ms"]), lazy_c)
+                else:
+                    alt_c = float(ev["direct_ms"])
+                hs_fam_savings_vs_best_non_sc[fid] = hs_fam_savings_vs_best_non_sc.get(fid, 0.0) + max(
+                    0.0, alt_c - float(ev["shortcut_C_ms"]) - float(ev["shortcut_A_ms"])
                 )
                 hs_fam_setup[fid] = float(ev["shortcut_D_ms"]) + float(ev["shortcut_V_ms"])
         hs_deploy_fams = {
             fid
-            for fid in hs_fam_hits
-            if hs_fam_savings[fid] > hs_fam_setup.get(fid, 0.0) + hs_surprise_cnt.get(fid, 0) * 0.25
+            for fid, sav in hs_fam_savings_vs_best_non_sc.items()
+            if sav > hs_fam_setup.get(fid, 0.0) + hs_fam_surprise.get(fid, 0) * 0.25
         }
     else:
         hs_deploy_fams = set()
@@ -273,9 +300,12 @@ def simulate_causal_query_stream_policy(
     for ev in events:
         iid = int(ev["input_id"])
         fid = str(ev["family_id"])
+        tid = str(ev.get("task_id", fid))
+        ver = int(ev.get("input_version", 0))
+        ck = (fid, tid, iid, ver)
         qkind = str(ev["query_kind"])
         h_ev = int(ev["horizon"])
-        seen_input_counts[iid] = seen_input_counts.get(iid, 0) + 1
+        seen_input_counts[ck] = seen_input_counts.get(ck, 0) + 1
         seen_family_counts[fid] = seen_family_counts.get(fid, 0) + 1
         recent_query_kinds.append(qkind)
         if len(recent_query_kinds) > 8:
@@ -283,53 +313,58 @@ def simulate_causal_query_stream_policy(
         surprise_rate_hat = sum(1 for k in recent_query_kinds if k == "surprise_state") / len(recent_query_kinds)
 
         ev_lat = 0.0
-        # Choose action causally:
         if qkind == "surprise_state":
-            # Need exact original state: if cached raw state is gone or we deployed lossy shortcut, pay recovery R!
-            if iid in cached_horizon and current_mode_by_input.get(iid) in ("lazy_cache", "direct_keep"):
-                c_hit = float(ev["cached_hit_ms"])
-                tot_C += c_hit
-                ev_lat += c_hit
+            prev_h = cached_horizon.get(ck, -1)
+            if ck in cached_horizon and current_mode_by_input.get(ck) in ("lazy_cache", "direct_keep"):
+                if h_ev <= prev_h:
+                    c_hit = float(ev["cached_hit_ms"])
+                    tot_C += c_hit
+                    ev_lat += c_hit
+                else:
+                    ext_steps = h_ev - max(0, prev_h)
+                    u_c = float(ev["cached_step_ms"]) * ext_steps
+                    c_hit = float(ev["cached_hit_ms"])
+                    tot_U += u_c
+                    tot_C += c_hit
+                    ev_lat += u_c + c_hit
+                    cached_horizon[ck] = h_ev
             else:
-                r_cost = float(ev["archive_recover_ms"])
+                r_cost = float(ev["archive_recover_ms"]) + (float(ev["cached_step_ms"]) * max(0, h_ev) if h_ev > max(0, prev_h) else 0.0)
                 tot_R += r_cost
                 ev_lat += r_cost
-                cached_horizon[iid] = max(cached_horizon.get(iid, 0), h_ev)
-            prev_m = current_mode_by_input.get(iid)
+                cached_horizon[ck] = max(prev_h, h_ev)
+            prev_m = current_mode_by_input.get(ck)
             if prev_m and prev_m != "lazy_cache":
                 tot_S += switch_penalty_ms
                 ev_lat += switch_penalty_ms
                 switches += 1
-            current_mode_by_input[iid] = "lazy_cache"
-            peak_bytes = max(peak_bytes, int(ev["cached_peak_bytes"]))
+            current_mode_by_input[ck] = "lazy_cache"
+            rec_bytes = int(ev.get("recovery_peak_bytes", ev["cached_peak_bytes"]))
+            peak_bytes = max(peak_bytes, int(ev["cached_peak_bytes"]), rec_bytes)
             per_event_lat.append(ev_lat)
             mem_mb_s += (peak_bytes / 1e6) * (ev_lat / 1e3)
             continue
 
-        # Decide among {"direct", "lazy_cache", "shortcut"}:
         want_mode = "direct"
         if policy_name == "Always_Direct":
             want_mode = "direct"
         elif policy_name == "Always_Lazy_Cache":
-            want_mode = "lazy_cache"
+            want_mode = "lazy_cache" if int(ev["cached_peak_bytes"]) <= capacity_cap_bytes else "direct"
         elif policy_name == "Always_Discover_Shortcut":
-            want_mode = "shortcut" if fid not in failed_families else "lazy_cache"
+            want_mode = "shortcut" if (fid not in failed_families and int(ev["shortcut_peak_bytes"]) <= capacity_cap_bytes) else (
+                "lazy_cache" if int(ev["cached_peak_bytes"]) <= capacity_cap_bytes else "direct"
+            )
         elif policy_name == "Static_Threshold_NoHysteresis":
-            if seen_family_counts[fid] >= 3 and fid not in failed_families and surprise_rate_hat < 0.3:
+            if seen_family_counts[fid] >= 3 and fid not in failed_families and surprise_rate_hat < 0.3 and int(ev["shortcut_peak_bytes"]) <= capacity_cap_bytes:
                 want_mode = "shortcut"
-            elif seen_input_counts[iid] >= 2:
+            elif seen_input_counts[ck] >= 2 and int(ev["cached_peak_bytes"]) <= capacity_cap_bytes:
                 want_mode = "lazy_cache"
-        elif policy_name == "Learned_X9_Causal_Optimizer":
-            # Causal option-value + nonpositive-savings + hysteresis rule:
-            # 1) Stop searching a family once discovery/X10 failed it.
-            # 2) On high surprise-query rate, preserve recoverable raw cache (switch back!).
-            # 3) If shortcut already discovered & verified AND fits memory cap, deploy iff C+A+E_amort < direct & surprise < 0.45.
-            # 4) Otherwise start discovery ONLY after causal repeat evidence estimates remaining Q * savings > D + V.
+        elif policy_name in ("Learned_X9_Causal_Optimizer", "Heuristic_Threshold_X9_Policy"):
             est_savings = float(ev["direct_ms"]) - (float(ev["shortcut_C_ms"]) + float(ev["shortcut_A_ms"]))
             d_plus_v = float(ev["shortcut_D_ms"]) + float(ev["shortcut_V_ms"])
-            prev_m = current_mode_by_input.get(iid)
+            prev_m = current_mode_by_input.get(ck)
             if fid in discovered_families and surprise_rate_hat < 0.45 and int(ev["shortcut_peak_bytes"]) <= capacity_cap_bytes:
-                want_mode = "shortcut" if est_savings > 0.0 else "lazy_cache"
+                want_mode = "shortcut" if est_savings > 0.0 else ("lazy_cache" if int(ev["cached_peak_bytes"]) <= capacity_cap_bytes else "direct")
             elif (
                 fid not in failed_families
                 and fid not in discovered_families
@@ -340,9 +375,9 @@ def simulate_causal_query_stream_policy(
                 and float(ev.get("causal_predicted_remaining_family_queries", seen_family_counts[fid] * 2)) * est_savings > d_plus_v
             ):
                 want_mode = "shortcut"
-            elif seen_input_counts[iid] >= 2 and int(ev["cached_peak_bytes"]) <= capacity_cap_bytes:
+            elif seen_input_counts[ck] >= 2 and int(ev["cached_peak_bytes"]) <= capacity_cap_bytes:
                 want_mode = "lazy_cache"
-            elif prev_m == "lazy_cache" and surprise_rate_hat >= 0.35:
+            elif prev_m == "lazy_cache" and surprise_rate_hat >= 0.35 and int(ev["cached_peak_bytes"]) <= capacity_cap_bytes:
                 want_mode = "lazy_cache"
             else:
                 want_mode = "direct"
@@ -356,7 +391,7 @@ def simulate_causal_query_stream_policy(
         else:
             raise ValueError(f"Unknown policy_name={policy_name!r}")
 
-        prev_m = current_mode_by_input.get(iid)
+        prev_m = current_mode_by_input.get(ck)
         if prev_m and prev_m != want_mode:
             tot_S += switch_penalty_ms
             ev_lat += switch_penalty_ms
@@ -375,34 +410,33 @@ def simulate_causal_query_stream_policy(
                     failed_families.add(fid)
                     failed_shortcuts_rejected += 1
                     abstentions += 1
-                    # Honest fallback to direct on rejected/failed shortcut!
                     c_d = float(ev["direct_ms"])
                     tot_R += c_d
                     ev_lat += c_d
-                    current_mode_by_input[iid] = "direct"
+                    current_mode_by_input[ck] = "direct"
                     per_event_lat.append(ev_lat)
                     mem_mb_s += (max(peak_bytes, 128) / 1e6) * (ev_lat / 1e3)
                     continue
             if fid in discovered_families:
-                if iid not in encoded_inputs_shortcut:
+                if ck not in encoded_inputs_shortcut:
                     e_c = float(ev["shortcut_E_ms"])
                     tot_E += e_c
                     ev_lat += e_c
-                    encoded_inputs_shortcut.add(iid)
+                    encoded_inputs_shortcut.add(ck)
                 c_s = float(ev["shortcut_C_ms"])
                 a_s = float(ev["shortcut_A_ms"])
                 tot_C += c_s
                 tot_A += a_s
                 ev_lat += c_s + a_s
                 peak_bytes = max(peak_bytes, int(ev["shortcut_peak_bytes"]))
-                current_mode_by_input[iid] = "shortcut"
+                current_mode_by_input[ck] = "shortcut"
             else:
                 c_d = float(ev["direct_ms"])
                 tot_C += c_d
                 ev_lat += c_d
-                current_mode_by_input[iid] = "direct"
+                current_mode_by_input[ck] = "direct"
         elif want_mode == "lazy_cache":
-            prev_h = cached_horizon.get(iid, -1)
+            prev_h = cached_horizon.get(ck, -1)
             if h_ev <= prev_h:
                 c_hit = float(ev["cached_hit_ms"])
                 tot_C += c_hit
@@ -413,14 +447,14 @@ def simulate_causal_query_stream_policy(
                 tot_U += u_c
                 tot_C += float(ev["cached_hit_ms"])
                 ev_lat += u_c + float(ev["cached_hit_ms"])
-                cached_horizon[iid] = h_ev
+                cached_horizon[ck] = h_ev
             peak_bytes = max(peak_bytes, int(ev["cached_peak_bytes"]))
-            current_mode_by_input[iid] = "lazy_cache"
+            current_mode_by_input[ck] = "lazy_cache"
         else:
             c_d = float(ev["direct_ms"])
             tot_C += c_d
             ev_lat += c_d
-            current_mode_by_input[iid] = "direct"
+            current_mode_by_input[ck] = "direct"
 
         per_event_lat.append(ev_lat)
         mem_mb_s += (peak_bytes / 1e6) * (ev_lat / 1e3)

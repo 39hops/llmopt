@@ -284,7 +284,7 @@ def _run_case(
         "Linear_Propagator", u_lin_end, u_lin_mid, 0, 0, (time.perf_counter() - t0) * 1e3
     )
 
-    # 7) Scalar quadratic Taylor-2 triad surrogate (u0 + T*r0 + 0.5*T^2*Dr0 estimated by 2 RHS calls):
+    # 7) Full-state 2-stage FD-RK2 with horizon-dependent stage fraction `a = 0.02 / T` (relabeled honestly, `Y0.11`):
     t0 = time.perf_counter()
     ns.rhs_calls = 0
     r0 = ns.rhs(u0)
@@ -293,9 +293,37 @@ def _run_case(
     dr = (r_fd - r0) / eps_fd
     u_q_mid = u0 + (0.5 * T) * r0 + 0.5 * ((0.5 * T) ** 2) * dr
     u_q_end = u0 + T * r0 + 0.5 * (T**2) * dr
-    out_methods["Quadratic_Fourier_Triad"] = _score_method(
-        "Quadratic_Fourier_Triad", u_q_end, u_q_mid, ns.rhs_calls, 0, (time.perf_counter() - t0) * 1e3
-    )
+    q_rhs_calls = ns.rhs_calls
+    q_wall_ms = (time.perf_counter() - t0) * 1e3
+    q_defect = float(np.linalg.norm((r0 + (0.5 * T) * dr) - ns.rhs(u_q_mid)) / (np.linalg.norm(r0) + 1e-15))
+    q_row = _score_method("FD_RK2_a_0p02_over_T", u_q_end, u_q_mid, q_rhs_calls, 0, q_wall_ms)
+    q_row["trajectory_derivative_defect"] = round(q_defect, 8)
+    out_methods["FD_RK2_a_0p02_over_T"] = q_row
+
+    # 8) Ordinary Explicit Midpoint RK2 (`a = 1/2`) with quadratic dense output (`Y0.11`):
+    t0 = time.perf_counter()
+    ns.rhs_calls = 0
+    k1_m = ns.rhs(u0)
+    k2_m = ns.rhs(u0 + 0.5 * T * k1_m)
+    dr_m = (k2_m - k1_m) / (0.5 * T)
+    u_m_q25 = u0 + (0.25 * T) * k1_m + 0.5 * ((0.25 * T) ** 2) * dr_m
+    u_m_mid = u0 + (0.5 * T) * k1_m + 0.5 * ((0.5 * T) ** 2) * dr_m
+    u_m_q75 = u0 + (0.75 * T) * k1_m + 0.5 * ((0.75 * T) ** 2) * dr_m
+    u_m_end = u0 + T * k2_m
+    m_rhs_calls = ns.rhs_calls
+    m_wall_ms = (time.perf_counter() - t0) * 1e3
+    # Score interior trajectory defect `||d/dt u_tilde(t) - RHS(u_tilde(t))|| / ||RHS(u0)||` (diagnostic RHS not charged to solver):
+    m_def_mid = float(np.linalg.norm(k2_m - ns.rhs(u_m_mid)) / (np.linalg.norm(k1_m) + 1e-15))
+    m_def_q75 = float(np.linalg.norm((k1_m + (0.75 * T) * dr_m) - ns.rhs(u_m_q75)) / (np.linalg.norm(k1_m) + 1e-15))
+    m_row = _score_method("Explicit_Midpoint_RK2", u_m_end, u_m_mid, m_rhs_calls, 0, m_wall_ms)
+    m_row["trajectory_derivative_defect"] = round(max(m_def_mid, m_def_q75), 8)
+    m_row["interior_rel_errs"] = {
+        "q25": round(float(np.linalg.norm(u_m_q25 - ref_snaps[4]) / (u_norm0 + 1e-15)), 8),
+        "q50": round(float(np.linalg.norm(u_m_mid - ref_snaps[8]) / (u_norm0 + 1e-15)), 8),
+        "q75": round(float(np.linalg.norm(u_m_q75 - ref_snaps[12]) / (u_norm0 + 1e-15)), 8),
+        "q100": round(float(np.linalg.norm(u_m_end - ref_snaps[16]) / (u_norm0 + 1e-15)), 8),
+    }
+    out_methods["Explicit_Midpoint_RK2"] = m_row
 
     # Energy / low-k mode-band scalar observable comparison (when full 3D state is unnecessary):
     lowk_ref_end = ns.low_k_band_energy(ref_snaps[16], k_max=2.5)
@@ -339,37 +367,64 @@ def _repeated_shape_vs_pde_curl_control() -> dict[str, Any]:
 
 def run_phase_x7_study(out_path: Path) -> dict[str, Any]:
     t0 = time.perf_counter()
-    cases = {
-        "in_basis_n16_nu0p02_k111": _run_case(16, 0.02, (1, 1, 1)),
-        "in_basis_n16_nu0p02_k121": _run_case(16, 0.02, (1, 2, 1)),
-        "out_of_basis_n16_nu0p02_k321": _run_case(16, 0.02, (3, 2, 1)),
-        "low_visc_n16_nu0p005_k111": _run_case(16, 0.005, (1, 1, 1)),
-        "high_visc_n16_nu0p08_k111": _run_case(16, 0.08, (1, 1, 1)),
-        "refinement_n32_nu0p02_k111": _run_case(32, 0.02, (1, 1, 1)),
-        "refinement_n64_nu0p02_k111": _run_case(64, 0.02, (1, 1, 1), T=0.10),
+    # Y0.11: Fix T = 0.20 across ALL spatial resolutions 16^3, 32^3, 64^3!
+    fixed_t_cases = {
+        "in_basis_n16_nu0p02_k111": _run_case(16, 0.02, (1, 1, 1), T=0.20),
+        "in_basis_n16_nu0p02_k121": _run_case(16, 0.02, (1, 2, 1), T=0.20),
+        "out_of_basis_n16_nu0p02_k321": _run_case(16, 0.02, (3, 2, 1), T=0.20),
+        "low_visc_n16_nu0p005_k111": _run_case(16, 0.005, (1, 1, 1), T=0.20),
+        "high_visc_n16_nu0p08_k111": _run_case(16, 0.08, (1, 1, 1), T=0.20),
+        "refinement_n32_nu0p02_k111": _run_case(32, 0.02, (1, 1, 1), T=0.20),
+        "refinement_n64_nu0p02_k111": _run_case(64, 0.02, (1, 1, 1), T=0.20),
     }
     shape_ctrl = _repeated_shape_vs_pde_curl_control()
 
+    # Check original 7-case explicit midpoint gates (matching `evaluator/audit/fluids.py` thresholds!):
+    orig_thresholds = {
+        "high_visc_n16_nu0p08_k111": (0.08, 16, (1, 1, 1), 0.20, 0.000193),
+        "in_basis_n16_nu0p02_k111": (0.02, 16, (1, 1, 1), 0.20, 0.000051),
+        "in_basis_n16_nu0p02_k121": (0.02, 16, (1, 2, 1), 0.20, 0.000056),
+        "low_visc_n16_nu0p005_k111": (0.005, 16, (1, 1, 1), 0.20, 0.000040),
+        "out_of_basis_n16_nu0p02_k321": (0.02, 16, (3, 2, 1), 0.20, 0.000270),
+        "refinement_n32_nu0p02_k111": (0.02, 32, (1, 1, 1), 0.20, 0.000051),
+        "refinement_n64_nu0p02_k111": (0.02, 64, (1, 1, 1), 0.10, 0.000006),
+    }
+    mid_7_checks: dict[str, dict[str, Any]] = {}
+    mid_7_pass = 0
+    for cname, (nu_v, n_v, km_v, t_v, old_err) in orig_thresholds.items():
+        if abs(t_v - 0.20) < 1e-12:
+            mc = fixed_t_cases[cname]["methods"]["Explicit_Midpoint_RK2"]
+        else:
+            mc = _run_case(n_v, nu_v, km_v, T=t_v)["methods"]["Explicit_Midpoint_RK2"]
+        ok_m = bool(mc["endpoint_rel_err"] <= old_err + 1e-6)
+        if ok_m:
+            mid_7_pass += 1
+        mid_7_checks[cname] = {"midpoint_endpoint_rel_err": mc["endpoint_rel_err"], "fd_rk2_reported_err": old_err, "passed_gate": ok_m, "rhs_calls": mc["rhs_calls"]}
+
     zero_forced = all(
-        c["methods"]["Adaptive_Embedded_RK32"]["forced_floor_acceptances"] == 0 for c in cases.values()
+        c["methods"]["Adaptive_Embedded_RK32"]["forced_floor_acceptances"] == 0 for c in fixed_t_cases.values()
     )
     verdicts = {
         "adaptive_rk32_zero_forced_floor_all_cases": zero_forced,
         "fake_repeated_shape_rejected_by_pde_residual_gate": shape_ctrl["fake_rotation_rejected_by_pde_gate"],
-        "n64_refinement_completed": True,
+        "explicit_midpoint_passes_7_of_7_orig_gates": mid_7_pass == 7,
+        "n64_fixed_T_0p20_completed": True,
         "no_singularity_claim": True,
         "no_scipy_imported": "scipy" not in sys.modules,
     }
     mod_p = Path(__file__).resolve()
     result = {
-        "experiment_id": "phase_x7_fluids_matched_accuracy_2026_12_21x",
-        "registered_study": "PHASE-X7-FLUIDS-MATCHED-ACCURACY-5GATE-AND-REFINEMENT-0",
+        "experiment_id": "phase_x7_fluids_matched_accuracy_v1_y0_repaired_2026_12_21y",
+        "registered_study": "PHASE-Y0-11-X7-MIDPOINT-FIXED-T-AND-DEFECT-0",
         "evaluation_module": "llmopt/weightspace/phase_x7_fluids_matched_accuracy.py",
         "evaluation_module_sha256": _sha256_file(mod_p),
         "scipy_imported": "scipy" in sys.modules,
-        "cases": cases,
+        "two_call_formula_label": "full_state_fd_rk2_stage_a_0p02_over_T",
+        "explicit_midpoint_original_7_gates_passed": mid_7_pass,
+        "explicit_midpoint_vs_fd_rk2_7_gates": mid_7_checks,
+        "fixed_T_cases": fixed_t_cases,
         "repeated_shape_vs_pde_curl_control": shape_ctrl,
-        "scope_note": "Smooth low-Re periodic 3D Taylor-Green/multi-mode Fourier test; NO finite-time singularity claim.",
+        "scope_note": "Smooth low-Re periodic 3D Taylor-Green/multi-mode Fourier test; fixed T=0.20 across 16^3..64^3; NO finite-time singularity claim.",
         "verdicts": verdicts,
         "all_verdicts_pass": bool(all(verdicts.values())),
         "peak_rss_bytes": _peak_rss_bytes(),

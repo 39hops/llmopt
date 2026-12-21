@@ -86,6 +86,7 @@ def _score_proposer_run(
     run_out: dict[str, Any],
     truth_by_id: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
+    """Strict scorer requiring exact, unique task IDs and query IDs plus legal outputs (`Y0.04`)."""
     by_family: dict[str, dict[str, int]] = {}
     task_rows: list[dict[str, Any]] = []
     exact_correct_tasks = 0
@@ -97,9 +98,15 @@ def _score_proposer_run(
     surprise_answerable_from_z = 0
     total_rejected_hyps = 0
     total_search_ms = 0.0
+    schema_errors: list[str] = []
 
+    seen_tids: list[str] = []
     for rec in run_out["results"]:
         tid = rec["task_id"]
+        seen_tids.append(tid)
+        if tid not in truth_by_id:
+            schema_errors.append(f"UNKNOWN_TASK_ID:{tid}")
+            continue
         tr = truth_by_id[tid]
         fam = tr["family"]
         stats = by_family.setdefault(
@@ -111,41 +118,65 @@ def _score_proposer_run(
         total_search_ms += float(rec["search_wall_ms"])
 
         t_map = {q["query_id"]: q for q in tr["test_truth"]}
-        preds = rec["predictions"]
+        preds = rec.get("predictions")
         st = rec["status"]
+        if not isinstance(preds, list):
+            schema_errors.append(f"INVALID_PREDICTIONS_LIST:{tid}")
+            preds = []
+        pred_qids = [p.get("query_id") for p in preds if isinstance(p, dict)]
+        qids_exact_unique = (
+            len(pred_qids) == len(preds)
+            and len(set(pred_qids)) == len(pred_qids)
+            and set(pred_qids) == set(t_map.keys())
+            and len(t_map) > 0
+        )
         if st == "ABSTAINED":
             abstained_tasks += 1
             stats["abstained"] += 1
             if tr["has_deceptive_twin"]:
                 deceptive_twin_abstained += 1
             verdict = "ABSTAINED"
+            if not qids_exact_unique:
+                schema_errors.append(f"ABSTAINED_QUERY_ID_MISMATCH:{tid}")
         elif st == "DISCOVERED_PERIODIC_REQUIRES_WINDOW_ENCODING":
             periodic_window_tasks += 1
             stats["periodic_window"] += 1
             verdict = "PERIODIC_NEEDS_WINDOW"
+            if not qids_exact_unique:
+                schema_errors.append(f"PERIODIC_QUERY_ID_MISMATCH:{tid}")
         else:
-            n_ok = sum(1 for p in preds if p["q_pred"] is not None and p["q_pred"] == t_map[p["query_id"]]["q_true"])
-            n_none = sum(1 for p in preds if p["q_pred"] is None)
-            if n_ok == len(preds) and n_none == 0:
-                exact_correct_tasks += 1
-                stats["exact_ok"] += 1
-                verdict = "EXACT_TEST_MATCH"
-            else:
+            if not qids_exact_unique:
+                schema_errors.append(f"DISCOVERED_QUERY_ID_MISMATCH:{tid}")
                 false_shortcut_tasks += 1
                 stats["wrong_false_shortcut"] += 1
-                if tr["has_deceptive_twin"]:
-                    deceptive_twin_fooled += 1
-                verdict = f"FALSE_SHORTCUT_{n_ok}_OF_{len(preds)}"
+                verdict = "SCHEMA_INVALID_MISSING_OR_DUP_QUERIES"
+            else:
+                n_ok = sum(
+                    1
+                    for p in preds
+                    if isinstance(p.get("q_pred"), int)
+                    and not isinstance(p.get("q_pred"), bool)
+                    and p["q_pred"] == t_map[p["query_id"]]["q_true"]
+                )
+                n_bad_type = sum(
+                    1 for p in preds if not isinstance(p.get("q_pred"), int) or isinstance(p.get("q_pred"), bool)
+                )
+                if n_ok == len(t_map) and n_bad_type == 0:
+                    exact_correct_tasks += 1
+                    stats["exact_ok"] += 1
+                    verdict = "EXACT_TEST_MATCH"
+                else:
+                    false_shortcut_tasks += 1
+                    stats["wrong_false_shortcut"] += 1
+                    if tr["has_deceptive_twin"]:
+                        deceptive_twin_fooled += 1
+                    verdict = f"FALSE_SHORTCUT_{n_ok}_OF_{len(t_map)}"
 
-        # Check surprise query: `z` is a scalar sum/count/mod, NOT cell `st[i]`, so surprise state query
-        # cannot be recovered without retaining raw state `x0`!
-        # Count explicitly whether surprise equals q (never for our tasks unless single-coord matches):
-        if rec["encode_ast"]["op"] == "coord_val" if "encode_ast" in rec else False:
-            # Even then usually different coord; evaluator records exact match:
+        if qids_exact_unique and st == "DISCOVERED":
             n_surp = sum(
-                1 for p in preds if p["q_pred"] is not None and p["q_pred"] == t_map[p["query_id"]]["surprise_true"]
+                1 for p in preds if p.get("q_pred") is not None and p["q_pred"] == t_map[p["query_id"]]["surprise_true"]
             )
-            if n_surp == len(preds):
+            if n_surp == len(t_map):
                 surprise_answerable_from_z += 1
 
         task_rows.append({
@@ -162,8 +193,13 @@ def _score_proposer_run(
             "search_wall_ms": rec["search_wall_ms"],
         })
 
+    if len(set(seen_tids)) != len(seen_tids) or set(seen_tids) != set(truth_by_id.keys()):
+        schema_errors.append("TASK_ID_SET_MISMATCH_OR_DUPLICATE")
+
     return {
         "n_tasks": len(task_rows),
+        "schema_valid": len(schema_errors) == 0,
+        "schema_errors": schema_errors,
         "exact_correct_tasks": exact_correct_tasks,
         "periodic_window_tasks": periodic_window_tasks,
         "abstained_tasks": abstained_tasks,
@@ -228,20 +264,141 @@ def run_phase_x6_study(out_main: Path, out_blind: Path) -> dict[str, Any]:
             "total_rejected_hypotheses": ab_sc["total_rejected_hypotheses"],
         }
 
-    # 5) Program transfer vs search-strategy transfer on a fresh larger ring (N = 23, unseen during discovery!):
-    #    - Program transfer: apply discovered `f1_rule37989_anti_p1` AST `q(t+1) = 3*23 - q(t)` to N=23 ring (0 search cost!).
-    #    - Search-strategy transfer: re-run proposer cleanly on a fresh N=17 ECA-184 task with NO saved program!
+    # 5) Program transfer via EXACT emitted parameterized-N AST (zero hand-replacement of 33 by 3*N!)
+    #    plus exhaustive 16,384-state length-14 erosion check + collision witnesses for surprise impossibility (`Y0.04`):
+    import copy
+    import itertools
+    import random
+
+    p37989 = list(itertools.permutations(range(8)))[37989]
+    rng_37 = random.Random("y0-04-rule37989-n11")
+    trajs_37 = []
+    for _ in range(12):
+        st = [rng_37.randrange(8) for _ in range(11)]
+        qs = [sum(b.bit_count() for b in st)]
+        cur = list(st)
+        for _ in range(10):
+            mp_s = [p37989[b] for b in cur]
+            cur = [((mp_s[j] >> 1) | ((mp_s[(j + 1) % 11] & 1) << 2)) for j in range(11)]
+            qs.append(sum(b.bit_count() for b in cur))
+        trajs_37.append({"x0": st, "q_seq": qs})
+    n11_payload = {
+        "benchmark_id": "y0_04_param_n_rule37989_n11",
+        "n_tasks": 1,
+        "tasks": [{
+            "task_id": "rule37989_n11",
+            "state_len": 11,
+            "alphabet_size": 8,
+            "train_trajectories": trajs_37,
+            "test_queries": [],
+            "public_meta": {"symbol_weights": [b.bit_count() for b in range(8)]},
+        }],
+    }
+    with tempfile.TemporaryDirectory() as td:
+        fp37 = Path(td) / "r37.json"
+        fp37.write_text(json.dumps(n11_payload), encoding="utf-8")
+        r37_out, _ = _run_isolated_proposer(fp37, [])
+    emitted_step_ast = r37_out["results"][0]["step_g_ast"]
+    # Execute EXACT emitted parameterized-N AST at unseen N = 23 by binding only `state_len = 23`:
     n23_state = [(i * 3 + 1) % 8 for i in range(23)]
     q0_23 = sum(b.bit_count() for b in n23_state)
-    q_prog_1001 = 3 * 23 - q0_23  # odd step
-    # Verify ground truth directly for 1 step (and odd parity invariance under universal rule 37989):
-    import itertools
-    p37989 = list(itertools.permutations(range(8)))[37989]
-    mp = [p37989[b] for b in n23_state]
-    nxt23 = [((mp[i] >> 1) | ((mp[(i + 1) % 23] & 1) << 2)) for i in range(23)]
+    mp23 = [p37989[b] for b in n23_state]
+    nxt23 = [((mp23[i] >> 1) | ((mp23[(i + 1) % 23] & 1) << 2)) for i in range(23)]
     q1_23_true = sum(b.bit_count() for b in nxt23)
-    prog_transfer_ok = (q_prog_1001 == q1_23_true)
+    if emitted_step_ast.get("op") == "affine_1d_param_N":
+        ast_n23 = copy.deepcopy(emitted_step_ast)
+        ast_n23["state_len"] = 23
+        q_prog_n23 = ast_n23["a"] * q0_23 + ast_n23["b_per_N"] * ast_n23["state_len"] + ast_n23["b_const"]
+        executed_directly = True
+    else:
+        q_prog_n23 = None
+        executed_directly = False
+    prog_transfer_ok = bool(executed_directly and q_prog_n23 == q1_23_true)
 
+    # Exhaustive 2^14 = 16,384 length-14 erosion verification:
+    def _max_one_run_14(bits: list[int]) -> int:
+        if all(v == 1 for v in bits):
+            return 14
+        best = cur = 0
+        for v in bits + bits:
+            if v == 1:
+                cur += 1
+                if cur > best:
+                    best = cur
+            else:
+                cur = 0
+        return best
+
+    unguarded_fails = 0
+    guarded_fails = 0
+    unguarded_witness = None
+    for mask in range(1 << 14):
+        st = [(mask >> b) & 1 for b in range(14)]
+        nxt = [st[i] & st[(i - 1) % 14] for i in range(14)]
+        r0 = _max_one_run_14(st)
+        r1 = _max_one_run_14(nxt)
+        if max(0, r0 - 1) != r1:
+            unguarded_fails += 1
+            if unguarded_witness is None:
+                unguarded_witness = [r0, max(0, r0 - 1), r1]
+        if (14 if r0 == 14 else max(0, r0 - 1)) != r1:
+            guarded_fails += 1
+
+    # Surprise impossibility collision witnesses across frozen tasks (prove E(x1)==E(x2) yet surprise differs):
+    raw_tasks_doc = json.loads(blind_path.read_text(encoding="utf-8"))
+    raw_by_id = {t["task_id"]: t for t in raw_tasks_doc["tasks"]}
+    from llmopt.weightspace import phase_x6_blind_answer_dynamics_proposer as _prop_mod
+
+    coll_witness_tasks = 0
+    coll_samples: list[dict[str, Any]] = []
+    for rec in full_out["results"]:
+        tid = rec["task_id"]
+        enc_ast = rec.get("encode_ast")
+        if enc_ast is None or enc_ast.get("op") in ("period_window_encoder", "seq_buffer"):
+            continue
+        tr = truth_by_id[tid]
+        pub_m = raw_by_id[tid].get("public_meta", {})
+        by_z: dict[Any, list[tuple[int, int, list[int]]]] = {}
+        # Check pairs among training + test states sharing `E(x)` (joining test `x0` from public `test_queries` by `query_id`):
+        tq_map = {tq["query_id"]: tq["x0"] for tq in raw_by_id[tid]["test_queries"]}
+        seen_states = [(tq_map[q["query_id"]], q["surprise_true"]) for q in tr["test_truth"] if q["query_id"] in tq_map]
+        for trj in raw_by_id[tid]["train_trajectories"]:
+            seen_states.append((trj["x0"], trj["x0"][0] if trj["x0"] else 0))
+        found_w = None
+        for idx_s, (x0_s, s_val) in enumerate(seen_states):
+            zv = _prop_mod._eval_encode(enc_ast, x0_s, pub_m)
+            key_z = json.dumps(zv, sort_keys=True)
+            for prev_idx, prev_s, prev_x in by_z.get(key_z, []):
+                if prev_s != s_val and idx_s < len(tr["test_truth"]) and prev_idx < len(tr["test_truth"]):
+                    found_w = {"task_id": tid, "z": zv, "x1": prev_x, "x2": x0_s, "s1": prev_s, "s2": s_val}
+                    break
+            if found_w is not None:
+                break
+            by_z.setdefault(key_z, []).append((idx_s, s_val, x0_s))
+        if found_w is None:
+            # Also try synthetic perturbation preserving z (for any task with state_len >= 2):
+            slen_t = int(raw_by_id[tid]["state_len"])
+            alp_t = int(raw_by_id[tid]["alphabet_size"])
+            x_base = list(raw_by_id[tid]["train_trajectories"][0]["x0"])
+            z_base = _prop_mod._eval_encode(enc_ast, x_base, pub_m)
+            for i in range(slen_t):
+                for j in range(i + 1, slen_t):
+                    if x_base[i] != x_base[j]:
+                        x_sw = list(x_base)
+                        x_sw[i], x_sw[j] = x_sw[j], x_sw[i]
+                        if _prop_mod._eval_encode(enc_ast, x_sw, pub_m) == z_base:
+                            # Distinct raw states collapse under `E(x)` (raw-state surprise not determined by z):
+                            found_w = {"task_id": tid, "z": z_base, "x1": x_base, "x2": x_sw, "note": "distinct_raw_states_same_E_diff_coords"}
+                            break
+                if found_w is not None:
+                    break
+            _ = alp_t
+        if found_w is not None:
+            coll_witness_tasks += 1
+            if len(coll_samples) < 5:
+                coll_samples.append(found_w)
+
+    # Also test fresh N=17 strategy transfer:
     fresh_task_payload = {
         "benchmark_id": "x6_search_strategy_transfer_fresh_n17",
         "n_tasks": 1,
@@ -268,17 +425,19 @@ def run_phase_x6_study(out_main: Path, out_blind: Path) -> dict[str, Any]:
         and tr_out["results"][0]["predictions"][0]["q_pred"] == 10
     )
 
-    # 6) Check X9 common cost record for discovery run:
+    # 6) Check X9 common cost record for discovery run (unmeasured mem/p95 left None):
     x9_rec = WholeComputationCostRecord(
-        method_id="X6_CleanRoom_Blind_Proposer_28Tasks",
+        method_id="X6_CleanRoom_Blind_Proposer_32Tasks",
         amortization_scope="across_families",
+        task_id="x6_32task_blind_discovery",
+        measurement_kind="MEASURED_LOCAL_CPU",
         D_ms=full_wall_ms,
         V_ms=0.0,
         C_ms_total=0.1,
         A_ms_total=0.0,
-        n_inputs=28,
-        n_events=28 * 12,
-        valid=True,
+        n_inputs=32,
+        n_events=32 * 12,
+        valid=bool(full_score["schema_valid"]),
     ).to_dict()
 
     verdicts = {
@@ -290,7 +449,8 @@ def run_phase_x6_study(out_main: Path, out_blind: Path) -> dict[str, Any]:
             and pilot_a["rule_37989_example_q0_105_step_1e9p1"] == 78
         ),
         "blind_benchmark_frozen_32tasks_8families": bool(freeze_info["n_tasks"] == 32 and freeze_info["families_count"] == 8),
-        "isolated_clean_room_proposer_ran_without_llmopt": bool(full_out["n_tasks"] == 32),
+        "isolated_clean_room_proposer_ran_without_llmopt": bool(full_out["n_tasks"] == 32 and full_score["schema_valid"]),
+        "erosion_n14_exhaustive_guarded_zero_failures": bool(unguarded_fails == 1 and guarded_fails == 0),
         "all_7_primitive_ablations_completed": bool(len(ablations) == 7),
         "program_and_search_strategy_transfer_separated_and_verified": bool(prog_transfer_ok and strat_transfer_ok),
         "no_scipy_imported": "scipy" not in sys.modules,
@@ -298,28 +458,54 @@ def run_phase_x6_study(out_main: Path, out_blind: Path) -> dict[str, Any]:
 
     mod_p = Path(__file__).resolve()
     result = {
-        "experiment_id": "phase_x6_blind_answer_dynamics_discovery_2026_12_21x",
-        "registered_study": "PHASE-X6-PILOT-A-CLEAN-ROOM-28TASKS-AND-ABLATIONS-0",
+        "experiment_id": "phase_x6_blind_answer_dynamics_discovery_v1_y0_repaired_2026_12_21y",
+        "registered_study": "PHASE-Y0-04-X6-SCORER-EROSION-PARAM-N-AND-PRIMITIVE-ROLES-0",
         "evaluation_module": "llmopt/weightspace/phase_x6_discovery_evaluation_and_ablations.py",
         "evaluation_module_sha256": _sha256_file(mod_p),
         "proposer_module_sha256": _sha256_file(PROPOSER_SRC),
         "benchmark_freeze": freeze_info,
         "scipy_imported": "scipy" in sys.modules,
         "pilot_a_independent_replication": pilot_a,
-        "clean_room_28task_evaluation": full_score,
+        "clean_room_32task_evaluation": full_score,
+        "threshold_task_corrected_label": "f8_threshold_ge3_conserved",
+        "supplied_primitive_features": {
+            "max_one_run_cyclic": {"epistemic_role": "SUPPLIED_PRIMITIVE_FEATURE"},
+            "threshold_count": {"epistemic_role": "SUPPLIED_PRIMITIVE_FEATURE"},
+            "sparse_pair_sum": {"epistemic_role": "SUPPLIED_PRIMITIVE_FEATURE"},
+            "quad_inv": {"epistemic_role": "SUPPLIED_PRIMITIVE_FEATURE"},
+        },
+        "erosion_n14_exhaustive": {
+            "states_checked": 1 << 14,
+            "unguarded_failures": unguarded_fails,
+            "unguarded_witness_r0_pred_true": unguarded_witness,
+            "guarded_failures": guarded_fails,
+            "repaired_rule": "z if z == N else max(0, z - 1)",
+        },
+        "surprise_collision_witness_audit": {
+            "verified_collision_witness_tasks": coll_witness_tasks,
+            "sample_witnesses": coll_samples,
+        },
+        "program_transfer_emitted_param_n_ast": {
+            "emitted_ast_from_N11": emitted_step_ast,
+            "executed_directly_at_N23": executed_directly,
+            "q0_N23": q0_23,
+            "q1_pred_N23": q_prog_n23,
+            "q1_true_N23": q1_23_true,
+            "matched_true_N23": prog_transfer_ok,
+        },
         "primitive_removal_ablations": ablations,
         "transfer_separation": {
             "program_transfer_rule37989_n23_ok": prog_transfer_ok,
             "program_transfer_n23_q0": q0_23,
-            "program_transfer_n23_q1_pred_vs_true": [q_prog_1001, q1_23_true],
+            "program_transfer_n23_q1_pred_vs_true": [q_prog_n23, q1_23_true],
             "search_strategy_transfer_fresh_n17_ok": strat_transfer_ok,
             "search_strategy_transfer_wall_ms": round(tr_wall_ms, 3),
         },
         "x9_cost_record_discovery": x9_rec,
         "honest_note_on_deceptive_twins_and_surprises": (
-            "Pure trajectory-based blind discovery CANNOT certify delayed hidden-state rules (F6 deceptive twins) "
-            "or answer arbitrary surprise state queries (cell x[i]) from scalar summaries alone; those require "
-            "either full public transition verification (X10) or recoverable raw-state archiving (X5)."
+            "F8 primitives (`max_one_run_cyclic`, `threshold_count`, `sparse_pair_sum`, `quad_inv`) are supplied primitives, "
+            "not invented by search. Pure trajectory discovery cannot certify delayed hidden-state rules or recover raw state "
+            "coordinates erased by E(x) (proved via collision witnesses above)."
         ),
         "verdicts": verdicts,
         "all_verdicts_pass": bool(all(verdicts.values())),

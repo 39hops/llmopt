@@ -1,0 +1,197 @@
+{
+  "all_verdicts_pass": true,
+  "disjoint_fit_dev_test_verified": true,
+  "evaluation_module": "llmopt/weightspace/phase_y0_repair_runners.py",
+  "evaluation_module_sha256": "51d35ea6ff4fc18bce72b6b0b9cee3781c3563c20494435400f2640d4b5d3ac4",
+  "experiment_id": "phase_x1_future_token_prediction_cost_v1_y0_repaired_2026_12_21y",
+  "models": {
+    "Qwen2.5-0.5B-Instruct-4bit": {
+      "arms_by_k": {
+        "2": {
+          "Causal_Router_With_Recovery_Probe": {
+            "acceptance_rate": 0.898,
+            "exact_prompts": 4,
+            "fp16_tie_prompts": 0,
+            "non_tie_div_prompts": 0,
+            "probe_recoveries": 1,
+            "speedup_vs_minimal_greedy": 1.417,
+            "stage_ms": {
+              "draft": 0.0,
+              "rollback": 0.019,
+              "verify": 250.68
+            },
+            "throughput_tok_per_s": 302.86,
+            "total_emitted": 96,
+            "total_wall_ms": 316.983
+          },
+          "Charged_Koopman_Forecast": {
+            "acceptance_rate": 0.0714,
+            "exact_prompts": 4,
+            "fp16_tie_prompts": 0,
+            "non_tie_div_prompts": 0,
+            "probe_recoveries": 0,
+            "speedup_vs_minimal_greedy": 0.5755,
+            "stage_ms": {
+              "draft": 195.794,
+              "rollback": 0.43,
+              "verify": 503.586
+            },
+            "throughput_tok_per_s": 123.01,
+            "total_emitted": 96,
+            "total_wall_ms": 780.444
+          },
+          "Minimal_Greedy_1Tok": {
+            "acceptance_rate": 0.0,
+            "exact_prompts": 4,
+            "fp16_tie_prompts": 0,
+            "non_tie_div_prompts": 0,
+            "probe_recoveries": 0,
+            "speedup_vs_minimal_greedy": 1.0,
+            "stage_ms": {
+              "draft": 0.0,
+              "rollback": 0.0,
+              "verify": 0.0
+            },
+            "throughput_tok_per_s": 213.73,
+            "total_emitted": 96,
+            "total_wall_ms": 449.17
+          },
+          "Prompt_Lookup_Ngram": {
+            "acceptance_rate": 0.898,
+            "exact_prompts": 4,
+            "fp16_tie_prompts": 0,
+            "non_tie_div_prompts": 0,
+            "probe_recoveries": 0,
+            "speedup_vs_minimal_greedy": 1.3944,
+            "stage_ms": {
+              "draft": 0.0,
+              "rollback": 0.017,
+              "verify": 257.606
+            },
+            "throughput_tok_per_s": 298.02,
+            "total_emitted": 96,
+            "total_wall_ms": 322.124
+          },
+          "True_Precomputed_Prefix_Replay": {
+            "acceptance_rate": 0.0714,
+            "exact_prompts": 4,
+            "fp16_tie_prompts": 0,
+            "non_tie_div_prompts": 0,
+            "probe_recoveries": 0,
+            "speedup_vs_minimal_greedy": 0.7586,
+            "stage_ms": {
+              "draft": 0.0,
+              "rollback": 0.462,
+              "verify": 520.612
+            },
+            "throughput_tok_per_s": 162.13,
+            "total_emitted": 96,
+            "total_wall_ms": 592.105
+          }
+        }
+      },
+      "free_replay_forecaster_calls_inside_timer": 0,
+      "load_wall_s": 0.293,
+      "model_label": "Qwen2.5-0.5B-Instruct-4bit",
+      "setup_ridge_fit_only_ms": 1.854,
+      "snapshot": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3"
+    },
+    "Qwen3-30B-A3B-4bit": {
+      "arms_by_k": {
+        "2": {
+          "Causal_Router_With_Recovery_Probe": {
+            "acceptance_rate": 0.8696,
+            "exact_prompts": 4,
+            "fp16_tie_prompts": 0,
+            "non_tie_div_prompts": 0,
+            "probe_recoveries": 0,
+            "speedup_vs_minimal_greedy": 1.1273,
+            "stage_ms": {
+              "draft": 0.0,
+              "rollback": 0.039,
+              "verify": 993.136
+            },
+            "throughput_tok_per_s": 38.18,
+            "total_emitted": 64,
+            "total_wall_ms": 1676.418
+          },
+          "Charged_Koopman_Forecast": {
+            "acceptance_rate": 0.1099,
+            "exact_prompts": 4,
+            "fp16_tie_prompts": 0,
+            "non_tie_div_prompts": 0,
+            "probe_recoveries": 0,
+            "speedup_vs_minimal_greedy": 0.708,
+            "stage_ms": {
+              "draft": 218.86,
+              "rollback": 0.458,
+              "verify": 1773.532
+            },
+            "throughput_tok_per_s": 23.98,
+            "total_emitted": 64,
+            "total_wall_ms": 2669.354
+          },
+          "Minimal_Greedy_1Tok": {
+            "acceptance_rate": 0.0,
+            "exact_prompts": 4,
+            "fp16_tie_prompts": 0,
+            "non_tie_div_prompts": 0,
+            "probe_recoveries": 0,
+            "speedup_vs_minimal_greedy": 1.0,
+            "stage_ms": {
+              "draft": 0.0,
+              "rollback": 0.0,
+              "verify": 0.0
+            },
+            "throughput_tok_per_s": 33.87,
+            "total_emitted": 64,
+            "total_wall_ms": 1889.33
+          },
+          "Prompt_Lookup_Ngram": {
+            "acceptance_rate": 0.8696,
+            "exact_prompts": 4,
+            "fp16_tie_prompts": 0,
+            "non_tie_div_prompts": 0,
+            "probe_recoveries": 0,
+            "speedup_vs_minimal_greedy": 1.1231,
+            "stage_ms": {
+              "draft": 0.0,
+              "rollback": 0.06,
+              "verify": 1001.291
+            },
+            "throughput_tok_per_s": 38.04,
+            "total_emitted": 64,
+            "total_wall_ms": 1682.272
+          },
+          "True_Precomputed_Prefix_Replay": {
+            "acceptance_rate": 0.1099,
+            "exact_prompts": 4,
+            "fp16_tie_prompts": 0,
+            "non_tie_div_prompts": 0,
+            "probe_recoveries": 0,
+            "speedup_vs_minimal_greedy": 0.7679,
+            "stage_ms": {
+              "draft": 0.0,
+              "rollback": 0.5,
+              "verify": 1785.36
+            },
+            "throughput_tok_per_s": 26.01,
+            "total_emitted": 64,
+            "total_wall_ms": 2460.229
+          }
+        }
+      },
+      "free_replay_forecaster_calls_inside_timer": 0,
+      "load_wall_s": 5.362,
+      "model_label": "Qwen3-30B-A3B-4bit",
+      "setup_ridge_fit_only_ms": 3.011,
+      "snapshot": "d388dead1515f5e085ef7a0431dd8fadf0886c57"
+    }
+  },
+  "peak_rss_bytes": 1261191168,
+  "registered_study": "PHASE-Y0-07-X1-TRUE-REPLAY-AND-DISJOINT-SPLITS-0",
+  "router_has_abstention_recovery_probe": true,
+  "router_uses_prompt_category_cheat_init": false,
+  "scipy_imported": false,
+  "total_wall_s": 28.959
+}

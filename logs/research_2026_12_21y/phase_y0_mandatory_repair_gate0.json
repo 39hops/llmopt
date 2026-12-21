@@ -1,0 +1,191 @@
+{
+  "all_verdicts_pass": true,
+  "closed_count": 12,
+  "evaluation_module": "llmopt/weightspace/phase_y0_mandatory_repair_gate.py",
+  "evaluation_module_sha256": "e674b8457618b6f5a39f6c45bae03531d73e7bbf11e5863d47f9cdc14b5aed93",
+  "experiment_id": "phase_y0_mandatory_repair_gate_2026_12_21y",
+  "findings": [
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_01_x0_collected_node_ids_and_closure_mutations",
+        "tests/test_phase_x0_audit_regressions.py::test_x0_1_strict_int_boundaries_and_t3_780_rows",
+        "tests/test_phase_x0_audit_regressions.py::test_x0_2_w0_prefix_schema_prose_and_local_manifest_verifier",
+        "tests/test_phase_x0_audit_regressions.py::test_x0_3_w4_exact_prefix_keyed_replay_and_divergence_fields",
+        "tests/test_phase_x0_audit_regressions.py::test_x0_4_w13_strict_resume_validation_and_w8_positive_control_label",
+        "tests/test_phase_x0_audit_regressions.py::test_x0_5_w16_exact_274bit_dp_max_and_packed_roundtrip",
+        "tests/test_phase_x0_audit_regressions.py::test_x0_6_w16_causal_cache_all_ring_schedules_and_w15_zero_forced_accept"
+      ],
+      "finding_id": "Y0.01",
+      "new_claim_id": "Y0_01_X0_CLOSURE_COLLECTED_NODES_AND_MUTATIONS",
+      "old_claim_disposition": "AMENDED_SUPERSEDED",
+      "old_claim_id": "X0_AUDIT_CLOSURE_ALL_6_FINDINGS",
+      "old_failure_reproduced": "0/6 X0 node names matched committed tests; closure relied on summary flags.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x0_audit_closure_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "56dc118c0aefaa9983d976507773bea99d0d25573670120a35335eebf25babea",
+      "target": "X0",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_02_x2_exact_tie_lowest_vocab_id_all_permutations_and_nonfinite"
+      ],
+      "finding_id": "Y0.02",
+      "new_claim_id": "Y0_02_X2_LOWEST_ID_TIE_AND_FP_BOUNDS",
+      "old_claim_disposition": "WITHDRAWN_ERRATA",
+      "old_claim_id": "X2_RIVAL_SET_EXCLUSION_CERTS_AND_V151936",
+      "old_failure_reproduced": "Exact tie logits [4,4,-10,-5] certified wrong ID 1 instead of 0 under shortlist order.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x2_direct_decision_and_rival_sets_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "344f120a8baa858e1605cbfea571d6f71d502a09d0cfe21e47fb300203ea1b8c",
+      "target": "X2",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_03_x10_rejects_nonclosed_empty_controls_negative_err_and_ast_mismatch"
+      ],
+      "finding_id": "Y0.03",
+      "new_claim_id": "Y0_03_X10_CLOSED_DOMAIN_CONTROLS_AND_AST_CHECKER",
+      "old_claim_disposition": "AMENDED_SUPERSEDED",
+      "old_claim_id": "X10_AXIOM_ANSWER_CHECKER_AND_9_MUTATIONS",
+      "old_failure_reproduced": "Nonclosed {0} with F(x)=x+1, empty controls=[], and negative error -5 returned VERIFIED.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x10_axiom_answer_checker_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "52b0e3ca0fce0c50e4a11123bf920caefc1c35438a5c44abf29862c48f75fb85",
+      "target": "X10",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_04_x6_empty_preds_erosion_16384_and_param_n_ast_transfer"
+      ],
+      "finding_id": "Y0.04",
+      "new_claim_id": "Y0_04_X6_STRICT_SCORER_GUARDED_EROSION_AND_PARAM_N",
+      "old_claim_disposition": "AMENDED_SUPERSEDED",
+      "old_claim_id": "X6_PILOT_A_AND_32TASK_CLEAN_ROOM_DISCOVERY",
+      "old_failure_reproduced": "Empty predictions scored 20/32; unguarded erosion failed [1]*14 (13 vs 14); ge4 label; hand 3*23.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x6_blind_answer_dynamics_discovery_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "98745f3dbf243953696054e8ecfab6089f906bf386ab6d5cd9217fdf7f7d1554",
+      "target": "X6",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_05_and_y0_06_x9_binding_intercept_mutation_horizon_cache_and_cap"
+      ],
+      "finding_id": "Y0.05",
+      "new_claim_id": "Y0_05_INTEGRATED_ONESTEP_BINDING_AND_EXECUTED_FALLBACK",
+      "old_claim_disposition": "WITHDRAWN_ERRATA",
+      "old_claim_id": "X9_WHOLE_COMPUTATION_OPTIMIZER_AND_REVERSAL",
+      "old_failure_reproduced": "Period-2 check alone accepted wrong intercept; F6 twin & corrupted=0 hardcoded.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x_integrated_discovery_verify_optimize_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "0e42400250c0227f12447e4eb84d442fb0a4038bd5ea186dd4a13cd3d5b9ab74",
+      "target": "Integrated_X6_X10_X9",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_05_and_y0_06_x9_binding_intercept_mutation_horizon_cache_and_cap"
+      ],
+      "finding_id": "Y0.06",
+      "new_claim_id": "Y0_06_X9_SIMULATION_RETRACTED_AND_LIVE_RING_BENCH",
+      "old_claim_disposition": "WITHDRAWN_ERRATA",
+      "old_claim_id": "X9_WHOLE_COMPUTATION_OPTIMIZER_AND_REVERSAL",
+      "old_failure_reproduced": "2.60x live interpretation overstated simulation; cache jump 100->10000 stayed 1.66ms; unmeasured 0.0.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x9_whole_computation_optimizer_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "b03fd088de18ea88c968c6c50ccd2fb1f7a37dbfb16bd9f3c30803f94be24ceb",
+      "target": "X9",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_07_x1_true_precomputed_replay_zero_forecaster_calls"
+      ],
+      "finding_id": "Y0.07",
+      "new_claim_id": "Y0_07_X1_DISJOINT_ZERO_CALL_REPLAY_05B_30B",
+      "old_claim_disposition": "AMENDED_SUPERSEDED",
+      "old_claim_id": "X1_FUTURE_TOKEN_COST_05B_AND_30B",
+      "old_failure_reproduced": "Free_Replay_Koopman ran forecaster inside timer; fit overlapped prompts; category cheat init.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x1_future_token_prediction_cost_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "486b6aa5e55862b2239b3301065341321a564a9969a4d0f190adc8711ea294a8",
+      "target": "X1",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_08_x3_supervised_relabel_no_history_leak_and_real_latent_intervention"
+      ],
+      "finding_id": "Y0.08",
+      "new_claim_id": "Y0_08_X3_SUPERVISED_LABEL_AND_LATENT_INTERVENTION",
+      "old_claim_disposition": "AMENDED_SUPERSEDED",
+      "old_claim_id": "X3_REAL_MLX_CONT_VS_DISCRETE_V19_TO_V151936",
+      "old_failure_reproduced": "Parity trained at 0.25; history leaked; intervention hook was no-op; Direct mismatched.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x3_continuous_vs_discrete_scratch_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "0cdf7525e5bfa85bcb3c817860f94871f42acc40cc859e92873e00d8af4edd4c",
+      "target": "X3",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_09_x4_all_seeds_exported_reloaded_true_fp16_and_fused_int4"
+      ],
+      "finding_id": "Y0.09",
+      "new_claim_id": "Y0_09_X4_ALL_SEEDS_PACKED_RELOAD_TRUE_FP16_INT4",
+      "old_claim_disposition": "AMENDED_SUPERSEDED",
+      "old_claim_id": "X4_PALEY12_6ANGLE_WEIGHING_AND_METAL_LMS",
+      "old_failure_reproduced": "990,720 B/8.94x were estimates; only seed 101 reloaded; fresh model timed; fake INT4.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x4_paley_rotations_and_mixed_widths_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "b5173dbbf583b2b38c3c820be74cec47a0620d3baafe52c3c5dda14d1c19b8f7",
+      "target": "X4",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_10_x5_aligned_brier_and_consistent_cost_fixture"
+      ],
+      "finding_id": "Y0.10",
+      "new_claim_id": "Y0_10_X5_ALIGNED_BRIER_AND_ZLIB_STORAGE",
+      "old_claim_disposition": "REPRODUCED_QUALIFIED",
+      "old_claim_id": "X5_SURPRISE_OPTION_PRESERVATION_PDELTA_GT_C",
+      "old_failure_reproduced": "Off-by-1 Brier (0.21386 vs 0.209018); 0.633 vs 0.61 avoided cost; 38.10 vs 34.92 oracle.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x5_surprise_option_preservation_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "e7aaaf92e3923930a97ce7311235b8d8108e0855da83d51194668e63b79abac4",
+      "target": "X5",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_11_x7_explicit_midpoint_fixed_t_and_defect"
+      ],
+      "finding_id": "Y0.11",
+      "new_claim_id": "Y0_11_X7_EXPLICIT_MIDPOINT_7OF7_AND_FIXED_T",
+      "old_claim_disposition": "AMENDED_SUPERSEDED",
+      "old_claim_id": "X7_FLUIDS_MATCHED_ACCURACY_5GATE_ZERO_FORCED",
+      "old_failure_reproduced": "FD-RK2 mislabeled Fourier triad; missing explicit midpoint; T halved at 64^3.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x7_fluids_matched_accuracy_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "f1b08f7794a88615e059c2cdd50fc59f033c1fdfa89b991bd58b49a6ab7ade4f",
+      "target": "X7",
+      "underlying_data_assertions_passed": true
+    },
+    {
+      "collected_pytest_node_ids": [
+        "tests/test_phase_y0_audit_gate.py::test_y0_12_x8_interval_prec_restored_retries_and_reciprocal_escape"
+      ],
+      "finding_id": "Y0.12",
+      "new_claim_id": "Y0_12_X8_INTERVAL_CONTEXT_RETRIES_AND_W_ESCAPE",
+      "old_claim_disposition": "AMENDED_SUPERSEDED",
+      "old_claim_id": "X8_PRECISION_RECENTERING_AND_PROJECTIVE_CHARTS",
+      "old_failure_reproduced": "mp.workprec left mp.iv.prec=53; 0 retries; 0 in w treated as proved escape.",
+      "superseding_receipt_relpath": "logs/research_2026_12_21y/phase_x8_measurement_and_representation_switching_v1_y0_repaired0.json",
+      "superseding_receipt_sha256": "262f168d477042b40501da4a51fc1f0a0135ceedf9d93072cf042a301d486ee5",
+      "target": "X8",
+      "underlying_data_assertions_passed": true
+    }
+  ],
+  "findings_count": 12,
+  "gate_open_for_y1_to_y12": true,
+  "mod5_minimum_width_theorem_status": "ON_HOLD_PENDING_EXTERNAL_REVIEW",
+  "pr33_expected_state": "OPEN_UNMERGED_AUTOMERGE_NULL",
+  "registered_study": "PHASE-Y0-MANDATORY-REPAIR-GATE-Y001-TO-Y012-0",
+  "scipy_imported": false,
+  "total_wall_s": 0.472,
+  "unresolved_findings": []
+}

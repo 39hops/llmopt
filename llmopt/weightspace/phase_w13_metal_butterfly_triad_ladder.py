@@ -2329,9 +2329,10 @@ def verify_w13_resume_record_strict(
     art_path: Path,
     expected: dict[str, Any],
 ) -> bool:
-    """Strictly validate a cached W13 training record before resuming (`X0.4`): checks artifact
-    file existence, exact SHA-256 of bytes on disk, corpus SHA-256, tokenizer SHA-256, seed,
-    operator code SHA-256, and training_config."""
+    """Strictly validate a cached W13 training record before resuming (`X0.4`, `Y0.01`): checks
+    artifact file existence, exact SHA-256 of bytes on disk, corpus SHA-256, tokenizer SHA-256,
+    seed, operator code SHA-256, training_config, and (when supplied in expected)
+    training_config_sha256 and dependency_versions."""
     if not art_path.is_file():
         return False
     req_keys = ("artifact_sha256", "train_corpus_sha256", "tokenizer_sha256", "seed", "operator_code_sha256", "training_config")
@@ -2342,6 +2343,13 @@ def verify_w13_resume_record_strict(
         return False
     for k in ("train_corpus_sha256", "tokenizer_sha256", "seed", "operator_code_sha256", "training_config"):
         if rec[k] != expected[k]:
+            return False
+    if "training_config_sha256" in expected:
+        cfg_sha = hashlib.sha256(json.dumps(rec["training_config"], sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+        if rec.get("training_config_sha256") != expected["training_config_sha256"] or cfg_sha != expected["training_config_sha256"]:
+            return False
+    if "dependency_versions" in expected:
+        if rec.get("dependency_versions") != expected["dependency_versions"]:
             return False
     return True
 

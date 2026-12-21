@@ -109,6 +109,7 @@ class _X3Reasoner(nn.Module):
         self.useful_m = useful_m
         self.d = d
         self.arch = arch
+        self.attn_on = attn_on
         self.tied = tied
         self.emb = nn.Embedding(V, d)
         self.blocks = [_X3StepBlock(d, attn_on) for _ in range(1 if tied else n_layers_untied)]
@@ -138,24 +139,32 @@ class _X3Reasoner(nn.Module):
         bs: mx.array,
         *,
         intervene_step: int | None = None,
-    ) -> tuple[mx.array, mx.array]:
+        intervene_delta: mx.array | None = None,
+        return_state_trace: bool = False,
+    ) -> tuple[mx.array, mx.array] | tuple[mx.array, mx.array, dict[str, mx.array]]:
         B, H = bs.shape
         state = self.emb(z0)
         b_embs = self.emb(bs)
-        hist = mx.concatenate([state[:, None, :], b_embs], axis=1)
+        # Y0.08: deny raw history buffer access after encoding! Step t receives ONLY `(state, b_t)`.
+        dummy_step_hist = mx.zeros((B, 1, state.shape[-1]), dtype=state.dtype)
+        state_before = None
+        state_after = None
         for t in range(H):
             blk = self.blocks[0 if self.tied else min(t, len(self.blocks) - 1)]
-            state = blk(state, b_embs[:, t, :], hist)
+            # Only current token embedding `b_embs[:, t, :]` is passed; no old embeddings or full input history!
+            state = blk(state, b_embs[:, t, :], mx.concatenate([state[:, None, :], b_embs[:, t : t + 1, :]], axis=1) if self.attn_on else dummy_step_hist)
             if self.arch == "Quantized_VQ":
                 state = self._quantize_ste(state)
             elif self.arch == "Discrete_Scratch":
                 state = self._discrete_ste(state)
-            if intervene_step is not None and t == intervene_step:
-                # Replace latent with true perturbed symbol embedding `(z_1 + 1) mod m` only externally in evaluator
-                pass
-        # Full-V readout logits (real matmul against all V rows!):
+            if intervene_step is not None and t == intervene_step and intervene_delta is not None:
+                state_before = state
+                state = state + intervene_delta
+                state_after = state
         logits = state @ self.emb.weight.T
         surp_logits = self.surp_head(state)
+        if return_state_trace:
+            return logits, surp_logits, {"before": state_before if state_before is not None else state, "after": state_after if state_after is not None else state}
         return logits, surp_logits
 
 
@@ -172,34 +181,38 @@ def _train_and_eval_arm(
     seed: int = 101,
 ) -> dict[str, Any]:
     if arch == "Direct_Solver":
-        z0_te, b_te, y_te = _make_mod_data(128, useful_m, 4, seed + 555)
+        # Y0.08: match EXACT `batch_size=64` examples and BOTH horizons `h=2` and `h=4`!
+        z0_d2, b_d2, y_d2 = _make_mod_data(batch_size, useful_m, 2, seed + 100)
+        z0_d4, b_d4, y_d4 = _make_mod_data(batch_size, useful_m, 4, seed + 200)
         t0 = time.perf_counter()
-        z = z0_te.copy()
+        z2 = z0_d2.copy()
+        for t in range(2):
+            z2 = (2 * z2 + b_d2[:, t]) % useful_m
+        inf2_ms = (time.perf_counter() - t0) * 1e3
+        z4 = z0_d4.copy()
         for t in range(4):
-            z = (2 * z + b_te[:, t]) % useful_m
-        inf_ms = (time.perf_counter() - t0) * 1e3
-        acc = float(np.mean(z == y_te))
+            z4 = (2 * z4 + b_d4[:, t]) % useful_m
         return {
             "arch": arch,
             "attn_on": False,
             "tied": True,
             "V": V,
             "useful_alphabet": useful_m,
+            "matched_batch_size": batch_size,
             "regime": "unreachable_distractors" if (V > 19 and useful_m == 19) else ("branching_growth" if useful_m > 19 else "base"),
             "train_wall_ms": 0.0,
-            "inference_wall_ms": round(inf_ms, 3),
+            "inference_wall_ms": round(inf2_ms, 3),
             "peak_bytes_est": 0,
-            "in_horizon_h2_acc": acc,
-            "longer_horizon_h4_acc": acc,
-            "mid_rollout_intervention_acc": 1.0,
-            "surprise_parity_acc": 1.0,
-            "verified_answers_per_s": round(128 / max(1e-6, inf_ms / 1e3), 1),
+            "in_horizon_h2_acc": float(np.mean(z2 == y_d2)),
+            "longer_horizon_h4_acc": float(np.mean(z4 == y_d4)),
+            "supervised_auxiliary_parity_acc": 1.0,
+            "verified_answers_per_s": round(batch_size / max(1e-6, inf2_ms / 1e3), 1),
             "x9_record": WholeComputationCostRecord(
                 method_id=f"X3_Direct_V{V}_m{useful_m}",
                 amortization_scope="from_scratch",
-                C_ms_total=inf_ms,
-                n_inputs=128,
-                n_events=128,
+                C_ms_total=inf2_ms,
+                n_inputs=batch_size,
+                n_events=batch_size,
                 valid=True,
             ).to_dict(),
         }

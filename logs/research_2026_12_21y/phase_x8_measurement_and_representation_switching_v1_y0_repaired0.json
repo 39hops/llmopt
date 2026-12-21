@@ -1,0 +1,503 @@
+{
+  "adaptive_narrow_boundary_fixture": {
+    "attempts": [
+      {
+        "bits": 53,
+        "effective_prec": [
+          53,
+          53
+        ],
+        "verdict": "FINITE_SURVIVAL",
+        "width_step40": 1.5543122344752192e-15
+      },
+      {
+        "bits": 128,
+        "effective_prec": [
+          128,
+          128
+        ],
+        "verdict": "FINITE_SURVIVAL",
+        "width_step40": 4.70197740328915e-38
+      }
+    ],
+    "c_im": "0.0",
+    "c_re": "0.25000000000000000001",
+    "effective_prec_matched_all_attempts": true,
+    "final_verdict": "FINITE_SURVIVAL",
+    "max_iter": 500,
+    "narrower_enclosure_verified": true,
+    "retries": 1
+  },
+  "all_verdicts_pass": true,
+  "binary64_vs_decimal_input_divergence": [
+    {
+      "binary64_effective_prec": [
+        256,
+        256
+      ],
+      "binary64_input_256bit_verdict": "INVARIANT_TRAPPING",
+      "decimal_256bit_verdict": "INVARIANT_TRAPPING",
+      "decimal_effective_prec": [
+        256,
+        256
+      ],
+      "diverged": false,
+      "point": "trapped_origin"
+    },
+    {
+      "binary64_effective_prec": [
+        256,
+        256
+      ],
+      "binary64_input_256bit_verdict": "INVARIANT_TRAPPING",
+      "decimal_256bit_verdict": "INVARIANT_TRAPPING",
+      "decimal_effective_prec": [
+        256,
+        256
+      ],
+      "diverged": false,
+      "point": "trapped_disk_edge"
+    },
+    {
+      "binary64_effective_prec": [
+        256,
+        256
+      ],
+      "binary64_input_256bit_verdict": "PROVED_ESCAPE",
+      "decimal_256bit_verdict": "PROVED_ESCAPE",
+      "decimal_effective_prec": [
+        256,
+        256
+      ],
+      "diverged": false,
+      "point": "escape_fast"
+    },
+    {
+      "binary64_effective_prec": [
+        256,
+        256
+      ],
+      "binary64_input_256bit_verdict": "FINITE_SURVIVAL",
+      "decimal_256bit_verdict": "FINITE_SURVIVAL",
+      "decimal_effective_prec": [
+        256,
+        256
+      ],
+      "diverged": false,
+      "point": "near_cusp_1e-6"
+    },
+    {
+      "binary64_effective_prec": [
+        256,
+        256
+      ],
+      "binary64_input_256bit_verdict": "PROVED_ESCAPE",
+      "decimal_256bit_verdict": "PROVED_ESCAPE",
+      "decimal_effective_prec": [
+        256,
+        256
+      ],
+      "diverged": false,
+      "point": "repelling_escape_m2"
+    },
+    {
+      "binary64_effective_prec": [
+        256,
+        256
+      ],
+      "binary64_input_256bit_verdict": "FINITE_SURVIVAL",
+      "decimal_256bit_verdict": "FINITE_SURVIVAL",
+      "decimal_effective_prec": [
+        256,
+        256
+      ],
+      "diverged": false,
+      "point": "feigenbaum_boundary"
+    },
+    {
+      "binary64_effective_prec": [
+        256,
+        256
+      ],
+      "binary64_input_256bit_verdict": "FINITE_SURVIVAL",
+      "decimal_256bit_verdict": "FINITE_SURVIVAL",
+      "decimal_effective_prec": [
+        256,
+        256
+      ],
+      "diverged": false,
+      "point": "period2_bulb_inside"
+    },
+    {
+      "binary64_effective_prec": [
+        256,
+        256
+      ],
+      "binary64_input_256bit_verdict": "INVARIANT_TRAPPING",
+      "decimal_256bit_verdict": "FINITE_SURVIVAL",
+      "decimal_effective_prec": [
+        256,
+        256
+      ],
+      "diverged": true,
+      "point": "binary_vs_dec_cusp_0p25_p_1e17"
+    }
+  ],
+  "causal_adaptive_iv_charged_retries": {
+    "rows": {
+      "binary_vs_dec_cusp_0p25_p_1e17": {
+        "attempts": [
+          {
+            "bits": 64,
+            "effective_prec": [
+              64,
+              64
+            ],
+            "last_width": 3.848917712323541e-18,
+            "verdict": "FINITE_SURVIVAL"
+          }
+        ],
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "FINITE_SURVIVAL",
+        "wall_ms": 4.637
+      },
+      "escape_fast": {
+        "attempts": [
+          {
+            "bits": 64,
+            "effective_prec": [
+              64,
+              64
+            ],
+            "last_width": 0.0,
+            "verdict": "PROVED_ESCAPE"
+          }
+        ],
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "PROVED_ESCAPE",
+        "wall_ms": 0.119
+      },
+      "feigenbaum_boundary": {
+        "attempts": [
+          {
+            "bits": 64,
+            "effective_prec": [
+              64,
+              64
+            ],
+            "last_width": 2.6042536183101817e-16,
+            "verdict": "FINITE_SURVIVAL"
+          }
+        ],
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "FINITE_SURVIVAL",
+        "wall_ms": 4.595
+      },
+      "near_cusp_1e-6": {
+        "attempts": [
+          {
+            "bits": 64,
+            "effective_prec": [
+              64,
+              64
+            ],
+            "last_width": 9.259086553026208e-17,
+            "verdict": "FINITE_SURVIVAL"
+          }
+        ],
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "FINITE_SURVIVAL",
+        "wall_ms": 47.316
+      },
+      "period2_bulb_inside": {
+        "attempts": [
+          {
+            "bits": 64,
+            "effective_prec": [
+              64,
+              64
+            ],
+            "last_width": 0.0,
+            "verdict": "FINITE_SURVIVAL"
+          }
+        ],
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "FINITE_SURVIVAL",
+        "wall_ms": 4.151
+      },
+      "repelling_escape_m2": {
+        "attempts": [
+          {
+            "bits": 64,
+            "effective_prec": [
+              64,
+              64
+            ],
+            "last_width": 2.168404344971009e-19,
+            "verdict": "PROVED_ESCAPE"
+          }
+        ],
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "PROVED_ESCAPE",
+        "wall_ms": 0.027
+      },
+      "trapped_disk_edge": {
+        "attempts": [
+          {
+            "bits": 64,
+            "effective_prec": [
+              64,
+              64
+            ],
+            "last_width": 0.0,
+            "verdict": "INVARIANT_TRAPPING"
+          }
+        ],
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "INVARIANT_TRAPPING",
+        "wall_ms": 0.015
+      },
+      "trapped_origin": {
+        "attempts": [
+          {
+            "bits": 64,
+            "effective_prec": [
+              64,
+              64
+            ],
+            "last_width": 0.0,
+            "verdict": "INVARIANT_TRAPPING"
+          }
+        ],
+        "retries": 0,
+        "used_bits": 64,
+        "verdict": "INVARIANT_TRAPPING",
+        "wall_ms": 0.024
+      }
+    },
+    "total_retries": 0
+  },
+  "chart_switch_preserves_step_count": true,
+  "evaluation_module": "llmopt/weightspace/phase_x8_measurement_and_representation_switching.py",
+  "evaluation_module_sha256": "f315d615f8be1aab3c1b1ac5c7083bfbd7b44870db4cba58b43c9ef70a7a3e8d",
+  "experiment_id": "phase_x8_measurement_and_representation_switching_v1_y0_repaired_2026_12_21y",
+  "fixed_53bit_iv": {
+    "binary_vs_dec_cusp_0p25_p_1e17": {
+      "bits": 53,
+      "effective_prec": [
+        53,
+        53
+      ],
+      "last_width": 7.382983113757291e-15,
+      "verdict": "FINITE_SURVIVAL",
+      "wall_ms": 4.639
+    },
+    "escape_fast": {
+      "bits": 53,
+      "effective_prec": [
+        53,
+        53
+      ],
+      "last_width": 0.0,
+      "verdict": "PROVED_ESCAPE",
+      "wall_ms": 0.168
+    },
+    "feigenbaum_boundary": {
+      "bits": 53,
+      "effective_prec": [
+        53,
+        53
+      ],
+      "last_width": 5.46229728115577e-13,
+      "verdict": "FINITE_SURVIVAL",
+      "wall_ms": 4.602
+    },
+    "near_cusp_1e-6": {
+      "bits": 53,
+      "effective_prec": [
+        53,
+        53
+      ],
+      "last_width": 1.9062529332813938e-13,
+      "verdict": "FINITE_SURVIVAL",
+      "wall_ms": 47.065
+    },
+    "period2_bulb_inside": {
+      "bits": 53,
+      "effective_prec": [
+        53,
+        53
+      ],
+      "last_width": 0.0,
+      "verdict": "FINITE_SURVIVAL",
+      "wall_ms": 4.169
+    },
+    "repelling_escape_m2": {
+      "bits": 53,
+      "effective_prec": [
+        53,
+        53
+      ],
+      "last_width": 4.440892098500626e-16,
+      "verdict": "PROVED_ESCAPE",
+      "wall_ms": 0.035
+    },
+    "trapped_disk_edge": {
+      "bits": 53,
+      "effective_prec": [
+        53,
+        53
+      ],
+      "last_width": 0.0,
+      "verdict": "INVARIANT_TRAPPING",
+      "wall_ms": 0.017
+    },
+    "trapped_origin": {
+      "bits": 53,
+      "effective_prec": [
+        53,
+        53
+      ],
+      "last_width": 0.0,
+      "verdict": "INVARIANT_TRAPPING",
+      "wall_ms": 0.104
+    }
+  },
+  "locked_v8_regression_check": {
+    "exact_match": true,
+    "expected_horizon_escapes": {
+      "T_100": 466,
+      "T_2400": 669,
+      "T_300": 592,
+      "T_900": 652
+    },
+    "expected_late_escapes": 203,
+    "measured_late_escapes": 203,
+    "measured_sum_across_3_windows": {
+      "T_100": 466,
+      "T_2400": 669,
+      "T_300": 592,
+      "T_900": 652
+    }
+  },
+  "orbit_recentering_perturbation": {
+    "effective_prec": [
+      128,
+      128
+    ],
+    "final_width": 2.1717258131441762e-36,
+    "status": "FINITE_SURVIVAL"
+  },
+  "peak_rss_bytes": 4902436864,
+  "projective_chart_vs_float64_overflow": {
+    "naive_float64_overflowed_within_10_steps": true,
+    "projective_w_1_over_z": {
+      "chart_switches": 1,
+      "effective_prec": [
+        128,
+        128
+      ],
+      "status": "PROVED_ESCAPE",
+      "step_trace_contiguous": true,
+      "steps_executed": 2,
+      "switch_step": 1
+    },
+    "reciprocal_zero_straddle_status": "UNKNOWN"
+  },
+  "registered_study": "PHASE-Y0-12-X8-INTERVAL-CONTEXT-AND-CHART-REPAIR-0",
+  "scipy_imported": false,
+  "total_wall_s": 0.331,
+  "verdicts": {
+    "adaptive_reduces_unknowns_vs_fixed53": true,
+    "all_4_verdict_classes_represented": true,
+    "chart_switch_preserves_step_count": true,
+    "effective_prec_matched_all_attempts": true,
+    "locked_v8_regression_466_592_652_669_203_present": true,
+    "narrow_fixture_enclosure_narrower": true,
+    "narrow_fixture_real_retries_gt_0": true,
+    "no_scipy_imported": true,
+    "projective_chart_prevents_float64_overflow": true,
+    "reciprocal_zero_straddle_unknown": true
+  },
+  "x9_cost_records": {
+    "causal_adaptive": {
+      "A_ms_total": 0.0,
+      "C_ms_total": 60.884084552526474,
+      "D_ms": 0.0,
+      "E_ms_total": 0.0,
+      "R_ms_total": 0.0,
+      "S_ms_total": 0.0,
+      "U_ms_total": 0.0,
+      "V_ms": 0.0,
+      "abstained": false,
+      "amortization_scope": "from_scratch",
+      "failure_reason": null,
+      "feasible": true,
+      "max_latency_ms": null,
+      "measurement_kind": "UNSPECIFIED",
+      "memory_mb_s": null,
+      "memory_mb_s_status": "UNKNOWN",
+      "method_id": "X8_Causal_Adaptive_IV_ChargedRetries",
+      "n_events": 8,
+      "n_inputs": 8,
+      "objective_ms": 60.884085,
+      "p95_latency_ms": null,
+      "p95_latency_ms_status": "UNKNOWN",
+      "peak_bytes": 0,
+      "task_id": "unspecified",
+      "total_wall_ms": 60.884085,
+      "units": {
+        "lambda_ms_per_mb_s": 0.5,
+        "memory_time": "MB*s",
+        "peak_bytes": "bytes",
+        "rho_tail_ms_per_ms": 2.0,
+        "slo_p95_ms": 10.0,
+        "time": "ms"
+      },
+      "valid": true
+    },
+    "fixed_53bit": {
+      "A_ms_total": 0.0,
+      "C_ms_total": 60.80083455890417,
+      "D_ms": 0.0,
+      "E_ms_total": 0.0,
+      "R_ms_total": 0.0,
+      "S_ms_total": 0.0,
+      "U_ms_total": 0.0,
+      "V_ms": 0.0,
+      "abstained": false,
+      "amortization_scope": "from_scratch",
+      "failure_reason": null,
+      "feasible": true,
+      "max_latency_ms": null,
+      "measurement_kind": "UNSPECIFIED",
+      "memory_mb_s": null,
+      "memory_mb_s_status": "UNKNOWN",
+      "method_id": "X8_Fixed_53bit_IV",
+      "n_events": 8,
+      "n_inputs": 8,
+      "objective_ms": 60.800835,
+      "p95_latency_ms": null,
+      "p95_latency_ms_status": "UNKNOWN",
+      "peak_bytes": 0,
+      "task_id": "unspecified",
+      "total_wall_ms": 60.800835,
+      "units": {
+        "lambda_ms_per_mb_s": 0.5,
+        "memory_time": "MB*s",
+        "peak_bytes": "bytes",
+        "rho_tail_ms_per_ms": 2.0,
+        "slo_p95_ms": 10.0,
+        "time": "ms"
+      },
+      "valid": true
+    }
+  }
+}

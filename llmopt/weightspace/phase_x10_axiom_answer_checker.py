@@ -174,6 +174,45 @@ def verify_cyclic_block_period_certificate(
 # ==============================================================================
 
 
+def _eval_simple_ast(node: Any, env: dict[str, Any]) -> Any:
+    """Safely evaluate a checked pure arithmetic AST without `eval` or hidden state access."""
+    if isinstance(node, (int, Fraction)):
+        return node
+    if not isinstance(node, dict):
+        raise ValueError(f"Unsupported AST node type: {type(node).__name__}")
+    if "const" in node:
+        v = node["const"]
+        if isinstance(v, bool) or not isinstance(v, (int, Fraction)):
+            raise ValueError(f"Invalid AST const: {v!r}")
+        return v
+    if "var" in node:
+        vn = node["var"]
+        if vn not in env:
+            raise ValueError(f"Unbound AST variable: {vn!r}")
+        return env[vn]
+    op = node.get("op")
+    args = [_eval_simple_ast(a, env) for a in node.get("args", [])]
+    if op == "add" and len(args) == 2:
+        return args[0] + args[1]
+    if op == "sub" and len(args) == 2:
+        return args[0] - args[1]
+    if op == "mul" and len(args) == 2:
+        return args[0] * args[1]
+    if op == "neg" and len(args) == 1:
+        return -args[0]
+    if op == "mod" and len(args) == 2:
+        return args[0] % args[1]
+    if op == "max" and len(args) == 2:
+        return max(args[0], args[1])
+    if op == "min" and len(args) == 2:
+        return min(args[0], args[1])
+    raise ValueError(f"Unsupported AST op: {op!r}")
+
+
+def _canonical_state_key(s: Any) -> str:
+    return json.dumps(s, sort_keys=True, separators=(",", ":")) if isinstance(s, (int, str, bool, list, dict, type(None))) else repr(s)
+
+
 def verify_finite_answer_reduction(
     *,
     domain_states: list[Any],
@@ -185,38 +224,80 @@ def verify_finite_answer_reduction(
     readout_fn: Callable[[Any], Any],
     controls: list[Any] | None = None,
     reduced_ast: dict[str, Any] | None = None,
+    encoder_ast: dict[str, Any] | None = None,
+    readout_ast: dict[str, Any] | None = None,
+    bounded_horizon: int | None = None,
 ) -> dict[str, Any]:
     """Verify `E(F(x,u)) == G(E(x),u)` and `q(x) == D(E(x))` across ALL states in `expected_full_domain`,
-    actively searching for collision falsifiers `E(x)==E(y) and q(F(x,u))!=q(F(y,u))` and rejecting
-    weakened domains or hidden original-state rereads."""
+    actively enforcing nonempty unique domains, explicit autonomous vs nonempty controls, invariant-domain
+    closure (`F(x,u) in expected_full_domain` unless `bounded_horizon` is specified), AST-derived execution
+    checks rejecting callback mismatches, and collision falsifiers (`Y0.03`)."""
     if reduced_ast is not None and _ast_contains_forbidden_reread(reduced_ast):
         return {"status": "REJECTED", "reason": "HIDDEN_ORIGINAL_STATE_REREAD_IN_AST"}
-    if len(domain_states) != len(expected_full_domain) or {repr(s) for s in domain_states} != {
-        repr(s) for s in expected_full_domain
-    }:
+    if readout_ast is not None and _ast_contains_forbidden_reread(readout_ast):
+        return {"status": "REJECTED", "reason": "HIDDEN_ORIGINAL_STATE_REREAD_IN_READOUT_AST"}
+    if not expected_full_domain:
+        return {"status": "REJECTED", "reason": "EMPTY_DOMAIN"}
+    dom_keys = [_canonical_state_key(s) for s in domain_states]
+    exp_keys = [_canonical_state_key(s) for s in expected_full_domain]
+    if len(set(exp_keys)) != len(exp_keys) or len(set(dom_keys)) != len(dom_keys):
+        return {"status": "REJECTED", "reason": "DUPLICATE_STATE_IDS_IN_DOMAIN"}
+    exp_key_set = set(exp_keys)
+    if set(dom_keys) != exp_key_set:
         return {"status": "REJECTED", "reason": "WEAKENED_OR_ALTERED_DOMAIN"}
 
-    # Check readout `q(x) == D(E(x))` and build equivalence buckets for collision falsifier:
-    buckets: dict[Any, list[Any]] = {}
-    u_list = [None] if controls is None else list(controls)
+    is_autonomous = controls is None
+    if not is_autonomous:
+        if len(controls) == 0:
+            return {"status": "REJECTED", "reason": "EMPTY_CONTROL_SET"}
+        ctrl_keys = [_canonical_state_key(u) for u in controls]
+        if len(set(ctrl_keys)) != len(ctrl_keys):
+            return {"status": "REJECTED", "reason": "DUPLICATE_CONTROL_IDS"}
+        u_list = list(controls)
+    else:
+        u_list = [None]
+
+    if bounded_horizon is not None and (isinstance(bounded_horizon, bool) or not isinstance(bounded_horizon, int) or bounded_horizon < 0):
+        return {"status": "REJECTED", "reason": "INVALID_BOUNDED_HORIZON"}
+
+    buckets: dict[str, list[Any]] = {}
     for x in expected_full_domain:
         z = copy.deepcopy(encoder_fn(x))
+        if encoder_ast is not None:
+            z_ast = _eval_simple_ast(encoder_ast, {"x": x})
+            if z_ast != z:
+                return {"status": "REJECTED", "reason": "ENCODER_AST_CALLBACK_MISMATCH", "state": repr(x)}
+            z = z_ast
         q_true = observable_fn(x)
-        # Call readout strictly with isolated `z` (no access to `x`):
         q_pred = readout_fn(copy.deepcopy(z))
+        if readout_ast is not None:
+            q_ast = _eval_simple_ast(readout_ast, {"z": z})
+            if q_ast != q_pred:
+                return {"status": "REJECTED", "reason": "READOUT_AST_CALLBACK_MISMATCH", "state": repr(x)}
+            q_pred = q_ast
         if q_pred != q_true:
             return {"status": "REJECTED", "reason": "READOUT_MISMATCH", "state": repr(x), "q_true": repr(q_true), "q_pred": repr(q_pred)}
-        key_z = repr(z)
-        buckets.setdefault(key_z, []).append(x)
+        buckets.setdefault(_canonical_state_key(z), []).append(x)
 
-    # Check semiconjugacy `E(F(x,u)) == G(E(x),u)` + collision falsifier:
+    for x in expected_full_domain:
+        for u in u_list:
+            fx = transition_fn(x) if is_autonomous else transition_fn(x, u)
+            if bounded_horizon is None and _canonical_state_key(fx) not in exp_key_set:
+                return {
+                    "status": "REJECTED",
+                    "reason": "DOMAIN_NOT_CLOSED_UNDER_TRANSITION",
+                    "state": repr(x),
+                    "control": repr(u),
+                    "successor": repr(fx),
+                }
+
     for _kz, xs in buckets.items():
         if len(xs) >= 2:
             for u in u_list:
-                y0 = transition_fn(xs[0]) if u is None else transition_fn(xs[0], u)
+                y0 = transition_fn(xs[0]) if is_autonomous else transition_fn(xs[0], u)
                 q0 = observable_fn(y0)
                 for x_other in xs[1:]:
-                    yo = transition_fn(x_other) if u is None else transition_fn(x_other, u)
+                    yo = transition_fn(x_other) if is_autonomous else transition_fn(x_other, u)
                     qo = observable_fn(yo)
                     if qo != q0:
                         return {
@@ -228,12 +309,28 @@ def verify_finite_answer_reduction(
                             "q_F_x": repr(q0),
                             "q_F_y": repr(qo),
                         }
+
     for x in expected_full_domain:
         z = copy.deepcopy(encoder_fn(x))
         for u in u_list:
-            fx = transition_fn(x) if u is None else transition_fn(x, u)
+            fx = transition_fn(x) if is_autonomous else transition_fn(x, u)
             efx = encoder_fn(fx)
-            gez = reduced_step_fn(copy.deepcopy(z)) if u is None else reduced_step_fn(copy.deepcopy(z), u)
+            gez_cb = reduced_step_fn(copy.deepcopy(z)) if is_autonomous else reduced_step_fn(copy.deepcopy(z), u)
+            if reduced_ast is not None:
+                env_g = {"z": copy.deepcopy(z)} if is_autonomous else {"z": copy.deepcopy(z), "u": u}
+                gez_ast = _eval_simple_ast(reduced_ast, env_g)
+                if gez_ast != gez_cb:
+                    return {
+                        "status": "REJECTED",
+                        "reason": "REDUCED_AST_CALLBACK_MISMATCH",
+                        "state": repr(x),
+                        "control": repr(u),
+                        "ast_value": repr(gez_ast),
+                        "callback_value": repr(gez_cb),
+                    }
+                gez = gez_ast
+            else:
+                gez = gez_cb
             if efx != gez:
                 return {
                     "status": "REJECTED",
@@ -243,10 +340,21 @@ def verify_finite_answer_reduction(
                     "E_F_x": repr(efx),
                     "G_E_x": repr(gez),
                 }
+    if bounded_horizon is not None:
+        return {
+            "status": "BOUNDED_HORIZON_VERIFIED",
+            "bounded_horizon": bounded_horizon,
+            "states_checked": len(expected_full_domain),
+            "controls_checked": 0 if is_autonomous else len(u_list),
+            "autonomous": is_autonomous,
+            "quotient_classes": len(buckets),
+        }
     return {
         "status": "VERIFIED",
+        "domain_closed": True,
         "states_checked": len(expected_full_domain),
-        "controls_checked": len(u_list),
+        "controls_checked": 0 if is_autonomous else len(u_list),
+        "autonomous": is_autonomous,
         "quotient_classes": len(buckets),
     }
 
@@ -501,18 +609,30 @@ def check_approximate_rollout_margin(
     horizon: int,
     observable_margin: Fraction,
 ) -> dict[str, Any]:
-    """Propagate exact rational error `e_{t+1} <= L * e_t + eps` and abstain with `UNKNOWN`
-    whenever `observable_margin <= 2 * e_t`."""
-    e = e0
+    """Propagate exact rational error `e_{t+1} <= L * e_t + eps`, rejecting negative or nonfinite
+    parameters and abstaining with `UNKNOWN` whenever `observable_margin <= 2 * e_t` (`Y0.03`)."""
+    if isinstance(horizon, bool) or not isinstance(horizon, int) or horizon < 0:
+        return {"status": "REJECTED", "reason": "INVALID_NEGATIVE_OR_NONFINITE_HORIZON"}
+    for nm, val in (("e0", e0), ("L_bound", L_bound), ("eps_step", eps_step), ("observable_margin", observable_margin)):
+        if isinstance(val, bool) or not isinstance(val, (Fraction, int)):
+            return {"status": "REJECTED", "reason": f"INVALID_PARAMETER_TYPE_{nm}"}
+        if val < 0:
+            return {"status": "REJECTED", "reason": f"INVALID_NEGATIVE_ERROR_BOUND_{nm}"}
+    if observable_margin <= 0:
+        return {"status": "REJECTED", "reason": "INVALID_NONPOSITIVE_OBSERVABLE_MARGIN"}
+    e = Fraction(e0)
+    L_f = Fraction(L_bound)
+    eps_f = Fraction(eps_step)
+    m_f = Fraction(observable_margin)
     for _ in range(horizon):
-        e = L_bound * e + eps_step
-    if observable_margin > 2 * e:
-        return {"status": "VERIFIED", "e_horizon_float": float(e), "margin_float": float(observable_margin)}
+        e = L_f * e + eps_f
+    if m_f > 2 * e:
+        return {"status": "VERIFIED", "e_horizon_float": float(e), "margin_float": float(m_f)}
     return {
         "status": "UNKNOWN",
         "reason": "OBSERVABLE_MARGIN_BELOW_2X_PROPAGATED_ERROR",
         "e_horizon_float": float(e),
-        "margin_float": float(observable_margin),
+        "margin_float": float(m_f),
     }
 
 

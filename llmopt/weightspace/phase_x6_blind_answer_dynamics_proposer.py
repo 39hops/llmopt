@@ -95,6 +95,11 @@ def _eval_step_g(ast: dict[str, Any], z: Any) -> Any:
         return (ast["a"] * z + ast["b"]) % ast["mod"]
     if op == "piecewise_floor_step":
         return max(ast["floor"], z + ast["delta"])
+    if op == "guarded_erosion_step":
+        n_val = int(ast["state_len"])
+        return n_val if z == n_val else max(0, z - 1)
+    if op == "affine_1d_param_N":
+        return int(ast["a"]) * z + int(ast["b_per_N"]) * int(ast["state_len"]) + int(ast["b_const"])
     if op == "decay_to_const":
         cur, step_idx = z
         t_settle = ast["t_settle"]
@@ -204,17 +209,17 @@ def _fit_and_search_task(
     if one_step_collision:
         _reject("cegar_1d_markov_q", f"collision_witness={cegar_witness}")
 
-    # 1b) Piecewise RLE decay `q(t+1) = max(floor, q(t) - 1)` check (prefers exact causal rule over absorbing collapse!):
+    # 1b) Guarded cyclic erosion `z if z == N else max(0, z - 1)` preferred over unguarded `max(0, z - 1)` (`Y0.04`):
     if not disable_rle and valid_encs:
         for e_name, e_ast in valid_encs:
             tried += 1
-            ok_dec = all(
-                tr["q_seq"][t + 1] == max(0, tr["q_seq"][t] - 1)
+            ok_guard = all(
+                tr["q_seq"][t + 1] == (slen if tr["q_seq"][t] == slen else max(0, tr["q_seq"][t] - 1))
                 for tr in trajs
                 for t in range(len(tr["q_seq"]) - 1)
             )
-            if ok_dec:
-                step_ast = {"op": "piecewise_floor_step", "floor": 0, "delta": -1}
+            if ok_guard:
+                step_ast = {"op": "guarded_erosion_step", "state_len": slen}
                 read_ast = {"op": "id"}
                 preds = []
                 for qr in task["test_queries"]:
@@ -225,7 +230,7 @@ def _fit_and_search_task(
                 return {
                     "task_id": task["task_id"],
                     "status": "DISCOVERED",
-                    "discovered_kind": "piecewise_floor_decay",
+                    "discovered_kind": "guarded_piecewise_floor_decay",
                     "encode_ast": e_ast,
                     "step_g_ast": step_ast,
                     "readout_d_ast": read_ast,
@@ -236,7 +241,7 @@ def _fit_and_search_task(
                     "search_wall_ms": round((time.perf_counter() - t0) * 1e3, 4),
                     "predictions": preds,
                 }
-            _reject(f"piecewise_decay_{e_name}", "max0_minus1_mismatch")
+            _reject(f"piecewise_decay_{e_name}", "guarded_erosion_mismatch")
 
     # 2) Constant / absorbing-to-constant check (independent of E if eventually identical):
     t_len_min = min(len(tr["q_seq"]) for tr in trajs)
@@ -359,12 +364,15 @@ def _fit_and_search_task(
             }
         _reject("const_diff_1d", f"diff_set_size={len(diffs)}")
 
-        # 4b) Anti-symmetric / affine 1D `q(t+1) = -q(t) + b` (NO period hint required — pure difference!):
+        # 4b) Anti-symmetric / affine 1D `q(t+1) = -q(t) + b`, emitting parameterized-N AST when `b % N == 0` (`Y0.04`):
         sums_adj = {tr["q_seq"][t + 1] + tr["q_seq"][t] for tr in trajs for t in range(len(tr["q_seq"]) - 1)}
         tried += 1
         if len(sums_adj) == 1:
             b_val = next(iter(sums_adj))
-            step_ast = {"op": "affine_1d", "a": -1, "b": b_val}
+            if slen > 0 and b_val % slen == 0 and b_val != 0:
+                step_ast = {"op": "affine_1d_param_N", "a": -1, "b_per_N": b_val // slen, "b_const": 0, "state_len": slen}
+            else:
+                step_ast = {"op": "affine_1d", "a": -1, "b": b_val}
             read_ast = {"op": "id"}
             preds = []
             for qr in task["test_queries"]:

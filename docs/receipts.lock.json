@@ -8595,6 +8595,104 @@
    "source": "results",
    "tracked": false
   },
+  "logs/research_2026_12_21y/phase_x0_audit_closure_v1_y0_repaired0.json": {
+   "bytes": 7490,
+   "exists": true,
+   "sha256": "56dc118c0aefaa9983d976507773bea99d0d25573670120a35335eebf25babea",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x10_axiom_answer_checker_v1_y0_repaired0.json": {
+   "bytes": 3231,
+   "exists": true,
+   "sha256": "52b0e3ca0fce0c50e4a11123bf920caefc1c35438a5c44abf29862c48f75fb85",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x1_future_token_prediction_cost_v1_y0_repaired0.json": {
+   "bytes": 6527,
+   "exists": true,
+   "sha256": "486b6aa5e55862b2239b3301065341321a564a9969a4d0f190adc8711ea294a8",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x2_direct_decision_and_rival_sets_v1_y0_repaired0.json": {
+   "bytes": 53349,
+   "exists": true,
+   "sha256": "344f120a8baa858e1605cbfea571d6f71d502a09d0cfe21e47fb300203ea1b8c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x3_continuous_vs_discrete_scratch_v1_y0_repaired0.json": {
+   "bytes": 2454,
+   "exists": true,
+   "sha256": "0cdf7525e5bfa85bcb3c817860f94871f42acc40cc859e92873e00d8af4edd4c",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x4_paley_rotations_and_mixed_widths_v1_y0_repaired0.json": {
+   "bytes": 14795,
+   "exists": true,
+   "sha256": "b5173dbbf583b2b38c3c820be74cec47a0620d3baafe52c3c5dda14d1c19b8f7",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x5_surprise_option_preservation_v1_y0_repaired0.json": {
+   "bytes": 65385,
+   "exists": true,
+   "sha256": "e7aaaf92e3923930a97ce7311235b8d8108e0855da83d51194668e63b79abac4",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x6_blind_answer_dynamics_discovery_v1_y0_repaired0.json": {
+   "bytes": 25730,
+   "exists": true,
+   "sha256": "98745f3dbf243953696054e8ecfab6089f906bf386ab6d5cd9217fdf7f7d1554",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x6_clean_room_blind_outputs_v1_y0_repaired0.json": {
+   "bytes": 95376,
+   "exists": true,
+   "sha256": "c1c9b0730f3f6c8cb0ae127426537dc2d1a8819ce04dc36ef12be39248d7f63d",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x7_fluids_matched_accuracy_v1_y0_repaired0.json": {
+   "bytes": 100025,
+   "exists": true,
+   "sha256": "f1b08f7794a88615e059c2cdd50fc59f033c1fdfa89b991bd58b49a6ab7ade4f",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x8_measurement_and_representation_switching_v1_y0_repaired0.json": {
+   "bytes": 12200,
+   "exists": true,
+   "sha256": "262f168d477042b40501da4a51fc1f0a0135ceedf9d93072cf042a301d486ee5",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x9_whole_computation_optimizer_v1_y0_repaired0.json": {
+   "bytes": 75857,
+   "exists": true,
+   "sha256": "b03fd088de18ea88c968c6c50ccd2fb1f7a37dbfb16bd9f3c30803f94be24ceb",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_x_integrated_discovery_verify_optimize_v1_y0_repaired0.json": {
+   "bytes": 8973,
+   "exists": true,
+   "sha256": "0e42400250c0227f12447e4eb84d442fb0a4038bd5ea186dd4a13cd3d5b9ab74",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_21y/phase_y0_mandatory_repair_gate0.json": {
+   "bytes": 11097,
+   "exists": true,
+   "sha256": "341dcfa635e83b207b55ca3306a7e4249a27b47c543d4f9fd9118e3428c69053",
+   "source": "results",
+   "tracked": true
+  },
   "logs/revive/crown_gates.log": {
    "bytes": 596,
    "exists": true,
