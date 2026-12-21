@@ -8777,6 +8777,27 @@
       "source": "results",
       "tracked": true
     },
+    "logs/research_2026_12_21z/phase_z0_y5_measurement_repair0.json": {
+      "exists": true,
+      "sha256": "6fc41ac846a51dc6fada655f8ca105660ce1954cd5e1b6b683feb4a4a88fa9c6",
+      "bytes": 131923,
+      "tracked": true,
+      "source": "results"
+    },
+    "logs/research_2026_12_21z/phase_z1_independent_challenge_postscore0.json": {
+      "exists": true,
+      "sha256": "8a41271f61a200c781a8f3127cf14a58ffd53f00225ae65ff91a159d5d72d583",
+      "bytes": 740712,
+      "tracked": true,
+      "source": "results"
+    },
+    "logs/research_2026_12_21z/phase_z1_prescore_freeze_manifest0.json": {
+      "exists": true,
+      "sha256": "4c43b547a3f95d14f29d57670abc28cfa8921554e01d0121133d6e0485804afc",
+      "bytes": 36180,
+      "tracked": true,
+      "source": "results"
+    },
     "logs/revive/crown_gates.log": {
       "bytes": 596,
       "exists": true,

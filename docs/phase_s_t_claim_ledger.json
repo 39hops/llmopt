@@ -2874,6 +2874,150 @@
       "unit": "boolean",
       "direction": "==",
       "threshold": true
+    },
+    {
+      "claim_id": "Z0_Y5_MEASUREMENT_REPAIR_OVERLAP_AND_EMPTY_MENU",
+      "study_id": "Z0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Z0 reproduces Y5 input-to-target overlap and empty-menu fallback defects without mutating historical Y5 receipt, enforces fail-closed runtime overlap validation, separates omitted defaults from explicit empty [] disabling all queries, logs sealed pre-reveal competing target predictions/abstentions, and separates recurrence extrapolation.",
+      "receipt_relpath": "logs/research_2026_12_21z/phase_z0_y5_measurement_repair0.json",
+      "expected_experiment_id": "phase_z0_y5_measurement_repair_2026_12_21z",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_z0_y5_measurement_repair.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "exposure/counted_as_blind",
+          "direction": "==",
+          "threshold": false
+        },
+        {
+          "field_path": "defect_reproductions/defect_a_overlap_rejected_fail_closed",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "defect_reproductions/defect_b_old_proposer_ignored_empty_menu",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "policy_aggregates_nonblind_replay_18_tasks/empty_menu_disabled/total_queries",
+          "direction": "==",
+          "threshold": 0
+        }
+      ]
+    },
+    {
+      "claim_id": "Z1_PRESCORE_FREEZE_5V_TRAIN_ONLY_133_OF_133",
+      "study_id": "Z1_PRESCORE",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Z1 blind pure-stdlib python3 -I proposer detects L0 inadequacy (0/133 on train collisions, 16/16 on old-suffices controls), rejects CHG_2_3WALK_ENDPOINTS (0/133), adopts CHG_1/CHG_3/CHG_4 (8 formulas, 992 B), and freezes 133/133 train coverage before holdout/6v scoring.",
+      "receipt_relpath": "logs/research_2026_12_21z/phase_z1_prescore_freeze_manifest0.json",
+      "expected_experiment_id": "phase_z1_prescore_freeze_manifest_2026_12_21z",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_z1_prescore_freeze.py",
+      "require_head_module_sha256": true,
+      "field_path": "proposer_train_invent_output/train_pairs_covered_by_frozen_menu",
+      "unit": "pairs",
+      "direction": "==",
+      "threshold": 133,
+      "cross_field_assertions": [
+        {
+          "field_path": "exposure/holdout_5v_passed_to_proposer",
+          "direction": "==",
+          "threshold": false
+        },
+        {
+          "field_path": "exposure/cohort_6v_constructed_or_peeked_before_freeze",
+          "direction": "==",
+          "threshold": false
+        },
+        {
+          "field_path": "proposer_train_invent_output/l0_adequacy_check/l0_separated_on_train_collisions",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "cohort_5v_split_spec/n_holdout_families",
+          "direction": "==",
+          "threshold": 46
+        }
+      ]
+    },
+    {
+      "claim_id": "Z1_POSTSCORE_5V_HOLDOUT_64_OF_64_ZERO_WRONG",
+      "study_id": "Z1_POSTSCORE",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Frozen Z1 8-formula menu separates 64/64 (0 misses) sealed 5v_holdout pairs (128/128 unique, 0 wrong), beating Y5 default 12-query menu (50/64) and cost-matched random (5/64).",
+      "receipt_relpath": "logs/research_2026_12_21z/phase_z1_independent_challenge_postscore0.json",
+      "expected_experiment_id": "phase_z1_independent_challenge_postscore_2026_12_21z",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_z1_postscore_evaluator.py",
+      "require_head_module_sha256": true,
+      "field_path": "splits_arms/5v_holdout_sealed/adaptive_learned_choice/unordered_pairs_separated",
+      "unit": "pairs",
+      "direction": "==",
+      "threshold": 64,
+      "cross_field_assertions": [
+        {
+          "field_path": "splits_arms/5v_holdout_sealed/adaptive_learned_choice/wrong_unique",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "splits_arms/5v_holdout_sealed/y5_original_default_menu_adaptive/unordered_pairs_separated",
+          "direction": "==",
+          "threshold": 50
+        },
+        {
+          "field_path": "splits_arms/5v_holdout_sealed/cost_matched_random_control/unordered_pairs_separated",
+          "direction": "==",
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "claim_id": "Z1_POSTSCORE_6V_SEALED_HONEST_GENERALIZATION_AND_REPLAY",
+      "study_id": "Z1_POSTSCORE",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "On entire sealed 11,552-graph 6v<=8 cohort (536 permanent collision pairs, 61 cross-edge), frozen Z1 separates 405/536 (131 misses) and 51/61 cross-edge (10 misses) with 0 wrong unique/predictions, 600/600 joint-Krylov cert checks (0 mismatch), 7,384 explicit-tuple formula checks (0 mismatch), and 10/10 mutation controls rejected.",
+      "receipt_relpath": "logs/research_2026_12_21z/phase_z1_independent_challenge_postscore0.json",
+      "expected_experiment_id": "phase_z1_independent_challenge_postscore_2026_12_21z",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_z1_postscore_evaluator.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "splits_arms/6v_sealed_le8_all/adaptive_learned_choice/unordered_pairs_separated",
+          "direction": "==",
+          "threshold": 405
+        },
+        {
+          "field_path": "splits_arms/6v_sealed_le8_cross_edge/adaptive_learned_choice/unordered_pairs_separated",
+          "direction": "==",
+          "threshold": 51
+        },
+        {
+          "field_path": "independent_replay_verification/exact_output_mismatches",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "independent_replay_verification/joint_krylov_certificate_mismatches",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "mutation_controls_10/all_10_mutations_rejected",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
     }
   ]
 }
