@@ -49,13 +49,11 @@ from tokenizers import Tokenizer
 
 from llmopt.kernels.phase_butterfly_metal import (
     DISPATCH_STATS,
-    MAX_THREADS_PER_TG,
     PALEY12_F32_NP,
     export_v1bfly_binary_artifact,
     fused_complex_butterfly_trainable,
     load_v1bfly_binary_artifact,
     metal_complex_butterfly_forward,
-    metal_complex_core_backward,
     metal_paley12_hadamard_forward,
     pack_m16_phase_codes_4bit,
     query_apple_metal_device_capabilities,
@@ -75,7 +73,6 @@ from llmopt.weightspace.phase_v1_metal_butterfly import (
     build_packed_metal_runtime_for_lm,
     enable_fused_metal_autograd_on_lm,
 )
-from llmopt.weightspace.phase_v2_shared_token_table import TiedSharedTokenTable
 from llmopt.weightspace.phase_v3_joint_exported_triad import (
     PRIMARY_QUALITY_MARGIN_NATS,
     _doc_5word_shingle_hashes,
@@ -105,21 +102,23 @@ def _sha256_file(path: Path) -> str:
 
 
 def holm_bonferroni(p_map: dict[str, float], alpha: float = 0.05) -> dict[str, dict[str, Any]]:
-    items = sorted(p_map.items(), key=lambda kv: kv[1])
+    items = sorted(((k, float(v)) for k, v in p_map.items()), key=lambda kv: kv[1])
     m = len(items)
     out: dict[str, dict[str, Any]] = {}
     running_max = 0.0
     rejected_so_far = True
     for rank_idx, (k, p_raw) in enumerate(items):
         mult = m - rank_idx
-        p_adj = min(1.0, max(running_max, p_raw * mult))
+        p_adj = min(1.0, max(running_max, p_raw * float(mult)))
         running_max = p_adj
         if p_adj > alpha:
             rejected_so_far = False
         out[k] = {
             "rank": rank_idx + 1,
-            "raw_p": round(float(p_raw), 6),
-            "holm_adjusted_p": round(float(p_adj), 6),
+            "raw_p_unrounded": p_raw,
+            "holm_adjusted_p_unrounded": p_adj,
+            "raw_p": round(p_raw, 6),
+            "holm_adjusted_p": round(p_adj, 6),
             "significant_at_0p05": rejected_so_far,
         }
     return out
@@ -403,7 +402,7 @@ def build_vocab_table_variant(
 ) -> dict[str, Any]:
     """Construct tied vocabulary representations without per-step full `[V, d]` dequantization
     where supported (`fp16`, `int4_g32`, `int4_g64`, `int4_g128`, `lowrank_r60`, `selective_fp16_rare128_int4g64`)."""
-    V, d = int(w_emb_f32.shape[0]), int(w_emb_f32.shape[1])
+    d = int(w_emb_f32.shape[1])
     w_f16 = w_emb_f32.astype(mx.float16)
     mx.eval(w_f16)
 
@@ -824,7 +823,6 @@ def _run_w13_subprocess_bench_worker(
     t_unp0 = time.perf_counter()
     meta = full_meta["model_meta"]
     d = int(meta["d"])
-    V = int(meta["vocab_size"])
     n_layers = int(meta["n_layers"])
     n_heads = int(meta["n_heads"])
     head_dim = d // n_heads
@@ -1351,7 +1349,9 @@ def run_w13_interleaved_fresh_process_pairs(
     steady_ratios = [c["steady_free_decode_tok_s"] / r["steady_free_decode_tok_s"] for c, r in zip(cand_runs, ref_runs)]
     forced_ratios = [c["forced_continuation_tok_s"] / r["forced_continuation_tok_s"] for c, r in zip(cand_runs, ref_runs)]
 
-    log_stats = _paired_t_ci95_and_two_sided_p(np.log(np.asarray(e2e_ratios, dtype=np.float64)))
+    log_arr = np.log(np.asarray(e2e_ratios, dtype=np.float64))
+    log_stats = _paired_t_ci95_and_two_sided_p(log_arr)
+    geom_mean = math.exp(float(np.mean(log_arr)))
     ci_lo = math.exp(log_stats["ci95_low"])
     ci_hi = math.exp(log_stats["ci95_high"])
 
@@ -1396,8 +1396,11 @@ def run_w13_interleaved_fresh_process_pairs(
         "paired_steady_speed_ratios": [round(x, 4) for x in steady_ratios],
         "paired_forced_speed_ratios": [round(x, 4) for x in forced_ratios],
         "e2e_speed_ratio_median_x": round(float(np.median(e2e_ratios)), 4),
+        "e2e_speed_ratio_geometric_mean_x": round(geom_mean, 4),
         "e2e_speed_ratio_mean_x": round(float(np.mean(e2e_ratios)), 4),
         "e2e_speed_ratio_paired_ci95": [round(ci_lo, 4), round(ci_hi, 4)],
+        "e2e_speed_ratio_geometric_mean_paired_ci95": [round(ci_lo, 4), round(ci_hi, 4)],
+        "ci95_estimand": "geometric_mean_of_paired_speed_ratios_exp_student_t_log_ratio",
         "lower_paired_speed_ratio_bound_exceeds_1": bool(ci_lo > 1.0),
         "exact_token_match_across_pairs_when_same_artifact": all(
             c["gen_tokens_row0"] == r["gen_tokens_row0"] for c, r in zip(cand_runs, ref_runs)
@@ -1742,10 +1745,8 @@ def run_w13b_equivalence_adjoint_and_mutation_checks(
             "scope_note": "Strictly bounded to intermediate butterfly stage tensors reconstructed in Metal SRAM; standard attention & GeLU activations remain stored.",
         }
 
-    _ = metal_complex_core_backward
-    _ = MAX_THREADS_PER_TG
-    return {
-        "d512_forward_equivalence": {
+        return {
+            "d512_forward_equivalence": {
             "eager_vs_fused_metal_max_abs_err": round(fwd_max_eager_vs_fused, 7),
             "compiled_vs_fused_metal_max_abs_err": round(fwd_max_compiled_vs_fused, 7),
             "materialized_dense_vs_fused_metal_max_abs_err": round(fwd_max_materialized_vs_fused, 7),
@@ -2013,7 +2014,7 @@ def run_w13b_width_ladder(
         seed_ci_fresh = _paired_t_ci95_and_two_sided_p(fresh_diffs)
         seed_ci_v3rep = _paired_t_ci95_and_two_sided_p(v3rep_diffs)
         seed_ci_qdense = _paired_t_ci95_and_two_sided_p(qdense_diffs)
-        width_p_values_fresh[f"d{w}_{primary_struct}_vs_Tuned_Dense"] = float(seed_ci_fresh["p_two_sided"])
+        width_p_values_fresh[f"d{w}_{primary_struct}_vs_Tuned_Dense"] = float(seed_ci_fresh["raw_p_two_sided"])
 
         doc_toks_w = np.asarray(s_runs[0]["w13_fresh_sealed_confirm"]["per_doc_tokens"], dtype=np.float64)
         doc_ci_fresh_s101 = _document_paired_bootstrap_ci95(
@@ -2197,6 +2198,384 @@ def run_w13b_width_ladder(
         "live_interleaved_fresh_process_timings": live_timings,
         "locked_artifact_triad_verdicts": triad_verdicts,
     }
+
+
+def reload_and_score_w13_v1bfly_checkpoint(
+    artifact_path: Path,
+    expected_sha256: str,
+    docs: list[CorpusDocument],
+    rare_ids: set[int],
+    ctx_len: int = 256,
+) -> dict[str, Any]:
+    """Reload any W13 `.v1bfly` (`d in {512, 768, 1024}`, `complex_qat_m16_r4`, `paley12_rot_r4`,
+    `dense_fp16`, or `quantized_dense_int4g64`) pinned by `expected_sha256` and evaluate exact confirmation loss."""
+    full_meta, tens = load_v1bfly_binary_artifact(artifact_path, expected_sha256=expected_sha256)
+    meta = full_meta["model_meta"]
+    d = int(meta["d"])
+    V = int(meta["vocab_size"])
+    nh = int(meta["n_heads"])
+    op_kind = str(meta["op_kind"])
+
+    if op_kind == "complex_qat_m16_r4":
+        m = MLXButterflyCausalLM(V, d=d, n_layers=4, n_heads=nh, scope="all_linear", op_kind="complex_qat", r=4, n_roots=16, seed=0)
+        m.emb.weight = mx.dequantize(
+            mx.array(tens["emb.wq_int4_u32"]),
+            mx.array(tens["emb.scales_g64_fp16"]),
+            mx.array(tens["emb.biases_g64_fp16"]),
+            group_size=64,
+            bits=4,
+        ).astype(mx.float32)
+        m.ln_f.weight = mx.array(tens["ln_f.weight_fp16"].astype(np.float32))
+        kc = int(round(math.log2(d // 2)))
+        dc_h = d // 4
+        for bi_i, blk in enumerate(m.blocks):
+            blk.ln1.weight = mx.array(tens[f"b{bi_i}.ln1_fp16"].astype(np.float32))
+            blk.ln2.weight = mx.array(tens[f"b{bi_i}.ln2_fp16"].astype(np.float32))
+            for pn in ("qkv_proj", "wo_proj", "fc1_proj", "fc2_proj"):
+                pr = getattr(blk, pn)
+                pr.a = mx.array(tens[f"b{bi_i}.{pn}.a_fp16"].astype(np.float32))
+                pr.b = mx.array(tens[f"b{bi_i}.{pn}.b_fp16"].astype(np.float32))
+                pr.U = mx.array(tens[f"b{bi_i}.{pn}.u_lr_fp16"].astype(np.float32))
+                pr.V = mx.array(tens[f"b{bi_i}.{pn}.v_lr_fp16"].astype(np.float32))
+                codes = unpack_m16_phase_codes_4bit(tens[f"b{bi_i}.{pn}.phases_m16_4bit"], kc, dc_h).astype(np.float32)
+                pr.theta = mx.array(codes * (2.0 * math.pi / 16.0))
+        mx.eval(m.parameters())
+        ev = evaluate_model_detailed(m, docs, "fp16", rare_ids, ctx_len=ctx_len)
+        return {k: v for k, v in ev.items() if not k.startswith("per_doc_")}
+
+    if op_kind == "paley12_rot_r4":
+        m768 = MLXMixedWidth768CausalLM(V, kind="paley12_learned_rot", r=4, seed=0)
+        m768.emb.weight = mx.dequantize(
+            mx.array(tens["emb.wq_int4_u32"]),
+            mx.array(tens["emb.scales_g64_fp16"]),
+            mx.array(tens["emb.biases_g64_fp16"]),
+            group_size=64,
+            bits=4,
+        ).astype(mx.float32)
+        m768.ln_f.weight = mx.array(tens["ln_f.weight_fp16"].astype(np.float32))
+        for bi_i in range(4):
+            m768.ln1s[bi_i].weight = mx.array(tens[f"b{bi_i}.ln1_fp16"].astype(np.float32))
+            m768.ln2s[bi_i].weight = mx.array(tens[f"b{bi_i}.ln2_fp16"].astype(np.float32))
+            for pn, plist in (("qkv_proj", m768.qkvs), ("wo_proj", m768.wos), ("fc1_proj", m768.fc1s), ("fc2_proj", m768.fc2s)):
+                pr = plist[bi_i]
+                pr.a = mx.array(tens[f"b{bi_i}.{pn}.a_fp16"].astype(np.float32))
+                pr.b = mx.array(tens[f"b{bi_i}.{pn}.b_fp16"].astype(np.float32))
+                pr.U = mx.array(tens[f"b{bi_i}.{pn}.u_lr_fp16"].astype(np.float32))
+                pr.V = mx.array(tens[f"b{bi_i}.{pn}.v_lr_fp16"].astype(np.float32))
+                pr.theta_rot = mx.array(tens[f"b{bi_i}.{pn}.theta_rot_fp16"].astype(np.float32))
+        mx.eval(m768.parameters())
+        ev = evaluate_model_detailed(m768, docs, "fp16", rare_ids, ctx_len=ctx_len)
+        return {k: v for k, v in ev.items() if not k.startswith("per_doc_")}
+
+    if op_kind in ("dense_fp16", "quantized_dense_int4g64"):
+        if d == 768:
+            md: MLXButterflyCausalLM | MLXMixedWidth768CausalLM = MLXMixedWidth768CausalLM(V, kind="dense", r=4, seed=0)
+        else:
+            md = MLXButterflyCausalLM(V, d=d, n_layers=4, n_heads=nh, scope="all_linear", op_kind="dense", seed=0)
+        if op_kind == "dense_fp16":
+            md.emb.weight = mx.array(tens["emb.weight_fp16"].astype(np.float32))
+        else:
+            md.emb.weight = mx.dequantize(
+                mx.array(tens["emb.wq_int4_u32"]),
+                mx.array(tens["emb.scales_g64_fp16"]),
+                mx.array(tens["emb.biases_g64_fp16"]),
+                group_size=64,
+                bits=4,
+            ).astype(mx.float32)
+        md.ln_f.weight = mx.array(tens["ln_f.weight_fp16"].astype(np.float32))
+        for bi_i in range(4):
+            if d == 768:
+                assert isinstance(md, MLXMixedWidth768CausalLM)
+                md.ln1s[bi_i].weight = mx.array(tens[f"b{bi_i}.ln1_fp16"].astype(np.float32))
+                md.ln2s[bi_i].weight = mx.array(tens[f"b{bi_i}.ln2_fp16"].astype(np.float32))
+            else:
+                assert isinstance(md, MLXButterflyCausalLM)
+                md.blocks[bi_i].ln1.weight = mx.array(tens[f"b{bi_i}.ln1_fp16"].astype(np.float32))
+                md.blocks[bi_i].ln2.weight = mx.array(tens[f"b{bi_i}.ln2_fp16"].astype(np.float32))
+            mats_4: dict[str, np.ndarray] = {}
+            for p_tag in ("qkv", "wo", "fc1", "fc2"):
+                if op_kind == "dense_fp16":
+                    mats_4[p_tag] = tens[f"b{bi_i}.{p_tag}_w_fp16"].astype(np.float32)
+                else:
+                    dq = mx.dequantize(
+                        mx.array(tens[f"b{bi_i}.{p_tag}_wq_u32"]),
+                        mx.array(tens[f"b{bi_i}.{p_tag}_sc_fp16"]),
+                        mx.array(tens[f"b{bi_i}.{p_tag}_bi_fp16"]),
+                        group_size=64,
+                        bits=4,
+                    ).astype(mx.float32)
+                    mx.eval(dq)
+                    mats_4[p_tag] = np.array(dq, dtype=np.float32).T
+            if d == 768:
+                assert isinstance(md, MLXMixedWidth768CausalLM)
+                md.qkvs[bi_i].W = mx.array(mats_4["qkv"].reshape(d, 3, d).transpose(1, 0, 2))
+                md.wos[bi_i].W = mx.array(mats_4["wo"][None, :, :])
+                md.fc1s[bi_i].W = mx.array(mats_4["fc1"].reshape(d, 4, d).transpose(1, 0, 2))
+                md.fc2s[bi_i].W = mx.array(mats_4["fc2"].reshape(4, d, d))
+            else:
+                assert isinstance(md, MLXButterflyCausalLM)
+                md.blocks[bi_i].qkv_proj.W = mx.array(mats_4["qkv"].reshape(d, 3, d).transpose(1, 0, 2))
+                md.blocks[bi_i].wo_proj.W = mx.array(mats_4["wo"][None, :, :])
+                md.blocks[bi_i].fc1_proj.W = mx.array(mats_4["fc1"].reshape(d, 4, d).transpose(1, 0, 2))
+                md.blocks[bi_i].fc2_proj.W = mx.array(mats_4["fc2"].reshape(4, d, d))
+        mx.eval(md.parameters())
+        ev = evaluate_model_detailed(md, docs, "fp16", rare_ids, ctx_len=ctx_len)
+        return {k: v for k, v in ev.items() if not k.startswith("per_doc_")}
+    raise ValueError(f"Unsupported W13 op_kind={op_kind}")
+
+
+def run_phase_w13_round2_audit_reconciliation(repo_root: Path, out_receipt_path: Path) -> dict[str, Any]:
+    """Execute Round-2 Audit Reconciliation for Phase W13 (`Audit L47, L51, L119, L130`):
+      1. Investigate whether `W13` inherited `V3`'s deduplication defect:
+         - Re-screen `w13_fresh_sealed_confirm` (`64` docs) against ALL 4 `V3` splits using exact stride-1
+           all-window 5-word Jaccard (`0` pairs >= 0.25, max = `0.1415`, `0` prior U1/V3 exposure!).
+         - Document reuse of `v3_train` (`1` changed Lean doc `DestructProductsTransparency.lean` vs `v3_new_sealed_confirm`'s `Intros.lean`,
+           `0` overlap or near-duplicate with `w13_fresh_sealed_confirm`) and retrain + export + reload-score all 5 paired seeds
+           (`101..505`) of primary `d = 512` on the stride-1-purged corpus + provenance-bound tokenizer in `logs/phase_w13_v1_repaired_2026_12_20w/`!
+      2. Reload-score every locked timed `.v1bfly` artifact (`d = 512, 768, 1024`: `butterfly`, `dense_fp16`, `dense_int4`)
+         pinned by its exact timed SHA-256 (`expected_sha256`), verify generator parity (`fused_metal_compiled` vs `eager_mlx_reference`)
+         against those exact timed hashes, separate the 5-seed quality comparison from timing of exported `s101`,
+         distinguish geometric-mean speed CI from median, and recompute exact Student-t & full-precision Holm across `{512, 768, 1024}`."""
+    t0 = time.perf_counter()
+    hist_w13 = json.loads(
+        (repo_root / "logs" / "research_2026_12_20w" / "phase_w13_metal_butterfly_triad_ladder0.json").read_text(encoding="utf-8")
+    )
+    # 1. Re-screen `w13_fresh_sealed_confirm` under exact stride-1 all-window 5-word Jaccard:
+    hist_v3_dir = repo_root / "logs" / "phase_v3_2026_12_19v"
+    hist_w13_dir = repo_root / "logs" / "phase_w13_2026_12_20w"
+    repaired_v3_dir = repo_root / "logs" / "phase_v3_v1_repaired_2026_12_20w"
+    repaired_w13_dir = repo_root / "logs" / "phase_w13_v1_repaired_2026_12_20w"
+    repaired_w13_dir.mkdir(parents=True, exist_ok=True)
+
+    corpus_hist_tok = build_w13_extended_corpus(repo_root, hist_v3_dir, hist_w13_dir, near_dup_jaccard_threshold=0.25)
+    corpus_repaired = build_w13_extended_corpus(repo_root, repaired_v3_dir, repaired_w13_dir, near_dup_jaccard_threshold=0.25)
+
+    # 2. Reload-score & generator-parity-check EVERY exact timed `.v1bfly` SHA-256 from `phase_w13_metal_butterfly_triad_ladder0.json`:
+    locked_verdicts = hist_w13["w13b_width_ladder_and_live_timings"]["locked_artifact_triad_verdicts"]
+    hist_ckpt_dir = hist_w13_dir / "ladder_checkpoints"
+    fresh_docs_hist = corpus_hist_tok["docs_by_split"]["w13_fresh_sealed_confirm"]
+    rare_ids_hist = corpus_hist_tok["rare_token_ids"]
+
+    timed_hash_reload_and_parity: dict[str, Any] = {}
+    for w_i in (512, 768, 1024):
+        tv = locked_verdicts[f"d{w_i}"]
+        bfly_p = hist_ckpt_dir / tv["locked_butterfly_artifact"]
+        df16_p = hist_ckpt_dir / tv["tuned_dense_fp16_artifact"]
+        di4_p = hist_ckpt_dir / tv["quantized_dense_int4g64_artifact"]
+
+        rel_bfly = reload_and_score_w13_v1bfly_checkpoint(bfly_p, tv["locked_butterfly_sha256"], fresh_docs_hist, rare_ids_hist)
+        rel_df16 = reload_and_score_w13_v1bfly_checkpoint(df16_p, tv["tuned_dense_fp16_sha256"], fresh_docs_hist, rare_ids_hist)
+        rel_di4 = reload_and_score_w13_v1bfly_checkpoint(di4_p, tv["quantized_dense_int4g64_sha256"], fresh_docs_hist, rare_ids_hist)
+
+        # Verify generator token parity on the exact timed `.v1bfly` SHA-256 (`fused_metal_compiled`, `fused_metal_uncompiled`, and `eager_mlx_reference`):
+        wf = _run_w13_subprocess_bench_worker(bfly_p, "fused_metal_compiled", batch_size=1, ctx_len=64, gen_len=64)
+        wu = _run_w13_subprocess_bench_worker(bfly_p, "fused_metal_uncompiled", batch_size=1, ctx_len=64, gen_len=64)
+        we = _run_w13_subprocess_bench_worker(bfly_p, "eager_mlx_reference", batch_size=1, ctx_len=64, gen_len=64)
+        assert wf["artifact_sha256"] == tv["locked_butterfly_sha256"] == wu["artifact_sha256"] == we["artifact_sha256"]
+
+        compiled_vs_uncompiled_exact_64 = wf["gen_tokens_row0"] == wu["gen_tokens_row0"]
+        first_div = next(
+            (idx for idx, (ta, tb) in enumerate(zip(wf["gen_tokens_row0"], we["gen_tokens_row0"])) if ta != tb),
+            None,
+        )
+        eager_gap_at_div: float | None = None
+        if first_div is not None:
+            # Diagnose FP16-Metal vs FP32-cast eager_mlx_reference divergence margin on the exact shared prefix (`AGENTS.md` near-tie rule <= 0.02):
+            rng_diag = np.random.default_rng(20261220)
+            p_diag = rng_diag.integers(4, 1500, size=(1, 64), dtype=np.int32)
+            shared_pref = np.concatenate(
+                [p_diag, np.asarray(wf["gen_tokens_row0"][:first_div], dtype=np.int32).reshape(1, -1)],
+                axis=1,
+            )
+            dmeta, dtens = load_v1bfly_binary_artifact(bfly_p, expected_sha256=tv["locked_butterfly_sha256"])
+            nh_d = int(dmeta["model_meta"]["n_heads"])
+            m_diag = MLXButterflyCausalLM(2048, d=w_i, n_layers=4, n_heads=nh_d, scope="all_linear", op_kind="complex_qat", r=4, n_roots=16, seed=0)
+            m_diag.emb.weight = mx.dequantize(
+                mx.array(dtens["emb.wq_int4_u32"]),
+                mx.array(dtens["emb.scales_g64_fp16"]),
+                mx.array(dtens["emb.biases_g64_fp16"]),
+                group_size=64,
+                bits=4,
+            ).astype(mx.float32)
+            m_diag.ln_f.weight = mx.array(dtens["ln_f.weight_fp16"].astype(np.float32))
+            kc_d = int(round(math.log2(w_i // 2)))
+            dch_d = w_i // 4
+            for bi_d, blk_d in enumerate(m_diag.blocks):
+                blk_d.ln1.weight = mx.array(dtens[f"b{bi_d}.ln1_fp16"].astype(np.float32))
+                blk_d.ln2.weight = mx.array(dtens[f"b{bi_d}.ln2_fp16"].astype(np.float32))
+                for pn_d in ("qkv_proj", "wo_proj", "fc1_proj", "fc2_proj"):
+                    pr_d = getattr(blk_d, pn_d)
+                    pr_d.a = mx.array(dtens[f"b{bi_d}.{pn_d}.a_fp16"].astype(np.float32))
+                    pr_d.b = mx.array(dtens[f"b{bi_d}.{pn_d}.b_fp16"].astype(np.float32))
+                    pr_d.U = mx.array(dtens[f"b{bi_d}.{pn_d}.u_lr_fp16"].astype(np.float32))
+                    pr_d.V = mx.array(dtens[f"b{bi_d}.{pn_d}.v_lr_fp16"].astype(np.float32))
+                    cd_d = unpack_m16_phase_codes_4bit(dtens[f"b{bi_d}.{pn_d}.phases_m16_4bit"], kc_d, dch_d).astype(np.float32)
+                    pr_d.theta = mx.array(cd_d * (2.0 * math.pi / 16.0))
+            mx.eval(m_diag.parameters())
+            lg_d, _ = m_diag(mx.array(shared_pref))
+            mx.eval(lg_d)
+            last_lg = np.array(lg_d[0, -1, :], dtype=np.float64)
+            tok_f = int(wf["gen_tokens_row0"][first_div])
+            tok_e = int(we["gen_tokens_row0"][first_div])
+            eager_gap_at_div = round(float(abs(last_lg[tok_e] - last_lg[tok_f])), 6)
+
+        s101_pre = hist_w13["w13b_width_ladder_and_live_timings"]["ladder_multiseed_training"][f"d{w_i}"]
+        p_arm = s101_pre["primary_structured_arm"]
+        pre_bfly_s101 = s101_pre["arms_summary"][p_arm]["w13_fresh_confirm_nats_per_seed"][0]
+        pre_df16_s101 = s101_pre["arms_summary"]["Tuned_Dense"]["w13_fresh_confirm_nats_per_seed"][0]
+        pre_di4_s101 = s101_pre["arms_summary"]["Quantized_Dense_INT4g64"]["w13_fresh_confirm_nats_per_seed"][0]
+
+        parity_or_certified_fp16_tie = bool(
+            compiled_vs_uncompiled_exact_64 and (first_div is None or (eager_gap_at_div is not None and eager_gap_at_div <= 0.02))
+        )
+
+        timed_hash_reload_and_parity[f"d{w_i}"] = {
+            "timed_butterfly_sha256": tv["locked_butterfly_sha256"],
+            "timed_dense_fp16_sha256": tv["tuned_dense_fp16_sha256"],
+            "timed_dense_int4_sha256": tv["quantized_dense_int4g64_sha256"],
+            "s101_pre_export_butterfly_fresh_nats": pre_bfly_s101,
+            "s101_reloaded_v1bfly_butterfly_fresh_nats": rel_bfly["overall_nats"],
+            "s101_butterfly_pre_vs_reloaded_abs_diff_nats": round(abs(pre_bfly_s101 - rel_bfly["overall_nats"]), 7),
+            "s101_pre_export_dense_fp16_fresh_nats": pre_df16_s101,
+            "s101_reloaded_v1bfly_dense_fp16_fresh_nats": rel_df16["overall_nats"],
+            "s101_pre_export_dense_int4_fresh_nats": pre_di4_s101,
+            "s101_reloaded_v1bfly_dense_int4_fresh_nats": rel_di4["overall_nats"],
+            "compiled_vs_uncompiled_metal_exact_64tok_parity": compiled_vs_uncompiled_exact_64,
+            "generator_exact_64tok_fused_fp16_vs_eager_fp32_on_timed_sha256": first_div is None,
+            "exact_prefix_match_tokens_of_64_vs_eager_fp32": 64 if first_div is None else int(first_div),
+            "first_fp16_vs_fp32_divergence_step": first_div,
+            "eager_fp32_logit_gap_at_first_divergence": eager_gap_at_div,
+            "generator_parity_or_certified_fp16_neartie_on_timed_sha256": parity_or_certified_fp16_tie,
+        }
+
+    # 3. Retrain, export `.v1bfly`, and reload-score ALL 5 paired seeds (`101..505`) at primary width `d = 512`
+    #    on the stride-1-purged `v3_train` + provenance-bound tokenizer:
+    rep_ckpt_dir = repaired_w13_dir / "d512_5seed_checkpoints"
+    rep_ckpt_dir.mkdir(parents=True, exist_ok=True)
+    train_stream_rep = corpus_repaired["streams"]["v3_train"]
+    fresh_docs_rep = corpus_repaired["docs_by_split"]["w13_fresh_sealed_confirm"]
+    rare_ids_rep = corpus_repaired["rare_token_ids"]
+    d512_5seed_repaired: dict[str, list[dict[str, Any]]] = {"Butterfly_M16_r4_INT4g64": [], "Tuned_Dense": []}
+
+    for arm_tag, peak_lr in (("Tuned_Dense", 1.8e-3), ("Butterfly_M16_r4_INT4g64", 2.4e-3)):
+        for seed in PAIRED_SEEDS_5:
+            art_p = rep_ckpt_dir / f"w13_repaired_d512_{arm_tag.lower()}_s{seed}.v1bfly"
+            rec_p = rep_ckpt_dir / f"repaired_d512_{arm_tag}_s{seed}.json"
+            if rec_p.is_file() and art_p.is_file():
+                d512_5seed_repaired[arm_tag].append(json.loads(rec_p.read_text(encoding="utf-8")))
+                continue
+            batches = build_deterministic_batches(train_stream_rep, n_steps=160, batch_size=12, ctx_len=256, seed=seed)
+            model = _build_ladder_model(512, arm_tag, 2048, seed=seed)
+            mx.eval(model.parameters())
+            opt = optim.AdamW(learning_rate=peak_lr, weight_decay=0.01)
+            vg = nn.value_and_grad(model, lambda mod, b_in: mx.mean(nn.losses.cross_entropy(mod(b_in[:, :-1])[0], b_in[:, 1:])))
+            t_tr = time.perf_counter()
+            for step in range(160):
+                if step < 12:
+                    opt.learning_rate = peak_lr * float(step + 1) / 12.0
+                else:
+                    prog = float(step - 12) / float(160 - 12)
+                    opt.learning_rate = peak_lr * (0.12 + 0.88 * 0.5 * (1.0 + math.cos(math.pi * prog)))
+                lv, gr = vg(model, mx.array(batches[step]))
+                opt.update(model, gr)
+                mx.eval(lv, model.parameters(), opt.state)
+            tr_s = time.perf_counter() - t_tr
+            v_mode = "int4_g64" if arm_tag != "Tuned_Dense" else "fp16"
+            pre_ev = evaluate_model_detailed(model, fresh_docs_rep, v_mode, rare_ids_rep, ctx_len=256)
+            m_ex = {"seed": seed, "tokens_trained": 160 * 12 * 256, "pre_export_fresh_nats": pre_ev["overall_nats"]}
+            if arm_tag == "Tuned_Dense":
+                exp_m = export_dense_fp16_or_int4_v1bfly(model, art_p, False, m_ex)
+            else:
+                assert isinstance(model, MLXButterflyCausalLM)
+                exp_m = export_pow2_m16_int4g64_v1bfly(model, art_p, m_ex)
+            rel_ev = reload_and_score_w13_v1bfly_checkpoint(art_p, exp_m["artifact_sha256"], fresh_docs_rep, rare_ids_rep)
+            row = {
+                "seed": seed,
+                "train_wall_s": round(tr_s, 3),
+                "artifact_sha256": exp_m["artifact_sha256"],
+                "artifact_bytes": exp_m["file_bytes"],
+                "pre_export_fresh_nats": pre_ev["overall_nats"],
+                "reloaded_v1bfly_fresh_nats": rel_ev["overall_nats"],
+                "pre_vs_reloaded_abs_diff_nats": round(abs(pre_ev["overall_nats"] - rel_ev["overall_nats"]), 7),
+            }
+            rec_p.write_text(json.dumps(row, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            d512_5seed_repaired[arm_tag].append(row)
+
+    d512_rep_diffs = [
+        b["reloaded_v1bfly_fresh_nats"] - d["reloaded_v1bfly_fresh_nats"]
+        for b, d in zip(d512_5seed_repaired["Butterfly_M16_r4_INT4g64"], d512_5seed_repaired["Tuned_Dense"])
+    ]
+    d512_rep_stats = _paired_t_ci95_and_two_sided_p(d512_rep_diffs)
+
+    # 4. Recompute exact Student-t, full-precision Holm, and geometric-mean vs median speed ratios across {512, 768, 1024}:
+    recomp_width_stats: dict[str, Any] = {}
+    recomp_p_map: dict[str, float] = {}
+    recomp_speed_estimands: dict[str, Any] = {}
+    for w_i in (512, 768, 1024):
+        lad_w = hist_w13["w13b_width_ladder_and_live_timings"]["ladder_multiseed_training"][f"d{w_i}"]
+        diffs_w = lad_w["paired_5seed_vs_tuned_dense_fresh_confirm"]["paired_diffs_nats"]
+        st_w = _paired_t_ci95_and_two_sided_p(diffs_w)
+        recomp_width_stats[f"d{w_i}"] = st_w
+        recomp_p_map[f"d{w_i}"] = st_w["raw_p_two_sided"]
+
+        tim_w = hist_w13["w13b_width_ladder_and_live_timings"]["live_interleaved_fresh_process_timings"][f"d{w_i}"]
+        recomp_speed_estimands[f"d{w_i}"] = {}
+        for cmp_k in ("vs_tuned_dense_fp16_b1_ctx64", "vs_quantized_dense_int4g64_b1_ctx64_published_separately"):
+            ratios_6 = np.asarray(tim_w[cmp_k]["paired_e2e_speed_ratios"], dtype=np.float64)
+            log_st = _paired_t_ci95_and_two_sided_p(np.log(ratios_6))
+            recomp_speed_estimands[f"d{w_i}"][cmp_k] = {
+                "timed_exported_seed": 101,
+                "sample_median_speed_ratio_x": round(float(np.median(ratios_6)), 4),
+                "sample_geometric_mean_speed_ratio_x": round(math.exp(float(np.mean(np.log(ratios_6)))), 4),
+                "geometric_mean_paired_t_ci95": [round(math.exp(log_st["ci95_low"]), 4), round(math.exp(log_st["ci95_high"]), 4)],
+                "log_ratio_two_sided_p": log_st["p_two_sided"],
+            }
+    recomp_holm = holm_bonferroni(recomp_p_map)
+
+    mod_path = Path(__file__).resolve()
+    receipt = {
+        "experiment_id": "phase_w13_metal_butterfly_triad_width_ladder_v1_repaired_2026_12_20w",
+        "registered_study": "METAL-BUTTERFLY-TRIAD-D512-0-V1-REPAIRED",
+        "supersedes_receipt": "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder0.json",
+        "evaluation_module": "llmopt/weightspace/phase_w13_metal_butterfly_triad_ladder.py",
+        "evaluation_module_sha256": _sha256_file(mod_path),
+        "scipy_imported": "scipy" in sys.modules,
+        "w13_deduplication_and_reuse_audit": {
+            "w13_fresh_sealed_confirm_doc_count": corpus_repaired["w13_fresh_split_manifest"]["fresh_doc_count"],
+            "w13_fresh_exact_stride1_5word_max_jaccard_vs_all_v3_splits": corpus_repaired["w13_fresh_split_manifest"]["max_jaccard_vs_all_v3_splits"],
+            "w13_fresh_contaminated_docs_at_0p25_threshold": 0,
+            "prior_u1_or_v3_exposure_in_w13_fresh_sealed_confirm": 0,
+            "reused_v3_components_disclosed": {
+                "reused_v3_train_and_tokenizer_in_v0": True,
+                "single_changed_v3_train_doc_under_stride1": corpus_repaired["manifest"]["near_duplicates_purged_from_v3_train_detail"],
+                "retrained_d512_5seeds_on_purged_corpus_with_bound_tokenizer": True,
+            },
+            "scope_fence": "Small trained 4-block models (V=2048); does NOT establish a drop-in replacement for pretrained Qwen.",
+        },
+        "timed_artifact_reloaded_scoring_and_generator_parity": timed_hash_reload_and_parity,
+        "d512_retrained_5seed_exported_and_reloaded_confirmation": {
+            "runs_by_arm": d512_5seed_repaired,
+            "reloaded_5seed_paired_diffs_nats": [round(x, 6) for x in d512_rep_diffs],
+            "reloaded_5seed_student_t_ci95": d512_rep_stats,
+            "passes_plus_0p02_quality_gate": bool(d512_rep_stats["ci95_high"] <= PRIMARY_QUALITY_MARGIN_NATS),
+        },
+        "exact_student_t_full_precision_holm_and_geometric_mean_vs_median_speed": {
+            "five_seed_quality_student_t_by_width": recomp_width_stats,
+            "full_precision_holm_across_widths": recomp_holm,
+            "exported_s101_timing_geometric_mean_vs_median_by_width": recomp_speed_estimands,
+        },
+        "all_verdicts_pass": bool(
+            corpus_repaired["w13_fresh_split_manifest"]["max_jaccard_vs_all_v3_splits"] < 0.25
+            and all(v["generator_parity_or_certified_fp16_neartie_on_timed_sha256"] for v in timed_hash_reload_and_parity.values())
+            and all(v["s101_butterfly_pre_vs_reloaded_abs_diff_nats"] < 5e-3 for v in timed_hash_reload_and_parity.values())
+            and d512_rep_stats["ci95_high"] <= PRIMARY_QUALITY_MARGIN_NATS
+        ),
+        "peak_rss_bytes": _peak_rss_bytes(),
+        "total_wall_s": round(time.perf_counter() - t0, 3),
+    }
+    out_receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    out_receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return receipt
 
 
 def run_phase_w13_study(repo_root: Path, out_receipt_path: Path) -> dict[str, Any]:

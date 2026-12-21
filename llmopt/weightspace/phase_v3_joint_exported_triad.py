@@ -143,9 +143,58 @@ def get_macos_thermal_state() -> str:
         return "unavailable"
 
 
+def _student_t_two_sided_p_exact(abs_t: float, df: int) -> float:
+    """Exact closed-form two-sided Student-t tail probability for any integer `df >= 1` (`0` scipy!).
+    Uses the spherical sine/cosine integral recurrence:
+      - `df == 1`: `2 * (1 - (1/2 + theta / pi))`
+      - `df` odd (`>= 3`): `s = cos(theta) * (1 + (2/3) cos^2(theta) + (2*4)/(3*5) cos^4(theta) + ...)`
+      - `df` even (`>= 2`): `s = 1 + (1/2) cos^2(theta) + (1*3)/(2*4) cos^4(theta) + ...`."""
+    assert df >= 1
+    if not math.isfinite(abs_t):
+        return 0.0
+    if abs_t <= 0.0:
+        return 1.0
+    theta = math.atan(abs_t / math.sqrt(float(df)))
+    if df == 1:
+        cdf_pos = 0.5 + theta / math.pi
+    elif df % 2 == 1:
+        cos_th = math.cos(theta)
+        cos2 = cos_th * cos_th
+        term = cos_th
+        s_acc = term
+        for k in range(1, (df - 1) // 2):
+            term *= (2.0 * k) / (2.0 * k + 1.0) * cos2
+            s_acc += term
+        cdf_pos = 0.5 + (theta + math.sin(theta) * s_acc) / math.pi
+    else:
+        cos2 = math.cos(theta) ** 2
+        term = 1.0
+        s_acc = 1.0
+        for k in range(1, (df - 2) // 2 + 1):
+            term *= (2.0 * k - 1.0) / (2.0 * k) * cos2
+            s_acc += term
+        cdf_pos = 0.5 + 0.5 * math.sin(theta) * s_acc
+    return max(0.0, min(1.0, 2.0 * (1.0 - cdf_pos)))
+
+
+def _student_t_crit_975_exact(df: int) -> float:
+    """Exact two-sided `alpha = 0.05` (`0.975` quantile) Student-t critical value for any integer `df >= 1`
+    via 80-step bisection on `_student_t_two_sided_p_exact(x, df) == 0.05` (`0` `1.96` normal fallback!)."""
+    assert df >= 1
+    lo, hi = 1.0, 20.0
+    while _student_t_two_sided_p_exact(hi, df) > 0.05:
+        hi *= 2.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if _student_t_two_sided_p_exact(mid, df) > 0.05:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
 def _paired_t_ci95_and_two_sided_p(diffs: list[float] | np.ndarray) -> dict[str, Any]:
-    """Compute exact paired Student-t 95% CI (`df = n - 1`) and two-sided p-value via spherical
-    integral of Student-t CDF (`0` scipy dependency!)."""
+    """Compute exact paired Student-t 95% CI (`df = n - 1`) and two-sided p-value (`0` scipy dependency!)."""
     arr = np.asarray(diffs, dtype=np.float64)
     n = int(len(arr))
     assert n >= 2
@@ -153,7 +202,7 @@ def _paired_t_ci95_and_two_sided_p(diffs: list[float] | np.ndarray) -> dict[str,
     sd = float(np.std(arr, ddof=1))
     se = sd / math.sqrt(float(n))
     df = n - 1
-    t_crit = _T_CRIT_975.get(df, 1.96)
+    t_crit = _student_t_crit_975_exact(df)
     lo = mean - t_crit * se
     hi = mean + t_crit * se
     if se <= 1e-15:
@@ -161,43 +210,26 @@ def _paired_t_ci95_and_two_sided_p(diffs: list[float] | np.ndarray) -> dict[str,
         p_two = 1.0 if abs(mean) <= 1e-15 else 0.0
     else:
         t_stat = mean / se
-        # Exact closed-form two-sided Student-t tail for integer df >= 1:
-        x = abs(t_stat)
-        theta = math.atan(x / math.sqrt(float(df)))
-        if df == 1:
-            cdf_pos = 0.5 + theta / math.pi
-        elif df % 2 == 1:
-            s_acc = 0.0
-            term = math.cos(theta)
-            s_acc += term
-            for k in range(1, (df - 1) // 2 + 1):
-                term *= (2 * k - 1) / float(2 * k) * (math.cos(theta) ** 2)
-                s_acc += term
-            cdf_pos = 0.5 + (theta + math.sin(theta) * s_acc) / math.pi
-        else:
-            s_acc = 1.0
-            term = 1.0
-            for k in range(1, (df - 2) // 2 + 1):
-                term *= (2 * k - 1) / float(2 * k) * (math.cos(theta) ** 2)
-                s_acc += term
-            cdf_pos = 0.5 + 0.5 * math.sin(theta) * s_acc
-        p_two = max(0.0, min(1.0, 2.0 * (1.0 - cdf_pos)))
+        p_two = _student_t_two_sided_p_exact(abs(t_stat), df)
     return {
         "n_seeds": n,
         "df": df,
+        "t_crit_975": round(t_crit, 8),
         "mean_diff": round(mean, 6),
         "sd_diff": round(sd, 6),
         "se_diff": round(se, 6),
         "ci95_low": round(lo, 6),
         "ci95_high": round(hi, 6),
         "t_stat": round(t_stat, 4),
+        "raw_p_two_sided": float(p_two),
         "p_two_sided": round(p_two, 6),
     }
 
 
 def holm_bonferroni_adjust(p_map: dict[str, float]) -> dict[str, dict[str, Any]]:
-    """Holm-Bonferroni step-down multiplicity adjustment (`alpha = 0.05`)."""
-    items = sorted(p_map.items(), key=lambda kv: kv[1])
+    """Holm-Bonferroni step-down multiplicity adjustment (`alpha = 0.05`), retaining full floating-point
+    precision through ordering, multiplication, and step-down monotonicity before rounded display."""
+    items = sorted(((k, float(v)) for k, v in p_map.items()), key=lambda kv: kv[1])
     m = len(items)
     running_max = 0.0
     out: dict[str, dict[str, Any]] = {}
@@ -205,6 +237,8 @@ def holm_bonferroni_adjust(p_map: dict[str, float]) -> dict[str, dict[str, Any]]
         adj = min(1.0, raw_p * float(m - idx))
         running_max = max(running_max, adj)
         out[name] = {
+            "raw_p_unrounded": raw_p,
+            "holm_adjusted_p_unrounded": running_max,
             "raw_p": round(raw_p, 6),
             "holm_adjusted_p": round(running_max, 6),
             "reject_null_at_0p05": bool(running_max < 0.05),
@@ -213,42 +247,70 @@ def holm_bonferroni_adjust(p_map: dict[str, float]) -> dict[str, dict[str, Any]]
 
 
 # ============================================================================
-# 1. Whole-Document Sealed Confirmation Corpus with Near-Duplicate Detection
+# 1. Whole-Document Sealed Confirmation Corpus with Exact Stride-1 Near-Duplicate Join
 # ============================================================================
 
 
-def _doc_5word_shingle_hashes(text: str, max_shingles: int = 512) -> set[int]:
-    """Compute a deterministic bottom-k MinHash sketch (`k <= 512`) of normalized 5-word shingles
-    for fast, exact whole-document near-duplicate Jaccard screening."""
+def _doc_5word_shingle_hashes(text: str, max_shingles: int | None = None) -> set[bytes]:
+    """Compute the COMPLETE stride-1 all-window 5-word shingle set (`16-byte` blake2b digests, zero stride,
+    zero bottom-k truncation!) so shifted near-duplicates have zero parity blind spot."""
+    _ = max_shingles
     words = text.lower().split()
     if len(words) < 5:
-        h0 = int.from_bytes(hashlib.blake2b(text.lower().encode("utf-8"), digest_size=8).digest(), "little")
-        return {h0}
-    hashes: set[int] = set()
-    # Stride smoothly on huge docs while preserving dense local coverage:
-    step = max(1, (len(words) - 4) // 2500)
-    for i in range(0, len(words) - 4, step):
-        sh = " ".join(words[i : i + 5]).encode("utf-8")
-        hv = int.from_bytes(hashlib.blake2b(sh, digest_size=8).digest(), "little")
-        hashes.add(hv)
-    if len(hashes) <= max_shingles:
-        return hashes
-    return set(sorted(hashes)[:max_shingles])
+        return {hashlib.blake2b(text.lower().encode("utf-8"), digest_size=16).digest()}
+    return {
+        hashlib.blake2b(" ".join(words[i : i + 5]).encode("utf-8"), digest_size=16).digest()
+        for i in range(len(words) - 4)
+    }
 
 
-def _minhash_jaccard(a: set[int], b: set[int], k: int = 512) -> float:
+def _minhash_jaccard(a: set[Any], b: set[Any], k: int | None = None) -> float:
+    """Exact set Jaccard `|A ∩ B| / |A ∪ B|` over full stride-1 5-word shingle sets."""
+    _ = k
+    if not a and not b:
+        return 1.0
     if not a or not b:
         return 0.0
-    if len(a) < k and len(b) < k:
-        inter = len(a & b)
-        return float(inter) / float(len(a | b))
-    union_sorted = sorted(a | b)[:k]
-    denom = len(union_sorted)
-    if denom == 0:
+    inter = len(a & b)
+    if inter == 0:
         return 0.0
-    u_set = set(union_sorted)
-    inter = len(u_set & a & b)
-    return float(inter) / float(denom)
+    return float(inter) / float(len(a) + len(b) - inter)
+
+
+def _build_exact_shingle_inverted_index(
+    doc_hashes: list[str],
+    sketches: dict[str, set[bytes]],
+) -> dict[bytes, list[str]]:
+    inv: dict[bytes, list[str]] = {}
+    for dh in doc_hashes:
+        for sh in sketches[dh]:
+            inv.setdefault(sh, []).append(dh)
+    return inv
+
+
+def _exact_max_jaccard_against_index(
+    query_sketch: set[bytes],
+    ref_sketches: dict[str, set[bytes]],
+    inverted_index: dict[bytes, list[str]],
+) -> tuple[float, str | None]:
+    """Exact join using the sound inverted-index candidate filter (`Jaccard > 0 <=> shared_shingles >= 1`)."""
+    if not query_sketch:
+        return 0.0, None
+    overlap_counts: dict[str, int] = {}
+    for sh in query_sketch:
+        cands = inverted_index.get(sh)
+        if cands is not None:
+            for rh in cands:
+                overlap_counts[rh] = overlap_counts.get(rh, 0) + 1
+    best_j = 0.0
+    best_rh: str | None = None
+    q_len = len(query_sketch)
+    for rh, inter in overlap_counts.items():
+        j_val = float(inter) / float(q_len + len(ref_sketches[rh]) - inter)
+        if j_val > best_j:
+            best_j = j_val
+            best_rh = rh
+    return best_j, best_rh
 
 
 def build_or_load_v3_sealed_corpus(
@@ -348,21 +410,32 @@ def build_or_load_v3_sealed_corpus(
         if vb < 13:
             raw_splits["v3_new_sealed_confirm"].append(("code", rel, h, txt))
 
-    # --- Near-duplicate screening across ALL split boundaries (`Jaccard < 0.25`) ---
-    sketches: dict[str, set[int]] = {}
+    # --- Exact stride-1 all-window near-duplicate screening across ALL split boundaries (`Jaccard < 0.25`) ---
+    sketches: dict[str, set[bytes]] = {}
+    rel_by_hash: dict[str, str] = {}
     for sp_items in raw_splits.values():
-        for _dom, _rel, h, txt in sp_items:
+        for _dom, rel, h, txt in sp_items:
             sketches[h] = _doc_5word_shingle_hashes(txt)
+            rel_by_hash[h] = rel
 
     # 1) Purge any `v3_new_sealed_confirm` doc near-duplicate to `v3_dev` or `u1_replication_129`:
     ref_eval_hashes = [h for sp in ("v3_dev", "u1_replication_129") for (_d, _r, h, _t) in raw_splits[sp]]
+    ref_eval_inv = _build_exact_shingle_inverted_index(ref_eval_hashes, sketches)
     clean_confirm: list[tuple[str, str, str, str]] = []
     purged_from_confirm = 0
+    purged_confirm_pairs: list[dict[str, Any]] = []
     for item in raw_splits["v3_new_sealed_confirm"]:
         sk = sketches[item[2]]
-        max_j = max((_minhash_jaccard(sk, sketches[rh]) for rh in ref_eval_hashes), default=0.0)
+        max_j, match_h = _exact_max_jaccard_against_index(sk, sketches, ref_eval_inv)
         if max_j >= near_dup_jaccard_threshold:
             purged_from_confirm += 1
+            purged_confirm_pairs.append(
+                {
+                    "purged_doc": item[1],
+                    "matched_eval_doc": rel_by_hash.get(match_h or "", ""),
+                    "exact_stride1_5word_jaccard": round(max_j, 6),
+                }
+            )
         else:
             clean_confirm.append(item)
     raw_splits["v3_new_sealed_confirm"] = clean_confirm
@@ -373,14 +446,23 @@ def build_or_load_v3_sealed_corpus(
         for sp in ("v3_dev", "u1_replication_129", "v3_new_sealed_confirm")
         for (_d, _r, h, _t) in raw_splits[sp]
     ]
+    all_eval_inv = _build_exact_shingle_inverted_index(all_eval_hashes, sketches)
     clean_train: list[tuple[str, str, str, str]] = []
     purged_from_train = 0
+    purged_train_pairs: list[dict[str, Any]] = []
     max_surviving_train_vs_eval_jaccard = 0.0
     for item in raw_splits["v3_train"]:
         sk = sketches[item[2]]
-        max_j = max((_minhash_jaccard(sk, sketches[eh]) for eh in all_eval_hashes), default=0.0)
+        max_j, match_h = _exact_max_jaccard_against_index(sk, sketches, all_eval_inv)
         if max_j >= near_dup_jaccard_threshold:
             purged_from_train += 1
+            purged_train_pairs.append(
+                {
+                    "purged_train_doc": item[1],
+                    "matched_eval_doc": rel_by_hash.get(match_h or "", ""),
+                    "exact_stride1_5word_jaccard": round(max_j, 6),
+                }
+            )
         else:
             max_surviving_train_vs_eval_jaccard = max(max_surviving_train_vs_eval_jaccard, max_j)
             clean_train.append(item)
@@ -393,8 +475,38 @@ def build_or_load_v3_sealed_corpus(
         for j in range(i + 1, len(sp_names)):
             assert len(split_sha_sets[sp_names[i]] & split_sha_sets[sp_names[j]]) == 0
 
-    # Train frozen ByteLevel BPE-2048 tokenizer strictly on purged `v3_train` ONLY:
-    if tok_path.exists():
+    # Bind tokenizer strictly to corpus, split digest, vocabulary, and trainer settings (`v3_tokenizer.provenance.json`):
+    train_corpus_digest = hashlib.sha256(
+        "\n".join(sorted(f"{x[1]}:{x[2]}" for x in raw_splits["v3_train"])).encode("utf-8")
+    ).hexdigest()
+    split_membership_digest = hashlib.sha256(
+        json.dumps({sp: sorted(x[2] for x in items) for sp, items in raw_splits.items()}, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+    expected_tok_provenance = {
+        "schema": "V3_TOKENIZER_PROVENANCE_1",
+        "vocab_size": vocab_size,
+        "special_tokens": ["<|eos|>", "<|doc|>"],
+        "model": "ByteLevel_BPE",
+        "add_prefix_space": False,
+        "near_dup_filter": "exact_stride1_all_window_5word_jaccard",
+        "near_dup_jaccard_threshold": near_dup_jaccard_threshold,
+        "train_doc_count": len(raw_splits["v3_train"]),
+        "train_corpus_sha256_digest": train_corpus_digest,
+        "all_four_splits_sha256_digest": split_membership_digest,
+    }
+    tok_prov_path = cache_dir / "v3_tokenizer.provenance.json"
+    need_retrain_tok = not tok_path.exists()
+    if tok_path.exists() and tok_prov_path.exists():
+        saved_prov = json.loads(tok_prov_path.read_text(encoding="utf-8"))
+        for k_p, v_p in expected_tok_provenance.items():
+            if saved_prov.get(k_p) != v_p:
+                raise ValueError(f"Tokenizer provenance mismatch on {k_p}: {saved_prov.get(k_p)} != {v_p}")
+    elif tok_path.exists() and not tok_prov_path.exists():
+        # Legacy frozen cache directory (`logs/phase_v3_2026_12_19v`): load read-only without mutating frozen artifact,
+        # while recording explicit unbound-legacy status in memory.
+        need_retrain_tok = False
+
+    if not need_retrain_tok and tok_path.exists():
         tok = Tokenizer.from_file(str(tok_path))
     else:
         tok = Tokenizer(models.BPE())
@@ -407,6 +519,8 @@ def build_or_load_v3_sealed_corpus(
         )
         tok.train_from_iterator((x[3] for x in raw_splits["v3_train"]), trainer=trainer)
         tok.save(str(tok_path))
+        tok_prov_full = {**expected_tok_provenance, "tokenizer_file_sha256": _sha256_file(tok_path)}
+        tok_prov_path.write_text(json.dumps(tok_prov_full, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     eos_id = int(tok.token_to_id("<|eos|>"))
     tok_sha = _sha256_file(tok_path)
@@ -451,18 +565,37 @@ def build_or_load_v3_sealed_corpus(
             "code_bytes": int(sum(d.n_bytes for d in c_docs)),
         }
 
+    confirm_prose_u1_former_train = sum(1 for dom, _rel, h, _txt in raw_splits["v3_new_sealed_confirm"] if dom == "prose" and _u1_bucket(h) == "train")
+    confirm_code_fresh_mod1 = sum(1 for dom, _rel, _h, _txt in raw_splits["v3_new_sealed_confirm"] if dom == "code")
+
     manifest = {
         "vocab_size": vocab_size,
         "tokenizer_type": "ByteLevel_BPE_Trained_Strictly_On_Purged_V3_Train_Only",
         "tokenizer_sha256": tok_sha,
+        "tokenizer_provenance_bound": tok_prov_path.exists(),
+        "train_corpus_sha256_digest": train_corpus_digest,
+        "all_four_splits_sha256_digest": split_membership_digest,
         "eos_token_id": eos_id,
         "exact_sha256_duplicates_excluded": dup_skipped,
+        "near_duplicate_method": "exact_stride1_all_window_5word_jaccard_with_inverted_index_join",
         "near_duplicate_shingle_k": 5,
         "near_duplicate_jaccard_threshold": near_dup_jaccard_threshold,
         "near_duplicates_purged_from_new_confirm": purged_from_confirm,
+        "near_duplicates_purged_from_new_confirm_detail": purged_confirm_pairs,
         "near_duplicates_purged_from_v3_train": purged_from_train,
+        "near_duplicates_purged_from_v3_train_detail": purged_train_pairs,
         "max_surviving_train_vs_any_eval_jaccard": round(max_surviving_train_vs_eval_jaccard, 5),
         "zero_cross_split_sha256_overlap": True,
+        "prior_u1_exposure_disclosure": {
+            "v3_new_sealed_confirm_prose_carved_from_former_u1_train_bucket": confirm_prose_u1_former_train,
+            "v3_new_sealed_confirm_prose_disjoint_from_v3_train_and_v3_tokenizer": True,
+            "v3_new_sealed_confirm_code_fresh_rem18_eq_1_unseen_in_u1": confirm_code_fresh_mod1,
+            "note": (
+                "Prose documents in v3_new_sealed_confirm were carved out of the former U1 hash bucket BEFORE "
+                "constructing v3_train or training v3_tokenizer.json, so zero V3/W13 model ever trained on them, "
+                "but they had prior experiment-design exposure in Phase U1; code_mod1 documents had zero U1 exposure."
+            ),
+        },
         "splits": summary_stats,
     }
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -661,6 +794,182 @@ def export_dense_fp16_triad_v1bfly(
     return export_v1bfly_binary_artifact(out_path, header_meta=header, tensors=tensors)
 
 
+def export_quantized_dense_int4_triad_v1bfly(
+    model: MLXButterflyCausalLM,
+    out_path: Path,
+    *,
+    manifest_extra: dict[str, Any],
+) -> dict[str, Any]:
+    """Serialize `Quantized_Dense_INT4g64_d256` (all 4 transformer blocks + tied token table quantized to INT4 group-64)
+    into `.v1bfly` so V3 compares dense INT4 alongside dense FP16 (`Audit L57`)."""
+    emb_f16 = model.emb.weight.astype(mx.float16)
+    wq_e, sc_e, bi_e = mx.quantize(emb_f16, group_size=64, bits=4)
+    mx.eval(wq_e, sc_e, bi_e)
+    tensors: dict[str, np.ndarray] = {
+        "emb.wq_int4_u32": np.array(wq_e),
+        "emb.scales_g64_fp16": np.array(sc_e),
+        "emb.biases_g64_fp16": np.array(bi_e),
+        "ln_f.weight_fp16": np.array(model.ln_f.weight, dtype=np.float16),
+    }
+    D = model.d
+    for b_idx, blk in enumerate(model.blocks):
+        tensors[f"b{b_idx}.ln1_fp16"] = np.array(blk.ln1.weight, dtype=np.float16)
+        tensors[f"b{b_idx}.ln2_fp16"] = np.array(blk.ln2.weight, dtype=np.float16)
+        wqkv = blk.qkv_proj.W.astype(mx.float16).transpose(1, 0, 2).reshape(D, 3 * D)
+        wwo = blk.wo_proj.W.astype(mx.float16)[0]
+        wfc1 = blk.fc1_proj.W.astype(mx.float16).transpose(1, 0, 2).reshape(D, 4 * D)
+        wfc2 = blk.fc2_proj.W.astype(mx.float16).reshape(4 * D, D)
+        for p_tag, w_mat in (("qkv", wqkv), ("wo", wwo), ("fc1", wfc1), ("fc2", wfc2)):
+            wqm, scm, bim = mx.quantize(w_mat.T, group_size=64, bits=4)
+            mx.eval(wqm, scm, bim)
+            tensors[f"b{b_idx}.{p_tag}_wq_u32"] = np.array(wqm)
+            tensors[f"b{b_idx}.{p_tag}_sc_fp16"] = np.array(scm)
+            tensors[f"b{b_idx}.{p_tag}_bi_fp16"] = np.array(bim)
+    header = {
+        "artifact_kind": "v3_quantized_dense_d256_int4g64_checkpoint",
+        "d": D,
+        "vocab_size": model.vocab_size,
+        "n_layers": len(model.blocks),
+        "n_heads": 4,
+        "op_kind": "quantized_dense_int4g64",
+        **manifest_extra,
+    }
+    return export_v1bfly_binary_artifact(out_path, header_meta=header, tensors=tensors)
+
+
+def reload_and_score_v3_v1bfly_checkpoint(
+    artifact_path: Path,
+    expected_sha256: str,
+    docs: list[CorpusDocument],
+    ctx_len: int = 256,
+) -> dict[str, Any]:
+    """Reload a `.v1bfly` file strictly pinned by `expected_sha256`, reconstruct the exact model tensors,
+    and evaluate confirmation `nats/token` & `bits/byte` from the reloaded artifact (`Audit L47`)."""
+    full_meta, tens = load_v1bfly_binary_artifact(artifact_path, expected_sha256=expected_sha256)
+    meta = full_meta["model_meta"]
+    d = int(meta["d"])
+    V = int(meta["vocab_size"])
+    op_kind = str(meta["op_kind"])
+
+    if op_kind == "complex_qat_m16_r4":
+        m = MLXButterflyCausalLM(V, d=d, n_layers=4, n_heads=4, scope="all_linear", op_kind="complex_qat", r=4, n_roots=16, seed=0)
+        m.emb.weight = mx.dequantize(
+            mx.array(tens["emb.wq_int4_u32"]),
+            mx.array(tens["emb.scales_g64_fp16"]),
+            mx.array(tens["emb.biases_g64_fp16"]),
+            group_size=64,
+            bits=4,
+        ).astype(mx.float32)
+        m.ln_f.weight = mx.array(tens["ln_f.weight_fp16"].astype(np.float32))
+        for bi_i, blk in enumerate(m.blocks):
+            blk.ln1.weight = mx.array(tens[f"b{bi_i}.ln1_fp16"].astype(np.float32))
+            blk.ln2.weight = mx.array(tens[f"b{bi_i}.ln2_fp16"].astype(np.float32))
+            for pn in ("qkv_proj", "wo_proj", "fc1_proj", "fc2_proj"):
+                pr = getattr(blk, pn)
+                pr.a = mx.array(tens[f"b{bi_i}.{pn}.a_fp16"].astype(np.float32))
+                pr.b = mx.array(tens[f"b{bi_i}.{pn}.b_fp16"].astype(np.float32))
+                pr.U = mx.array(tens[f"b{bi_i}.{pn}.u_lr_fp16"].astype(np.float32))
+                pr.V = mx.array(tens[f"b{bi_i}.{pn}.v_lr_fp16"].astype(np.float32))
+                codes = unpack_m16_phase_codes_4bit(tens[f"b{bi_i}.{pn}.phases_m16_4bit"], 7, 64).astype(np.float32)
+                pr.theta = mx.array(codes * (2.0 * math.pi / 16.0))
+        mx.eval(m.parameters())
+        # Evaluate using the exact stored INT4 table directly (no re-quantize drift!):
+        tab = TiedSharedTokenTable(
+            "int4_g64",
+            {
+                "V": V,
+                "d": d,
+                "wq": mx.array(tens["emb.wq_int4_u32"]),
+                "sc": mx.array(tens["emb.scales_g64_fp16"]),
+                "bi": mx.array(tens["emb.biases_g64_fp16"]),
+                "gs": 64,
+                "bits": 4,
+            },
+            294912,
+        )
+        packed_rt = build_packed_metal_runtime_for_lm(m)
+        # Override packed_rt with exact stored FP16/packed tensors from `.v1bfly`:
+        for bi_i, rt in enumerate(packed_rt):
+            for pn in ("qkv_proj", "wo_proj", "fc1_proj", "fc2_proj"):
+                rt[pn]["a"] = mx.array(tens[f"b{bi_i}.{pn}.a_fp16"].astype(np.float32))
+                rt[pn]["b"] = mx.array(tens[f"b{bi_i}.{pn}.b_fp16"].astype(np.float32))
+                rt[pn]["u_lr"] = mx.array(tens[f"b{bi_i}.{pn}.u_lr_fp16"].astype(np.float32))
+                rt[pn]["v_lr"] = mx.array(tens[f"b{bi_i}.{pn}.v_lr_fp16"].astype(np.float32))
+                rt[pn]["packed_phases"] = mx.array(tens[f"b{bi_i}.{pn}.phases_m16_4bit"])
+                mx.eval(rt[pn]["a"], rt[pn]["b"], rt[pn]["u_lr"], rt[pn]["v_lr"], rt[pn]["packed_phases"])
+    elif op_kind == "dense_fp16":
+        m = MLXButterflyCausalLM(V, d=d, n_layers=4, n_heads=4, scope="all_linear", op_kind="dense", seed=0)
+        m.emb.weight = mx.array(tens["emb.weight_fp16"].astype(np.float32))
+        m.ln_f.weight = mx.array(tens["ln_f.weight_fp16"].astype(np.float32))
+        for bi_i, blk in enumerate(m.blocks):
+            blk.ln1.weight = mx.array(tens[f"b{bi_i}.ln1_fp16"].astype(np.float32))
+            blk.ln2.weight = mx.array(tens[f"b{bi_i}.ln2_fp16"].astype(np.float32))
+            blk.qkv_proj.W = mx.array(tens[f"b{bi_i}.qkv_w_fp16"].astype(np.float32).reshape(d, 3, d).transpose(1, 0, 2))
+            blk.wo_proj.W = mx.array(tens[f"b{bi_i}.wo_w_fp16"].astype(np.float32)[None, :, :])
+            blk.fc1_proj.W = mx.array(tens[f"b{bi_i}.fc1_w_fp16"].astype(np.float32).reshape(d, 4, d).transpose(1, 0, 2))
+            blk.fc2_proj.W = mx.array(tens[f"b{bi_i}.fc2_w_fp16"].astype(np.float32).reshape(4, d, d))
+        mx.eval(m.parameters())
+        ev = _evaluate_any_model_with_optional_int4_table(m, "Tuned_Dense_d256", docs, False, ctx_len=ctx_len)
+        return {k: v for k, v in ev.items() if not k.startswith("per_doc_")}
+    else:
+        raise ValueError(f"Unsupported reload op_kind={op_kind}")
+
+    # Score reloaded butterfly using its exact unpacked `.v1bfly` tensors:
+    chunks_in, chunks_tgt, chunks_len, chunks_doc_idx = [], [], [], []
+    for d_idx, doc in enumerate(docs):
+        ids = doc.token_ids
+        if len(ids) < 2:
+            continue
+        pos = 0
+        while pos < len(ids) - 1:
+            seg = ids[pos : min(len(ids), pos + ctx_len + 1)]
+            ml = len(seg) - 1
+            bx = np.zeros(ctx_len, dtype=np.int32)
+            by = np.zeros(ctx_len, dtype=np.int32)
+            bx[:ml] = seg[:-1]
+            by[:ml] = seg[1:]
+            chunks_in.append(bx)
+            chunks_tgt.append(by)
+            chunks_len.append(ml)
+            chunks_doc_idx.append(d_idx)
+            pos += ctx_len
+    doc_nlls = np.zeros(len(docs), dtype=np.float64)
+    doc_toks = np.zeros(len(docs), dtype=np.int64)
+    for st in range(0, len(chunks_in), 32):
+        ed = min(len(chunks_in), st + 32)
+        bx = mx.array(np.stack(chunks_in[st:ed], axis=0))
+        by = mx.array(np.stack(chunks_tgt[st:ed], axis=0))
+        B, L = bx.shape
+        x = tab.lookup(bx)
+        mask = nn.MultiHeadAttention.create_additive_causal_mask(L, x.dtype)
+        for blk, rt in zip(m.blocks, packed_rt):
+            qkv = _apply_packed_proj(blk.ln1(x), rt["qkv_proj"], broadcast_in=True, sum_out=False)
+            q = blk.rope(qkv[:, :, 0, :].reshape(B, L, blk.n_heads, blk.head_dim).transpose(0, 2, 1, 3))
+            k = blk.rope(qkv[:, :, 1, :].reshape(B, L, blk.n_heads, blk.head_dim).transpose(0, 2, 1, 3))
+            v = qkv[:, :, 2, :].reshape(B, L, blk.n_heads, blk.head_dim).transpose(0, 2, 1, 3)
+            att = mx.fast.scaled_dot_product_attention(q, k, v, scale=blk.head_dim**-0.5, mask=mask).transpose(0, 2, 1, 3).reshape(B, L, d)
+            x = x + _apply_packed_proj(att, rt["wo_proj"], broadcast_in=True, sum_out=True)
+            fc1 = _apply_packed_proj(blk.ln2(x), rt["fc1_proj"], broadcast_in=True, sum_out=False)
+            x = x + _apply_packed_proj(nn.gelu(fc1), rt["fc2_proj"], broadcast_in=False, sum_out=True)
+        logits = tab.project_logits(m.ln_f(x))
+        ce = nn.losses.cross_entropy(logits, by, reduction="none")
+        mx.eval(ce)
+        ce_np = np.array(ce, dtype=np.float64)
+        for loc_i, glob_i in enumerate(range(st, ed)):
+            ml = chunks_len[glob_i]
+            di = chunks_doc_idx[glob_i]
+            doc_nlls[di] += float(np.sum(ce_np[loc_i, :ml]))
+            doc_toks[di] += ml
+    tot_nll = float(np.sum(doc_nlls))
+    tot_tok = int(np.sum(doc_toks))
+    tot_bytes = int(sum(d_o.n_bytes for d_o in docs))
+    return {
+        "overall_nats": round(tot_nll / max(1, tot_tok), 6),
+        "overall_bpb": round((tot_nll / math.log(2.0)) / max(1, tot_bytes), 6),
+        "exact_eval_tokens": tot_tok,
+    }
+
+
 def _run_subprocess_bench_worker(artifact_path: Path, exec_mode: str, batch_size: int) -> dict[str, Any]:
     """Fresh-process benchmark worker executing ONLY from the on-disk `.v1bfly` file (`exec_mode` in
     `{"fused_metal_unmaterialized", "eager_mlx_reference", "dense_fp16_baseline"}`)."""
@@ -823,6 +1132,53 @@ def _run_subprocess_bench_worker(artifact_path: Path, exec_mode: str, batch_size
                 x = x + (nn.gelu(fc1).astype(mx.float16) @ db["wfc2"]).astype(mx.float32)
             return (ln_f(x).astype(mx.float16) @ w_emb.T).astype(mx.float32)
 
+    elif exec_mode == "quantized_dense_int4_baseline":
+        wq_e = mx.array(tens["emb.wq_int4_u32"])
+        sc_e = mx.array(tens["emb.scales_g64_fp16"])
+        bi_e = mx.array(tens["emb.biases_g64_fp16"])
+        ln_f = nn.RMSNorm(d)
+        ln_f.weight = mx.array(tens["ln_f.weight_fp16"].astype(np.float32))
+        live_weight_bytes += int(wq_e.nbytes + sc_e.nbytes + bi_e.nbytes + ln_f.weight.nbytes)
+        q_blocks: list[dict[str, Any]] = []
+        for b_idx in range(n_layers):
+            ln1 = nn.RMSNorm(d)
+            ln2 = nn.RMSNorm(d)
+            ln1.weight = mx.array(tens[f"b{b_idx}.ln1_fp16"].astype(np.float32))
+            ln2.weight = mx.array(tens[f"b{b_idx}.ln2_fp16"].astype(np.float32))
+            live_weight_bytes += int(ln1.weight.nbytes + ln2.weight.nbytes)
+            qb: dict[str, Any] = {"ln1": ln1, "ln2": ln2}
+            for p_tag in ("qkv", "wo", "fc1", "fc2"):
+                wqm = mx.array(tens[f"b{b_idx}.{p_tag}_wq_u32"])
+                scm = mx.array(tens[f"b{b_idx}.{p_tag}_sc_fp16"])
+                bim = mx.array(tens[f"b{b_idx}.{p_tag}_bi_fp16"])
+                mx.eval(wqm, scm, bim)
+                live_weight_bytes += int(wqm.nbytes + scm.nbytes + bim.nbytes)
+                qb[p_tag] = (wqm, scm, bim)
+            mx.eval(ln1.weight, ln2.weight)
+            q_blocks.append(qb)
+        mx.eval(wq_e, sc_e, bi_e, ln_f.weight)
+
+        def _step_fn(tok_ids: mx.array, kv_caches: list[dict[str, Any]], offset: int) -> mx.array:
+            B, L = tok_ids.shape
+            x = mx.dequantize(wq_e[tok_ids], sc_e[tok_ids], bi_e[tok_ids], group_size=64, bits=4).astype(mx.float32)
+            mask = nn.MultiHeadAttention.create_additive_causal_mask(L, x.dtype) if L > 1 else None
+            for b_i, qb in enumerate(q_blocks):
+                h1 = qb["ln1"](x).astype(mx.float16)
+                qkv = mx.quantized_matmul(h1, *qb["qkv"], transpose=True, group_size=64, bits=4).astype(mx.float32).reshape(B, L, 3, d)
+                q = rope(qkv[:, :, 0, :].reshape(B, L, n_heads, head_dim).transpose(0, 2, 1, 3), offset=offset)
+                k = rope(qkv[:, :, 1, :].reshape(B, L, n_heads, head_dim).transpose(0, 2, 1, 3), offset=offset)
+                v = qkv[:, :, 2, :].reshape(B, L, n_heads, head_dim).transpose(0, 2, 1, 3)
+                kv_caches[b_i]["k"][:, :, offset : offset + L, :] = k
+                kv_caches[b_i]["v"][:, :, offset : offset + L, :] = v
+                k_all = kv_caches[b_i]["k"][:, :, : offset + L, :]
+                v_all = kv_caches[b_i]["v"][:, :, : offset + L, :]
+                att = mx.fast.scaled_dot_product_attention(q, k_all, v_all, scale=head_dim**-0.5, mask=mask)
+                att16 = att.transpose(0, 2, 1, 3).reshape(B, L, d).astype(mx.float16)
+                x = x + mx.quantized_matmul(att16, *qb["wo"], transpose=True, group_size=64, bits=4).astype(mx.float32)
+                fc1 = mx.quantized_matmul(qb["ln2"](x).astype(mx.float16), *qb["fc1"], transpose=True, group_size=64, bits=4).astype(mx.float32)
+                x = x + mx.quantized_matmul(nn.gelu(fc1).astype(mx.float16), *qb["fc2"], transpose=True, group_size=64, bits=4).astype(mx.float32)
+            return mx.quantized_matmul(ln_f(x).astype(mx.float16), wq_e, sc_e, bi_e, transpose=True, group_size=64, bits=4).astype(mx.float32)
+
     else:
         raise ValueError(f"Unknown exec_mode={exec_mode}")
 
@@ -963,8 +1319,10 @@ def run_interleaved_fresh_process_pairs(
     steady_ratios = [c["steady_free_decode_tok_s"] / r["steady_free_decode_tok_s"] for c, r in zip(cand_runs, ref_runs)]
     forced_ratios = [c["forced_continuation_64_tok_s"] / r["forced_continuation_64_tok_s"] for c, r in zip(cand_runs, ref_runs)]
 
-    # Log-ratio paired Student-t 95% CI (`df = n_pairs - 1`), exponentiated back to exact multiplicative ratio bounds:
-    log_e2e_stats = _paired_t_ci95_and_two_sided_p(np.log(np.array(e2e_ratios, dtype=np.float64)))
+    # Log-ratio paired Student-t 95% CI (`df = n_pairs - 1`), exponentiated back to exact geometric-mean ratio bounds:
+    log_ratios_arr = np.log(np.array(e2e_ratios, dtype=np.float64))
+    log_e2e_stats = _paired_t_ci95_and_two_sided_p(log_ratios_arr)
+    geom_mean_ratio = math.exp(float(np.mean(log_ratios_arr)))
     ratio_ci_low = math.exp(log_e2e_stats["ci95_low"])
     ratio_ci_high = math.exp(log_e2e_stats["ci95_high"])
 
@@ -1042,7 +1400,10 @@ def run_interleaved_fresh_process_pairs(
         "paired_steady_decode_speed_ratios": [round(x, 4) for x in steady_ratios],
         "paired_forced_continuation_speed_ratios": [round(x, 4) for x in forced_ratios],
         "e2e_speed_ratio_median_x": round(float(np.median(e2e_ratios)), 4),
+        "e2e_speed_ratio_geometric_mean_x": round(geom_mean_ratio, 4),
         "e2e_speed_ratio_paired_ci95": [round(ratio_ci_low, 4), round(ratio_ci_high, 4)],
+        "e2e_speed_ratio_geometric_mean_paired_ci95": [round(ratio_ci_low, 4), round(ratio_ci_high, 4)],
+        "ci95_estimand": "geometric_mean_of_paired_speed_ratios_exp_student_t_log_ratio",
         "lower_paired_speed_ratio_bound_exceeds_1": bool(ratio_ci_low > 1.0),
         "setup_amortization_tokens": amort_tokens,
         "exact_token_match_across_pairs_when_same_artifact": token_agreement,
@@ -1504,7 +1865,7 @@ def run_v3_multiseed_training_and_confirmation(
             "paired_seed_diffs_nats": [round(x, 6) for x in d3],
             **st3,
         }
-        sec_p_map[f"M16_r4_INT4_minus_{s_arm}"] = st3["p_two_sided"]
+        sec_p_map[f"M16_r4_INT4_minus_{s_arm}"] = st3["raw_p_two_sided"]
 
     holm_sec = holm_bonferroni_adjust(sec_p_map)
     for k_h, v_h in holm_sec.items():
@@ -2064,6 +2425,229 @@ def run_phase_v3_joint_exported_triad_study(repo_root: Path) -> dict[str, Any]:
             and speed_vs_eager_pass
             and bench_vs_eager_same_artifact["exact_token_match_across_pairs_when_same_artifact"]
             and u5_cont["bias_aware_24layer_gauges_vs_controls"]["float_parity_24L_swiglu_plus_bias_aware_gqa"]["heldout_token_flip_rate"] == 0.0
+        ),
+        "peak_rss_bytes": _peak_rss_bytes(),
+        "total_wall_s": round(time.perf_counter() - t0, 3),
+    }
+    out_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return payload
+
+
+def run_phase_v3_round2_audit_reconciliation(
+    repo_root: Path,
+    *,
+    out_filename: str = "phase_v3_joint_exported_triad_v1_repaired0.json",
+) -> dict[str, Any]:
+    """Execute the Round-2 Audit Reconciliation for Phase V3 (`Carbon handoff #4`):
+      1. Build clean stride-1 all-window near-duplicate-purged corpus + provenance-bound `v3_tokenizer.json`
+         in isolated `logs/phase_v3_v1_repaired_2026_12_20w/` (leaving historical `logs/phase_v3_2026_12_19v/` untouched!).
+      2. Evaluate sensitivity on the historical `s101` `.v1bfly` checkpoints with vs without the 1 changed
+         near-duplicate pair (`AesopTest/Intros.lean` vs `AesopTest/DestructProductsTransparency.lean`, `0.271523`).
+      3. Train ALL 5 paired seeds (`101, 202, 303, 404, 505`) of `Complex_QAT_M16_r4_TiedINT4g64_d256` and
+         `Tuned_Dense_d256` on the stride-1-purged corpus, EXPORT `.v1bfly` checkpoints for ALL 5 SEEDS,
+         and RELOAD-SCORE EVERY SEED from disk (`expected_sha256`-pinned) comparing pre-export vs reloaded nats!
+      4. Recompute exact Student-t p-values & full-precision Holm adjustments on secondary contrasts, and
+         benchmark `fused_metal_unmaterialized` against `eager_mlx_reference`, `dense_fp16_baseline`, AND
+         `quantized_dense_int4_baseline` (`Audit L57`), distinguishing geometric-mean CI from median."""
+    t0 = time.perf_counter()
+    code_sha = _sha256_file(Path(__file__).resolve())
+    hist_receipt = json.loads(
+        (repo_root / "logs" / "research_2026_12_19v" / "phase_v3_joint_exported_triad0.json").read_text(encoding="utf-8")
+    )
+
+    work_dir = repo_root / "logs" / "phase_v3_v1_repaired_2026_12_20w"
+    ckpt_dir = work_dir / "checkpoints"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    corpus = build_or_load_v3_sealed_corpus(repo_root, work_dir, vocab_size=2048, near_dup_jaccard_threshold=0.25)
+
+    # 1. Historical s101 sensitivity check (`with` vs `without` AesopTest/Intros.lean under historical tokenizer):
+    hist_work = repo_root / "logs" / "phase_v3_2026_12_19v"
+    hist_tok = Tokenizer.from_file(str(hist_work / "v3_tokenizer.json"))
+    hist_eos = int(hist_tok.token_to_id("<|eos|>"))
+    hist_confirm_all: list[CorpusDocument] = []
+    hist_confirm_no_intros: list[CorpusDocument] = []
+    for d_o in corpus["docs_by_split"]["v3_new_sealed_confirm"]:
+        # Re-encode raw file under historical tokenizer for apple-to-apple sensitivity on frozen s101 `.v1bfly`:
+        tag, rel_sub = d_o.relpath.split("/", 1)
+        base_r = repo_root if tag == "llmopt" else (repo_root.parent / "axiom")
+        txt_r = (base_r / rel_sub).read_text(encoding="utf-8")
+        ids_h = np.array(hist_tok.encode(txt_r).ids + [hist_eos], dtype=np.int32)
+        cd_h = CorpusDocument(d_o.domain, d_o.relpath, d_o.sha256, d_o.n_bytes, ids_h)
+        hist_confirm_all.append(cd_h)
+        if "AesopTest/Intros.lean" not in d_o.relpath:
+            hist_confirm_no_intros.append(cd_h)
+
+    hist_bfly_p = hist_work / "checkpoints" / "v3_promoted_d256_m16_r4_int4g64_s101.v1bfly"
+    hist_dense_p = hist_work / "checkpoints" / "v3_tuned_dense_d256_fp16_s101.v1bfly"
+    hb_sha = _sha256_file(hist_bfly_p)
+    hd_sha = _sha256_file(hist_dense_p)
+    hb_all = reload_and_score_v3_v1bfly_checkpoint(hist_bfly_p, hb_sha, hist_confirm_all)
+    hd_all = reload_and_score_v3_v1bfly_checkpoint(hist_dense_p, hd_sha, hist_confirm_all)
+    hb_purged = reload_and_score_v3_v1bfly_checkpoint(hist_bfly_p, hb_sha, hist_confirm_no_intros)
+    hd_purged = reload_and_score_v3_v1bfly_checkpoint(hist_dense_p, hd_sha, hist_confirm_no_intros)
+
+    # 2. Fresh 5-seed paired training on stride-1-purged `v3_train` + provenance-bound tokenizer,
+    #    exporting & reload-scoring `.v1bfly` across ALL 5 SEEDS (`101, 202, 303, 404, 505`)!
+    vocab_size = int(corpus["manifest"]["vocab_size"])
+    train_stream = corpus["streams"]["v3_train"]
+    confirm_docs = corpus["docs_by_split"]["v3_new_sealed_confirm"]
+    dev_docs = corpus["docs_by_split"]["v3_dev"]
+    seeds_5 = (101, 202, 303, 404, 505)
+    dense_lr = 3.0e-3
+    struct_lr = 2.8e-3
+    n_steps, batch_size, ctx_len = 240, 16, 256
+
+    repaired_runs: dict[str, list[dict[str, Any]]] = {
+        "Tuned_Dense_d256": [],
+        "Complex_QAT_M16_r4_TiedINT4g64_d256": [],
+    }
+    s101_qdense_int4_path = ckpt_dir / "v3_repaired_quantized_dense_d256_int4g64_s101.v1bfly"
+
+    for arm_key, peak_lr in (("Tuned_Dense_d256", dense_lr), ("Complex_QAT_M16_r4_TiedINT4g64_d256", struct_lr)):
+        for seed in seeds_5:
+            art_p = ckpt_dir / f"v3_repaired_{arm_key.lower()}_s{seed}.v1bfly"
+            rec_p = ckpt_dir / f"repaired_run_{arm_key}_s{seed}.json"
+            if rec_p.is_file() and art_p.is_file() and (arm_key != "Tuned_Dense_d256" or seed != 101 or s101_qdense_int4_path.is_file()):
+                repaired_runs[arm_key].append(json.loads(rec_p.read_text(encoding="utf-8")))
+                continue
+
+            batches = build_deterministic_batches(train_stream, n_steps=n_steps, batch_size=batch_size, ctx_len=ctx_len, seed=seed)
+            model, uses_int4 = _build_arm_model(arm_key, vocab_size, seed=seed)
+            mx.eval(model.parameters())
+            opt = optim.AdamW(learning_rate=peak_lr, weight_decay=0.01)
+            vg = nn.value_and_grad(model, lambda mod, b: mx.mean(nn.losses.cross_entropy(mod(b[:, :-1])[0], b[:, 1:])))
+            t_tr0 = time.perf_counter()
+            for step in range(n_steps):
+                if step < 16:
+                    opt.learning_rate = peak_lr * float(step + 1) / 16.0
+                else:
+                    prog = float(step - 16) / float(n_steps - 16)
+                    opt.learning_rate = peak_lr * (0.12 + 0.88 * 0.5 * (1.0 + math.cos(math.pi * prog)))
+                lv, gr = vg(model, mx.array(batches[step]))
+                opt.update(model, gr)
+                mx.eval(lv, model.parameters(), opt.state)
+            tr_wall = time.perf_counter() - t_tr0
+
+            pre_ev = _evaluate_any_model_with_optional_int4_table(model, arm_key, confirm_docs, uses_int4)
+            dev_ev = _evaluate_any_model_with_optional_int4_table(model, arm_key, dev_docs, uses_int4)
+            m_extra = {
+                "seed": seed,
+                "tokens_trained": n_steps * batch_size * ctx_len,
+                "tokenizer_sha256": corpus["manifest"]["tokenizer_sha256"],
+                "pre_export_confirm_overall_nats": pre_ev["overall_nats"],
+            }
+            if uses_int4:
+                exp_meta = export_m16_int4g64_triad_v1bfly(model, art_p, manifest_extra=m_extra)
+            else:
+                exp_meta = export_dense_fp16_triad_v1bfly(model, art_p, manifest_extra=m_extra)
+                if seed == 101:
+                    export_quantized_dense_int4_triad_v1bfly(model, s101_qdense_int4_path, manifest_extra=m_extra)
+
+            reloaded_ev = reload_and_score_v3_v1bfly_checkpoint(art_p, exp_meta["artifact_sha256"], confirm_docs)
+            row_rec = {
+                "arm_key": arm_key,
+                "seed": seed,
+                "train_wall_s": round(tr_wall, 3),
+                "artifact_filename": art_p.name,
+                "artifact_sha256": exp_meta["artifact_sha256"],
+                "artifact_file_bytes": exp_meta["file_bytes"],
+                "dev_overall_nats": dev_ev["overall_nats"],
+                "pre_export_confirm_overall_nats": pre_ev["overall_nats"],
+                "reloaded_v1bfly_confirm_overall_nats": reloaded_ev["overall_nats"],
+                "reloaded_v1bfly_confirm_overall_bpb": reloaded_ev["overall_bpb"],
+                "pre_vs_reloaded_abs_diff_nats": round(abs(pre_ev["overall_nats"] - reloaded_ev["overall_nats"]), 8),
+                "prose_nats": pre_ev["prose_nats"],
+                "code_nats": pre_ev["code_nats"],
+            }
+            rec_p.write_text(json.dumps(row_rec, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            repaired_runs[arm_key].append(row_rec)
+
+    bfly_5 = repaired_runs["Complex_QAT_M16_r4_TiedINT4g64_d256"]
+    dense_5 = repaired_runs["Tuned_Dense_d256"]
+    reloaded_diffs_5 = [b["reloaded_v1bfly_confirm_overall_nats"] - d["reloaded_v1bfly_confirm_overall_nats"] for b, d in zip(bfly_5, dense_5)]
+    reloaded_stats_5 = _paired_t_ci95_and_two_sided_p(reloaded_diffs_5)
+    max_reload_drift = max(r["pre_vs_reloaded_abs_diff_nats"] for r in (*bfly_5, *dense_5))
+
+    # Recompute exact Student-t & full-precision Holm on V3's 3-seed secondary contrasts:
+    hist_sec = hist_receipt["v3_2_paired_multiseed_training_and_confirmation"]["secondary_contrasts_3_paired_seeds_holm_corrected"]
+    recomputed_sec: dict[str, Any] = {}
+    recomp_p_map: dict[str, float] = {}
+    for k_sec, v_sec in hist_sec.items():
+        st_exact = _paired_t_ci95_and_two_sided_p(v_sec["paired_seed_diffs_nats"])
+        recomputed_sec[k_sec] = {"paired_seed_diffs_nats": v_sec["paired_seed_diffs_nats"], **st_exact}
+        recomp_p_map[k_sec] = st_exact["raw_p_two_sided"]
+    holm_exact = holm_bonferroni_adjust(recomp_p_map)
+    for k_sec, hv in holm_exact.items():
+        recomputed_sec[k_sec]["holm_bonferroni"] = hv
+
+    # 3. Interleaved fresh-process runtime benchmarks on s101 `.v1bfly` (`vs eager`, `vs dense FP16`, AND `vs dense INT4g64`!):
+    s101_bfly_p = ckpt_dir / "v3_repaired_complex_qat_m16_r4_tiedint4g64_d256_s101.v1bfly"
+    s101_dense_fp16_p = ckpt_dir / "v3_repaired_tuned_dense_d256_s101.v1bfly"
+
+    bench_vs_eager = run_interleaved_fresh_process_pairs(
+        repo_root, s101_bfly_p, "fused_metal_unmaterialized", s101_bfly_p, "eager_mlx_reference",
+        batch_size=1, n_pairs=6, rng_seed=2026131,
+    )
+    bench_vs_dense_fp16 = run_interleaved_fresh_process_pairs(
+        repo_root, s101_bfly_p, "fused_metal_unmaterialized", s101_dense_fp16_p, "dense_fp16_baseline",
+        batch_size=1, n_pairs=6, rng_seed=2026132,
+    )
+    bench_vs_dense_int4 = run_interleaved_fresh_process_pairs(
+        repo_root, s101_bfly_p, "fused_metal_unmaterialized", s101_qdense_int4_path, "quantized_dense_int4_baseline",
+        batch_size=1, n_pairs=6, rng_seed=2026133,
+    )
+
+    out_dir = repo_root / "logs" / "research_2026_12_19v"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / out_filename
+
+    payload = {
+        "experiment_id": "phase_v3_joint_exported_checkpoint_triad_v1_repaired_2026_12_20w",
+        "registered_study": "PHASE-V3-JOINT-EXPORTED-CHECKPOINT-TRIAD-0-V1-REPAIRED",
+        "supersedes_receipt": "logs/research_2026_12_19v/phase_v3_joint_exported_triad0.json",
+        "evaluation_module": "llmopt/weightspace/phase_v3_joint_exported_triad.py",
+        "evaluation_module_sha256": code_sha,
+        "scipy_imported": "scipy" in sys.modules,
+        "v3_1_stride1_corpus_and_bound_tokenizer_manifest": corpus["manifest"],
+        "historical_s101_intros_lean_sensitivity": {
+            "changed_pair_detected_by_stride1_5word_jaccard": corpus["manifest"]["near_duplicates_purged_from_v3_train_detail"],
+            "historical_bfly_s101_all_139_docs_nats": hb_all["overall_nats"],
+            "historical_bfly_s101_excluding_intros_lean_138_docs_nats": hb_purged["overall_nats"],
+            "historical_dense_s101_all_139_docs_nats": hd_all["overall_nats"],
+            "historical_dense_s101_excluding_intros_lean_138_docs_nats": hd_purged["overall_nats"],
+            "paired_diff_shift_from_removing_intros_lean_nats": round(
+                (hb_purged["overall_nats"] - hd_purged["overall_nats"]) - (hb_all["overall_nats"] - hd_all["overall_nats"]),
+                6,
+            ),
+        },
+        "v3_2_retrained_5seed_exported_and_reloaded_scoring": {
+            "per_arm_5seed_exported_and_reloaded_runs": repaired_runs,
+            "max_pre_export_vs_reloaded_v1bfly_abs_diff_nats": max_reload_drift,
+            "reloaded_v1bfly_5seed_paired_diffs_bfly_minus_dense_nats": [round(x, 6) for x in reloaded_diffs_5],
+            "reloaded_v1bfly_5seed_student_t_ci95": reloaded_stats_5,
+            "passes_frozen_plus_0p02_quality_margin": bool(reloaded_stats_5["ci95_high"] <= PRIMARY_QUALITY_MARGIN_NATS),
+            "recomputed_exact_student_t_and_full_precision_holm_secondary_3seed": recomputed_sec,
+        },
+        "v3_4_interleaved_fresh_process_benchmarks_fp16_and_int4": {
+            "timed_s101_butterfly_sha256": _sha256_file(s101_bfly_p),
+            "timed_s101_dense_fp16_sha256": _sha256_file(s101_dense_fp16_p),
+            "timed_s101_quantized_dense_int4g64_sha256": _sha256_file(s101_qdense_int4_path),
+            "timed_s101_quantized_dense_int4g64_file_bytes": int(s101_qdense_int4_path.stat().st_size),
+            "fused_metal_vs_eager_mlx_same_artifact_b1": bench_vs_eager,
+            "fused_metal_vs_tuned_dense_fp16_d256_b1": bench_vs_dense_fp16,
+            "fused_metal_vs_quantized_dense_int4g64_d256_b1": bench_vs_dense_int4,
+            "joint_three_way_claim_vs_tuned_dense_d256_b1_earned": bool(
+                reloaded_stats_5["ci95_high"] <= PRIMARY_QUALITY_MARGIN_NATS
+                and s101_bfly_p.stat().st_size < s101_dense_fp16_p.stat().st_size
+                and bench_vs_dense_fp16["lower_paired_speed_ratio_bound_exceeds_1"]
+            ),
+        },
+        "all_verdicts_pass": bool(
+            corpus["manifest"]["tokenizer_provenance_bound"]
+            and corpus["manifest"]["max_surviving_train_vs_any_eval_jaccard"] < 0.25
+            and max_reload_drift < 1e-4
+            and reloaded_stats_5["ci95_high"] <= PRIMARY_QUALITY_MARGIN_NATS
+            and bench_vs_eager["exact_token_match_across_pairs_when_same_artifact"]
         ),
         "peak_rss_bytes": _peak_rss_bytes(),
         "total_wall_s": round(time.perf_counter() - t0, 3),

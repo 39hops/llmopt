@@ -1955,9 +1955,34 @@ def export_v1bfly_binary_artifact(
     }
 
 
-def load_v1bfly_binary_artifact(in_path: Path) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
-    """Fail-closed reader for `V1BFLY\\x01` binary checkpoints."""
+_V1BFLY_ALLOWED_TOP_KEYS: frozenset[str] = frozenset(
+    {"format_magic", "format_version", "layout_contract", "model_meta", "tensors", "payload_total_bytes"}
+)
+_V1BFLY_ALLOWED_TENSOR_KEYS: frozenset[str] = frozenset({"name", "dtype", "shape", "offset", "nbytes", "sha256"})
+
+
+def load_v1bfly_binary_artifact(
+    in_path: Path,
+    *,
+    expected_sha256: str | None = None,
+) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
+    """Fail-closed reader for `V1BFLY\\x01` binary checkpoints.
+
+    Enforces:
+      - optional external whole-file SHA-256 digest pin (`expected_sha256`),
+      - exact top-level and per-tensor manifest schema key whitelists,
+      - unique tensor names (`rejecting duplicate names`),
+      - non-negative, non-overlapping `[offset, offset + nbytes)` intervals that partition
+        `[0, payload_total_bytes)` with zero unclaimed gap or trailing bytes,
+      - per-tensor SHA-256 digest, shape*itemsize byte match, and finite floating values.
+    """
     raw = in_path.read_bytes()
+    if expected_sha256 is not None:
+        actual_sha = hashlib.sha256(raw).hexdigest()
+        if actual_sha != expected_sha256:
+            raise ValueError(
+                f"External V1BFLY file SHA-256 mismatch on {in_path.name}: got {actual_sha}, expected {expected_sha256}"
+            )
     if len(raw) < 16 or raw[:8] != V1BFLY_MAGIC:
         raise ValueError(f"Invalid V1BFLY magic header in {in_path.name}")
     ver, meta_len = struct.unpack("<II", raw[8:16])
@@ -1966,20 +1991,65 @@ def load_v1bfly_binary_artifact(in_path: Path) -> tuple[dict[str, Any], dict[str
     if 16 + meta_len > len(raw):
         raise ValueError("Truncated V1BFLY manifest header")
     meta = json.loads(raw[16 : 16 + meta_len].decode("utf-8"))
+    if not isinstance(meta, dict) or set(meta.keys()) != _V1BFLY_ALLOWED_TOP_KEYS:
+        raise ValueError(f"Unexpected V1BFLY top-level manifest schema keys: {sorted(meta.keys()) if isinstance(meta, dict) else type(meta)}")
+    if meta.get("format_magic") != "V1BFLY_v1" or meta.get("format_version") != V1BFLY_FORMAT_VERSION:
+        raise ValueError("Invalid V1BFLY format_magic or format_version in manifest")
+    if not isinstance(meta.get("model_meta"), dict) or not isinstance(meta.get("layout_contract"), dict):
+        raise ValueError("V1BFLY model_meta and layout_contract must be dicts")
+    if not isinstance(meta.get("tensors"), list):
+        raise ValueError("V1BFLY tensors manifest must be a list")
+
     payload_start = 16 + meta_len
     payload = raw[payload_start:]
-    if len(payload) != int(meta["payload_total_bytes"]):
-        raise ValueError(f"Truncated V1BFLY payload: expected {meta['payload_total_bytes']} B, got {len(payload)} B")
+    payload_total = meta["payload_total_bytes"]
+    if isinstance(payload_total, bool) or not isinstance(payload_total, int) or payload_total < 0:
+        raise ValueError(f"Invalid V1BFLY payload_total_bytes: {payload_total!r}")
+    if len(payload) != payload_total:
+        raise ValueError(f"Truncated/trailing V1BFLY payload: expected {payload_total} B, got {len(payload)} B")
 
     tensors: dict[str, np.ndarray] = {}
+    intervals: list[tuple[int, int, str]] = []
     for ent in meta["tensors"]:
-        off = int(ent["offset"])
-        nb = int(ent["nbytes"])
+        if not isinstance(ent, dict) or set(ent.keys()) != _V1BFLY_ALLOWED_TENSOR_KEYS:
+            raise ValueError(f"Unexpected V1BFLY tensor entry schema: {ent!r}")
+        name = ent["name"]
+        if not isinstance(name, str) or not name:
+            raise ValueError(f"Invalid V1BFLY tensor name: {name!r}")
+        if name in tensors:
+            raise ValueError(f"Duplicate tensor name {name!r} in V1BFLY manifest")
+        off = ent["offset"]
+        nb = ent["nbytes"]
+        if isinstance(off, bool) or not isinstance(off, int) or isinstance(nb, bool) or not isinstance(nb, int):
+            raise ValueError(f"Non-integer offset/nbytes on tensor {name!r}")
+        if off < 0 or nb < 0 or off + nb > len(payload):
+            raise ValueError(f"Out-of-bounds byte range [{off}, {off + nb}) on tensor {name!r}")
+        shape = ent["shape"]
+        if not isinstance(shape, list) or any(isinstance(d, bool) or not isinstance(d, int) or d < 0 for d in shape):
+            raise ValueError(f"Invalid shape {shape!r} on tensor {name!r}")
+        dt = np.dtype(ent["dtype"])
+        expected_nb = int(np.prod(shape, dtype=np.int64)) * int(dt.itemsize)
+        if expected_nb != nb:
+            raise ValueError(f"Byte-length mismatch for shape {shape} ({dt}) on tensor {name!r}: {expected_nb} != {nb}")
         sl = payload[off : off + nb]
         if len(sl) != nb or hashlib.sha256(sl).hexdigest() != ent["sha256"]:
-            raise ValueError(f"Corrupted tensor {ent['name']} in V1BFLY payload")
-        arr = np.frombuffer(sl, dtype=np.dtype(ent["dtype"])).reshape(ent["shape"]).copy()
+            raise ValueError(f"Corrupted tensor {name} in V1BFLY payload")
+        arr = np.frombuffer(sl, dtype=dt).reshape(shape).copy()
         if np.issubdtype(arr.dtype, np.floating) and not np.all(np.isfinite(arr)):
-            raise ValueError(f"Fail-closed NaN/Inf in loaded V1BFLY tensor {ent['name']}")
-        tensors[ent["name"]] = arr
+            raise ValueError(f"Fail-closed NaN/Inf in loaded V1BFLY tensor {name}")
+        tensors[name] = arr
+        intervals.append((off, off + nb, name))
+
+    # Enforce exact non-overlapping byte partition of `[0, len(payload))` (zero overlaps, zero unclaimed gaps/trailing bytes!):
+    intervals.sort(key=lambda t: (t[0], t[1]))
+    cursor = 0
+    for start_b, end_b, name in intervals:
+        if start_b < cursor:
+            raise ValueError(f"Overlapping byte range at tensor {name!r}: start {start_b} < cursor {cursor}")
+        if start_b > cursor:
+            raise ValueError(f"Unclaimed gap bytes [{cursor}, {start_b}) before tensor {name!r}")
+        cursor = end_b
+    if cursor != len(payload):
+        raise ValueError(f"Unclaimed trailing payload bytes [{cursor}, {len(payload)}) in V1BFLY")
+
     return meta, tensors

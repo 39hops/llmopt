@@ -29,6 +29,7 @@ Implements all Phase V6 requirements (`phase_v_carbon_relay.md` L94-101):
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -66,8 +67,13 @@ def _sha256_file(path: Path) -> str:
 
 def propagate_inverse_enclosure_strict(v_lo: float, v_hi: float) -> dict[str, Any]:
     """Propagate an outward interval `[v_lo, v_hi]` for `v` through `u = 1 / v`.
-    CRITICAL GUARD (`L99`): If `0 in [v_lo, v_hi]` (`v_lo <= 0.0 <= v_hi`), `u = 1/v` is unbounded /
-    undefined across the pole and MUST fail closed (`certified_finite = False`)."""
+    CRITICAL GUARDS:
+      1. If `0 in [v_lo, v_hi]` (`v_lo <= 0.0 <= v_hi`), `u = 1/v` is unbounded / undefined across the pole
+         and MUST fail closed (`u_physical_certified_finite = False`).
+      2. Every returned `binary64` component (`u_lo, u_hi, u_midpoint, u_halfwidth`) MUST be finite under
+         directed outward rounding and overflow-safe midpoint arithmetic (`0.5 * u_lo + 0.5 * u_hi`); if
+         `1 / v` overflows `binary64` (`e.g. [1e-310, 1e-310]` or `[1e-308, 1e-308]`), explicitly refuse
+         with `ABSTAIN_RECIPROCAL_OVERFLOW_BINARY64` rather than returning `NaN` or `inf`!"""
     if not (math.isfinite(v_lo) and math.isfinite(v_hi)) or v_lo > v_hi:
         return {
             "v_regular_certified": False,
@@ -75,31 +81,70 @@ def propagate_inverse_enclosure_strict(v_lo: float, v_hi: float) -> dict[str, An
             "u_interval": None,
             "abstain_reason": "ABSTAIN_INVALID_TRANSFORMED_ENCLOSURE",
         }
-    v_width = v_hi - v_lo
+    v_halfwidth = 0.5 * v_hi - 0.5 * v_lo
     if v_lo <= 0.0 <= v_hi:
         return {
             "v_regular_certified": True,
             "v_interval": [v_lo, v_hi],
-            "v_halfwidth": 0.5 * v_width,
+            "v_halfwidth": v_halfwidth,
             "u_physical_certified_finite": False,
             "u_interval": None,
             "abstain_reason": "ABSTAIN_INVERSE_INTERVAL_CONTAINS_ZERO",
         }
     # Since 0 not in [v_lo, v_hi], 1/v is strictly monotone decreasing on [v_lo, v_hi]:
-    # Expand outward by 2 ULPs in mpmath.iv to guarantee rigorous outward rounding!
-    with mpmath.workprec(128):
-        iv_v = mpmath.iv.mpf([v_lo, v_hi])
-        iv_u = 1 / iv_v
-        u_lo = float(iv_u.a) - abs(float(iv_u.a)) * 1e-15 - 1e-300
-        u_hi = float(iv_u.b) + abs(float(iv_u.b)) * 1e-15 + 1e-300
+    # Exact rational endpoints `1 / Fraction(v_hi)` and `1 / Fraction(v_lo)` rounded strictly OUTWARD in binary64:
+    q_lo = Fraction(1, 1) / Fraction(v_hi)
+    q_hi = Fraction(1, 1) / Fraction(v_lo)
+    with mpmath.workprec(160):
+        mp_lo = mpmath.mpf(q_lo.numerator) / mpmath.mpf(q_lo.denominator)
+        mp_hi = mpmath.mpf(q_hi.numerator) / mpmath.mpf(q_hi.denominator)
+        u_lo = float(mp_lo)
+        u_hi = float(mp_hi)
+    if not (math.isfinite(u_lo) and math.isfinite(u_hi)):
+        return {
+            "v_regular_certified": True,
+            "v_interval": [v_lo, v_hi],
+            "v_halfwidth": v_halfwidth,
+            "u_physical_certified_finite": False,
+            "u_interval": None,
+            "abstain_reason": "ABSTAIN_RECIPROCAL_OVERFLOW_BINARY64",
+        }
+    # Directed outward binary64 ULP adjustment (1 ULP outward margin so strict enclosure holds):
+    if Fraction(u_lo) > q_lo:
+        u_lo = math.nextafter(u_lo, -math.inf)
+    u_lo = math.nextafter(u_lo, -math.inf)
+    if Fraction(u_hi) < q_hi:
+        u_hi = math.nextafter(u_hi, math.inf)
+    u_hi = math.nextafter(u_hi, math.inf)
+
+    # Overflow-safe midpoint and halfwidth (`0.5 * a + 0.5 * b` avoids `(a + b)` overflow near DBL_MAX!):
+    u_mid = 0.5 * u_lo + 0.5 * u_hi
+    u_hw = 0.5 * u_hi - 0.5 * u_lo
+    if not (
+        math.isfinite(u_lo)
+        and math.isfinite(u_hi)
+        and math.isfinite(u_mid)
+        and math.isfinite(u_hw)
+        and u_lo <= u_hi
+        and Fraction(u_lo) <= q_lo
+        and q_hi <= Fraction(u_hi)
+    ):
+        return {
+            "v_regular_certified": True,
+            "v_interval": [v_lo, v_hi],
+            "v_halfwidth": v_halfwidth,
+            "u_physical_certified_finite": False,
+            "u_interval": None,
+            "abstain_reason": "ABSTAIN_RECIPROCAL_OVERFLOW_BINARY64",
+        }
     return {
         "v_regular_certified": True,
         "v_interval": [v_lo, v_hi],
-        "v_halfwidth": 0.5 * v_width,
+        "v_halfwidth": v_halfwidth,
         "u_physical_certified_finite": True,
         "u_interval": [u_lo, u_hi],
-        "u_midpoint": 0.5 * (u_lo + u_hi),
-        "u_halfwidth": 0.5 * (u_hi - u_lo),
+        "u_midpoint": u_mid,
+        "u_halfwidth": u_hw,
         "abstain_reason": None,
     }
 
@@ -1081,8 +1126,12 @@ def run_lyapunov_nonnormal_operator_growth_control(repo_root: Path) -> dict[str,
 # ============================================================================
 
 
-def run_phase_v6_chart_switching_study(repo_root: Path) -> dict[str, Any]:
-    """Execute complete Phase V6 and emit `logs/research_2026_12_19v/phase_v6_chart_switching_and_lyapunov0.json`."""
+def run_phase_v6_chart_switching_study(
+    repo_root: Path,
+    *,
+    out_filename: str = "phase_v6_chart_switching_and_lyapunov_v1_repaired0.json",
+) -> dict[str, Any]:
+    """Execute complete Phase V6 and emit `logs/research_2026_12_19v/<out_filename>`."""
     t0 = time.perf_counter()
     code_sha = _sha256_file(Path(__file__).resolve())
 
@@ -1168,6 +1217,8 @@ def run_phase_v6_chart_switching_study(repo_root: Path) -> dict[str, Any]:
         "straddling_zero_v_refused": propagate_inverse_enclosure_strict(-1e-6, 1e-6),
         "left_endpoint_zero_refused": propagate_inverse_enclosure_strict(0.0, 0.02),
         "right_endpoint_zero_refused": propagate_inverse_enclosure_strict(-0.02, 0.0),
+        "overflow_1e_minus_310_refused": propagate_inverse_enclosure_strict(1e-310, 1e-310),
+        "near_dbl_max_1e_minus_308_finite_midpoint": propagate_inverse_enclosure_strict(1e-308, 1e-308),
     }
 
     lyapunov_ctrl = run_lyapunov_nonnormal_operator_growth_control(repo_root)
@@ -1177,7 +1228,7 @@ def run_phase_v6_chart_switching_study(repo_root: Path) -> dict[str, Any]:
 
     out_dir = repo_root / "logs" / "research_2026_12_19v"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "phase_v6_chart_switching_and_lyapunov0.json"
+    out_path = out_dir / out_filename
 
     payload: dict[str, Any] = {
         "experiment_id": "phase_v6_certified_chart_switching_and_nonnormal_operator_growth_2026_12_19v",

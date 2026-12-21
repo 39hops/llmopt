@@ -1318,17 +1318,32 @@ def run_w4b_w4c_live_token_skipping_benchmarks(model: Any, tok: Any) -> dict[str
 
     # Verify 100% EXACT output token match against `Ordinary_Sequential_Target` across ALL 12 prompts & ALL 7 speculative arms!
     arms_summary: dict[str, Any] = {}
+    dual_estimator_reconciliation: dict[str, Any] = {}
     seq_recs = sorted(raw_records["Ordinary_Sequential_Target"], key=lambda r: r["prompt_idx"])
     base_ms_per_prompt = np.array([r["total_wall_ms"] for r in seq_recs], dtype=np.float64)
+    base_mean_tok_s = float(np.mean([r["tok_per_s"] for r in seq_recs]))
+    base_total_tok = float(sum(r["n_emitted"] for r in seq_recs))
+    base_total_s = float(sum(r["total_wall_ms"] for r in seq_recs)) * 1e-3
 
     for arm in arms:
         recs = sorted(raw_records[arm], key=lambda r: r["prompt_idx"])
         exact_matches = 0
         near_tie_explained = 0
         unexplained_divergences = 0
+        total_changed_greedy_ids = 0
+        all_changed_margins: list[float] = []
         for r in recs:
             gold_t = seq_gold_by_prompt[r["prompt_idx"]]
             em_t = r["emitted_tokens"]
+            m_list = seq_margins_by_prompt[r["prompt_idx"]]
+            changed_positions = [i for i in range(min(len(gold_t), len(em_t))) if gold_t[i] != em_t[i]]
+            changed_margins = [round(float(m_list[min(i, len(m_list) - 1)]), 6) for i in changed_positions]
+            r["changed_greedy_token_count"] = len(changed_positions) + abs(len(gold_t) - len(em_t))
+            r["changed_step_indices"] = changed_positions
+            r["eager_logit_margins_at_all_changed_steps"] = changed_margins
+            total_changed_greedy_ids += int(r["changed_greedy_token_count"])
+            all_changed_margins.extend(changed_margins)
+
             f_div = next((i for i, (a, b) in enumerate(zip(gold_t, em_t)) if a != b), None)
             if f_div is None and len(gold_t) != len(em_t):
                 f_div = min(len(gold_t), len(em_t))
@@ -1337,7 +1352,6 @@ def run_w4b_w4c_live_token_skipping_benchmarks(model: Any, tok: Any) -> dict[str
                 exact_matches += 1
                 r["eager_logit_margin_at_first_divergence"] = None
             else:
-                m_list = seq_margins_by_prompt[r["prompt_idx"]]
                 div_margin = float(m_list[min(f_div, len(m_list) - 1)])
                 r["eager_logit_margin_at_first_divergence"] = round(div_margin, 6)
                 if div_margin <= 0.12:
@@ -1346,6 +1360,25 @@ def run_w4b_w4c_live_token_skipping_benchmarks(model: Any, tok: Any) -> dict[str
                     unexplained_divergences += 1
         ms_arr = np.array([r["total_wall_ms"] for r in recs], dtype=np.float64)
         speed_ratios = base_ms_per_prompt / ms_arr
+        arm_mean_tok_s = float(np.mean([r["tok_per_s"] for r in recs]))
+        arm_total_tok = float(sum(r["n_emitted"] for r in recs))
+        arm_total_s = float(sum(r["total_wall_ms"] for r in recs)) * 1e-3
+        mean_blocks = float(np.mean([r["verify_blocks"] for r in recs]))
+        mean_emitted_per_blk = float(np.mean([r["mean_emitted_per_verify_block"] for r in recs]))
+        pooled_emitted_per_blk = float(sum(r["n_emitted"] - 1 for r in recs)) / max(1.0, float(sum(r["verify_blocks"] for r in recs)))
+        dual_estimator_reconciliation[arm] = {
+            "ratio_of_means_speedup_x": round(arm_mean_tok_s / max(1e-9, base_mean_tok_s), 4),
+            "total_tokens_over_total_time_speedup_x": round((arm_total_tok / max(1e-9, arm_total_s)) / (base_total_tok / max(1e-9, base_total_s)), 4),
+            "mean_of_ratios_speedup_x": round(float(np.mean(speed_ratios)), 4),
+            "median_of_ratios_speedup_x": round(float(np.median(speed_ratios)), 4),
+            "pooled_emitted_per_verify_block_63_over_mean_blocks": round(pooled_emitted_per_blk, 4),
+            "unweighted_mean_of_per_prompt_emitted_per_block": round(mean_emitted_per_blk, 4),
+            "mean_verify_blocks": round(mean_blocks, 3),
+            "total_changed_greedy_token_ids_across_12_prompts": total_changed_greedy_ids,
+            "changed_step_first_divergence_margins": [
+                r["eager_logit_margin_at_first_divergence"] for r in recs if r["first_divergence_step"] is not None
+            ],
+        }
         all_acc = [a for r in recs for a in r["accepted_draft_lens"]]
         acc_hist = {str(k_i): sum(1 for x in all_acc if x == k_i) for k_i in range(k_spec + 1)} if all_acc else {}
 
@@ -1356,6 +1389,8 @@ def run_w4b_w4c_live_token_skipping_benchmarks(model: Any, tok: Any) -> dict[str
 
         arms_summary[arm] = {
             "exact_reference_output_matches_of_12": exact_matches,
+            "total_changed_greedy_token_ids_across_12_prompts": total_changed_greedy_ids,
+            "low_margin_fp16_block_rounding_divergences_of_12_not_exact_ties": near_tie_explained,
             "fp16_near_tie_divergences_of_12": near_tie_explained,
             "unexplained_non_tie_divergences_of_12": unexplained_divergences,
             "all_12_prompts_exact_or_fp16_near_tie": unexplained_divergences == 0,
@@ -1463,6 +1498,7 @@ def run_w4b_w4c_live_token_skipping_benchmarks(model: Any, tok: Any) -> dict[str
         "primary_model_id": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
         "primary_model_revision": QWEN05B_REV,
         "arms_summary_12_heldout_prompts_64tok": arms_summary,
+        "dual_estimator_reconciliation": dual_estimator_reconciliation,
         "koopman_vs_strongest_simple_competitor_verdict": {
             "parallel_koopman_mean_speed_ratio_x": koop_ratio,
             "independent_horizon_heads_mean_speed_ratio_x": ind_ratio,
@@ -1478,6 +1514,430 @@ def run_w4b_w4c_live_token_skipping_benchmarks(model: Any, tok: Any) -> dict[str
     }
 
 
+def run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model: Any, tok: Any) -> dict[str, Any]:
+    """Round-2 Audit `Carbon handoff #5`:
+    Before more Koopman training, isolate draft compute cost vs draft acceptance rate vs `(k+1)`-token target
+    verifier + KV-rollback cost across `k in {1, 2, 4, 8}` on BOTH copying and non-copying held-out prompts:
+      - `Ordinary_Sequential_Decoding`: 1-token/step reference,
+      - `Actual_Koopman_Draft_Charged`: live parallel Koopman `K^1..K^k` + `k` vocabulary readouts + real `(k+1)` verification & rollback,
+      - `Actual_Koopman_Draft_Free_Replay`: pre-computed actual Koopman draft tokens replayed at `0.0 ms` draft cost while charging 100% of real `(k+1)` target verification & KV rollback,
+      - `Perfect_Oracle_Draft_Free`: 100% accepted true target greedy continuation tokens supplied at `0.0 ms` draft cost while charging 100% of real `(k+1)` target block verification,
+      - `Independent_Horizon_Heads_Charged`: `W_1..W_k` without shared `K^j`,
+      - `Prompt_Lookup_Ngram_Pure_Charged`: `0`-parameter n-gram lookup (`0` draft tokens when no prefix match exists, isolating copying vs non-copying prompts!).
+    Also measures every component timer, every changed greedy token ID + margin, and post-rollback next-step KV cache discrepancy."""
+    d = 896
+    eos_ids = {int(tok.eos_token_id)} if getattr(tok, "eos_token_id", None) is not None else set()
+
+    def _target_forward_with_hidden(ids_2d: mx.array, cache_obj: list[Any]) -> tuple[mx.array, mx.array]:
+        h = model.model.embed_tokens(ids_2d)
+        msk = create_attention_mask(h, cache_obj)
+        for li, lyr in enumerate(model.model.layers):
+            h = lyr(h, mask=msk, cache=cache_obj[li])
+        lg = qwen_project_logits(model, h)
+        return lg, h
+
+    def _prompt_lookup_pure(history_ids: list[int], k_max: int) -> list[int]:
+        n_hist = len(history_ids)
+        for n_g in (3, 2, 1):
+            if n_hist <= n_g + 1:
+                continue
+            needle = history_ids[-n_g:]
+            for pos in range(n_hist - n_g - 1, -1, -1):
+                if history_ids[pos : pos + n_g] == needle:
+                    cand = history_ids[pos + n_g : min(n_hist, pos + n_g + k_max)]
+                    if cand:
+                        return cand
+        return []
+
+    # Fit `K_tok` powers `1..8` and `Independent_Horizon_Heads` `1..8` strictly on `W4_PROMPT_SUITES["train"]`:
+    train_trajs_h: list[np.ndarray] = []
+    train_trajs_e: list[np.ndarray] = []
+    for p_list in W4_PROMPT_SUITES["train"].values():
+        for p_txt in p_list:
+            ids = list(tok.encode(p_txt))
+            c_tr = make_prompt_cache(model)
+            if len(ids) > 1:
+                h_p = model.model.embed_tokens(mx.array([ids[:-1]], dtype=mx.int32))
+                msk_p = nn.MultiHeadAttention.create_additive_causal_mask(len(ids) - 1, h_p.dtype) if len(ids) - 1 > 1 else None
+                for li, lyr in enumerate(model.model.layers):
+                    h_p = lyr(h_p, mask=msk_p, cache=c_tr[li])
+                mx.eval(h_p)
+            cur_id = ids[-1]
+            hs_seq, es_seq = [], []
+            for _ in range(24):
+                h_c = model.model.embed_tokens(mx.array([[cur_id]], dtype=mx.int32))
+                for li, lyr in enumerate(model.model.layers):
+                    h_c = lyr(h_c, mask=None, cache=c_tr[li])
+                lg_c = qwen_project_logits(model, h_c)
+                nxt_id = int(mx.argmax(lg_c[0, -1]).item())
+                e_nxt = model.model.embed_tokens(mx.array([[nxt_id]], dtype=mx.int32))
+                mx.eval(h_c, e_nxt)
+                hs_seq.append(np.array(h_c[0, 0].astype(mx.float32), dtype=np.float32))
+                es_seq.append(np.array(e_nxt[0, 0].astype(mx.float32), dtype=np.float32))
+                cur_id = nxt_id
+            train_trajs_h.append(np.stack(hs_seq, axis=0))
+            train_trajs_e.append(np.stack(es_seq, axis=0))
+
+    psi_in, psi_out = [], []
+    for h_tr, e_tr in zip(train_trajs_h, train_trajs_e):
+        p_seq = np.concatenate([h_tr, e_tr, np.ones((len(h_tr), 1), dtype=np.float32)], axis=1)
+        psi_in.append(p_seq[:-1])
+        psi_out.append(p_seq[1:])
+    P_X = np.concatenate(psi_in, axis=0).astype(np.float64)
+    P_Y = np.concatenate(psi_out, axis=0).astype(np.float64)
+    reg_k = 35.0 * np.eye(2 * d + 1, dtype=np.float64)
+    reg_k[-1, -1] = 0.0
+    K_tok = np.linalg.solve(P_X.T @ P_X + reg_k, P_X.T @ P_Y).astype(np.float32)
+    K_powers_8_mx = [mx.array(np.linalg.matrix_power(K_tok.astype(np.float64), j)[:, :d].astype(np.float16)) for j in range(1, 9)]
+
+    ind_heads_8_mx = []
+    for j_h in range(1, 9):
+        xj_l, yj_l = [], []
+        for h_tr, e_tr in zip(train_trajs_h, train_trajs_e):
+            p_seq = np.concatenate([h_tr, e_tr, np.ones((len(h_tr), 1), dtype=np.float32)], axis=1)
+            xj_l.append(p_seq[:-j_h])
+            yj_l.append(h_tr[j_h:])
+        XJ = np.concatenate(xj_l, axis=0).astype(np.float64)
+        YJ = np.concatenate(yj_l, axis=0).astype(np.float64)
+        ind_heads_8_mx.append(mx.array(np.linalg.solve(XJ.T @ XJ + reg_k, XJ.T @ YJ).astype(np.float16)))
+    mx.eval(*K_powers_8_mx, *ind_heads_8_mx)
+
+    test_items: list[tuple[str, str, bool]] = [
+        (
+            w_name,
+            p_txt,
+            w_name in ("long_context_recall", "structured_json", "python_code"),
+        )
+        for w_name, p_list in W4_PROMPT_SUITES["test"].items()
+        for p_txt in p_list
+    ]
+    gen_budget = 64
+
+    # Precompute exact sequential greedy tokens, margins, AND step-by-step pre-norm hidden states `h_t` per prompt
+    # so `Perfect_Oracle_Draft_Free` and `Actual_Koopman_Draft_Free_Replay` incur ZERO draft compute inside timed loops!
+    gold_tokens_by_p: dict[int, list[int]] = {}
+    gold_margins_by_p: dict[int, list[float]] = {}
+    precomputed_koopman_drafts_by_p_and_k: dict[tuple[int, int], dict[int, list[int]]] = {}
+
+    for p_idx, (_wl, p_txt, _is_copy) in enumerate(test_items):
+        p_ids = list(tok.encode(p_txt))
+        c_g = make_prompt_cache(model)
+        lg0, h0 = _target_forward_with_hidden(mx.array([p_ids], dtype=mx.int32), c_g)
+        mx.eval(lg0, h0)
+        s0 = np.sort(np.array(lg0[0, -1].astype(mx.float32)))
+        g_margins = [float(s0[-1] - s0[-2])]
+        g_toks = [int(mx.argmax(lg0[0, -1]).item())]
+        # Store `h_prev` before each emitted position `pos = 1..63` (`pos == len(emitted_so_far)`):
+        h_before_pos: dict[int, mx.array] = {1: h0[:, -1, :]}
+        while len(g_toks) < gen_budget:
+            lg_s, h_s = _target_forward_with_hidden(mx.array([[g_toks[-1]]], dtype=mx.int32), c_g)
+            mx.eval(lg_s, h_s)
+            sd = np.sort(np.array(lg_s[0, -1].astype(mx.float32)))
+            g_margins.append(float(sd[-1] - sd[-2]))
+            nx = int(mx.argmax(lg_s[0, -1]).item())
+            if nx in eos_ids:
+                break
+            g_toks.append(nx)
+            h_before_pos[len(g_toks)] = h_s[:, -1, :]
+        gold_tokens_by_p[p_idx] = g_toks
+        gold_margins_by_p[p_idx] = g_margins
+
+        # Precompute actual Koopman proposals at every prefix length `pos = 1..len(g_toks)-1` for `k in (1, 2, 4, 8)`:
+        one_m = mx.ones((1,), dtype=mx.float16)
+        for k_h in (1, 2, 4, 8):
+            draft_map: dict[int, list[int]] = {}
+            for pos_l, h_pr in h_before_pos.items():
+                if pos_l >= len(g_toks):
+                    continue
+                t_comm = g_toks[pos_l - 1]
+                e_comm = model.model.embed_tokens(mx.array([t_comm], dtype=mx.int32))[0].astype(mx.float16)
+                psi_v = mx.concatenate([h_pr[0].astype(mx.float16), e_comm, one_m], axis=0)[None, :]
+                k_u = min(k_h, gen_budget - pos_l)
+                hs_p = mx.concatenate([psi_v @ K_powers_8_mx[j] for j in range(k_u)], axis=0)[None, :, :]
+                lgs_p = qwen_project_logits(model, hs_p)
+                d_mx = mx.argmax(lgs_p[0], axis=-1)
+                mx.eval(d_mx)
+                draft_map[pos_l] = [int(x) for x in np.array(d_mx).tolist()]
+            precomputed_koopman_drafts_by_p_and_k[(p_idx, k_h)] = draft_map
+
+    # Time Ordinary Sequential reference once across all 12 prompts:
+    ord_records: list[dict[str, Any]] = []
+    for p_idx, (wl, p_txt, is_copy) in enumerate(test_items):
+        p_ids = list(tok.encode(p_txt))
+        c_o = make_prompt_cache(model)
+        t0 = time.perf_counter()
+        lg0, _ = _target_forward_with_hidden(mx.array([p_ids], dtype=mx.int32), c_o)
+        t_f = mx.argmax(lg0[:, -1], axis=-1)
+        mx.eval(t_f)
+        ttft_ms = (time.perf_counter() - t0) * 1e3
+        em = [int(t_f[0].item())]
+        ver_ms = 0.0
+        blks = 0
+        while len(em) < gen_budget:
+            tv0 = time.perf_counter()
+            lg_s, _ = _target_forward_with_hidden(mx.array([[em[-1]]], dtype=mx.int32), c_o)
+            nx_m = mx.argmax(lg_s[:, -1], axis=-1)
+            mx.eval(nx_m)
+            ver_ms += (time.perf_counter() - tv0) * 1e3
+            blks += 1
+            nx = int(nx_m[0].item())
+            if nx in eos_ids:
+                break
+            em.append(nx)
+        tot_ms = (time.perf_counter() - t0) * 1e3
+        ord_records.append(
+            {
+                "prompt_idx": p_idx,
+                "workload": wl,
+                "is_copying_workload": is_copy,
+                "n_emitted": len(em),
+                "verify_blocks": blks,
+                "ttft_ms": round(ttft_ms, 3),
+                "verify_ms": round(ver_ms, 3),
+                "total_wall_ms": round(tot_ms, 3),
+                "tok_per_s": round(len(em) / (tot_ms * 1e-3), 2),
+            }
+        )
+
+    ord_ms = np.array([r["total_wall_ms"] for r in ord_records], dtype=np.float64)
+    ord_mean_tps = float(np.mean([r["tok_per_s"] for r in ord_records]))
+    ord_tot_tok = float(sum(r["n_emitted"] for r in ord_records))
+    ord_tot_s = float(sum(r["total_wall_ms"] for r in ord_records)) * 1e-3
+
+    # Post-rollback future KV cache state discrepancy check (`comparing KV tensors + next-step logits after rollback vs fresh sequential cache`):
+    post_rollback_cache_checks: list[dict[str, Any]] = []
+    for p_idx in range(4):
+        p_ids = list(tok.encode(test_items[p_idx][1]))
+        gt_t = gold_tokens_by_p[p_idx]
+        c_rb = make_prompt_cache(model)
+        _ = _target_forward_with_hidden(mx.array([p_ids], dtype=mx.int32), c_rb)
+        # Deliberate mismatch after 2 accepted draft tokens (`[gt[0], gt[1], gt[2], 99991, 99992]`):
+        vr_chk = verify_block_greedy_with_rollback(model, c_rb, [gt_t[0], gt_t[1], gt_t[2], 99991, 99992], eos_ids, remaining_budget=16)
+        committed_now = [gt_t[0], *vr_chk["emitted_tokens"]]
+        # Fresh sequential cache fed the exact same prefix `p_ids + committed_now[:-1]`:
+        c_fresh = make_prompt_cache(model)
+        _ = _target_forward_with_hidden(mx.array([p_ids], dtype=mx.int32), c_fresh)
+        for tk_i in committed_now[:-1]:
+            _ = _target_forward_with_hidden(mx.array([[tk_i]], dtype=mx.int32), c_fresh)
+        # Compare next-step cache offset, KV tensor slice diff, and next-step logits:
+        lg_rb_next, _ = _target_forward_with_hidden(mx.array([[committed_now[-1]]], dtype=mx.int32), c_rb)
+        lg_fr_next, _ = _target_forward_with_hidden(mx.array([[committed_now[-1]]], dtype=mx.int32), c_fresh)
+        mx.eval(lg_rb_next, lg_fr_next)
+        off_rb = int(c_rb[0].offset)
+        off_fr = int(c_fresh[0].offset)
+        kv_max_diff = 0.0
+        for l_i in range(len(c_rb)):
+            k_rb = c_rb[l_i].keys[:, :, :off_rb, :].astype(mx.float32)
+            k_fr = c_fresh[l_i].keys[:, :, :off_fr, :].astype(mx.float32)
+            v_rb = c_rb[l_i].values[:, :, :off_rb, :].astype(mx.float32)
+            v_fr = c_fresh[l_i].values[:, :, :off_fr, :].astype(mx.float32)
+            mx.eval(k_rb, k_fr, v_rb, v_fr)
+            kv_max_diff = max(
+                kv_max_diff,
+                float(mx.max(mx.abs(k_rb - k_fr)).item()),
+                float(mx.max(mx.abs(v_rb - v_fr)).item()),
+            )
+        next_lg_diff = float(mx.max(mx.abs(lg_rb_next.astype(mx.float32) - lg_fr_next.astype(mx.float32))).item())
+        post_rollback_cache_checks.append(
+            {
+                "prompt_idx": p_idx,
+                "offset_after_next_step_matches": off_rb == off_fr,
+                "kv_cache_max_abs_diff_vs_sequential": round(kv_max_diff, 6),
+                "next_step_logit_max_abs_diff_vs_sequential": round(next_lg_diff, 6),
+                "next_greedy_token_matches": int(mx.argmax(lg_rb_next[0, -1]).item()) == int(mx.argmax(lg_fr_next[0, -1]).item()),
+            }
+        )
+
+    replay_arms = (
+        "Actual_Koopman_Draft_Charged",
+        "Actual_Koopman_Draft_Free_Replay",
+        "Perfect_Oracle_Draft_Free",
+        "Independent_Horizon_Heads_Charged",
+        "Prompt_Lookup_Ngram_Pure_Charged",
+    )
+    by_k_results: dict[str, Any] = {}
+
+    for k_h in (1, 2, 4, 8):
+        k_arm_summaries: dict[str, Any] = {}
+        for r_arm in replay_arms:
+            p_rows: list[dict[str, Any]] = []
+            for p_idx, (wl, p_txt, is_copy) in enumerate(test_items):
+                p_ids = list(tok.encode(p_txt))
+                gold_t = gold_tokens_by_p[p_idx]
+                gold_m = gold_margins_by_p[p_idx]
+                koop_map = precomputed_koopman_drafts_by_p_and_k[(p_idx, k_h)]
+
+                c_run = make_prompt_cache(model)
+                t_p0 = time.perf_counter()
+                lg0, h0 = _target_forward_with_hidden(mx.array([p_ids], dtype=mx.int32), c_run)
+                tf_mx = mx.argmax(lg0[:, -1], axis=-1)
+                mx.eval(tf_mx, h0)
+                ttft_ms = (time.perf_counter() - t_p0) * 1e3
+
+                em: list[int] = [int(tf_mx[0].item())]
+                h_prev = h0[:, -1, :]
+                d_ms = v_ms = rb_ms = 0.0
+                blks = 0
+                acc_lens: list[int] = []
+
+                while len(em) < gen_budget:
+                    rem_b = gen_budget - len(em)
+                    k_u = min(k_h, rem_b)
+                    t_comm = em[-1]
+                    pos_cur = len(em)
+
+                    if r_arm == "Perfect_Oracle_Draft_Free":
+                        # Zero draft time: supply exact target greedy tokens `[gold_t[pos_cur .. pos_cur + k_u - 1]]`!
+                        d_toks = gold_t[pos_cur : pos_cur + k_u]
+                    elif r_arm == "Actual_Koopman_Draft_Free_Replay":
+                        # Zero draft time: supply precomputed actual Koopman proposal for `pos_cur`!
+                        d_toks = koop_map.get(pos_cur, [])[:k_u]
+                        if not d_toks:
+                            # Only happens if fp16 block verify diverged from sequential prefix at a low-margin step:
+                            e_c = model.model.embed_tokens(mx.array([t_comm], dtype=mx.int32))[0].astype(mx.float16)
+                            psi_v = mx.concatenate([h_prev[0].astype(mx.float16), e_c, mx.ones((1,), dtype=mx.float16)], axis=0)[None, :]
+                            hs_p = mx.concatenate([psi_v @ K_powers_8_mx[j] for j in range(k_u)], axis=0)[None, :, :]
+                            d_mx = mx.argmax(qwen_project_logits(model, hs_p)[0], axis=-1)
+                            mx.eval(d_mx)
+                            d_toks = [int(x) for x in np.array(d_mx).tolist()]
+                    elif r_arm in ("Actual_Koopman_Draft_Charged", "Independent_Horizon_Heads_Charged"):
+                        td0 = time.perf_counter()
+                        e_c = model.model.embed_tokens(mx.array([t_comm], dtype=mx.int32))[0].astype(mx.float16)
+                        psi_v = mx.concatenate([h_prev[0].astype(mx.float16), e_c, mx.ones((1,), dtype=mx.float16)], axis=0)[None, :]
+                        mats = K_powers_8_mx if r_arm == "Actual_Koopman_Draft_Charged" else ind_heads_8_mx
+                        hs_p = mx.concatenate([psi_v @ mats[j] for j in range(k_u)], axis=0)[None, :, :]
+                        d_mx = mx.argmax(qwen_project_logits(model, hs_p)[0], axis=-1)
+                        mx.eval(d_mx)
+                        d_toks = [int(x) for x in np.array(d_mx).tolist()]
+                        d_ms += (time.perf_counter() - td0) * 1e3
+                    elif r_arm == "Prompt_Lookup_Ngram_Pure_Charged":
+                        td0 = time.perf_counter()
+                        d_toks = _prompt_lookup_pure(p_ids + em, k_max=k_u)
+                        d_ms += (time.perf_counter() - td0) * 1e3
+                    else:
+                        raise ValueError(r_arm)
+
+                    tv0 = time.perf_counter()
+                    feed_ids = [t_comm, *d_toks]
+                    lg_b, h_b = _target_forward_with_hidden(mx.array([feed_ids], dtype=mx.int32), c_run)
+                    picks_mx = mx.argmax(lg_b[0], axis=-1)
+                    mx.eval(picks_mx, h_b)
+                    v_ms += (time.perf_counter() - tv0) * 1e3
+
+                    tr0 = time.perf_counter()
+                    picks = [int(x) for x in np.array(picks_mx).tolist()]
+                    acc_l = 0
+                    new_em: list[int] = []
+                    stop_e = False
+                    for j_i, dc in enumerate(d_toks):
+                        ts = picks[j_i]
+                        if dc == ts:
+                            acc_l += 1
+                            if dc in eos_ids:
+                                stop_e = True
+                                break
+                            new_em.append(dc)
+                            if len(new_em) >= rem_b:
+                                break
+                        else:
+                            if ts in eos_ids:
+                                stop_e = True
+                            elif len(new_em) < rem_b:
+                                new_em.append(ts)
+                            break
+                    else:
+                        if len(new_em) < rem_b and not stop_e:
+                            bon = picks[len(d_toks)]
+                            if bon in eos_ids:
+                                stop_e = True
+                            else:
+                                new_em.append(bon)
+
+                    des_cache = (1 + len(new_em)) if stop_e else max(1, len(new_em))
+                    n_tr = len(feed_ids) - des_cache
+                    if n_tr > 0:
+                        trim_prompt_cache(c_run, n_tr)
+                    h_prev = h_b[:, des_cache - 1, :]
+                    rb_ms += (time.perf_counter() - tr0) * 1e3
+
+                    blks += 1
+                    acc_lens.append(acc_l)
+                    em.extend(new_em)
+                    if stop_e or not new_em:
+                        break
+
+                tot_ms = (time.perf_counter() - t_p0) * 1e3
+                chg_pos = [i for i in range(min(len(gold_t), len(em))) if gold_t[i] != em[i]]
+                chg_m = [round(float(gold_m[min(i, len(gold_m) - 1)]), 6) for i in chg_pos]
+                p_rows.append(
+                    {
+                        "prompt_idx": p_idx,
+                        "workload": wl,
+                        "is_copying_workload": is_copy,
+                        "steps_emitted": len(em),
+                        "verify_blocks": blks,
+                        "mean_accepted_draft_prefix": round(float(np.mean(acc_lens)) if acc_lens else 0.0, 4),
+                        "draft_propose_ms": round(d_ms, 3),
+                        "target_verify_ms": round(v_ms, 3),
+                        "cache_rollback_ms": round(rb_ms, 3),
+                        "total_wall_ms": round(tot_ms, 3),
+                        "tok_per_s": round(len(em) / (tot_ms * 1e-3), 2),
+                        "changed_greedy_token_count": len(chg_pos) + abs(len(gold_t) - len(em)),
+                        "changed_token_margins": chg_m[:5],
+                    }
+                )
+
+            arm_ms = np.array([r["total_wall_ms"] for r in p_rows], dtype=np.float64)
+            ratios = ord_ms / arm_ms
+            copy_ratios = [ord_ms[r["prompt_idx"]] / r["total_wall_ms"] for r in p_rows if r["is_copying_workload"]]
+            noncopy_ratios = [ord_ms[r["prompt_idx"]] / r["total_wall_ms"] for r in p_rows if not r["is_copying_workload"]]
+            arm_mean_tps = float(np.mean([r["tok_per_s"] for r in p_rows]))
+            arm_tot_tok = float(sum(r["steps_emitted"] for r in p_rows))
+            arm_tot_s = float(sum(r["total_wall_ms"] for r in p_rows)) * 1e-3
+            k_arm_summaries[r_arm] = {
+                "mean_tok_per_s": round(arm_mean_tps, 2),
+                "ratio_of_means_speedup_x": round(arm_mean_tps / max(1e-9, ord_mean_tps), 4),
+                "total_tokens_over_total_time_speedup_x": round((arm_tot_tok / max(1e-9, arm_tot_s)) / (ord_tot_tok / max(1e-9, ord_tot_s)), 4),
+                "mean_of_ratios_speedup_x": round(float(np.mean(ratios)), 4),
+                "copying_workloads_mean_speedup_x": round(float(np.mean(copy_ratios)), 4),
+                "non_copying_workloads_mean_speedup_x": round(float(np.mean(noncopy_ratios)), 4),
+                "mean_verify_blocks_for_64tok": round(float(np.mean([r["verify_blocks"] for r in p_rows])), 2),
+                "mean_accepted_draft_tokens_per_block": round(float(np.mean([r["mean_accepted_draft_prefix"] for r in p_rows])), 4),
+                "mean_draft_propose_ms": round(float(np.mean([r["draft_propose_ms"] for r in p_rows])), 3),
+                "mean_target_verify_ms": round(float(np.mean([r["target_verify_ms"] for r in p_rows])), 3),
+                "mean_cache_rollback_ms": round(float(np.mean([r["cache_rollback_ms"] for r in p_rows])), 3),
+                "total_changed_greedy_token_ids_across_12_prompts": sum(int(r["changed_greedy_token_count"]) for r in p_rows),
+                "per_prompt_records": p_rows,
+            }
+        by_k_results[str(k_h)] = k_arm_summaries
+
+    # 3-branch bottleneck diagnosis per `Carbon handoff #5` (`L131`):
+    perf_k4 = by_k_results["4"]["Perfect_Oracle_Draft_Free"]["total_tokens_over_total_time_speedup_x"]
+    free_real_k4 = by_k_results["4"]["Actual_Koopman_Draft_Free_Replay"]["total_tokens_over_total_time_speedup_x"]
+    charged_real_k4 = by_k_results["4"]["Actual_Koopman_Draft_Charged"]["total_tokens_over_total_time_speedup_x"]
+    if perf_k4 <= 1.0:
+        primary_bottleneck = "TARGET_BLOCK_VERIFIER_COST_DOMINATES_EVEN_PERFECT_FREE_DRAFT"
+    elif free_real_k4 <= 1.0:
+        primary_bottleneck = "DRAFT_ACCEPTANCE_RATE_TOO_LOW_ PLUS_VOCAB_READOUT_OVERHEAD"
+    else:
+        primary_bottleneck = "DRAFT_IMPLEMENTATION_AND_VOCABULARY_READOUT_COST"
+
+    return {
+        "ordinary_sequential_reference": {
+            "mean_tok_per_s": round(ord_mean_tps, 2),
+            "per_prompt_records": ord_records,
+        },
+        "post_rollback_next_cache_state_checks": post_rollback_cache_checks,
+        "by_draft_horizon_k": by_k_results,
+        "bottleneck_diagnosis_k4": {
+            "perfect_oracle_free_draft_speedup_x": perf_k4,
+            "actual_koopman_free_draft_replay_speedup_x": free_real_k4,
+            "actual_koopman_charged_draft_speedup_x": charged_real_k4,
+            "primary_bottleneck_identified": primary_bottleneck,
+        },
+    }
+
+
 def run_phase_w4_study(repo_root: Path, out_receipt_path: Path) -> dict[str, Any]:
     t0 = time.perf_counter()
     _ = repo_root
@@ -1487,6 +1947,7 @@ def run_phase_w4_study(repo_root: Path, out_receipt_path: Path) -> dict[str, Any
     w4a = run_w4a_jump_through_depth(model05, tok05)
     rollback_suite = run_rollback_and_hybrid_state_validation_suite(model05, tok05)
     w4bc = run_w4b_w4c_live_token_skipping_benchmarks(model05, tok05)
+    w4d = run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model05, tok05)
 
     all_exact_or_tie_12 = all(
         v["all_12_prompts_exact_or_fp16_near_tie"] for v in w4bc["arms_summary_12_heldout_prompts_64tok"].values()
@@ -1510,6 +1971,7 @@ def run_phase_w4_study(repo_root: Path, out_receipt_path: Path) -> dict[str, Any
         "w4a_jump_through_depth": w4a,
         "w4b_rollback_hybrid_and_speculative_sampling_validation": rollback_suite,
         "w4b_w4c_live_generation_benchmarks": w4bc,
+        "w4d_bottleneck_isolation_free_and_oracle_draft_replay": w4d,
         "all_verdicts_pass": all_pass,
         "peak_rss_bytes": _peak_rss_bytes(),
         "total_wall_s": round(time.perf_counter() - t0, 3),

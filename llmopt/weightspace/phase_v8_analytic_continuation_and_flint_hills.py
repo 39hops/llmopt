@@ -28,6 +28,8 @@ Implements all Phase V8 requirements (`phase_v_carbon_relay.md` L135-140):
 from __future__ import annotations
 
 import contextlib
+from decimal import Decimal
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -67,14 +69,14 @@ def _both_workprec(bits: int):
 
 def _iv_to_outward_f64_pair(iv_real: Any) -> tuple[float, float]:
     """Convert an `mpmath.iv.mpf` `[a, b]` into a guaranteed outward IEEE-754 `binary64` `[lo_f64, hi_f64]`
-    using `math.nextafter` whenever round-to-nearest `float(...)` would step inward (respecting binary64 output-format limits!)."""
+    whose IEEE binary value AND shortest round-trip decimal text (`str(...)` / JSON) both enclose `[a, b]`!"""
     a_mp = mpmath.mpf(iv_real.a)
     b_mp = mpmath.mpf(iv_real.b)
     lo = float(a_mp)
-    if mpmath.mpf(lo) > a_mp:
+    while math.isfinite(lo) and (mpmath.mpf(lo) > a_mp or mpmath.mpf(str(lo)) > a_mp):
         lo = math.nextafter(lo, -math.inf)
     hi = float(b_mp)
-    if mpmath.mpf(hi) < b_mp:
+    while math.isfinite(hi) and (mpmath.mpf(hi) < b_mp or mpmath.mpf(str(hi)) < b_mp):
         hi = math.nextafter(hi, math.inf)
     return lo, hi
 
@@ -207,8 +209,61 @@ def eval_zeta_alternating_eta_guarded(s: complex, n_terms: int = 80, prec_bits: 
     }
 
 
+_EXACT_BERNOULLI_CACHE: dict[int, Fraction] = {0: Fraction(1, 1), 1: Fraction(-1, 2)}
+
+
+def _exact_bernoulli_rational(n: int) -> Fraction:
+    """Compute exact rational Bernoulli number `B_n in Q` (`0` float approximation!)."""
+    if n in _EXACT_BERNOULLI_CACHE:
+        return _EXACT_BERNOULLI_CACHE[n]
+    if n > 1 and (n % 2 == 1):
+        _EXACT_BERNOULLI_CACHE[n] = Fraction(0, 1)
+        return Fraction(0, 1)
+    for m in range(2, n + 1):
+        if m in _EXACT_BERNOULLI_CACHE:
+            continue
+        if m % 2 == 1:
+            _EXACT_BERNOULLI_CACHE[m] = Fraction(0, 1)
+            continue
+        acc = Fraction(0, 1)
+        for j in range(m):
+            bj = _EXACT_BERNOULLI_CACHE[j]
+            if bj != 0:
+                acc += math.comb(m + 1, j) * bj
+        _EXACT_BERNOULLI_CACHE[m] = -acc / Fraction(m + 1, 1)
+    return _EXACT_BERNOULLI_CACHE[n]
+
+
+def _parse_exact_complex_input_contract(
+    s: complex | float | int | str | Decimal | Fraction | tuple[Any, Any],
+) -> tuple[Fraction, Fraction, str]:
+    """Parse `s` under an explicit exact input contract:
+      - `str` or `Decimal`: exact decimal rational (`"1.0000000001"` -> `10000000001 / 10000000000`),
+      - `Fraction`: exact rational,
+      - `(re, im)` tuple: componentwise exact decimal (`str`/`Decimal`), `Fraction`, or IEEE binary (`float`/`int`),
+      - `int | float | complex`: exact IEEE-754 `binary64` rational value (`Fraction(s.real), Fraction(s.imag)`)."""
+    if isinstance(s, (str, Decimal)):
+        txt = str(s).strip()
+        return Fraction(Decimal(txt)), Fraction(0, 1), "exact_decimal"
+    if isinstance(s, Fraction):
+        return s, Fraction(0, 1), "exact_rational"
+    if isinstance(s, tuple) and len(s) == 2:
+        r_in, i_in = s
+        r_f = Fraction(Decimal(str(r_in))) if isinstance(r_in, (str, Decimal)) else (r_in if isinstance(r_in, Fraction) else Fraction(r_in))
+        i_f = Fraction(Decimal(str(i_in))) if isinstance(i_in, (str, Decimal)) else (i_in if isinstance(i_in, Fraction) else Fraction(i_in))
+        return r_f, i_f, "explicit_pair"
+    if isinstance(s, bool):
+        raise TypeError("Boolean is not a valid complex input")
+    sc = complex(s)
+    return Fraction(sc.real), Fraction(sc.imag), "exact_ieee754_binary"
+
+
+def _fraction_to_iv(q: Fraction) -> Any:
+    return mpmath.iv.mpf(q.numerator) / mpmath.iv.mpf(q.denominator)
+
+
 def eval_zeta_euler_maclaurin_certified(
-    s: complex,
+    s: complex | float | int | str | Decimal | Fraction | tuple[Any, Any],
     N_cutoff: int = 80,
     m_bernoulli: int = 12,
     prec_bits: int = 160,
@@ -216,13 +271,20 @@ def eval_zeta_euler_maclaurin_certified(
     multiply_by_s_minus_1: bool = False,
 ) -> dict[str, Any]:
     r"""Euler-Maclaurin analytic continuation across `\mathbb{C} \setminus \{1\}` (and removable `(s - 1)\zeta(s)`
-    including `s -> 1` when `multiply_by_s_minus_1=True`) with explicit certified Bernoulli remainder bound:
-      `|R_{2m}(s, N)| <= (|B_{2m}| / (2m)!) * |(s)_{2m}| * N^{-\sigma - 2m + 1} / (\sigma + 2m - 1)`."""
-    sigma = float(s.real)
-    if not multiply_by_s_minus_1 and abs(s - 1.0) <= 1e-15:
+    including `s -> 1` when `multiply_by_s_minus_1=True`) with:
+      1. Exact input contract (exact IEEE-754 `binary64` value for `float`/`complex` vs exact decimal for `str`/`Decimal`),
+      2. Cancellation-free rational `(s - 1)` difference `re_frac - 1` in `\mathbb{Q}`,
+      3. Exact rational Bernoulli coefficients `B_{2k} / (2k)! \in \mathbb{Q}`,
+      4. Strict upward/outward rounding of the Bernoulli remainder bound:
+         `|R_{2m}(s, N)| <= (|B_{2m}| / (2m)!) * |(s)_{2m}| * N^{-\sigma - 2m + 1} / (\sigma + 2m - 1)`."""
+    re_frac, im_frac, input_contract = _parse_exact_complex_input_contract(s)
+    sm1_re_frac = re_frac - Fraction(1, 1)
+    sigma = float(re_frac)
+    if not multiply_by_s_minus_1 and (sm1_re_frac == 0 and im_frac == 0):
         return {
             "domain_guard_passed": False,
             "status": "REFUSED_SIMPLE_POLE_AT_S_EQ_1",
+            "input_contract": input_contract,
             "elapsed_us": 0.0,
             "bit_cost": 0,
             "enclosure": None,
@@ -231,59 +293,68 @@ def eval_zeta_euler_maclaurin_certified(
         return {
             "domain_guard_passed": False,
             "status": "REFUSED_INSUFFICIENT_BERNOULLI_ORDER_FOR_LEFT_HALF_PLANE",
+            "input_contract": input_contract,
             "elapsed_us": 0.0,
             "bit_cost": 0,
             "enclosure": None,
         }
 
+    # Escalate internal working precision automatically near s = 1 so N^{1-s} / (s - 1) suffers zero width blowup:
+    dist_sq_from_1 = float(sm1_re_frac) ** 2 + float(im_frac) ** 2
+    eff_prec_bits = max(prec_bits, 256) if dist_sq_from_1 < 1e-6 else prec_bits
+
     t0 = time.perf_counter()
-    with _both_workprec(prec_bits):
-        s_iv = mpmath.iv.mpc(mpmath.iv.mpf(str(s.real)), mpmath.iv.mpf(str(s.imag)))
-        sm1_iv = s_iv - 1
+    with _both_workprec(eff_prec_bits):
+        sig_iv = _fraction_to_iv(re_frac)
+        im_iv = _fraction_to_iv(im_frac)
+        s_iv = mpmath.iv.mpc(sig_iv, im_iv)
+        sm1_iv = mpmath.iv.mpc(_fraction_to_iv(sm1_re_frac), im_iv)
         N_iv = mpmath.iv.mpf(N_cutoff)
 
         head = mpmath.iv.mpc(0, 0)
         for n in range(1, N_cutoff):
             head += mpmath.iv.mpf(n) ** (-s_iv)
 
-        tail_half = mpmath.iv.mpf("0.5") * (N_iv ** (-s_iv))
+        tail_half = _fraction_to_iv(Fraction(1, 2)) * (N_iv ** (-s_iv))
 
         bern_sum = mpmath.iv.mpc(0, 0)
         poch = s_iv  # (s)_1 = s
         for k in range(1, m_bernoulli + 1):
-            b_2k = mpmath.iv.mpf(mpmath.bernoulli(2 * k))
-            fac_2k = mpmath.iv.mpf(mpmath.factorial(2 * k))
+            coeff_2k_frac = _exact_bernoulli_rational(2 * k) / Fraction(math.factorial(2 * k), 1)
+            coeff_2k_iv = _fraction_to_iv(coeff_2k_frac)
             # Term k uses (s)_{2k-1}: for k=1, (s)_1 = s; for k>=2, multiply by (s + 2k - 3)*(s + 2k - 2):
             if k >= 2:
                 poch = poch * (s_iv + (2 * k - 3)) * (s_iv + (2 * k - 2))
-            bern_sum += (b_2k / fac_2k) * poch * (N_iv ** (-s_iv - (2 * k - 1)))
+            bern_sum += coeff_2k_iv * poch * (N_iv ** (-s_iv - (2 * k - 1)))
 
-        # Remainder uses (s)_{2m} = poch * (s + 2m - 1):
+        # Remainder uses (s)_{2m} = poch * (s + 2m - 1) and exact rational |B_{2m}| / (2m)!:
         poch_2m = poch * (s_iv + (2 * m_bernoulli - 1))
-        b_2m_abs = abs(mpmath.iv.mpf(mpmath.bernoulli(2 * m_bernoulli)))
-        fac_2m = mpmath.iv.mpf(mpmath.factorial(2 * m_bernoulli))
-        sig_iv = mpmath.iv.mpf(str(s.real))
-        rem_iv = (b_2m_abs / fac_2m) * abs(poch_2m) * (N_iv ** (-sig_iv - 2 * m_bernoulli + 1)) / (
+        rem_coeff_frac = abs(_exact_bernoulli_rational(2 * m_bernoulli)) / Fraction(math.factorial(2 * m_bernoulli), 1)
+        rem_coeff_iv = _fraction_to_iv(rem_coeff_frac)
+        rem_iv = rem_coeff_iv * abs(poch_2m) * (N_iv ** (-sig_iv - 2 * m_bernoulli + 1)) / (
             sig_iv + 2 * m_bernoulli - 1
         )
-        r_b = float(rem_iv.b)
-        ball = mpmath.iv.mpf([-r_b, r_b])
+        # Outward high-precision mpmath endpoint + strictly upward-rounded binary64 scalar remainder_bound:
+        rem_hi_mp = mpmath.mpf(rem_iv.b)
+        _, r_b_upward = _iv_to_outward_f64_pair(rem_iv)
+        ball = mpmath.iv.mpf([-rem_hi_mp, rem_hi_mp])
         rem_box = mpmath.iv.mpc(ball, ball)
 
         if multiply_by_s_minus_1:
             # Removable singularity form `(s - 1)\zeta(s) = N^{1-s} + (s - 1) * (head + tail_half + bern_sum + rem_box)` — NO division by `s - 1`!
-            res_iv = (N_iv ** (1 - s_iv)) + sm1_iv * (head + tail_half + bern_sum + rem_box)
+            res_iv = (N_iv ** (-sm1_iv)) + sm1_iv * (head + tail_half + bern_sum + rem_box)
         else:
-            res_iv = head + (N_iv ** (1 - s_iv)) / sm1_iv + tail_half + bern_sum + rem_box
+            res_iv = head + (N_iv ** (-sm1_iv)) / sm1_iv + tail_half + bern_sum + rem_box
         box = _iv_c_box(res_iv)
 
     elapsed_us = (time.perf_counter() - t0) * 1e6
     return {
         "domain_guard_passed": True,
         "status": "CERTIFIED",
+        "input_contract": input_contract,
         "elapsed_us": round(elapsed_us, 2),
-        "bit_cost": prec_bits * (N_cutoff + 4 * m_bernoulli) * 4,
-        "remainder_bound": r_b,
+        "bit_cost": eff_prec_bits * (N_cutoff + 4 * m_bernoulli) * 4,
+        "remainder_bound": r_b_upward,
         "enclosure": box,
     }
 
@@ -602,6 +673,58 @@ def _rot_z_3d(b: float) -> np.ndarray:
     return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]], dtype=np.float64)
 
 
+def is_proved_mandelbrot_invariant_trapped(
+    cx: float | str | Decimal | Fraction,
+    cy: float | str | Decimal | Fraction,
+) -> bool:
+    """Exact rational algebraic invariant trapping certificates for `z_{t+1} = z_t^2 + c` from `z_0 = 0`:
+      - Main cardioid: `q * (q + (x - 1/4)) < (1/4) * y^2` where `q = (x - 1/4)^2 + y^2`,
+      - Period-2 bulb: `(x + 1)^2 + y^2 < 1 / 16`."""
+    x = cx if isinstance(cx, Fraction) else (Fraction(Decimal(str(cx))) if isinstance(cx, (str, Decimal)) else Fraction(cx))
+    y = cy if isinstance(cy, Fraction) else (Fraction(Decimal(str(cy))) if isinstance(cy, (str, Decimal)) else Fraction(cy))
+    quarter = Fraction(1, 4)
+    q = (x - quarter) ** 2 + y * y
+    if q * (q + (x - quarter)) < quarter * y * y:
+        return True
+    if (x + 1) ** 2 + y * y < Fraction(1, 16):
+        return True
+    return False
+
+
+def certify_mandelbrot_point_fixedpoint_disk(
+    x_frac: Fraction,
+    y_frac: Fraction,
+    max_horizon: int = 2400,
+) -> tuple[str, int]:
+    """Rigorous adaptive outward fixed-point complex-disk classifier through `max_horizon`:
+    Propagates integer center `(a, b)` in units of `1 / S` (`S = 2^bits`) and outward error radius `e`:
+      `e_{t+1} <= floor(((2 * (isqrt(a^2 + b^2) + 1) + e_t) * e_t) / S) + 5`,
+    testing EVERY iterate `1..max_horizon` against escape radius squared `4.000001` (`> max(4, |c|^2)`).
+    Escalates `bits in (160, 384, 1024, 2600, 5000)` whenever a disk straddles the escape boundary.
+    Returns `(status, step)` where `status in {'CERTIFIED_INVARIANT_TRAPPED', 'CERTIFIED_ESCAPED',
+    'NO_ESCAPE_THROUGH_HORIZON', 'UNKNOWN'}`."""
+    if is_proved_mandelbrot_invariant_trapped(x_frac, y_frac):
+        return "CERTIFIED_INVARIANT_TRAPPED", -1
+    assert x_frac * x_frac + y_frac * y_frac < Fraction(4, 1)
+    for bits in (160, 384, 1024, 2600, 5000):
+        S = 1 << bits
+        cx = math.floor(x_frac * S)
+        cy = math.floor(y_frac * S)
+        threshold = (4_000_001 * S * S) // 1_000_000
+        a = b = e = 0
+        for step in range(1, max_horizon + 1):
+            e = (((2 * (math.isqrt(a * a + b * b) + 1) + e) * e) >> bits) + 5
+            a, b = ((a * a - b * b) >> bits) + cx, ((2 * a * b) >> bits) + cy
+            m = math.isqrt(a * a + b * b)
+            if max(m - e, 0) ** 2 > threshold:
+                return "CERTIFIED_ESCAPED", step
+            if (m + 1 + e) ** 2 > threshold:
+                break
+        else:
+            return "NO_ESCAPE_THROUGH_HORIZON", -1
+    return "UNKNOWN", -1
+
+
 def run_v8_part3_commuting_vs_noncommuting_rotations_and_mandelbrot() -> dict[str, Any]:
     """1. Compare commuting `R_z(a) R_z(b)` vs deliberately noncommuting `Q = R_x(a) R_z(b) in SO(3)` across
        `n in {10, 10^3, 10^6, 10^{12}, 10^{15}}` (`naive angle addition R_x(n a) R_z(n b)` vs `fp64 repeated squaring`
@@ -708,20 +831,6 @@ def run_v8_part3_commuting_vs_noncommuting_rotations_and_mandelbrot() -> dict[st
         )
 
     # --- Multi-Horizon Mandelbrot Controls (`T in {100, 300, 900, 2400}`) on 3 Fresh Boundary Windows ---
-    # Exact algebraic invariant trapping disks for `z_{t+1} = z_t^2 + c` from `z_0 = 0`:
-    #   - Main cardioid: `q * (q + x) < 0.25 * y^2` where `q = (x - 0.25)^2 + y^2`,
-    #   - Period-2 bulb: `(x + 1)^2 + y^2 < 1 / 16 = 0.0625`.
-    def _is_proved_invariant_trapped(cx: float, cy: float) -> bool:
-        with mpmath.workprec(112):
-            x = mpmath.iv.mpf(str(cx))
-            y = mpmath.iv.mpf(str(cy))
-            q = (x - mpmath.iv.mpf("0.25")) ** 2 + y * y
-            if float((q * (q + x) - mpmath.iv.mpf("0.25") * y * y).b) < 0.0:
-                return True
-            if float(((x + 1) ** 2 + y * y - mpmath.iv.mpf("0.0625")).b) < 0.0:
-                return True
-            return False
-
     fresh_windows = [
         ("fresh_seahorse_crevice", (-0.7460, -0.7420), (0.1180, 0.1220)),
         ("fresh_elephant_cusp_neck", (0.2502, 0.2542), (0.0002, 0.0042)),
@@ -739,46 +848,30 @@ def run_v8_part3_commuting_vs_noncommuting_rotations_and_mandelbrot() -> dict[st
         ys = np.linspace(ry0, ry1, grid_n)
         esc_step = np.full((grid_n, grid_n), -1, dtype=np.int32)
         trapped = np.zeros((grid_n, grid_n), dtype=bool)
+        unknown_mask = np.zeros((grid_n, grid_n), dtype=bool)
 
         for i in range(grid_n):
             for j in range(grid_n):
                 cx, cy = float(xs[i]), float(ys[j])
-                if _is_proved_invariant_trapped(cx, cy):
+                x_frac = Fraction(Decimal(str(cx)))
+                y_frac = Fraction(Decimal(str(cy)))
+                st_cls, step_esc = certify_mandelbrot_point_fixedpoint_disk(x_frac, y_frac, max_horizon=horizons[-1])
+                if st_cls == "CERTIFIED_INVARIANT_TRAPPED":
                     trapped[i, j] = True
-                    continue
-                zr = zi = 0.0
-                r_esc_sq = max(4.0, cx * cx + cy * cy) + 1e-6
-                for step in range(1, horizons[-1] + 1):
-                    zr2, zi2 = zr * zr, zi * zi
-                    if zr2 + zi2 > r_esc_sq:
-                        # Certify escape at escape step with outward mpmath.iv interval check if step > 100:
-                        if step > 100:
-                            with _both_workprec(128):
-                                civ = mpmath.iv.mpc(mpmath.iv.mpf(str(cx)), mpmath.iv.mpf(str(cy)))
-                                ziv = mpmath.iv.mpc(0, 0)
-                                ok_iv = False
-                                for s_iv_i in range(1, step + 4):
-                                    ziv = ziv * ziv + civ
-                                    if float((ziv.real**2 + ziv.imag**2).a) > r_esc_sq:
-                                        esc_step[i, j] = s_iv_i
-                                        ok_iv = True
-                                        break
-                                if not ok_iv:
-                                    esc_step[i, j] = -1
-                        else:
-                            esc_step[i, j] = step
-                        break
-                    zi = 2.0 * zr * zi + cy
-                    zr = zr2 - zi2 + cx
+                elif st_cls == "CERTIFIED_ESCAPED":
+                    esc_step[i, j] = step_esc
+                elif st_cls == "UNKNOWN":
+                    unknown_mask[i, j] = True
 
-                if esc_step[i, j] > 300 and len(late_escape_witnesses) < 6:
+                if esc_step[i, j] > 300 and len(late_escape_witnesses) < 8:
                     late_escape_witnesses.append(
                         {
                             "window": w_name,
+                            "c_decimal": [str(cx), str(cy)],
                             "c": [cx, cy],
                             "status_at_T100": "NO_ESCAPE_THROUGH_HORIZON",
                             "status_at_T300": "NO_ESCAPE_THROUGH_HORIZON",
-                            "certified_iv_escape_step": int(esc_step[i, j]),
+                            "certified_disk_escape_step": int(esc_step[i, j]),
                         }
                     )
 
@@ -786,11 +879,13 @@ def run_v8_part3_commuting_vs_noncommuting_rotations_and_mandelbrot() -> dict[st
         for T in horizons:
             c_esc = int(np.sum((esc_step > 0) & (esc_step <= T)))
             c_trap = int(np.sum(trapped))
-            c_unk = int(grid_n * grid_n - c_esc - c_trap)
+            c_unk = int(np.sum(unknown_mask))
+            c_no_esc = int(grid_n * grid_n - c_esc - c_trap - c_unk)
             counts_by_T[f"T_{T}"] = {
                 "CERTIFIED_ESCAPED": c_esc,
                 "CERTIFIED_INVARIANT_TRAPPED": c_trap,
-                "NO_ESCAPE_THROUGH_HORIZON": c_unk,
+                "NO_ESCAPE_THROUGH_HORIZON": c_no_esc,
+                "UNKNOWN": c_unk,
             }
         overturned = counts_by_T["T_2400"]["CERTIFIED_ESCAPED"] - counts_by_T["T_100"]["CERTIFIED_ESCAPED"]
         total_overturned_100_to_2400 += overturned
@@ -800,6 +895,7 @@ def run_v8_part3_commuting_vs_noncommuting_rotations_and_mandelbrot() -> dict[st
                 "re_bounds": [rx0, rx1],
                 "im_bounds": [ry0, ry1],
                 "grid_points": grid_n * grid_n,
+                "parameter_contract": "exact_decimal_str_float_linspace_endpoints",
                 "counts_by_horizon": counts_by_T,
                 "later_escapes_overturning_naive_T100_bounded": overturned,
             }
@@ -826,8 +922,12 @@ def run_v8_part3_commuting_vs_noncommuting_rotations_and_mandelbrot() -> dict[st
 # ============================================================================
 
 
-def run_phase_v8_analytic_continuation_study(repo_root: Path) -> dict[str, Any]:
-    """Execute complete Phase V8 and emit `logs/research_2026_12_19v/phase_v8_analytic_continuation_and_flint_hills0.json`."""
+def run_phase_v8_analytic_continuation_study(
+    repo_root: Path,
+    *,
+    out_filename: str = "phase_v8_analytic_continuation_and_flint_hills_v1_repaired0.json",
+) -> dict[str, Any]:
+    """Execute complete Phase V8 and emit `logs/research_2026_12_19v/<out_filename>` (preserving frozen `0.json`)."""
     t0 = time.perf_counter()
     code_sha = _sha256_file(Path(__file__).resolve())
 
@@ -837,7 +937,7 @@ def run_phase_v8_analytic_continuation_study(repo_root: Path) -> dict[str, Any]:
 
     out_dir = repo_root / "logs" / "research_2026_12_19v"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "phase_v8_analytic_continuation_and_flint_hills0.json"
+    out_path = out_dir / out_filename
 
     g_info = part1_zeta["domain_guards_verified_before_timing"]
     all_res_enclosed = all(r["certified_iv_encloses_384b_oracle"] for r in part2_flint["near_resonant_pi_convergent_numerators"])

@@ -463,9 +463,9 @@ def run_w2_learned_representation_switching() -> dict[str, Any]:
         res_p["regret_vs_hindsight_oracle_ms"] = round(res_p["total_cost_ms"] - oracle["total_cost_ms"], 3)
         arms[pol] = res_p
 
-    # Sensitivity to horizon estimation error `q_est / q_true in {0.1, 0.5, 1.0, 2.0, 5.0}` (`L63`):
+    # Sensitivity to horizon estimation error `q_est / q_true in {0.1, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0}` (`L63`):
     horizon_sensitivity = {}
-    for mult in (0.1, 0.5, 1.0, 2.0, 5.0):
+    for mult in (0.1, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0):
         r_m = _simulate_policy("Learned_W2_Hysteresis_Controller", horizon_est_multiplier=mult)
         horizon_sensitivity[f"q_est_mult_{mult}"] = {
             "total_cost_ms": r_m["total_cost_ms"],
@@ -473,9 +473,89 @@ def run_w2_learned_representation_switching() -> dict[str, Any]:
             "failures": r_m["total_accuracy_failures"],
         }
 
+    # --- Round-2 Audit Expansion: 24 Unseen Stochastic Switching Episodes with Multiplicative Log-Uniform Horizon Misestimation ---
+    rng_stress = np.random.default_rng(202612209)
+    unseen_24_episodes = []
+    for s_idx in range(24):
+        regime = int(rng_stress.integers(0, 4))  # 0: long closed, 1: short closed (below breakeven!), 2: chaotic f64 fail, 3: unclosed drift
+        q_t = int(rng_stress.integers(40, 220)) if regime == 0 else (int(rng_stress.integers(2, 16)) if regime == 1 else int(rng_stress.integers(15, 90)))
+        # Random wrong horizon estimate `q_est / q_true in [0.25, 4.0]`:
+        mis_factor = float(np.exp(rng_stress.uniform(math.log(0.25), math.log(4.0))))
+        unseen_24_episodes.append(
+            {
+                "episode": f"unseen_stress_{s_idx:02d}_reg{regime}",
+                "n_calls_true": q_t,
+                "n_calls_estimated": max(1, int(round(q_t * mis_factor))),
+                "recent_closure_err": 1e-12 if regime in (0, 1) else (0.08 if regime == 2 else 2.5e-2),
+                "prec_exhausted_f64": regime == 2,
+                "kappa": 1e14 if regime == 2 else 12.0,
+                "discovery_and_encode_setup_ms": float(rng_stress.uniform(3.5, 9.0)),
+                "direct_per_call_ms": 0.45,
+                "fast_koopman_per_call_ms": 0.05,
+                "mpmath_per_call_ms": 2.10,
+                "precondition_version": f"stress_ver_{s_idx // 3}",  # invalidates cache every 3 episodes!
+            }
+        )
+
+    def _sim_stress24(pol_kind: str) -> dict[str, Any]:
+        tot_c, sw, fails = 0.0, 0, 0
+        prev_a = "no_change_direct"
+        cache_s: set[str] = set()
+        for ep in unseen_24_episodes:
+            qt, qe = ep["n_calls_true"], ep["n_calls_estimated"]
+            vt = ep["precondition_version"]
+            sc = 0.15 if vt in cache_s else ep["discovery_and_encode_setup_ms"]
+            sav = ep["direct_per_call_ms"] - ep["fast_koopman_per_call_ms"]
+            if pol_kind == "Hindsight_Oracle":
+                act = "precision_mpmath" if ep["prec_exhausted_f64"] else ("koopman_shortcut_k" if (ep["recent_closure_err"] < 1e-6 and qt * sav > sc) else "no_change_direct")
+            elif pol_kind == "Learned_W2_Noisy_Horizon":
+                hf = 1.0 if (prev_a == "koopman_shortcut_k" and vt in cache_s) else 1.25
+                act = "precision_mpmath" if (ep["kappa"] > 1e12 or ep["prec_exhausted_f64"]) else ("koopman_shortcut_k" if (ep["recent_closure_err"] < 1e-6 and qe * sav > hf * sc) else "no_change_direct")
+            elif pol_kind == "Static_Threshold_NoHysteresis":
+                act = "precision_mpmath" if ep["prec_exhausted_f64"] else ("koopman_shortcut_k" if ep["recent_closure_err"] < 1e-4 else "no_change_direct")
+            else:
+                act = "koopman_shortcut_k"
+            if act != prev_a:
+                sw += 1
+            prev_a = act
+            if act == "no_change_direct":
+                tot_c += qt * ep["direct_per_call_ms"]
+                if ep["prec_exhausted_f64"]:
+                    fails += qt
+            elif act == "precision_mpmath":
+                tot_c += 0.25 + qt * ep["mpmath_per_call_ms"]
+            else:
+                if ep["recent_closure_err"] < 1e-6 and not ep["prec_exhausted_f64"]:
+                    cache_s.add(vt)
+                    tot_c += sc + 0.12 + qt * (ep["fast_koopman_per_call_ms"] + 0.01)
+                else:
+                    fb = ep["mpmath_per_call_ms"] if ep["prec_exhausted_f64"] else ep["direct_per_call_ms"]
+                    tot_c += sc + 0.20 + qt * fb
+        return {"total_cost_ms": round(tot_c, 3), "switches": sw, "accuracy_failures": fails}
+
+    orc_24 = _sim_stress24("Hindsight_Oracle")
+    w2_24 = _sim_stress24("Learned_W2_Noisy_Horizon")
+    stat_24 = _sim_stress24("Static_Threshold_NoHysteresis")
+    sh_24 = _sim_stress24("Always_Shortcut")
+
     return {
         "policies": arms,
         "horizon_estimation_sensitivity": horizon_sensitivity,
+        "unseen_24_episode_noisy_horizon_stress_suite": {
+            "hindsight_oracle": orc_24,
+            "learned_w2_under_noisy_0p25x_to_4x_horizon": {
+                **w2_24,
+                "regret_vs_hindsight_oracle_ms": round(w2_24["total_cost_ms"] - orc_24["total_cost_ms"], 3),
+            },
+            "static_threshold_no_hysteresis": {
+                **stat_24,
+                "regret_vs_hindsight_oracle_ms": round(stat_24["total_cost_ms"] - orc_24["total_cost_ms"], 3),
+            },
+            "always_shortcut": {
+                **sh_24,
+                "regret_vs_hindsight_oracle_ms": round(sh_24["total_cost_ms"] - orc_24["total_cost_ms"], 3),
+            },
+        },
     }
 
 
@@ -929,10 +1009,26 @@ def run_w11_and_w12_implicit_kernels_and_kedmd() -> dict[str, Any]:
             "axiom_cpp23_verification_mutated_system": axiom_check_mutated,
             "transcendental_gaussian_rbf_formal_status": "UNKNOWN_NO_FINITE_POLYNOMIAL_PROOF_RULE",
             "finding_vs_using_law_breakeven": {
+                "kedmd_fit_and_distill_setup_ms_excluding_clang": round(
+                    find_law_total_ms - axiom_check_true.get("compile_and_verify_ms", 0.0) - axiom_check_mutated.get("compile_and_verify_ms", 0.0),
+                    3,
+                ),
+                "axiom_cpp23_compile_and_proof_setup_ms": round(
+                    axiom_check_true.get("compile_and_verify_ms", 0.0) + axiom_check_mutated.get("compile_and_verify_ms", 0.0),
+                    3,
+                ),
                 "find_and_verify_law_ms": round(find_law_total_ms, 3),
+                "hand_derived_closed_form_setup_ms": 0.0,
                 "direct_5000step_rollout_per_query_ms": round(direct_5000step_ms, 4),
                 "distilled_law_o1_per_query_ms": round(use_law_per_query_ms, 6),
+                "hand_derived_closed_form_o1_per_query_ms": round(use_law_per_query_ms, 6),
                 "breakeven_reuse_queries": breakeven_reuses,
+                "hand_derived_vs_autonomous_discovery_note": (
+                    "Once q_t = (y_0 - x_0^2) + 3t is known, evaluating the distilled law and evaluating the "
+                    "hand-derived closed form have identical O(1) query cost (~69 ns/query); the ~1,800-query "
+                    "break-even measures ONLY the one-time cost of autonomously discovering and C++23-verifying "
+                    "the invariant from raw (x, y) snapshot pairs when no hand-derived formula is given."
+                ),
             },
         },
     }

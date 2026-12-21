@@ -8195,6 +8195,13 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_19v/phase_v0_audit_closure_v1_repaired0.json": {
+   "bytes": 36326,
+   "exists": true,
+   "sha256": "5d7fac38c54cdfef355dab553875b92048358de6af4afa5e26b7a53b116bbbe9",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_19v/phase_v1_metal_butterfly0.json": {
    "bytes": 54368,
    "exists": true,
@@ -8216,10 +8223,24 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_19v/phase_v3_joint_exported_triad_v1_repaired0.json": {
+   "bytes": 28480,
+   "exists": true,
+   "sha256": "3ad0ac2f469fa4c6a45cf7f0bacc7e909ac232d388e92246a3c706fb9b2b2cc7",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_19v/phase_v4_mod5_final_five0.json": {
    "bytes": 15220,
    "exists": true,
    "sha256": "2f45d08f5dd280579bc069ecaffb246e7b3f5b7c789bf6e0da3be5e1b9e3f21a",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_19v/phase_v4_mod5_final_five_v1_repaired0.json": {
+   "bytes": 15275,
+   "exists": true,
+   "sha256": "0d14a6090fc039872d2e32b00eb2e85cfa05dbcd0bbb20b1ca23f3a29b9d3bc9",
    "source": "results",
    "tracked": true
   },
@@ -8230,10 +8251,24 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_19v/phase_v5_subgoal_discovery_v1_repaired0.json": {
+   "bytes": 87880,
+   "exists": true,
+   "sha256": "e0f122b12cb580bb9b0770c0d968cf56847d4705fede2b719959eacc98128c94",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_19v/phase_v6_chart_switching_and_lyapunov0.json": {
    "bytes": 51843,
    "exists": true,
    "sha256": "abc079131b771620f1b9a0d9da90b70b4e83fa7dc36b1c6035b736b5e0ccb9f7",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_19v/phase_v6_chart_switching_and_lyapunov_v1_repaired0.json": {
+   "bytes": 52554,
+   "exists": true,
+   "sha256": "4f84a5b9ccfa8fabdcb373fea4395f7e7230224fb7dd6b6f62dc54fcb1ff6b85",
    "source": "results",
    "tracked": true
   },
@@ -8244,6 +8279,13 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_19v/phase_v7_navier_stokes_recurrence_v1_repaired0.json": {
+   "bytes": 18903,
+   "exists": true,
+   "sha256": "73e465446b5f89d5ace2681ad271896c7e17125932fc8ac78e433965a7c00d29",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_19v/phase_v8_analytic_continuation_and_flint_hills0.json": {
    "bytes": 18398,
    "exists": true,
@@ -8251,10 +8293,24 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_19v/phase_v8_analytic_continuation_and_flint_hills_v1_repaired0.json": {
+   "bytes": 20428,
+   "exists": true,
+   "sha256": "3c385698193e7985b4b1e1b9f623a71759221012a640fc074134de7ac0bf2ad7",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_19v/phase_v9_checkable_proof_map0.json": {
    "bytes": 22589,
    "exists": true,
    "sha256": "a084b6e6ab6be6856235e2a791d0565c1038e06bb5ae2383a52ef70204f14e49",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_19v/phase_v9_checkable_proof_map_v1_repaired0.json": {
+   "bytes": 23405,
+   "exists": true,
+   "sha256": "1c4203b6ca4d235f67654aeb47d41def299c347deba15ee9d49ade340b9e27c9",
    "source": "results",
    "tracked": true
   },
@@ -8272,6 +8328,13 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay_v1_reconciled0.json": {
+   "bytes": 93544,
+   "exists": true,
+   "sha256": "abce7e82adb1e7455a9d217d88d18c56e7ffb86a1b8061f01bfe166fe8bbdf77",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_20w/phase_w10_minimum_sufficient_and_axiom_checker0.json": {
    "bytes": 7979,
    "exists": true,
@@ -8286,6 +8349,13 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder_v1_repaired0.json": {
+   "bytes": 13418,
+   "exists": true,
+   "sha256": "e322095ae559096eafb0245c986fc650549a8f727e8337b0a94371400c8fa40b",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction0.json": {
    "bytes": 8325,
    "exists": true,
@@ -8293,10 +8363,24 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction_v1_repaired0.json": {
+   "bytes": 63133,
+   "exists": true,
+   "sha256": "1b60752c1d7662ff79313c13394a07f19fbff05d0a01707e1f6e2971160cfa5f",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_0.json": {
    "bytes": 9187,
    "exists": true,
    "sha256": "3eaecd125f505bad610bda1c7e0a869c0509db254bdd3e5bf333adffd092e715",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_v1_repaired0.json": {
+   "bytes": 11718,
+   "exists": true,
+   "sha256": "9db4c10d811189ebc0341befeae13906fe215acd30f0b0795ed4a245a0d383ee",
    "source": "results",
    "tracked": true
   },
@@ -8314,10 +8398,24 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_20w/phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd_v1_repaired0.json": {
+   "bytes": 24154,
+   "exists": true,
+   "sha256": "89b16309e69c5238a77ef5dd6526eda2d8746eac4c289e19afadcfe221589c09",
+   "source": "results",
+   "tracked": true
+  },
   "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping0.json": {
    "bytes": 148046,
    "exists": true,
    "sha256": "eae69ae9610913badba84504c31876c2638bd9ae5490193a8c05f2306e5855c8",
+   "source": "results",
+   "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping_v1_repaired0.json": {
+   "bytes": 343873,
+   "exists": true,
+   "sha256": "1f7d8bc043c28a045ac25f98bc16e61da45b6b301f79cd391d31dcee88e449a3",
    "source": "results",
    "tracked": true
   },

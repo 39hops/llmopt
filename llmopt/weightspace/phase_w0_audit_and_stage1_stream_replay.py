@@ -59,7 +59,6 @@ from llmopt.weightspace import phase_t_structured_transformers_and_kernels as t4
 from llmopt.weightspace.claim_ledger_verifier import verify_claim_ledger
 from llmopt.weightspace.mod5_bijection_validator import (
     ExpectedOrbitSpec,
-    Mod5ValidationError,
     cache_sidecar_path,
     compute_cache_binding_metadata,
     g400_canonical_pair_py,
@@ -75,6 +74,7 @@ from llmopt.weightspace.mod5_standalone_stage1_exact_verifier import (
     StandaloneMod5Spec,
     _verify_chunk_file_worker,
     build_partition_expected_keys_and_pair_counts,
+    reconcile_ws1b_chunk_byte_ledger,
     reconstruct_mod5_admissible_masks_standalone,
     run_restart_boundary_mutation_suite_standalone,
     validate_partition_full_bijection_standalone,
@@ -1364,6 +1364,81 @@ def run_w0b_complete_mod5_chain_and_stage1_replay(
         "peak_rss_bytes": _peak_rss_bytes(),
         "total_w0b_wall_s": round(total_wall, 3),
     }
+
+
+def reconcile_w0_ws1b_physical_byte_ledger_and_fixture(repo_root: Path) -> dict[str, Any]:
+    """Reconcile the exact physical `WS1Bv001` binary stream layout (`1,063,790,502 B` across `162` chunks,
+    explaining the `-812,767,874 B` compression delta vs `82 * 40 + 32,614,781 * 26 + 7,912,083 * 130 = 1,876,558,376 B`)
+    and independently decode & exact-`int` verify real `DOM1` and `FARKAS19_INT64` records from the in-tree fixture."""
+    manifest_p = repo_root / "docs" / "mod5_stage1_ws1b_stream_manifest.json"
+    fixture_p = repo_root / "tests" / "fixtures" / "mod5_ws1b_real_sample.ws1b"
+    man = json.loads(manifest_p.read_text(encoding="utf-8"))
+    fix_raw = fixture_p.read_bytes()
+    fix_ledger = reconcile_ws1b_chunk_byte_ledger(fix_raw, expected_partition_id=0, expected_chunk_idx=0)
+    tot = man["global_byte_ledger"]
+    naive_report_bytes = 82 * 40 + 32_614_781 * 26 + 7_912_083 * 130
+    actual_bytes = int(tot["total_physical_stream_bytes"])
+    assert naive_report_bytes - actual_bytes == 812_767_874
+    return {
+        "manifest_relpath": "docs/mod5_stage1_ws1b_stream_manifest.json",
+        "manifest_sha256": _sha256_file(manifest_p),
+        "compact_in_tree_fixture_relpath": "tests/fixtures/mod5_ws1b_real_sample.ws1b",
+        "compact_in_tree_fixture_sha256": _sha256_file(fixture_p),
+        "compact_in_tree_fixture_bytes": len(fix_raw),
+        "compact_in_tree_fixture_decoded_ledger": fix_ledger,
+        "physical_vs_logical_reconciliation": {
+            "naive_unshared_dense_estimate_bytes": naive_report_bytes,
+            "actual_physical_ws1b_stream_bytes": actual_bytes,
+            "compression_difference_bytes": naive_report_bytes - actual_bytes,
+            "three_physical_format_differences_explaining_812767874_bytes": [
+                "1. Chunk count & header size: 162 physical chunks x 24 B header = 3,888 B (not 82 x 40 B = 3,280 B).",
+                "2. Shared per-orbit prefix: (s1:u32, s2:u32, original_pairs:u16) = 10 B is written ONCE per 4-quadrant orbit (10,131,716 x 10 B = 101,317,160 B), rather than repeating 15 B per quadrant across 40,526,864 quadrants.",
+                "3. Sparse nonzero Farkas encoding: DOM1 quadrants take 11 B each (tag:u8 + p_act:u8 + p_inact:u8 + mask1:u32 + mask2:u32 -> 32,614,781 x 11 B = 358,762,591 B), and FARKAS19_INT64 quadrants store only nonzero (idx:u8, mult:i64) pairs (10 B prefix + 9 B * nnz -> 7,912,083 x 10 B + 58,287,337 x 9 B = 603,706,863 B, average nnz = 7.3669 instead of dense 19 x 8 B).",
+            ],
+            "exact_additive_identity_verified": (
+                tot["header_bytes"]
+                + tot["shared_orbit_prefix_bytes"]
+                + tot["dom1_bytes"]
+                + tot["farkas19_int64_bytes"]
+                == actual_bytes
+                == 1_063_790_502
+            ),
+            "trailing_bytes_across_162_chunks": tot["trailing_bytes_across_all_chunks"],
+        },
+        "global_byte_ledger": tot,
+    }
+
+
+def emit_w0_round2_reconciled_receipt(repo_root: Path, out_receipt_path: Path) -> dict[str, Any]:
+    """Emit superseding `phase_w0_audit_and_stage1_replay_v1_reconciled0.json` preserving frozen `0.json`
+    and adding the 162-chunk physical `WS1Bv001` byte-ledger reconciliation + decoded real sample records."""
+    t0 = time.perf_counter()
+    base_doc = json.loads(
+        (repo_root / "logs" / "research_2026_12_20w" / "phase_w0_audit_and_stage1_replay0.json").read_text(encoding="utf-8")
+    )
+    byte_rec = reconcile_w0_ws1b_physical_byte_ledger_and_fixture(repo_root)
+    mod_path = Path(__file__).resolve()
+    out_doc = copy.deepcopy(base_doc)
+    out_doc["experiment_id"] = "phase_w0_corrected_source_audit_and_mod5_stage1_full_stream_replay_v1_reconciled_2026_12_20w"
+    out_doc["supersedes_receipt"] = "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay0.json"
+    out_doc["evaluation_module_sha256"] = _sha256_file(mod_path)
+    out_doc["standalone_verifier_sha256"] = _sha256_file(
+        repo_root / "llmopt" / "weightspace" / "mod5_standalone_stage1_exact_verifier.py"
+    )
+    out_doc["ws1b_physical_byte_ledger_reconciliation"] = byte_rec
+    out_doc["w0b_mod5_stage1_full_stream_replay"]["scoped_theorem_candidate_on_hold"]["theorem_promotion_status"] = (
+        "ON_HOLD_PENDING_INDEPENDENT_END_TO_END_WS1B_STREAM_REPLAY_AND_PR33_REVIEW"
+    )
+    out_doc["reconciliation_wall_s"] = round(time.perf_counter() - t0, 3)
+    out_doc["all_verdicts_pass"] = bool(
+        base_doc["all_verdicts_pass"]
+        and byte_rec["physical_vs_logical_reconciliation"]["exact_additive_identity_verified"]
+        and byte_rec["physical_vs_logical_reconciliation"]["trailing_bytes_across_162_chunks"] == 0
+        and byte_rec["compact_in_tree_fixture_decoded_ledger"]["rejected_rows"] == 0
+    )
+    out_receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    out_receipt_path.write_text(json.dumps(out_doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return out_doc
 
 
 def run_phase_w0_study(

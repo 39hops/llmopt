@@ -68,7 +68,6 @@ def verify_v7_fake_90deg_rotating_control_independent() -> dict[str, Any]:
       More directly, reproduce the exact V7 field parameterization whose analytic `curl_z(R_unforced)(0, (0.37,0,0))`
       equals `118 + 2.4*pi / log(4) = 123.43883217019263` and check it by centered finite differences!"""
     S = math.log(4.0)
-    omega = (1.2 * math.pi) / S  # 2 * omega = 2.4 * pi / log(4) for solid-body vorticity rate!
 
     # Construct exact solenoidal field `W(s, y)` on R^3 (`div W == 0` identically):
     # `W(s, y) = (-alpha(s) * y_2, alpha(s) * y_1 + beta * y_1^2, 0)` rotated by `R_z((pi / (2 S)) s)`?
@@ -501,8 +500,8 @@ def run_w15_predictors_and_validated_solver_skipping() -> dict[str, Any]:
 
     Z0 = np.stack(Z0_list, axis=0)  # (50, 372)
     Z1 = np.stack(Z1_list, axis=0)
-    dZ = Z1 - Z0
     D_z = Z0.shape[1]
+    t_fit_triad0 = time.perf_counter()
 
     # Select top-24 active resonant triad quadratic features `B(z otimes z)` ONLY on training trajectories!
     def _build_triad_quadratic_features(Z_mat: np.ndarray, top_triads_per_mode: int = 3) -> np.ndarray:
@@ -562,6 +561,8 @@ def run_w15_predictors_and_validated_solver_skipping() -> dict[str, Any]:
         np.linalg.solve(Z0.T @ Z0 + 1e-3 * np.eye(D_z), Z0.T @ (R_tr - bfly_base)), full_matrices=False
     )
     W_bfly_lr8 = (u_b[:, :8] * s_b[:8][None, :]) @ vt_b[:8, :]
+    fit_all_predictors_ms = (time.perf_counter() - t_fit_triad0) * 1e3
+    _ = W_lin
 
     # --- Evaluate All 6 Single-Step Predictors on UNSEEN Viscosity (`nu = 0.03`), UNSEEN Phase (`2.35`),
     #     AND Held-Out New-Mode Case (`k_new = (3, 2, 1)` that defeats the learned `|k| <= 2` basis!) (`L240`) ---
@@ -741,6 +742,256 @@ def run_w15_predictors_and_validated_solver_skipping() -> dict[str, Any]:
     _ = val_nm.pop("_mid_uh")
     val_nm["endpoint_rel_l2_err"] = float(np.linalg.norm(end_nm - uh_nm_fine) / np.linalg.norm(uh_nm_fine))
 
+    # --- Round-2 Audit Matched-Accuracy & Simple-Proposal Sweep (`V7` constant cap, tuned RK4, adaptive embedded RK32,
+    #     Linear Viscous & Sparse Quadratic Triad under IDENTICAL acceptance rules across 4 held-out + 2 out-of-basis fields!) ---
+    def _inject_custom_out_of_basis_mode(uh_base: np.ndarray, k_vec: tuple[int, int, int], amp_m: float = 0.45) -> np.ndarray:
+        out_m = uh_base.copy()
+        ix_m, iy_m, iz_m = k_vec[0] % N, k_vec[1] % N, k_vec[2] % N
+        nix_m, niy_m, niz_m = (-k_vec[0]) % N, (-k_vec[1]) % N, (-k_vec[2]) % N
+        v_add = np.array([amp_m, -0.6 * amp_m, 0.3 * amp_m], dtype=np.complex128) * (N**3)
+        out_m[:, ix_m, iy_m, iz_m] += v_add
+        out_m[:, nix_m, niy_m, niz_m] += np.conj(v_add)
+        return ar_ref.project_leray(out_m * ar_ref.dealias_mask[None, ...])
+
+    heldout_suite_specs: list[tuple[str, float, np.ndarray, bool]] = [
+        ("in_basis_unseen_nu0p03_ph2p35", 0.03, make_multimode_3d_ic(ar_ref, phase=2.35, amp_scale=1.05), False),
+        ("in_basis_unseen_nu0p025_ph2p90", 0.025, make_multimode_3d_ic(ar_ref, phase=2.90, amp_scale=1.15), False),
+        ("in_basis_unseen_nu0p050_ph3p40", 0.050, make_multimode_3d_ic(ar_ref, phase=3.40, amp_scale=0.95), False),
+        ("in_basis_unseen_nu0p035_ph4p10", 0.035, make_multimode_3d_ic(ar_ref, phase=4.10, amp_scale=1.20), False),
+        ("out_of_basis_k321_nu0p03", 0.03, make_multimode_3d_ic(ar_ref, phase=1.90, amp_scale=1.0, inject_unseen_high_mode=True), True),
+        ("out_of_basis_k332_nu0p03", 0.03, _inject_custom_out_of_basis_mode(make_multimode_3d_ic(ar_ref, phase=2.10, amp_scale=1.0), (3, 3, 2)), True),
+    ]
+
+    # Precompute fine dt=0.005 (80-step = 320-RHS) RK4 ground-truth endpoint for each of the 6 held-out fields:
+    fine_refs_6: dict[str, np.ndarray] = {}
+    for f_tag, nu_f, ic_f, _oob in heldout_suite_specs:
+        ar_gt = Spectral3DFlowArena(N=N, nu=nu_f, pressure_project=True, dealias=True, forced=False)
+        uf = ic_f.copy()
+        for _ in range(80):
+            uf = ar_gt.rk4_step(uf, 0.40 / 80.0)
+        fine_refs_6[f_tag] = uf
+
+    def _run_unified_sweep_method(
+        method_kind: str,
+        param_val: float,
+        nu_f: float,
+        ic_f: np.ndarray,
+    ) -> dict[str, Any]:
+        ar_m = Spectral3DFlowArena(N=N, nu=nu_f, pressure_project=True, dealias=True, forced=False)
+        visc_loc = np.exp(-nu_f * dt * np.tile(k2_canon, 6))
+        uh = ic_f.copy()
+        t_cur = 0.0
+        t_end = 0.40
+        accepted_steps = 0
+        rejected_steps = 0
+        rhs_accepted = 0
+        rhs_rejected = 0
+        rhs_fallback = 0
+        proposal_ms = 0.0
+        transfer_ms = 0.0
+        accepted_rhs_ms = 0.0
+        rejected_rhs_ms = 0.0
+        fallback_rhs_ms = 0.0
+        t_tot0 = time.perf_counter()
+
+        if method_kind == "Tuned_Fixed_RK4":
+            dt_f = param_val
+            n_st = int(round(t_end / dt_f))
+            for _ in range(n_st):
+                tr0 = time.perf_counter()
+                uh = ar_m.rk4_step(uh, t_end / n_st)
+                accepted_rhs_ms += (time.perf_counter() - tr0) * 1e3
+                rhs_accepted += 4
+                accepted_steps += 1
+        elif method_kind == "Constant_Capped_Rate0_StepDoubling":
+            # Exact V7 constant-capped simple proposal (`dt_cap = 0.05`, full-vs-two-half-steps local tolerance `param_val`):
+            loc_tol = param_val
+            while t_cur < t_end - 1e-12:
+                dt_p = min(0.05, t_end - t_cur)
+                tr0 = time.perf_counter()
+                u_full = ar_m.rk4_step(uh, dt_p)
+                u_h1 = ar_m.rk4_step(uh, 0.5 * dt_p)
+                u_h2 = ar_m.rk4_step(u_h1, 0.5 * dt_p)
+                el_ms = (time.perf_counter() - tr0) * 1e3
+                err_l = float(np.linalg.norm(u_h2 - u_full) / max(1e-12, float(np.linalg.norm(u_h2))))
+                if err_l <= loc_tol:
+                    uh = u_h2
+                    t_cur += dt_p
+                    accepted_steps += 1
+                    rhs_accepted += 12
+                    accepted_rhs_ms += el_ms
+                else:
+                    rejected_steps += 1
+                    rhs_rejected += 12
+                    rejected_rhs_ms += el_ms
+                    tf0 = time.perf_counter()
+                    dt_fb = min(0.0125, t_end - t_cur)
+                    uh = ar_m.rk4_step(uh, dt_fb)
+                    fallback_rhs_ms += (time.perf_counter() - tf0) * 1e3
+                    rhs_fallback += 4
+                    accepted_steps += 1
+                    t_cur += dt_fb
+        elif method_kind == "Adaptive_Embedded_Bogacki_Shampine_RK32":
+            # Standard FSAL 3(2) Bogacki-Shampine embedded adaptive RK under local error tolerance `param_val`:
+            loc_tol = param_val
+            dt_a = 0.04
+            k1_fsal: np.ndarray | None = None
+            while t_cur < t_end - 1e-12:
+                dt_try = min(dt_a, t_end - t_cur)
+                tr0 = time.perf_counter()
+                if k1_fsal is None:
+                    k1 = ar_m.rhs_hat(uh)
+                    c1 = 1
+                else:
+                    k1 = k1_fsal
+                    c1 = 0
+                u2 = ar_m.project_leray((uh + 0.5 * dt_try * k1) * ar_m.dealias_mask[None, ...])
+                k2 = ar_m.rhs_hat(u2)
+                u3 = ar_m.project_leray((uh + 0.75 * dt_try * k2) * ar_m.dealias_mask[None, ...])
+                k3 = ar_m.rhs_hat(u3)
+                u_rk3 = ar_m.project_leray((uh + dt_try * ((2.0 / 9.0) * k1 + (1.0 / 3.0) * k2 + (4.0 / 9.0) * k3)) * ar_m.dealias_mask[None, ...])
+                k4 = ar_m.rhs_hat(u_rk3)
+                u_rk2 = ar_m.project_leray((uh + dt_try * ((7.0 / 24.0) * k1 + 0.25 * k2 + (1.0 / 3.0) * k3 + 0.125 * k4)) * ar_m.dealias_mask[None, ...])
+                el_ms = (time.perf_counter() - tr0) * 1e3
+                calls_step = c1 + 3
+                err_emb = float(np.linalg.norm(u_rk3 - u_rk2) / max(1e-12, float(np.linalg.norm(u_rk3))))
+                if err_emb <= loc_tol or dt_try <= 0.0025:
+                    uh = u_rk3
+                    t_cur += dt_try
+                    k1_fsal = k4
+                    accepted_steps += 1
+                    rhs_accepted += calls_step
+                    accepted_rhs_ms += el_ms
+                    fac = min(1.8, max(0.6, 0.9 * ((loc_tol / max(1e-14, err_emb)) ** (1.0 / 3.0))))
+                    dt_a = min(0.08, dt_try * fac)
+                else:
+                    rejected_steps += 1
+                    rhs_rejected += calls_step
+                    rejected_rhs_ms += el_ms
+                    dt_a = max(0.0025, 0.5 * dt_try)
+        elif method_kind in ("Validated_Constant_Persistence_PC", "Validated_Linear_Viscous_PC", "Validated_Quadratic_Triad_PC"):
+            # IDENTICAL Crank-Nicolson defect acceptance rule & RK4 fallback across all 3 state proposals!
+            tol_acc = param_val
+            f_cached: np.ndarray | None = None
+            for s_i in range(16):
+                dt_b = t_end / 16.0
+                if f_cached is None:
+                    tr0 = time.perf_counter()
+                    f0 = ar_m.rhs_hat(uh)
+                    accepted_rhs_ms += (time.perf_counter() - tr0) * 1e3
+                    c_init = 1
+                else:
+                    f0 = f_cached
+                    c_init = 0
+
+                tp0 = time.perf_counter()
+                if method_kind == "Validated_Constant_Persistence_PC":
+                    u_pred = uh.copy()
+                elif method_kind == "Validated_Linear_Viscous_PC":
+                    u_pred = uh * np.exp(-nu_f * ar_m.k2 * dt_b)[None, ...]
+                else:
+                    tt0 = time.perf_counter()
+                    z_c, rem_c = codec.encode(uh)
+                    transfer_ms += (time.perf_counter() - tt0) * 1e3
+                    qc = _build_triad_quadratic_features(z_c[None, :])
+                    dz_nl = (np.concatenate([z_c[None, :], qc], axis=1) @ W_triad)[0]
+                    z_n = z_c * visc_loc + dz_nl
+                    tt1 = time.perf_counter()
+                    rem_visc = rem_c * np.exp(-nu_f * ar_m.k2 * dt_b)[None, ...]
+                    u_pred = codec.decode(z_n, rem_visc)
+                    transfer_ms += (time.perf_counter() - tt1) * 1e3
+                proposal_ms += (time.perf_counter() - tp0) * 1e3
+
+                tr1 = time.perf_counter()
+                f1 = ar_m.rhs_hat(u_pred)
+                el_f1 = (time.perf_counter() - tr1) * 1e3
+                u_corr = ar_m.project_leray((uh + 0.5 * dt_b * (f0 + f1)) * ar_m.dealias_mask[None, ...])
+                defect = float(np.linalg.norm(u_corr - u_pred) / max(1e-12, float(np.linalg.norm(u_corr))))
+                if defect <= tol_acc:
+                    accepted_steps += 1
+                    uh = u_corr
+                    rhs_accepted += c_init + 1
+                    accepted_rhs_ms += el_f1
+                    if s_i % 2 == 1:
+                        tr2 = time.perf_counter()
+                        f_cached = ar_m.rhs_hat(uh)
+                        accepted_rhs_ms += (time.perf_counter() - tr2) * 1e3
+                        rhs_accepted += 1
+                    else:
+                        f_cached = f1
+                else:
+                    rejected_steps += 1
+                    rhs_rejected += c_init + 1
+                    rejected_rhs_ms += el_f1
+                    tf0 = time.perf_counter()
+                    uh = ar_m.rk4_step(uh, dt_b)
+                    fallback_rhs_ms += (time.perf_counter() - tf0) * 1e3
+                    rhs_fallback += 4
+                    f_cached = None
+        else:
+            raise ValueError(method_kind)
+
+        total_ms = (time.perf_counter() - t_tot0) * 1e3
+        return {
+            "total_rhs_calls": ar_m.rhs_calls,
+            "rhs_breakdown": {
+                "accepted_rhs_calls": rhs_accepted,
+                "rejected_rhs_calls": rhs_rejected,
+                "fallback_rhs_calls": rhs_fallback,
+            },
+            "accepted_steps": accepted_steps,
+            "rejected_steps": rejected_steps,
+            "timing_breakdown_ms": {
+                "total_wall_ms": round(total_ms, 3),
+                "proposal_predict_ms": round(proposal_ms, 3),
+                "encode_decode_transfer_ms": round(transfer_ms, 3),
+                "accepted_rhs_ms": round(accepted_rhs_ms, 3),
+                "rejected_rhs_ms": round(rejected_rhs_ms, 3),
+                "fallback_rhs_ms": round(fallback_rhs_ms, 3),
+            },
+            "_end_uh": uh,
+        }
+
+    sweep_configs = [
+        ("Tuned_Fixed_RK4_dt0p050_32RHS", "Tuned_Fixed_RK4", 0.050),
+        ("Tuned_Fixed_RK4_dt0p025_64RHS", "Tuned_Fixed_RK4", 0.025),
+        ("Tuned_Fixed_RK4_dt0p0125_128RHS", "Tuned_Fixed_RK4", 0.0125),
+        ("Constant_Capped_Rate0_StepDoubling_tol3e_minus_3", "Constant_Capped_Rate0_StepDoubling", 3.0e-3),
+        ("Constant_Capped_Rate0_StepDoubling_tol5e_minus_4", "Constant_Capped_Rate0_StepDoubling", 5.0e-4),
+        ("Adaptive_Embedded_Bogacki_Shampine_RK32_tol3e_minus_3", "Adaptive_Embedded_Bogacki_Shampine_RK32", 3.0e-3),
+        ("Adaptive_Embedded_Bogacki_Shampine_RK32_tol5e_minus_4", "Adaptive_Embedded_Bogacki_Shampine_RK32", 5.0e-4),
+        ("Validated_Constant_Persistence_PC_tol0p015", "Validated_Constant_Persistence_PC", 0.015),
+        ("Validated_Linear_Viscous_PC_tol0p015", "Validated_Linear_Viscous_PC", 0.015),
+        ("Validated_Quadratic_Triad_PC_tol0p015", "Validated_Quadratic_Triad_PC", 0.015),
+        ("Validated_Linear_Viscous_PC_tight_tol0p006", "Validated_Linear_Viscous_PC", 0.006),
+        ("Validated_Quadratic_Triad_PC_tight_tol0p006", "Validated_Quadratic_Triad_PC", 0.006),
+    ]
+
+    matched_sweep_results: dict[str, Any] = {}
+    for cfg_name, m_kind, p_val in sweep_configs:
+        in_basis_rows = []
+        oob_rows = []
+        per_field: dict[str, Any] = {}
+        for f_tag, nu_f, ic_f, is_oob in heldout_suite_specs:
+            res_f = _run_unified_sweep_method(m_kind, p_val, nu_f, ic_f)
+            u_end = res_f.pop("_end_uh")
+            gt_u = fine_refs_6[f_tag]
+            err_f = float(np.linalg.norm(u_end - gt_u) / np.linalg.norm(gt_u))
+            res_f["endpoint_rel_l2_err_vs_dt0p005_rk4"] = round(err_f, 7)
+            per_field[f_tag] = res_f
+            (oob_rows if is_oob else in_basis_rows).append(res_f)
+
+        matched_sweep_results[cfg_name] = {
+            "one_time_predictor_fit_setup_ms": round(fit_all_predictors_ms, 3) if "Triad" in cfg_name else 0.0,
+            "in_basis_4_heldout_fields_mean_rhs_calls": round(float(np.mean([r["total_rhs_calls"] for r in in_basis_rows])), 2),
+            "in_basis_4_heldout_fields_mean_wall_ms": round(float(np.mean([r["timing_breakdown_ms"]["total_wall_ms"] for r in in_basis_rows])), 3),
+            "in_basis_4_heldout_fields_mean_rel_l2_err": round(float(np.mean([r["endpoint_rel_l2_err_vs_dt0p005_rk4"] for r in in_basis_rows])), 7),
+            "out_of_basis_2_fields_mean_rhs_calls": round(float(np.mean([r["total_rhs_calls"] for r in oob_rows])), 2),
+            "out_of_basis_2_fields_mean_rejections": round(float(np.mean([r["rejected_steps"] for r in oob_rows])), 2),
+            "out_of_basis_2_fields_mean_rel_l2_err": round(float(np.mean([r["endpoint_rel_l2_err_vs_dt0p005_rk4"] for r in oob_rows])), 7),
+            "per_field": per_field,
+        }
+
     return {
         "single_step_6_predictors_on_unseen_nu_phase": predictor_table_unseen,
         "heldout_new_mode_k321_defeats_learned_triad_basis": {
@@ -757,6 +1008,7 @@ def run_w15_predictors_and_validated_solver_skipping() -> dict[str, Any]:
             "validated_solver_on_k321_rejections_and_fallback": val_nm,
         },
         "validated_solver_ablation_on_unseen_flow_T0p40": solver_arms_unseen,
+        "matched_accuracy_and_simple_proposal_sweep": matched_sweep_results,
         "skip_interpretation_scope": (
             "Empirical validated solver reduction in 3D FFT RHS evaluations at ~1e-3 intervening & endpoint "
             "accuracy via Fourier-triad warm-started predictor-corrector steps; does NOT establish a multi-cycle "

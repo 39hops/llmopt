@@ -1227,6 +1227,14 @@ def run_v7b_blind_recurrence_discovery_and_structured_mixer() -> dict[str, Any]:
         fallback_invocations = 0
 
         while t_c < t_goal - 1e-12:
+            if policy.startswith("fixed_dt_"):
+                dt_fixed = float(policy.split("fixed_dt_")[1])
+                dt_prop = min(dt_fixed, t_goal - t_c)
+                uh_c = slv_sub.step_ifrk4(uh_c, t_c, dt_prop)
+                rhs_evals_charged += 4
+                accepted_steps += 1
+                t_c += dt_prop
+                continue
             if policy == "fixed_conservative_dt0p005":
                 dt_prop = min(0.005, t_goal - t_c)
                 uh_c = slv_sub.step_ifrk4(uh_c, t_c, dt_prop)
@@ -1234,8 +1242,13 @@ def run_v7b_blind_recurrence_discovery_and_structured_mixer() -> dict[str, Any]:
                 accepted_steps += 1
                 t_c += dt_prop
                 continue
-            elif policy == "aggressive_bad_proposer_dt0p10":
+            if policy == "aggressive_bad_proposer_dt0p10":
                 dt_prop = min(0.10, t_goal - t_c)
+            elif policy == "constant_capped_rate0_dt0p032":
+                # Audit negative control (`rate_est = 0.0`): proposes the 0.032 cap on every step under the identical local gate!
+                rate_est = 0.0
+                dt_raw = 0.018 / max(0.5, 1.5 * rate_est)
+                dt_prop = min(max(0.008, min(0.032, dt_raw)), t_goal - t_c)
             else:
                 m_vec = _pack_modes64(uh_c)[None, :]
                 rate_est = float(np.linalg.norm(m_vec @ best_m16_w)) / 0.02
@@ -1276,6 +1289,11 @@ def run_v7b_blind_recurrence_discovery_and_structured_mixer() -> dict[str, Any]:
 
     stepper_comparison = {
         "fixed_conservative_dt0p005": _adaptive_integrate("fixed_conservative_dt0p005"),
+        "tuned_fixed_dt0p010": _adaptive_integrate("fixed_dt_0.01"),
+        "tuned_fixed_dt0p020": _adaptive_integrate("fixed_dt_0.02"),
+        "tuned_fixed_dt0p032": _adaptive_integrate("fixed_dt_0.032"),
+        "constant_capped_rate0_dt0p032": _adaptive_integrate("constant_capped_rate0_dt0p032"),
+        "constant_capped_tighter_local_tol_1e_minus_7": _adaptive_integrate("constant_capped_rate0_dt0p032", local_tol=1e-7),
         "aggressive_bad_proposer_dt0p10": _adaptive_integrate("aggressive_bad_proposer_dt0p10"),
         "v1_structured_mixer_proposer_with_solver_gate": _adaptive_integrate("v1_mixer"),
     }
@@ -1298,8 +1316,12 @@ def run_v7b_blind_recurrence_discovery_and_structured_mixer() -> dict[str, Any]:
     }
 
 
-def run_phase_v7_navier_stokes_study(repo_root: Path) -> dict[str, Any]:
-    """Execute the complete Phase V7 Flagship B study and write `logs/research_2026_12_19v/phase_v7_navier_stokes_recurrence0.json`."""
+def run_phase_v7_navier_stokes_study(
+    repo_root: Path,
+    *,
+    out_filename: str = "phase_v7_navier_stokes_recurrence_v1_repaired0.json",
+) -> dict[str, Any]:
+    """Execute the complete Phase V7 Flagship B study and write `logs/research_2026_12_19v/<out_filename>`."""
     t0 = time.perf_counter()
     code_sha = _sha256_file(Path(__file__).resolve())
 
@@ -1310,7 +1332,7 @@ def run_phase_v7_navier_stokes_study(repo_root: Path) -> dict[str, Any]:
 
     out_dir = repo_root / "logs" / "research_2026_12_19v"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "phase_v7_navier_stokes_recurrence0.json"
+    out_path = out_dir / out_filename
 
     payload: dict[str, Any] = {
         "experiment_id": "phase_v7_self_similar_navier_stokes_recurrence_and_pde_controls_2026_12_19v",

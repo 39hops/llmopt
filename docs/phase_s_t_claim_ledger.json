@@ -1198,7 +1198,7 @@
       "receipt_relpath": "logs/research_2026_12_19v/phase_v0_audit_closure.json",
       "expected_experiment_id": "phase_v0_pr33_and_phase_u_audit_closure_2026_12_19v",
       "evaluator_module_relpath": "llmopt/weightspace/phase_v0_audit_closure.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "closure_table_schema_check/zero_blocked_items",
       "unit": "boolean",
       "direction": "==",
@@ -1234,7 +1234,9 @@
           "direction": "==",
           "threshold": 750
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "6fcb44c515c99a9c1cda75687ebfcde748c3ea438c7339af3914208f6709845b",
+      "historical_diff_reconciliation": "Archived 9dc4a4c5 V0 receipt preserved bit-identical before Round-2 explicit expected_stream_sha256 binding; superseded by V1_V0_EXPLICIT_STREAM_BINDING_AND_110_CLAIM_LEDGER."
     },
     {
       "claim_id": "V1_FUSED_METAL_BUTTERFLY_DECODE_AND_REVERSIBLE_TRAIN_SPEEDUP",
@@ -1306,7 +1308,7 @@
       "receipt_relpath": "logs/research_2026_12_19v/phase_v3_joint_exported_triad0.json",
       "expected_experiment_id": "phase_v3_joint_exported_checkpoint_triad_and_continuations_2026_12_19v",
       "evaluator_module_relpath": "llmopt/weightspace/phase_v3_joint_exported_triad.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "v3_2_paired_multiseed_training_and_confirmation/primary_contrast_5_paired_seeds/primary_quality_criterion_passed",
       "unit": "boolean",
       "direction": "==",
@@ -1338,7 +1340,9 @@
           "direction": "==",
           "threshold": true
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "130a648c59005087d9c333f4ee0ee4af93d5efc6e874ed48bec3683415b731ea",
+      "historical_diff_reconciliation": "Archived 9dc4a4c5 V3 receipt preserved bit-identical before Round-2 exact stride-1 all-window 5-word deduplication, provenance-bound tokenizer, exact Student-t/Holm, and 5-seed reloaded .v1bfly scoring; superseded by V1_V3_STRIDE1_DEDUP_AND_5SEED_RELOADED_V1BFLY."
     },
     {
       "claim_id": "V4_MOD5_FINAL_5_CLOSED_358_OF_358_STAGE4_AND_GOVERNANCE_FENCE",
@@ -1348,7 +1352,7 @@
       "receipt_relpath": "logs/research_2026_12_19v/phase_v4_mod5_final_five0.json",
       "expected_experiment_id": "phase_v4_mod5_final_five_gl9z_transport_and_358_closure_2026_12_19v",
       "evaluator_module_relpath": "llmopt/weightspace/phase_v4_mod5_final_five.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "v4_5_complete_reduction_manifest_and_theorem_fence/step_6_complete_stage4_disjoint_cover/cumulative_stage4_verified_orbits_of_358",
       "unit": "orbits_of_358",
       "direction": "==",
@@ -1374,7 +1378,9 @@
           "direction": "==",
           "threshold": 0
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "2b0cda129f8ca0553e8a92f57f4631433560fe2d1c7b0ac86a92c6b1755f47f9",
+      "historical_diff_reconciliation": "Archived 9dc4a4c5 V4 receipt preserved bit-identical before Round-2 strict anti-float/bool integer certificate schema hardening; superseded by V1_V4_STRICT_INT_SCHEMA_358_STAGE4_COMPLETE."
     },
     {
       "claim_id": "V5_BLINDED_SUBGOAL_SYNTHESIS_AND_AMBIGUITY_CONTROLS",
@@ -1384,7 +1390,7 @@
       "receipt_relpath": "logs/research_2026_12_19v/phase_v5_subgoal_discovery0.json",
       "expected_experiment_id": "phase_v5_bounded_subgoal_discovery_and_combinatorial_controls_2026_12_19v",
       "evaluator_module_relpath": "llmopt/weightspace/phase_v5_subgoal_discovery.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "v5_3_nine_arm_oracle_matched_comparisons/fresh_36_three_axis_holdouts/arms/4_Learned_Gated_Subgoal_Solver/exact_sealed_transfer_total",
       "unit": "tasks_of_36",
       "direction": "==",
@@ -1410,7 +1416,9 @@
           "direction": "==",
           "threshold": 2
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "151e4217f14ccf4db8a85f46555eb923722d66fe2c04679b1b51bb0af2470bdf",
+      "historical_diff_reconciliation": "Archived 9dc4a4c5 V5 receipt preserved bit-identical before Round-2 setup-vs-candidate budget separation and post-check monotonic deadline guard; superseded by V1_V5_SEPARATED_BUDGET_AND_POST_CHECK_DEADLINE."
     },
     {
       "claim_id": "V6_GAIN_AWARE_CHART_SWITCHING_8_OF_8_AND_ZERO_STRADDLE_GUARD",
@@ -1420,7 +1428,7 @@
       "receipt_relpath": "logs/research_2026_12_19v/phase_v6_chart_switching_and_lyapunov0.json",
       "expected_experiment_id": "phase_v6_certified_chart_switching_and_nonnormal_operator_growth_2026_12_19v",
       "evaluator_module_relpath": "llmopt/weightspace/phase_v6_chart_switching_and_lyapunov.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "v6_3_heldout_six_policy_comparison/policy_summaries/5_Learned_Gain_Aware_Combined_Selector/certified_finite_count",
       "unit": "tasks_of_8",
       "direction": "==",
@@ -1441,7 +1449,9 @@
           "direction": "==",
           "threshold": false
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "a8f0b8129720beffe265fcfa271fa5015a0f68c57c1af8134e184b1ca83179cf",
+      "historical_diff_reconciliation": "Archived 9dc4a4c5 V6 receipt preserved bit-identical before Round-2 exact rational outward binary64 ULP rounding and overflow-safe reciprocal midpoint/abstention guard; superseded by V1_V6_OUTWARD_BINARY64_ULP_AND_RECIPROCAL_OVERFLOW_GUARD."
     },
     {
       "claim_id": "V7_NAVIER_STOKES_RECURRENCE_DISCOVERY_AND_FAKE_CURL_REJECTION",
@@ -1451,7 +1461,7 @@
       "receipt_relpath": "logs/research_2026_12_19v/phase_v7_navier_stokes_recurrence0.json",
       "expected_experiment_id": "phase_v7_self_similar_navier_stokes_recurrence_and_pde_controls_2026_12_19v",
       "evaluator_module_relpath": "llmopt/weightspace/phase_v7_navier_stokes_recurrence.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "v7a_1_and_2_recurrence_and_negative_pde_controls/critical_negative_pde_control/analytic_decomposition_at_s0_y_0p37_0_0/exact_total_118_plus_2p4pi_over_log4",
       "unit": "curl_z_residual",
       "direction": "approx_eq",
@@ -1473,17 +1483,19 @@
           "direction": "==",
           "threshold": true
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "72343953829f339c0a53415b11d58ab61d5b85b9d2b91a8be833031f594c2fae",
+      "historical_diff_reconciliation": "Archived 9dc4a4c5 V7 receipt preserved bit-identical before Round-2 constant-capped rate=0 step-doubling baseline and tuned fixed-dt ladder; superseded by V1_V7_CONSTANT_CAPPED_RATE0_AND_TUNED_DT_LADDER."
     },
     {
       "claim_id": "V8_ZETA_CONTINUATION_FLINT_HILLS_ENCLOSURE_AND_LATE_ESCAPES",
       "study_id": "V8",
       "epistemic_class": "CHECKED_EXACT_INSTANCE",
-      "summary": "Domain-guarded outward-interval Euler-Maclaurin/xi reflection encloses Riemann zeta across Re(s)<=1 and trivial zeros, certifies Flint Hills S(2000) and >2^53 pi-convergent terms without convergence claims, holds noncommuting SO(3) 10^15 powers to <1e-14 via Rodrigues + 256-bit Payne-Hanek, and finds 144 certified later Mandelbrot escapes between T=100 and T=2400.",
+      "summary": "Domain-guarded outward-interval Euler-Maclaurin/xi reflection encloses Riemann zeta across Re(s)<=1 and trivial zeros and certifies Flint Hills S(2000) and >2^53 pi-convergent terms without convergence claims (archived 144 Mandelbrot later-escape count superseded by V1_V8_EXACT_INPUT_CONTRACT_AND_203_MANDELBROT_LATE_ESCAPES = 203 exact escapes).",
       "receipt_relpath": "logs/research_2026_12_19v/phase_v8_analytic_continuation_and_flint_hills0.json",
       "expected_experiment_id": "phase_v8_analytic_continuation_flint_hills_and_sensitivity_2026_12_19v",
       "evaluator_module_relpath": "llmopt/weightspace/phase_v8_analytic_continuation_and_flint_hills.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "v8_2_flint_hills_finite_cutoff_stress_test/fixed_cutoff_N2000/certified_iv_encloses_300b_oracle",
       "unit": "boolean",
       "direction": "==",
@@ -1493,13 +1505,10 @@
           "field_path": "v8_2_flint_hills_finite_cutoff_stress_test/infinite_series_convergence_inferred",
           "direction": "==",
           "threshold": false
-        },
-        {
-          "field_path": "v8_3_noncommuting_rotations_and_multihorizon_mandelbrot/multi_horizon_mandelbrot_boundary_controls/total_later_escapes_T100_to_T2400",
-          "direction": "==",
-          "threshold": 144
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "cb596020dc45d6b228e51cb314afe42c3e853617fa45824cf2decdda9baec60c",
+      "historical_diff_reconciliation": "Archived 9dc4a4c5 V8 receipt preserved bit-identical before Round-2 IEEE-binary vs decimal input contract, exact Bernoulli/s-1 cancellation fix, outward JSON decimal rounding, and adaptive Mandelbrot cardioid/precision repair (144 -> 203 later escapes); superseded by V1_V8_EXACT_INPUT_CONTRACT_AND_203_MANDELBROT_LATE_ESCAPES."
     },
     {
       "claim_id": "V9_STANDALONE_SECOND_CHECKER_AND_LEAN_260_CUMULATIVE",
@@ -1509,7 +1518,7 @@
       "receipt_relpath": "logs/research_2026_12_19v/phase_v9_checkable_proof_map0.json",
       "expected_experiment_id": "phase_v9_checkable_proof_map_and_lean_260_2026_12_19v",
       "evaluator_module_relpath": "llmopt/weightspace/phase_v9_checkable_proof_map.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "v9_5_lean4_cumulative_260_formal_verification/cumulative_lean_propositions_verified",
       "unit": "propositions",
       "direction": "==",
@@ -1540,7 +1549,9 @@
           "direction": "==",
           "threshold": true
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "dca335ec196b14cba3ed5eca33cce85deab765bfa61f75e790b31c34b3b837d7",
+      "historical_diff_reconciliation": "Archived 9dc4a4c5 V9 receipt preserved bit-identical before Round-2 upstream Stage-3 chamber regeneration and 15/15 companion-obligation mutation hardening; superseded by V1_V9_UPSTREAM_STAGE3_REGEN_AND_15_MUTATIONS."
     },
     {
       "claim_id": "W0_STANDALONE_STAGE1_10131716_ORBITS_PURE_PYTHON_VERIFIED",
@@ -1550,7 +1561,7 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay0.json",
       "expected_experiment_id": "phase_w0_corrected_source_audit_and_mod5_stage1_full_stream_replay_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w0_audit_and_stage1_stream_replay.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "w0b_mod5_stage1_full_stream_replay/stage1_stream_replay_summary/verified_stage1_orbits",
       "unit": "orbits",
       "direction": "==",
@@ -1576,7 +1587,9 @@
           "direction": "==",
           "threshold": "ON_HOLD_PENDING_EXTERNAL_PR33_SOURCE_AUDIT"
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "35df898d847d6bca4c9968a69ef6813d572e8d15855be915040a63c214629de5",
+      "historical_diff_reconciliation": "Archived 014b82bc W0 receipt preserved bit-identical before Round-2 strict anti-float/bool Stage-1 record check and 162-chunk 1,063,790,502-byte .ws1b stream manifest reconciliation; superseded by V1_W0_WS1B_BYTE_RECONCILIATION_AND_STRICT_INT."
     },
     {
       "claim_id": "W13_METAL_BUTTERFLY_D512_AND_D768_JOINT_TRIAD_WIN",
@@ -1586,7 +1599,7 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder0.json",
       "expected_experiment_id": "phase_w13_metal_butterfly_triad_width_ladder_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w13_metal_butterfly_triad_ladder.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "w13b_width_ladder_and_live_timings/locked_artifact_triad_verdicts/d512/joint_triad_win_vs_tuned_dense_fp16",
       "unit": "boolean",
       "direction": "==",
@@ -1607,7 +1620,9 @@
           "direction": "==",
           "threshold": false
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "63334de28ddd72bdfed5931b952bff4a3f6728e9b00a1596531b9112b2bf97b8",
+      "historical_diff_reconciliation": "Archived 014b82bc W13 receipt preserved bit-identical before Round-2 stride-1 deduplication audit (0 contaminated docs in w13_fresh_sealed_confirm), exact timed .v1bfly SHA-256 reload scoring, and 5-seed purged-corpus d=512 reloaded .v1bfly confirmation; superseded by V1_W13_STRIDE1_AUDIT_AND_D512_5SEED_RELOADED_CONFIRMATION."
     },
     {
       "claim_id": "W10_MINIMUM_SUFFICIENT_BITS_AND_AXIOM_MANIFEST_CHECKER",
@@ -1643,7 +1658,7 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping0.json",
       "expected_experiment_id": "phase_w4_live_qwen_koopman_computational_skipping_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w4_live_qwen_koopman_skipping.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "all_verdicts_pass",
       "unit": "boolean",
       "direction": "==",
@@ -1659,7 +1674,9 @@
           "direction": "<",
           "threshold": 1.0
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "22970450a4d8ad0029ba6994006ba8ed42316b51de180ce1f8a13baa8daf769c",
+      "historical_diff_reconciliation": "Archived 014b82bc W4 receipt preserved bit-identical before Round-2 ratio-of-means vs mean-of-ratios reconciliation and free-replay vs perfect-oracle bottleneck isolation across k in {1,2,4,8}; superseded by V1_W4_FREE_REPLAY_VS_ORACLE_BOTTLENECK_ISOLATION."
     },
     {
       "claim_id": "W5_W6_W14_CERTIFICATES_PREFIX_COLLISIONS_AND_ROLLBACK_CONTINUITY",
@@ -1726,7 +1743,7 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd0.json",
       "expected_experiment_id": "phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "all_verdicts_pass",
       "unit": "boolean",
       "direction": "==",
@@ -1742,7 +1759,9 @@
           "direction": "==",
           "threshold": "VERIFIED"
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "31653e30ca12797fbccf11f807cc9ff41d8176fe84a861b760940d33fbb75dab",
+      "historical_diff_reconciliation": "Archived 014b82bc W1/W2/W3/W11/W12 receipt preserved bit-identical before Round-2 24-episode noisy-horizon W2 stress suite and hand-derived vs kEDMD+Axiom setup separation; superseded by V1_W1_W2_W3_W11_W12_STRESS_SUITE_AND_HAND_DERIVED_SEPARATION."
     },
     {
       "claim_id": "W15_NONLINEAR_3D_FLOW_SOLVER_GATED_FOURIER_TRIAD",
@@ -1752,7 +1771,7 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction0.json",
       "expected_experiment_id": "phase_w15_nonlinear_flow_prediction_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w15_nonlinear_flow_prediction.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "all_verdicts_pass",
       "unit": "boolean",
       "direction": "==",
@@ -1768,7 +1787,9 @@
           "direction": "==",
           "threshold": true
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "563d5f38904966a678247d30d318f8ef335f062acd9c217a96ccbedd61f11dd8",
+      "historical_diff_reconciliation": "Archived 014b82bc W15 receipt preserved bit-identical before Round-2 matched-accuracy adaptive RK3(2) / constant-capped step-doubling / simple-proposal controls across 4 in-basis and 2 out-of-basis fields; superseded by V1_W15_MATCHED_ACCURACY_ADAPTIVE_AND_SIMPLE_PROPOSAL_CONTROLS."
     },
     {
       "claim_id": "W16_CLEAN_ROOM_BLIND_PROPOSER_ECA_REPLICATION_AND_RULE136",
@@ -1778,7 +1799,7 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_0.json",
       "expected_experiment_id": "phase_w16_eca_replication_blind_structures_and_rule136_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w16_eca_replication_gate_ablations_and_rule136.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "all_verdicts_pass",
       "unit": "boolean",
       "direction": "==",
@@ -1799,7 +1820,9 @@
           "direction": "==",
           "threshold": true
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "fc8ee71b80dbd910aa93488bccb99ea693698b5137c67199fbfc659ebacf4426",
+      "historical_diff_reconciliation": "Archived 014b82bc W16 receipt preserved bit-identical before Round-2 One_Cached_Direct_Rollout baseline, 74-bit fixed-length vs 149.88-bit sample-mean / 1158-bit worst-case variable-length code separation, and single-primitive blind-proposer ablations (without touching phase_w16_blind_structure_proposer.py); superseded by V1_W16_CACHED_DIRECT_CODING_REGIMES_AND_PRIMITIVE_ABLATIONS."
     },
     {
       "claim_id": "W_LEAN4_PW_CERT_1_TO_8_AND_268_CUMULATIVE",
@@ -1939,6 +1962,286 @@
           "threshold": true
         }
       ]
+    },
+    {
+      "claim_id": "V8_HISTORICAL_144_LATER_ESCAPES_UNDERCOUNT_ERRATA",
+      "study_id": "V8_ERRATA",
+      "epistemic_class": "WITHDRAWN_ERRATA",
+      "summary": "WITHDRAWN in Round-2 V8 repair: historical phase_v8_analytic_continuation_and_flint_hills0.json undercounted multi-horizon Mandelbrot later escapes (144) due to main-cardioid shortcut typo and fixed-64b UNKNOWN overflow; superseded by V1_V8_EXACT_INPUT_CONTRACT_AND_203_MANDELBROT_LATE_ESCAPES (203 later escapes, 0 UNKNOWN).",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v8_analytic_continuation_and_flint_hills0.json",
+      "expected_experiment_id": "phase_v8_analytic_continuation_flint_hills_and_sensitivity_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v8_analytic_continuation_and_flint_hills.py",
+      "require_head_module_sha256": false,
+      "historical_producing_module_sha256": "cb596020dc45d6b228e51cb314afe42c3e853617fa45824cf2decdda9baec60c",
+      "historical_diff_reconciliation": "Archived 9dc4a4c5 V8 receipt preserved bit-identical before Round-2 IEEE-binary vs decimal input contract, exact Bernoulli/s-1 cancellation fix, outward JSON decimal rounding, and adaptive Mandelbrot cardioid/precision repair (144 -> 203 later escapes); superseded by V1_V8_EXACT_INPUT_CONTRACT_AND_203_MANDELBROT_LATE_ESCAPES.",
+      "unit": "escape_points",
+      "direction": "==",
+      "superseded_field_path": "v8_3_noncommuting_rotations_and_multihorizon_mandelbrot/multi_horizon_mandelbrot_boundary_controls/total_later_escapes_T100_to_T2400",
+      "superseded_by_claim_id": "V1_V8_EXACT_INPUT_CONTRACT_AND_203_MANDELBROT_LATE_ESCAPES",
+      "superseded_by_receipt_relpath": "logs/research_2026_12_19v/phase_v8_analytic_continuation_and_flint_hills_v1_repaired0.json"
+    },
+    {
+      "claim_id": "V1_V0_EXPLICIT_STREAM_BINDING_AND_110_CLAIM_LEDGER",
+      "study_id": "V0_V1",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Round-2 V0 binds all 4 Stage-4 stream replays to explicit expected_stream_sha256 digests and verifies 100% of claim-ledger entries with 0 blocked audit items.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v0_audit_closure_v1_repaired0.json",
+      "expected_experiment_id": "phase_v0_pr33_and_phase_u_audit_closure_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v0_audit_closure.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "closure_table_schema_check/zero_blocked_items",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "v0_1_u3_96_hcone_bijection_replay/validated_remaining_open_orbits_count",
+          "direction": "==",
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "claim_id": "V1_V3_STRIDE1_DEDUP_AND_5SEED_RELOADED_V1BFLY",
+      "study_id": "V3_V1",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Round-2 V3 enforces exact stride-1 all-window 5-word Jaccard deduplication (purging CustomTactic.lean vs Intros.lean, max surviving Jaccard 0.21596 < 0.25), provenance-binds v3_tokenizer.json, and scores all 5 paired seeds from reloaded .v1bfly artifacts (-1.0005 nats vs Tuned_Dense_d256, 95% CI [-1.0836, -0.9175]) while keeping the d=256 joint 3-way speed claim honestly False.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v3_joint_exported_triad_v1_repaired0.json",
+      "expected_experiment_id": "phase_v3_joint_exported_checkpoint_triad_v1_repaired_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v3_joint_exported_triad.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "v3_1_stride1_corpus_and_bound_tokenizer_manifest/max_surviving_train_vs_any_eval_jaccard",
+          "direction": "<",
+          "threshold": 0.25
+        },
+        {
+          "field_path": "v3_2_retrained_5seed_exported_and_reloaded_scoring/passes_frozen_plus_0p02_quality_margin",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V1_V4_STRICT_INT_SCHEMA_358_STAGE4_COMPLETE",
+      "study_id": "V4_V1",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Round-2 V4 enforces strict anti-float/bool integer certificate schema across all 5 final GL_9(Z)-transported orbits (358/358 Stage-4 complete, 68,000/68,000 pairs) while retaining 2 <= d_min(5) <= 3.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v4_mod5_final_five_v1_repaired0.json",
+      "expected_experiment_id": "phase_v4_mod5_final_five_gl9z_transport_and_358_closure_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v4_mod5_final_five.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "v4_5_complete_reduction_manifest_and_theorem_fence/step_6_complete_stage4_disjoint_cover/cumulative_stage4_verified_orbits_of_358",
+          "direction": "==",
+          "threshold": 358
+        },
+        {
+          "field_path": "v4_5_complete_reduction_manifest_and_theorem_fence/step_7_theorem_promotion_fence/unconditional_dmin5_eq_3_promoted_in_this_commit",
+          "direction": "==",
+          "threshold": false
+        }
+      ]
+    },
+    {
+      "claim_id": "V1_V5_SEPARATED_BUDGET_AND_POST_CHECK_DEADLINE",
+      "study_id": "V5_V1",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Round-2 V5 separates setup amortization units, candidate actions charged, actual public vector calls, and wall_ms with a post-check monotonic deadline guard across all 9 arms (16/36 gated, 18/36 w/ replay, 0 false accepts).",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v5_subgoal_discovery_v1_repaired0.json",
+      "expected_experiment_id": "phase_v5_bounded_subgoal_discovery_and_combinatorial_controls_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v5_subgoal_discovery.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "V1_V6_OUTWARD_BINARY64_ULP_AND_RECIPROCAL_OVERFLOW_GUARD",
+      "study_id": "V6_V1",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Round-2 V6 enforces exact rational outward binary64 ULP reciprocal bounds and overflow-safe midpoint calculation (certifying [1e-308, 1e-308] finite while refusing [1e-310, 1e-310] with ABSTAIN_RECIPROCAL_OVERFLOW_BINARY64).",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v6_chart_switching_and_lyapunov_v1_repaired0.json",
+      "expected_experiment_id": "phase_v6_certified_chart_switching_and_nonnormal_operator_growth_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v6_chart_switching_and_lyapunov.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "v6_2_inverse_domain_zero_crossing_guard/overflow_1e_minus_310_refused/u_physical_certified_finite",
+          "direction": "==",
+          "threshold": false
+        },
+        {
+          "field_path": "v6_2_inverse_domain_zero_crossing_guard/near_dbl_max_1e_minus_308_finite_midpoint/u_physical_certified_finite",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V1_V7_CONSTANT_CAPPED_RATE0_AND_TUNED_DT_LADDER",
+      "study_id": "V7_V1",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Round-2 V7 adds constant-capped rate=0 step-doubling (84 RHS evaluations, 0 rejections, 5.3e-8 rel err vs 300 RHS for V1 mixer and 160 RHS for dt=0.005) and tuned fixed-dt ladder alongside fake-curl rejection (123.43883217).",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v7_navier_stokes_recurrence_v1_repaired0.json",
+      "expected_experiment_id": "phase_v7_self_similar_navier_stokes_recurrence_and_pde_controls_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v7_navier_stokes_recurrence.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "V1_V8_EXACT_INPUT_CONTRACT_AND_203_MANDELBROT_LATE_ESCAPES",
+      "study_id": "V8_V1",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Round-2 V8 separates IEEE-754 binary vs decimal input contracts, eliminates s-1 and Bernoulli float64 cancellation, outward-rounds both binary64 and JSON decimal bounds, fixes the Mandelbrot main-cardioid predicate, and certifies exact multi-horizon escape counts {100: 466, 300: 592, 900: 652, 2400: 669} (203 later escapes, 0 UNKNOWN).",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v8_analytic_continuation_and_flint_hills_v1_repaired0.json",
+      "expected_experiment_id": "phase_v8_analytic_continuation_flint_hills_and_sensitivity_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v8_analytic_continuation_and_flint_hills.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "v8_3_noncommuting_rotations_and_multihorizon_mandelbrot/multi_horizon_mandelbrot_boundary_controls/total_later_escapes_T100_to_T2400",
+          "direction": "==",
+          "threshold": 203
+        }
+      ]
+    },
+    {
+      "claim_id": "V1_V9_UPSTREAM_STAGE3_REGEN_AND_15_MUTATIONS",
+      "study_id": "V9_V1",
+      "epistemic_class": "PROVED_LEAN",
+      "summary": "Round-2 V9 regenerates all 358 canonical Stage-4 specs directly from upstream Stage-3 chambers, enforces strict anti-float/bool checks, rejects 15/15 companion-obligation mutations (H12 transpose/skew, mandatory V6 witness, proper det=+1 quarter-turn + contravariant field law), and live-compiles 260/260 Lean 4 propositions.",
+      "receipt_relpath": "logs/research_2026_12_19v/phase_v9_checkable_proof_map_v1_repaired0.json",
+      "expected_experiment_id": "phase_v9_checkable_proof_map_and_lean_260_2026_12_19v",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_v9_checkable_proof_map.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "V1_W0_WS1B_BYTE_RECONCILIATION_AND_STRICT_INT",
+      "study_id": "W0_V1",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Round-2 W0 enforces strict anti-float/bool Stage-1 record verification and reconciles the 162-chunk .ws1b SHA-256 manifest to the exact byte (162*24 + 10,131,716*10 + 32,614,781*11 + 7,912,083*10 + 58,287,337*9 = 1,063,790,502 B, -812,767,874 B sparse int64 compression delta, 0 trailing bytes) while keeping 2 <= d_min(5) <= 3 ON_HOLD.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay_v1_reconciled0.json",
+      "expected_experiment_id": "phase_w0_corrected_source_audit_and_mod5_stage1_full_stream_replay_v1_reconciled_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w0_audit_and_stage1_stream_replay.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "V1_W13_STRIDE1_AUDIT_AND_D512_5SEED_RELOADED_CONFIRMATION",
+      "study_id": "W13_V1",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Round-2 W13 confirms w13_fresh_sealed_confirm (64 docs) has 0 near-duplicates >= 0.25 under exact stride-1 5-word Jaccard (max 0.1083), reload-scores all timed .v1bfly SHA-256 artifacts (<= 2.7e-5 nats drift, 64/64 compiled-vs-uncompiled Metal parity, d=512 step-18 FP16 tie margin 0.00143 <= 0.02), and confirms 5-seed purged-corpus reloaded d=512 quality (-0.8862 nats, 95% CI [-1.1060, -0.6665], p=0.000362).",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder_v1_repaired0.json",
+      "expected_experiment_id": "phase_w13_metal_butterfly_triad_width_ladder_v1_repaired_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w13_metal_butterfly_triad_ladder.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "w13_deduplication_and_reuse_audit/w13_fresh_contaminated_docs_at_0p25_threshold",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "d512_retrained_5seed_exported_and_reloaded_confirmation/passes_plus_0p02_quality_gate",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "V1_W4_FREE_REPLAY_VS_ORACLE_BOTTLENECK_ISOLATION",
+      "study_id": "W4_V1",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Round-2 W4 reports dual ratio_of_means vs mean_of_ratios estimators and isolates the Qwen2.5-0.5B-Instruct-4bit k=4 Koopman draft bottleneck: Perfect_Oracle_Draft_Free achieves 1.5125x speedup while Actual_Koopman_Draft_Free_Replay (0 ms draft cost) drops to 0.5314x (0.4472x charged), proving low multi-step acceptance relative to (k+1)-token block verification cost is the primary bottleneck.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping_v1_repaired0.json",
+      "expected_experiment_id": "phase_w4_live_qwen_koopman_computational_skipping_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w4_live_qwen_koopman_skipping.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "V1_W1_W2_W3_W11_W12_STRESS_SUITE_AND_HAND_DERIVED_SEPARATION",
+      "study_id": "W1_W2_W3_W11_W12_V1",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Round-2 W1/W2/W3/W11/W12 evaluates W2 hysteresis switching on a 24-episode noisy-horizon (0.25x..4x) stress suite and explicitly separates 0 ms-setup hand-derived closed-form evaluation from autonomous kEDMD+Axiom discovery/verification break-even (Q* = 854).",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd_v1_repaired0.json",
+      "expected_experiment_id": "phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w1_w2_w3_w11_w12_fastforward_controller_and_kedmd.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "V1_W15_MATCHED_ACCURACY_ADAPTIVE_AND_SIMPLE_PROPOSAL_CONTROLS",
+      "study_id": "W15_V1",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Round-2 W15 benchmarks Adaptive_Embedded_Bogacki_Shampine_RK32 (19 RHS calls in-basis AND out-of-basis), Constant_Capped_Rate0_StepDoubling, Tuned_Fixed_RK4, and Validated Constant/Linear/Quadratic predictor-correctors under identical acceptance tolerances across 4 in-basis and 2 out-of-basis 3D Navier-Stokes fields.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction_v1_repaired0.json",
+      "expected_experiment_id": "phase_w15_nonlinear_flow_prediction_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w15_nonlinear_flow_prediction.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "V1_W16_CACHED_DIRECT_CODING_REGIMES_AND_PRIMITIVE_ABLATIONS",
+      "study_id": "W16_V1",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Round-2 W16 adds 8_One_Cached_Direct_Rollout (1 cached h=16 rollout reused across Q queries), separates 74-bit fixed-length partition ID from 149.88-bit sample-mean / 1158-bit worst-case variable-length prefix-free coding, and runs single-primitive ablations across 4 held-out ECA families without modifying phase_w16_blind_structure_proposer.py.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_v1_repaired0.json",
+      "expected_experiment_id": "phase_w16_eca_replication_blind_structures_and_rule136_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w16_eca_replication_gate_ablations_and_rule136.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
     }
   ]
 }

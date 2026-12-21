@@ -181,6 +181,19 @@ def get_joint_g200_stabilizer(s1: int, s2: int) -> list[dict[str, Any]]:
     return [e for e in _G200_ELEMS if _act_mask(e["pt"], s1) == s1 and _act_mask(e["pt"], s2) == s2]
 
 
+def _strict_v4_int(val: Any, field: str, *, allow_dec_str: bool = False) -> int:
+    if isinstance(val, bool) or isinstance(val, float):
+        raise ValueError(f"Float/bool certificate coercion forbidden at {field}: {val!r}")
+    if isinstance(val, int):
+        return int(val)
+    if allow_dec_str and isinstance(val, str):
+        s = val.strip()
+        digits = s[1:] if s[:1] in ("+", "-") else s
+        if digits and digits.isdigit():
+            return int(s, 10)
+    raise ValueError(f"Invalid integer certificate value at {field}: {val!r}")
+
+
 def transport_hcone_proof_tree(
     elem: dict[str, Any],
     inv_pi: list[int],
@@ -189,6 +202,13 @@ def transport_hcone_proof_tree(
 ) -> tuple[list[int], list[int], list[dict[str, Any]]]:
     """Transport a verified H-cone certificate tree `(inv_pi, inv_sig, nodes)` by `elem in Stab_{G200}(s1, s2)`
     using exact unimodular integer arithmetic (`d' = M_{g^{-1}}^T d`, zero LP solves!)."""
+    if len(inv_pi) != 5 or len(inv_sig) != 5:
+        raise ValueError("inv_pi and inv_sig must have length 5")
+    ip_in = [_strict_v4_int(x, "inv_pi", allow_dec_str=False) for x in inv_pi]
+    is_in = [_strict_v4_int(x, "inv_sig", allow_dec_str=False) for x in inv_sig]
+    if sorted(ip_in) != [0, 1, 2, 3, 4] or sorted(is_in) != [0, 1, 2, 3, 4]:
+        raise ValueError("inv_pi and inv_sig must be permutations of 0..4")
+
     e_inv = invert_g200_element(elem)
     m_inv = e_inv["M"]
     pt = elem["pt"]
@@ -197,36 +217,49 @@ def transport_hcone_proof_tree(
     ip_new = [0] * 5
     is_new = [0] * 5
     for t in range(5):
-        ip_new[cm[t]] = int(inv_pi[t])
-        is_new[cm[t]] = int(inv_sig[t])
+        ip_new[cm[t]] = ip_in[t]
+        is_new[cm[t]] = is_in[t]
 
     new_nodes: list[dict[str, Any]] = []
     for nd in nodes:
         if nd["kind"] == "split":
-            d = nd["d"]
-            d_new = [sum(m_inv[k][j] * int(d[k]) for k in range(9)) for j in range(9)]
+            d = [_strict_v4_int(v, "split.d", allow_dec_str=False) for v in nd["d"]]
+            if len(d) != 9:
+                raise ValueError("split.d must have length 9")
+            d_new = [sum(m_inv[k][j] * d[k] for k in range(9)) for j in range(9)]
             new_nodes.append(
                 {
                     "kind": "split",
-                    "side": int(nd["side"]),
+                    "side": _strict_v4_int(nd["side"], "split.side", allow_dec_str=False),
                     "d": d_new,
-                    "left": int(nd["left"]),
-                    "right": int(nd["right"]),
+                    "left": _strict_v4_int(nd["left"], "split.left", allow_dec_str=False),
+                    "right": _strict_v4_int(nd["right"], "split.right", allow_dec_str=False),
                 }
             )
         elif nd["kind"] == "leaf":
-            l_new = sorted(
-                [[_PW_TO_M[(pt[_M_TO_PW[int(m)][0]], cm[_M_TO_PW[int(m)][1]])], str(val)] for m, val in nd["L_nz"]],
-                key=lambda pair: pair[0],
-            )
+            l_checked: list[list[Any]] = []
+            seen_m: set[int] = set()
+            for m, val in nd["L_nz"]:
+                m_i = _strict_v4_int(m, "leaf.L_nz.idx", allow_dec_str=False)
+                val_i = _strict_v4_int(val, "leaf.L_nz.val", allow_dec_str=True)
+                if m_i < 0 or m_i >= 100 or m_i in seen_m or val_i <= 0:
+                    raise ValueError(f"Invalid leaf L_nz entry {(m, val)!r}")
+                seen_m.add(m_i)
+                l_checked.append([_PW_TO_M[(pt[_M_TO_PW[m_i][0]], cm[_M_TO_PW[m_i][1]])], str(val_i)])
+            l_new = sorted(l_checked, key=lambda pair: pair[0])
 
             def _map_mu(mu4: list[list[list[Any]]]) -> list[list[list[Any]]]:
                 out4: list[list[list[Any]]] = []
                 for q_list in mu4:
-                    mapped = [
-                        [(pt[int(r_i)] if int(r_i) < 25 else int(r_i)), str(val)]
-                        for r_i, val in q_list
-                    ]
+                    mapped: list[list[Any]] = []
+                    seen_r: set[int] = set()
+                    for r_i, val in q_list:
+                        ri_int = _strict_v4_int(r_i, "leaf.mu.idx", allow_dec_str=False)
+                        val_int = _strict_v4_int(val, "leaf.mu.val", allow_dec_str=True)
+                        if ri_int < 0 or ri_int in seen_r or val_int <= 0:
+                            raise ValueError(f"Invalid leaf mu entry {(r_i, val)!r}")
+                        seen_r.add(ri_int)
+                        mapped.append([(pt[ri_int] if ri_int < 25 else ri_int), str(val_int)])
                     out4.append(sorted(mapped, key=lambda pair: pair[0]))
                 return out4
 
@@ -740,8 +773,13 @@ def run_constructive_width2_primal_search_exact_fraction(
 # ============================================================================
 
 
-def run_phase_v4_mod5_final_five_study(repo_root: Path) -> dict[str, Any]:
-    """Execute complete Phase V4 and emit `logs/research_2026_12_19v/phase_v4_mod5_final_five0.json`."""
+def run_phase_v4_mod5_final_five_study(
+    repo_root: Path,
+    *,
+    out_filename: str = "phase_v4_mod5_final_five_v1_repaired0.json",
+    work_subdir: str = "mod5_v4_final5_v1_repaired_2026_12_20w",
+) -> dict[str, Any]:
+    """Execute complete Phase V4 and emit `logs/research_2026_12_19v/<out_filename>`."""
     t0 = time.perf_counter()
     code_sha = _sha256_file(Path(__file__).resolve())
 
@@ -765,7 +803,7 @@ def run_phase_v4_mod5_final_five_study(repo_root: Path) -> dict[str, Any]:
     )
 
     # --- 2. Close ALL 5 surviving Mod-5 orbits (`319, 320, 327, 328, 329` = 750 pairs, 9 open chambers) ---
-    v4_dir = repo_root / "logs" / "mod5_v4_final5_2026_12_19v"
+    v4_dir = repo_root / "logs" / work_subdir
     v4_dir.mkdir(parents=True, exist_ok=True)
     final5_jsonl = v4_dir / "v4_final_5_closed_bijection_verified.jsonl"
     rem5_specs = [specs_358[i] for i in u3_unknown_ids]
@@ -918,7 +956,7 @@ def run_phase_v4_mod5_final_five_study(repo_root: Path) -> dict[str, Any]:
 
     out_dir = repo_root / "logs" / "research_2026_12_19v"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "phase_v4_mod5_final_five0.json"
+    out_path = out_dir / out_filename
 
     payload: dict[str, Any] = {
         "experiment_id": "phase_v4_mod5_final_five_gl9z_transport_and_358_closure_2026_12_19v",

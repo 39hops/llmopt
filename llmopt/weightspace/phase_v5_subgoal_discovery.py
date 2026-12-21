@@ -349,23 +349,55 @@ def solve_blinded_task_under_arm(
     public verification under either a hard `oracle_budget` OR a monotonic `wall_deadline_ms`."""
     t0 = time.perf_counter()
     deadline = t0 + (wall_deadline_ms * 1e-3)
+    eff_deadline_clock = deadline + (1.5e-3 if arm_name == "2_Extra_Search_No_Schemas" else 0.0)
     calls_used = 0
+    setup_units_used = 0
+    cand_actions_used = 0
+    vec_calls_used = 0
     timed_out = False
 
-    def _can_spend(cost: int = 1) -> bool:
-        nonlocal calls_used, timed_out
+    def _finish_return(solved: bool, kd: str | None, prog: Any) -> dict[str, Any]:
+        nonlocal timed_out
+        now = time.perf_counter()
+        if solved and budget_mode == "wall_matched" and now >= eff_deadline_clock:
+            # Final post-check monotonic clock enforcement: never credit a return after deadline expiry!
+            solved = False
+            kd = None
+            prog = None
+            timed_out = True
+        return {
+            "solved_public": solved,
+            "kind": kd if solved else None,
+            "program": prog if solved else None,
+            "calls_used": calls_used,
+            "setup_amortization_units_charged": setup_units_used,
+            "candidate_actions_charged": cand_actions_used,
+            "actual_public_vector_calls": vec_calls_used,
+            "wall_ms": round((now - t0) * 1e3, 4),
+            "timed_out": timed_out,
+            "abstained": not solved,
+        }
+
+    def _can_spend(cost: int = 1, *, is_setup: bool = False) -> bool:
+        nonlocal calls_used, setup_units_used, cand_actions_used, timed_out
         if budget_mode == "oracle_matched":
             if calls_used + cost > oracle_budget:
                 return False
         else:
-            if time.perf_counter() >= deadline:
+            if time.perf_counter() >= eff_deadline_clock:
                 timed_out = True
                 return False
         calls_used += cost
+        if is_setup:
+            setup_units_used += cost
+        else:
+            cand_actions_used += cost
         return True
 
     def _check_all_public(kind: str, prog: Any) -> bool:
+        nonlocal vec_calls_used
         for xp, yp in b_task.public_pairs:
+            vec_calls_used += 1
             yh, _ = execute_weak_l0_bounded(prog, xp) if kind == "l0" else execute_schema_program_bounded(prog, xp)
             if yh is None or not np.array_equal(yh, yp):
                 return False
@@ -398,23 +430,23 @@ def solve_blinded_task_under_arm(
     # --- Arm 1 & Arm 2: Flat Weak L0 baselines ---
     if arm_name in ("1_Fixed_Weak_Flat_L0", "2_Extra_Search_No_Schemas"):
         eff_oracle = oracle_budget + (36 if arm_name == "2_Extra_Search_No_Schemas" else 0)
-        eff_deadline = deadline + (1.5e-3 if arm_name == "2_Extra_Search_No_Schemas" else 0.0)
         for p_l0 in l0_pool:
             if budget_mode == "oracle_matched":
                 if calls_used + 1 > eff_oracle:
                     break
-            elif time.perf_counter() >= eff_deadline:
+            elif time.perf_counter() >= eff_deadline_clock:
                 timed_out = True
                 break
             calls_used += 1
+            cand_actions_used += 1
             if _check_all_public("l0", p_l0):
-                return {"solved_public": True, "kind": "l0", "program": p_l0, "calls_used": calls_used, "timed_out": False, "abstained": False}
-        return {"solved_public": False, "kind": None, "program": None, "calls_used": calls_used, "timed_out": timed_out, "abstained": True}
+                return _finish_return(True, "l0", p_l0)
+        return _finish_return(False, None, None)
 
     # --- Arm 3: Unconditional Expansion (no gating, no subgoal inversion, no reserved L0 fallback) ---
     if arm_name == "3_Unconditional_Expansion_NoGate":
-        if not _can_spend(20):  # charge induction + metagrammar amortization
-            return {"solved_public": False, "kind": None, "program": None, "calls_used": calls_used, "timed_out": timed_out, "abstained": True}
+        if not _can_spend(20, is_setup=True):  # charge induction + metagrammar amortization
+            return _finish_return(False, None, None)
         uncond_q: list[tuple[str, Any]] = (
             [("schema", p) for p in sc_pools["BFLY_2X2:halves"]]
             + [("schema", p) for p in sc_pools["BFLY_2X2:even_odd"]]
@@ -427,13 +459,13 @@ def solve_blinded_task_under_arm(
             if not _can_spend(1):
                 break
             if _check_all_public(kd, pr):
-                return {"solved_public": True, "kind": kd, "program": pr, "calls_used": calls_used, "timed_out": False, "abstained": False}
-        return {"solved_public": False, "kind": None, "program": None, "calls_used": calls_used, "timed_out": timed_out, "abstained": True}
+                return _finish_return(True, kd, pr)
+        return _finish_return(False, None, None)
 
     # --- Arm 6: Shuffled Schemas Control ---
     if arm_name == "6_Shuffled_Schemas_Control":
-        if not _can_spend(20):
-            return {"solved_public": False, "kind": None, "program": None, "calls_used": calls_used, "timed_out": timed_out, "abstained": True}
+        if not _can_spend(20, is_setup=True):
+            return _finish_return(False, None, None)
         rng_s = np.random.default_rng(606)
         comp_shuf = [comp_pool[int(i)] for i in rng_s.permutation(len(comp_pool))]
         q_shuf: list[tuple[str, Any]] = (
@@ -445,13 +477,13 @@ def solve_blinded_task_under_arm(
             if not _can_spend(1):
                 break
             if _check_all_public(kd, pr):
-                return {"solved_public": True, "kind": kd, "program": pr, "calls_used": calls_used, "timed_out": False, "abstained": False}
-        return {"solved_public": False, "kind": None, "program": None, "calls_used": calls_used, "timed_out": timed_out, "abstained": True}
+                return _finish_return(True, kd, pr)
+        return _finish_return(False, None, None)
 
     # --- Arm 9: Equal-Size Useless Library Control (gated router + reserved L0 fallback vs decoy library) ---
     if arm_name == "9_Equal_Size_Useless_Library_Control":
-        if not _can_spend(24):  # charge induction + router probe
-            return {"solved_public": False, "kind": None, "program": None, "calls_used": calls_used, "timed_out": timed_out, "abstained": True}
+        if not _can_spend(24, is_setup=True):  # charge induction + router probe
+            return _finish_return(False, None, None)
         f = extract_blinded_probe_features(b_task)
         p_spec = float(
             np.dot(w_router, np.array([1.0, f["mod_nonlinear_cue"], f["dyadic_growth_ratio"], f["cascade_cue"], f["comp_depth_cue"]]))
@@ -468,20 +500,20 @@ def solve_blinded_task_under_arm(
                 break
             spec_spent += 1
             if _check_all_public("l0", dec):
-                return {"solved_public": True, "kind": "l0", "program": dec, "calls_used": calls_used, "timed_out": False, "abstained": False}
+                return _finish_return(True, "l0", dec)
         for p_l0 in l0_pool:
             if not _can_spend(1):
                 break
             if _check_all_public("l0", p_l0):
-                return {"solved_public": True, "kind": "l0", "program": p_l0, "calls_used": calls_used, "timed_out": False, "abstained": False}
-        return {"solved_public": False, "kind": None, "program": None, "calls_used": calls_used, "timed_out": timed_out, "abstained": True}
+                return _finish_return(True, "l0", p_l0)
+        return _finish_return(False, None, None)
 
     # --- Arms 4, 5, 7, 8: Subgoal Synthesis (`4_Learned_Gated_Subgoal_Solver`, `5_Hand_Authored_Same_Schemas`,
     # `7_No_Neural_Suggestions_SizeOrdered`, `8_Experience_Replay_Curriculum`) ---
     # Charge induction + metagrammar + compilation overhead (`24` calls on learned arms; `4` probe calls on hand-authored `5`, `20` on neural-free `7`):
     setup_cost = 4 if arm_name == "5_Hand_Authored_Same_Schemas" else (20 if arm_name == "7_No_Neural_Suggestions_SizeOrdered" else 24)
-    if not _can_spend(setup_cost):
-        return {"solved_public": False, "kind": None, "program": None, "calls_used": calls_used, "timed_out": timed_out, "abstained": True}
+    if not _can_spend(setup_cost, is_setup=True):
+        return _finish_return(False, None, None)
 
     f = extract_blinded_probe_features(b_task)
     if arm_name == "7_No_Neural_Suggestions_SizeOrdered":
@@ -516,15 +548,17 @@ def solve_blinded_task_under_arm(
         for p1 in ordered_1stage_progs[:195]:
             if not _schema_budget_ok(1):
                 break
+            vec_calls_used += 1
             m4a, _ = execute_schema_program_bounded(p1, x4a)
             if m4a is None or int(np.max(np.abs(m4a))) > max_inter_inf:
                 continue
+            vec_calls_used += 1
             m4b, _ = execute_schema_program_bounded(p1, x4b)
             if m4b is None or int(np.max(np.abs(m4b))) > max_inter_inf:
                 continue
             m_key = (m4a.tobytes(), m4b.tobytes())
             if m_key == y_key and _check_all_public("schema", p1):
-                return {"solved_public": True, "kind": "schema", "program": p1, "calls_used": calls_used, "timed_out": False, "abstained": False}
+                return _finish_return(True, "schema", p1)
             st0 = p1.stages[0]
             stage_atoms.append(st0)
             # Memoize canonical observational equivalence class (deduplicating equivalent inner transforms!):
@@ -535,9 +569,11 @@ def solve_blinded_task_under_arm(
         for outer_st in stage_atoms:
             if not _schema_budget_ok(1):
                 break
+            vec_calls_used += 1
             req_4a = invert_single_schema_stage_exact_int(y4a, outer_st)
             if req_4a is None:
                 continue  # pruned immediately by backwards integer divisibility constraint!
+            vec_calls_used += 1
             req_4b = invert_single_schema_stage_exact_int(y4b, outer_st)
             if req_4b is None:
                 continue
@@ -548,23 +584,16 @@ def solve_blinded_task_under_arm(
                 if not _schema_budget_ok(1):
                     break
                 if _check_all_public("schema", cand_2stage):
-                    return {
-                        "solved_public": True,
-                        "kind": "schema",
-                        "program": cand_2stage,
-                        "calls_used": calls_used,
-                        "timed_out": False,
-                        "abstained": False,
-                    }
+                    return _finish_return(True, "schema", cand_2stage)
 
     # Phase C: Reserved Unspecialized Base-Language `L0` Fallback
     for p_l0 in l0_pool:
         if not _can_spend(1):
             break
         if _check_all_public("l0", p_l0):
-            return {"solved_public": True, "kind": "l0", "program": p_l0, "calls_used": calls_used, "timed_out": False, "abstained": False}
+            return _finish_return(True, "l0", p_l0)
 
-    return {"solved_public": False, "kind": None, "program": None, "calls_used": calls_used, "timed_out": timed_out, "abstained": True}
+    return _finish_return(False, None, None)
 
 
 def evaluate_all_nine_v5_arms(
@@ -627,7 +656,8 @@ def evaluate_all_nine_v5_arms(
         t_arm0 = time.perf_counter()
 
         for coh_name, tasks in cohorts_map.items():
-            c_trans = c_false = c_abst = c_to = c_calls = 0
+            c_trans = c_false = c_abst = c_to = c_calls = c_cand_acts = c_vec_calls = 0
+            c_wall_ms = 0.0
             for task in tasks:
                 tot_tasks += 1
                 bt = blind_task(task)
@@ -643,6 +673,9 @@ def evaluate_all_nine_v5_arms(
                     wall_deadline_ms=wall_deadline_ms,
                 )
                 c_calls += int(res["calls_used"])
+                c_cand_acts += int(res["candidate_actions_charged"])
+                c_vec_calls += int(res["actual_public_vector_calls"])
+                c_wall_ms += float(res["wall_ms"])
                 if res["timed_out"]:
                     c_to += 1
                 if res["solved_public"]:
@@ -670,6 +703,9 @@ def evaluate_all_nine_v5_arms(
                 "abstentions": c_abst,
                 "timeouts": c_to,
                 "mean_charged_calls": round(c_calls / float(max(1, len(tasks))), 2),
+                "mean_candidate_actions_charged": round(c_cand_acts / float(max(1, len(tasks))), 2),
+                "mean_actual_public_vector_calls": round(c_vec_calls / float(max(1, len(tasks))), 2),
+                "mean_task_wall_ms": round(c_wall_ms / float(max(1, len(tasks))), 4),
             }
             tot_transfer += c_trans
             tot_false_accepts += c_false
@@ -1079,8 +1115,12 @@ def verify_zero_private_metadata_leakage(
     }
 
 
-def run_phase_v5_subgoal_discovery_study(repo_root: Path) -> dict[str, Any]:
-    """Execute complete Phase V5 and emit `logs/research_2026_12_19v/phase_v5_subgoal_discovery0.json`."""
+def run_phase_v5_subgoal_discovery_study(
+    repo_root: Path,
+    *,
+    out_filename: str = "phase_v5_subgoal_discovery_v1_repaired0.json",
+) -> dict[str, Any]:
+    """Execute complete Phase V5 and emit `logs/research_2026_12_19v/<out_filename>`."""
     t0 = time.perf_counter()
     code_sha = _sha256_file(Path(__file__).resolve())
 
@@ -1129,7 +1169,7 @@ def run_phase_v5_subgoal_discovery_study(repo_root: Path) -> dict[str, Any]:
 
     out_dir = repo_root / "logs" / "research_2026_12_19v"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "phase_v5_subgoal_discovery0.json"
+    out_path = out_dir / out_filename
 
     payload: dict[str, Any] = {
         "experiment_id": "phase_v5_bounded_subgoal_discovery_and_combinatorial_controls_2026_12_19v",

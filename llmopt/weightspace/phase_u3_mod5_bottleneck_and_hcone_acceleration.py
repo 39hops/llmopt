@@ -92,6 +92,23 @@ def build_base_cone_matrices_z9(mask: int) -> tuple[list[list[int]], list[list[i
     return g_mat, p_mat
 
 
+def _strict_hcone_int(val: Any, *, allow_dec_str: bool = False) -> tuple[bool, int]:
+    """Fail-closed integer parser rejecting `bool` and `float` before `int()` coercion."""
+    if isinstance(val, bool) or isinstance(val, float):
+        return False, 0
+    if isinstance(val, int):
+        return True, int(val)
+    if allow_dec_str and isinstance(val, str):
+        s = val.strip()
+        if not s:
+            return False, 0
+        digits = s[1:] if s[0] in ("+", "-") else s
+        if not digits or not digits.isdigit():
+            return False, 0
+        return True, int(s, 10)
+    return False, 0
+
+
 def verify_hcone_stage4_leaf_exact_python(
     l_nz: list[list[Any]],
     mu1_nz: list[list[list[Any]]],
@@ -107,19 +124,33 @@ def verify_hcone_stage4_leaf_exact_python(
     Stage-4 Farkas leaf `(L_nz, mu1_nz, mu2_nz)` on halfspace cones `H1 z1 >= 0` and `H2 z2 >= 0`."""
     if len(mu1_nz) != 4 or len(mu2_nz) != 4 or not l_nz:
         return False
-    if len(inv_pi) != 5 or sorted(inv_pi) != [0, 1, 2, 3, 4]:
+    if not isinstance(inv_pi, (list, tuple)) or len(inv_pi) != 5:
         return False
-    if len(inv_sig) != 5 or sorted(inv_sig) != [0, 1, 2, 3, 4]:
+    if not isinstance(inv_sig, (list, tuple)) or len(inv_sig) != 5:
+        return False
+    ip_checked: list[int] = []
+    is_checked: list[int] = []
+    for x in inv_pi:
+        ok_x, vx = _strict_hcone_int(x, allow_dec_str=False)
+        if not ok_x:
+            return False
+        ip_checked.append(vx)
+    for x in inv_sig:
+        ok_x, vx = _strict_hcone_int(x, allow_dec_str=False)
+        if not ok_x:
+            return False
+        is_checked.append(vx)
+    if sorted(ip_checked) != [0, 1, 2, 3, 4] or sorted(is_checked) != [0, 1, 2, 3, 4]:
         return False
 
     l_int = [0] * 100
     seen_m: set[int] = set()
     for pair in l_nz:
-        if not isinstance(pair, list) or len(pair) != 2:
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
             return False
-        m_idx = int(pair[0])
-        val = int(pair[1])
-        if m_idx < 0 or m_idx >= 100 or m_idx in seen_m or val <= 0:
+        ok_m, m_idx = _strict_hcone_int(pair[0], allow_dec_str=False)
+        ok_v, val = _strict_hcone_int(pair[1], allow_dec_str=True)
+        if (not ok_m) or (not ok_v) or m_idx < 0 or m_idx >= 100 or m_idx in seen_m or val <= 0:
             return False
         seen_m.add(m_idx)
         l_int[m_idx] = val
@@ -167,11 +198,11 @@ def verify_hcone_stage4_leaf_exact_python(
         rhs1 = [0] * 9
         seen_i1: set[int] = set()
         for pair in mu1_nz[q]:
-            if not isinstance(pair, list) or len(pair) != 2:
+            if not isinstance(pair, (list, tuple)) or len(pair) != 2:
                 return False
-            r_idx = int(pair[0])
-            val = int(pair[1])
-            if r_idx < 0 or r_idx >= len(h1_rows) or r_idx in seen_i1 or val <= 0:
+            ok_r, r_idx = _strict_hcone_int(pair[0], allow_dec_str=False)
+            ok_v, val = _strict_hcone_int(pair[1], allow_dec_str=True)
+            if (not ok_r) or (not ok_v) or r_idx < 0 or r_idx >= len(h1_rows) or r_idx in seen_i1 or val <= 0:
                 return False
             seen_i1.add(r_idx)
             h_row = h1_rows[r_idx]
@@ -184,11 +215,11 @@ def verify_hcone_stage4_leaf_exact_python(
         rhs2 = [0] * 9
         seen_i2: set[int] = set()
         for pair in mu2_nz[q]:
-            if not isinstance(pair, list) or len(pair) != 2:
+            if not isinstance(pair, (list, tuple)) or len(pair) != 2:
                 return False
-            r_idx = int(pair[0])
-            val = int(pair[1])
-            if r_idx < 0 or r_idx >= len(h2_rows) or r_idx in seen_i2 or val <= 0:
+            ok_r, r_idx = _strict_hcone_int(pair[0], allow_dec_str=False)
+            ok_v, val = _strict_hcone_int(pair[1], allow_dec_str=True)
+            if (not ok_r) or (not ok_v) or r_idx < 0 or r_idx >= len(h2_rows) or r_idx in seen_i2 or val <= 0:
                 return False
             seen_i2.add(r_idx)
             h_row = h2_rows[r_idx]
@@ -211,9 +242,13 @@ def verify_hcone_stage4_tree_exact_python(
     from root `(G_s1, G_s2)` to every leaf in 100% pure Python arbitrary-precision `int`."""
     if not nodes_ser:
         return {"verified": False, "leaves_verified": 0, "nodes_checked": 0, "reason": "empty_tree"}
+    ok_s1, s1_i = _strict_hcone_int(s1, allow_dec_str=False)
+    ok_s2, s2_i = _strict_hcone_int(s2, allow_dec_str=False)
+    if (not ok_s1) or (not ok_s2) or s1_i < 0 or s1_i > 0x1FFFFFF or s2_i < 0 or s2_i > 0x1FFFFFF:
+        return {"verified": False, "leaves_verified": 0, "nodes_checked": 0, "reason": "invalid_mask_type"}
 
-    g1_base, p1_mat = build_base_cone_matrices_z9(s1)
-    g2_base, p2_mat = build_base_cone_matrices_z9(s2)
+    g1_base, p1_mat = build_base_cone_matrices_z9(s1_i)
+    g2_base, p2_mat = build_base_cone_matrices_z9(s2_i)
     visited: set[int] = set()
     leaves_ok = 0
 
@@ -240,13 +275,20 @@ def verify_hcone_stage4_tree_exact_python(
                 leaves_ok += 1
             return ok
         if kind == "split":
-            side = int(nd.get("side", 0))
-            d_raw = nd.get("d", [])
-            lc = int(nd.get("left", -1))
-            rc = int(nd.get("right", -1))
-            if side not in (1, 2) or not isinstance(d_raw, list) or len(d_raw) != 9:
+            if "side" not in nd or "d" not in nd or "left" not in nd or "right" not in nd:
                 return False
-            d_vec = [int(x) for x in d_raw]
+            ok_sd, side = _strict_hcone_int(nd["side"], allow_dec_str=False)
+            d_raw = nd["d"]
+            ok_lc, lc = _strict_hcone_int(nd["left"], allow_dec_str=False)
+            ok_rc, rc = _strict_hcone_int(nd["right"], allow_dec_str=False)
+            if (not ok_sd) or (not ok_lc) or (not ok_rc) or side not in (1, 2) or not isinstance(d_raw, list) or len(d_raw) != 9:
+                return False
+            d_vec: list[int] = []
+            for x in d_raw:
+                ok_d, dx = _strict_hcone_int(x, allow_dec_str=False)
+                if not ok_d:
+                    return False
+                d_vec.append(dx)
             if all(x == 0 for x in d_vec):
                 return False
             neg_d = [-x for x in d_vec]

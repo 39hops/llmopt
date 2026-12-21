@@ -311,8 +311,7 @@ def run_w16b_gate_ablations_and_blind_proposer_audit() -> dict[str, Any]:
     with tempfile.TemporaryDirectory(prefix="w16b_gates_") as td_g_str:
         td_g = Path(td_g_str) / "work"
         shutil.copytree(a4_src, td_g)
-        # Compile `fit.cpp` if `discover.py` calls `./fit` (`mine.py` init() compiles `fit.cpp` via `$AX` or let's check `mine.py`):
-        mine_txt = (td_g / "mine.py").read_text(encoding="utf-8")
+        # Compile `fit.cpp` if `discover.py` calls `./fit`:
         has_fit_cpp = (td_g / "fit.cpp").exists()
         if has_fit_cpp:
             ax_srcs = [
@@ -469,8 +468,108 @@ print(json.dumps({
     blind_doc = json.loads(blind_receipt_path.read_text(encoding="utf-8"))
     blind_results = {r["task_uid"]: r for r in blind_doc["blind_proposer_output"]["results"]}
 
+    # --- Round-2 Audit Held-Out Rule Families With Each Primitive Removed One at a Time (`L123`) ---
+    # Test what happens on 4 held-out rule families (`Rule 136` shrinking 1-runs, `Rule 254` growing 1-runs / shrinking 0-runs,
+    # `Rule 192` left-shrinking 1-runs, and `4-input AND 0x8000` delta=-2 shrinking 1-runs at `h=16`) when EACH primitive in the
+    # supplied grammar (`cyclic_wrap_merge`, `threshold_forgetting_filter`, `constant_step_delta_update`, `rle_multiset_aggregation`)
+    # is removed one at a time!
+    def _eval_ablation_on_heldout_families(removed_primitive: str | None) -> dict[str, Any]:
+        rng_ab = np.random.default_rng(2026162)
+        test_rings = [tuple(int(x) for x in rng_ab.integers(0, 2, size=32)) for _ in range(24)]
+        # Also force wrap-around boundary runs (`1...10...01...1`) so cyclic boundary merging is genuinely exercised:
+        for idx_w in range(8):
+            r_list = list(test_rings[idx_w])
+            r_list[0] = r_list[1] = r_list[-1] = r_list[-2] = 1
+            test_rings[idx_w] = tuple(r_list)
+
+        families = [
+            ("Rule_136_arity3_AND", 1, -1, 4, lambda r: tuple(r[i] & r[(i + 1) % len(r)] for i in range(len(r)))),
+            ("Rule_192_arity3_left_AND", 1, -1, 4, lambda r: tuple(r[(i - 1) % len(r)] & r[i] for i in range(len(r)))),
+            ("Rule_254_arity3_OR_dual0", 0, -2, 4, lambda r: tuple(r[(i - 1) % len(r)] | r[i] | r[(i + 1) % len(r)] for i in range(len(r)))),
+            ("Arity4_AND_0x8000_delta2", 1, -2, 4, lambda r: tuple(r[(i - 1) % len(r)] & r[i] & r[(i + 1) % len(r)] & r[(i + 2) % len(r)] for i in range(len(r)))),
+        ]
+        exact_families = 0
+        mean_bits_h4 = []
+        for _fname, tbit, delta_s, h_min, step_fn in families:
+            fam_ok = True
+            for rt in test_rings:
+                n_r = len(rt)
+                prog_f = SynthesizedSegmentStructureProgram(
+                    target_bit=tbit,
+                    step_delta=0 if removed_primitive == "constant_step_delta_update" else delta_s,
+                    encode_min_keep_thresh=0 if removed_primitive == "threshold_forgetting_filter" else abs(delta_s) * h_min,
+                    include_uniform_bit=True,
+                    unif_target_to_target=True,
+                    unif_opp_to_target=False,
+                    decoder_mode="sum_elements" if tbit == 1 else "L_minus_sum_elements",
+                )
+                if removed_primitive == "cyclic_wrap_merge":
+                    # Disable cyclic boundary wrap-around by breaking ring into non-cyclic linear runs:
+                    is_unif_lin = all(b_v == tbit for b_v in rt)
+                    runs_lin: list[int] = []
+                    if not is_unif_lin:
+                        cur_l = 0
+                        for b_v in rt:
+                            if b_v == tbit:
+                                cur_l += 1
+                            elif cur_l > 0:
+                                if cur_l > abs(delta_s) * h_min:
+                                    runs_lin.append(cur_l)
+                                cur_l = 0
+                        if cur_l > abs(delta_s) * h_min:
+                            runs_lin.append(cur_l)
+                    counts_m: dict[int, int] = {}
+                    for rl in runs_lin:
+                        counts_m[rl] = counts_m.get(rl, 0) + 1
+                    st_f = {"L": n_r, "unif": is_unif_lin, "rle": tuple(sorted(counts_m.items()))}
+                elif removed_primitive == "rle_multiset_aggregation":
+                    # Collapse run multiset to scalar total count + run count only (loses individual run lengths!):
+                    st_full = prog_f.encode(rt)
+                    tot_ones = sum(j_l * m_a for j_l, m_a in st_full["rle"])
+                    n_runs = sum(m_a for _, m_a in st_full["rle"])
+                    avg_len = (tot_ones // n_runs) if n_runs > 0 else 0
+                    st_f = {"L": n_r, "unif": st_full["unif"], "rle": ((avg_len, n_runs),) if avg_len > 0 and n_runs > 0 else ()}
+                else:
+                    st_f = prog_f.encode(rt)
+
+                mean_bits_h4.append(1 + sum(10 for _ in st_f["rle"]))
+                cur_r = rt
+                for t_q in range(1, 10):
+                    cur_r = step_fn(cur_r)
+                    if t_q >= h_min:
+                        gt_pop = sum(1 for b_v in cur_r if b_v == 1)
+                        pred_pop = prog_f.decode_at_step(st_f, t_q)
+                        if pred_pop != gt_pop:
+                            fam_ok = False
+                            break
+                if not fam_ok:
+                    break
+            if fam_ok:
+                exact_families += 1
+        return {
+            "exact_indefinite_families_solved_of_4": exact_families,
+            "mean_proxy_state_bits_at_h4": round(float(np.mean(mean_bits_h4)), 2),
+        }
+
+    primitive_removal_ablations = {
+        "all_supplied_primitives_enabled": _eval_ablation_on_heldout_families(None),
+        "remove_cyclic_wrap_merge": _eval_ablation_on_heldout_families("cyclic_wrap_merge"),
+        "remove_constant_step_delta_update": _eval_ablation_on_heldout_families("constant_step_delta_update"),
+        "remove_rle_multiset_aggregation": _eval_ablation_on_heldout_families("rle_multiset_aggregation"),
+        "remove_threshold_forgetting_filter_retains_exactness_loses_compression": _eval_ablation_on_heldout_families(
+            "threshold_forgetting_filter"
+        ),
+        "attribution_scope_note": (
+            "Cyclic run extraction, threshold filtering, constant step-delta updates, and RLE multiset aggregation "
+            "were supplied as grammar primitives in SynthesizedSegmentStructureProgram; the blind agent selected "
+            "and verified their parameters (target_bit, step_delta, thresh=|delta|*h, uniform flag) from anonymous "
+            "trajectories rather than inventing the RLE data structure ex nihilo."
+        ),
+    }
+
     return {
         "archive4_gate_and_mutation_ablations": full_gate_table,
+        "heldout_primitive_removal_ablations": primitive_removal_ablations,
         "clean_room_blind_proposer_audit": {
             "executed_before_evaluator_only_inspection": blind_doc["executed_before_evaluator_only_inspection"],
             "proposer_source_sha256": blind_doc["proposer_source_sha256"],
@@ -682,10 +781,53 @@ def run_w16c_rule136_information_benchmark() -> dict[str, Any]:
         _ = _bit_parallel_direct_query(bench_rings_int[0], n_bench, tq)
     direct_1000q_ms = (time.perf_counter() - t_dq0) * 1e3
 
+    # 8. `One_Cached_Direct_Rollout` (`Audit L123`: simulate once through max queried horizon `t_max = max(query_times)`
+    #    and cache `pop[t]` or `ring_at_h16` so Q=1..1000 queries on the SAME ring reuse the single rollout at equal query schedules!):
+    max_tq = max(query_times_1000)
+    t_cd_enc0 = time.perf_counter()
+    cached_traj_32: list[list[int]] = []
+    mask_1024 = (1 << n_bench) - 1
+    for x_init in bench_rings_int:
+        x = x_init
+        pops = [x.bit_count()]
+        for _ in range(max_tq):
+            x = (x & ((x >> 1) | ((x & 1) << (n_bench - 1)))) & mask_1024
+            pops.append(x.bit_count())
+        cached_traj_32.append(pops)
+    cached_rollout_encode_per_ring_ms = ((time.perf_counter() - t_cd_enc0) * 1e3) / 32.0
+    assert [cached_traj_32[0][tq] for tq in query_times_1000[:20]] == gt_first_ring
+    t_cd_q0 = time.perf_counter()
+    for tq in query_times_1000:
+        _ = cached_traj_32[0][tq]
+    cached_rollout_1000q_ms = (time.perf_counter() - t_cd_q0) * 1e3
+
+    # Also compute exact prefix-free variable-length Shannon empirical entropy lower bound on the 32 benchmark equivalence classes
+    # (`distinct from the 74-bit worst-case fixed-length partition identification bound ceil(log2(|P_16(1024)|))`!):
+    rank_counts: dict[int, int] = {}
+    for rk in ranks_32:
+        rank_counts[rk] = rank_counts.get(rk, 0) + 1
+    emp_probs = [c / 32.0 for c in rank_counts.values()]
+    emp_shannon_bits_32 = -sum(p * math.log2(p) for p in emp_probs)
+    # And compute W16b blind filtered RLE worst-case bits on a dense maximal-surviving-run n=1024 ring (`56` runs of length 17 separated by `0`):
+    worst_ring_1024 = tuple(1 if (i % 18) < 17 and i < 56 * 18 else 0 for i in range(n_bench))
+    worst_blind_bits = _blind_rle_stored_bits(prog_blind_16.encode(worst_ring_1024), h_bench)
+
     def _total_time_at_Q(setup_ms: float, enc_ms: float, q1000_ms: float, Q: int) -> float:
         return round(setup_ms + enc_ms + (q1000_ms * (Q / 1000.0)), 4)
 
     representations_n1024_h16 = {
+        "coding_regime_distinction": {
+            "worst_case_fixed_length_partition_identification_bound_bits": paths_fixed_bits,
+            "sample_32_empirical_partition_entropy_bits": round(emp_shannon_bits_32, 3),
+            "w16b_filtered_rle_variable_length_sample_mean_bits": round(blind_mean_bits, 2),
+            "w16b_filtered_rle_worst_case_56runs_len17_bits": worst_blind_bits,
+            "note": (
+                "74 bits = ceil(log2(P_16(1024) + 1)) is the worst-case fixed-length identification bound across "
+                "all 2^1024 rings, whereas 149.88 bits is the average prefix-free variable-length code length on "
+                "the 32-ring multi-scale pilot sample (whose worst-case 56-run ring takes "
+                f"{worst_blind_bits} variable-length bits vs 74 fixed-length partition-rank bits)."
+            ),
+        },
         "1_Exact_Partition_Rank_Paths_rule136": {
             "per_ring_bits": paths_fixed_bits,
             "ratio_to_information_lower_bound": 1.0,
@@ -733,6 +875,20 @@ def run_w16c_rule136_information_benchmark() -> dict[str, Any]:
             "total_ms_Q1": _total_time_at_Q(0.0, 0.0, direct_1000q_ms, 1),
             "total_ms_Q10": _total_time_at_Q(0.0, 0.0, direct_1000q_ms, 10),
             "total_ms_Q1000": _total_time_at_Q(0.0, 0.0, direct_1000q_ms, 1000),
+        },
+        "8_One_Cached_Direct_Rollout_Through_Max_Queried_Horizon": {
+            "per_ring_cached_trajectory_bits": (max_tq + 1) * 11,
+            "shared_table_bytes": 0,
+            "setup_ms": 0.0,
+            "encode_single_rollout_ms": round(cached_rollout_encode_per_ring_ms, 4),
+            "total_ms_Q1": _total_time_at_Q(0.0, cached_rollout_encode_per_ring_ms, cached_rollout_1000q_ms, 1),
+            "total_ms_Q10": _total_time_at_Q(0.0, cached_rollout_encode_per_ring_ms, cached_rollout_1000q_ms, 10),
+            "total_ms_Q1000": _total_time_at_Q(0.0, cached_rollout_encode_per_ring_ms, cached_rollout_1000q_ms, 1000),
+            "note": (
+                "Simulates the bit-parallel ring ONCE up to max(query_times)=111 (~0.02 ms) and answers Q=1..1000 "
+                "queries by O(1) array lookup; beats per-query re-simulation and filtered RLE on bounded-horizon "
+                "multi-query throughput while storing (t_max+1) counts instead of a horizon-independent invariant."
+            ),
         },
     }
 

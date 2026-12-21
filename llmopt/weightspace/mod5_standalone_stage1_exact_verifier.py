@@ -460,6 +460,10 @@ def build_partition_expected_keys_and_pair_counts(
 # ==============================================================================
 
 
+def _is_strict_int(v: Any) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
 def verify_stage1_quadrant_record_exact_int(
     s1: int,
     s2: int,
@@ -470,9 +474,15 @@ def verify_stage1_quadrant_record_exact_int(
     q_rec: tuple[Any, ...],
 ) -> bool:
     """Verify one quadrant `(sg1, sg2)` of a Stage-1 certificate in pure Python `int`."""
+    if not all(_is_strict_int(x) for x in (s1, s2, c1, c2, sg1, sg2)):
+        return False
+    if not isinstance(q_rec, tuple) or len(q_rec) < 3 or not _is_strict_int(q_rec[0]):
+        return False
     kind = q_rec[0]
     if kind == 0:
         # Constructive `dom1`: `(0, p, q, mu1_mask, mu2_mask)`
+        if len(q_rec) != 5 or not all(_is_strict_int(x) for x in q_rec[1:]):
+            return False
         _, p, q, mu1_mask, mu2_mask = q_rec
         if p not in CELLS_BY_CLASS[c1] or q not in CELLS_BY_CLASS[c2]:
             return False
@@ -525,17 +535,24 @@ def verify_stage1_quadrant_record_exact_int(
                 return False
         return True
 
-    if kind not in (1, 2):
+    if kind not in (1, 2) or len(q_rec) != 3:
         return False
     # `farkas19`: `(kind, D_int, [(col_j, X_j), ...])`
     _, d_val, weights = q_rec
+    if (not _is_strict_int(d_val)) or not isinstance(weights, (list, tuple)):
+        return False
     if d_val <= 0 or not weights or len(weights) > 19:
         return False
     cells1 = CELLS_BY_CLASS_TUP[c1]
     cells2 = CELLS_BY_CLASS_TUP[c2]
     acc = [0] * 19
     prev_col = -1
-    for col, x_val in weights:
+    for pair_w in weights:
+        if not isinstance(pair_w, (list, tuple)) or len(pair_w) != 2:
+            return False
+        col, x_val = pair_w
+        if (not _is_strict_int(col)) or (not _is_strict_int(x_val)):
+            return False
         if col <= prev_col or col < 0 or col >= 75 or x_val <= 0:
             return False
         prev_col = col
@@ -754,6 +771,274 @@ def parse_and_verify_ws1b_chunk_bytes(
         "farkas19_quadrants": farkas19_q,
         "accepted_keys": accepted_keys,
         "rejected_keys": rejected_keys,
+    }
+
+
+def reconcile_ws1b_chunk_byte_ledger(
+    buf: bytes,
+    expected_partition_id: int,
+    expected_chunk_idx: int | None = None,
+    *,
+    capture_record_offsets_limit: int = 8,
+) -> dict[str, Any]:
+    """Reconcile every single physical byte of a `WS1Bv001` binary chunk:
+      - `header_bytes`: 24 B (`<8siIII`: `magic, partition_id, chunk_idx, total_chunks, record_count`),
+      - `shared_orbit_prefix_bytes`: `10 B` (`<IIBB`: `s1, s2, c1, c2`) written ONCE per orbit (shared across its 4 quadrants),
+      - `dom1_total_bytes`: `11 B` per `kind=0` (`DOM1`) quadrant (`1 B` kind + `<BBII` `10 B`),
+      - `farkas19_total_bytes`: `10 B + 9 * nnz` per `kind=1` (`FARKAS19_INT64`) sparse dual quadrant (`1 B` kind + `int64 D` + `uint8 nnz` + `nnz * (uint8 col + int64 X)`), or `18 B + 17 * nnz` for `kind=2` (`int128`),
+      - `trailing_unparsed_bytes`: `n_bytes - cursor` (`MUST equal 0`),
+    while simultaneously verifying 100% of the integer Farkas obligations fail-closed."""
+    mv = memoryview(buf)
+    n_bytes = len(mv)
+    if n_bytes < WS1B_HEADER_STRUCT.size:
+        return {
+            "header_valid": False,
+            "chunk_bytes": n_bytes,
+            "header_bytes": 0,
+            "shared_orbit_prefix_bytes": 0,
+            "dom1_quadrants": 0,
+            "dom1_total_bytes": 0,
+            "farkas19_quadrants": 0,
+            "farkas19_int64_quadrants": 0,
+            "farkas19_int64_total_nnz": 0,
+            "farkas19_int128_quadrants": 0,
+            "farkas19_int128_total_nnz": 0,
+            "farkas19_total_bytes": 0,
+            "trailing_unparsed_bytes": n_bytes,
+            "unparseable_rows": 1,
+            "rejected_rows": 0,
+            "duplicate_in_chunk": 0,
+            "accepted_orbits": 0,
+            "sample_records": [],
+        }
+
+    magic, part_id, chunk_idx, total_chunks, rec_count = WS1B_HEADER_STRUCT.unpack_from(mv, 0)
+    if magic != WS1B_MAGIC or part_id != expected_partition_id or (
+        expected_chunk_idx is not None and chunk_idx != expected_chunk_idx
+    ):
+        return {
+            "header_valid": False,
+            "chunk_bytes": n_bytes,
+            "header_bytes": WS1B_HEADER_STRUCT.size,
+            "shared_orbit_prefix_bytes": 0,
+            "dom1_quadrants": 0,
+            "dom1_total_bytes": 0,
+            "farkas19_quadrants": 0,
+            "farkas19_int64_quadrants": 0,
+            "farkas19_int64_total_nnz": 0,
+            "farkas19_int128_quadrants": 0,
+            "farkas19_int128_total_nnz": 0,
+            "farkas19_total_bytes": 0,
+            "trailing_unparsed_bytes": n_bytes - WS1B_HEADER_STRUCT.size,
+            "unparseable_rows": max(1, int(rec_count) if magic == WS1B_MAGIC else 1),
+            "rejected_rows": 0,
+            "duplicate_in_chunk": 0,
+            "accepted_orbits": 0,
+            "sample_records": [],
+        }
+
+    off = WS1B_HEADER_STRUCT.size
+    prefix_bytes = 0
+    dom1_q = 0
+    dom1_bytes = 0
+    f19_q64 = 0
+    f19_nnz64 = 0
+    f19_q128 = 0
+    f19_nnz128 = 0
+    f19_bytes = 0
+    seen_local: set[int] = set()
+    dup_local = 0
+    rejected_rows = 0
+    unparseable_rows = 0
+    accepted_orbits = 0
+    sample_records: list[dict[str, Any]] = []
+
+    u32_pair_u8_pair = struct.Struct("<IIBB")
+    dom1_struct = struct.Struct("<BBII")
+
+    for rec_i in range(rec_count):
+        rec_start_off = off
+        if off + 10 > n_bytes:
+            unparseable_rows += 1
+            break
+        s1, s2, c1, c2 = u32_pair_u8_pair.unpack_from(mv, off)
+        off += 10
+        prefix_bytes += 10
+
+        q_recs: list[tuple[Any, ...]] = []
+        q_meta: list[dict[str, Any]] = []
+        parse_err = False
+        for qi in range(4):
+            q_off = off
+            if off >= n_bytes:
+                parse_err = True
+                break
+            kind = mv[off]
+            off += 1
+            if kind == 0:
+                if off + 10 > n_bytes:
+                    parse_err = True
+                    break
+                p, q, mu1, mu2 = dom1_struct.unpack_from(mv, off)
+                off += 10
+                dom1_q += 1
+                dom1_bytes += 11
+                q_recs.append((0, p, q, mu1, mu2))
+                if len(sample_records) < capture_record_offsets_limit:
+                    q_meta.append(
+                        {
+                            "quadrant_index": qi,
+                            "signs": list(QUADRANTS_4[qi]),
+                            "byte_offset": q_off,
+                            "byte_len": 11,
+                            "tag": "DOM1",
+                            "kind_byte": 0,
+                            "p_cell": p,
+                            "q_cell": q,
+                            "mu1_bitmask": mu1,
+                            "mu2_bitmask": mu2,
+                        }
+                    )
+            elif kind == 1:
+                if off + 9 > n_bytes:
+                    parse_err = True
+                    break
+                d_val = int.from_bytes(mv[off : off + 8], "little", signed=True)
+                nnz = mv[off + 8]
+                off += 9
+                if off + 9 * nnz > n_bytes:
+                    parse_err = True
+                    break
+                w_list: list[tuple[int, int]] = []
+                for _wi in range(nnz):
+                    col_j = mv[off]
+                    x_j = int.from_bytes(mv[off + 1 : off + 9], "little", signed=True)
+                    off += 9
+                    w_list.append((col_j, x_j))
+                q_b = 10 + 9 * nnz
+                f19_q64 += 1
+                f19_nnz64 += nnz
+                f19_bytes += q_b
+                q_recs.append((1, d_val, w_list))
+                if len(sample_records) < capture_record_offsets_limit:
+                    q_meta.append(
+                        {
+                            "quadrant_index": qi,
+                            "signs": list(QUADRANTS_4[qi]),
+                            "byte_offset": q_off,
+                            "byte_len": q_b,
+                            "tag": "FARKAS19_INT64",
+                            "kind_byte": 1,
+                            "D_int64": d_val,
+                            "nnz": nnz,
+                            "sparse_dual_entries": [[c_j, x_j] for c_j, x_j in w_list],
+                        }
+                    )
+            elif kind == 2:
+                if off + 17 > n_bytes:
+                    parse_err = True
+                    break
+                d_val = int.from_bytes(mv[off : off + 16], "little", signed=True)
+                nnz = mv[off + 16]
+                off += 17
+                if off + 17 * nnz > n_bytes:
+                    parse_err = True
+                    break
+                w_list = []
+                for _wi in range(nnz):
+                    col_j = mv[off]
+                    x_j = int.from_bytes(mv[off + 1 : off + 17], "little", signed=True)
+                    off += 17
+                    w_list.append((col_j, x_j))
+                q_b = 18 + 17 * nnz
+                f19_q128 += 1
+                f19_nnz128 += nnz
+                f19_bytes += q_b
+                q_recs.append((2, d_val, w_list))
+                if len(sample_records) < capture_record_offsets_limit:
+                    q_meta.append(
+                        {
+                            "quadrant_index": qi,
+                            "signs": list(QUADRANTS_4[qi]),
+                            "byte_offset": q_off,
+                            "byte_len": q_b,
+                            "tag": "FARKAS19_INT128",
+                            "kind_byte": 2,
+                            "D_int128": str(d_val),
+                            "nnz": nnz,
+                            "sparse_dual_entries": [[c_j, str(x_j)] for c_j, x_j in w_list],
+                        }
+                    )
+            else:
+                parse_err = True
+                break
+
+        if parse_err:
+            unparseable_rows += 1
+            break
+
+        key = (int(s1) << 32) | int(s2)
+        if key in seen_local:
+            dup_local += 1
+            continue
+        seen_local.add(key)
+
+        if not (0 <= c1 < c2 < 5 and 0 <= s1 <= s2 <= FULL_LINEAR_MASK):
+            rejected_rows += 1
+            continue
+
+        ok4 = all(
+            verify_stage1_quadrant_record_exact_int(s1, s2, c1, c2, QUADRANTS_4[qi][0], QUADRANTS_4[qi][1], q_recs[qi])
+            for qi in range(4)
+        )
+        if not ok4:
+            rejected_rows += 1
+        else:
+            accepted_orbits += 1
+            if len(sample_records) < capture_record_offsets_limit:
+                sample_records.append(
+                    {
+                        "record_index": rec_i,
+                        "record_byte_offset": rec_start_off,
+                        "record_byte_len": off - rec_start_off,
+                        "s1": s1,
+                        "s2": s2,
+                        "c1": c1,
+                        "c2": c2,
+                        "quadrants": q_meta,
+                    }
+                )
+
+    trailing = n_bytes - off
+    if trailing != 0:
+        unparseable_rows += 1
+
+    return {
+        "header_valid": True,
+        "partition_id": part_id,
+        "chunk_idx": chunk_idx,
+        "total_chunks": total_chunks,
+        "declared_record_count": rec_count,
+        "chunk_bytes": n_bytes,
+        "header_bytes": WS1B_HEADER_STRUCT.size,
+        "shared_orbit_prefix_bytes": prefix_bytes,
+        "dom1_quadrants": dom1_q,
+        "dom1_total_bytes": dom1_bytes,
+        "farkas19_quadrants": f19_q64 + f19_q128,
+        "farkas19_int64_quadrants": f19_q64,
+        "farkas19_int64_total_nnz": f19_nnz64,
+        "farkas19_int128_quadrants": f19_q128,
+        "farkas19_int128_total_nnz": f19_nnz128,
+        "farkas19_total_bytes": f19_bytes,
+        "trailing_unparsed_bytes": trailing,
+        "exact_byte_sum_matches_file": (
+            WS1B_HEADER_STRUCT.size + prefix_bytes + dom1_bytes + f19_bytes == n_bytes and trailing == 0
+        ),
+        "unparseable_rows": unparseable_rows,
+        "rejected_rows": rejected_rows,
+        "duplicate_in_chunk": dup_local,
+        "accepted_orbits": accepted_orbits,
+        "sample_records": sample_records,
     }
 
 

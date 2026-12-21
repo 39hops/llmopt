@@ -665,77 +665,203 @@ def standalone_second_checker_verify_bundle(
     Receives ONLY `(public_statement, manifest, compressed_witness)` — ZERO access to generator state,
     solver caches, or `phase_v4` / `phase_u3` helper functions — and reconstructs 100% of every public
     obligation fail-closed using pure Python `int` and `Fraction` arithmetic!"""
+    def _strict_int(val: Any, *, allow_decimal_str: bool = False) -> int:
+        if isinstance(val, bool) or isinstance(val, float):
+            raise TypeError("Float/bool forbidden in strict integer certificate")
+        if isinstance(val, int):
+            return val
+        if allow_decimal_str and isinstance(val, str):
+            s = val.strip()
+            if s and (s.isdigit() or (s[0] == "-" and len(s) > 1 and s[1:].isdigit())):
+                return int(s)
+        raise TypeError("Non-integer certificate field")
+
+    def _strict_frac(val: Any) -> Fraction:
+        if isinstance(val, bool) or isinstance(val, float):
+            raise TypeError("Float/bool forbidden in strict rational witness")
+        if isinstance(val, int):
+            return Fraction(val, 1)
+        if isinstance(val, str) and val.strip():
+            return Fraction(val.strip())
+        raise TypeError("Malformed rational witness")
+
     # 1. Quantifier & ambient dimension checks:
     if manifest.get("quantifier") != "forall" or public_statement.get("quantifier") != "forall":
         return {"verified": False, "error_code": "QUANTIFIER_STRENGTH_MISMATCH", "uncovered_obligations": 1}
-    amb_dim = int(public_statement.get("ambient_cone_dim", -1))
-    if amb_dim != 9 or int(manifest.get("ambient_cone_dim", -1)) != 9:
+    try:
+        amb_dim = _strict_int(public_statement.get("ambient_cone_dim", -1))
+        man_dim = _strict_int(manifest.get("ambient_cone_dim", -1))
+    except (TypeError, ValueError):
+        return {"verified": False, "error_code": "MALFORMED_AMBIENT_DIMENSION", "uncovered_obligations": 1}
+    if amb_dim != 9 or man_dim != 9:
         return {"verified": False, "error_code": "AMBIENT_DIMENSION_MISMATCH", "uncovered_obligations": 1}
-    if not bool(manifest.get("enforce_nonnegative_multipliers", False)):
+    if manifest.get("enforce_nonnegative_multipliers") is not True:
         return {"verified": False, "error_code": "DROPPED_HYPOTHESIS_NEGATIVE_MULTIPLIER", "uncovered_obligations": 1}
-    if not bool(manifest.get("require_strict_class_separation", False)):
+    if manifest.get("require_strict_class_separation") is not True:
         return {"verified": False, "error_code": "WEAKENED_STRICT_POSITIVITY", "uncovered_obligations": 1}
 
-    # 2. Verify V1 mixed-width Paley-12 Kronecker transpose witness from scratch:
-    v1_w = compressed_witness.get("v1_paley12_witness", {})
+    # 2. Verify V1 mixed-width Paley-12 Kronecker transpose witness from scratch (`H_12 in {-1, +1}^{12x12}`,
+    #    `H_12_inverse_left_factor == H_12^T`, `H_12^T * H_12 == 12 I_12`, and skew non-symmetry `H_12^T != H_12`!):
+    if "v1_paley12_witness" not in compressed_witness or not isinstance(compressed_witness["v1_paley12_witness"], dict):
+        return {"verified": False, "error_code": "MISSING_V1_PALEY12_WITNESS", "uncovered_obligations": 1}
+    v1_w = compressed_witness["v1_paley12_witness"]
     h12 = v1_w.get("H12", [])
     h12_inv_left = v1_w.get("H12_inverse_left_factor", [])
     if len(h12) != 12 or len(h12_inv_left) != 12 or any(len(r) != 12 for r in h12) or any(len(r) != 12 for r in h12_inv_left):
         return {"verified": False, "error_code": "V1_DIMENSION_MISMATCH", "uncovered_obligations": 1}
+    try:
+        h12_int = [[_strict_int(x) for x in row] for row in h12]
+        h12_inv_int = [[_strict_int(x) for x in row] for row in h12_inv_left]
+    except (TypeError, ValueError):
+        return {"verified": False, "error_code": "V1_NON_INTEGER_ENTRY", "uncovered_obligations": 1}
+    if any(x not in (-1, 1) for row in h12_int for x in row) or any(x not in (-1, 1) for row in h12_inv_int for x in row):
+        return {"verified": False, "error_code": "V1_NOT_HADAMARD_SIGN_MATRIX", "uncovered_obligations": 1}
+    has_skew_pair = False
     for i in range(12):
         for j in range(12):
-            ip = sum(int(h12_inv_left[i][k]) * int(h12[k][j]) for k in range(12))
-            if ip != (12 if i == j else 0):
+            if h12_inv_int[i][j] != h12_int[j][i]:
                 return {"verified": False, "error_code": "ADJOINT_TRANSPOSE_MISMATCH", "uncovered_obligations": 1}
+            if h12_int[i][j] != h12_int[j][i]:
+                has_skew_pair = True
+            ip = sum(h12_inv_int[i][k] * h12_int[k][j] for k in range(12))
+            if ip != (12 if i == j else 0):
+                return {"verified": False, "error_code": "ADJOINT_GRAM_MISMATCH", "uncovered_obligations": 1}
+    if not has_skew_pair:
+        return {"verified": False, "error_code": "V1_SYMMETRIC_MATRIX_SUBSTITUTION", "uncovered_obligations": 1}
 
-    # 3. Verify V6 projective inverse-domain interval guard witness:
-    v6_w = compressed_witness.get("v6_interval_witness", {})
-    v_lo = Fraction(str(v6_w.get("v_lo", "0")))
-    v_hi = Fraction(str(v6_w.get("v_hi", "0")))
-    claimed_finite = bool(v6_w.get("certified_finite_reciprocal", False))
-    if v_lo > v_hi:
+    # 3. Verify V6 projective inverse-domain interval guard witness (mandatory explicit witness & requested conclusion!):
+    if "v6_interval_witness" not in compressed_witness or not isinstance(compressed_witness["v6_interval_witness"], dict):
+        return {"verified": False, "error_code": "MISSING_V6_INTERVAL_WITNESS", "uncovered_obligations": 1}
+    v6_w = compressed_witness["v6_interval_witness"]
+    req_v6_keys = {"v_lo", "v_hi", "u_lo", "u_hi", "certified_finite_reciprocal"}
+    if not req_v6_keys.issubset(v6_w.keys()) or not isinstance(v6_w["certified_finite_reciprocal"], bool):
+        return {"verified": False, "error_code": "INCOMPLETE_V6_INTERVAL_WITNESS", "uncovered_obligations": 1}
+    try:
+        v_lo = _strict_frac(v6_w["v_lo"])
+        v_hi = _strict_frac(v6_w["v_hi"])
+        u_lo = _strict_frac(v6_w["u_lo"])
+        u_hi = _strict_frac(v6_w["u_hi"])
+    except (TypeError, ValueError, ZeroDivisionError):
         return {"verified": False, "error_code": "MALFORMED_INTERVAL", "uncovered_obligations": 1}
+    expected_v_lo = _strict_frac(public_statement.get("v6_expected_v_lo", "1/4"))
+    expected_v_hi = _strict_frac(public_statement.get("v6_expected_v_hi", "2"))
+    expected_finite = public_statement.get("v6_expect_certified_finite_reciprocal", True)
+    claimed_finite = v6_w["certified_finite_reciprocal"]
+    if v_lo > v_hi or v_lo != expected_v_lo or v_hi != expected_v_hi or claimed_finite is not expected_finite:
+        return {"verified": False, "error_code": "INTERVAL_OBLIGATION_MISMATCH", "uncovered_obligations": 1}
     if v_lo <= 0 <= v_hi:
         if claimed_finite:
             return {"verified": False, "error_code": "ZERO_IN_DENOMINATOR_INTERVAL", "uncovered_obligations": 1}
     else:
-        u_lo = Fraction(str(v6_w.get("u_lo", "0")))
-        u_hi = Fraction(str(v6_w.get("u_hi", "0")))
-        if not (u_lo <= Fraction(1, 1) / v_hi and Fraction(1, 1) / v_lo <= u_hi):
+        if not claimed_finite or u_lo > u_hi or not (u_lo <= Fraction(1, 1) / v_hi and Fraction(1, 1) / v_lo <= u_hi):
             return {"verified": False, "error_code": "RECIPROCAL_ENCLOSURE_INVALID", "uncovered_obligations": 1}
 
-    # 4. Verify V7 self-similar rotation-axis covariance witness on asymmetric probe point:
-    v7_w = compressed_witness.get("v7_rotation_witness", {})
-    r_mat = v7_w.get("R_step", [])
-    y_pt = [Fraction(str(x)) for x in v7_w.get("probe_y", ["1", "2", "3"])]
-    w_q0_rot = [Fraction(str(x)) for x in v7_w.get("field_q0_at_Ry_rotT", ["0", "0", "0"])]
-    w_q1 = [Fraction(str(x)) for x in v7_w.get("field_q1_at_y", ["0", "0", "0"])]
-    # Exact 90-deg z-rotation maps `(x, y, z) -> (-y, x, z)` and must satisfy R R^T = I_3, det = +1, and match w_q1:
-    if len(r_mat) != 3 or any(len(row) != 3 for row in r_mat):
+    # 4. Verify V7 self-similar proper SO(3) quarter-turn covariance witness on asymmetric probe point with bound field law!
+    if "v7_rotation_witness" not in compressed_witness or not isinstance(compressed_witness["v7_rotation_witness"], dict):
+        return {"verified": False, "error_code": "MISSING_V7_ROTATION_WITNESS", "uncovered_obligations": 1}
+    v7_w = compressed_witness["v7_rotation_witness"]
+    req_v7_keys = {
+        "R_step",
+        "R_step_T",
+        "det_R_step",
+        "rotation_order",
+        "action_convention",
+        "field_law_linear_matrix",
+        "probe_y",
+        "raw_field_q0_at_Ry",
+        "field_q0_at_Ry_rotT",
+        "field_q1_at_y",
+    }
+    if not req_v7_keys.issubset(v7_w.keys()):
+        return {"verified": False, "error_code": "INCOMPLETE_V7_ROTATION_WITNESS", "uncovered_obligations": 1}
+    if v7_w.get("action_convention") != "contravariant_R_T_of_q0_at_R_y":
+        return {"verified": False, "error_code": "V7_ACTION_CONVENTION_MISMATCH", "uncovered_obligations": 1}
+    try:
+        r_mat = [[_strict_frac(x) for x in row] for row in v7_w["R_step"]]
+        rt_mat = [[_strict_frac(x) for x in row] for row in v7_w["R_step_T"]]
+        l_mat = [[_strict_frac(x) for x in row] for row in v7_w["field_law_linear_matrix"]]
+        det_claimed = _strict_int(v7_w["det_R_step"])
+        rot_order = _strict_int(v7_w["rotation_order"])
+        y_pt = [_strict_frac(x) for x in v7_w["probe_y"]]
+        f_ry = [_strict_frac(x) for x in v7_w["raw_field_q0_at_Ry"]]
+        w_q0_rot = [_strict_frac(x) for x in v7_w["field_q0_at_Ry_rotT"]]
+        w_q1 = [_strict_frac(x) for x in v7_w["field_q1_at_y"]]
+    except (TypeError, ValueError, ZeroDivisionError):
+        return {"verified": False, "error_code": "V7_MALFORMED_WITNESS_VALUES", "uncovered_obligations": 1}
+
+    if (
+        len(r_mat) != 3
+        or any(len(row) != 3 for row in r_mat)
+        or len(rt_mat) != 3
+        or any(len(row) != 3 for row in rt_mat)
+        or len(l_mat) != 3
+        or any(len(row) != 3 for row in l_mat)
+        or len(y_pt) != 3
+        or len(f_ry) != 3
+        or len(w_q0_rot) != 3
+        or len(w_q1) != 3
+    ):
         return {"verified": False, "error_code": "V7_ROTATION_DIM_MISMATCH", "uncovered_obligations": 1}
+
     for i in range(3):
         for j in range(3):
-            g_ij = sum(Fraction(str(r_mat[i][k])) * Fraction(str(r_mat[j][k])) for k in range(3))
+            if rt_mat[i][j] != r_mat[j][i]:
+                return {"verified": False, "error_code": "V7_TRANSPOSE_MISMATCH", "uncovered_obligations": 1}
+            g_ij = sum(r_mat[i][k] * r_mat[j][k] for k in range(3))
             if g_ij != (Fraction(1, 1) if i == j else Fraction(0, 1)):
                 return {"verified": False, "error_code": "V7_NON_ORTHOGONAL_ROTATION", "uncovered_obligations": 1}
-    # Apply `R_step^T` to `field_q0_at_Ry` explicitly from `r_mat` and check covariance against `w_q1`:
-    f_ry = [Fraction(str(x)) for x in v7_w.get("raw_field_q0_at_Ry", ["0", "0", "0"])]
-    cov_pred = [sum(Fraction(str(r_mat[i][k])) * f_ry[k] for k in range(3)) for i in range(3)]
-    if cov_pred != w_q1 or w_q0_rot != w_q1 or len(y_pt) != 3:
+
+    det_exact = (
+        r_mat[0][0] * (r_mat[1][1] * r_mat[2][2] - r_mat[1][2] * r_mat[2][1])
+        - r_mat[0][1] * (r_mat[1][0] * r_mat[2][2] - r_mat[1][2] * r_mat[2][0])
+        + r_mat[0][2] * (r_mat[1][0] * r_mat[2][1] - r_mat[1][1] * r_mat[2][0])
+    )
+    if det_claimed != 1 or det_exact != Fraction(1, 1):
+        return {"verified": False, "error_code": "V7_IMPROPER_REFLECTION_DET_NOT_ONE", "uncovered_obligations": 1}
+
+    expected_rz90 = [
+        [Fraction(0), Fraction(-1), Fraction(0)],
+        [Fraction(1), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(1)],
+    ]
+    if rot_order != 4 or r_mat != expected_rz90:
+        return {"verified": False, "error_code": "V7_ROTATION_AXIS_OR_ANGLE_MISMATCH", "uncovered_obligations": 1}
+
+    exp_probe = [_strict_frac(x) for x in public_statement.get("v7_expected_probe_y", [1, 2, 3])]
+    if y_pt != exp_probe or abs(y_pt[0]) == abs(y_pt[1]) or len({y_pt[0], y_pt[1], y_pt[2]}) < 3:
+        return {"verified": False, "error_code": "V7_PROBE_POINT_MISMATCH_OR_SYMMETRIC", "uncovered_obligations": 1}
+
+    exp_l_mat = [[_strict_frac(x) for x in row] for row in public_statement.get("v7_field_law_linear_matrix", [[0, -2, 1], [2, 0, -3], [1, 3, 2]])]
+    if l_mat != exp_l_mat:
+        return {"verified": False, "error_code": "V7_FIELD_LAW_MISMATCH", "uncovered_obligations": 1}
+    ry_pt = [sum(r_mat[i][k] * y_pt[k] for k in range(3)) for i in range(3)]
+    expected_f_ry = [sum(l_mat[i][k] * ry_pt[k] for k in range(3)) for i in range(3)]
+    if f_ry != expected_f_ry:
+        return {"verified": False, "error_code": "V7_FIELD_EVALUATION_AT_RY_MISMATCH", "uncovered_obligations": 1}
+
+    cov_pred = [sum(rt_mat[i][k] * f_ry[k] for k in range(3)) for i in range(3)]
+    cov_wrong_r = [sum(r_mat[i][k] * f_ry[k] for k in range(3)) for i in range(3)]
+    if cov_pred == cov_wrong_r:
+        return {"verified": False, "error_code": "V7_DEGENERATE_PROBE_DOES_NOT_DISTINGUISH_R_FROM_RT", "uncovered_obligations": 1}
+    if cov_pred != w_q1 or w_q0_rot != w_q1:
         return {"verified": False, "error_code": "RECURRENCE_COVARIANCE_MISMATCH", "uncovered_obligations": 1}
 
     # 5. Reconstruct & verify 100% of the V4 Mod-5 H-cone certificate family from scratch!
     v4_w = compressed_witness.get("v4_hcone_family", {})
-    s1 = int(public_statement["v4_s1"])
-    s2 = int(public_statement["v4_s2"])
-    if int(v4_w.get("s1", -1)) != s1 or int(v4_w.get("s2", -1)) != s2:
+    try:
+        s1 = _strict_int(public_statement["v4_s1"])
+        s2 = _strict_int(public_statement["v4_s2"])
+        w_s1 = _strict_int(v4_w.get("s1", -1))
+        w_s2 = _strict_int(v4_w.get("s2", -1))
+        expected_chambers = {
+            (tuple(_strict_int(x) for x in ch[0]), tuple(_strict_int(x) for x in ch[1]))
+            for ch in public_statement["v4_expected_chambers"]
+        }
+        req_total_leaves = _strict_int(manifest["expected_reconstructed_leaf_cases"])
+    except (KeyError, TypeError, ValueError):
+        return {"verified": False, "error_code": "MALFORMED_PUBLIC_OR_FAMILY_HEADER", "uncovered_obligations": 1}
+    if w_s1 != s1 or w_s2 != s2:
         return {"verified": False, "error_code": "PUBLIC_MASK_MISMATCH", "uncovered_obligations": 1}
-
-    expected_chambers = {
-        (tuple(int(x) for x in ch[0]), tuple(int(x) for x in ch[1]))
-        for ch in public_statement["v4_expected_chambers"]
-    }
-    req_total_leaves = int(manifest["expected_reconstructed_leaf_cases"])
 
     # Build base `25 x 9` cone and ReLU activation matrices from scratch (`v_0 = 0` gauge):
     def _base_mats(mask: int) -> tuple[list[list[int]], list[list[int]]]:
@@ -787,11 +913,14 @@ def standalone_second_checker_verify_bundle(
                 d_neg = nd.get("d_neg", [])
                 if len(d_pos) != 9 or len(d_neg) != 9:
                     return False, "AMBIENT_DIMENSION_MISMATCH"
-                dp = [int(x) for x in d_pos]
-                dn = [int(x) for x in d_neg]
+                try:
+                    dp = [_strict_int(x) for x in d_pos]
+                    dn = [_strict_int(x) for x in d_neg]
+                    side = _strict_int(nd.get("side", 0))
+                except (TypeError, ValueError):
+                    return False, "NON_INTEGER_SPLIT_FIELD"
                 if all(x == 0 for x in dp) or any(dp[j] + dn[j] != 0 for j in range(9)):
                     return False, "NON_COMPLEMENTARY_SPLIT_NORMALS"
-                side = int(nd.get("side", 0))
                 if side == 1:
                     ok1, e1 = _walk(str(nd["pos_child"]), h1 + [dp], h2, depth + 1)
                     if not ok1:
@@ -813,8 +942,13 @@ def standalone_second_checker_verify_bundle(
                 d1 = [[0] * 9 for _ in range(5)]
                 d2 = [[0] * 9 for _ in range(5)]
                 for pair in l_nz:
-                    m_i = int(pair[0])
-                    lv = int(pair[1])
+                    if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+                        return False, "MALFORMED_LEAF_PAIR"
+                    try:
+                        m_i = _strict_int(pair[0])
+                        lv = _strict_int(pair[1], allow_decimal_str=True)
+                    except (TypeError, ValueError):
+                        return False, "NON_INTEGER_LEAF_MULTIPLIER"
                     if m_i < 0 or m_i >= 100:
                         return False, "OOB_PAIR_INDEX"
                     if lv < 0:
@@ -862,7 +996,13 @@ def standalone_second_checker_verify_bundle(
                         c2[j] += d2[cls2][j]
                     f1 = [0] * 9
                     for r_pair in mu1[q]:
-                        r_i, mv = int(r_pair[0]), int(r_pair[1])
+                        if not isinstance(r_pair, (list, tuple)) or len(r_pair) != 2:
+                            return False, "MALFORMED_MU_PAIR"
+                        try:
+                            r_i = _strict_int(r_pair[0])
+                            mv = _strict_int(r_pair[1], allow_decimal_str=True)
+                        except (TypeError, ValueError):
+                            return False, "NON_INTEGER_FARKAS_MULTIPLIER"
                         if mv < 0:
                             return False, "DROPPED_HYPOTHESIS_NEGATIVE_MULTIPLIER"
                         if r_i < 0 or r_i >= len(h1) or len(h1[r_i]) != 9:
@@ -875,7 +1015,13 @@ def standalone_second_checker_verify_bundle(
 
                     f2 = [0] * 9
                     for r_pair in mu2[q]:
-                        r_i, mv = int(r_pair[0]), int(r_pair[1])
+                        if not isinstance(r_pair, (list, tuple)) or len(r_pair) != 2:
+                            return False, "MALFORMED_MU_PAIR"
+                        try:
+                            r_i = _strict_int(r_pair[0])
+                            mv = _strict_int(r_pair[1], allow_decimal_str=True)
+                        except (TypeError, ValueError):
+                            return False, "NON_INTEGER_FARKAS_MULTIPLIER"
                         if mv < 0:
                             return False, "DROPPED_HYPOTHESIS_NEGATIVE_MULTIPLIER"
                         if r_i < 0 or r_i >= len(h2) or len(h2[r_i]) != 9:
@@ -985,24 +1131,44 @@ def standalone_second_checker_verify_bundle(
 def run_second_checker_mutations_and_worked_example(
     target_doc: dict[str, Any],
     compression_res: dict[str, Any],
+    *,
+    repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Run the standalone second checker (`V9.2`) on the clean compressed bundle, all 9 required negative
-    mutations, and 3 valid equivalent rewrites, accounting for decoder source size, replay time, and peak RSS."""
+    mutations + all 6 Round-2 audit substitutions (`15 / 15` rejected!), and 3 valid equivalent rewrites,
+    regenerating `v4_expected_chambers` independently upstream from Stage-3 extreme-ray screening."""
     h12 = _paley12_exact_int()
     h12_t = [[h12[j][i] for j in range(12)] for i in range(12)]
     mode3_w = compression_res["mode3_compressed_witness"]
 
+    eff_root = repo_root if repo_root is not None else Path(__file__).resolve().parents[2]
+    specs_358 = build_expected_358_specs_exact_python(eff_root)
+    orbit_idx = int(target_doc["orbit_idx"])
+    spec_orb = specs_358[orbit_idx]
+    assert spec_orb.s1 == int(target_doc["s1"]) and spec_orb.s2 == int(target_doc["s2"])
+    independently_regenerated_chambers = [[list(ck[0]), list(ck[1])] for ck in sorted(spec_orb.expected_chambers)]
+
+    r_step = [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
+    r_step_t = [[0, 1, 0], [-1, 0, 0], [0, 0, 1]]
+    field_law_matrix = [[0, -2, 1], [2, 0, -3], [1, 3, 2]]
+
     public_stmt = {
-        "theorem_bundle_id": "PHASE_V9_PUBLIC_BUNDLE_0",
+        "theorem_bundle_id": "PHASE_V9_PUBLIC_BUNDLE_1_UPSTREAM_PINNED",
         "quantifier": "forall",
         "ambient_cone_dim": 9,
-        "v4_orbit_idx": int(target_doc["orbit_idx"]),
-        "v4_s1": int(target_doc["s1"]),
-        "v4_s2": int(target_doc["s2"]),
-        "v4_expected_chambers": [[ct["inv_pi"], ct["inv_sig"]] for ct in target_doc["chamber_trees"]],
+        "v4_orbit_idx": orbit_idx,
+        "v4_s1": int(spec_orb.s1),
+        "v4_s2": int(spec_orb.s2),
+        "v4_expected_chambers": independently_regenerated_chambers,
+        "v4_expected_chambers_source": "upstream_independent_stage3_extreme_ray_regeneration",
+        "v6_expected_v_lo": "1/4",
+        "v6_expected_v_hi": "2",
+        "v6_expect_certified_finite_reciprocal": True,
+        "v7_expected_probe_y": [1, 2, 3],
+        "v7_field_law_linear_matrix": field_law_matrix,
     }
     manifest = {
-        "schema": "V9_PROOF_MAP_MANIFEST_1",
+        "schema": "V9_PROOF_MAP_MANIFEST_2_STRICT",
         "quantifier": "forall",
         "ambient_cone_dim": 9,
         "enforce_nonnegative_multipliers": True,
@@ -1019,11 +1185,16 @@ def run_second_checker_mutations_and_worked_example(
             "certified_finite_reciprocal": True,
         },
         "v7_rotation_witness": {
-            "R_step": [[0, -1, 0], [1, 0, 0], [0, 0, 1]],
-            "probe_y": ["1", "2", "3"],
-            "raw_field_q0_at_Ry": ["5", "-7", "11"],
-            "field_q0_at_Ry_rotT": ["7", "5", "11"],
-            "field_q1_at_y": ["7", "5", "11"],
+            "R_step": r_step,
+            "R_step_T": r_step_t,
+            "det_R_step": 1,
+            "rotation_order": 4,
+            "action_convention": "contravariant_R_T_of_q0_at_R_y",
+            "field_law_linear_matrix": field_law_matrix,
+            "probe_y": [1, 2, 3],
+            "raw_field_q0_at_Ry": [1, -13, 7],
+            "field_q0_at_Ry_rotT": [-13, -1, 7],
+            "field_q1_at_y": [-13, -1, 7],
         },
         "v4_hcone_family": copy.deepcopy(mode3_w),
     }
@@ -1102,6 +1273,53 @@ def run_second_checker_mutations_and_worked_example(
     w_m9["v4_hcone_family"]["dag_nodes"][leaf_nid]["mu1"][q_ne][0][1] = "-1"
     r9 = standalone_second_checker_verify_bundle(public_stmt, manifest, w_m9)
     mutations["9_dropped_theorem_assumption"] = {"rejected": not r9["verified"], "error_code": r9["error_code"]}
+
+    # 10. Audit Round-2 substitution A: Replace Paley-12 & transpose with I and 12I:
+    w_m10 = copy.deepcopy(clean_witness)
+    w_m10["v1_paley12_witness"] = {
+        "H12": [[1 if i == j else 0 for j in range(12)] for i in range(12)],
+        "H12_inverse_left_factor": [[12 if i == j else 0 for j in range(12)] for i in range(12)],
+    }
+    r10 = standalone_second_checker_verify_bundle(public_stmt, manifest, w_m10)
+    mutations["10_audit_paley_replaced_by_I_12I"] = {"rejected": not r10["verified"], "error_code": r10["error_code"]}
+
+    # 11. Audit Round-2 substitution B: Improper reflection (`det = -1`) with consistent vector adjustment:
+    w_m11 = copy.deepcopy(clean_witness)
+    w_m11["v7_rotation_witness"]["R_step"] = [[0, -1, 0], [1, 0, 0], [0, 0, -1]]
+    w_m11["v7_rotation_witness"]["R_step_T"] = [[0, 1, 0], [-1, 0, 0], [0, 0, -1]]
+    w_m11["v7_rotation_witness"]["raw_field_q0_at_Ry"] = [-5, 5, -5]
+    w_m11["v7_rotation_witness"]["field_q0_at_Ry_rotT"] = [5, 5, 5]
+    w_m11["v7_rotation_witness"]["field_q1_at_y"] = [5, 5, 5]
+    r11 = standalone_second_checker_verify_bundle(public_stmt, manifest, w_m11)
+    mutations["11_audit_improper_reflection"] = {"rejected": not r11["verified"], "error_code": r11["error_code"]}
+
+    # 12. Audit Round-2 substitution C: Symmetric evaluation point `[900, 900, 900]`:
+    w_m12 = copy.deepcopy(clean_witness)
+    w_m12["v7_rotation_witness"]["probe_y"] = [900, 900, 900]
+    r12 = standalone_second_checker_verify_bundle(public_stmt, manifest, w_m12)
+    mutations["12_audit_symmetric_probe_900"] = {"rejected": not r12["verified"], "error_code": r12["error_code"]}
+
+    # 13. Audit Round-2 substitution D: Delete `v6_interval_witness` altogether:
+    w_m13 = copy.deepcopy(clean_witness)
+    del w_m13["v6_interval_witness"]
+    r13 = standalone_second_checker_verify_bundle(public_stmt, manifest, w_m13)
+    mutations["13_audit_deleted_interval_witness"] = {"rejected": not r13["verified"], "error_code": r13["error_code"]}
+
+    # 14. Audit Round-2 substitution E: Supply `R_step @ q0(Ry)` (`[13, 1, 7]`) instead of `R_step^T @ q0(Ry)` (`[-13, -1, 7]`):
+    w_m14 = copy.deepcopy(clean_witness)
+    w_m14["v7_rotation_witness"]["field_q0_at_Ry_rotT"] = [13, 1, 7]
+    w_m14["v7_rotation_witness"]["field_q1_at_y"] = [13, 1, 7]
+    r14 = standalone_second_checker_verify_bundle(public_stmt, manifest, w_m14)
+    mutations["14_audit_wrong_action_R_instead_of_RT"] = {"rejected": not r14["verified"], "error_code": r14["error_code"]}
+
+    # 15. Audit Round-2 substitution F: Drop one chamber from `target_doc` witness while upstream `public_stmt` pins all expected chambers:
+    w_m15 = copy.deepcopy(clean_witness)
+    if w_m15["v4_hcone_family"].get("symmetry_transport_certificates"):
+        w_m15["v4_hcone_family"]["symmetry_transport_certificates"].pop()
+    else:
+        w_m15["v4_hcone_family"]["representative_chambers"].pop()
+    r15 = standalone_second_checker_verify_bundle(public_stmt, manifest, w_m15)
+    mutations["15_audit_dropped_witness_chamber_vs_upstream_pin"] = {"rejected": not r15["verified"], "error_code": r15["error_code"]}
 
     all_9_rejected = all(v["rejected"] for v in mutations.values())
     assert all_9_rejected, f"Some mutation was not rejected: {mutations}"
@@ -2303,7 +2521,7 @@ def run_phase_v9_checkable_proof_map_study(repo_root: Path) -> dict[str, Any]:
     core_five = verify_core_five_proof_nodes_with_axiom_and_exact_math(repo_root)
     donor_doc, target_doc = _load_or_build_v4_507375_certificate_pair(repo_root)
     comp_five = compress_v4_certificate_family_all_five_modes(donor_doc, target_doc)
-    second_chk = run_second_checker_mutations_and_worked_example(target_doc, comp_five)
+    second_chk = run_second_checker_mutations_and_worked_example(target_doc, comp_five, repo_root=repo_root)
     lit_patterns = run_controlled_literature_pattern_tests()
     self_disc = run_heldout_self_discovery_lemma_benchmark()
     lean_260 = verify_lean_phase_v_and_cumulative_260(repo_root)

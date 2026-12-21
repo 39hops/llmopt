@@ -156,12 +156,18 @@ def replay_u3_hcone_96_closures_bijection(repo_root: Path) -> dict[str, Any]:
             rays_by_mask[sp.s1], rays_by_mask[sp.s2], inv_pi, inv_sig, nodes
         )
 
+    pinned_cap750_sha = "d319f8162fdf3c2511ebc5000b70f52a1c56bcdca86c181af42cfe346b6330b1"
+    pinned_tier1_15000_sha = "13675ba2f6feca76756fcb0c35d572038c96c1e88abc2b1b70c371a59705e8ea"
+    pinned_tier2_50000_sha = "b2f49f578ca610d7910d2810abbadccec467eaa37bfccfe042bac306315e0129"
+    pinned_u3_hcone_sha = "fffa0022d169a3e7140b63c989604315fdeca443d6ee652c0b1c4f58e6b9ec02"
+
     cap750_res = validate_stage4_stream_bijection(
         repo_root / "logs" / "mod5_stage4_2026_12_18t" / "stage4_358_certs_cap750.jsonl",
         specs_358,
         _vcone_tree_verifier,
         expected_entering_ids=set(specs_358.keys()),
         tree_list_key="perm_trees",
+        expected_cache_binding={"expected_stream_sha256": pinned_cap750_sha},
         tier_label="t2_cap750",
         strict_fail_closed=True,
     )
@@ -174,6 +180,7 @@ def replay_u3_hcone_96_closures_bijection(repo_root: Path) -> dict[str, Any]:
         _vcone_tree_verifier,
         expected_entering_ids=set(cap750_res["explicit_unknown_ids_sorted"]),
         tree_list_key="perm_trees",
+        expected_cache_binding={"expected_stream_sha256": pinned_tier1_15000_sha},
         tier_label="t_addendum_tier1_cap15000",
         strict_fail_closed=True,
     )
@@ -186,6 +193,7 @@ def replay_u3_hcone_96_closures_bijection(repo_root: Path) -> dict[str, Any]:
         _vcone_tree_verifier,
         expected_entering_ids=set(tier1_res["explicit_unknown_ids_sorted"]),
         tree_list_key="perm_trees",
+        expected_cache_binding={"expected_stream_sha256": pinned_tier2_50000_sha},
         tier_label="t_addendum_tier2_cap50000",
         strict_fail_closed=True,
     )
@@ -198,6 +206,7 @@ def replay_u3_hcone_96_closures_bijection(repo_root: Path) -> dict[str, Any]:
         raise RuntimeError(f"Independent pair count of V0.1 101 unknown orbits gave {entering_pairs} != 18500")
 
     hcone_jsonl = repo_root / "logs" / "mod5_u3_hcone_2026_12_19u" / "hcone_101_orbits_cap4000_d36.jsonl"
+    hcone_binding = {"expected_stream_sha256": pinned_u3_hcone_sha}
 
     def _hcone_tree_verifier(
         sp: ExpectedOrbitSpec, inv_pi: list[int], inv_sig: list[int], nodes: list[dict[str, Any]]
@@ -210,6 +219,7 @@ def replay_u3_hcone_96_closures_bijection(repo_root: Path) -> dict[str, Any]:
         _hcone_tree_verifier,
         expected_entering_ids=entering_101_set,
         tree_list_key="chamber_trees",
+        expected_cache_binding=hcone_binding,
         tier_label="u3_hcone_cap4000_d36",
         strict_fail_closed=True,
     )
@@ -219,6 +229,7 @@ def replay_u3_hcone_96_closures_bijection(repo_root: Path) -> dict[str, Any]:
         _hcone_tree_verifier,
         expected_entering_ids=entering_101_set,
         tree_list_key="chamber_trees",
+        valid_cache_binding=hcone_binding,
     )
 
     rem_ids = v_res["explicit_unknown_ids_sorted"]
@@ -534,9 +545,14 @@ def build_v0_closure_rows(corrected_t_head: str, integrated_v_merge_head: str) -
     ]
 
 
-def run_phase_v0_audit_closure(repo_root: Path) -> dict[str, Any]:
+def run_phase_v0_audit_closure(
+    repo_root: Path,
+    *,
+    out_filename: str = "phase_v0_audit_closure_v1_repaired0.json",
+    verify_ledger: bool = True,
+) -> dict[str, Any]:
     """Run all live V0 Phase U integration checks, verify historical locks, superseding receipts, and
-    cross-field claim ledger, and emit `logs/research_2026_12_19v/phase_v0_audit_closure.json`."""
+    cross-field claim ledger, and emit `logs/research_2026_12_19v/<out_filename>`."""
     t0 = time.perf_counter()
     code_sha = _sha256_file(Path(__file__).resolve())
 
@@ -605,17 +621,17 @@ def run_phase_v0_audit_closure(repo_root: Path) -> dict[str, Any]:
     ):
         raise RuntimeError(f"U3 H-cone bijection replay failed: {u3_bijection_replay}")
 
-    # 6. Verify all 72 claims in merged claim ledger:
+    # 6. Verify claims in merged claim ledger when requested:
     ledger_obj = json.loads((repo_root / "docs" / "phase_s_t_claim_ledger.json").read_text(encoding="utf-8"))
     ledger_check = verify_claim_ledger(ledger_obj, repo_root)
-    if not ledger_check["all_passed"]:
+    if verify_ledger and not ledger_check["all_passed"]:
         raise RuntimeError(f"Claim ledger verification failed: {ledger_check['failed_claims']}")
 
     # 7. Build and validate complete 20-item closure table:
     closure_rows = build_v0_closure_rows(corrected_t_head, current_v_head)
     out_dir = repo_root / "logs" / "research_2026_12_19v"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "phase_v0_audit_closure.json"
+    out_path = out_dir / out_filename
 
     payload: dict[str, Any] = {
         "experiment_id": "phase_v0_pr33_and_phase_u_audit_closure_2026_12_19v",
