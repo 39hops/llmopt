@@ -1514,6 +1514,37 @@ def run_w4b_w4c_live_token_skipping_benchmarks(model: Any, tok: Any) -> dict[str
     }
 
 
+def classify_prefix_divergence(
+    gold_tokens: list[int],
+    emitted_tokens: list[int],
+    gold_margins: list[float],
+) -> dict[str, Any]:
+    """Separate first divergence position, margin at first divergence, post-divergence suffix changes,
+    and EOS length difference (`X0.3`)."""
+    n_min = min(len(gold_tokens), len(emitted_tokens))
+    first_div = next((i for i in range(n_min) if gold_tokens[i] != emitted_tokens[i]), None)
+    if first_div is None:
+        return {
+            "pre_divergence_exact_len": n_min,
+            "first_divergence_pos": None,
+            "first_divergence_margin": None,
+            "post_divergence_suffix_changes": 0,
+            "eos_length_diff": abs(len(gold_tokens) - len(emitted_tokens)),
+            "total_changed_positions_incl_len": abs(len(gold_tokens) - len(emitted_tokens)),
+        }
+    suffix_chg = sum(1 for i in range(first_div + 1, n_min) if gold_tokens[i] != emitted_tokens[i])
+    margin = float(gold_margins[min(first_div, len(gold_margins) - 1)]) if gold_margins else None
+    len_diff = abs(len(gold_tokens) - len(emitted_tokens))
+    return {
+        "pre_divergence_exact_len": int(first_div),
+        "first_divergence_pos": int(first_div),
+        "first_divergence_margin": round(margin, 6) if margin is not None else None,
+        "post_divergence_suffix_changes": int(suffix_chg),
+        "eos_length_diff": int(len_diff),
+        "total_changed_positions_incl_len": int(1 + suffix_chg + len_diff),
+    }
+
+
 def run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model: Any, tok: Any) -> dict[str, Any]:
     """Round-2 Audit `Carbon handoff #5`:
     Before more Koopman training, isolate draft compute cost vs draft acceptance rate vs `(k+1)`-token target
@@ -1642,10 +1673,11 @@ def run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model: Any, tok: A
         gold_tokens_by_p[p_idx] = g_toks
         gold_margins_by_p[p_idx] = g_margins
 
-        # Precompute actual Koopman proposals at every prefix length `pos = 1..len(g_toks)-1` for `k in (1, 2, 4, 8)`:
+        # Precompute actual Koopman proposals keyed by EXACT prefix tuple `tuple(g_toks[:pos_l])`
+        # so replay stops precomputed-spine credit the instant a prefix diverges (`X0.3`)!
         one_m = mx.ones((1,), dtype=mx.float16)
         for k_h in (1, 2, 4, 8):
-            draft_map: dict[int, list[int]] = {}
+            draft_map: dict[tuple[int, ...], list[int]] = {}
             for pos_l, h_pr in h_before_pos.items():
                 if pos_l >= len(g_toks):
                     continue
@@ -1657,7 +1689,7 @@ def run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model: Any, tok: A
                 lgs_p = qwen_project_logits(model, hs_p)
                 d_mx = mx.argmax(lgs_p[0], axis=-1)
                 mx.eval(d_mx)
-                draft_map[pos_l] = [int(x) for x in np.array(d_mx).tolist()]
+                draft_map[tuple(g_toks[:pos_l])] = [int(x) for x in np.array(d_mx).tolist()]
             precomputed_koopman_drafts_by_p_and_k[(p_idx, k_h)] = draft_map
 
     # Time Ordinary Sequential reference once across all 12 prompts:
@@ -1719,6 +1751,15 @@ def run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model: Any, tok: A
         _ = _target_forward_with_hidden(mx.array([p_ids], dtype=mx.int32), c_fresh)
         for tk_i in committed_now[:-1]:
             _ = _target_forward_with_hidden(mx.array([[tk_i]], dtype=mx.int32), c_fresh)
+        # Separate pure `trim_prompt_cache` exactness (`0.0` diff vs pre-speculation snapshot) from FP16 block-GEMM vs 1-token GEMV drift:
+        c_snap = make_prompt_cache(model)
+        _ = _target_forward_with_hidden(mx.array([p_ids], dtype=mx.int32), c_snap)
+        snap_off_before = int(c_snap[0].offset)
+        snap_k0 = np.array(c_snap[0].keys[:, :, :snap_off_before, :].astype(mx.float32))
+        _ = _target_forward_with_hidden(mx.array([[gt_t[0], gt_t[1], 99991, 99992]], dtype=mx.int32), c_snap)
+        trim_prompt_cache(c_snap, 4)
+        snap_off_after = int(c_snap[0].offset)
+        pure_trim_kv_diff = float(np.max(np.abs(np.array(c_snap[0].keys[:, :, :snap_off_after, :].astype(mx.float32)) - snap_k0)))
         # Compare next-step cache offset, KV tensor slice diff, and next-step logits:
         lg_rb_next, _ = _target_forward_with_hidden(mx.array([[committed_now[-1]]], dtype=mx.int32), c_rb)
         lg_fr_next, _ = _target_forward_with_hidden(mx.array([[committed_now[-1]]], dtype=mx.int32), c_fresh)
@@ -1742,6 +1783,8 @@ def run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model: Any, tok: A
             {
                 "prompt_idx": p_idx,
                 "offset_after_next_step_matches": off_rb == off_fr,
+                "pure_trim_prompt_cache_kv_diff": pure_trim_kv_diff,
+                "block_gemm_vs_gemv_kv_cache_max_abs_diff": round(kv_max_diff, 6),
                 "kv_cache_max_abs_diff_vs_sequential": round(kv_max_diff, 6),
                 "next_step_logit_max_abs_diff_vs_sequential": round(next_lg_diff, 6),
                 "next_greedy_token_matches": int(mx.argmax(lg_rb_next[0, -1]).item()) == int(mx.argmax(lg_fr_next[0, -1]).item()),
@@ -1786,14 +1829,29 @@ def run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model: Any, tok: A
                     t_comm = em[-1]
                     pos_cur = len(em)
 
+                    em_key = tuple(em)
                     if r_arm == "Perfect_Oracle_Draft_Free":
-                        # Zero draft time: supply exact target greedy tokens `[gold_t[pos_cur .. pos_cur + k_u - 1]]`!
-                        d_toks = gold_t[pos_cur : pos_cur + k_u]
+                        # Only supply precomputed gold continuation while prefix `tuple(em)` matches gold exactly!
+                        # On FP16-tie divergence, stop precomputed credit and recompute exact next greedy tokens live (out-of-clock).
+                        if em_key == tuple(gold_t[:pos_cur]):
+                            d_toks = gold_t[pos_cur : pos_cur + k_u]
+                        else:
+                            c_tmp_or = make_prompt_cache(model)
+                            lg_o0, _ = _target_forward_with_hidden(mx.array([p_ids + em], dtype=mx.int32), c_tmp_or)
+                            d_toks = []
+                            cur_o = int(mx.argmax(lg_o0[0, -1]).item())
+                            d_toks.append(cur_o)
+                            for _ in range(k_u - 1):
+                                lg_os, _ = _target_forward_with_hidden(mx.array([[cur_o]], dtype=mx.int32), c_tmp_or)
+                                cur_o = int(mx.argmax(lg_os[0, -1]).item())
+                                d_toks.append(cur_o)
                     elif r_arm == "Actual_Koopman_Draft_Free_Replay":
-                        # Zero draft time: supply precomputed actual Koopman proposal for `pos_cur`!
-                        d_toks = koop_map.get(pos_cur, [])[:k_u]
-                        if not d_toks:
-                            # Only happens if fp16 block verify diverged from sequential prefix at a low-margin step:
+                        # Zero draft time: look up precomputed actual Koopman proposal by EXACT prefix `tuple(em)`.
+                        # Recompute out-of-clock on the live prefix if FP16 block verify diverged at a near-tie!
+                        hit_pre = koop_map.get(em_key)
+                        if hit_pre is not None:
+                            d_toks = hit_pre[:k_u]
+                        else:
                             e_c = model.model.embed_tokens(mx.array([t_comm], dtype=mx.int32))[0].astype(mx.float16)
                             psi_v = mx.concatenate([h_prev[0].astype(mx.float16), e_c, mx.ones((1,), dtype=mx.float16)], axis=0)[None, :]
                             hs_p = mx.concatenate([psi_v @ K_powers_8_mx[j] for j in range(k_u)], axis=0)[None, :, :]
@@ -1867,6 +1925,7 @@ def run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model: Any, tok: A
                         break
 
                 tot_ms = (time.perf_counter() - t_p0) * 1e3
+                div_info = classify_prefix_divergence(gold_t, em, gold_m)
                 chg_pos = [i for i in range(min(len(gold_t), len(em))) if gold_t[i] != em[i]]
                 chg_m = [round(float(gold_m[min(i, len(gold_m) - 1)]), 6) for i in chg_pos]
                 p_rows.append(
@@ -1882,7 +1941,8 @@ def run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model: Any, tok: A
                         "cache_rollback_ms": round(rb_ms, 3),
                         "total_wall_ms": round(tot_ms, 3),
                         "tok_per_s": round(len(em) / (tot_ms * 1e-3), 2),
-                        "changed_greedy_token_count": len(chg_pos) + abs(len(gold_t) - len(em)),
+                        "changed_greedy_token_count": div_info["total_changed_positions_incl_len"],
+                        "divergence_decomposition": div_info,
                         "changed_token_margins": chg_m[:5],
                     }
                 )
@@ -1922,12 +1982,50 @@ def run_w4d_bottleneck_isolation_free_and_oracle_draft_replay(model: Any, tok: A
     else:
         primary_bottleneck = "DRAFT_IMPLEMENTATION_AND_VOCABULARY_READOUT_COST"
 
+    # Forced identical-prefix microbenchmark (`X0.3`): measures pure block-verify cost on identical forced gold prefixes (`0` divergence by construction!)
+    forced_prefix_micro: dict[str, Any] = {}
+    for k_f in (1, 2, 4, 8):
+        tot_seq_ms = 0.0
+        tot_blk_ms = 0.0
+        tot_toks = 0
+        for p_idx in range(len(test_items)):
+            p_ids = list(tok.encode(test_items[p_idx][1]))
+            gt_t = gold_tokens_by_p[p_idx]
+            n_st = min(16, len(gt_t) - 1)
+            c_sq = make_prompt_cache(model)
+            _ = _target_forward_with_hidden(mx.array([p_ids], dtype=mx.int32), c_sq)
+            ts0 = time.perf_counter()
+            for idx_s in range(n_st):
+                lg_f, _ = _target_forward_with_hidden(mx.array([[gt_t[idx_s]]], dtype=mx.int32), c_sq)
+                mx.eval(lg_f)
+            tot_seq_ms += (time.perf_counter() - ts0) * 1e3
+
+            c_bl = make_prompt_cache(model)
+            _ = _target_forward_with_hidden(mx.array([p_ids], dtype=mx.int32), c_bl)
+            tb0 = time.perf_counter()
+            pos_b = 0
+            while pos_b < n_st:
+                chunk_b = gt_t[pos_b : min(n_st, pos_b + k_f + 1)]
+                lg_bl, _ = _target_forward_with_hidden(mx.array([chunk_b], dtype=mx.int32), c_bl)
+                mx.eval(lg_bl)
+                pos_b += len(chunk_b)
+            tot_blk_ms += (time.perf_counter() - tb0) * 1e3
+            tot_toks += n_st
+        forced_prefix_micro[str(k_f)] = {
+            "total_forced_tokens": tot_toks,
+            "sequential_1tok_ms": round(tot_seq_ms, 3),
+            "forced_block_ms": round(tot_blk_ms, 3),
+            "perfect_forced_prefix_speedup_x": round(tot_seq_ms / max(1e-9, tot_blk_ms), 4),
+            "prefix_divergences": 0,
+        }
+
     return {
         "ordinary_sequential_reference": {
             "mean_tok_per_s": round(ord_mean_tps, 2),
             "per_prompt_records": ord_records,
         },
         "post_rollback_next_cache_state_checks": post_rollback_cache_checks,
+        "forced_identical_prefix_microbenchmark": forced_prefix_micro,
         "by_draft_horizon_k": by_k_results,
         "bottleneck_diagnosis_k4": {
             "perfect_oracle_free_draft_speedup_x": perf_k4,

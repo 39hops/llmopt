@@ -2324,7 +2324,33 @@ def reload_and_score_w13_v1bfly_checkpoint(
     raise ValueError(f"Unsupported W13 op_kind={op_kind}")
 
 
-def run_phase_w13_round2_audit_reconciliation(repo_root: Path, out_receipt_path: Path) -> dict[str, Any]:
+def verify_w13_resume_record_strict(
+    rec: dict[str, Any],
+    art_path: Path,
+    expected: dict[str, Any],
+) -> bool:
+    """Strictly validate a cached W13 training record before resuming (`X0.4`): checks artifact
+    file existence, exact SHA-256 of bytes on disk, corpus SHA-256, tokenizer SHA-256, seed,
+    operator code SHA-256, and training_config."""
+    if not art_path.is_file():
+        return False
+    req_keys = ("artifact_sha256", "train_corpus_sha256", "tokenizer_sha256", "seed", "operator_code_sha256", "training_config")
+    if any(k not in rec for k in req_keys):
+        return False
+    disk_sha = _sha256_file(art_path)
+    if str(rec["artifact_sha256"]) != disk_sha or disk_sha != str(expected["artifact_sha256"] if expected.get("artifact_sha256") else disk_sha):
+        return False
+    for k in ("train_corpus_sha256", "tokenizer_sha256", "seed", "operator_code_sha256", "training_config"):
+        if rec[k] != expected[k]:
+            return False
+    return True
+
+
+def run_phase_w13_round2_audit_reconciliation(
+    repo_root: Path,
+    out_receipt_path: Path,
+    repaired_dir_tag: str = "v1_repaired",
+) -> dict[str, Any]:
     """Execute Round-2 Audit Reconciliation for Phase W13 (`Audit L47, L51, L119, L130`):
       1. Investigate whether `W13` inherited `V3`'s deduplication defect:
          - Re-screen `w13_fresh_sealed_confirm` (`64` docs) against ALL 4 `V3` splits using exact stride-1
@@ -2343,8 +2369,9 @@ def run_phase_w13_round2_audit_reconciliation(repo_root: Path, out_receipt_path:
     # 1. Re-screen `w13_fresh_sealed_confirm` under exact stride-1 all-window 5-word Jaccard:
     hist_v3_dir = repo_root / "logs" / "phase_v3_2026_12_19v"
     hist_w13_dir = repo_root / "logs" / "phase_w13_2026_12_20w"
-    repaired_v3_dir = repo_root / "logs" / "phase_v3_v1_repaired_2026_12_20w"
-    repaired_w13_dir = repo_root / "logs" / "phase_w13_v1_repaired_2026_12_20w"
+    date_sfx = "2026_12_20w" if repaired_dir_tag == "v1_repaired" else "2026_12_21x"
+    repaired_v3_dir = repo_root / "logs" / f"phase_v3_{repaired_dir_tag}_{date_sfx}"
+    repaired_w13_dir = repo_root / "logs" / f"phase_w13_{repaired_dir_tag}_{date_sfx}"
     repaired_w13_dir.mkdir(parents=True, exist_ok=True)
 
     corpus_hist_tok = build_w13_extended_corpus(repo_root, hist_v3_dir, hist_w13_dir, near_dup_jaccard_threshold=0.25)
@@ -2457,13 +2484,27 @@ def run_phase_w13_round2_audit_reconciliation(repo_root: Path, out_receipt_path:
     rare_ids_rep = corpus_repaired["rare_token_ids"]
     d512_5seed_repaired: dict[str, list[dict[str, Any]]] = {"Butterfly_M16_r4_INT4g64": [], "Tuned_Dense": []}
 
+    mod_code_sha = _sha256_file(Path(__file__).resolve())
+    train_corpus_sha = str(corpus_repaired["manifest"]["train_corpus_sha256_digest"])
+    tok_rep_sha = str(corpus_repaired["manifest"]["tokenizer_sha256"])
+    resume_rejected_count = 0
     for arm_tag, peak_lr in (("Tuned_Dense", 1.8e-3), ("Butterfly_M16_r4_INT4g64", 2.4e-3)):
         for seed in PAIRED_SEEDS_5:
             art_p = rep_ckpt_dir / f"w13_repaired_d512_{arm_tag.lower()}_s{seed}.v1bfly"
             rec_p = rep_ckpt_dir / f"repaired_d512_{arm_tag}_s{seed}.json"
+            exp_cfg = {
+                "train_corpus_sha256": train_corpus_sha,
+                "tokenizer_sha256": tok_rep_sha,
+                "seed": seed,
+                "operator_code_sha256": mod_code_sha,
+                "training_config": {"n_steps": 160, "batch_size": 12, "ctx_len": 256, "peak_lr": peak_lr, "weight_decay": 0.01},
+            }
             if rec_p.is_file() and art_p.is_file():
-                d512_5seed_repaired[arm_tag].append(json.loads(rec_p.read_text(encoding="utf-8")))
-                continue
+                cached_r = json.loads(rec_p.read_text(encoding="utf-8"))
+                if verify_w13_resume_record_strict(cached_r, art_p, exp_cfg):
+                    d512_5seed_repaired[arm_tag].append(cached_r)
+                    continue
+                resume_rejected_count += 1
             batches = build_deterministic_batches(train_stream_rep, n_steps=160, batch_size=12, ctx_len=256, seed=seed)
             model = _build_ladder_model(512, arm_tag, 2048, seed=seed)
             mx.eval(model.parameters())
@@ -2494,6 +2535,13 @@ def run_phase_w13_round2_audit_reconciliation(repo_root: Path, out_receipt_path:
                 "train_wall_s": round(tr_s, 3),
                 "artifact_sha256": exp_m["artifact_sha256"],
                 "artifact_bytes": exp_m["file_bytes"],
+                "train_corpus_sha256": train_corpus_sha,
+                "tokenizer_sha256": tok_rep_sha,
+                "operator_code_sha256": mod_code_sha,
+                "training_config": exp_cfg["training_config"],
+                "historical_timed_s101_sha256_separate": str(
+                    locked_verdicts["d512"]["locked_butterfly_sha256" if arm_tag != "Tuned_Dense" else "tuned_dense_fp16_sha256"]
+                ),
                 "pre_export_fresh_nats": pre_ev["overall_nats"],
                 "reloaded_v1bfly_fresh_nats": rel_ev["overall_nats"],
                 "pre_vs_reloaded_abs_diff_nats": round(abs(pre_ev["overall_nats"] - rel_ev["overall_nats"]), 7),
@@ -2555,6 +2603,8 @@ def run_phase_w13_round2_audit_reconciliation(repo_root: Path, out_receipt_path:
         "timed_artifact_reloaded_scoring_and_generator_parity": timed_hash_reload_and_parity,
         "d512_retrained_5seed_exported_and_reloaded_confirmation": {
             "runs_by_arm": d512_5seed_repaired,
+            "resume_rejected_count": resume_rejected_count,
+            "old_timed_s101_sha256_kept_separate": True,
             "reloaded_5seed_paired_diffs_nats": [round(x, 6) for x in d512_rep_diffs],
             "reloaded_5seed_student_t_ci95": d512_rep_stats,
             "passes_plus_0p02_quality_gate": bool(d512_rep_stats["ci95_high"] <= PRIMARY_QUALITY_MARGIN_NATS),

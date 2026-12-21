@@ -1,0 +1,513 @@
+{
+  "all_verdicts_pass": true,
+  "evaluation_module": "llmopt/weightspace/phase_w16_eca_replication_gate_ablations_and_rule136.py",
+  "evaluation_module_sha256": "8a884a105f4860678883474f9871a4695b27880b3a260f45cfa52b20a5467f9f",
+  "experiment_id": "phase_w16_eca_replication_blind_structures_and_rule136_2026_12_20w",
+  "peak_rss_bytes": 467763200,
+  "registered_study": "PHASE-W16-ECA-REPLICATION-BLIND-PROPOSER-AND-RULE136-0",
+  "scipy_imported": false,
+  "total_wall_s": 29.555,
+  "verdicts": {
+    "no_scipy_imported": true,
+    "w16a_all_4_archives_replicated_with_exact_target_numbers": true,
+    "w16b_clean_room_blind_proposer_rediscovered_forgetting_and_transferred_to_new_rules": true,
+    "w16b_gate_ablations_and_3_mutations_verified": true,
+    "w16c_rule136_131070_rings_and_partition_table_and_cost_crossover_verified": true
+  },
+  "w16a_four_archive_replication": {
+    "archive1_axiom_discovery": {
+      "cpp_o2_matches_archived_results_tsv": true,
+      "cpp_ubsan_matches_o2_byte_for_byte": true,
+      "distinct_coeff_lists_in_174": 11,
+      "distinct_rule_ids_in_174": 102,
+      "kernel_check_py_exit0": true,
+      "kernel_check_stdout": "Certified vs ambiguous 174 338\nGaussian local kernel dictionaries verified 512\nLocal truth-table entries checked 393216\nDifferent initial states with identical scalar histories resolved 676\nRule 38 N 1001000110101100101011001 time 1000000000 value 7\nRule 38 N 1001000110101100101011001 time 1000000001 value 8\nRule 38 initial trajectory\n0 1001000110101100101011001 12\n1 0011001001110001111100010 12\n2 0100011010000010000000110 7\n3 1100100110000110000001000 8\n4 0001101000001000000011001 7\n5 0010011000011000000100011 8\n6 0110100000100000001100100 7",
+      "paired_collisions_count": 338,
+      "passed_indefinite_scalar_laws": 174,
+      "sha256_manifest_verified": true,
+      "total_logged_fit_attempts": 1702,
+      "total_tasks": 512,
+      "verify_py_exit0": true,
+      "verify_py_stdout_tail": [
+        "  \"uncertified\": 338",
+        "}",
+        "Unresolved by rank test: []"
+      ]
+    },
+    "archive2_counterexample_loop": {
+      "audit_py_exit0": true,
+      "audit_py_stdout_tail": [],
+      "minimum_extra_sensor_histogram": {
+        "1": 144,
+        "2": 178,
+        "3": 12,
+        "4": 4
+      },
+      "repaired_next_observations": 338,
+      "replay_py_exit0": true,
+      "rule30_py_exit0": true,
+      "sha256_manifest_verified": true
+    },
+    "archive3_measurement_search": {
+      "demo_py_exit0": true,
+      "max_horizon_generated_programs": 8,
+      "mean_horizon_all_7cell_words": 3.018,
+      "mean_horizon_base_120counters": 1.178,
+      "mean_horizon_generated_programs": 3.254,
+      "mean_horizon_without_2site_pairs": 2.672,
+      "n_tasks": 338,
+      "sha256_manifest_verified": true,
+      "tasks_losing_horizon_without_2site_pairs": 138,
+      "verify_py_exit0": true,
+      "verify_py_stdout_tail": [
+        "Audit passed for 338 tasks across five arms"
+      ]
+    },
+    "archive4_self_updating_operations": {
+      "audit_py_exit0": true,
+      "audit_py_stdout_tail": [
+        "checks [40416, 145507, 32640, 140611, 1200]",
+        "4 228 Counter({(): 186, ('learned', 'static', 'normalized'): 17, ('learned', 'static', 'normalized', 'shift'): 16, ('learned', 'normalized'): 5, ('learned',): 4})",
+        "checks [171328, 71719, 17136, 66279, 0]"
+      ],
+      "disjoint_accounting_174_plus_80": {
+        "archive1_short_scalar_laws": 174,
+        "archive4_run_profile_laws": 80,
+        "combined_indefinite_solved_of_512": 254,
+        "overlap_count": 0,
+        "remaining_open_of_512": 258
+      },
+      "forecast_py_exit0": true,
+      "fresh_4input_228_arm_counts": {
+        "learned": 42,
+        "normalized": 38,
+        "shift": 16,
+        "static": 33
+      },
+      "hard_eca_338_arm_counts": {
+        "learned": 80,
+        "normalized": 68,
+        "shift": 0,
+        "static": 50
+      },
+      "order12_delay_refutation_14row_witness_count": 338,
+      "sha256_manifest_verified": true,
+      "transfer_py_exit0": true
+    }
+  },
+  "w16b_gate_ablations_and_blind_proposer": {
+    "archive4_gate_and_mutation_ablations": {
+      "1_existing_any_add_string_gate": {
+        "fresh_4input_228_solved": 42,
+        "hard_eca_338_solved": 80
+      },
+      "2_always_enabled_with_truth_table_verification": {
+        "all_6_folds_already_had_capable_true": true,
+        "fresh_4input_228_solved": 42,
+        "hard_eca_338_solved": 80
+      },
+      "3_translated_lookup_normalized": {
+        "fresh_4input_228_solved": 38,
+        "hard_eca_338_solved": 68
+      },
+      "4_static_training_offset_reuse": {
+        "fresh_4input_228_solved": 33,
+        "hard_eca_338_solved": 50
+      },
+      "5_disabled_general_search_shift_only": {
+        "fresh_4input_228_solved": 16,
+        "hard_eca_338_solved": 0
+      },
+      "6_renamed_syntax_under_old_string_gate_FAILURE_EXPOSED": {
+        "fresh_4input_228_solved": 16,
+        "hard_eca_338_solved": 0,
+        "semantic_interpreter_restores_80_and_42": true
+      },
+      "live_rule77_gate_and_3_mutation_checks": {
+        "mutation_coefficient_detected": true,
+        "mutation_offset_detected": true,
+        "mutation_operation_shrink_detected": true,
+        "rule77_B_clean_pred_t9": 28,
+        "rule77_B_gt_t9": 28,
+        "rule77_always_enabled_solved_of_2": 2,
+        "rule77_disabled_gate_solved_of_2": 0,
+        "rule77_existing_gate_solved_of_2": 2,
+        "rule77_renamed_syntax_under_old_string_gate_solved_of_2": 0,
+        "semantic_gate_accepts_renamed_minkowski": true,
+        "semantic_gate_rejects_shuffled_union_semantics": true
+      }
+    },
+    "clean_room_blind_proposer_audit": {
+      "anonymous_input_sha256": "4a1b305bd94071058bb67917db3176241e2208483517b083f3e62c30e835d6b3",
+      "arity4_fresh_neighborhood_transferred_4_of_4": true,
+      "blind_output_sha256": "abb9e3e23c54cc77ca5555935ca084ffcb60a5474f75c40f75c9d3d77d26f021",
+      "color_conjugate_and_merging_254_switched_to_zero_runs": true,
+      "executed_before_evaluator_only_inspection": true,
+      "files_present_in_clean_room": [
+        "anonymous_tasks.json",
+        "blind_outputs.json",
+        "blind_proposer.py"
+      ],
+      "indefinite_verified_discoveries_of_20": 17,
+      "proposer_source_sha256": "1d40e4f845b5a71d8eff04c2bcb1900a0c9c69051bb7c8254c3139776305d061",
+      "stress_nonclosing_refused_and_rule30_rule110_collisions_found": true,
+      "subprocess_env_keys": [
+        "PATH"
+      ],
+      "tail_h_forgetting_thresholds_discovered_on_0x88": [
+        0,
+        1,
+        4,
+        16,
+        64
+      ]
+    },
+    "heldout_primitive_removal_ablations": {
+      "all_supplied_primitives_enabled": {
+        "exact_indefinite_families_solved_of_4": 3,
+        "mean_proxy_state_bits_at_h4": 5.52
+      },
+      "attribution_scope_note": "Cyclic run extraction, threshold filtering, constant step-delta updates, and RLE multiset aggregation were supplied as grammar primitives in SynthesizedSegmentStructureProgram; the blind agent selected and verified their parameters (target_bit, step_delta, thresh=|delta|*h, uniform flag) from anonymous trajectories rather than inventing the RLE data structure ex nihilo.",
+      "remove_constant_step_delta_update": {
+        "exact_indefinite_families_solved_of_4": 1,
+        "mean_proxy_state_bits_at_h4": 2.85
+      },
+      "remove_cyclic_wrap_merge": {
+        "exact_indefinite_families_solved_of_4": 1,
+        "mean_proxy_state_bits_at_h4": 1.97
+      },
+      "remove_rle_multiset_aggregation": {
+        "exact_indefinite_families_solved_of_4": 1,
+        "mean_proxy_state_bits_at_h4": 2.11
+      },
+      "remove_threshold_forgetting_filter_retains_exactness_loses_compression": {
+        "exact_indefinite_families_solved_of_4": 3,
+        "mean_proxy_state_bits_at_h4": 35.79
+      }
+    }
+  },
+  "w16c_rule136_information_benchmark": {
+    "blind_discovered_program_exhaustive_n1_to_12_rings_checked": 8190,
+    "blind_discovered_program_mismatches": 0,
+    "exact_partition_bit_bound_table": {
+      "1024": {
+        "0": 106,
+        "1": 102,
+        "16": 74,
+        "4": 94,
+        "64": 45
+      },
+      "140": {
+        "0": 34,
+        "1": 32,
+        "16": 17,
+        "4": 27,
+        "64": 7
+      },
+      "16": {
+        "0": 8,
+        "1": 7,
+        "16": 1,
+        "4": 5,
+        "64": 1
+      },
+      "256": {
+        "0": 49,
+        "1": 46,
+        "16": 28,
+        "4": 40,
+        "64": 14
+      }
+    },
+    "n1024_h16_representation_and_query_cost_benchmark": {
+      "1_Exact_Partition_Rank_Paths_rule136": {
+        "encode_per_ring_ms": 0.0267,
+        "per_ring_bits": 74,
+        "ratio_to_information_lower_bound": 1.0,
+        "setup_ms": 63.777,
+        "shared_quadratic_table_bytes": 3690305,
+        "shared_quadratic_table_entries": 525825,
+        "total_ms_Q1": 63.8732,
+        "total_ms_Q10": 64.5034,
+        "total_ms_Q1000": 133.8235
+      },
+      "2_W16b_Blind_Discovered_Filtered_RLE": {
+        "encode_per_ring_ms": 0.0503,
+        "per_ring_mean_bits_incl_varint_metadata": 149.88,
+        "proposer_and_interpreter_source_bytes": 33731,
+        "ratio_to_information_lower_bound": 2.025,
+        "setup_ms": 0.0,
+        "shared_table_bytes": 0,
+        "total_ms_Q1": 0.0508,
+        "total_ms_Q10": 0.0557,
+        "total_ms_Q1000": 0.5936
+      },
+      "3_Hand_Built_Full_Histogram_Unfiltered": {
+        "per_ring_mean_bits": 270.44,
+        "ratio_to_information_lower_bound": 3.655
+      },
+      "4_Sorted_Surviving_Run_List": {
+        "per_ring_mean_bits": 156.62,
+        "ratio_to_information_lower_bound": 2.117
+      },
+      "5_Extinguishment_Event_Schedule": {
+        "per_ring_mean_bits": 235.5,
+        "ratio_to_information_lower_bound": 3.182
+      },
+      "6_General_Zlib_Deflate_Raw_Ring": {
+        "per_ring_mean_bits": 642.75,
+        "ratio_to_information_lower_bound": 8.686
+      },
+      "7_BitParallel_Packed_Raw_Ring_Direct_Solver": {
+        "encode_per_ring_ms": 0.0,
+        "per_ring_bits": 1024,
+        "ratio_to_information_lower_bound": 13.838,
+        "setup_ms": 0.0,
+        "shared_table_bytes": 0,
+        "total_ms_Q1": 0.0084,
+        "total_ms_Q10": 0.0838,
+        "total_ms_Q1000": 8.3845
+      },
+      "8_One_Cached_Direct_Rollout_Through_Max_Queried_Horizon": {
+        "encode_single_rollout_ms": 0.0181,
+        "note": "Assumes known max(query_times)=111; simulates once and answers by O(1) lookup.",
+        "per_ring_cached_trajectory_bits": 1232,
+        "setup_ms": 0.0,
+        "shared_table_bytes": 0,
+        "total_ms_Q1": 0.0182,
+        "total_ms_Q10": 0.0183,
+        "total_ms_Q1000": 0.0345
+      },
+      "9_Causal_Growing_Direct_Cache": {
+        "q1000_all_ring_cold_ms": 0.6789,
+        "q1000_all_ring_warm_ms": 0.0848,
+        "requires_known_max_horizon": false
+      },
+      "coding_regime_distinction": {
+        "note": "74 bits = ceil(log2(P_16(1024) + 1)) is the worst-case fixed-length identification bound across all 2^1024 rings, 149.88 bits is the 32-ring variable-length sample mean, 56 equal length-17 runs occupy ONE histogram entry (16 bits), and the EXACT DP worst-case variable-length code length is 274 bits (30 distinct run lengths {18..43} U {48..51}).",
+        "packed_bitstream_mean_bytes_incl_32bit_len_hdr": 23.12,
+        "packed_bitstream_roundtrip_32_of_32_verified": true,
+        "sample_32_empirical_partition_entropy_bits": 5.0,
+        "w16b_filtered_rle_equal_56runs_len17_bits": 16,
+        "w16b_filtered_rle_exact_dp_distinct_lengths": 30,
+        "w16b_filtered_rle_exact_dp_witness_pairs": [
+          [
+            51,
+            1
+          ],
+          [
+            50,
+            1
+          ],
+          [
+            49,
+            1
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            42,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            37,
+            1
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        "w16b_filtered_rle_exact_dp_worst_case_bits": 274,
+        "w16b_filtered_rle_variable_length_sample_mean_bits": 149.88,
+        "worst_case_fixed_length_partition_identification_bound_bits": 74
+      },
+      "randomized_all_ring_schedules": {
+        "Q_1": {
+          "1_Paths": {
+            "cold_total_ms": 64.7314,
+            "warm_queries_ms": 0.0642
+          },
+          "2_Filtered_RLE": {
+            "cold_total_ms": 0.053,
+            "warm_queries_ms": 0.0009
+          },
+          "7_Direct": {
+            "cold_total_ms": 0.0125,
+            "warm_queries_ms": 0.0101
+          },
+          "8_KnownMax_Cached": {
+            "cold_total_ms": 0.0178,
+            "warm_queries_ms": 0.0002
+          },
+          "9_Causal_Growing_Direct_Cache": {
+            "cold_total_ms": 0.0222,
+            "warm_queries_ms": 0.0005
+          }
+        },
+        "Q_10": {
+          "1_Paths": {
+            "cold_total_ms": 66.1913,
+            "warm_queries_ms": 0.6097
+          },
+          "2_Filtered_RLE": {
+            "cold_total_ms": 0.4606,
+            "warm_queries_ms": 0.0059
+          },
+          "7_Direct": {
+            "cold_total_ms": 0.0853,
+            "warm_queries_ms": 0.073
+          },
+          "8_KnownMax_Cached": {
+            "cold_total_ms": 0.152,
+            "warm_queries_ms": 0.0008
+          },
+          "9_Causal_Growing_Direct_Cache": {
+            "cold_total_ms": 0.1228,
+            "warm_queries_ms": 0.0013
+          }
+        },
+        "Q_100": {
+          "1_Paths": {
+            "cold_total_ms": 75.3553,
+            "warm_queries_ms": 6.4576
+          },
+          "2_Filtered_RLE": {
+            "cold_total_ms": 1.5271,
+            "warm_queries_ms": 0.0508
+          },
+          "7_Direct": {
+            "cold_total_ms": 0.7111,
+            "warm_queries_ms": 0.7064
+          },
+          "8_KnownMax_Cached": {
+            "cold_total_ms": 0.4722,
+            "warm_queries_ms": 0.0048
+          },
+          "9_Causal_Growing_Direct_Cache": {
+            "cold_total_ms": 0.4845,
+            "warm_queries_ms": 0.0081
+          }
+        },
+        "Q_1000": {
+          "1_Paths": {
+            "cold_total_ms": 135.9093,
+            "warm_queries_ms": 68.5343
+          },
+          "2_Filtered_RLE": {
+            "cold_total_ms": 1.937,
+            "warm_queries_ms": 0.5046
+          },
+          "7_Direct": {
+            "cold_total_ms": 8.1385,
+            "warm_queries_ms": 7.4681
+          },
+          "8_KnownMax_Cached": {
+            "cold_total_ms": 0.637,
+            "warm_queries_ms": 0.0468
+          },
+          "9_Causal_Growing_Direct_Cache": {
+            "cold_total_ms": 0.6789,
+            "warm_queries_ms": 0.0848
+          }
+        }
+      }
+    },
+    "relay_bit_table_exact_match": true,
+    "rule136_py_exhaustive_small_rings_checked": 131070
+  }
+}

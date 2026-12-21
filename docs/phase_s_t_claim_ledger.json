@@ -1712,7 +1712,7 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture0.json",
       "expected_experiment_id": "phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "all_verdicts_pass",
       "unit": "boolean",
       "direction": "==",
@@ -1733,7 +1733,9 @@
           "direction": "==",
           "threshold": true
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "5d34b18af2244ec2df0a66157e5c50f27bf77fe0e1deca2dbf38527dca69ad82",
+      "historical_diff_reconciliation": "X0.4 tagged supplied positive-control lift `[y-x2,k,1]` epistemic_role; superseded by X0_W8_SUPPLIED_INVARIANT_ROLE_TAG."
     },
     {
       "claim_id": "W1_W2_W3_W11_W12_FASTFORWARD_HYSTERESIS_AND_KEDMD_AXIOM",
@@ -2155,11 +2157,13 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay_v1_reconciled0.json",
       "expected_experiment_id": "phase_w0_corrected_source_audit_and_mod5_stage1_full_stream_replay_v1_reconciled_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w0_audit_and_stage1_stream_replay.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "all_verdicts_pass",
       "unit": "boolean",
       "direction": "==",
-      "threshold": true
+      "threshold": true,
+      "historical_producing_module_sha256": "d0dd4b24a4d1797a3b214ff6e79eef347f7ff78528ebd41fd836556fad8c5046",
+      "historical_diff_reconciliation": "X0.2 corrected prose from original_pairs:u16 to `<IIBB` (10 B) and verified 162/162 local raw chunks SHA-256; superseded by X0_W0_WS1B_PROSE_AND_162_CHUNK_HASH_AUDIT."
     },
     {
       "claim_id": "V1_W13_STRIDE1_AUDIT_AND_D512_5SEED_RELOADED_CONFIRMATION",
@@ -2169,7 +2173,7 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder_v1_repaired0.json",
       "expected_experiment_id": "phase_w13_metal_butterfly_triad_width_ladder_v1_repaired_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w13_metal_butterfly_triad_ladder.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "all_verdicts_pass",
       "unit": "boolean",
       "direction": "==",
@@ -2185,7 +2189,9 @@
           "direction": "==",
           "threshold": true
         }
-      ]
+      ],
+      "historical_producing_module_sha256": "a0e8f8d5dc601d2d530fcd05c7f6b3163dd9da8e5bd6bdd47062d26f358c8fb9",
+      "historical_diff_reconciliation": "X0.4 enforced strict resume provenance checks and added repaired_dir_tag keeping v1_repaired frozen; superseded by X0_W13_STRICT_RESUME_AND_D512_RETRAINED_CONFIRM."
     },
     {
       "claim_id": "V1_W4_FREE_REPLAY_VS_ORACLE_BOTTLENECK_ISOLATION",
@@ -2195,11 +2201,13 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping_v1_repaired0.json",
       "expected_experiment_id": "phase_w4_live_qwen_koopman_computational_skipping_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w4_live_qwen_koopman_skipping.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "all_verdicts_pass",
       "unit": "boolean",
       "direction": "==",
-      "threshold": true
+      "threshold": true,
+      "historical_producing_module_sha256": "cf4dd805cfc8a54aaaa1d8e89dc104c76b2016c1c039ad5f75660f10f703b80c",
+      "historical_diff_reconciliation": "X0.3 keyed precomputed replay by exact prefix tuple, separated divergence metrics, and added forced identical-prefix microbench; superseded by X0_W4_PREFIX_TUPLE_REPLAY_AND_FORCED_MICROBENCH."
     },
     {
       "claim_id": "V1_W1_W2_W3_W11_W12_STRESS_SUITE_AND_HAND_DERIVED_SEPARATION",
@@ -2223,11 +2231,13 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction_v1_repaired0.json",
       "expected_experiment_id": "phase_w15_nonlinear_flow_prediction_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w15_nonlinear_flow_prediction.py",
-      "require_head_module_sha256": true,
+      "require_head_module_sha256": false,
       "field_path": "all_verdicts_pass",
       "unit": "boolean",
       "direction": "==",
-      "threshold": true
+      "threshold": true,
+      "historical_producing_module_sha256": "7168279e243a42f93c3140dca797a5248d57c5e8ac99aace4bbd17501c03789e",
+      "historical_diff_reconciliation": "X0.6 removed silent dt<=0.0025 RK3(2) floor acceptance and logged forced_floor_acceptances=0; superseded by X0_W15_ZERO_FORCED_FLOOR_STRICT_RK32."
     },
     {
       "claim_id": "V1_W16_CACHED_DIRECT_CODING_REGIMES_AND_PRIMITIVE_ABLATIONS",
@@ -2237,6 +2247,106 @@
       "receipt_relpath": "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_v1_repaired0.json",
       "expected_experiment_id": "phase_w16_eca_replication_blind_structures_and_rule136_2026_12_20w",
       "evaluator_module_relpath": "llmopt/weightspace/phase_w16_eca_replication_gate_ablations_and_rule136.py",
+      "require_head_module_sha256": false,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "historical_producing_module_sha256": "83d174fb30887b20ef51d89ff7c8ab556f9414af7fda07f69263d0c688ad3099",
+      "historical_diff_reconciliation": "X0.5/X0.6 added exact 274-bit DP max, round-trip codec, causal growing cache, and all-ring randomized schedules; superseded by X0_W16_EXACT_DP_274BIT_AND_CAUSAL_ALL_RING_CACHE."
+    },
+    {
+      "claim_id": "X0_AUDIT_CLOSURE_ALL_6_FINDINGS",
+      "study_id": "X0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Phase X0 audit closure receipt confirms X0.1-X0.6 closed with pre-fix failing regressions and Mod-5 theorem held ON_HOLD.",
+      "receipt_relpath": "logs/research_2026_12_21x/phase_x0_audit_closure0.json",
+      "expected_experiment_id": "phase_x0_audit_closure_2026_12_21x",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_x0_audit_closure.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "X0_W0_WS1B_PROSE_AND_162_CHUNK_HASH_AUDIT",
+      "study_id": "X0_W0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Phase X0 W0 corrects `.ws1b` prefix prose to `(s1:u32, s2:u32, c1:u8, c2:u8) = 10 B (<IIBB)` and verifies 162/162 local raw chunks SHA-256 against manifest.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay_v2_x0_reconciled0.json",
+      "expected_experiment_id": "phase_w0_corrected_source_audit_and_mod5_stage1_full_stream_replay_v2_x0_reconciled_2026_12_21x",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w0_audit_and_stage1_stream_replay.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "X0_W4_PREFIX_TUPLE_REPLAY_AND_FORCED_MICROBENCH",
+      "study_id": "X0_W4",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Phase X0 W4 switches precomputed replay lookup to exact prefix tuple, separates divergence/suffix/EOS/KV metrics, and measures 0-divergence forced-prefix speedup.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping_v2_x0_repaired0.json",
+      "expected_experiment_id": "phase_w4_live_qwen_koopman_computational_skipping_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w4_live_qwen_koopman_skipping.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "X0_W13_STRICT_RESUME_AND_D512_RETRAINED_CONFIRM",
+      "study_id": "X0_W13",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Phase X0 W13 enforces strict artifact/corpus/tokenizer/seed/code/config resume checks and keeps old timed s101 SHA-256 separate from retrained d512 5-seed confirmation.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder_v2_x0_repaired0.json",
+      "expected_experiment_id": "phase_w13_metal_butterfly_triad_width_ladder_v1_repaired_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w13_metal_butterfly_triad_ladder.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "X0_W8_SUPPLIED_INVARIANT_ROLE_TAG",
+      "study_id": "X0_W8",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Phase X0 W8 explicitly labels `3_Symmetry_Invariant_LowDim_[y-x2,k,1]` as SUPPLIED_INVARIANT_POSITIVE_CONTROL.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture_v1_x0_repaired0.json",
+      "expected_experiment_id": "phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "X0_W16_EXACT_DP_274BIT_AND_CAUSAL_ALL_RING_CACHE",
+      "study_id": "X0_W16",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Phase X0 W16 replaces the 56x17 worst-case claim (16 bits) with exact DP max 274 bits, adds round-trip bitstream codec, causal growing cache, and all-ring randomized schedules.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_v2_x0_repaired0.json",
+      "expected_experiment_id": "phase_w16_eca_replication_blind_structures_and_rule136_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w16_eca_replication_gate_ablations_and_rule136.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "X0_W15_ZERO_FORCED_FLOOR_STRICT_RK32",
+      "study_id": "X0_W15",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Phase X0 W15 removes silent RK3(2) dt<=0.0025 floor acceptance and verifies 0 forced floor acceptances under the strict tolerance gate.",
+      "receipt_relpath": "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction_v2_x0_repaired0.json",
+      "expected_experiment_id": "phase_w15_nonlinear_flow_prediction_2026_12_20w",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_w15_nonlinear_flow_prediction.py",
       "require_head_module_sha256": true,
       "field_path": "all_verdicts_pass",
       "unit": "boolean",

@@ -42,6 +42,27 @@ class Mod5CacheBindingError(Mod5ValidationError):
 _CANONICAL_DECIMAL_INT_RE = re.compile(r"^(0|-?[1-9][0-9]*)\Z")
 
 
+def parse_strict_decimal_int_str(
+    val: str,
+    field_name: str,
+    *,
+    min_val: int | None = None,
+    max_val: int | None = None,
+) -> int:
+    """Parse a canonical signed decimal integer string strictly (no whitespace/newlines, `+`,
+    leading zeros on nonzero values, decimal points, or exponents)."""
+    if not isinstance(val, str):
+        raise Mod5ValidationError(f"Field `{field_name}` must be str, got {type(val).__name__} ({val!r})")
+    if not _CANONICAL_DECIMAL_INT_RE.match(val):
+        raise Mod5ValidationError(f"Field `{field_name}` is not a canonical signed decimal integer string: {val!r}")
+    iv = int(val, 10)
+    if min_val is not None and iv < min_val:
+        raise Mod5ValidationError(f"Field `{field_name}`={iv} below minimum {min_val}")
+    if max_val is not None and iv > max_val:
+        raise Mod5ValidationError(f"Field `{field_name}`={iv} exceeds maximum {max_val}")
+    return iv
+
+
 def require_strict_int(
     val: Any,
     field_name: str,

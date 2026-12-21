@@ -784,6 +784,7 @@ def run_w15_predictors_and_validated_solver_skipping() -> dict[str, Any]:
         t_end = 0.40
         accepted_steps = 0
         rejected_steps = 0
+        forced_floor_acceptances = 0
         rhs_accepted = 0
         rhs_rejected = 0
         rhs_fallback = 0
@@ -855,7 +856,7 @@ def run_w15_predictors_and_validated_solver_skipping() -> dict[str, Any]:
                 el_ms = (time.perf_counter() - tr0) * 1e3
                 calls_step = c1 + 3
                 err_emb = float(np.linalg.norm(u_rk3 - u_rk2) / max(1e-12, float(np.linalg.norm(u_rk3))))
-                if err_emb <= loc_tol or dt_try <= 0.0025:
+                if err_emb <= loc_tol:
                     uh = u_rk3
                     t_cur += dt_try
                     k1_fsal = k4
@@ -864,6 +865,16 @@ def run_w15_predictors_and_validated_solver_skipping() -> dict[str, Any]:
                     accepted_rhs_ms += el_ms
                     fac = min(1.8, max(0.6, 0.9 * ((loc_tol / max(1e-14, err_emb)) ** (1.0 / 3.0))))
                     dt_a = min(0.08, dt_try * fac)
+                elif dt_try <= 0.0025:
+                    # Explicitly record forced floor acceptance when local tolerance is NOT satisfied at dt_min!
+                    forced_floor_acceptances += 1
+                    uh = u_rk3
+                    t_cur += dt_try
+                    k1_fsal = k4
+                    accepted_steps += 1
+                    rhs_accepted += calls_step
+                    accepted_rhs_ms += el_ms
+                    dt_a = 0.0025
                 else:
                     rejected_steps += 1
                     rhs_rejected += calls_step
@@ -941,6 +952,8 @@ def run_w15_predictors_and_validated_solver_skipping() -> dict[str, Any]:
             },
             "accepted_steps": accepted_steps,
             "rejected_steps": rejected_steps,
+            "forced_floor_acceptances": forced_floor_acceptances,
+            "strict_gate_feasible": bool(forced_floor_acceptances == 0),
             "timing_breakdown_ms": {
                 "total_wall_ms": round(total_ms, 3),
                 "proposal_predict_ms": round(proposal_ms, 3),
@@ -988,6 +1001,8 @@ def run_w15_predictors_and_validated_solver_skipping() -> dict[str, Any]:
             "in_basis_4_heldout_fields_mean_rel_l2_err": round(float(np.mean([r["endpoint_rel_l2_err_vs_dt0p005_rk4"] for r in in_basis_rows])), 7),
             "out_of_basis_2_fields_mean_rhs_calls": round(float(np.mean([r["total_rhs_calls"] for r in oob_rows])), 2),
             "out_of_basis_2_fields_mean_rejections": round(float(np.mean([r["rejected_steps"] for r in oob_rows])), 2),
+            "total_forced_floor_acceptances": sum(int(r["forced_floor_acceptances"]) for r in in_basis_rows + oob_rows),
+            "strict_gate_feasible": all(bool(r["strict_gate_feasible"]) for r in in_basis_rows + oob_rows),
             "out_of_basis_2_fields_mean_rel_l2_err": round(float(np.mean([r["endpoint_rel_l2_err_vs_dt0p005_rk4"] for r in oob_rows])), 7),
             "per_field": per_field,
         }
@@ -1063,6 +1078,11 @@ def run_phase_w15_study(out_path: Path) -> dict[str, Any]:
             < sa["1_Baseline_Fixed_RK4"]["rhs_calls"]
             and sa["4_Validated_Triad_Predictor_Corrector_With_Fallback"]["intervening_midpoint_rel_l2_err"] < 3.5e-3
             and sa["4_Validated_Triad_Predictor_Corrector_With_Fallback"]["endpoint_rel_l2_err"] < 3.5e-3
+        ),
+        "adaptive_rk32_zero_forced_floor_acceptances_strict_gate": all(
+            bool(v["strict_gate_feasible"])
+            for k, v in pred_solv["matched_accuracy_and_simple_proposal_sweep"].items()
+            if "RK32" in k
         ),
         "no_scipy_imported": not scipy_imported,
     }

@@ -1218,6 +1218,11 @@ def run_w8_and_w14_4_koopman_answer_evolution(
         ev_s = max(1e-6, time.perf_counter() - t_ev0)
         lift_sweep_results[l_name] = {
             "lift_dim": int(d_psi),
+            "epistemic_role": (
+                "SUPPLIED_INVARIANT_POSITIVE_CONTROL"
+                if l_name == "3_Symmetry_Invariant_LowDim_[y-x2,k,1]"
+                else "BASELINE_OR_GENERIC_LIFT"
+            ),
             "operator_cond_number": round(float(np.linalg.cond(K_mat)), 3),
             "verified_answers_per_sec": round(total_verified / ev_s, 1),
             "horizons": by_h,

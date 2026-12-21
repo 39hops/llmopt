@@ -1392,7 +1392,7 @@ def reconcile_w0_ws1b_physical_byte_ledger_and_fixture(repo_root: Path) -> dict[
             "compression_difference_bytes": naive_report_bytes - actual_bytes,
             "three_physical_format_differences_explaining_812767874_bytes": [
                 "1. Chunk count & header size: 162 physical chunks x 24 B header = 3,888 B (not 82 x 40 B = 3,280 B).",
-                "2. Shared per-orbit prefix: (s1:u32, s2:u32, original_pairs:u16) = 10 B is written ONCE per 4-quadrant orbit (10,131,716 x 10 B = 101,317,160 B), rather than repeating 15 B per quadrant across 40,526,864 quadrants.",
+                "2. Shared per-orbit prefix: (s1:u32, s2:u32, c1:u8, c2:u8) = 10 B (<IIBB) is written ONCE per 4-quadrant orbit (10,131,716 x 10 B = 101,317,160 B), rather than repeating 15 B per quadrant across 40,526,864 quadrants.",
                 "3. Sparse nonzero Farkas encoding: DOM1 quadrants take 11 B each (tag:u8 + p_act:u8 + p_inact:u8 + mask1:u32 + mask2:u32 -> 32,614,781 x 11 B = 358,762,591 B), and FARKAS19_INT64 quadrants store only nonzero (idx:u8, mult:i64) pairs (10 B prefix + 9 B * nnz -> 7,912,083 x 10 B + 58,287,337 x 9 B = 603,706,863 B, average nnz = 7.3669 instead of dense 19 x 8 B).",
             ],
             "exact_additive_identity_verified": (
@@ -1407,6 +1407,94 @@ def reconcile_w0_ws1b_physical_byte_ledger_and_fixture(repo_root: Path) -> dict[
         },
         "global_byte_ledger": tot,
     }
+
+
+def verify_local_162_ws1b_chunks_against_manifest(repo_root: Path) -> dict[str, Any]:
+    """Verify all 162 private local `.ws1b` chunks in repo-relative `logs/phase_w0_stage1_stream_2026_12_20w/`
+    against `docs/mod5_stage1_ws1b_stream_manifest.json` (zero host paths emitted; clean CI checkouts
+    without untracked `logs/` report `LOCAL_PRIVATE_STREAM_NOT_PRESENT`)."""
+    manifest_p = repo_root / "docs" / "mod5_stage1_ws1b_stream_manifest.json"
+    man = json.loads(manifest_p.read_text(encoding="utf-8"))
+    chunks = man["chunks_162"]
+    stream_rel = "logs/phase_w0_stage1_stream_2026_12_20w"
+    stream_dir = repo_root / stream_rel
+    total_bytes_decl = sum(int(c["chunk_bytes"]) for c in chunks)
+    if not stream_dir.is_dir():
+        return {
+            "status": "LOCAL_PRIVATE_STREAM_NOT_PRESENT",
+            "stream_relpath": stream_rel,
+            "manifest_total_chunks": len(chunks),
+            "manifest_total_bytes": total_bytes_decl,
+            "verified_chunks": 0,
+            "mismatched_chunks": [],
+        }
+
+    verified = 0
+    mismatched: list[str] = []
+    actual_bytes = 0
+    for c in chunks:
+        fname = str(c["filename"])
+        fp = stream_dir / fname
+        if not fp.is_file():
+            mismatched.append(f"MISSING:{fp.name}")
+            continue
+        sz = int(fp.stat().st_size)
+        sha = _sha256_file(fp)
+        exp_sz = int(c["chunk_bytes"])
+        exp_sha = str(c["sha256"])
+        if sz != exp_sz or sha != exp_sha:
+            mismatched.append(f"MISMATCH:{fp.name}:sz={sz}/{exp_sz}:sha={sha[:12]}/{exp_sha[:12]}")
+            continue
+        actual_bytes += sz
+        verified += 1
+
+    ok = (verified == len(chunks) == 162) and (len(mismatched) == 0) and (actual_bytes == total_bytes_decl == 1_063_790_502)
+    return {
+        "status": "VERIFIED_ALL_162_CHUNKS_SHA256" if ok else "HASH_OR_SIZE_MISMATCH",
+        "stream_relpath": stream_rel,
+        "manifest_total_chunks": len(chunks),
+        "manifest_total_bytes": total_bytes_decl,
+        "verified_chunks": verified,
+        "actual_verified_bytes": actual_bytes,
+        "mismatched_chunks": mismatched,
+    }
+
+
+def emit_w0_x0_reconciled_receipt(repo_root: Path, out_receipt_path: Path) -> dict[str, Any]:
+    """Emit `phase_w0_audit_and_stage1_replay_v2_x0_reconciled0.json` closing X0.2 (prefix prose `<IIBB`
+    `c1:u8, c2:u8` + SHA-256 verification of all 162 local raw `.ws1b` chunks)."""
+    t0 = time.perf_counter()
+    base_doc = json.loads(
+        (repo_root / "logs" / "research_2026_12_20w" / "phase_w0_audit_and_stage1_replay_v1_reconciled0.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    byte_rec = reconcile_w0_ws1b_physical_byte_ledger_and_fixture(repo_root)
+    local_162 = verify_local_162_ws1b_chunks_against_manifest(repo_root)
+    mod_path = Path(__file__).resolve()
+    out_doc = copy.deepcopy(base_doc)
+    out_doc["experiment_id"] = "phase_w0_corrected_source_audit_and_mod5_stage1_full_stream_replay_v2_x0_reconciled_2026_12_21x"
+    out_doc["supersedes_receipt"] = "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay_v1_reconciled0.json"
+    out_doc["evaluation_module_sha256"] = _sha256_file(mod_path)
+    out_doc["standalone_verifier_sha256"] = _sha256_file(
+        repo_root / "llmopt" / "weightspace" / "mod5_standalone_stage1_exact_verifier.py"
+    )
+    out_doc["ws1b_physical_byte_ledger_reconciliation"] = byte_rec
+    out_doc["local_162_raw_chunk_hash_audit"] = local_162
+    out_doc["w0b_mod5_stage1_full_stream_replay"]["scoped_theorem_candidate_on_hold"]["theorem_promotion_status"] = (
+        "ON_HOLD_PENDING_INDEPENDENT_END_TO_END_WS1B_STREAM_REPLAY_AND_PR33_REVIEW"
+    )
+    out_doc["reconciliation_wall_s"] = round(time.perf_counter() - t0, 3)
+    out_doc["all_verdicts_pass"] = bool(
+        base_doc["all_verdicts_pass"]
+        and byte_rec["physical_vs_logical_reconciliation"]["exact_additive_identity_verified"]
+        and byte_rec["physical_vs_logical_reconciliation"]["trailing_bytes_across_162_chunks"] == 0
+        and byte_rec["compact_in_tree_fixture_decoded_ledger"]["rejected_rows"] == 0
+        and local_162["status"] == "VERIFIED_ALL_162_CHUNKS_SHA256"
+    )
+    out_receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    out_receipt_path.write_text(json.dumps(out_doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return out_doc
 
 
 def emit_w0_round2_reconciled_receipt(repo_root: Path, out_receipt_path: Path) -> dict[str, Any]:

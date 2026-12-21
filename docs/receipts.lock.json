@@ -8335,6 +8335,14 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_20w/phase_w0_audit_and_stage1_replay_v2_x0_reconciled0.json": {
+   "bytes": 93890,
+   "exists": true,
+   "local_only": true,
+   "sha256": "efeba7c19cc11b567f6a0c4d59f9f392def7698b119491f1c2f28718aa649cc6",
+   "source": "results",
+   "tracked": false
+  },
   "logs/research_2026_12_20w/phase_w10_minimum_sufficient_and_axiom_checker0.json": {
    "bytes": 7979,
    "exists": true,
@@ -8356,6 +8364,14 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_20w/phase_w13_metal_butterfly_triad_ladder_v2_x0_repaired0.json": {
+   "bytes": 19639,
+   "exists": true,
+   "local_only": true,
+   "sha256": "c86afc5a6a333a0e98c769f965b3c97982277e29d5d9707dd8594528ecf8014c",
+   "source": "results",
+   "tracked": false
+  },
   "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction0.json": {
    "bytes": 8325,
    "exists": true,
@@ -8370,6 +8386,14 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_20w/phase_w15_nonlinear_flow_prediction_v2_x0_repaired0.json": {
+   "bytes": 70373,
+   "exists": true,
+   "local_only": true,
+   "sha256": "e6748f7eea6e9616a963d0ca6aebc97dfbe3437794ddf436b1032b9b55c2cb4e",
+   "source": "results",
+   "tracked": false
+  },
   "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_0.json": {
    "bytes": 9187,
    "exists": true,
@@ -8383,6 +8407,14 @@
    "sha256": "9db4c10d811189ebc0341befeae13906fe215acd30f0b0795ed4a245a0d383ee",
    "source": "results",
    "tracked": true
+  },
+  "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_v2_x0_repaired0.json": {
+   "bytes": 16199,
+   "exists": true,
+   "local_only": true,
+   "sha256": "485cd2cc5dfceba9b3152427f2b5e49519b54d1575b12ae03d8fedb1b03e5974",
+   "source": "results",
+   "tracked": false
   },
   "logs/research_2026_12_20w/phase_w16b_blind_clean_room_receipt0.json": {
    "bytes": 18702,
@@ -8419,6 +8451,14 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_20w/phase_w4_live_qwen_koopman_skipping_v2_x0_repaired0.json": {
+   "bytes": 428980,
+   "exists": true,
+   "local_only": true,
+   "sha256": "9d935a970fa94611e545878503499b68906c7c6f45c6deb4bdd3998ca91f3851",
+   "source": "results",
+   "tracked": false
+  },
   "logs/research_2026_12_20w/phase_w5_w6_w14_certificates_memory_and_next_state0.json": {
    "bytes": 35395,
    "exists": true,
@@ -8433,12 +8473,28 @@
    "source": "results",
    "tracked": true
   },
+  "logs/research_2026_12_20w/phase_w7_w8_w9_continuous_reasoning_koopman_and_multifuture_v1_x0_repaired0.json": {
+   "bytes": 17153,
+   "exists": true,
+   "local_only": true,
+   "sha256": "fad8c2c76d9bb7ade694d167e45ad18fa4fd73e58fa803a9afdb2e247882cc53",
+   "source": "results",
+   "tracked": false
+  },
   "logs/research_2026_12_20w/phase_w_lean_formal_certificates0.json": {
    "bytes": 6925,
    "exists": true,
    "sha256": "febb7f0fd2e66b852dc40d53ec10dc7e8c8f02d627c29324086865fc69ef4e29",
    "source": "results",
    "tracked": true
+  },
+  "logs/research_2026_12_21x/phase_x0_audit_closure0.json": {
+   "bytes": 7010,
+   "exists": true,
+   "local_only": true,
+   "sha256": "97efb6c6b2cb6d10bee1c947136661c89ca00cf36a1957c5dc0a1dc1e477f1fb",
+   "source": "results",
+   "tracked": false
   },
   "logs/revive/crown_gates.log": {
    "bytes": 596,

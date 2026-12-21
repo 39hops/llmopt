@@ -606,6 +606,109 @@ print(json.dumps({
 # ==============================================================================
 
 
+def compute_exact_max_filtered_rle_bits(n: int, h: int) -> dict[str, Any]:
+    """Exact DP maximum Elias-gamma variable-length code length (bits) for a cyclic nonuniform ring
+    of length `n` with forgetting threshold `h` (`X0.5`: fixes prior 56x17=16-bit claim; at n=1024, h=16
+    the exact maximum is 274 bits across 30 distinct run lengths {18..43} U {48..51})."""
+    max_d = max(d for d in range(n + 1) if d * (h + 1) + d * (d + 1) // 2 <= n)
+    dp = np.full((max_d + 1, n + 1), -30000, dtype=np.int32)
+    dp[0, 0] = 0
+    choices: list[np.ndarray] = []
+    for j in range(h + 1, n):
+        prev = dp.copy()
+        ch = np.zeros_like(dp, dtype=np.uint8)
+        for m in range(1, n // (j + 1) + 1):
+            cost = m * (j + 1)
+            gain = _elias_gamma_bits(j - h) + _elias_gamma_bits(m)
+            nxt = prev[:-1, : n + 1 - cost] + gain
+            mask = nxt > dp[1:, cost:]
+            ch[1:, cost:][mask] = m
+            dp[1:, cost:] = np.maximum(dp[1:, cost:], nxt)
+        choices.append(ch)
+    best_bits, best_d = max((int(row.max()) + 1 + _elias_gamma_bits(d + 1), d) for d, row in enumerate(dp))
+    b_cur = int(dp[best_d].argmax())
+    d_cur = best_d
+    runs: list[tuple[int, int]] = []
+    for i in range(len(choices) - 1, -1, -1):
+        m = int(choices[i][d_cur, b_cur])
+        if m:
+            j = i + h + 1
+            runs.append((j, m))
+            d_cur -= 1
+            b_cur -= m * (j + 1)
+    assert b_cur == 0 and d_cur == 0 and sum(m * (j + 1) for j, m in runs) <= n
+    assert 1 + _elias_gamma_bits(1 + len(runs)) + sum(_elias_gamma_bits(j - h) + _elias_gamma_bits(m) for j, m in runs) == best_bits
+    n_eq56 = n // (h + 2) if n >= h + 2 else 0
+    eq56_bits = 1 + _elias_gamma_bits(2) + _elias_gamma_bits(1) + _elias_gamma_bits(max(1, n_eq56))
+    return {
+        "n": int(n),
+        "h": int(h),
+        "max_bits": int(best_bits),
+        "distinct_run_lengths": int(len(runs)),
+        "pairs": runs,
+        "equal_56x17_bits": int(eq56_bits) if (n == 1024 and h == 16) else None,
+    }
+
+
+def _write_elias_gamma(bits: list[int], val: int) -> None:
+    assert val >= 1
+    bl = val.bit_length()
+    bits.extend([0] * (bl - 1))
+    for shift in range(bl - 1, -1, -1):
+        bits.append((val >> shift) & 1)
+
+
+def _read_elias_gamma(bits: list[int], pos: int) -> tuple[int, int]:
+    zeros = 0
+    while pos + zeros < len(bits) and bits[pos + zeros] == 0:
+        zeros += 1
+    if pos + zeros >= len(bits):
+        raise ValueError("Truncated Elias-gamma stream")
+    val = 0
+    for k in range(zeros + 1):
+        val = (val << 1) | bits[pos + zeros + k]
+    return val, pos + 2 * zeros + 1
+
+
+def pack_filtered_rle_bitstream(state: dict[str, Any], thresh_h: int) -> bytes:
+    """Pack `{"unif": 0|1, "rle": [(len, mult), ...]}` into real Elias-gamma packed `bytes`."""
+    bits: list[int] = [1 if int(state["unif"]) else 0]
+    rle_sorted = sorted((int(jl), int(ma)) for jl, ma in state["rle"])
+    _write_elias_gamma(bits, len(rle_sorted) + 1)
+    for jl, ma in rle_sorted:
+        if jl <= thresh_h or ma < 1:
+            raise ValueError(f"Invalid filtered RLE entry {(jl, ma)} for thresh_h={thresh_h}")
+        _write_elias_gamma(bits, jl - thresh_h)
+        _write_elias_gamma(bits, ma)
+    n_bits = len(bits)
+    out = bytearray(4 + (n_bits + 7) // 8)
+    out[:4] = n_bits.to_bytes(4, "little")
+    for idx, b in enumerate(bits):
+        if b:
+            out[4 + (idx >> 3)] |= 1 << (7 - (idx & 7))
+    return bytes(out)
+
+
+def unpack_filtered_rle_bitstream(blob: bytes, thresh_h: int) -> dict[str, Any]:
+    """Exact inverse of `pack_filtered_rle_bitstream`."""
+    if len(blob) < 4:
+        raise ValueError("Truncated filtered RLE blob")
+    n_bits = int.from_bytes(blob[:4], "little")
+    if len(blob) != 4 + (n_bits + 7) // 8:
+        raise ValueError("Filtered RLE blob length mismatch")
+    bits = [(blob[4 + (idx >> 3)] >> (7 - (idx & 7))) & 1 for idx in range(n_bits)]
+    unif = bits[0]
+    n_entries_p1, pos = _read_elias_gamma(bits, 1)
+    rle: list[tuple[int, int]] = []
+    for _ in range(n_entries_p1 - 1):
+        d_len, pos = _read_elias_gamma(bits, pos)
+        mult, pos = _read_elias_gamma(bits, pos)
+        rle.append((thresh_h + d_len, mult))
+    if pos != n_bits:
+        raise ValueError(f"Trailing bits in filtered RLE bitstream: {n_bits - pos}")
+    return {"unif": unif, "rle": rle}
+
+
 def run_w16c_rule136_information_benchmark() -> dict[str, Any]:
     """Run `evaluator_only/rule136.py` on the evaluation side (`131,070` rings `n = 1..16`, `h in {0, 1, 4, 8}` +
     exact partition bit bounds) and benchmark our blind-discovered structure against 7 competing representations
@@ -781,8 +884,7 @@ def run_w16c_rule136_information_benchmark() -> dict[str, Any]:
         _ = _bit_parallel_direct_query(bench_rings_int[0], n_bench, tq)
     direct_1000q_ms = (time.perf_counter() - t_dq0) * 1e3
 
-    # 8. `One_Cached_Direct_Rollout` (`Audit L123`: simulate once through max queried horizon `t_max = max(query_times)`
-    #    and cache `pop[t]` or `ring_at_h16` so Q=1..1000 queries on the SAME ring reuse the single rollout at equal query schedules!):
+    # 8. `One_Cached_Direct_Rollout` (assumes known max horizon `t_max = max(query_times)`!)
     max_tq = max(query_times_1000)
     t_cd_enc0 = time.perf_counter()
     cached_traj_32: list[list[int]] = []
@@ -801,16 +903,110 @@ def run_w16c_rule136_information_benchmark() -> dict[str, Any]:
         _ = cached_traj_32[0][tq]
     cached_rollout_1000q_ms = (time.perf_counter() - t_cd_q0) * 1e3
 
-    # Also compute exact prefix-free variable-length Shannon empirical entropy lower bound on the 32 benchmark equivalence classes
-    # (`distinct from the 74-bit worst-case fixed-length partition identification bound ceil(log2(|P_16(1024)|))`!):
+    # 9. `9_Causal_Growing_Direct_Cache` (`X0.6`: NO foreknowledge of `t_max`; grows state + population list lazily on demand!)
+    class _CausalGrowingCache:
+        def __init__(self, x0: int, n_len: int) -> None:
+            self.n_len = n_len
+            self.mask = (1 << n_len) - 1
+            self.cur_x = x0
+            self.pops = [x0.bit_count()]
+
+        def query(self, t_target: int) -> int:
+            while len(self.pops) <= t_target:
+                if self.cur_x == 0:
+                    self.pops.append(0)
+                else:
+                    self.cur_x = (self.cur_x & ((self.cur_x >> 1) | ((self.cur_x & 1) << (self.n_len - 1)))) & self.mask
+                    self.pops.append(self.cur_x.bit_count())
+            return self.pops[t_target]
+
+    # Real packed bitstream round-trip & resident memory check across all 32 rings (`X0.5`):
+    packed_32 = [pack_filtered_rle_bitstream(st, h_bench) for st in blind_states_32]
+    for st_orig, blob_r in zip(blind_states_32, packed_32):
+        assert unpack_filtered_rle_bitstream(blob_r, h_bench) == {
+            "unif": int(st_orig["unif"]),
+            "rle": sorted((int(a), int(b)) for a, b in st_orig["rle"]),
+        }
+    packed_mean_bytes_incl_lenhdr = float(np.mean([len(b) for b in packed_32]))
+    exact_dp_max_1024_16 = compute_exact_max_filtered_rle_bits(n_bench, h_bench)
+
+    # Randomized ALL-32-RING actual schedules across Q in {1, 10, 100, 1000} (cold + warm phases, 100% checked!) (`X0.6`):
+    sched_rng = np.random.default_rng(20261221)
+    randomized_all_ring_schedules: dict[str, Any] = {}
+    for Q_cnt in (1, 10, 100, 1000):
+        sched = [(int(sched_rng.integers(0, 32)), h_bench + int(sched_rng.integers(0, 96))) for _ in range(Q_cnt)]
+        arm_times: dict[str, dict[str, float]] = {}
+        # Reference exact ground truths (all Q queries, outside timers):
+        ref_ans = [_bit_parallel_direct_query(bench_rings_int[ri], n_bench, tq) for ri, tq in sched]
+        for arm_id in ("1_Paths", "2_Filtered_RLE", "7_Direct", "8_KnownMax_Cached", "9_Causal_Growing_Direct_Cache"):
+            # Cold phase (includes any one-time table/encode/cache work actually triggered by `sched`):
+            t_c0 = time.perf_counter()
+            ans_c: list[int] = []
+            if arm_id == "1_Paths":
+                p_obj = Paths(n_bench, h_bench)
+                rk_cache: dict[int, int] = {}
+                for ri, tq in sched:
+                    if ri not in rk_cache:
+                        rk_cache[ri] = p_obj.encode(bench_rings_str[ri])
+                    ans_c.append(p_obj.population(rk_cache[ri], tq))
+            elif arm_id == "2_Filtered_RLE":
+                st_cache: dict[int, dict[str, Any]] = {}
+                for ri, tq in sched:
+                    if ri not in st_cache:
+                        st_cache[ri] = prog_blind_16.encode(bench_rings_tup[ri])
+                    ans_c.append(prog_blind_16.decode_at_step(st_cache[ri], tq))
+            elif arm_id == "7_Direct":
+                for ri, tq in sched:
+                    ans_c.append(_bit_parallel_direct_query(bench_rings_int[ri], n_bench, tq))
+            elif arm_id == "8_KnownMax_Cached":
+                t_mx = max(tq for _ri, tq in sched)
+                km_cache: dict[int, list[int]] = {}
+                for ri, tq in sched:
+                    if ri not in km_cache:
+                        xv = bench_rings_int[ri]
+                        ps = [xv.bit_count()]
+                        for _ in range(t_mx):
+                            xv = (xv & ((xv >> 1) | ((xv & 1) << (n_bench - 1)))) & mask_1024
+                            ps.append(xv.bit_count())
+                        km_cache[ri] = ps
+                    ans_c.append(km_cache[ri][tq])
+            else:
+                cg_cache: dict[int, _CausalGrowingCache] = {}
+                for ri, tq in sched:
+                    if ri not in cg_cache:
+                        cg_cache[ri] = _CausalGrowingCache(bench_rings_int[ri], n_bench)
+                    ans_c.append(cg_cache[ri].query(tq))
+            cold_ms = (time.perf_counter() - t_c0) * 1e3
+            assert ans_c == ref_ans, f"Mismatch in {arm_id} at Q={Q_cnt}"
+            # Warm phase (second pass over the same already-encoded/cached objects):
+            t_w0 = time.perf_counter()
+            for ri, tq in sched:
+                if arm_id == "1_Paths":
+                    _ = p_obj.population(rk_cache[ri], tq)
+                elif arm_id == "2_Filtered_RLE":
+                    _ = prog_blind_16.decode_at_step(st_cache[ri], tq)
+                elif arm_id == "7_Direct":
+                    _ = _bit_parallel_direct_query(bench_rings_int[ri], n_bench, tq)
+                elif arm_id == "8_KnownMax_Cached":
+                    _ = km_cache[ri][tq]
+                else:
+                    _ = cg_cache[ri].query(tq)
+            warm_ms = (time.perf_counter() - t_w0) * 1e3
+            arm_times[arm_id] = {"cold_total_ms": round(cold_ms, 4), "warm_queries_ms": round(warm_ms, 4)}
+        randomized_all_ring_schedules[f"Q_{Q_cnt}"] = arm_times
+
+    # Exact prefix-free variable-length Shannon empirical entropy lower bound on the 32 benchmark equivalence classes:
     rank_counts: dict[int, int] = {}
     for rk in ranks_32:
         rank_counts[rk] = rank_counts.get(rk, 0) + 1
     emp_probs = [c / 32.0 for c in rank_counts.values()]
     emp_shannon_bits_32 = -sum(p * math.log2(p) for p in emp_probs)
-    # And compute W16b blind filtered RLE worst-case bits on a dense maximal-surviving-run n=1024 ring (`56` runs of length 17 separated by `0`):
+    # Historical 56x17 ring takes only 16 bits; exact DP worst case is 274 bits across 30 distinct run lengths!
     worst_ring_1024 = tuple(1 if (i % 18) < 17 and i < 56 * 18 else 0 for i in range(n_bench))
-    worst_blind_bits = _blind_rle_stored_bits(prog_blind_16.encode(worst_ring_1024), h_bench)
+    equal_56x17_bits = _blind_rle_stored_bits(prog_blind_16.encode(worst_ring_1024), h_bench)
+    assert equal_56x17_bits == 16
+    worst_blind_bits = int(exact_dp_max_1024_16["max_bits"])
+    assert worst_blind_bits == 274
 
     def _total_time_at_Q(setup_ms: float, enc_ms: float, q1000_ms: float, Q: int) -> float:
         return round(setup_ms + enc_ms + (q1000_ms * (Q / 1000.0)), 4)
@@ -820,14 +1016,20 @@ def run_w16c_rule136_information_benchmark() -> dict[str, Any]:
             "worst_case_fixed_length_partition_identification_bound_bits": paths_fixed_bits,
             "sample_32_empirical_partition_entropy_bits": round(emp_shannon_bits_32, 3),
             "w16b_filtered_rle_variable_length_sample_mean_bits": round(blind_mean_bits, 2),
-            "w16b_filtered_rle_worst_case_56runs_len17_bits": worst_blind_bits,
+            "w16b_filtered_rle_equal_56runs_len17_bits": equal_56x17_bits,
+            "w16b_filtered_rle_exact_dp_worst_case_bits": worst_blind_bits,
+            "w16b_filtered_rle_exact_dp_distinct_lengths": exact_dp_max_1024_16["distinct_run_lengths"],
+            "w16b_filtered_rle_exact_dp_witness_pairs": exact_dp_max_1024_16["pairs"],
+            "packed_bitstream_roundtrip_32_of_32_verified": True,
+            "packed_bitstream_mean_bytes_incl_32bit_len_hdr": round(packed_mean_bytes_incl_lenhdr, 2),
             "note": (
                 "74 bits = ceil(log2(P_16(1024) + 1)) is the worst-case fixed-length identification bound across "
-                "all 2^1024 rings, whereas 149.88 bits is the average prefix-free variable-length code length on "
-                "the 32-ring multi-scale pilot sample (whose worst-case 56-run ring takes "
-                f"{worst_blind_bits} variable-length bits vs 74 fixed-length partition-rank bits)."
+                "all 2^1024 rings, 149.88 bits is the 32-ring variable-length sample mean, 56 equal length-17 runs "
+                "occupy ONE histogram entry (16 bits), and the EXACT DP worst-case variable-length code length is "
+                "274 bits (30 distinct run lengths {18..43} U {48..51})."
             ),
         },
+        "randomized_all_ring_schedules": randomized_all_ring_schedules,
         "1_Exact_Partition_Rank_Paths_rule136": {
             "per_ring_bits": paths_fixed_bits,
             "ratio_to_information_lower_bound": 1.0,
@@ -885,10 +1087,13 @@ def run_w16c_rule136_information_benchmark() -> dict[str, Any]:
             "total_ms_Q10": _total_time_at_Q(0.0, cached_rollout_encode_per_ring_ms, cached_rollout_1000q_ms, 10),
             "total_ms_Q1000": _total_time_at_Q(0.0, cached_rollout_encode_per_ring_ms, cached_rollout_1000q_ms, 1000),
             "note": (
-                "Simulates the bit-parallel ring ONCE up to max(query_times)=111 (~0.02 ms) and answers Q=1..1000 "
-                "queries by O(1) array lookup; beats per-query re-simulation and filtered RLE on bounded-horizon "
-                "multi-query throughput while storing (t_max+1) counts instead of a horizon-independent invariant."
+                "Assumes known max(query_times)=111; simulates once and answers by O(1) lookup."
             ),
+        },
+        "9_Causal_Growing_Direct_Cache": {
+            "requires_known_max_horizon": False,
+            "q1000_all_ring_cold_ms": randomized_all_ring_schedules["Q_1000"]["9_Causal_Growing_Direct_Cache"]["cold_total_ms"],
+            "q1000_all_ring_warm_ms": randomized_all_ring_schedules["Q_1000"]["9_Causal_Growing_Direct_Cache"]["warm_queries_ms"],
         },
     }
 
