@@ -1,0 +1,6 @@
+{
+  "study_id": "AD3-SUFFIX-SUM-COMPILER",
+  "module": "llmopt/weightspace/phase_ad3_suffix_sum_compiler.py",
+  "pre_inspection_code_sha256": "7eda7812ac6ad58da8a586737dd082f444f4b0b7bd605f40ffad39e5195a1a08",
+  "compile_center_viewed_before_implementation": false
+}

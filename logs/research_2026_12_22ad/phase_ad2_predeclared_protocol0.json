@@ -1,0 +1,63 @@
+{
+  "protocol_sha256": "3c02e3df99b34df362dffa40e64751512459c821a5d2d885661c165cd69c4c68",
+  "protocol": {
+    "protocol_id": "AD2_INTERACTION_PREDECLARED_V1",
+    "disjoint_from_packet_seeds": true,
+    "split_seeds": [
+      14159,
+      26535,
+      89793
+    ],
+    "init_seeds": [
+      31415,
+      27182,
+      16180
+    ],
+    "moduli": {
+      "primes": [
+        19,
+        29,
+        31
+      ],
+      "composites": [
+        20,
+        24,
+        35
+      ]
+    },
+    "target_train_fractions": [
+      0.25,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.75,
+      0.85,
+      0.95
+    ],
+    "width": 64,
+    "max_steps": 900,
+    "lr": 0.045,
+    "dev_weight_decay_grid": [
+      0.0,
+      0.0001,
+      0.002
+    ],
+    "readout_and_training_arms": [
+      "raw",
+      "class_only",
+      "row_only",
+      "col_only",
+      "full_centering",
+      "scrambled_correction",
+      "training_time_centered"
+    ],
+    "structural_controls": [
+      "random_latin_square",
+      "non_latin_coarse_quotient",
+      "additive_only_scores",
+      "shuffled_training_labels"
+    ],
+    "unit_of_inference": "PAIRED_SPLIT_MEAN_ACCURACY_NOT_INDIVIDUAL_CELLS"
+  }
+}

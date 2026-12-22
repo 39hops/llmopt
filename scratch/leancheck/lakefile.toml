@@ -52,3 +52,6 @@ name = "SharedFour"
 
 [[lean_lib]]
 name = "PhaseAC5RelatedTasks"
+
+[[lean_lib]]
+name = "PhaseAD3CenteringProofs"

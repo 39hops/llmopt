@@ -1,0 +1,7 @@
+{
+  "study_id": "AD-CENTER",
+  "module": "llmopt/weightspace/phase_ad1_independent_demeaning.py",
+  "pre_inspection_code_sha256": "0afc8a77a0003fc80517db891cd1445cdd7939b0ff16be0d0722df72679d411d",
+  "diagnostic_reference_counts_viewed_before_implementation": false,
+  "data_exposure_policy": "ALL_INCLUDED_PACKET_DATA_TREATED_AS_EXPOSED_NO_RETROSPECTIVE_BLINDING_CLAIM"
+}
