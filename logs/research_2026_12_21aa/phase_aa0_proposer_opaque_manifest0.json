@@ -1,0 +1,241 @@
+{
+  "schema_version": "phase_aa0_proposer_opaque_manifest/v1",
+  "experiment_id": "PAA0-COHORT-OPAQUE-0",
+  "cohort_provenance_label": "INDEPENDENT_COHORT_NOT_EXACT_REPLICATION",
+  "exposure_record": {
+    "phase_aa_comparison_archive_opened": false,
+    "phase_aa_full_relay_opened": false,
+    "prior_answers_or_polynomials_read": false,
+    "prior_checkpoints_named_by_family_read": false,
+    "prior_phase_authorship": "PHASE_S_THROUGH_Z_AUTHOR (base commit 978acc27536213255222d761e5c44b49f962d443)",
+    "protocol_availability_scan": "Read-only regex scan across scripts/, scratch/, and llmopt/ confirmed NO earlier 48-hidden-unit character-model training protocol exists in-repo (only an unrelated modular-arithmetic CompositionalSeqModel('Recurrent_GRU', d_model=48, p_out=p) match at llmopt/weightspace/high_precision_learning_divergence_and_phase_transitions.py:187)."
+  },
+  "architecture": {
+    "name": "universal_gl48_residual_bilinear_tanh_char_rnn",
+    "vocab": "etaoinshrdlucm0123()+- \n",
+    "vocab_size": 24,
+    "d_hidden": 48,
+    "d_quad": 16,
+    "param_keys": [
+      "W_lin",
+      "b_lin",
+      "W_nl",
+      "W_hh",
+      "W_xh",
+      "b_h",
+      "U_xh",
+      "W_qout",
+      "W_q1",
+      "W_q2",
+      "V_q2",
+      "W_hy",
+      "b_y"
+    ],
+    "param_shapes": {
+      "W_lin": [
+        48,
+        48
+      ],
+      "b_lin": [
+        48
+      ],
+      "W_nl": [
+        48,
+        48
+      ],
+      "W_hh": [
+        48,
+        48
+      ],
+      "W_xh": [
+        48,
+        24
+      ],
+      "b_h": [
+        48
+      ],
+      "U_xh": [
+        48,
+        24
+      ],
+      "W_qout": [
+        48,
+        16
+      ],
+      "W_q1": [
+        16,
+        48
+      ],
+      "W_q2": [
+        16,
+        48
+      ],
+      "V_q2": [
+        16,
+        24
+      ],
+      "W_hy": [
+        24,
+        48
+      ],
+      "b_y": [
+        24
+      ]
+    },
+    "total_params_per_model": 13176
+  },
+  "n_models": 12,
+  "gl48_equivariance_check": {
+    "max_state_err": 5.551115123125783e-16,
+    "max_logit_err": 1.5543122344752192e-15,
+    "passed": true
+  },
+  "generation_ms": 29034.04,
+  "scipy_imported": false,
+  "models": [
+    {
+      "opaque_id": "M_00",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_00.npz",
+      "npz_sha256": "09bc74f67244412bbd1736aab5eb46b8c62c8ace648b83de22316894a2fe0db8",
+      "param_sha256": "58ec2afc4ca53be64b2f728ae3b2b359ea21664f79164f5f2cfb6c1706ed5a53",
+      "train_tokens_sha256": "672376d4542dfb7dda2b4629ea760f9fd21f0b1af482769bffaaa69565b0b38d",
+      "val_tokens_sha256": "7a1da9287190cbaf79b448abb21a52441ba1463e111226f2b598c052bf9f6bf4",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 3.338694,
+      "max_abs_h_val": 3.283175
+    },
+    {
+      "opaque_id": "M_01",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_01.npz",
+      "npz_sha256": "939799982c244892ea2b38ced26720fcef5a019112722ee0c28e2115b286b011",
+      "param_sha256": "46f1189967063f4b9cbec4565f27f21f74005d59861111eb458b43d55bb79048",
+      "train_tokens_sha256": "0bf413b8837968dcbccb273e0dfe84a994c3a6cff0065ac749e8c57e7370908e",
+      "val_tokens_sha256": "da59c925acfdbdd8ff9a072190fd9f01731ffdbe972d1412e6dd23897feb60e8",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 0.940046,
+      "max_abs_h_val": 0.825339
+    },
+    {
+      "opaque_id": "M_02",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_02.npz",
+      "npz_sha256": "2b8f6d241e10a32a297393535fd081e58d79de7d4478dc555671fac83972338d",
+      "param_sha256": "71c8b25f69c02319f9237c2914f13fcb4c30d29d1ef8061851872f9ea9549891",
+      "train_tokens_sha256": "9d2b0f38ab97181fc63c47d7aa89e60e2f5c71601a921d79abaa39e391968a68",
+      "val_tokens_sha256": "6e5ff651f6fb33bc1274515ae7c9398fbb79a6e034449e9fc575a2ce8a9831ac",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 0.974384,
+      "max_abs_h_val": 0.972208
+    },
+    {
+      "opaque_id": "M_03",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_03.npz",
+      "npz_sha256": "f263e4acbb9cf804431bb7b07e8d9096701c24ce25aa9d736a1a3a6c3d5c47ab",
+      "param_sha256": "2b2c4353bb48751d1ebfd2be1eff65d2414bee68dbee5f6a5c652152df6f1d49",
+      "train_tokens_sha256": "b190146b5d9ed3bf7cba4793f1894914ce6561d292b405ff542367c90f823f18",
+      "val_tokens_sha256": "3d76596bdb58d7a1c1cca2f71b73dd4354aa63212db10e1eda911c31ea531a2c",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 4.800086,
+      "max_abs_h_val": 5.18864
+    },
+    {
+      "opaque_id": "M_04",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_04.npz",
+      "npz_sha256": "0d47c2e6c4be71e269e25a9ebb94c763a8cdc37ba8721f45a6246c3a51208b1c",
+      "param_sha256": "edab58372d1b1c49bbc46ea8986810732b454edf562bf88cee9c809421af30a7",
+      "train_tokens_sha256": "78d6e9189b0701797a11fe29197a54fb8a8d727387b601844a627d922ac99cdb",
+      "val_tokens_sha256": "cc09b29fda7959b44a8b2517cdfb0038c44efb7f8db7ba73ac9ab721d6540837",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 0.656429,
+      "max_abs_h_val": 0.661864
+    },
+    {
+      "opaque_id": "M_05",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_05.npz",
+      "npz_sha256": "1d3e65dcdc9ee212f36665d9839f089a9c143e6e5d3bdfd3e7411eef5a15e1b0",
+      "param_sha256": "aa9c14ad7ea4d04e781e3e6430301ae26939ef8005913d43361fbc99a912aa4e",
+      "train_tokens_sha256": "871fa442fa9b5150f55fd7ba861ca32900c9ce40ab86259355967a03690c1816",
+      "val_tokens_sha256": "49740e10c6b8a9f74c5ad4238c303dea906e0f0868fc8dbc9240bb9a9f745e85",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 0.856486,
+      "max_abs_h_val": 0.784338
+    },
+    {
+      "opaque_id": "M_06",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_06.npz",
+      "npz_sha256": "06754d9997b53aba211d87b8b713e2236b356103718d6e5ce1e48fcdf567883a",
+      "param_sha256": "168b857ec4d4fc7a1018d185469803136145c31dfe4c6ed439359de13650d560",
+      "train_tokens_sha256": "e7ae410cf71aec0cd29534929fe0762fe4989af0321db23da2e7adb6b538dc8f",
+      "val_tokens_sha256": "b953b2540ce7a0ea68f3d8edaf1c6983a8a0554aeaf138d5b2b04b2d4e2d2bbd",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 2.832306,
+      "max_abs_h_val": 2.840364
+    },
+    {
+      "opaque_id": "M_07",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_07.npz",
+      "npz_sha256": "48ff7d74f24da2fc097ae23d7e8baaafbe3861feb1e1e0a9fdcc3fde0a5f914e",
+      "param_sha256": "3aa622e523d2d00943b06b2ce44054c00d94f34922066f8f0b1280a1f09eadc6",
+      "train_tokens_sha256": "23a50e726dc312a56e7a6dcb646c77042afd06b631f91be335181532a390d825",
+      "val_tokens_sha256": "eaa7f9633e232457fd7780a9f8030cecf8f1ee84a7f6415881244c2d52595b8f",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 1.963514,
+      "max_abs_h_val": 2.111782
+    },
+    {
+      "opaque_id": "M_08",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_08.npz",
+      "npz_sha256": "b9dba79c3747674a2e8f971cdd0b7f2e067f4547a1bfb0b79d85c132799dd92d",
+      "param_sha256": "dfa469b460e91816465f1b394a20abdcd5cff24cc8515900ef3af078d9cd4242",
+      "train_tokens_sha256": "6f5ce0f632b1ca55891745373a649368370116d17199ee922ca15421f1e9fa63",
+      "val_tokens_sha256": "76a7dbd1a6854ffeab712739af511b30be4ae0c4c39d1c8e114aebecffe57e27",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 3.358958,
+      "max_abs_h_val": 3.486643
+    },
+    {
+      "opaque_id": "M_09",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_09.npz",
+      "npz_sha256": "ff5ca520ef18ab6b9c36e0a8c49a745e66eca5560f89e4931fad4abcd680e600",
+      "param_sha256": "b1f637fa7941fb561e244026171f36aec2a3f3f3624133712dddfad2f26d98ac",
+      "train_tokens_sha256": "e33c07054f6ac098e4af166bf0de4b36e149560b7b3a73a8933b789e5cf5e40d",
+      "val_tokens_sha256": "420cdea7f176469f1070138123c4b9d942b7e5d2f0c7ff9564da08dfbf8d458f",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 2.991918,
+      "max_abs_h_val": 3.017846
+    },
+    {
+      "opaque_id": "M_10",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_10.npz",
+      "npz_sha256": "a499972926b448c75e0f49afb1d4b8569982873ca4cf97c07f7f84c339677421",
+      "param_sha256": "2585a864766190bfe675219f5f6ccfb1dcdfaba236b90853d424db2e3183be8e",
+      "train_tokens_sha256": "d47bad9aea89221adee6e23d3514c7c4a5030ec3a5c01d868954080943021172",
+      "val_tokens_sha256": "b32bd0b2861c3c7f47ff982141906af21bc635a44a02c064bde7df991365d7da",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 2.904897,
+      "max_abs_h_val": 2.898296
+    },
+    {
+      "opaque_id": "M_11",
+      "npz_relpath": "logs/research_2026_12_21aa/opaque_cohort/M_11.npz",
+      "npz_sha256": "948cc03c7af13bb3c1a92d4c52d7954991db2ac7e277811eee766ab28a2c8463",
+      "param_sha256": "a34d97e6569f04de705e424bf49198ee67310d4131d80ab908fa4c2caa776df9",
+      "train_tokens_sha256": "7b060ba0610d3c69cd32a8b76344b1d828967c8151f4b1d684f5090f0737c808",
+      "val_tokens_sha256": "73a505f65403d51563f37423b76afd1193505896d66d7365aa20a90978e67625",
+      "train_len": 4096,
+      "val_len": 2048,
+      "max_abs_h_train": 0.941953,
+      "max_abs_h_val": 0.897043
+    }
+  ]
+}

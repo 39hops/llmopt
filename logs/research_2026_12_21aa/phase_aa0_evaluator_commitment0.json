@@ -1,0 +1,25 @@
+{
+  "schema_version": "phase_aa0_evaluator_commitment/v1",
+  "experiment_id": "PAA0-EVAL-COMMITMENT-0",
+  "cohort_provenance_label": "INDEPENDENT_COHORT_NOT_EXACT_REPLICATION",
+  "sealed_archive_relpath": "logs/research_2026_12_21aa/evaluator_sealed/phase_aa0_sealed_key_and_test.npz",
+  "sealed_archive_sha256": "3e53e5e67346120a0721871fd335946e144980104908b78b1c15432fe5a5f486",
+  "n_models": 12,
+  "test_len_per_model": 2048,
+  "test_tokens_sha256_by_opaque_id": {
+    "M_00": "521b128b60ff0997c18868e149a5a26fec68acecbc4a799033f74dea3e8fafce",
+    "M_01": "6d2ba8fc32d518412369537140c1a599d3be4e8288155bfce3ea613154d669d8",
+    "M_02": "603b015c3f1c80b8e3f8cdc2868fa7ca9cf2aeeb930d0170808e11041e6852da",
+    "M_03": "8c3960664a45cdfee6af16e0e57814f1508b5779ddf313b0f34e0275cb67653d",
+    "M_04": "d256063ff111c9dbfc46dcb653285ac92a7be8fef205f33390a087feb611e9b8",
+    "M_05": "a6fece3edd675c6d715b5a393b9d398ead4407649f9d109ad3ec418cf9e99030",
+    "M_06": "50af3263e78643ed5b717b9787533a7c1066a73dfc642cb190a42abbf7bce534",
+    "M_07": "0124c0bbf90be1824b1b40e1003baea37e9889d47f6a05ab378ac14a7695c17e",
+    "M_08": "9db2dda14107e7b5a1ef9a506c0e10433bb2b5689e15ee2d3e3c9fa671ca2efe",
+    "M_09": "54c72c5088ae34480576e6e2b526f862979f22a16ce03365200d787ee274aae5",
+    "M_10": "5f290b79e1b6cf1cde3df680678a0eec90ed2168d95420d59ab45a972101777d",
+    "M_11": "3d0268c315b5031a6854dad97f485b0fff2cf5893ec4cffa7d5f77672d171059"
+  },
+  "note": "Contains SHA-256 commitments only. Zero model names, laws, basis transforms, or test tokens exposed pre-freeze.",
+  "scipy_imported": false
+}
