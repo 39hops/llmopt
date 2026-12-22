@@ -1,0 +1,80 @@
+{
+  "artifact": "mod_add_universal_width3_independent_freeze0",
+  "frozen_before_inspecting_astra_bundle": true,
+  "timestamp_est": "2026-12-22T10:02:00-05:00",
+  "base_commit_sha": "59a16593c18d84fd36e9ea5b8573d13c7faca42f",
+  "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "files": {
+    "scratch/leancheck/ModAddMinWidth.lean": {
+      "sha256": "f5edf897505ac49e07f50e0713c9302985ec26142820e245aace03e96e83c875",
+      "lines": 4396
+    },
+    "tests/test_mod_add_universal_width3_proof.py": {
+      "sha256": "1ec3fcbd7ba289ba12670855ecf5ffaf13de368474ecc2c2c89846a5686901db"
+    }
+  },
+  "kernel_verification": {
+    "command": "lake --dir=scratch/leancheck env lean scratch/leancheck/ModAddMinWidth.lean",
+    "exit_code": 0,
+    "warnings": 0,
+    "duration_seconds": 37,
+    "census_imports": 0,
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "axioms_by_theorem": {
+      "ModAddMinWidth.min_width_modular_addition_real_eq_three": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ModAddMinWidth.isLeast_width_modular_addition_real": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ModAddMinWidth.min_width_modular_addition_rat_eq_three": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ModAddMinWidth.min_width_modular_addition_eq_three_field": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ModAddMinWidth.exists_width_two_strict_solution_mod_two_real": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "formal_mutations_rejected": {
+      "weaken_n_ge_3_to_n_eq_2_rc": 1,
+      "strengthen_m_lt_3_to_m_eq_3_rc": 1,
+      "cannot_weaken_modulus_to_two_proved": true,
+      "cannot_strengthen_width_to_three_proved": true
+    }
+  },
+  "adversarial_boundary_controls": {
+    "width3_exact_integer_checked_range": [3, 35],
+    "n2_relu_width2_strict_margin": 1.0,
+    "n3_cosine_width2_strict_margin": 1.5,
+    "weak_inequality_width0_margin": 0.0,
+    "mod5_two_exception_table_pairs_checked": 8,
+    "adversarial_width2_max_margins_negative": {
+      "3": -0.0378,
+      "4": -0.0154,
+      "5": -0.0049,
+      "6": -0.0011,
+      "7": -0.00018
+    }
+  },
+  "governance": {
+    "pr33_state": "OPEN",
+    "pr33_merged_at": null,
+    "pr33_auto_merge": null,
+    "pr33_head_sha": "3678f11ea216ef7a39fbd7f371ee83553238cde3",
+    "mod5_promotion_hold": "ON_HOLD_PENDING_EXTERNAL_REVIEW",
+    "receipt_lock_verified_paths": 1418
+  }
+}
