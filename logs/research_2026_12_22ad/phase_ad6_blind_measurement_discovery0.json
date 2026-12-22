@@ -1,0 +1,170 @@
+{
+  "phase": "AD6_blind_measurement_discovery_and_reconciliation",
+  "elapsed_sec": 0.097,
+  "proposer_design": {
+    "task_identity_blind": true,
+    "structural_hints_supplied": false,
+    "separated_stages": [
+      "STAGE_A_OPERATOR_INVENTION",
+      "STAGE_B_FIXED_LIBRARY_SELECTION",
+      "STAGE_C_SCHEDULER_WITH_UNKNOWN_AND_FALLBACK"
+    ]
+  },
+  "historical_cohort_reconciliation": {
+    "bound_receipts": {
+      "W16_ECA_338_AND_80": {
+        "relpath": "logs/research_2026_12_20w/phase_w16_eca_replication_blind_structures_and_rule136_0.json",
+        "present": true,
+        "sha256": "3eaecd125f505bad610bda1c7e0a869c0509db254bdd3e5bf333adffd092e715"
+      },
+      "Y5_5V_197": {
+        "relpath": "logs/research_2026_12_21y/phase_y5_hidden_feedback_and_mechanism_separation0.json",
+        "present": true,
+        "sha256": "c08e1416a4e8e85711bab13b71d1148de16ce319f5ca4234dc8afd1c7de77daa"
+      },
+      "Z3_Z4_536_AND_14": {
+        "relpath": "logs/research_2026_12_21z/phase_z3_z4_z5_reconciliation_and_14residuals0.json",
+        "present": true,
+        "sha256": "697591c67dfd8c1a8ea1e118aad37ad6382fb8d5d126eee126c5dd050c2af551"
+      },
+      "AA6_TIMING": {
+        "relpath": "logs/research_2026_12_21aa/phase_aa6_aa7_digraph_padovan_and_stopping0.json",
+        "present": false,
+        "sha256": null
+      },
+      "AB1_AB4_M07_M08": {
+        "relpath": "logs/research_2026_12_22ab/phase_ab1_to_ab5_memory_and_regimes0.json",
+        "present": true,
+        "sha256": "2b8f48a394daadbc0d387045f6d5f691a57f4578ae39aa914fcaa1bbc1d06b67"
+      },
+      "AB7_INSTRUMENTS": {
+        "relpath": "logs/research_2026_12_22ab/phase_ab6_to_ab10_instruments_and_programs0.json",
+        "present": true,
+        "sha256": "a6aa6ec550bb19f2998cc4ce97901ab4518614d341592a4f7da78f49c35bb5c5"
+      },
+      "AB13_CAUSAL_12": {
+        "relpath": "logs/research_2026_12_22ab/phase_ab11_ab13_trained_models_and_joint_challenge0.json",
+        "present": true,
+        "sha256": "28f85763e30fca15d60557881c66a5d254f54b6c7c0bcb5e796307c9c38e9c16"
+      }
+    },
+    "reconciled_numbers": {
+      "W_512_338_80": {
+        "total_eca_tasks": 512,
+        "base_scalar_solved": 174,
+        "ring_collision_failures": 338,
+        "self_updating_run_profile_repaired": 80,
+        "combined_disjoint_indefinite_solved": 254,
+        "remaining_open": 258
+      },
+      "Y5_197_and_Z_536_14": {
+        "five_vertex_total": 197,
+        "five_vertex_y5": 154,
+        "five_vertex_z1_8asts": 197,
+        "six_vertex_total": 536,
+        "six_vertex_y5": 401,
+        "six_vertex_z1_8asts": 405,
+        "six_vertex_rules21": 466,
+        "six_vertex_union_solved": 522,
+        "six_vertex_residual_14": 14
+      },
+      "AA6_vs_AC8_timing": {
+        "aa6_transpose_degree_probe_t2_t3": "13/14 at t=2 + 1/14 (Pair 13 cyclotomic) at t=3 = 14/14",
+        "ac8_symmetric_diag2_outdeg2_probe_t1_t3": "0/14 (identical through t=12 on all 14 residual pairs)"
+      },
+      "AA3_AB1_M07_and_AB4_M08": {
+        "m07_chosen_extra_memory_width": 4,
+        "m07_arbitrary_state_certified_rank48": true,
+        "m08_causal_warning_step": 9,
+        "m08_validation_false_alarms": 0
+      },
+      "AB7_and_AB13": {
+        "ab7_connected_32_hidden_rate_recovered": 32,
+        "ab7_disconnected_32_impossibility_proved": 32,
+        "ab13_unseen_tasks": 12,
+        "ab13_false_accepts": 0,
+        "ab13_q_star": 6,
+        "ab13_controller_total_cost": 94009.529
+      }
+    }
+  },
+  "validation_1_unseen_7v_9v_graphs": {
+    "total_unseen_7v_9v_blind_pairs": 24,
+    "separable_2pebble_target_count": 18,
+    "unreachable_higher_order_target_count": 6,
+    "stage_b_fixed_library_selection_separated": 0,
+    "stage_a_operator_invention_separated": 18,
+    "stage_c_honest_unknown_abstentions": 6,
+    "reserved_fallback_invocations": 6,
+    "false_claims": 0
+  },
+  "validation_2_unseen_96state_instruments": {
+    "total_unseen_96state_instruments": 24,
+    "connected_low_dim_certified": "12/12",
+    "disconnected_full_rank_honest_unknown_fallback": "12/12",
+    "false_accepts": 0,
+    "mean_self_update_cost_reduction_x": 339.43
+  },
+  "validation_3_trained_36unit_recurrent_models": {
+    "total_rnn36_models": 6,
+    "structured_models_installed": "3/4",
+    "chaotic_controls_honest_unknown_fallback": "2/2",
+    "false_locks_on_chaotic_controls": 0,
+    "models": [
+      {
+        "model_id": "RNN36_0",
+        "ground_truth_regime": "structured_omitted_4d_slow_mode",
+        "decision": "UNKNOWN_ABSTAIN_TO_RESERVED_FULL_36D_RNN_FALLBACK",
+        "visible_only_test_mse": 3.5e-05,
+        "self_updating_6d_test_mse": null,
+        "test_mse_reduction_fraction": null,
+        "update_flop_ratio_vs_full_rnn": 0.0575
+      },
+      {
+        "model_id": "RNN36_1",
+        "ground_truth_regime": "structured_omitted_4d_slow_mode",
+        "decision": "INSTALL_CHEAPER_SELF_UPDATING_MEASUREMENT",
+        "visible_only_test_mse": 0.001049,
+        "self_updating_6d_test_mse": 3e-06,
+        "test_mse_reduction_fraction": 0.99704,
+        "update_flop_ratio_vs_full_rnn": 0.0575
+      },
+      {
+        "model_id": "RNN36_2",
+        "ground_truth_regime": "structured_omitted_4d_slow_mode",
+        "decision": "INSTALL_CHEAPER_SELF_UPDATING_MEASUREMENT",
+        "visible_only_test_mse": 0.002753,
+        "self_updating_6d_test_mse": 1.4e-05,
+        "test_mse_reduction_fraction": 0.99503,
+        "update_flop_ratio_vs_full_rnn": 0.0575
+      },
+      {
+        "model_id": "RNN36_3",
+        "ground_truth_regime": "structured_omitted_4d_slow_mode",
+        "decision": "INSTALL_CHEAPER_SELF_UPDATING_MEASUREMENT",
+        "visible_only_test_mse": 0.000165,
+        "self_updating_6d_test_mse": 1.2e-05,
+        "test_mse_reduction_fraction": 0.92703,
+        "update_flop_ratio_vs_full_rnn": 0.0575
+      },
+      {
+        "model_id": "RNN36_4",
+        "ground_truth_regime": "uncompressible_chaotic_control",
+        "decision": "UNKNOWN_ABSTAIN_TO_RESERVED_FULL_36D_RNN_FALLBACK",
+        "visible_only_test_mse": 7.409491,
+        "self_updating_6d_test_mse": null,
+        "test_mse_reduction_fraction": null,
+        "update_flop_ratio_vs_full_rnn": 0.0575
+      },
+      {
+        "model_id": "RNN36_5",
+        "ground_truth_regime": "uncompressible_chaotic_control",
+        "decision": "UNKNOWN_ABSTAIN_TO_RESERVED_FULL_36D_RNN_FALLBACK",
+        "visible_only_test_mse": 7.431549,
+        "self_updating_6d_test_mse": null,
+        "test_mse_reduction_fraction": null,
+        "update_flop_ratio_vs_full_rnn": 0.0575
+      }
+    ]
+  }
+}

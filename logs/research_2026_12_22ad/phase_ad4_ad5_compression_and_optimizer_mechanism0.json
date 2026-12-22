@@ -1,0 +1,588 @@
+{
+  "phase": "AD4_and_AD5_compression_and_optimizer_mechanism",
+  "elapsed_sec": 23.406,
+  "ad4_packet_compression_replay": {
+    "packet_supplied": true,
+    "ac6_pilot": {
+      "study_id": "AC6-PILOT",
+      "ranked_pruning_width3_hits": {
+        "5": 28,
+        "7": 7,
+        "11": 0,
+        "17": 0
+      },
+      "mod11_reached_width4": 16,
+      "ancestor_triples_checked": 35
+    },
+    "ac61_deletion": {
+      "study_id": "AC61-DELETION",
+      "mod11_parents_total": 16,
+      "deletion_certificates_total": 64,
+      "duplicate_feature_obstructions": 37,
+      "convex_hull_obstructions": 27,
+      "distinct_outcomes_not_pooled": {
+        "adaptive_development_parents_solved": "16/16",
+        "fixed_schedule_push_pull_parents_solved": "11/16",
+        "fixed_schedule_ordinary_ce_parents_solved": "9/16",
+        "fixed_schedule_repulsion_only_parents_solved": "4/16",
+        "fresh_prospective_parents_solved": "4/10"
+      }
+    },
+    "ac62_opt": {
+      "study_id": "AC62-OPT",
+      "winner_json_sha256": "dad7b00d51269c6dd5e1d781de088d7a7fbc6f497c971c8768614085cbee9dbc",
+      "primary_800step_1deletion_transfer_wins": "0/30",
+      "primary_800step_cold_start_wins": "0/80",
+      "exploratory_3000step_all4_evolved_before_refinement": "5/30",
+      "exploratory_3000step_all4_evolved_after_refinement": "7/30",
+      "exploratory_winning_slots_present": 8
+    }
+  },
+  "ad4_factorial_2x2_crossing": {
+    "n_inrepo_parents": 4,
+    "parent_moduli": [
+      6,
+      8
+    ],
+    "exact_dyadic_strict_winners_verified": 21,
+    "factorial_2x2_grid": [
+      {
+        "deletion_coverage": "one_best_ce_deletion",
+        "step_budget": 800,
+        "method": "evolved_rule",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 0,
+        "total_attempts_charged": 4,
+        "total_gradient_steps_charged": 3200,
+        "total_refinement_fg_evals_charged": 1345
+      },
+      {
+        "deletion_coverage": "one_best_ce_deletion",
+        "step_budget": 800,
+        "method": "matched_adam_restarts",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 0,
+        "total_attempts_charged": 4,
+        "total_gradient_steps_charged": 3200,
+        "total_refinement_fg_evals_charged": 577
+      },
+      {
+        "deletion_coverage": "one_best_ce_deletion",
+        "step_budget": 800,
+        "method": "ordinary_sign_momentum",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 0,
+        "total_attempts_charged": 4,
+        "total_gradient_steps_charged": 3200,
+        "total_refinement_fg_evals_charged": 743
+      },
+      {
+        "deletion_coverage": "one_best_ce_deletion",
+        "step_budget": 800,
+        "method": "cold_start_width3",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 0,
+        "total_attempts_charged": 4,
+        "total_gradient_steps_charged": 3200,
+        "total_refinement_fg_evals_charged": 898
+      },
+      {
+        "deletion_coverage": "one_best_ce_deletion",
+        "step_budget": 3000,
+        "method": "evolved_rule",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 0,
+        "total_attempts_charged": 4,
+        "total_gradient_steps_charged": 12000,
+        "total_refinement_fg_evals_charged": 772
+      },
+      {
+        "deletion_coverage": "one_best_ce_deletion",
+        "step_budget": 3000,
+        "method": "matched_adam_restarts",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 0,
+        "total_attempts_charged": 4,
+        "total_gradient_steps_charged": 12000,
+        "total_refinement_fg_evals_charged": 300
+      },
+      {
+        "deletion_coverage": "one_best_ce_deletion",
+        "step_budget": 3000,
+        "method": "ordinary_sign_momentum",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 0,
+        "total_attempts_charged": 4,
+        "total_gradient_steps_charged": 12000,
+        "total_refinement_fg_evals_charged": 1496
+      },
+      {
+        "deletion_coverage": "one_best_ce_deletion",
+        "step_budget": 3000,
+        "method": "cold_start_width3",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 0,
+        "total_attempts_charged": 4,
+        "total_gradient_steps_charged": 12000,
+        "total_refinement_fg_evals_charged": 866
+      },
+      {
+        "deletion_coverage": "all_four_deletions",
+        "step_budget": 800,
+        "method": "evolved_rule",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 2,
+        "parents_solved_after_refinement": 2,
+        "total_attempts_charged": 16,
+        "total_gradient_steps_charged": 12800,
+        "total_refinement_fg_evals_charged": 3251
+      },
+      {
+        "deletion_coverage": "all_four_deletions",
+        "step_budget": 800,
+        "method": "matched_adam_restarts",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 2,
+        "parents_solved_after_refinement": 2,
+        "total_attempts_charged": 16,
+        "total_gradient_steps_charged": 12800,
+        "total_refinement_fg_evals_charged": 2512
+      },
+      {
+        "deletion_coverage": "all_four_deletions",
+        "step_budget": 800,
+        "method": "ordinary_sign_momentum",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 2,
+        "total_attempts_charged": 16,
+        "total_gradient_steps_charged": 12800,
+        "total_refinement_fg_evals_charged": 3120
+      },
+      {
+        "deletion_coverage": "all_four_deletions",
+        "step_budget": 800,
+        "method": "cold_start_width3",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 0,
+        "total_attempts_charged": 16,
+        "total_gradient_steps_charged": 12800,
+        "total_refinement_fg_evals_charged": 4787
+      },
+      {
+        "deletion_coverage": "all_four_deletions",
+        "step_budget": 3000,
+        "method": "evolved_rule",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 2,
+        "parents_solved_after_refinement": 2,
+        "total_attempts_charged": 16,
+        "total_gradient_steps_charged": 48000,
+        "total_refinement_fg_evals_charged": 2720
+      },
+      {
+        "deletion_coverage": "all_four_deletions",
+        "step_budget": 3000,
+        "method": "matched_adam_restarts",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 3,
+        "parents_solved_after_refinement": 3,
+        "total_attempts_charged": 16,
+        "total_gradient_steps_charged": 48000,
+        "total_refinement_fg_evals_charged": 2044
+      },
+      {
+        "deletion_coverage": "all_four_deletions",
+        "step_budget": 3000,
+        "method": "ordinary_sign_momentum",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 2,
+        "total_attempts_charged": 16,
+        "total_gradient_steps_charged": 48000,
+        "total_refinement_fg_evals_charged": 3742
+      },
+      {
+        "deletion_coverage": "all_four_deletions",
+        "step_budget": 3000,
+        "method": "cold_start_width3",
+        "eligible_parents": 4,
+        "parents_solved_before_refinement": 0,
+        "parents_solved_after_refinement": 0,
+        "total_attempts_charged": 16,
+        "total_gradient_steps_charged": 48000,
+        "total_refinement_fg_evals_charged": 4061
+      }
+    ]
+  },
+  "ad5_optimizer_mechanism_and_transfer": {
+    "partial_grid_mod23_mechanism_9arms": [
+      {
+        "rule_or_locus": "evolved_rule",
+        "n": 23,
+        "active_relu_fraction": 0.92512,
+        "positive_update_fraction": 0.62827,
+        "logit_rms_scale": 18826.0577,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.0,
+        "test_hidden_interaction_centered_acc": 0.09524,
+        "test_pred_in_shared_row_col_train_support_frac": 1.0
+      },
+      {
+        "rule_or_locus": "ordinary_sign_momentum",
+        "n": 23,
+        "active_relu_fraction": 0.54965,
+        "positive_update_fraction": 0.5025,
+        "logit_rms_scale": 2.2662,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.42857,
+        "test_hidden_interaction_centered_acc": 1.0,
+        "test_pred_in_shared_row_col_train_support_frac": 0.57143
+      },
+      {
+        "rule_or_locus": "matched_positive_drift_sign",
+        "n": 23,
+        "active_relu_fraction": 0.65912,
+        "positive_update_fraction": 0.27277,
+        "logit_rms_scale": 25.427,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.09524,
+        "test_hidden_interaction_centered_acc": 0.7619,
+        "test_pred_in_shared_row_col_train_support_frac": 0.88095
+      },
+      {
+        "rule_or_locus": "mirrored_rule",
+        "n": 23,
+        "active_relu_fraction": 0.47049,
+        "positive_update_fraction": 0.52817,
+        "logit_rms_scale": 22.8091,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.7619,
+        "test_hidden_interaction_centered_acc": 1.0,
+        "test_pred_in_shared_row_col_train_support_frac": 0.2381
+      },
+      {
+        "rule_or_locus": "adam",
+        "n": 23,
+        "active_relu_fraction": 0.52378,
+        "positive_update_fraction": 0.49935,
+        "logit_rms_scale": 2.2695,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.30952,
+        "test_hidden_interaction_centered_acc": 1.0,
+        "test_pred_in_shared_row_col_train_support_frac": 0.69048
+      },
+      {
+        "rule_or_locus": "locus_embedding_only",
+        "n": 23,
+        "active_relu_fraction": 0.97584,
+        "positive_update_fraction": 0.55212,
+        "logit_rms_scale": 33.2587,
+        "train_raw_acc": 0.9973,
+        "test_raw_acc": 0.0,
+        "test_hidden_interaction_centered_acc": 0.0,
+        "test_pred_in_shared_row_col_train_support_frac": 0.97619
+      },
+      {
+        "rule_or_locus": "locus_head_only",
+        "n": 23,
+        "active_relu_fraction": 0.50292,
+        "positive_update_fraction": 0.50433,
+        "logit_rms_scale": 4.3301,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.28571,
+        "test_hidden_interaction_centered_acc": 0.95238,
+        "test_pred_in_shared_row_col_train_support_frac": 0.71429
+      },
+      {
+        "rule_or_locus": "locus_bias_only",
+        "n": 23,
+        "active_relu_fraction": 0.52387,
+        "positive_update_fraction": 0.49931,
+        "logit_rms_scale": 24.0887,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.30952,
+        "test_hidden_interaction_centered_acc": 1.0,
+        "test_pred_in_shared_row_col_train_support_frac": 0.69048
+      },
+      {
+        "rule_or_locus": "locus_endangered_unit_only",
+        "n": 23,
+        "active_relu_fraction": 0.52641,
+        "positive_update_fraction": 0.49865,
+        "logit_rms_scale": 2.2805,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.28571,
+        "test_hidden_interaction_centered_acc": 1.0,
+        "test_pred_in_shared_row_col_train_support_frac": 0.61905
+      }
+    ],
+    "full_table_compression_mechanism_10arms": [
+      {
+        "rule_or_locus": "evolved_rule",
+        "parents_tested": 4,
+        "strict_wins_before_polish": 0,
+        "strict_wins_after_polish": 0,
+        "mean_active_relu_fraction": 0.54355,
+        "mean_positive_update_fraction": 0.63369,
+        "mean_param_l2_scale": 239.1626,
+        "total_fg_evals_charged": 5352
+      },
+      {
+        "rule_or_locus": "ordinary_sign_momentum",
+        "parents_tested": 4,
+        "strict_wins_before_polish": 0,
+        "strict_wins_after_polish": 0,
+        "mean_active_relu_fraction": 0.38961,
+        "mean_positive_update_fraction": 0.40707,
+        "mean_param_l2_scale": 120.5358,
+        "total_fg_evals_charged": 5205
+      },
+      {
+        "rule_or_locus": "matched_positive_drift_sign",
+        "parents_tested": 4,
+        "strict_wins_before_polish": 0,
+        "strict_wins_after_polish": 0,
+        "mean_active_relu_fraction": 0.3967,
+        "mean_positive_update_fraction": 0.35225,
+        "mean_param_l2_scale": 181.9289,
+        "total_fg_evals_charged": 5687
+      },
+      {
+        "rule_or_locus": "mirrored_rule",
+        "parents_tested": 4,
+        "strict_wins_before_polish": 0,
+        "strict_wins_after_polish": 0,
+        "mean_active_relu_fraction": 0.37341,
+        "mean_positive_update_fraction": 0.28198,
+        "mean_param_l2_scale": 87.269,
+        "total_fg_evals_charged": 5353
+      },
+      {
+        "rule_or_locus": "adam",
+        "parents_tested": 4,
+        "strict_wins_before_polish": 0,
+        "strict_wins_after_polish": 0,
+        "mean_active_relu_fraction": 0.4456,
+        "mean_positive_update_fraction": 0.48162,
+        "mean_param_l2_scale": 46.5586,
+        "total_fg_evals_charged": 5259
+      },
+      {
+        "rule_or_locus": "locus_embedding_only",
+        "parents_tested": 4,
+        "strict_wins_before_polish": 0,
+        "strict_wins_after_polish": 0,
+        "mean_active_relu_fraction": 0.52155,
+        "mean_positive_update_fraction": 0.49892,
+        "mean_param_l2_scale": 70.5454,
+        "total_fg_evals_charged": 5628
+      },
+      {
+        "rule_or_locus": "locus_head_only",
+        "parents_tested": 4,
+        "strict_wins_before_polish": 0,
+        "strict_wins_after_polish": 0,
+        "mean_active_relu_fraction": 0.42622,
+        "mean_positive_update_fraction": 0.51377,
+        "mean_param_l2_scale": 95.5544,
+        "total_fg_evals_charged": 5751
+      },
+      {
+        "rule_or_locus": "locus_bias_only",
+        "parents_tested": 4,
+        "strict_wins_before_polish": 0,
+        "strict_wins_after_polish": 0,
+        "mean_active_relu_fraction": 0.47324,
+        "mean_positive_update_fraction": 0.51183,
+        "mean_param_l2_scale": 62.2383,
+        "total_fg_evals_charged": 5177
+      },
+      {
+        "rule_or_locus": "locus_endangered_unit_only",
+        "parents_tested": 4,
+        "strict_wins_before_polish": 0,
+        "strict_wins_after_polish": 0,
+        "mean_active_relu_fraction": 0.4456,
+        "mean_positive_update_fraction": 0.4804,
+        "mean_param_l2_scale": 46.4618,
+        "total_fg_evals_charged": 5258
+      },
+      {
+        "rule_or_locus": "ac61_softplus_continuation",
+        "parents_tested": 4,
+        "strict_wins_before_polish": 1,
+        "strict_wins_after_polish": 1,
+        "mean_active_relu_fraction": 0.49494,
+        "mean_positive_update_fraction": 0.5,
+        "mean_param_l2_scale": 60.1383,
+        "total_fg_evals_charged": 2082
+      }
+    ],
+    "frozen_rule_and_controller_sha256": "5a473e35d1cc5846f7c89aeb6fd2197cf6e36a92ed17266360eb4ae3926c0d04",
+    "frozen_rule_and_controller_spec": {
+      "dev_search_candidates_evaluated": 10,
+      "dev_search_total_fg_evals_charged": 50752,
+      "frozen_generalizing_rule": {
+        "id": "ADAM_WITH_ENDANGERED_GATE_RESCUE",
+        "definition": "Run standard Adam on all parameters; when any hidden unit active fraction falls below threshold (0.05 on tabular, 0.20 on discrete tables), apply the upward-biased rescue step ONLY to that endangered hidden unit's incoming embedding/weights."
+      },
+      "frozen_switching_controller": {
+        "id": "SENSING_REGIME_SWITCHER_V1",
+        "sensing_cost_steps": 25,
+        "definition": "Sense whether task is (1) complete discrete truth-table compression at narrow width d <= 4 -> run endangered-unit + softplus/L-BFGS margin rescue; (2) partial-grid discrete pair table -> run Adam + AD3 compiled double-centering readout; (3) continuous/tabular classification -> run standard Adam (lr=0.01)."
+      }
+    },
+    "unseen_tabular_5tasks_transfer": [
+      {
+        "task": "Moons",
+        "arms": {
+          "evolved_rule": {
+            "mean_test_acc": 0.8958,
+            "mean_test_ce_loss": 0.28023
+          },
+          "adam": {
+            "mean_test_acc": 0.94454,
+            "mean_test_ce_loss": 0.12897
+          },
+          "frozen_generalizing_rule": {
+            "mean_test_acc": 0.96471,
+            "mean_test_ce_loss": 0.09404
+          },
+          "frozen_switching_controller": {
+            "mean_test_acc": 0.94454,
+            "mean_test_ce_loss": 0.12897
+          }
+        }
+      },
+      {
+        "task": "Circles",
+        "arms": {
+          "evolved_rule": {
+            "mean_test_acc": 0.97815,
+            "mean_test_ce_loss": 0.13249
+          },
+          "adam": {
+            "mean_test_acc": 0.98487,
+            "mean_test_ce_loss": 0.05718
+          },
+          "frozen_generalizing_rule": {
+            "mean_test_acc": 0.98487,
+            "mean_test_ce_loss": 0.04603
+          },
+          "frozen_switching_controller": {
+            "mean_test_acc": 0.98487,
+            "mean_test_ce_loss": 0.05718
+          }
+        }
+      },
+      {
+        "task": "Noisy_XOR",
+        "arms": {
+          "evolved_rule": {
+            "mean_test_acc": 0.83361,
+            "mean_test_ce_loss": 0.44961
+          },
+          "adam": {
+            "mean_test_acc": 0.91765,
+            "mean_test_ce_loss": 0.19875
+          },
+          "frozen_generalizing_rule": {
+            "mean_test_acc": 0.91765,
+            "mean_test_ce_loss": 0.17235
+          },
+          "frozen_switching_controller": {
+            "mean_test_acc": 0.91765,
+            "mean_test_ce_loss": 0.19875
+          }
+        }
+      },
+      {
+        "task": "Wine_Like_13D_3Class",
+        "arms": {
+          "evolved_rule": {
+            "mean_test_acc": 0.97627,
+            "mean_test_ce_loss": 5.79364
+          },
+          "adam": {
+            "mean_test_acc": 0.99661,
+            "mean_test_ce_loss": 0.01405
+          },
+          "frozen_generalizing_rule": {
+            "mean_test_acc": 0.99661,
+            "mean_test_ce_loss": 0.01051
+          },
+          "frozen_switching_controller": {
+            "mean_test_acc": 0.99661,
+            "mean_test_ce_loss": 0.01405
+          }
+        }
+      },
+      {
+        "task": "Digits_Like_64D_10Class",
+        "arms": {
+          "evolved_rule": {
+            "mean_test_acc": 0.81818,
+            "mean_test_ce_loss": 85.68367
+          },
+          "adam": {
+            "mean_test_acc": 0.99596,
+            "mean_test_ce_loss": 0.02366
+          },
+          "frozen_generalizing_rule": {
+            "mean_test_acc": 0.99192,
+            "mean_test_ce_loss": 0.01899
+          },
+          "frozen_switching_controller": {
+            "mean_test_acc": 0.99596,
+            "mean_test_ce_loss": 0.02366
+          }
+        }
+      }
+    ],
+    "unseen_mod29_partial_grid_transfer": {
+      "evolved_rule": {
+        "rule_or_locus": "evolved_rule",
+        "n": 29,
+        "active_relu_fraction": 0.92002,
+        "positive_update_fraction": 0.62207,
+        "logit_rms_scale": 17313.4409,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.0,
+        "test_hidden_interaction_centered_acc": 0.15385,
+        "test_pred_in_shared_row_col_train_support_frac": 0.98462
+      },
+      "adam": {
+        "rule_or_locus": "adam",
+        "n": 29,
+        "active_relu_fraction": 0.51969,
+        "positive_update_fraction": 0.49913,
+        "logit_rms_scale": 2.2598,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.47692,
+        "test_hidden_interaction_centered_acc": 1.0,
+        "test_pred_in_shared_row_col_train_support_frac": 0.44615
+      },
+      "frozen_generalizing_rule_endangered_only": {
+        "rule_or_locus": "locus_endangered_unit_only",
+        "n": 29,
+        "active_relu_fraction": 0.51969,
+        "positive_update_fraction": 0.49913,
+        "logit_rms_scale": 2.2598,
+        "train_raw_acc": 1.0,
+        "test_raw_acc": 0.47692,
+        "test_hidden_interaction_centered_acc": 1.0,
+        "test_pred_in_shared_row_col_train_support_frac": 0.44615
+      }
+    }
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "schema_version": "llmopt.verifier_boundary.v1",
+  "fixtures": [
+    {
+      "fixture_id": "FIX_V1_CENTERING_MOD3",
+      "schema_version": "llmopt.verifier_boundary.v1",
+      "cert_kind": "centering_cert",
+      "payload": {
+        "n": 3,
+        "m": 3,
+        "scores_int": [
+          [
+            [
+              6,
+              1,
+              2
+            ],
+            [
+              3,
+              10,
+              5
+            ],
+            [
+              6,
+              7,
+              14
+            ]
+          ],
+          [
+            [
+              2,
+              9,
+              4
+            ],
+            [
+              5,
+              6,
+              13
+            ],
+            [
+              14,
+              9,
+              10
+            ]
+          ],
+          [
+            [
+              4,
+              5,
+              12
+            ],
+            [
+              13,
+              8,
+              9
+            ],
+            [
+              10,
+              17,
+              12
+            ]
+          ]
+        ],
+        "centered_scaled_int": [
+          [
+            [
+              36,
+              -18,
+              -18
+            ],
+            [
+              -18,
+              36,
+              -18
+            ],
+            [
+              -18,
+              -18,
+              36
+            ]
+          ],
+          [
+            [
+              -18,
+              36,
+              -18
+            ],
+            [
+              -18,
+              -18,
+              36
+            ],
+            [
+              36,
+              -18,
+              -18
+            ]
+          ],
+          [
+            [
+              -18,
+              -18,
+              36
+            ],
+            [
+              36,
+              -18,
+              -18
+            ],
+            [
+              -18,
+              36,
+              -18
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "fixture_id": "FIX_V1_AFFINE_SCORE_3HINGE_MOD3",
+      "schema_version": "llmopt.verifier_boundary.v1",
+      "cert_kind": "affine_score_cert",
+      "payload": {
+        "n": 3,
+        "d": 3,
+        "m": 3,
+        "U_int": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "V_int": [
+          [
+            0,
+            -2,
+            -3
+          ],
+          [
+            1,
+            -1,
+            -2
+          ],
+          [
+            2,
+            0,
+            -1
+          ]
+        ],
+        "W_int": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            -6,
+            6
+          ],
+          [
+            4,
+            -12,
+            12
+          ]
+        ],
+        "B_scaled_int": [
+          0,
+          -1,
+          -4
+        ],
+        "row_hidden_sum_int": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            6,
+            1,
+            0
+          ],
+          [
+            9,
+            3,
+            1
+          ]
+        ],
+        "col_hidden_sum_int": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            6,
+            1,
+            0
+          ],
+          [
+            9,
+            3,
+            1
+          ]
+        ],
+        "query_cell": [
+          1,
+          2
+        ],
+        "claimed_raw_query_scores": [
+          0,
+          -1,
+          -4
+        ],
+        "claimed_centered_scaled_query_scores": [
+          0,
+          -18,
+          -36
+        ]
+      }
+    },
+    {
+      "fixture_id": "FIX_V1_STRICT_MARGIN_MOD3_GAP1",
+      "schema_version": "llmopt.verifier_boundary.v1",
+      "cert_kind": "strict_margin_cert",
+      "payload": {
+        "n": 3,
+        "targets": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "scores_int": [
+          [
+            [
+              0,
+              -1,
+              -4
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              4
+            ],
+            [
+              0,
+              -1,
+              -4
+            ]
+          ],
+          [
+            [
+              0,
+              3,
+              4
+            ],
+            [
+              0,
+              -1,
+              -4
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        ],
+        "claimed_min_gap": 1
+      }
+    },
+    {
+      "fixture_id": "FIX_V1_QUOTIENT_UPDATE_RING4_TO_2D",
+      "schema_version": "llmopt.verifier_boundary.v1",
+      "cert_kind": "quotient_update_cert",
+      "payload": {
+        "d_full": 4,
+        "d_quot": 2,
+        "direct_step_cost_int": 16,
+        "quotient_step_cost_int": 4,
+        "F_full_int": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "M_proj_int": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            1,
+            -1
+          ]
+        ],
+        "G_quot_int": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      }
+    },
+    {
+      "fixture_id": "FIX_V1_ANSWER_ONLY_INTERVAL_ENVELOPE",
+      "schema_version": "llmopt.verifier_boundary.v1",
+      "cert_kind": "answer_only_cert",
+      "payload": {
+        "num_classes": 4,
+        "claimed_winner": 2,
+        "score_lower_bounds_int": [
+          10,
+          42,
+          55,
+          -8
+        ],
+        "score_upper_bounds_int": [
+          14,
+          54,
+          61,
+          -3
+        ]
+      }
+    }
+  ]
+}

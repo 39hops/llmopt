@@ -3108,6 +3108,12 @@ Validity autopsy: WHERE do the ~38% invalid steps go wrong?
 - `classify(cand: str, cur: str, visited: set, valids: list, sp) -> str`
 - `main(ckpt: str, d: int, layers: int, ffn: int, heads: int, n: int, out: str) -> None`
 
+### scripts/verify_coverage_inventory.py
+CI Verifier for `docs/phase_ad_coverage_inventory.json` (Phase AD9).
+
+- `validate_coverage_inventory(payload: dict[str, Any], repo_root: Path=REPO_ROOT) -> list[str]`
+- `main() -> int`
+
 ### scripts/verify_lean_typed_trig.py
 Independent Lean 4 kernel qualification for opt-in typed Mathlib Real trig mode.
 

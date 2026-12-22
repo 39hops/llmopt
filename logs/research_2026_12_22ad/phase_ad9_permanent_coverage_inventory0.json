@@ -1,0 +1,93 @@
+{
+  "phase": "AD9_permanent_coverage_inventory",
+  "inventory_path": "docs/phase_ad_coverage_inventory.json",
+  "inventory_sha256": "782cec2fb40d78f4d13f0962557fbdf960a7e893ed36b4d4e561738280c36d4f",
+  "summary_counts": {
+    "total_claims": 40,
+    "by_theme": {
+      "precision": 4,
+      "phase_rotations": 2,
+      "flow_recurrence": 2,
+      "graph_languages": 2,
+      "koopman_and_latent_computation": 3,
+      "structured_models": 3,
+      "mathematical_widths": 12,
+      "arithmetic": 9,
+      "memory": 3
+    },
+    "by_classification": {
+      "implemented": 14,
+      "independently_replayed": 9,
+      "incomplete": 2,
+      "superseded": 5,
+      "failed": 5,
+      "blocked": 2,
+      "still_open": 3
+    },
+    "total_phase_slots_a_to_ad": 30
+  },
+  "remaining_coverage_gaps": {
+    "omitted_or_pre_lettered_early_phases": [
+      "A",
+      "B"
+    ],
+    "script_and_pytest_only_phases_without_per_claim_ledger": [
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R"
+    ],
+    "phases_without_dedicated_handoff_markdown": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T"
+    ],
+    "pre_december_archive_handoffs_outside_phase_ledgers_count": 163,
+    "blocked_items": [
+      "CLM_GOV_PR33_MOD5_CENSUS_HOLD (PR #33 open/unmerged pending external source review)",
+      "CLM_AD7_AXIOM_NATIVE_BATCH_VERIFIER_PROPOSAL (sibling ../axiom C++ writes outside Phase AD scope)"
+    ],
+    "still_open_mathematical_questions": [
+      "CLM_OPEN_SKIP_MOD7_MOD9_INTERVAL_1_2: 1-layer ReLU + direct additive skips at n in {7, 9} remains in [1, 2]",
+      "CLM_OPEN_BIASFREE_NON4DIV_INTERVAL_3_4: 1-layer zero-output-bias ReLU at n in {5, 6, 7, 9, 15} remains in [3, 4]",
+      "CLM_OPEN_THREE_OPERAND_AND_LATIN5_LOWER: 3-operand mod-add (n >= 4) in [3, 5]; non-group Latin L_5 in [2, 3]"
+    ],
+    "computer_assisted_smt_not_yet_in_lean_kernel": [
+      "CLM_AC1_SKIP_MOD5_MOD6_SMT (QF_LRA UNSAT transcripts for skip width-1 at n=5, 6)",
+      "CLM_AC3_BIASFREE_INDEP_MOD4_SMT (51 QF_LRA UNSAT cases for independent zero-bias width-3 at n=4)"
+    ],
+    "hardware_scope_boundaries": [
+      "CLM_AD8_EQUAL_QUALITY_FULL_BYTES_METAL verified on Apple Silicon MLX Metal only (no NVIDIA/CUDA extrapolation)",
+      "CLM_AB11_QWEN_LEARNED_TRIGGER_NGRAM_SPEC_WIN verified in isolated harness only (qserve.py production serving untouched)"
+    ]
+  }
+}

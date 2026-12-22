@@ -1,0 +1,97 @@
+{
+  "phase": "AD7_verifier_boundary_and_axiom_proposal",
+  "schema_version": "llmopt.verifier_boundary.v1",
+  "elapsed_sec": 0.003,
+  "fixtures_file": "logs/research_2026_12_22ad/ad7_verifier_fixtures_v1.json",
+  "fixtures_sha256": "5875f8f3b3487f1b6f1c3b222efc13ca0dc02c15966c6af3fca1efbb39530f2a",
+  "verification_and_corruption_suite": {
+    "valid_fixtures_verified": "5/5",
+    "invalid_and_corrupted_mutations_rejected": "12/12",
+    "mutation_details": [
+      {
+        "mutation": "wrong_schema_version",
+        "rejected": true,
+        "reason": "unsupported schema_version: 'llmopt.verifier_boundary.v0'"
+      },
+      {
+        "mutation": "bool_disguised_as_int_gap",
+        "rejected": true,
+        "reason": "claimed_min_gap must be a positive integer"
+      },
+      {
+        "mutation": "float_in_exact_int_array",
+        "rejected": true,
+        "reason": "invalid interval bound arrays"
+      },
+      {
+        "mutation": "inverted_interval_bounds",
+        "rejected": true,
+        "reason": "inverted interval at class 0: 20 > 14"
+      },
+      {
+        "mutation": "truncated_matrix_dimension",
+        "rejected": true,
+        "reason": "U_int: expected 3 rows"
+      },
+      {
+        "mutation": "corrupted_centered_entry_breaks_zero_sum",
+        "rejected": true,
+        "reason": "centered_scaled mismatch at (0,0,0): 37 != 36"
+      },
+      {
+        "mutation": "corrupted_suffix_sum_hidden_row",
+        "rejected": true,
+        "reason": "row_hidden_sum mismatch at (1,0)"
+      },
+      {
+        "mutation": "corrupted_compiled_centered_query_score",
+        "rejected": true,
+        "reason": "claimed_centered_scaled_query_scores mismatch"
+      },
+      {
+        "mutation": "tie_disguised_as_strict_win",
+        "rejected": true,
+        "reason": "non-strict or losing cell (0,0): gap=0"
+      },
+      {
+        "mutation": "inflated_min_gap_claim",
+        "rejected": true,
+        "reason": "claimed_min_gap 2 != actual 1"
+      },
+      {
+        "mutation": "non_commuting_quotient_update",
+        "rejected": true,
+        "reason": "quotient commutation M*F == G*M failed at (1,0): -1 != 1"
+      },
+      {
+        "mutation": "overlapping_rival_upper_bound",
+        "rejected": true,
+        "reason": "sound answer-only Rival envelope uncertified: winner_lo=55 <= max_rival_hi=55"
+      }
+    ]
+  },
+  "readonly_axiom_interface_bridge": {
+    "axiom_sym_loaded": true,
+    "interface_version": 11,
+    "coverage_label": "PARTIAL_SYMBOLIC_IDENTITY_COVERAGE",
+    "symbolic_identities_verified": 2,
+    "symbolic_corruptions_rejected": 2,
+    "elapsed_ms": 0.4318,
+    "sibling_repo_modified": false,
+    "unsupported_native_batch_ops_documented_in": "docs/proposals/2026-12-22-axiom-verifier-extension-proposal.md"
+  },
+  "formal_evidence_and_open_intervals_audit": {
+    "registry_total_claims": 27,
+    "open_skip_7_9_interval_preserved": [
+      1,
+      2
+    ],
+    "open_biasfree_5_6_7_9_15_interval_preserved": [
+      3,
+      4
+    ],
+    "smt_vs_lean4_kernel_boundary_intact": true,
+    "conditional_hypothesis_promotion_blocked": true
+  },
+  "sibling_proposal_doc": "docs/proposals/2026-12-22-axiom-verifier-extension-proposal.md"
+}

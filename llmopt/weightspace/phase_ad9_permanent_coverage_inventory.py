@@ -1,0 +1,1173 @@
+"""Phase AD9: Permanent Machine-Readable Coverage Inventory & Gap Reconciler.
+
+Builds `docs/phase_ad_coverage_inventory.json` and `logs/research_2026_12_22ad/phase_ad9_permanent_coverage_inventory0.json`
+from:
+  1. `audit/source_evidence.csv` (`735` snapshot/path entries across `16` `(repo, snapshot, commit)` pairs,
+     optional CLI `--source-evidence-csv` so zero local user paths ever enter tracked files),
+  2. `docs/handoffs/*.md` (both pre-December archive handoffs and December `U..AD` phase handoffs),
+  3. Existing registries (`docs/phase_s_t_claim_ledger.json`, `docs/mod_add_width_claim_registry.json`,
+     `docs/phase_ab_ac_claim_ledger.json`), and
+  4. Actual repository history across ALL 30 phase slots (`A..Z`, `AA..AD`).
+
+Covers all 9 required research themes:
+  - `precision`
+  - `phase_rotations`
+  - `flow_recurrence`
+  - `graph_languages`
+  - `koopman_and_latent_computation`
+  - `structured_models`
+  - `mathematical_widths`
+  - `arithmetic`
+  - `memory`
+
+Classifies every claim into one of the 7 required statuses:
+  - `implemented`
+  - `independently_replayed`
+  - `incomplete`
+  - `superseded`
+  - `failed`
+  - `blocked`
+  - `still_open`
+
+Explicitly enumerates remaining gaps (including omitted/pre-lettered Phases A–B, un-ledgered Phases C–R,
+blocked governance/sibling items, and open mathematical width intervals) instead of claiming completeness
+from filenames.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_INVENTORY_OUT = REPO_ROOT / "docs" / "phase_ad_coverage_inventory.json"
+DEFAULT_RECEIPT_OUT = REPO_ROOT / "logs" / "research_2026_12_22ad" / "phase_ad9_permanent_coverage_inventory0.json"
+
+REQUIRED_THEMES = (
+    "precision",
+    "phase_rotations",
+    "flow_recurrence",
+    "graph_languages",
+    "koopman_and_latent_computation",
+    "structured_models",
+    "mathematical_widths",
+    "arithmetic",
+    "memory",
+)
+
+ALLOWED_CLASSIFICATIONS = (
+    "implemented",
+    "independently_replayed",
+    "incomplete",
+    "superseded",
+    "failed",
+    "blocked",
+    "still_open",
+)
+
+
+def _sha256_rel(rel_path: str | None) -> str | None:
+    if not rel_path:
+        return None
+    p = REPO_ROOT / rel_path
+    if not p.is_file():
+        raise FileNotFoundError(f"Missing required inventory artifact on disk: {rel_path}")
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _summarize_source_evidence_csv(csv_path: Path | None) -> dict[str, Any]:
+    """Summarize `audit/source_evidence.csv` without embedding any local machine filesystem path."""
+    if csv_path is None or not csv_path.is_file():
+        # Preserve deterministic baseline metadata if run in CI without private packet mounted
+        return {
+            "source_csv_inspected": False,
+            "recorded_total_rows": 735,
+            "recorded_snapshots": 16,
+            "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly.",
+        }
+
+    with csv_path.open("r", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+
+    by_snapshot: dict[str, dict[str, Any]] = {}
+    fetched_blob_rows = 0
+    head_existing_llmopt_paths = set()
+    head_missing_historical_llmopt_paths = set()
+    unique_llmopt_paths = set()
+
+    for r in rows:
+        repo = r["repo"].strip()
+        snap = r["snapshot"].strip()
+        commit = r["commit"].strip()
+        rel_file = r["file"].strip()
+        blob = r.get("Git blob SHA-1 if fetched", "").strip()
+        key = f"{repo}:{snap}:{commit[:12]}"
+        entry = by_snapshot.setdefault(
+            key,
+            {"repo": repo, "snapshot": snap, "commit": commit, "entry_count": 0, "fetched_blob_count": 0},
+        )
+        entry["entry_count"] += 1
+        if blob:
+            entry["fetched_blob_count"] += 1
+            fetched_blob_rows += 1
+        if repo == "llmopt":
+            unique_llmopt_paths.add(rel_file)
+            if (REPO_ROOT / rel_file).exists():
+                head_existing_llmopt_paths.add(rel_file)
+            else:
+                head_missing_historical_llmopt_paths.add(rel_file)
+
+    return {
+        "source_csv_inspected": True,
+        "source_csv_sha256": hashlib.sha256(csv_path.read_bytes()).hexdigest(),
+        "total_snapshot_path_entries": len(rows),
+        "fetched_git_blob_entries": fetched_blob_rows,
+        "distinct_snapshots_count": len(by_snapshot),
+        "snapshots": list(by_snapshot.values()),
+        "distinct_llmopt_paths_in_csv": len(unique_llmopt_paths),
+        "distinct_llmopt_paths_present_on_ad_head": len(head_existing_llmopt_paths),
+        "branch_specific_paths_not_on_ad_head": sorted(head_missing_historical_llmopt_paths),
+    }
+
+
+def _scan_phase_timeline_a_to_ad() -> list[dict[str, Any]]:
+    """Inspect actual repository files across all 30 phase letters `A..Z`, `AA..AD`."""
+    phase_codes = [chr(ord("a") + i) for i in range(26)] + ["aa", "ab", "ac", "ad"]
+    timeline: list[dict[str, Any]] = []
+
+    ledger_map = {
+        "s": ["docs/phase_s_t_claim_ledger.json"],
+        "t": ["docs/phase_s_t_claim_ledger.json"],
+        "u": ["docs/phase_s_t_claim_ledger.json"],
+        "ab": ["docs/mod_add_width_claim_registry.json", "docs/phase_ab_ac_claim_ledger.json"],
+        "ac": ["docs/mod_add_width_claim_registry.json", "docs/phase_ab_ac_claim_ledger.json"],
+        "ad": ["docs/phase_ad_coverage_inventory.json"],
+    }
+
+    for code in phase_codes:
+        t_matches = sorted(
+            str(p.relative_to(REPO_ROOT))
+            for p in list((REPO_ROOT / "tests").glob(f"test_phase_{code}_*.py"))
+            + list((REPO_ROOT / "tests").glob(f"test_phase_{code}[0-9]*.py"))
+        )
+        if code == "t":
+            t_matches = sorted(
+                set(
+                    t_matches
+                    + [
+                        str(p.relative_to(REPO_ROOT))
+                        for p in (REPO_ROOT / "tests").glob("test_pr33_audit*.py")
+                    ]
+                )
+            )
+        if code == "ab":
+            t_matches = sorted(
+                set(
+                    t_matches
+                    + [
+                        str(p.relative_to(REPO_ROOT))
+                        for p in (REPO_ROOT / "tests").glob("test_mod_add_*.py")
+                    ]
+                )
+            )
+
+        log_dirs = sorted(
+            str(p.relative_to(REPO_ROOT))
+            for p in (REPO_ROOT / "logs").glob("research_*")
+            if p.is_dir() and (p.name.endswith(f"_{code}") or (len(p.name) > len(code) and p.name.endswith(code) and p.name[-len(code) - 1].isdigit()))
+        )
+        handoffs = sorted(
+            str(p.relative_to(REPO_ROOT))
+            for p in (REPO_ROOT / "docs" / "handoffs").glob(f"*-phase-{code}-*.md")
+        )
+        if code == "ab":
+            handoffs = sorted(
+                set(
+                    handoffs
+                    + [
+                        str(p.relative_to(REPO_ROOT))
+                        for p in (REPO_ROOT / "docs" / "handoffs").glob("2026-12-22-*mod-add*.md")
+                    ]
+                )
+            )
+
+        ledgers = ledger_map.get(code, [])
+
+        if code == "a":
+            cov_status = "OMITTED_PRE_LETTERED_EARLY_LOGS_ONLY"
+            gap_note = "Pre-lettered early December logs (logs/research_2026_12_02..06); no test_phase_a_*.py, no phase-A handoff, no per-claim ledger."
+        elif code == "b":
+            cov_status = "INCOMPLETE_LOGS_ONLY_NO_PHASE_TEST_OR_LEDGER"
+            gap_note = "Has logs/research_2026_12_06b but no dedicated test_phase_b_*.py, no phase-B handoff, and no per-claim ledger."
+        elif code in ("f", "g"):
+            cov_status = "INCOMPLETE_TEST_PRESENT_UNLETTERED_LOGS_NO_CLAIM_LEDGER"
+            gap_note = f"Has {len(t_matches)} phase pytest file(s) and unlettered date logs (2026_12_08/09), but no phase-{code.upper()} handoff or per-claim SHA-256 ledger."
+        elif len(code) == 1 and "c" <= code <= "r":
+            cov_status = "INCOMPLETE_SCRIPT_AND_TEST_PRESENT_NO_CLAIM_LEDGER"
+            gap_note = f"Has {len(t_matches)} phase pytest file(s) and {len(log_dirs)} log dir(s), mapped to representative study_*.py scripts without per-claim SHA-256 audit ledger or dedicated phase-{code.upper()} handoff."
+        elif code in ("s", "t"):
+            cov_status = "LEDGER_AUDITED_WITH_PR33_MOD5_HOLD_NO_DEDICATED_HANDOFF"
+            gap_note = "Claim-level SHA-256 ledger present (docs/phase_s_t_claim_ledger.json); no dedicated phase-S/T handoff file; PR #33 Mod-5 computational census remains on explicit governance hold."
+        elif code in ("u", "v", "w", "x", "y", "z", "aa"):
+            cov_status = "HANDOFF_AND_TEST_PRESENT_CORE_CLAIMS_RECONCILED_IN_AD"
+            gap_note = "Dedicated handoff(s), pytest suite(s), and log receipts present; headline cross-phase claims SHA-256-reconciled in AB0/AC8-12/AD0-AD9, while auxiliary exploratory sub-studies remain at pytest level."
+        else:
+            cov_status = "FULL_PER_CLAIM_MACHINE_AUDITED"
+            gap_note = "Full per-claim machine-readable registry, SHA-256 receipt binding, dedicated handoff, and pytest CI gates."
+
+        timeline.append(
+            {
+                "phase": code.upper(),
+                "coverage_tier": cov_status,
+                "test_files_count": len(t_matches),
+                "test_files": t_matches,
+                "log_dirs": log_dirs,
+                "handoff_files": handoffs,
+                "claim_ledgers": ledgers,
+                "remaining_gap": gap_note,
+            }
+        )
+    return timeline
+
+
+def _build_claims() -> list[dict[str, Any]]:
+    """Construct the claim-level machine-readable inventory across all 9 required themes and 7 statuses."""
+    raw_claims: list[dict[str, Any]] = [
+        # =====================================================================
+        # THEME 1: MATHEMATICAL WIDTHS (Lean 4 unconditional, SMT, superseded, blocked, open)
+        # =====================================================================
+        {
+            "claim_id": "CLM_WIDTH_UNIVERSAL_MODADD_MIN3_ORDERED_RING",
+            "theme": "mathematical_widths",
+            "subtheme": "universal_relu_minimum_width",
+            "phase": "AB",
+            "requested_experiment": "Prove exact universal minimum 1-layer ReLU hidden width d_min(n) = 3 for modular addition (n >= 3, free class bias, no skips, strict argmax) independently of computational census.",
+            "code_paths": [
+                "scratch/leancheck/ModAddMinWidth.lean",
+                "scratch/leancheck/AB12_Universal.lean",
+                "scratch/leancheck/ModAddWidthBridge.lean",
+            ],
+            "test_paths": [
+                "tests/test_mod_add_universal_width3_proof.py",
+                "tests/test_mod_add_universal_width3_crossval.py",
+                "scripts/verify_width_claim_registry.py",
+            ],
+            "replay_command": "lake --dir scratch/leancheck build ModAddWidthBridge && .venv/bin/python scripts/verify_width_claim_registry.py",
+            "receipt_path": "docs/mod_add_width_claim_registry.json",
+            "assumptions": "1-layer ReLU, absorbable hidden bias, free class output bias, no input-to-output skips, strict argmax margin > 0, n >= 3 over any LinearlyOrderedCommRing (including Z, Q, R).",
+            "evidence_tier": "LEAN4_KERNEL_UNCONDITIONAL",
+            "outcome": "Proved d_min(n) = 3 for all n >= 3 (and d_min(2) = 2) with bidirectional specification equivalence between Carbon and Astra formalizations (`0` sorryAx).",
+            "classification": "independently_replayed",
+            "historical_replacement": None,
+            "owner": "Carbon + Astra Cross-Validated (scratch/leancheck)",
+        },
+        {
+            "claim_id": "CLM_WIDTH_PRIORITY_TIEBREAK_VS_WEAK_MEMBERSHIP",
+            "theme": "mathematical_widths",
+            "subtheme": "tie_breaking_semantics",
+            "phase": "AB",
+            "requested_experiment": "Audit fixed-priority deterministic argmax tie-breaking vs weak maximizer membership `y in argmax S`.",
+            "code_paths": [
+                "scratch/leancheck/PriorityWidth.lean",
+                "scratch/leancheck/ModAddSharpness.lean",
+            ],
+            "test_paths": [
+                "tests/test_mod_add_sharpness_and_precision.py",
+                "scripts/verify_width_claim_registry.py",
+            ],
+            "replay_command": "lake --dir scratch/leancheck build PriorityWidth ModAddSharpness && .venv/bin/pytest tests/test_mod_add_sharpness_and_precision.py",
+            "receipt_path": "logs/research_2026_12_22ab/mod_add_universal_width3_crossval0.json",
+            "assumptions": "1-layer ReLU no-skip modular addition, n >= 3: deterministic fixed class priority vs weak maximizer set membership.",
+            "evidence_tier": "LEAN4_KERNEL_UNCONDITIONAL",
+            "outcome": "Deterministic fixed class priority requires width 3 (over R and Z), whereas weak maximizer membership collapses trivially to width 0 via constant scores.",
+            "classification": "independently_replayed",
+            "historical_replacement": None,
+            "owner": "Carbon + Astra Cross-Validated (scratch/leancheck)",
+        },
+        {
+            "claim_id": "CLM_PRE_AC1_SKIP_MOD3_WIDTH2_DRAFT",
+            "theme": "mathematical_widths",
+            "subtheme": "direct_skip_relu_width",
+            "phase": "AB",
+            "requested_experiment": "Early draft claim that direct additive input-to-logit skips require minimum ReLU hidden width 2 for all n >= 3.",
+            "code_paths": ["scratch/leancheck/SkipOne.lean"],
+            "test_paths": ["tests/test_phase_ac1_to_ac5.py"],
+            "replay_command": "lake --dir scratch/leancheck build SkipOne && .venv/bin/pytest tests/test_phase_ac1_to_ac5.py",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac1_to_ac5_width_and_biasfree0.json",
+            "assumptions": "1-layer ReLU with unrestricted additive input-to-class skip tables A[a,c] + B[b,c] at n = 3.",
+            "evidence_tier": "LEAN4_KERNEL_REFUTATION",
+            "outcome": "REFUTED at n = 3: explicit integer width-1 witness solves Mod-3 with strict margin (`SkipOne.minimum = 1`).",
+            "classification": "superseded",
+            "historical_replacement": "CLM_AC1_SKIP_EXACT_MOD2_MOD3_DIV4",
+            "owner": "Carbon + Astra Cross-Validated (scratch/leancheck)",
+        },
+        {
+            "claim_id": "CLM_AC1_SKIP_EXACT_MOD2_MOD3_DIV4",
+            "theme": "mathematical_widths",
+            "subtheme": "direct_skip_relu_width",
+            "phase": "AC",
+            "requested_experiment": "Determine exact Lean 4 minimum ReLU width with direct additive input-to-score skips at n = 2, n = 3, and 4 | n.",
+            "code_paths": [
+                "scratch/leancheck/SkipOne.lean",
+                "scratch/leancheck/SkipFour.lean",
+                "scratch/leancheck/ModAddSharpness.lean",
+            ],
+            "test_paths": [
+                "tests/test_phase_ac1_to_ac5.py",
+                "scripts/verify_width_claim_registry.py",
+            ],
+            "replay_command": "lake --dir scratch/leancheck build SkipOne SkipFour ModAddSharpness && .venv/bin/pytest tests/test_phase_ac1_to_ac5.py",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac1_to_ac5_width_and_biasfree0.json",
+            "assumptions": "1-layer ReLU + additive skips A[a,c] + B[b,c] + free class bias, strict argmax.",
+            "evidence_tier": "LEAN4_KERNEL_UNCONDITIONAL",
+            "outcome": "Exact minimum width is 1 at n = 2 and n = 3, and 2 whenever 4 | n (with universal upper bound 2 for all n >= 2).",
+            "classification": "independently_replayed",
+            "historical_replacement": None,
+            "owner": "Carbon + Astra Cross-Validated (scratch/leancheck)",
+        },
+        {
+            "claim_id": "CLM_AC1_SKIP_MOD5_MOD6_SMT",
+            "theme": "mathematical_widths",
+            "subtheme": "direct_skip_computer_assisted",
+            "phase": "AC",
+            "requested_experiment": "Test whether width-1 direct-skip ReLU exists at n = 5, 6, 10 via exact QF_LRA solver transcripts.",
+            "code_paths": [
+                "llmopt/weightspace/phase_ac1_to_ac5_width_and_biasfree.py",
+                "scratch/leancheck/PhaseAC5RelatedTasks.lean",
+            ],
+            "test_paths": [
+                "tests/test_phase_ac1_to_ac5.py",
+                "tests/test_phase_ad4_to_ad9.py",
+            ],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ac1_to_ac5_width_and_biasfree",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac1_to_ac5_width_and_biasfree0.json",
+            "assumptions": "Computer-assisted exact rational simplex (Z3 + Yices QF_LRA UNSAT across canonical & zero-symmetry encodings); conditional divisor lift in Lean (`skip_multiple_minimum_if_no_one`), NOT an unconditional Lean kernel exclusion.",
+            "evidence_tier": "COMPUTER_ASSISTED_SMT_AND_LEAN4_CONDITIONAL",
+            "outcome": "Width 1 is QF_LRA UNSAT at n = 5 (12/12 + order-free) and n = 6 (60/60), implying computer-assisted minimum 2 at n = 5, 6, 10.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_OPEN_SKIP_MOD7_MOD9_INTERVAL_1_2",
+            "theme": "mathematical_widths",
+            "subtheme": "open_width_intervals",
+            "phase": "AD",
+            "requested_experiment": "Settle exact minimum width of 1-layer ReLU with direct additive skips at odd non-multiples of 5 such as n = 7 and n = 9.",
+            "code_paths": [
+                "llmopt/weightspace/phase_ac1_to_ac5_width_and_biasfree.py",
+                "llmopt/weightspace/phase_ad7_verifier_boundary_and_axiom.py",
+            ],
+            "test_paths": ["tests/test_phase_ad4_to_ad9.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad7_verifier_boundary_and_axiom",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad7_verifier_boundary_and_axiom0.json",
+            "assumptions": "1-layer ReLU + direct additive skips at n in {7, 9} (no 4|n or 5|n divisor obstruction).",
+            "evidence_tier": "OPEN_INTERVAL_1_TO_2",
+            "outcome": "STILL OPEN in [1, 2]: non-trivial lower bound >= 1 proved in Lean, universal upper bound <= 2 proved in Lean, width-1 exclusion at n in {7, 9} remains open.",
+            "classification": "still_open",
+            "historical_replacement": None,
+            "owner": "Carbon (docs/mod_add_width_claim_registry.json)",
+        },
+        {
+            "claim_id": "CLM_AC2_BIASFREE_SHARED_MOD4_LEAN_AND_MOD3_MIN3",
+            "theme": "mathematical_widths",
+            "subtheme": "bias_free_relu_width",
+            "phase": "AC",
+            "requested_experiment": "Formalize zero-output-bias 1-layer ReLU modular-addition minimum width at n = 3 and shared-embedding 4 | n.",
+            "code_paths": [
+                "scratch/leancheck/BiasFree.lean",
+                "scratch/leancheck/SharedFour.lean",
+            ],
+            "test_paths": [
+                "tests/test_phase_ac1_to_ac5.py",
+                "scripts/verify_width_claim_registry.py",
+            ],
+            "replay_command": "lake --dir scratch/leancheck build BiasFree SharedFour && .venv/bin/pytest tests/test_phase_ac1_to_ac5.py",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac1_to_ac5_width_and_biasfree0.json",
+            "assumptions": "1-layer ReLU, beta_c = 0 (zero output class bias), no skips, strict argmax.",
+            "evidence_tier": "LEAN4_KERNEL_UNCONDITIONAL",
+            "outcome": "Universal upper bound is 4 for all n >= 2; exact minimum at n = 3 is 3 (gap 4); shared-embedding minimum for all 4 | n is 4 (`SharedFour.shared_mod_four`).",
+            "classification": "independently_replayed",
+            "historical_replacement": None,
+            "owner": "Carbon + Astra Cross-Validated (scratch/leancheck)",
+        },
+        {
+            "claim_id": "CLM_AC3_BIASFREE_INDEP_MOD4_SMT",
+            "theme": "mathematical_widths",
+            "subtheme": "bias_free_computer_assisted",
+            "phase": "AC",
+            "requested_experiment": "Check independent-embedding zero-output-bias width 3 at n = 4 (and 4 | n) via exact QF_LRA solver audit.",
+            "code_paths": [
+                "llmopt/weightspace/phase_ac1_to_ac5_width_and_biasfree.py",
+                "scratch/leancheck/BiasFree.lean",
+            ],
+            "test_paths": ["tests/test_phase_ac1_to_ac5.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ac1_to_ac5_width_and_biasfree",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac1_to_ac5_width_and_biasfree0.json",
+            "assumptions": "Independent embeddings U != V, beta_c = 0, 51 canonical QF_LRA cases UNSAT in Z3 and Yices + conditional Lean divisor lift `BiasFree.independent_if_mod_four`.",
+            "evidence_tier": "COMPUTER_ASSISTED_SMT_AND_LEAN4_CONDITIONAL",
+            "outcome": "Computer-assisted minimum width 4 for independent embeddings when 4 | n; strictly separated from unconditional kernel theorems.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_OPEN_BIASFREE_NON4DIV_INTERVAL_3_4",
+            "theme": "mathematical_widths",
+            "subtheme": "open_width_intervals",
+            "phase": "AD",
+            "requested_experiment": "Determine whether zero-output-bias 1-layer ReLU width is 3 or 4 for n >= 5 with 4 not dividing n (n in {5, 6, 7, 9, 15}).",
+            "code_paths": [
+                "llmopt/weightspace/phase_ac1_to_ac5_width_and_biasfree.py",
+                "llmopt/weightspace/phase_ad7_verifier_boundary_and_axiom.py",
+            ],
+            "test_paths": ["tests/test_phase_ad4_to_ad9.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad7_verifier_boundary_and_axiom",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad7_verifier_boundary_and_axiom0.json",
+            "assumptions": "1-layer ReLU, beta_c = 0, no skips, n in {5, 6, 7, 9, 15}.",
+            "evidence_tier": "OPEN_INTERVAL_3_TO_4",
+            "outcome": "STILL OPEN in [3, 4]: universal lower bound >= 3 and upper bound <= 4 proved in Lean; numerical search finds no width-3 witness at n = 5, 6, 7, 9, 15, exact exclusion open.",
+            "classification": "still_open",
+            "historical_replacement": None,
+            "owner": "Carbon (docs/mod_add_width_claim_registry.json)",
+        },
+        {
+            "claim_id": "CLM_AC4_AC5_DEPTH2_GROUPS_AND_NONGROUP_LATIN5",
+            "theme": "mathematical_widths",
+            "subtheme": "two_layer_and_nonabelian_groups",
+            "phase": "AC",
+            "requested_experiment": "Determine exact 2-layer ReLU width profiles `(d1, d2)` and 1-layer widths for modular subtraction, non-abelian S_3, Z_2 x Z_2, and non-group Latin square L_5.",
+            "code_paths": [
+                "scratch/leancheck/PhaseAC5RelatedTasks.lean",
+                "llmopt/weightspace/phase_ac1_to_ac5_width_and_biasfree.py",
+            ],
+            "test_paths": ["tests/test_phase_ac1_to_ac5.py"],
+            "replay_command": "lake --dir scratch/leancheck build PhaseAC5RelatedTasks && .venv/bin/pytest tests/test_phase_ac1_to_ac5.py",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac1_to_ac5_width_and_biasfree0.json",
+            "assumptions": "No-skip 2-layer ReLU `(d1, d2)` for n >= 3; 1-layer ReLU for S_3, Z_2^2, and 5x5 intercalate Latin square L_5.",
+            "evidence_tier": "LEAN4_KERNEL_UNCONDITIONAL",
+            "outcome": "2-layer `(2,1)` and `(1,2)` are impossible for all n >= 3 (`min(d1+d2) = 4` via `(2,2)` or `(3,1)`); S_3 has exact minimum width 3; non-group L_5 admits an exact integer width-3 witness (gap 1360).",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (scratch/leancheck)",
+        },
+        {
+            "claim_id": "CLM_OPEN_THREE_OPERAND_AND_LATIN5_LOWER",
+            "theme": "mathematical_widths",
+            "subtheme": "open_width_intervals",
+            "phase": "AC",
+            "requested_experiment": "Close exact lower bounds for 3-operand `(a+b+c) mod n` (n >= 4) and non-group 5x5 Latin square `L_5`.",
+            "code_paths": ["llmopt/weightspace/phase_ac1_to_ac5_width_and_biasfree.py"],
+            "test_paths": ["tests/test_phase_ac1_to_ac5.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ac1_to_ac5_width_and_biasfree",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac1_to_ac5_width_and_biasfree0.json",
+            "assumptions": "1-layer ReLU no-skip strict argmax on 3-operand modular addition (n >= 4) and non-group L_5.",
+            "evidence_tier": "OPEN_BOUNDED_INTERVALS",
+            "outcome": "STILL OPEN: 3-operand modular addition sits in [3, 5] for n >= 4 (exact 4 at n = 3); non-group L_5 sits in [2, 3] (exact integer upper witness 3 proved in Lean).",
+            "classification": "still_open",
+            "historical_replacement": None,
+            "owner": "Carbon (docs/mod_add_width_claim_registry.json)",
+        },
+        {
+            "claim_id": "CLM_GOV_PR33_MOD5_CENSUS_HOLD",
+            "theme": "mathematical_widths",
+            "subtheme": "governance_hold",
+            "phase": "T",
+            "requested_experiment": "Historical 10,146,710-orbit Mod-5 computational census & Stage-1..4 replay on PR #33 (`3678f11e`).",
+            "code_paths": [
+                "llmopt/weightspace/mod5_exhaustive_10m_orbit_stream_and_lean_s.py",
+                "llmopt/weightspace/phase_t_mod5_deep_114_and_20shard_replay.py",
+            ],
+            "test_paths": [
+                "tests/test_pr33_audit_regressions.py",
+                "tests/test_pr33_audit_round2_regressions.py",
+            ],
+            "replay_command": ".venv/bin/pytest tests/test_pr33_audit_regressions.py tests/test_pr33_audit_round2_regressions.py",
+            "receipt_path": "docs/phase_s_t_claim_ledger.json",
+            "assumptions": "PR #33 kept OPEN, unmerged, auto-merge disabled, and Mod-5 computational census promotion held pending independent external source review.",
+            "evidence_tier": "COMPUTATIONAL_CENSUS_ON_REVIEW_HOLD",
+            "outcome": "BLOCKED / ON GOVERNANCE HOLD by explicit user directive; universal width-3 theorem is proved analytically in Lean 4 on a separate census-free track.",
+            "classification": "blocked",
+            "historical_replacement": None,
+            "owner": "Governance Hold (PR #33 / External Audit)",
+        },
+
+        # =====================================================================
+        # THEME 2: ARITHMETIC (Hidden-interaction centering, suffix-sum compiler, compression, boundary)
+        # =====================================================================
+        {
+            "claim_id": "CLM_AC6_MOD31_50PCT_PROSE_LABEL",
+            "theme": "arithmetic",
+            "subtheme": "hidden_interaction_centering",
+            "phase": "AC",
+            "requested_experiment": "AC6 prose description of Mod-31 (`seed = 738`) orbital training split as '50% train splits'.",
+            "code_paths": ["llmopt/weightspace/phase_ac6_ac7_training_margins_and_arithmetic.py"],
+            "test_paths": ["tests/test_phase_ad0_to_ad3.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad0_evidence_repairs",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac6_ac7_training_margins_and_arithmetic0.json",
+            "assumptions": "`int(round(0.75 * 16)) = 12` training orbits per residue at n = 31 produces 372/496 unordered (75.0%) and 720/961 ordered (74.922%), NOT 50%.",
+            "evidence_tier": "SUPERSEDED_SPLIT_LABEL",
+            "outcome": "SUPERSEDED in AD0: 92.011% (`334/363` raw -> `363/363` centered) preserved at its actual 372/496 (75%) split alongside a new explicit 8-of-16 (`248/496 = 50.0%`) arm.",
+            "classification": "superseded",
+            "historical_replacement": "CLM_AD0_AD1_BLIND_DEMEANING_AND_SPLIT_REPAIR",
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD0_AD1_BLIND_DEMEANING_AND_SPLIT_REPAIR",
+            "theme": "arithmetic",
+            "subtheme": "hidden_interaction_centering",
+            "phase": "AD",
+            "requested_experiment": "Implement pre-inspection row/column/grand double centering (`AD-CENTER`), lock code SHA-256, replay 26 packet `.npz` archives (78 models) against `diagnosis/totals.csv` in float64 & exact dyadic int, and run explicit 50% (`248/496`) Mod-31 arm.",
+            "code_paths": [
+                "llmopt/weightspace/phase_ad0_evidence_repairs.py",
+                "llmopt/weightspace/phase_ad1_independent_demeaning.py",
+            ],
+            "test_paths": ["tests/test_phase_ad0_to_ad3.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad0_evidence_repairs",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad1_independent_replay_summary0.json",
+            "assumptions": "All 26 packet archives treated as EXPOSED_PACKET_DATA (no retrospective blinding claim); inference centering uses zero task labels and zero split masks.",
+            "evidence_tier": "EXACT_DYADIC_AND_INDEPENDENT_REPLAY",
+            "outcome": "0 mismatches across all 78 models vs `diagnosis/totals.csv` in float64 & exact n^2-scaled integer arithmetic; explicit 50% Mod-31 test accuracy jumps from 14.97% (`53/354`) raw to 97.74% (`346/354`) centered.",
+            "classification": "independently_replayed",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD2_PREDECLARED_INTERACTION_STUDY",
+            "theme": "arithmetic",
+            "subtheme": "hidden_interaction_centering",
+            "phase": "AD",
+            "requested_experiment": "Frozen predeclared interaction study across new prime (19, 29, 31) and composite (20, 24, 35) moduli, tied/untied embeddings, label permutations, 25..95% fractions, 7 arms, and random Latin/non-Latin/additive/shuffled controls analyzed by paired split.",
+            "code_paths": ["llmopt/weightspace/phase_ad2_interaction_study.py"],
+            "test_paths": ["tests/test_phase_ad0_to_ad3.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad2_interaction_study",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad2_interaction_study0.json",
+            "assumptions": "Frozen protocol SHA-256 `3c02e3df...`; paired analysis by split (`15` splits = 5 new moduli x 3 split seeds); untouched test cells never used for tuning.",
+            "evidence_tier": "EMPIRICAL_PREDECLARED_PAIRED_SPLITS",
+            "outcome": "Full double centering beats raw on 15/15 splits (+36.78% +- 6.88%, sign p = 6.104e-5) and scrambled corrections on 15/15 (+50.85%), collapses additive-only scores to 0, and stays near chance (~1/n) on random Latin & shuffled controls.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD3_SUFFIX_SUM_COMPILER_AND_LEAN_EQUIVALENCE",
+            "theme": "arithmetic",
+            "subtheme": "certified_centered_readout_compiler",
+            "phase": "AD",
+            "requested_experiment": "Prove additive cancellation, zero row/col means, cyclic margin invariance, and hidden-mean/class-table/score centering equivalence in Lean 4; price O(d n log n) suffix-sum compilation, Q*, quantization, ties, and outward ULP precision guards.",
+            "code_paths": [
+                "scratch/leancheck/PhaseAD3CenteringProofs.lean",
+                "llmopt/weightspace/phase_ad3_suffix_sum_compiler.py",
+                "llmopt/weightspace/phase_ad3_compile_and_certify.py",
+            ],
+            "test_paths": ["tests/test_phase_ad0_to_ad3.py"],
+            "replay_command": "lake --dir scratch/leancheck build PhaseAD3CenteringProofs && .venv/bin/python -m llmopt.weightspace.phase_ad3_compile_and_certify",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad3_compile_and_certify0.json",
+            "assumptions": "1-layer ReLU `max(0, u_a + v_b)` without hidden-to-output bypass modification (training-time centered readout is tracked separately as an architecture change).",
+            "evidence_tier": "LEAN4_KERNEL_UNCONDITIONAL_AND_DYADIC_CERTIFIED",
+            "outcome": "`PhaseAD3CenteringProofs.lean` verified (`0` sorryAx); 200/200 square+rectangular ties match (<1.8e-14); outward ULP guard catches 150/169 catastrophic-cancellation errors with 0 false certifications; Q* = 2..3 at n=31 and Q* = 1 at n >= 128.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (scratch/leancheck + llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD4_WIDE_TO_THREE_COMPRESSION_FACTORIAL",
+            "theme": "arithmetic",
+            "subtheme": "optimizer_and_compression",
+            "phase": "AD",
+            "requested_experiment": "Replay `AC6-PILOT`, `AC61-DELETION` (16 Mod-11 parents, 64 deletion obstructions, adaptive 16/16 vs fixed 11/16 vs fresh 4/10), and run 2x2 factorial (1 vs all 4 deletions x 800 vs 3,000 updates) with common L-BFGS refinement and exact strict saved winners.",
+            "code_paths": ["llmopt/weightspace/phase_ad4_ad5_compression_and_optimizer_mechanism.py"],
+            "test_paths": ["tests/test_phase_ad4_to_ad9.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad4_ad5_compression_and_optimizer_mechanism",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad4_ad5_compression_and_optimizer_mechanism0.json",
+            "assumptions": "Every candidate, update step, and refinement step charged; strict argmax winners verified in exact dyadic integer arithmetic.",
+            "evidence_tier": "EXACT_DYADIC_AND_INDEPENDENT_REPLAY",
+            "outcome": "Reproduced 16/16 adaptive, 11/16 fixed, 4/10 fresh, and 64/64 deletion obstructions (37 duplicate + 27 convex hull); factorial crossing certified 21 exact dyadic strict width-3 Mod-11 winners while 24 matched cold width-3 starts scored 0/24.",
+            "classification": "independently_replayed",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD4_AC62_PRIMARY_TRANSFER_0_OF_30",
+            "theme": "arithmetic",
+            "subtheme": "optimizer_and_compression",
+            "phase": "AD",
+            "requested_experiment": "Test primary transfer of evolved symbolic update rule `d_t = min(sgn(g_{t-1}), sgn(m_t) sgn(g_t))` (`AC62-OPT`) to Mod-13..23 full tables (30 runs), cold width-3 starts (80 runs), and 5 unrelated tabular classification tasks.",
+            "code_paths": ["llmopt/weightspace/phase_ad4_ad5_compression_and_optimizer_mechanism.py"],
+            "test_paths": ["tests/test_phase_ad4_to_ad9.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad4_ad5_compression_and_optimizer_mechanism",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad4_ad5_compression_and_optimizer_mechanism0.json",
+            "assumptions": "Unmodified evolved rule applied to all parameters (`embedding + head + bias`).",
+            "evidence_tier": "EMPIRICAL_NEGATIVE_CONFIRMED",
+            "outcome": "FAILED / NEGATIVE TRANSFER: 0/30 primary transfer on Mod-13..23, 0/80 cold width-3 starts, 0% raw Mod-31 unseen accuracy, and severe logit-inflation losses across 5/5 unrelated tabular tasks (Digits CE 85.68 vs 0.024 Adam).",
+            "classification": "failed",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD5_LOCUS_MECHANISM_AND_ENDANGERED_GATE_RESCUE",
+            "theme": "arithmetic",
+            "subtheme": "optimizer_mechanism",
+            "phase": "AD",
+            "requested_experiment": "Isolate parameter loci (embedding, head, bias, all, endangered-unit) and positive-drift mechanism (~71.6% upward updates), and freeze generalizing endangered-gate rescue rule + sensing switcher prior to transfer.",
+            "code_paths": ["llmopt/weightspace/phase_ad4_ad5_compression_and_optimizer_mechanism.py"],
+            "test_paths": ["tests/test_phase_ad4_to_ad9.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad4_ad5_compression_and_optimizer_mechanism",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad4_ad5_compression_and_optimizer_mechanism0.json",
+            "assumptions": "Search, sensing, and failed proposals explicitly charged prior to freeze.",
+            "evidence_tier": "EMPIRICAL_MECHANISM_AND_FROZEN_TRANSFER",
+            "outcome": "Upward drift rescues dying narrow ReLU gates but corrupts readout marginals when applied to head/biases; restricting rescue to endangered hidden units (`active_frac < 0.05..0.20`) eliminates the 5/5 tabular loss explosion while retaining narrow-width rescue.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD7_VERIFIER_BOUNDARY_V1_FIXTURES",
+            "theme": "arithmetic",
+            "subtheme": "verifier_boundary",
+            "phase": "AD",
+            "requested_experiment": "Create versioned language-neutral `llmopt.verifier_boundary.v1` verifier & fixtures for centering, affine scores, strict margins, quotient updates, and answer-only certificates with corrupted-proof rejection and read-only `axiom_sym` Interface 11 check.",
+            "code_paths": ["llmopt/weightspace/phase_ad7_verifier_boundary_and_axiom.py"],
+            "test_paths": ["tests/test_phase_ad4_to_ad9.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad7_verifier_boundary_and_axiom",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad7_verifier_boundary_and_axiom0.json",
+            "assumptions": "Exact integer verification inside `llmopt`; sibling `../axiom` accessed strictly read-only for symbolic equivalence (`partial_coverage_label: PARTIAL_SYMBOLIC_ROW_EQUIVALENCE_ONLY`).",
+            "evidence_tier": "EXACT_INTEGER_BOUNDARY_VERIFIED",
+            "outcome": "5/5 canonical fixtures verified, 12/12 invalid-input and corrupted-proof mutations rejected fail-closed, and live read-only `axiom_sym` Interface 11 verified 2/2 symbolic laws + rejected 2/2 corruptions in 0.43 ms.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD7_AXIOM_NATIVE_BATCH_VERIFIER_PROPOSAL",
+            "theme": "arithmetic",
+            "subtheme": "verifier_boundary",
+            "phase": "AD",
+            "requested_experiment": "Native C++ batch `verify_boundary_v1_json` extension inside sibling repository `../axiom` (`Interface 12`) for full-grid suffix-sum centering, strict margins, and finite quotient commutation.",
+            "code_paths": ["docs/proposals/2026-12-22-axiom-verifier-extension-proposal.md"],
+            "test_paths": ["tests/test_phase_ad4_to_ad9.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad7_verifier_boundary_and_axiom",
+            "receipt_path": "logs/research_2026_12_22ad/ad7_verifier_fixtures_v1.json",
+            "assumptions": "Sibling `../axiom` writes are explicitly outside Phase AD delivery scope (`sibling_repo_modified: false`).",
+            "evidence_tier": "DESIGN_PROPOSAL_ONLY",
+            "outcome": "BLOCKED by delivery scope boundary forbidding sibling `../axiom` writes; standalone proposal and language-neutral `v1` fixtures published in `llmopt`.",
+            "classification": "blocked",
+            "historical_replacement": None,
+            "owner": "Sibling Proposal (docs/proposals/2026-12-22-axiom-verifier-extension-proposal.md)",
+        },
+
+        # =====================================================================
+        # THEME 3: PRECISION (Outward bounds, selective widening, CPU wall-time loss, cosine precision floor)
+        # =====================================================================
+        {
+            "claim_id": "CLM_T0_OUTWARD_PRECISION_G_SQ_503X_REPAIR",
+            "theme": "precision",
+            "subtheme": "outward_error_certification",
+            "phase": "T",
+            "requested_experiment": "Reconcile exact rational `G^2 = c^T (Phi^T Phi)^-1 c` (`35163354183929342559713672979571675776911734187/56`) and repair Phase S's 503.115x underestimated residual multiplier with valid outward QR/NormalEq bounds.",
+            "code_paths": ["llmopt/weightspace/phase_t_numerical_errata_and_claim_ledger.py"],
+            "test_paths": ["tests/test_phase_t_studies.py"],
+            "replay_command": ".venv/bin/pytest tests/test_phase_t_studies.py",
+            "receipt_path": "logs/research_2026_12_18t/phase_t0_numerical_errata_and_claim_ledger0.json",
+            "assumptions": "Exact rational vs arbitrary-precision Householder QR (106b), Regional Demotion QR ([106,106,80]), and Normal Equations (160b) on 6x4 observable benchmark.",
+            "evidence_tier": "EXACT_RATIONAL_CERTIFIED",
+            "outcome": "Exact G^2 verified and outward bounds enclose actual returned error across all repaired strategies (`0 <= exact_err <= certified_bound <= 1e-8`), while unsupported Phase S L99 prose numbers remain withdrawn.",
+            "classification": "independently_replayed",
+            "historical_replacement": None,
+            "owner": "Carbon (docs/phase_s_t_claim_ledger.json)",
+        },
+        {
+            "claim_id": "CLM_AC4_AC7_COSINE_PRECISION_FLOOR_AND_SELECTIVE_GUARD",
+            "theme": "precision",
+            "subtheme": "activation_margin_vs_ulp",
+            "phase": "AC",
+            "requested_experiment": "Prove real-number width-1 shifted cosine `phi = pi/(2n)` over R (free bias) vs width-2 zero-bias lower bound in Lean 4, and quantify its `O(n^-4)` FP16/BF16 failure floor and outward-guarded FP16->FP64 selective widening accuracy.",
+            "code_paths": [
+                "scratch/leancheck/CosineModAdd.lean",
+                "llmopt/weightspace/phase_ac6_ac7_training_margins_and_arithmetic.py",
+            ],
+            "test_paths": ["tests/test_phase_ac6_ac7.py"],
+            "replay_command": "lake --dir scratch/leancheck build CosineModAdd && .venv/bin/pytest tests/test_phase_ac6_ac7.py",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac6_ac7_training_margins_and_arithmetic0.json",
+            "assumptions": "Single shifted cosine over R vs rounded IEEE FP16/BF16/FP32/FP64 evaluation.",
+            "evidence_tier": "LEAN4_KERNEL_AND_EXACT_IEEE_EVAL",
+            "outcome": "Over R, affine 1-cosine solves all n >= 2 (`CosineModAdd.affine_minimum = 1`), but in FP16/BF16 its `O(n^-4)` margin collapses by n >= 17; outward-guarded selective widening achieves 0 false certifications and 100% FP64 agreement.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (scratch/leancheck + llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AB11_CPU_SELECTIVE_WIDENING_WALL_LOSS",
+            "theme": "precision",
+            "subtheme": "selective_widening_wall_time",
+            "phase": "AB",
+            "requested_experiment": "Benchmark whether Python/NumPy CPU selective `FP16 -> FP64` outward-guarded widening beats uniform `FP64` in actual CPU wall-clock latency.",
+            "code_paths": ["llmopt/weightspace/phase_ab11_ab13_trained_models_and_joint_challenge.py"],
+            "test_paths": ["tests/test_phase_ab11_ab13.py"],
+            "replay_command": ".venv/bin/pytest tests/test_phase_ab11_ab13.py",
+            "receipt_path": "logs/research_2026_12_22ab/phase_ab11_ab13_trained_models_and_joint_challenge0.json",
+            "assumptions": "Small-matrix CPU NumPy execution where native hardware FP64 ALU throughput matches or beats software-cast FP16 + guard overhead.",
+            "evidence_tier": "EMPIRICAL_HARDWARE_NEGATIVE",
+            "outcome": "FAILED SPEED CLAIM (HONEST LOSS RETAINED): Selective widening achieves 0 false certifications (correctness gate passes), but loses CPU wall-clock time to uniform native FP64 due to FP16 conversion + two-pass guard overhead.",
+            "classification": "failed",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+
+        # =====================================================================
+        # THEME 4: PHASE ROTATIONS (Givens angles, packed roots of unity, Paley-12, fractal negative)
+        # =====================================================================
+        {
+            "claim_id": "CLM_U1_AC10_PHASE_ROTATIONS_AND_PACKED_ROOTS",
+            "theme": "phase_rotations",
+            "subtheme": "learned_givens_and_roots_of_unity",
+            "phase": "AC",
+            "requested_experiment": "Evaluate learned planar Givens rotations, 2-bit/4-bit packed complex roots of unity (`M in {4, 16}`), and Paley-12 block-orthogonal transforms inside trained causal byte-level decoder LMs across `d in {128, 256, 768, 1024}`.",
+            "code_paths": [
+                "llmopt/kernels/phase_paley_rotations_metal.py",
+                "llmopt/weightspace/phase_ac10_structured_metal_lms_and_haar.py",
+            ],
+            "test_paths": ["tests/test_phase_ac10.py"],
+            "replay_command": ".venv/bin/pytest tests/test_phase_ac10.py",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac10_structured_metal_lms_and_haar0.json",
+            "assumptions": "2-layer causal byte-level decoder LM on Apple Silicon MLX; packed projection bytes vs full loaded model+KV bytes reported separately.",
+            "evidence_tier": "EMPIRICAL_TRAINED_APPLE_METAL",
+            "outcome": "Packed roots of unity (`2` and `4` bits/pair) and Paley-12 orthogonal blocks train stably and match equal-quality NLL (`3.16..3.41` nats at d=768 in AD8), though without a custom fused Metal kernel their generic MLX matmul path is slower than `W12_k9` custom Metal.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/kernels + llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_S2_FRACTAL_ESCAPE_PRIOR_NEGATIVE",
+            "theme": "phase_rotations",
+            "subtheme": "complex_plane_weight_priors",
+            "phase": "S",
+            "requested_experiment": "Test whether complex-plane Mandelbrot/Julia escape-time weight initialization beats matched spectral/orthogonal phase controls.",
+            "code_paths": ["llmopt/weightspace/fractal_weight_prior_and_spectral_controls.py"],
+            "test_paths": ["tests/test_phase_s_audit_fractal_dynamics_reuse_and_mod5.py"],
+            "replay_command": ".venv/bin/pytest tests/test_phase_s_audit_fractal_dynamics_reuse_and_mod5.py",
+            "receipt_path": "logs/research_2026_12_18s/fractal_weight_prior0_spectral_invariance_and_training.json",
+            "assumptions": "Four-regime matched spectral/norm training controls.",
+            "evidence_tier": "EMPIRICAL_NEGATIVE_CONFIRMED",
+            "outcome": "FAILED / REFUTED (`fractal_beats_strongest_matched_control == false`): any apparent gain comes from spectral norm scaling rather than fractal escape geometry.",
+            "classification": "failed",
+            "historical_replacement": None,
+            "owner": "Carbon (docs/phase_s_t_claim_ledger.json)",
+        },
+
+        # =====================================================================
+        # THEME 5: FLOW RECURRENCE (Navier-Stokes controlled trajectories, Burgers/Cole-Hopf, phase-change)
+        # =====================================================================
+        {
+            "claim_id": "CLM_V7_W15_AB6_NONLINEAR_FLOW_AND_COLE_HOPF_CONTROLS",
+            "theme": "flow_recurrence",
+            "subtheme": "nonlinear_flow_and_chart_boundaries",
+            "phase": "AB",
+            "requested_experiment": "Evaluate transformed linearizing chart recurrences (Cole-Hopf viscous Burgers vs KPP reaction breaking, phase-change enthalpy latent-heat plateau, and 2D vortex/Navier-Stokes observable tracking) with explicit chart-validity guards.",
+            "code_paths": [
+                "llmopt/weightspace/phase_w15_nonlinear_flow_prediction.py",
+                "llmopt/weightspace/phase_ab6_to_ab10_instruments_and_programs.py",
+            ],
+            "test_paths": [
+                "tests/test_phase_w15_nonlinear_flow_prediction.py",
+                "tests/test_phase_ab6_to_ab10.py",
+            ],
+            "replay_command": ".venv/bin/pytest tests/test_phase_w15_nonlinear_flow_prediction.py tests/test_phase_ab6_to_ab10.py",
+            "receipt_path": "logs/research_2026_12_22ab/phase_ab6_to_ab10_instruments_and_programs0.json",
+            "assumptions": "Finite-grid numerical PDE trajectories only (strictly distinguished from analytical continuum Navier-Stokes regularity theorems; finite Collatz checks strictly distinguished from settling Collatz).",
+            "evidence_tier": "EMPIRICAL_FINITE_TRAJECTORY_WITH_FAILURE_CONTROLS",
+            "outcome": "Cole-Hopf chart linearizes diffusive Burgers advection (`<1e-6` multi-step error) and triggers outward chart rejection immediately when reaction/shock terms violate closure; enthalpy state resolves isothermal phase-change plateau where temperature-only state fails.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+
+        # =====================================================================
+        # THEME 6: GRAPH LANGUAGES (W/Y/Z/AC8/AD6 graph invariants, timing leak repair, blind 7v/9v discovery)
+        # =====================================================================
+        {
+            "claim_id": "CLM_AC8_LEAKED_TIMING_AND_POLICY_CONFLATION",
+            "theme": "graph_languages",
+            "subtheme": "historical_provenance_and_timing_leak",
+            "phase": "AC",
+            "requested_experiment": "AC8 historical receipt path checks (`w16_eca_and_338_audit0.json`, `z3_z4_graph_reconciliation0.json`), `14/14` residual separation summary, and `t_pred == t_first or seq_a[t_pred-1] != seq_b[t_pred-1]` timing score.",
+            "code_paths": ["llmopt/weightspace/phase_ac8_ac9_discovery_loop_and_latent_coordinates.py"],
+            "test_paths": ["tests/test_phase_ad0_to_ad3.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad0_evidence_repairs",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac8_ac9_discovery_loop_and_latent_coordinates0.json",
+            "assumptions": "At `eef266ac`, 2 AC8 paths resolved to 404, `z3_reconciliation` was nested under `results`, and the `OR` condition leaked ground-truth simulation on 3-node mutation `(10, 14, n=3)`.",
+            "evidence_tier": "SUPERSEDED_PROVENANCE_AND_SCORER",
+            "outcome": "SUPERSEDED in AD0 & AD6: paths/schemas bound by SHA-256, swapped cohorts rejected fail-closed, `14/14` catalogue union separated from `12/14` comparator, `3/14` random, `0/14` learned/gated, and `0/14` timing, and simulated truth removed from predictor.",
+            "classification": "superseded",
+            "historical_replacement": "CLM_AD0_AD6_GRAPH_RECONCILIATION_AND_BLIND_INVENTION",
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD0_AD6_GRAPH_RECONCILIATION_AND_BLIND_INVENTION",
+            "theme": "graph_languages",
+            "subtheme": "blind_counterexample_operator_invention",
+            "phase": "AD",
+            "requested_experiment": "SHA-256-bind W (`512 -> 174 + 338`, `80/338` self-updating = 254), Y5 (`197`), Z (`536 -> 522 + 14`), and AA6 timing; evaluate task-blind counterexample proposer (Stage A invention vs Stage B fixed library vs Stage C scheduler with `UNKNOWN`) on unseen 7v/9v graphs and 96-state instruments.",
+            "code_paths": [
+                "llmopt/weightspace/phase_ad0_evidence_repairs.py",
+                "llmopt/weightspace/phase_ad6_blind_measurement_discovery.py",
+            ],
+            "test_paths": [
+                "tests/test_phase_ad0_to_ad3.py",
+                "tests/test_phase_ad4_to_ad9.py",
+            ],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad6_blind_measurement_discovery",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad6_blind_measurement_discovery0.json",
+            "assumptions": "Proposer sees only anonymous counterexample trajectories/matrices with zero task names; Stage C requires `update_ops < direct_ops` and reserves fallback for `UNKNOWN`.",
+            "evidence_tier": "EXACT_FINITE_AND_BLIND_VALIDATION",
+            "outcome": "On 24 unseen 7v/9v graph pairs, Stage B fixed library separates 0/24 while Stage A blind operator invention separates 18/18 reachable pairs and Stage C abstains `UNKNOWN` on 6/6 unreachable regular cycles (0 false claims); on 24 unseen 96-state instruments, 12/12 connected certified (`339.4x` update speedup) and 12/12 disconnected abstain `UNKNOWN` (`0` false accepts).",
+            "classification": "independently_replayed",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+
+        # =====================================================================
+        # THEME 7: KOOPMAN AND LATENT COMPUTATION (Non-normal blowup, MDL minimal poly, Qwen Koopman loss vs N-gram win)
+        # =====================================================================
+        {
+            "claim_id": "CLM_AC9_AD0_MINIMAL_POLY_NONNORMAL_AND_AXIOM_COST_SPLIT",
+            "theme": "koopman_and_latent_computation",
+            "subtheme": "minimal_polynomial_and_nonnormal_transient",
+            "phase": "AD",
+            "requested_experiment": "Verify unbiased MDL minimal-polynomial recovery (`0` privilege for `x^3-x-1`), non-normal transient Jordan/shear amplification falsifying 1-step residual stability, and separate `axiom_sym` 1-row checks (`16/16`) from temp C++ full-object checks (`64/64`, `210.6 ms` compile+run vs `0.43 ms` in-process).",
+            "code_paths": [
+                "llmopt/weightspace/phase_ac8_ac9_discovery_loop_and_latent_coordinates.py",
+                "llmopt/weightspace/phase_ad0_evidence_repairs.py",
+            ],
+            "test_paths": [
+                "tests/test_phase_ac8_ac9.py",
+                "tests/test_phase_ad0_to_ad3.py",
+            ],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad0_evidence_repairs",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad0_evidence_repairs0.json",
+            "assumptions": "Linear active-subspace recurrence without unmodeled external forcing; `axiom_sym` Interface 11 used strictly read-only.",
+            "evidence_tier": "EXACT_ALGEBRAIC_AND_TIMED_VERIFIER_SPLIT",
+            "outcome": "Unbiased degree-ordered MDL recovers active minimal polynomials cleanly; non-normal shear exhibits >10x transient growth despite stable eigenvalues; `16/16` row-level `axiom_sym` checks and `64/64` local C++ full-object checks are explicitly separated and priced.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AB11_QWEN_KOOPMAN_SPEC_LOSS",
+            "theme": "koopman_and_latent_computation",
+            "subtheme": "live_llm_latent_speculation",
+            "phase": "AB",
+            "requested_experiment": "Benchmark `Parallel_Koopman_Forecast_k4` latent hidden-state token speculation on live `Qwen2.5-0.5B-Instruct-4bit` against ordinary KV greedy decoding.",
+            "code_paths": ["llmopt/weightspace/phase_ab11_ab13_trained_models_and_joint_challenge.py"],
+            "test_paths": ["tests/test_phase_ab11_ab13.py"],
+            "replay_command": ".venv/bin/pytest tests/test_phase_ab11_ab13.py",
+            "receipt_path": "logs/research_2026_12_22ab/phase_ab11_ab13_trained_models_and_joint_challenge0.json",
+            "assumptions": "Token-identical greedy verification on live `Qwen2.5-0.5B-Instruct-4bit` on Apple Silicon MLX (`qserve.py` untouched).",
+            "evidence_tier": "EMPIRICAL_LIVE_LLM_NEGATIVE",
+            "outcome": "FAILED / HONEST WALL-TIME LOSS: `Parallel_Koopman_Forecast_k4` runs at `1775.98 ms` vs `957.04 ms` ordinary KV (`0.5389x` slowdown) due to low multi-token acceptance and linear predictor draft overhead.",
+            "classification": "failed",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AB11_QWEN_LEARNED_TRIGGER_NGRAM_SPEC_WIN",
+            "theme": "koopman_and_latent_computation",
+            "subtheme": "zero_param_speculative_verification",
+            "phase": "AB",
+            "requested_experiment": "Benchmark 0-parameter `Learned_Trigger_Prefix_Ngram_Spec_k4` oracle-verified speculative decoding on live `Qwen2.5-0.5B-Instruct-4bit`.",
+            "code_paths": ["llmopt/weightspace/phase_ab11_ab13_trained_models_and_joint_challenge.py"],
+            "test_paths": ["tests/test_phase_ab11_ab13.py"],
+            "replay_command": ".venv/bin/pytest tests/test_phase_ab11_ab13.py",
+            "receipt_path": "logs/research_2026_12_22ab/phase_ab11_ab13_trained_models_and_joint_challenge0.json",
+            "assumptions": "Structured/repetitive token prefixes where online trigger detects sufficient acceptance rate; token-identical greedy output (`0` diffs); NOT promoted to `qserve.py` default.",
+            "evidence_tier": "EMPIRICAL_LIVE_LLM_VERIFIED",
+            "outcome": "Achieves `892.41 ms` vs `957.04 ms` ordinary KV (`1.0724x` E2E wall speedup) with 100% token-identical greedy equivalence.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+
+        # =====================================================================
+        # THEME 8: STRUCTURED MODELS (Withdrawn Haar 225.37 us, disjoint Haar repair, AC10->AD8 equal-quality Metal)
+        # =====================================================================
+        {
+            "claim_id": "CLM_HIST_HAAR_ALIASED_225US",
+            "theme": "structured_models",
+            "subtheme": "haar_buffer_aliasing_withdrawal",
+            "phase": "U",
+            "requested_experiment": "Historical pre-U0 in-place Haar transform `225.37 us` figure.",
+            "code_paths": [
+                "llmopt/weightspace/phase_u0_haar_repair_and_orientation.py",
+                "llmopt/weightspace/phase_ac10_structured_metal_lms_and_haar.py",
+            ],
+            "test_paths": [
+                "tests/test_phase_u0_haar_repair.py",
+                "tests/test_phase_ac10.py",
+            ],
+            "replay_command": ".venv/bin/pytest tests/test_phase_u0_haar_repair.py tests/test_phase_ac10.py",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac10_structured_metal_lms_and_haar0.json",
+            "assumptions": "Pre-U0 implementation suffered an in-place input/output buffer aliasing bug.",
+            "evidence_tier": "WITHDRAWN_DEFECT",
+            "outcome": "FAILED / PERMANENTLY WITHDRAWN (`225.37 us` corrupted by buffer aliasing); disjoint-workspace C++ Haar rejects all partial/exact overlaps (`-1`) and runs `d=1024, batch=64` in `20.03 us`.",
+            "classification": "failed",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AC10_UNALIGNED_W12_AND_PROJ_ONLY_BYTES",
+            "theme": "structured_models",
+            "subtheme": "apple_metal_structured_lm_accounting",
+            "phase": "AC",
+            "requested_experiment": "AC10 `d=768` fixed-36-step `W12_k9_Metal` training (`_B_const` using untransposed `W9` without `64x12` gather before custom Metal eval) and projection-only runtime byte tables.",
+            "code_paths": ["llmopt/weightspace/phase_ac10_structured_metal_lms_and_haar.py"],
+            "test_paths": [
+                "tests/test_phase_ad0_to_ad3.py",
+                "tests/test_phase_ad4_to_ad9.py",
+            ],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad8_oracle_free_runtime_and_metal",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac10_structured_metal_lms_and_haar0.json",
+            "assumptions": "AC10 reported projection-only bytes (`36,864 B`) and formula-estimated dispatches (`12`), and trained `W12_k9` with `use_custom_metal=False` untransposed `W9` before evaluating `z14_w12_9_fast_fwd`.",
+            "evidence_tier": "SUPERSEDED_ACCOUNTING_AND_TRAIN_EVAL_ALIGNMENT",
+            "outcome": "SUPERSEDED in AD0 & AD8: full loaded model + KV bytes (`2.80 MB` vs `16.92 MB` FP16 and `6.75 MB` INT4g64) + MLX Metal peak bytes reported, and `W12_k9` training operator aligned (`<1e-5` parity) so all 7/7 arms hit equal held-out NLL (`<= 3.45` nats).",
+            "classification": "superseded",
+            "historical_replacement": "CLM_AD8_EQUAL_QUALITY_FULL_BYTES_METAL",
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD8_EQUAL_QUALITY_FULL_BYTES_METAL",
+            "theme": "structured_models",
+            "subtheme": "apple_metal_equal_quality_recheck",
+            "phase": "AD",
+            "requested_experiment": "Recheck `d = 768` trained Apple Metal structured and dense LM alternatives at equal held-out quality (`<= 3.45` nats) and full loaded model + KV-cache + MLX peak bytes with setup, prefill, warm decode, and projection-only timings separated.",
+            "code_paths": [
+                "llmopt/kernels/phase_z14_real_metal_decode.py",
+                "llmopt/weightspace/phase_ad8_oracle_free_runtime_and_metal.py",
+            ],
+            "test_paths": ["tests/test_phase_ad4_to_ad9.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad8_oracle_free_runtime_and_metal",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad8_oracle_free_runtime_and_metal0.json",
+            "assumptions": "Serialized Apple Silicon MLX Metal execution ONLY (zero NVIDIA/CUDA extrapolation claimed); 2-layer `d = 768` causal byte-token LM, 64-tok prefill + 32-tok KV decode.",
+            "evidence_tier": "EMPIRICAL_APPLE_METAL_ONLY",
+            "outcome": "All 7/7 arms reach equal quality (`3.16..3.41` nats <= `3.45`): `W12_k9_Metal_Transpose` (`3.306` nats, `2,804,736` full+KV bytes, `0.4870 ms/tok` decode) beats `Dense_FP16` (`3.386` nats, `16,923,648` bytes, `0.6263 ms/tok`) by `1.286x` speed and `6.03x` full bytes, and approaches `Dense_INT4g64` (`0.4760 ms/tok`, `6,749,184` bytes) at `2.41x` fewer full bytes; non-custom-kernel orthogonal arms (`~0.70 ms/tok`) lose decode speed to `Dense_FP16`.",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/kernels + llmopt/weightspace)",
+        },
+
+        # =====================================================================
+        # THEME 9: MEMORY (Conditional predictive retention, M_07 4D vs 48D rank, multi-hypothesis, AD8 oracle-free runtime)
+        # =====================================================================
+        {
+            "claim_id": "CLM_AA3_AB1_CONDITIONAL_MEMORY_AND_M07_RANK48_BOUNDARY",
+            "theme": "memory",
+            "subtheme": "predictive_state_retention_and_rank_scope",
+            "phase": "AB",
+            "requested_experiment": "Reconcile AA original freeze misses (`M_07`, `M_08`), quantify 4D predictive omitted-state reduction on familiar `M_07` fixtures vs exact `2^128`-certified 48D arbitrary reachable-state differential rank, and validate blind RNN omitted-state discovery.",
+            "code_paths": [
+                "llmopt/weightspace/phase_ab1_to_ab5_memory_and_regimes.py",
+                "llmopt/weightspace/phase_ad6_blind_measurement_discovery.py",
+            ],
+            "test_paths": [
+                "tests/test_phase_ab1_to_ab5.py",
+                "tests/test_phase_ad4_to_ad9.py",
+            ],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad6_blind_measurement_discovery",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad6_blind_measurement_discovery0.json",
+            "assumptions": "Original AA freeze commits (`7bafff1d`, `59a16593`) kept immutable; 4 extra directions reduce familiar-fixture MSE (>92.9%) and do NOT replace the exact 48D worst-case arbitrary-state differential rank; trained 36-unit tanh RNNs include chaotic negative controls.",
+            "evidence_tier": "EXACT_MODULAR_RANK_AND_EMPIRICAL_RNN",
+            "outcome": "`M_07`/`M_08` original misses preserved; 4D vs 48D scope enforced; task-blind proposer installs verified low-order predictors on 3/4 structured 36-unit RNNs and routes 2/2 chaotic RNNs to `UNKNOWN` fallback (0 false locks).",
+            "classification": "independently_replayed",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AC12_ORACLE_SUPPLIED_COST_FIELDS",
+            "theme": "memory",
+            "subtheme": "representation_lifecycle_controller",
+            "phase": "AC",
+            "requested_experiment": "AC12 lifecycle controller evaluated on 8 tasks supplying `direct_cost_per_query`, `candidate_setup_total`, `candidate_marginal_per_query`, `has_valid_cheaper_representation`, and `representation_code`.",
+            "code_paths": ["llmopt/weightspace/phase_ac11_ac12_shift_memory_and_stop_decision.py"],
+            "test_paths": [
+                "tests/test_phase_ac11_ac12.py",
+                "tests/test_phase_ad0_to_ad3.py",
+            ],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad0_evidence_repairs",
+            "receipt_path": "logs/research_2026_12_22ac/phase_ac11_ac12_shift_memory_and_stop_decision0.json",
+            "assumptions": "Valid conditional ski-rental decision table given known/supplied cost and feasibility fields; does NOT establish oracle-free feasibility inference or target-machine latency measurement.",
+            "evidence_tier": "SUPERSEDED_AUTONOMY_SCOPE",
+            "outcome": "SUPERSEDED for end-to-end autonomy claims by AD8 (retained as conditional decision-rule baseline).",
+            "classification": "superseded",
+            "historical_replacement": "CLM_AD8_ORACLE_FREE_END_TO_END_MEASURED_RUNTIME",
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+        {
+            "claim_id": "CLM_AD8_ORACLE_FREE_END_TO_END_MEASURED_RUNTIME",
+            "theme": "memory",
+            "subtheme": "oracle_free_shift_and_multihypothesis_runtime",
+            "phase": "AD",
+            "requested_experiment": "Replace all 5 AC12 oracle fields with hardware-timed (`perf_counter_ns`) feasibility probing, compilation, outward-guarded execution, mid-stream shift archival recovery, 2-world discrete hypothesis tracking, and direct-win stopping across 8 opaque streaming workloads.",
+            "code_paths": ["llmopt/weightspace/phase_ad8_oracle_free_runtime_and_metal.py"],
+            "test_paths": ["tests/test_phase_ad4_to_ad9.py"],
+            "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad8_oracle_free_runtime_and_metal",
+            "receipt_path": "logs/research_2026_12_22ad/phase_ad8_oracle_free_runtime_and_metal0.json",
+            "assumptions": "Zero oracle cost/feasibility/code fields supplied; unknown horizon `Q`; every calibration query, probe, compilation, canary check, and fallback charged in real wall-clock microseconds.",
+            "evidence_tier": "EMPIRICAL_END_TO_END_HARDWARE_TIMED",
+            "outcome": "0 wrong answers across all 8 workloads: wins on 192D Krylov (`2.12x`), AD3 ReLU grid (`43.46x`), guarded 160D sensor (`1.46x`), mid-stream shift recovery (`1.52x` vs `121/140` post-shift errors without archive, max_err 0.482), and bimodal hypotheses (`15.17x` vs `2/2` odd-step midpoint errors); stops cleanly on Q=3 short batch (`1.49x`), nonlinear mixer (`1.01x`), and cheap 8D dot (`0.89x`).",
+            "classification": "implemented",
+            "historical_replacement": None,
+            "owner": "Carbon (llmopt/weightspace)",
+        },
+
+        # =====================================================================
+        # EXPLICIT REMAINING REPOSITORY COVERAGE GAPS (Phases A–B & Phases C–R)
+        # =====================================================================
+        {
+            "claim_id": "CLM_GAP_EARLY_PHASES_A_B_OMITTED_TESTS",
+            "theme": "precision",
+            "subtheme": "historical_coverage_gap",
+            "phase": "A_B",
+            "requested_experiment": "Recover per-claim machine-readable inventory, dedicated `test_phase_{a,b}_*.py` suites, and handoff links for early December Phases A (`2026-12-02..05`) and B (`2026-12-06b`).",
+            "code_paths": ["scripts/INDEX.md"],
+            "test_paths": ["tests/test_phase_ad4_to_ad9.py"],
+            "replay_command": ".venv/bin/python scripts/verify_coverage_inventory.py",
+            "receipt_path": None,
+            "assumptions": "Early pre-lettered (`logs/research_2026_12_02..06`) and Phase B (`logs/research_2026_12_06b`) runs predate the Phase S/AB/AC/AD machine-readable claim-ledger standard.",
+            "evidence_tier": "UNAUDITED_HISTORICAL_GAP",
+            "outcome": "INCOMPLETE: raw early December log directories exist on disk, but Phases A and B have 0 dedicated `test_phase_{a,b}_*.py` files, 0 phase handoff docs, and 0 per-claim SHA-256 ledger rows.",
+            "classification": "incomplete",
+            "historical_replacement": None,
+            "owner": "Backlog / Historical Audit Gap",
+        },
+        {
+            "claim_id": "CLM_GAP_LEGACY_PHASES_C_TO_R_UNAUDITED_CLAIMS",
+            "theme": "flow_recurrence",
+            "subtheme": "historical_coverage_gap",
+            "phase": "C_TO_R",
+            "requested_experiment": "Audit per-claim SHA-256 receipt bindings and assumptions across Phases C through R (`2026-12-07c..2026-12-17r`, including `I, K, L, M, O, R` scripts on `main` and `C, D, E, F, G, H, J, N, P, Q` in repo history).",
+            "code_paths": [
+                "scripts/study_adaptive_geometry_superposition_and_multiview.py",
+                "scripts/study_amgm_isoperimetric_butterfly_and_qwen38_parity.py",
+                "scripts/study_phase_m_reconciliation_quotient_bounds_and_lean96.py",
+                "scripts/study_certified_adaptive_engine_resistor_schur_and_mesh_hpt.py",
+                "scripts/study_phase_r_reconciliation_global_precision_and_mobius.py",
+            ],
+            "test_paths": [
+                "tests/test_phase_c_rigorous_zonotope_2d_and_mdl.py",
+                "tests/test_phase_i_adaptive_geometry_adjoint_spectral_search.py",
+                "tests/test_phase_m_quotients_kl_chain_qwen38_polar_blind_laws.py",
+                "tests/test_phase_r_compositional_precision_multiscale_and_quotients.py",
+            ],
+            "replay_command": ".venv/bin/python scripts/verify_coverage_inventory.py",
+            "receipt_path": None,
+            "assumptions": "Phases C–R have phase-level `test_phase_<letter>_*.py` suites and `scripts/study_*.py` entry points on `HEAD`, but lack dedicated `docs/handoffs/*phase-<letter>*.md` summaries and per-claim SHA-256 ledger rows.",
+            "evidence_tier": "SCRIPT_AND_TEST_PRESENT_CLAIM_LEDGER_UNAUDITED",
+            "outcome": "INCOMPLETE: 16 phases (C..R) have script/pytest files in git, but individual report sub-claims remain unaudited at the SHA-256 claim-ledger tier and must not be declared fully audited solely from filenames.",
+            "classification": "incomplete",
+            "historical_replacement": None,
+            "owner": "Backlog / Historical Audit Gap",
+        },
+    ]
+
+    for c in raw_claims:
+        c["receipt_sha256"] = _sha256_rel(c["receipt_path"])
+    return raw_claims
+
+
+def build_coverage_inventory(source_evidence_csv: Path | None = None) -> dict[str, Any]:
+    csv_summary = _summarize_source_evidence_csv(source_evidence_csv)
+    phase_timeline = _scan_phase_timeline_a_to_ad()
+    claims = _build_claims()
+
+    by_theme: dict[str, int] = {t: 0 for t in REQUIRED_THEMES}
+    by_class: dict[str, int] = {cl: 0 for cl in ALLOWED_CLASSIFICATIONS}
+    for c in claims:
+        by_theme[c["theme"]] = by_theme.get(c["theme"], 0) + 1
+        by_class[c["classification"]] = by_class.get(c["classification"], 0) + 1
+
+    pre_dec_handoffs = sorted(
+        str(p.relative_to(REPO_ROOT))
+        for p in (REPO_ROOT / "docs" / "handoffs").glob("2026-0[789]-*.md")
+    ) + sorted(
+        str(p.relative_to(REPO_ROOT))
+        for p in (REPO_ROOT / "docs" / "handoffs").glob("2026-10-*.md")
+    )
+
+    remaining_gaps = {
+        "omitted_or_pre_lettered_early_phases": ["A", "B"],
+        "script_and_pytest_only_phases_without_per_claim_ledger": [
+            "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R",
+        ],
+        "phases_without_dedicated_handoff_markdown": [
+            "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T",
+        ],
+        "pre_december_archive_handoffs_outside_phase_ledgers_count": len(pre_dec_handoffs),
+        "blocked_items": [
+            "CLM_GOV_PR33_MOD5_CENSUS_HOLD (PR #33 open/unmerged pending external source review)",
+            "CLM_AD7_AXIOM_NATIVE_BATCH_VERIFIER_PROPOSAL (sibling ../axiom C++ writes outside Phase AD scope)",
+        ],
+        "still_open_mathematical_questions": [
+            "CLM_OPEN_SKIP_MOD7_MOD9_INTERVAL_1_2: 1-layer ReLU + direct additive skips at n in {7, 9} remains in [1, 2]",
+            "CLM_OPEN_BIASFREE_NON4DIV_INTERVAL_3_4: 1-layer zero-output-bias ReLU at n in {5, 6, 7, 9, 15} remains in [3, 4]",
+            "CLM_OPEN_THREE_OPERAND_AND_LATIN5_LOWER: 3-operand mod-add (n >= 4) in [3, 5]; non-group Latin L_5 in [2, 3]",
+        ],
+        "computer_assisted_smt_not_yet_in_lean_kernel": [
+            "CLM_AC1_SKIP_MOD5_MOD6_SMT (QF_LRA UNSAT transcripts for skip width-1 at n=5, 6)",
+            "CLM_AC3_BIASFREE_INDEP_MOD4_SMT (51 QF_LRA UNSAT cases for independent zero-bias width-3 at n=4)",
+        ],
+        "hardware_scope_boundaries": [
+            "CLM_AD8_EQUAL_QUALITY_FULL_BYTES_METAL verified on Apple Silicon MLX Metal only (no NVIDIA/CUDA extrapolation)",
+            "CLM_AB11_QWEN_LEARNED_TRIGGER_NGRAM_SPEC_WIN verified in isolated harness only (qserve.py production serving untouched)",
+        ],
+    }
+
+    return {
+        "schema_version": "phase-ad9-permanent-coverage-inventory-v1",
+        "date_utc": "2026-12-22",
+        "base_ac_tip_sha": "eef266acef3b740694ecfa7decd8609c8e90504a",
+        "early_ad_checkpoint_sha": "296c3cc83b53630c25fda1ecdb7267250323796a",
+        "source_evidence_audit_summary": csv_summary,
+        "summary_counts": {
+            "total_claims": len(claims),
+            "by_theme": by_theme,
+            "by_classification": by_class,
+            "total_phase_slots_a_to_ad": len(phase_timeline),
+        },
+        "remaining_coverage_gaps": remaining_gaps,
+        "phase_timeline_a_to_ad": phase_timeline,
+        "claims": claims,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source-evidence-csv", type=Path, default=None)
+    ap.add_argument("--out-inventory", type=Path, default=DEFAULT_INVENTORY_OUT)
+    ap.add_argument("--out-receipt", type=Path, default=DEFAULT_RECEIPT_OUT)
+    args = ap.parse_args()
+
+    inv = build_coverage_inventory(args.source_evidence_csv)
+    args.out_inventory.parent.mkdir(parents=True, exist_ok=True)
+    inv_bytes = (json.dumps(inv, indent=2) + "\n").encode("utf-8")
+    args.out_inventory.write_bytes(inv_bytes)
+    inv_sha = hashlib.sha256(inv_bytes).hexdigest()
+
+    receipt = {
+        "phase": "AD9_permanent_coverage_inventory",
+        "inventory_path": str(args.out_inventory.relative_to(REPO_ROOT)),
+        "inventory_sha256": inv_sha,
+        "summary_counts": inv["summary_counts"],
+        "remaining_coverage_gaps": inv["remaining_coverage_gaps"],
+    }
+    args.out_receipt.parent.mkdir(parents=True, exist_ok=True)
+    args.out_receipt.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(receipt, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
