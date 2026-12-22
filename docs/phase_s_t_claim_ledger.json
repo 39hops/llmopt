@@ -3138,6 +3138,176 @@
       "evaluator_module_relpath": "llmopt/weightspace/phase_z17_integrated_challenge.py",
       "evaluation_module_sha256_path": "evaluation_module_sha256",
       "require_head_module_sha256": true
+    },
+    {
+      "claim_id": "PAA0_C1_EXACT_3_OF_3_TP_ZERO_FP_FN",
+      "study_id": "PAA0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Blind Phase AA proposer achieved 3/3 exact TP, 0 FP, 0 FN, 9/9 TN with 14-step Fraction verification on all 3 exact controls.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_posttest_evaluation0.json",
+      "expected_experiment_id": "PAA1-POSTTEST-EVAL-0",
+      "field_path": "headline_summary/exact_all_recovered_and_fraction_verified",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "headline_summary/exact_tp",
+          "direction": "==",
+          "threshold": 3
+        },
+        {
+          "field_path": "headline_summary/exact_fp",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "headline_summary/exact_fn",
+          "direction": "==",
+          "threshold": 0
+        },
+        {
+          "field_path": "headline_summary/exact_tn",
+          "direction": "==",
+          "threshold": 9
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA0_C2_PRETEST_TEST_SET_UNOPENED",
+      "study_id": "PAA0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Pre-test freeze manifest locked all 12 blind proposals before opening sealed test_tokens, with scipy_imported=false.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_pretest_freeze_manifest0.json",
+      "expected_experiment_id": "PAA1-PRETEST-FREEZE-0",
+      "field_path": "test_set_opened_during_freeze",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": false,
+      "cross_field_assertions": [
+        {
+          "field_path": "scipy_imported",
+          "direction": "==",
+          "threshold": false
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA0_C3_POSTTEST_ZERO_RETUNING",
+      "study_id": "PAA0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Post-test evaluator ran at Commit-1 2ae0c4f9 with zero retuning and scipy_imported=false.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_posttest_evaluation0.json",
+      "expected_experiment_id": "PAA1-POSTTEST-EVAL-0",
+      "field_path": "retuning_after_test_open",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": false,
+      "cross_field_assertions": [
+        {
+          "field_path": "scipy_imported",
+          "direction": "==",
+          "threshold": false
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA0_C4_M01_TRANSFORMED_QUAD_EXACT_RECOVERY",
+      "study_id": "PAA0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Dense GL(48) transformed quadratic control M_01 recovered pure weights-only with test_state_max_err < 1e-13 and 1.09% FLOPs.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_posttest_evaluation0.json",
+      "expected_experiment_id": "PAA1-POSTTEST-EVAL-0",
+      "field_path": "per_model/M_01/level2_finite_numerical_tolerance/test_state_max_err",
+      "unit": "abs_error",
+      "direction": "<=",
+      "threshold": 1e-13,
+      "cross_field_assertions": [
+        {
+          "field_path": "per_model/M_01/level1_exact_statements/track_a_exact_closure_found",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA0_C5_M02_AUTONOMOUS_CLOCK_RECOVERY",
+      "study_id": "PAA0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Dense GL(48) autonomous linear clock M_02 recovered as autonomous k=2, deg=1 with test_state_max_err < 1e-12 and 2048-step H_1e-6 horizon.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_posttest_evaluation0.json",
+      "expected_experiment_id": "PAA1-POSTTEST-EVAL-0",
+      "field_path": "per_model/M_02/level2_finite_numerical_tolerance/test_state_max_err",
+      "unit": "abs_error",
+      "direction": "<=",
+      "threshold": 1e-12,
+      "cross_field_assertions": [
+        {
+          "field_path": "per_model/M_02/level2_finite_numerical_tolerance/horizons_state_err/H_1e-6",
+          "direction": "==",
+          "threshold": 2048
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA0_C6_NEGATIVES_2_OF_2_ABSTAINED",
+      "study_id": "PAA0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Both negative controls (chaotic 48D M_11 and spectrum-matched Haar trap M_04) produced ABSTAIN_NO_SIMPLER_RULE.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_posttest_evaluation0.json",
+      "expected_experiment_id": "PAA1-POSTTEST-EVAL-0",
+      "field_path": "headline_summary/negative_abstained_count",
+      "unit": "count",
+      "direction": "==",
+      "threshold": 2
+    },
+    {
+      "claim_id": "PAA0_C7_LEARNED_0_OF_6_EXACT_CLOSURE",
+      "study_id": "PAA0",
+      "epistemic_class": "REFUTED_NEGATIVE",
+      "summary": "Zero of 6 unconstrained AdamW-trained 48-unit character RNNs exhibited an exact closed low-dimensional subsystem.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_posttest_evaluation0.json",
+      "expected_experiment_id": "PAA1-POSTTEST-EVAL-0",
+      "field_path": "headline_summary/learned_models_exact_predicted",
+      "unit": "count",
+      "direction": "==",
+      "threshold": 0
+    },
+    {
+      "claim_id": "PAA0_C8_HONEST_MISS_M07_PARTIAL_FN",
+      "study_id": "PAA0",
+      "epistemic_class": "REFUTED_NEGATIVE",
+      "summary": "Partial-relation control M_07 was predicted APPROXIMATE_SIMPLER_RULE_PREDICTED instead of PARTIAL_RELATION_PREDICTED (partial_FN=1 preserved un-retuned).",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_posttest_evaluation0.json",
+      "expected_experiment_id": "PAA1-POSTTEST-EVAL-0",
+      "field_path": "headline_summary/partial_fn",
+      "unit": "count",
+      "direction": "==",
+      "threshold": 1
+    },
+    {
+      "claim_id": "PAA0_C9_HONEST_MISS_M08_TEST_BLOWUP",
+      "study_id": "PAA0",
+      "epistemic_class": "REFUTED_NEGATIVE",
+      "summary": "Unconstrained grammar RNN M_08 degree-2 surrogate passed validation yet diverged open-loop on sealed test (test_kl=27.2587, unstable_test=true).",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_posttest_evaluation0.json",
+      "expected_experiment_id": "PAA1-POSTTEST-EVAL-0",
+      "field_path": "per_model/M_08/level2_finite_numerical_tolerance/unstable",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
+    },
+    {
+      "claim_id": "PAA0_C10_SINGLE_COEFF_INVARIANT_828",
+      "study_id": "PAA0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "All 828 single-coefficient perturbation trials verified strictly one modified coefficient when scale != 1.0 (zero when scale == 1.0).",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_posttest_evaluation0.json",
+      "expected_experiment_id": "PAA1-POSTTEST-EVAL-0",
+      "field_path": "headline_summary/all_single_coeff_trials_modified_count_eq_1_or_0",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true
     }
   ]
 }

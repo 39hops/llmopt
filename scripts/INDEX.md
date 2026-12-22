@@ -2275,6 +2275,11 @@ Phase K `PRE-REG PERIODIC-WIDTH1-0-RELU-RANK2-1-AND-WIDTH-PRECISION-TRADEOFF-0`:
 - `_git_branch() -> str`
 - `main() -> None`
 
+### scripts/study_phase_aa_independent_first_pass.py
+CLI driver for Phase AA Independent First Pass (`--stage pretest` or `--stage posttest`).
+
+- `main() -> None`
+
 ### scripts/study_phase_c_reconciliation_audit.py
 Programmatic Phase C receipt-to-prose reconciliation audit (`Phase D §2A–2J`).
 

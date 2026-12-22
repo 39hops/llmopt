@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool-referenced 4, UNCITED 141 (of 1174; library rows that are also doc-cited: 210)
+Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool-referenced 4, UNCITED 142 (of 1175; library rows that are also doc-cited: 210)
 
 ## scratch/
 
@@ -1098,6 +1098,7 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | study | study_observability_krylov_and_complex_conjugate_wobs.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_pendulum_momentum_lissajous_and_symmetry.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_periodic_width1_relu_rank2_and_width_precision_tradeoff.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_phase_aa_independent_first_pass.py | UNCITED | — | — | — | — | — | — |
 | study | study_phase_c_reconciliation_audit.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_phase_e_reconciliation_and_lean_taylor.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_f_reconciliation_and_lean_hamiltonian.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |

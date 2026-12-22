@@ -9,7 +9,7 @@
     ],
     "reason": "Refresh uncommitted Phase X1/X5/X9/integrated receipts after ruff lint fixes prior to Commit 2"
   },
-  "count": 1404,
+  "count": 1408,
   "receipts": {
     "logs/archive/ceiling_probe.log": {
       "bytes": 3176,
@@ -8484,6 +8484,30 @@
       "sha256": "febb7f0fd2e66b852dc40d53ec10dc7e8c8f02d627c29324086865fc69ef4e29",
       "source": "results",
       "tracked": true
+    },
+    "logs/research_2026_12_21aa/phase_aa0_evaluator_commitment0.json": {
+      "bytes": 1585,
+      "exists": true,
+      "sha256": "c7cb998f9ecb9af6033cb96603f6a485489dd1c4db505c0f670db6b9caee5049",
+      "source": "results_phase_aa_tracked"
+    },
+    "logs/research_2026_12_21aa/phase_aa0_proposer_opaque_manifest0.json": {
+      "bytes": 9361,
+      "exists": true,
+      "sha256": "995d7c75bacccd6f5f2b42808215a14c90033421d20d4847a678ebf9962bf6fe",
+      "source": "results_phase_aa_tracked"
+    },
+    "logs/research_2026_12_21aa/phase_aa1_posttest_evaluation0.json": {
+      "bytes": 465221,
+      "exists": true,
+      "sha256": "4753ea4613e558fab2142fc94cf26e0f94c8d879fa521bbe1d69ecdd34eaed08",
+      "source": "results_phase_aa_tracked"
+    },
+    "logs/research_2026_12_21aa/phase_aa1_pretest_freeze_manifest0.json": {
+      "bytes": 2102514,
+      "exists": true,
+      "sha256": "8c54e8f4fb9326a0d1388954ca486799fcb7a135b9eae590f5805906d6899484",
+      "source": "results_phase_aa_tracked"
     },
     "logs/research_2026_12_21x/phase_x0_audit_closure0.json": {
       "bytes": 7010,
