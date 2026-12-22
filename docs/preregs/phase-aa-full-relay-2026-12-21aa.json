@@ -1,0 +1,55 @@
+{
+  "schema_version": "phase_aa_full_relay_prereg/v1",
+  "prereg_id": "phase-aa-full-relay-2026-12-21aa",
+  "base_freeze_commits": {
+    "pretest_freeze": "2ae0c4f909eeb2bbfc11d1ba92c2e28389980c90",
+    "posttest_evaluation": "7bafff1d103c82f4fc502795ea56b38ec3f33d88"
+  },
+  "scope_separation": {
+    "frozen_precomparison_pass": "IMMUTABLE (commits 2ae0c4f9 and 7bafff1d, all 13 native .npz archives read-only, M_07 and M_08 misses preserved)",
+    "comparator_pilot_reproduction": "AA1 (55 models, 10 finite-field Frobenius irreducibility certificates, dyadic cross-check, changed-entry rejection)",
+    "post_reveal_extensions": "AA0, AA2, AA3_reproduction, AA4-AA12 (explicitly labeled POST_REVEAL)",
+    "fresh_blinded_confirmations": "AA3_fresh_blinded_confirmation and AA13_sealed_joint_challenge (proposer frozen BEFORE generating/scoring fresh blinded confirmation cohorts; zero exception symbols or phase invariants supplied to proposer)"
+  },
+  "primary_question": "After matching the available input and even a one-lag matrix baseline, did the discovered rule preserve useful information that a cheaper representation would have lost?",
+  "aa3_preregistered_extension": {
+    "separate_tests": [
+      "1_observable_information_and_conditional_omitted_state_requirements",
+      "2_update_sufficiency_and_predictive_retention_before_trigger",
+      "3_conserved_input_regimes_and_phase_coverage_certificates",
+      "4_validation_only_stability_boundaries_and_lyapunov_margins",
+      "5_representation_switching_and_fully_charged_fallback"
+    ],
+    "factorial_design": "Cross both grammar phases (0 and 1) and an independent-flag generator with teacher seed, training mixture (single-phase vs mixed-phase), basis (learned vs PCA vs readout), and polynomial degree (p=1 vs p=2), with independent resets within splits and open-loop horizons through 1,024.",
+    "blind_confirmation_controls": [
+      "true_omitted_history_gate_rotated (requires predictive retention BEFORE trigger symbol arrives)",
+      "fake_large_offset_memoryless_gate_rotated (large token jump completely predictable from current visible state + token identity without omitted memory)",
+      "weak_omitted_history_gate_rotated",
+      "multi_regime_phase_shift_stream (unseen input regime triggering stability guard -> fully charged fallback)",
+      "pure_noise_full_rank_control (do-nothing / abstain control)"
+    ],
+    "blinding_contract": "Proposer receives ONLY opaque arrays + train_stream + val_stream in a separate workspace directory containing zero test files and zero label/exception hints."
+  },
+  "aa10_metal_confirmation_prereg": {
+    "paired_seeds_count": 10,
+    "seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+    "arms": [
+      "W12_k9_Metal_Fixed",
+      "W12_k9_Metal_Transpose",
+      "Haar_Orth12_Fixed",
+      "Paley12_64x6",
+      "W12_11_S12_Fixed",
+      "LowRank_r2_ByteMatched",
+      "Dense_FP16_True",
+      "Dense_INT4g64_Fused"
+    ],
+    "primary_criteria": {
+      "loss_metric": "Full-document token-weighted NLL evaluated strictly from retained disk `.safetensors` checkpoints",
+      "statistical_tests": "Report BOTH Holm-Bonferroni paired Student-t (mpmath 50-dps) AND exact 2^10 = 1,024 two-sided paired sign-flip randomization p-values (p_min = 2/1024 = 0.001953125)",
+      "single_checkpoint_binding": "Exact same `.safetensors` bytes bound to full-doc loss, prefill, and sustained decode with randomized execution order, process replicates, temperature sensor probe, and p50/p95/p99 tail latency",
+      "width_scaling": "Benchmarks across widths d in {768, 1024, 1536}; 30B run explicitly gated on dedicated free-memory preflight"
+    },
+    "production_promotion": false
+  },
+  "scipy_imported": false
+}
