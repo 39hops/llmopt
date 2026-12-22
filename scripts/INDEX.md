@@ -3117,6 +3117,14 @@ Independent Lean 4 kernel qualification for opt-in typed Mathlib Real trig mode.
 - `_verify_batch(lake_bin: str, batch: list[tuple[str, str]]) -> tuple[list[str], list[tuple[str, str, str]]]`
 - `main() -> int`
 
+### scripts/verify_width_claim_registry.py
+Typed Claim Registry & Audit Verifier for Modular-Addition Minimum-Width Theorems (AC0 / P0 / P1).
+
+- `validate_claim_entry(entry: dict[str, Any], known_lean_decls: set[str] | None=None) -> list[str]`
+- `audit_draft_and_bridge_text(manuscript_text: str, bridge_text: str) -> list[str]` — Audit manuscript and bridge source text for the P0/P1 defects identified on ede73d58.
+- `legacy_ede73d58_skip_claim_entry() -> dict[str, Any]` — The historical flawed ede73d58 skip-width claim row, preserved to verify AC0 rejects it.
+- `main() -> int`
+
 ## scratch/
 
 ### scratch/absorb_1e5.py

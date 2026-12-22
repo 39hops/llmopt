@@ -1,0 +1,10 @@
+{
+  "mode": "full_verify",
+  "text_defects": [],
+  "legacy_ede73d58_skip_row_rejected": true,
+  "legacy_ede73d58_rejection_reasons": [
+    "LEGACY_EDE73D58_SKIP_MOD3_MIN2_FALSE: nonadjacent lower bound! claimed_minimum=2 requires excluding width 1, got lower_max_excluded_width=0"
+  ],
+  "registry_claim_count": 13,
+  "registry_errors": []
+}

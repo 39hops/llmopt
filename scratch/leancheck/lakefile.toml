@@ -25,3 +25,18 @@ name = "ModAddMinWidth"
 
 [[lean_lib]]
 name = "ModAddWidthBridge"
+
+[[lean_lib]]
+name = "SkipOne"
+
+[[lean_lib]]
+name = "SkipFour"
+
+[[lean_lib]]
+name = "ModAddSharpness"
+
+[[lean_lib]]
+name = "CosineModAdd"
+
+[[lean_lib]]
+name = "BridgeDepAudit"

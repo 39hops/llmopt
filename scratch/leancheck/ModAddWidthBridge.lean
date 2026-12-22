@@ -864,9 +864,11 @@ private lemma sum_fin_two_bridge {M : Type*} [AddCommMonoid M] (f : Fin 2 → M)
     omega
   rw [huniv, Finset.sum_pair (by decide : (0 : Fin 2) ≠ 1)]
 
-/-- **Depth-2 Width-2 Theorem (`∀ p ≥ 2`):** Relaxing "one hidden layer" to TWO hidden layers
-(still ReLU, still no skip connections) drops the minimum hidden width from `3` to `2` for
-every modulus `p ≥ 2` over any linearly ordered field `F`. -/
+/-- **Depth-2 Feasibility Theorem (`∀ p ≥ 2`):** Two ReLU hidden layers of widths `(2, 2)`
+(still ReLU, still no skip connections) strictly solve modular addition for every modulus
+`p ≥ 2` over any linearly ordered field `F` (dropping the maximum hidden-layer width from `3`
+to `2` for all `p ≥ 3`, while matching the 1-layer width `2` at `p = 2`; see
+`ModAddSharpness.two_layer_max_width_minimum` for the matching scalar-chain lower bound). -/
 theorem exists_two_hidden_layer_width_two_strict_solution
     {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
     (p : ℕ) (hp : 2 ≤ p) :
@@ -1004,9 +1006,12 @@ def skipWidthTwoModThreeWitness : SkipModAddNet ℤ 3 2 where
     | 1, 0 => 1   | 1, 1 => -3  | 1, _ => -20
     | _, 0 => 12  | _, 1 => 11  | _, _ => 44
 
-/-- **Skip-Connection Width-2 Theorem (`p = 3`):** Allowing direct additive input-to-score skip
-connections `A_{c,a} + B_{c,b}` drops the minimum hidden width at `p = 3` from `3` to `2`
-(even over `ℤ`), proving that the no-skip-connection hypothesis is individually load-bearing. -/
+/-- **Skip-Connection Width-2 Upper Witness (`p = 3`):** Allowing direct additive input-to-score
+skip connections `A_{c,a} + B_{c,b}` strictly solves `ℤ/3ℤ` modular addition at hidden width `2`
+over `ℤ` (a strict reduction below the no-skip threshold `3`, proving the no-skip hypothesis is
+individually load-bearing; note `2` is an upper bound rather than the skip minimum at `p = 3` —
+`SkipOne.minimum` proves the exact skip minimum at `p = 3` is `1`, while `SkipFour.minimum`
+proves the exact skip minimum at `4 ∣ p` is `2`). -/
 theorem exists_skip_width_two_mod_three_int :
     ∃ net : SkipModAddNet ℤ 3 2, net.IsStrictSolution := by
   refine ⟨skipWidthTwoModThreeWitness, ?_⟩

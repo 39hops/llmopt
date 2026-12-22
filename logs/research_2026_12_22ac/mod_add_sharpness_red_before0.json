@@ -1,0 +1,17 @@
+{
+  "mode": "audit_pinned_draft",
+  "text_defects": [
+    "P0.1_MANUSCRIPT_SKIP_MIN_2: Proposition 3.2 heading claims direct skips at n=3 have minimum width 2 (true minimum is 1 via SkipOne.minimum).",
+    "P0.1_BRIDGE_SKIP_DOCSTRING_MIN_2: ModAddWidthBridge.lean docstring claims direct skips at p=3 have minimum width 2 (width 1 was untested).",
+    "P0.2_COSINE_AFFINE_MIN_2: Table claims smooth periodic cos minimum width is 2 under affine readout (with free bias, shifted single cosine achieves width 1 for all n >= 2).",
+    "P0.2_UNMAPPED_MECHANICAL_CLAIM: Abstract claims all relaxations are mechanically verified without mapping cosine claims to Lean declarations.",
+    "P1.3_DEPTH2_P2_WORDING: Bridge docstring describes a drop from 3 to 2 at p=2, where 1-layer width 2 already works.",
+    "P1.1_REMARK26_FLOOR_VS_NEAREST: Remark 2.6 cites floor lemma for IEEE floating-point without distinguishing round-to-nearest midpoint q/2 (e.g. binary64 1 + 3*2^-54 -> 1 + 2^-52) and negative floor shifts."
+  ],
+  "legacy_ede73d58_skip_row_rejected": true,
+  "legacy_ede73d58_rejection_reasons": [
+    "LEGACY_EDE73D58_SKIP_MOD3_MIN2_FALSE: nonadjacent lower bound! claimed_minimum=2 requires excluding width 1, got lower_max_excluded_width=0"
+  ],
+  "registry_claim_count": 0,
+  "registry_errors": []
+}
