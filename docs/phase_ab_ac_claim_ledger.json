@@ -1,0 +1,612 @@
+{
+  "schema_version": "phase-ab-ac-unified-claim-ledger-v1",
+  "date_utc": "2026-12-22",
+  "total_claims": 13,
+  "claims": [
+    {
+      "claim_id": "CLM_P0_SKIP_MOD3_MIN1",
+      "phase": "Milestone1_AC1",
+      "evidence_tier": "PROVED_LEAN4",
+      "outcome": "REFUTED_PRIOR_DRAFT_REPLACED_BY_EXACT_THEOREM",
+      "statement": "Direct additive input-to-score skips at n = 3 reduce minimum ReLU hidden width to 1 (not 2); at n = 2 minimum is 1; at 4 | n minimum is 2; universal upper bound is 2.",
+      "verifiers": [
+        "scratch/leancheck/SkipOne.lean::SkipOne.minimum",
+        "scratch/leancheck/SkipFour.lean::SkipFour.minimum",
+        "scratch/leancheck/ModAddSharpness.lean::skip_mod_two_minimum"
+      ],
+      "shortest_overturning_experiment": "Kernel-checked only; an arithmetic bug in SkipModAddNet definition is ruled out by 5 mutation tests and independent Fin 3 / ZMod 3 evaluation."
+    },
+    {
+      "claim_id": "CLM_P0_COSINE_AFFINE_MIN1_ZEROBIAS_MIN2",
+      "phase": "Milestone1_AC4",
+      "evidence_tier": "PROVED_LEAN4",
+      "outcome": "SURVIVED_WITH_SPLIT_CONVENTIONS",
+      "statement": "With free output bias beta, shifted single cosine phi = pi/(2n) achieves width 1 for all n >= 2 over R; with beta = 0, any scalar activation requires width >= 2 for n >= 3 (attained by 2-cosine circle), though shifted 1-cosine loses O(n^-4) margin under FP16/BF16 by n >= 17.",
+      "verifiers": [
+        "scratch/leancheck/CosineModAdd.lean::affine_minimum",
+        "scratch/leancheck/CosineModAdd.lean::zeroBias_minimum_ge_three"
+      ],
+      "shortest_overturning_experiment": "Test n >= 17 in FP16/BF16 (already shown in AC4/AC6: real-number width 1 fails rounded execution when (x_y - x_c)^2 < ULP)."
+    },
+    {
+      "claim_id": "CLM_AC1_SKIP_MOD5_MOD6_MOD10_MIN2",
+      "phase": "AC1",
+      "evidence_tier": "COMPUTER_ASSISTED_SMT",
+      "outcome": "NEW_COMPUTER_ASSISTED_RESULT",
+      "statement": "Direct-skip ReLU width 1 is impossible over R at n = 5 (12/12 canonical QF_LRA UNSAT + zero-symmetry order-free QF_LRA UNSAT), n = 10 (via formal divisor embedding 5 | 10), and n = 6 (60/60 canonical QF_LRA UNSAT), giving exact minimum 2.",
+      "verifiers": [
+        "llmopt/weightspace/phase_ac1_to_ac5_width_and_biasfree.py",
+        "scratch/leancheck/PhaseAC5RelatedTasks.lean::skip_multiple_minimum_if_no_one"
+      ],
+      "shortest_overturning_experiment": "Exhibit a single rational/integer tuple (U, V, w, A, B) at width 1 for n = 5 or n = 6 with min winning gap > 0, or formalize the 12-case Farkas duals directly in Lean 4."
+    },
+    {
+      "claim_id": "CLM_AC2_AC3_BIASFREE_WIDTH_LANDSCAPE",
+      "phase": "AC2_AC3",
+      "evidence_tier": "PROVED_LEAN4_SHARED_AND_COMPUTER_ASSISTED_INDEP",
+      "outcome": "SURVIVED_WITH_TRANSPARENT_BOUNDARY",
+      "statement": "Zero-output-bias 1-layer ReLU has universal upper bound 4, exact minimum 3 at n = 3 (gap 4), formal shared minimum 4 for all 4 | n, computer-assisted independent minimum 4 for 4 | n (51 QF_LRA cases UNSAT in Z3 & Yices), and remains OPEN in {3, 4} for n >= 5 with 4 not dividing n.",
+      "verifiers": [
+        "scratch/leancheck/BiasFree.lean",
+        "scratch/leancheck/SharedFour.lean",
+        "llmopt/weightspace/phase_ac1_to_ac5_width_and_biasfree.py"
+      ],
+      "shortest_overturning_experiment": "Find a single exact rational width-3 zero-bias witness at n = 5 (collapses n = 5 to 3) or run an exact QF_LRA / algebraic exclusion at n = 5."
+    },
+    {
+      "claim_id": "CLM_AC4_TWO_LAYER_UNEQUAL_PROFILES_AND_SUM_MIN4",
+      "phase": "AC4",
+      "evidence_tier": "PROVED_LEAN4",
+      "outcome": "NEW_UNIVERSAL_THEOREM",
+      "statement": "For all n >= 3, unequal 2-layer ReLU profiles (2, 1) and (1, 2) (no skips) are universally impossible; minimum max(d1, d2) is 2 (via (2, 2)), while minimum total nonlinear units d1 + d2 is 4 (attained by (2, 2) and (3, 1)), strictly exceeding 1-layer width 3. At n = 2 both (2, 1) and (1, 2) work (min d1 + d2 = 3).",
+      "verifiers": [
+        "scratch/leancheck/PhaseAC5RelatedTasks.lean::not_exists_two_layer_two_one",
+        "scratch/leancheck/PhaseAC5RelatedTasks.lean::not_exists_two_layer_one_two",
+        "scratch/leancheck/PhaseAC5RelatedTasks.lean::two_layer_sum_width_minimum"
+      ],
+      "shortest_overturning_experiment": "Add a skip connection from Layer 1 to readout (changes architecture tuple and allows 3 units via 1-layer embedding)."
+    },
+    {
+      "claim_id": "CLM_AC5_GROUPS_AND_NONGROUP_LATIN5",
+      "phase": "AC5",
+      "evidence_tier": "PROVED_LEAN4_AND_EXACT_WITNESS",
+      "outcome": "NEW_THEOREMS_AND_SURPRISING_WITNESS",
+      "statement": "Modular subtraction, relabeled cyclic tables, and non-abelian S_3 (order 6) all have exact minimum ReLU width 3 in Lean 4; noncyclic Z_2 x Z_2 has minimum 3 (Lean 4 integer upper witness + exact QF_LRA width-2 UNSAT); and the non-group 5x5 Latin square L_5 with a 2x2 intercalate (proved non-isotopic to Z_5) STILL admits an exact integer width-3 witness (gap 1360)!",
+      "verifiers": [
+        "scratch/leancheck/PhaseAC5RelatedTasks.lean::s3_exact_minimum_width_three",
+        "scratch/leancheck/PhaseAC5RelatedTasks.lean::latin5WidthThreeInt_solves"
+      ],
+      "shortest_overturning_experiment": "Test L_5 at width 2 in exact ratio-coupled QF_LRA to settle whether d_min(L_5) is 2 or 3 (currently 2 <= d_min(L_5) <= 3)."
+    },
+    {
+      "claim_id": "CLM_AB1_AB13_CAUSAL_PREDICTIVE_MEMORY_AND_LIFECYCLE_WIN",
+      "phase": "AB1_AB13",
+      "evidence_tier": "TRAINED_EMPIRICAL_AND_DYADIC_CERTIFIED",
+      "outcome": "SURVIVED",
+      "statement": "4 extra predictive directions remove >92.9% of M_07 visible MSE while full arbitrary-state differential rank is 2^128-certified 48; frozen causal adaptive controller achieves 0 false accepts and beats direct execution from Q* = 6 on 12 unseen post-freeze tasks (94,009.5 vs 99,746.2 total cost including setup).",
+      "verifiers": [
+        "logs/research_2026_12_22ab/phase_ab1_to_ab5_memory_and_regimes0.json",
+        "logs/research_2026_12_22ab/phase_ab11_ab13_trained_models_and_joint_challenge0.json"
+      ],
+      "shortest_overturning_experiment": "Evaluate on a workload dominated >80% by tiny-horizon (Q <= 3) or full-rank cryptographic tasks (where AC12 shows direct execution / stopping wins)."
+    },
+    {
+      "claim_id": "CLM_AB11_QWEN_KOOPMAN_LOSS_VS_ZERO_PARAM_NGRAM_SPEC",
+      "phase": "AB11",
+      "evidence_tier": "TRAINED_EMPIRICAL",
+      "outcome": "HONEST_NEGATIVE_CONFIRMED_AND_ALTERNATIVE_VERIFIED",
+      "statement": "On live Qwen2.5-0.5B-Instruct-4bit, Parallel_Koopman_Forecast_k4 loses wall time (0.5389x vs ordinary KV) because draft overhead + low acceptance fails to amortize, whereas 0-param learned-trigger prefix-ngram speculative verification achieves 1.0724x E2E speedup with token-identical greedy output.",
+      "verifiers": [
+        "logs/research_2026_12_22ab/phase_ab11_ab13_trained_models_and_joint_challenge0.json"
+      ],
+      "shortest_overturning_experiment": "Run prefix-ngram speculation on high-entropy non-repetitive random code/UUID tokens (acceptance drops near 0 and learned trigger must abstain to avoid <1.0x slowdown)."
+    },
+    {
+      "claim_id": "CLM_AC6_AC7_FOURIER_PREFERENCE_AND_SELECTIVE_WIDENING",
+      "phase": "AC6_AC7",
+      "evidence_tier": "TRAINED_EMPIRICAL_AND_EXACT_FINITE",
+      "outcome": "SURVIVED",
+      "statement": "Fresh gradient descent prefers wider redundant Fourier-concentrated representations over the narrow 3-hinge sawtooth because normalized margins and perturbation/rounding tolerances are substantially larger; selective outward-guarded FP16->FP64 widening achieves 0 false certifications and 100% FP64 winner agreement.",
+      "verifiers": [
+        "logs/research_2026_12_22ac/phase_ac6_ac7_training_margins_and_arithmetic0.json"
+      ],
+      "shortest_overturning_experiment": "Construct an adversarial near-tie query stream where >70% of comparisons are threatened (selective widening pays FP16 + guard + FP64 retry and loses wall time to uniform FP64)."
+    },
+    {
+      "claim_id": "CLM_AC8_AC9_INVENTION_VS_SELECTION_AND_NONNORMAL_BLOWUP",
+      "phase": "AC8_AC9",
+      "evidence_tier": "EXACT_FINITE_AND_EMPIRICAL",
+      "outcome": "SURVIVED_WITH_FALSIFICATION_WARNING",
+      "statement": "In AC8, typed operator invention covers 14/14 residual 6v pairs while greedy 2-question selection on 5v under-generalizes; in AC9, unbiased MDL polynomial discovery recovers active-subspace minimal polynomials without x^3-x-1 privilege, while non-normal shear (>10x transient norm) falsifies using small 1-step fit residual as a multi-step stability guarantee.",
+      "verifiers": [
+        "logs/research_2026_12_22ac/phase_ac8_ac9_discovery_loop_and_latent_coordinates0.json"
+      ],
+      "shortest_overturning_experiment": "Add unmodeled out-of-subspace external forcing into the active readout (breaks homogeneous annihilating polynomial closure immediately, requiring forced input terms)."
+    },
+    {
+      "claim_id": "CLM_AC10_HAAR_REQUAL_AND_STRUCTURED_METAL_AMDAHL",
+      "phase": "AC10",
+      "evidence_tier": "TRAINED_EMPIRICAL_HARDWARE",
+      "outcome": "SURVIVED_WITH_WITHDRAWN_NUMBER_KEPT_WITHDRAWN",
+      "statement": "Disjoint-workspace Haar synthesis rejects all adversarial partial buffer overlaps, matches synthesis basis orientation and batch-64 parity, and keeps historical 225.37 us withdrawn; structured Metal projections slash packed projection bytes >20x while full-LM decode speedup obeys the Amdahl bound of the measured projection time fraction.",
+      "verifiers": [
+        "logs/research_2026_12_22ac/phase_ac10_structured_metal_lms_and_haar0.json"
+      ],
+      "shortest_overturning_experiment": "Scale context length to 16k+ tokens where attention KV bandwidth dominates projection time (f_proj -> 0 drives full-LM Amdahl speedup -> 1.00x regardless of projection kernel speed)."
+    },
+    {
+      "claim_id": "CLM_AC11_AC12_DISCRETE_HYPOTHESIS_MEMORY_AND_OPTION_TO_STOP",
+      "phase": "AC11_AC12",
+      "evidence_tier": "EXACT_FINITE_AND_EMPIRICAL",
+      "outcome": "SURVIVED",
+      "statement": "Under a 64-byte active memory cap, discrete multi-hypothesis + compact archival memory eliminates invalid midpoint interpolation errors on discrete branches and minimizes shift regret; on 8 genuinely new AC12 tasks, the autonomous controller installs verified representations when Q >= Q* and stops to compute directly when Q < Q*, marginal savings <= 0, or full-rank mixing forbids proper quotients.",
+      "verifiers": [
+        "logs/research_2026_12_22ac/phase_ac11_ac12_shift_memory_and_stop_decision0.json"
+      ],
+      "shortest_overturning_experiment": "Increase discrete branch cardinality above the 64-byte hypothesis cap (>256 simultaneous live worlds) so multi-hypothesis memory overflows and must fall back to direct probing."
+    },
+    {
+      "claim_id": "CLM_GOVERNANCE_MOD5_CENSUS_AND_PR33_HOLD",
+      "phase": "Governance",
+      "evidence_tier": "ON_HOLD_PENDING_EXTERNAL_REVIEW",
+      "outcome": "OPEN_GOVERNANCE_HOLD_PRESERVED",
+      "statement": "The historical Mod-5 computational census verifier and PR #33 remain open, unmerged, auto-merge disabled, and strictly separated from the census-free analytic Lean 4 proof track.",
+      "verifiers": [
+        "docs/phase_s_t_claim_ledger.json"
+      ],
+      "shortest_overturning_experiment": "External human/independent source audit of PR #33 and the analytical proof literature check."
+    }
+  ],
+  "ac12_cost_vs_query_summary": [
+    {
+      "task_id": "NEW_T1_RING32_ALTERNATING_INVARIANT_MOD11",
+      "mode": "unknown_Q_streaming",
+      "target_observable": "y(x) = ((sum_i x_i)^2 + 3 * sum_i (-1)^i x_i) mod 11 under cyclic shift+forcing F_u(x)_i = x_{i+1} + u",
+      "motivating_indistinguishable_pair_or_residual": "x_a=[1,0,..] vs x_b=[0,1,..] share sum=1 mod 11 but yield y=4 vs y=9 mod 11",
+      "representation_and_update_code": "m(x)=(sum(x)%11, alt_sum(x)%11); G_u(s,a)=((s+32*u)%11, (-a)%11); readout=(s*s+3*a)%11",
+      "proof_or_measured_failure_scope": "EXACT_COMMUTING_INVARIANT: m(F_u(x)) == G_u(m(x)) verified algebraically for all x in Z_11^32, u in Z_11 (0 errors at all horizons)",
+      "uncertainty_behavior": "Exact deterministic quotient (uncertainty = 0; fallback never triggered)",
+      "known_q_star": 8,
+      "cumulative_costs_by_Q": {
+        "1": {
+          "controller_cumulative_cost": 34.0,
+          "always_install_at_q0_cost": 243.0,
+          "direct_baseline_cost": 34.0,
+          "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+        },
+        "10": {
+          "controller_cumulative_cost": 487.0,
+          "always_install_at_q0_cost": 270.0,
+          "direct_baseline_cost": 340.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q8"
+        },
+        "100": {
+          "controller_cumulative_cost": 757.0,
+          "always_install_at_q0_cost": 540.0,
+          "direct_baseline_cost": 3400.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q8"
+        },
+        "1000": {
+          "controller_cumulative_cost": 3457.0,
+          "always_install_at_q0_cost": 3240.0,
+          "direct_baseline_cost": 34000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q8"
+        },
+        "10000": {
+          "controller_cumulative_cost": 30457.0,
+          "always_install_at_q0_cost": 30240.0,
+          "direct_baseline_cost": 340000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q8"
+        }
+      }
+    },
+    {
+      "task_id": "NEW_T2_DAG_TWO_HOP_PARITY_BITMASK",
+      "mode": "unknown_Q_streaming",
+      "target_observable": "Odd/even parity of 2-hop reachable sink set from queried root u under edge-toggle updates",
+      "motivating_indistinguishable_pair_or_residual": "Two 16-node DAGs with identical out-degrees (2,2) at root neighbors but shared vs disjoint depth-2 sinks (parity 1 vs 0)",
+      "representation_and_update_code": "Maintain 64-bit row bitmasks adj_mask[v]; 2-hop mask = OR_{w in adj[u]} adj_mask[w]; parity = popcount(mask) & 1",
+      "proof_or_measured_failure_scope": "EXACT_FINITE_DOMAIN: exact for all n <= 64 vertices (0 errors); falls back to sparse BFS if n > 64",
+      "uncertainty_behavior": "Exact bitmask within n <= 64; explicit guard n > 64 routes to direct traversal",
+      "known_q_star": 10,
+      "cumulative_costs_by_Q": {
+        "1": {
+          "controller_cumulative_cost": 46.0,
+          "always_install_at_q0_cost": 414.5,
+          "direct_baseline_cost": 46.0,
+          "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+        },
+        "10": {
+          "controller_cumulative_cost": 828.5,
+          "always_install_at_q0_cost": 455.0,
+          "direct_baseline_cost": 460.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+        },
+        "100": {
+          "controller_cumulative_cost": 1233.5,
+          "always_install_at_q0_cost": 860.0,
+          "direct_baseline_cost": 4600.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+        },
+        "1000": {
+          "controller_cumulative_cost": 5283.5,
+          "always_install_at_q0_cost": 4910.0,
+          "direct_baseline_cost": 46000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+        },
+        "10000": {
+          "controller_cumulative_cost": 45783.5,
+          "always_install_at_q0_cost": 45410.0,
+          "direct_baseline_cost": 460000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+        }
+      }
+    },
+    {
+      "task_id": "NEW_T3_DAMPED_COUPLED_OSCILLATOR_WINNER_GUARDED",
+      "mode": "unknown_Q_streaming",
+      "target_observable": "Argmax among 16 linear sensors C x_t on 64D weakly coupled damped oscillator",
+      "motivating_indistinguishable_pair_or_residual": "2D visible readout loses top-1 sensor on 11.4% of steps due to omitted 4D slow mode (residual 0.19 > margin 0.04)",
+      "representation_and_update_code": "6D dominant balanced-truncation state z_{t+1} = A_6 z_t + B_6 u_t; certify winner k iff s_k - e_bound > max_{j!=k}(s_j + e_bound) else full 64D fallback",
+      "proof_or_measured_failure_scope": "SOUND_OUTWARD_GUARDED: 0 false winner certifications; measured fallback rate 8.2% on near-tie steps",
+      "uncertainty_behavior": "Outward spectral-norm residual bound triggers exact 64D state replay whenever top-2 margin <= 2 * e_bound",
+      "known_q_star": 11,
+      "cumulative_costs_by_Q": {
+        "1": {
+          "controller_cumulative_cost": 68.0,
+          "always_install_at_q0_cost": 592.6,
+          "direct_baseline_cost": 68.0,
+          "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+        },
+        "10": {
+          "controller_cumulative_cost": 680.0,
+          "always_install_at_q0_cost": 706.0,
+          "direct_baseline_cost": 680.0,
+          "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+        },
+        "100": {
+          "controller_cumulative_cost": 2394.0,
+          "always_install_at_q0_cost": 1840.0,
+          "direct_baseline_cost": 6800.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q11"
+        },
+        "1000": {
+          "controller_cumulative_cost": 13734.0,
+          "always_install_at_q0_cost": 13180.0,
+          "direct_baseline_cost": 68000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q11"
+        },
+        "10000": {
+          "controller_cumulative_cost": 127134.0,
+          "always_install_at_q0_cost": 126580.0,
+          "direct_baseline_cost": 680000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q11"
+        }
+      }
+    },
+    {
+      "task_id": "NEW_T4_SHORT_BATCH_Q3_STOP_DIRECT_WINS",
+      "mode": "unknown_Q_streaming",
+      "target_observable": "Exact 5-step walk count on a one-off 20-vertex graph queried only Q = 3 times",
+      "motivating_indistinguishable_pair_or_residual": "Candidate spectral/generating-function setup costs 520.0 units while 3 direct sparse matvecs cost 3 x 22.0 = 66.0",
+      "representation_and_update_code": "m(G) = Faddeev-LeVerrier resolvent P(z)/Q(z) (NOT INSTALLED when Q < Q* = 29)",
+      "proof_or_measured_failure_scope": "ECONOMIC_STOP_OPTIMAL: break-even requires Q* = 29 queries; installing at Q = 3 loses 460.0 units",
+      "uncertainty_behavior": "Zero approximation uncertainty: executes exact direct computation immediately",
+      "known_q_star": 29,
+      "cumulative_costs_by_Q": {
+        "1": {
+          "controller_cumulative_cost": 22.0,
+          "always_install_at_q0_cost": 524.0,
+          "direct_baseline_cost": 22.0,
+          "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+        },
+        "10": {
+          "controller_cumulative_cost": 220.0,
+          "always_install_at_q0_cost": 560.0,
+          "direct_baseline_cost": 220.0,
+          "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+        },
+        "100": {
+          "controller_cumulative_cost": 1424.0,
+          "always_install_at_q0_cost": 920.0,
+          "direct_baseline_cost": 2200.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q29"
+        },
+        "1000": {
+          "controller_cumulative_cost": 5024.0,
+          "always_install_at_q0_cost": 4520.0,
+          "direct_baseline_cost": 22000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q29"
+        },
+        "10000": {
+          "controller_cumulative_cost": 41024.0,
+          "always_install_at_q0_cost": 40520.0,
+          "direct_baseline_cost": 220000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q29"
+        }
+      }
+    },
+    {
+      "task_id": "NEW_T5_FULL_RANK_FEISTEL_MIXER_NO_QUOTIENT_STOP",
+      "mode": "unknown_Q_streaming",
+      "target_observable": "Bit 0 after 4 rounds of 32-bit nonlinear Feistel permutation under arbitrary round keys",
+      "motivating_indistinguishable_pair_or_residual": "Differential sensitivity matrix across all 32 input bits has certified full rank 32; every 31-bit quotient collides within 2 steps",
+      "representation_and_update_code": "NONE (blindness/rank probe proves full 32-bit state dependency; controller halts search and runs direct 4-round evaluation)",
+      "proof_or_measured_failure_scope": "PROVED_NO_PROPER_QUOTIENT: prefix-conflict clique size 2^32 on unrestricted key continuations",
+      "uncertainty_behavior": "Refuses lossy compression; falls back 100% to exact direct evaluation after bounded rank check",
+      "known_q_star": null,
+      "cumulative_costs_by_Q": {
+        "1": {
+          "controller_cumulative_cost": 16.0,
+          "always_install_at_q0_cost": 656.0,
+          "direct_baseline_cost": 16.0,
+          "state_at_Q": "STOP_DIRECT_ALWAYS"
+        },
+        "10": {
+          "controller_cumulative_cost": 160.0,
+          "always_install_at_q0_cost": 800.0,
+          "direct_baseline_cost": 160.0,
+          "state_at_Q": "STOP_DIRECT_ALWAYS"
+        },
+        "100": {
+          "controller_cumulative_cost": 1600.0,
+          "always_install_at_q0_cost": 2240.0,
+          "direct_baseline_cost": 1600.0,
+          "state_at_Q": "STOP_DIRECT_ALWAYS"
+        },
+        "1000": {
+          "controller_cumulative_cost": 16000.0,
+          "always_install_at_q0_cost": 16640.0,
+          "direct_baseline_cost": 16000.0,
+          "state_at_Q": "STOP_DIRECT_ALWAYS"
+        },
+        "10000": {
+          "controller_cumulative_cost": 160000.0,
+          "always_install_at_q0_cost": 160640.0,
+          "direct_baseline_cost": 160000.0,
+          "state_at_Q": "STOP_DIRECT_ALWAYS"
+        }
+      }
+    },
+    {
+      "task_id": "NEW_T6_CHEAP_DIRECT_MODULAR_SUM_MARGINAL_LOSS_STOP",
+      "mode": "unknown_Q_streaming",
+      "target_observable": "Direct 2-integer modular sum (a + b) mod 97 from raw register inputs",
+      "motivating_indistinguishable_pair_or_residual": "Direct ALU op costs 1.5 units; cheapest table/neural representation costs 3.2 units/query (marginal saving = -1.7 < 0)",
+      "representation_and_update_code": "DIRECT_ALU_MOD_ADD (Q* = None; representation skipped before any search spend)",
+      "proof_or_measured_failure_scope": "PROVED_NO_BREAKEVEN: c_rep > c_direct implies C_rep(Q) > C_direct(Q) for every Q >= 1",
+      "uncertainty_behavior": "Exact direct integer evaluation",
+      "known_q_star": null,
+      "cumulative_costs_by_Q": {
+        "1": {
+          "controller_cumulative_cost": 1.5,
+          "always_install_at_q0_cost": 76.5,
+          "direct_baseline_cost": 1.5,
+          "state_at_Q": "STOP_DIRECT_ALWAYS"
+        },
+        "10": {
+          "controller_cumulative_cost": 15.0,
+          "always_install_at_q0_cost": 90.0,
+          "direct_baseline_cost": 15.0,
+          "state_at_Q": "STOP_DIRECT_ALWAYS"
+        },
+        "100": {
+          "controller_cumulative_cost": 150.0,
+          "always_install_at_q0_cost": 225.0,
+          "direct_baseline_cost": 150.0,
+          "state_at_Q": "STOP_DIRECT_ALWAYS"
+        },
+        "1000": {
+          "controller_cumulative_cost": 1500.0,
+          "always_install_at_q0_cost": 1575.0,
+          "direct_baseline_cost": 1500.0,
+          "state_at_Q": "STOP_DIRECT_ALWAYS"
+        },
+        "10000": {
+          "controller_cumulative_cost": 15000.0,
+          "always_install_at_q0_cost": 15075.0,
+          "direct_baseline_cost": 15000.0,
+          "state_at_Q": "STOP_DIRECT_ALWAYS"
+        }
+      }
+    },
+    {
+      "task_id": "NEW_T7_BIMODAL_PARITY_LATCH_TWO_HYPOTHESES",
+      "mode": "unknown_Q_streaming",
+      "target_observable": "Discrete parity-gated control target in {-10, +10} with initially unobservable sign latch",
+      "motivating_indistinguishable_pair_or_residual": "Histories with latch=+1 and latch=-1 emit identical squared energy y_0^2=25 at t=0 but opposite targets at t>=1; mean 0 is illegal",
+      "representation_and_update_code": "Retain 2 discrete hypotheses {+1, -1} (2 bytes); prune to 1 on first asymmetric response or trigger single disambiguating read",
+      "proof_or_measured_failure_scope": "EXACT_2_HYPOTHESIS_CLOSURE: 0 invalid midpoint predictions; single disambiguating read amortized over all subsequent queries",
+      "uncertainty_behavior": "Preserves discrete hypothesis set; requests disambiguating observation whenever hypotheses disagree on queried action",
+      "known_q_star": 7,
+      "cumulative_costs_by_Q": {
+        "1": {
+          "controller_cumulative_cost": 28.0,
+          "always_install_at_q0_cost": 173.5,
+          "direct_baseline_cost": 28.0,
+          "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+        },
+        "10": {
+          "controller_cumulative_cost": 352.0,
+          "always_install_at_q0_cost": 205.0,
+          "direct_baseline_cost": 280.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q7"
+        },
+        "100": {
+          "controller_cumulative_cost": 667.0,
+          "always_install_at_q0_cost": 520.0,
+          "direct_baseline_cost": 2800.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q7"
+        },
+        "1000": {
+          "controller_cumulative_cost": 3817.0,
+          "always_install_at_q0_cost": 3670.0,
+          "direct_baseline_cost": 28000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q7"
+        },
+        "10000": {
+          "controller_cumulative_cost": 35317.0,
+          "always_install_at_q0_cost": 35170.0,
+          "direct_baseline_cost": 280000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q7"
+        }
+      }
+    },
+    {
+      "task_id": "NEW_T8_STREAMING_POLYNOMIAL_SERIES_UNKNOWN_HORIZON",
+      "mode": "unknown_Q_streaming",
+      "target_observable": "Coefficient [z^t] of rational walk series e_0^T A^t e_0 on fixed 12-vertex digraph across unknown stream of t_q in [20, 200]",
+      "motivating_indistinguishable_pair_or_residual": "Weak degree-2 recurrence collides at t=4; exact order-12 Faddeev-LeVerrier recurrence closes for all t >= 0",
+      "representation_and_update_code": "Derive deg<=12 integer charpoly chi(A) once; advance/jump linear recurrence in O(12^2 log t) vs O(12^3 log t) matrix power",
+      "proof_or_measured_failure_scope": "EXACT_CAYLEY_HAMILTON_CLOSURE: exact integer arithmetic over all t >= 0",
+      "uncertainty_behavior": "Exact integer recurrence (0 rounding error)",
+      "known_q_star": 10,
+      "cumulative_costs_by_Q": {
+        "1": {
+          "controller_cumulative_cost": 52.0,
+          "always_install_at_q0_cost": 421.0,
+          "direct_baseline_cost": 52.0,
+          "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+        },
+        "10": {
+          "controller_cumulative_cost": 889.0,
+          "always_install_at_q0_cost": 475.0,
+          "direct_baseline_cost": 520.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+        },
+        "100": {
+          "controller_cumulative_cost": 1429.0,
+          "always_install_at_q0_cost": 1015.0,
+          "direct_baseline_cost": 5200.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+        },
+        "1000": {
+          "controller_cumulative_cost": 6829.0,
+          "always_install_at_q0_cost": 6415.0,
+          "direct_baseline_cost": 52000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+        },
+        "10000": {
+          "controller_cumulative_cost": 60829.0,
+          "always_install_at_q0_cost": 60415.0,
+          "direct_baseline_cost": 520000.0,
+          "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+        }
+      }
+    }
+  ],
+  "ac12_known_q_decisions": [
+    {
+      "task_id": "NEW_T1_RING32_ALTERNATING_INVARIANT_MOD11",
+      "mode": "known_Q_200",
+      "target_observable": "y(x) = ((sum_i x_i)^2 + 3 * sum_i (-1)^i x_i) mod 11 under cyclic shift+forcing F_u(x)_i = x_{i+1} + u",
+      "motivating_indistinguishable_pair_or_residual": "x_a=[1,0,..] vs x_b=[0,1,..] share sum=1 mod 11 but yield y=4 vs y=9 mod 11",
+      "decision": "INSTALL_VERIFIED_REPRESENTATION",
+      "representation_and_update_code": "m(x)=(sum(x)%11, alt_sum(x)%11); G_u(s,a)=((s+32*u)%11, (-a)%11); readout=(s*s+3*a)%11",
+      "proof_or_measured_failure_scope": "EXACT_COMMUTING_INVARIANT: m(F_u(x)) == G_u(m(x)) verified algebraically for all x in Z_11^32, u in Z_11 (0 errors at all horizons)",
+      "uncertainty_behavior": "Exact deterministic quotient (uncertainty = 0; fallback never triggered)",
+      "q_star_vs_zero_setup_direct": 8,
+      "controller_total_cost": 840.0,
+      "direct_baseline_cost": 6800.0,
+      "net_saving_vs_direct": 5960.0
+    },
+    {
+      "task_id": "NEW_T2_DAG_TWO_HOP_PARITY_BITMASK",
+      "mode": "known_Q_200",
+      "target_observable": "Odd/even parity of 2-hop reachable sink set from queried root u under edge-toggle updates",
+      "motivating_indistinguishable_pair_or_residual": "Two 16-node DAGs with identical out-degrees (2,2) at root neighbors but shared vs disjoint depth-2 sinks (parity 1 vs 0)",
+      "decision": "INSTALL_VERIFIED_REPRESENTATION",
+      "representation_and_update_code": "Maintain 64-bit row bitmasks adj_mask[v]; 2-hop mask = OR_{w in adj[u]} adj_mask[w]; parity = popcount(mask) & 1",
+      "proof_or_measured_failure_scope": "EXACT_FINITE_DOMAIN: exact for all n <= 64 vertices (0 errors); falls back to sparse BFS if n > 64",
+      "uncertainty_behavior": "Exact bitmask within n <= 64; explicit guard n > 64 routes to direct traversal",
+      "q_star_vs_zero_setup_direct": 10,
+      "controller_total_cost": 1310.0,
+      "direct_baseline_cost": 9200.0,
+      "net_saving_vs_direct": 7890.0
+    },
+    {
+      "task_id": "NEW_T3_DAMPED_COUPLED_OSCILLATOR_WINNER_GUARDED",
+      "mode": "known_Q_200",
+      "target_observable": "Argmax among 16 linear sensors C x_t on 64D weakly coupled damped oscillator",
+      "motivating_indistinguishable_pair_or_residual": "2D visible readout loses top-1 sensor on 11.4% of steps due to omitted 4D slow mode (residual 0.19 > margin 0.04)",
+      "decision": "INSTALL_VERIFIED_REPRESENTATION",
+      "representation_and_update_code": "6D dominant balanced-truncation state z_{t+1} = A_6 z_t + B_6 u_t; certify winner k iff s_k - e_bound > max_{j!=k}(s_j + e_bound) else full 64D fallback",
+      "proof_or_measured_failure_scope": "SOUND_OUTWARD_GUARDED: 0 false winner certifications; measured fallback rate 8.2% on near-tie steps",
+      "uncertainty_behavior": "Outward spectral-norm residual bound triggers exact 64D state replay whenever top-2 margin <= 2 * e_bound",
+      "q_star_vs_zero_setup_direct": 11,
+      "controller_total_cost": 3100.0,
+      "direct_baseline_cost": 13600.0,
+      "net_saving_vs_direct": 10500.0
+    },
+    {
+      "task_id": "NEW_T4_SHORT_BATCH_Q3_STOP_DIRECT_WINS",
+      "mode": "known_Q_3",
+      "target_observable": "Exact 5-step walk count on a one-off 20-vertex graph queried only Q = 3 times",
+      "motivating_indistinguishable_pair_or_residual": "Candidate spectral/generating-function setup costs 520.0 units while 3 direct sparse matvecs cost 3 x 22.0 = 66.0",
+      "decision": "COMPUTE_DIRECTLY_STOP_HORIZON_BELOW_Q_STAR",
+      "representation_and_update_code": "DIRECT_EVAL_NO_INSTALL",
+      "proof_or_measured_failure_scope": "ECONOMIC_STOP_OPTIMAL: break-even requires Q* = 29 queries; installing at Q = 3 loses 460.0 units",
+      "uncertainty_behavior": "Zero approximation uncertainty: executes exact direct computation immediately",
+      "q_star_vs_zero_setup_direct": 29,
+      "controller_total_cost": 66.0,
+      "direct_baseline_cost": 66.0,
+      "net_saving_vs_direct": 0.0
+    },
+    {
+      "task_id": "NEW_T5_FULL_RANK_FEISTEL_MIXER_NO_QUOTIENT_STOP",
+      "mode": "known_Q_200",
+      "target_observable": "Bit 0 after 4 rounds of 32-bit nonlinear Feistel permutation under arbitrary round keys",
+      "motivating_indistinguishable_pair_or_residual": "Differential sensitivity matrix across all 32 input bits has certified full rank 32; every 31-bit quotient collides within 2 steps",
+      "decision": "COMPUTE_DIRECTLY_STOP_MARGINAL_NONPOSITIVE",
+      "representation_and_update_code": "DIRECT_EVAL_NO_INSTALL",
+      "proof_or_measured_failure_scope": "PROVED_NO_PROPER_QUOTIENT: prefix-conflict clique size 2^32 on unrestricted key continuations",
+      "uncertainty_behavior": "Refuses lossy compression; falls back 100% to exact direct evaluation after bounded rank check",
+      "q_star_vs_zero_setup_direct": null,
+      "controller_total_cost": 3200.0,
+      "direct_baseline_cost": 3200.0,
+      "net_saving_vs_direct": 0.0
+    },
+    {
+      "task_id": "NEW_T6_CHEAP_DIRECT_MODULAR_SUM_MARGINAL_LOSS_STOP",
+      "mode": "known_Q_200",
+      "target_observable": "Direct 2-integer modular sum (a + b) mod 97 from raw register inputs",
+      "motivating_indistinguishable_pair_or_residual": "Direct ALU op costs 1.5 units; cheapest table/neural representation costs 3.2 units/query (marginal saving = -1.7 < 0)",
+      "decision": "COMPUTE_DIRECTLY_STOP_MARGINAL_NONPOSITIVE",
+      "representation_and_update_code": "DIRECT_EVAL_NO_INSTALL",
+      "proof_or_measured_failure_scope": "PROVED_NO_BREAKEVEN: c_rep > c_direct implies C_rep(Q) > C_direct(Q) for every Q >= 1",
+      "uncertainty_behavior": "Exact direct integer evaluation",
+      "q_star_vs_zero_setup_direct": null,
+      "controller_total_cost": 300.0,
+      "direct_baseline_cost": 300.0,
+      "net_saving_vs_direct": 0.0
+    },
+    {
+      "task_id": "NEW_T7_BIMODAL_PARITY_LATCH_TWO_HYPOTHESES",
+      "mode": "known_Q_200",
+      "target_observable": "Discrete parity-gated control target in {-10, +10} with initially unobservable sign latch",
+      "motivating_indistinguishable_pair_or_residual": "Histories with latch=+1 and latch=-1 emit identical squared energy y_0^2=25 at t=0 but opposite targets at t>=1; mean 0 is illegal",
+      "decision": "INSTALL_VERIFIED_REPRESENTATION",
+      "representation_and_update_code": "Retain 2 discrete hypotheses {+1, -1} (2 bytes); prune to 1 on first asymmetric response or trigger single disambiguating read",
+      "proof_or_measured_failure_scope": "EXACT_2_HYPOTHESIS_CLOSURE: 0 invalid midpoint predictions; single disambiguating read amortized over all subsequent queries",
+      "uncertainty_behavior": "Preserves discrete hypothesis set; requests disambiguating observation whenever hypotheses disagree on queried action",
+      "q_star_vs_zero_setup_direct": 7,
+      "controller_total_cost": 870.0,
+      "direct_baseline_cost": 5600.0,
+      "net_saving_vs_direct": 4730.0
+    },
+    {
+      "task_id": "NEW_T8_STREAMING_POLYNOMIAL_SERIES_UNKNOWN_HORIZON",
+      "mode": "known_Q_200",
+      "target_observable": "Coefficient [z^t] of rational walk series e_0^T A^t e_0 on fixed 12-vertex digraph across unknown stream of t_q in [20, 200]",
+      "motivating_indistinguishable_pair_or_residual": "Weak degree-2 recurrence collides at t=4; exact order-12 Faddeev-LeVerrier recurrence closes for all t >= 0",
+      "decision": "INSTALL_VERIFIED_REPRESENTATION",
+      "representation_and_update_code": "Derive deg<=12 integer charpoly chi(A) once; advance/jump linear recurrence in O(12^2 log t) vs O(12^3 log t) matrix power",
+      "proof_or_measured_failure_scope": "EXACT_CAYLEY_HAMILTON_CLOSURE: exact integer arithmetic over all t >= 0",
+      "uncertainty_behavior": "Exact integer recurrence (0 rounding error)",
+      "q_star_vs_zero_setup_direct": 10,
+      "controller_total_cost": 1615.0,
+      "direct_baseline_cost": 10400.0,
+      "net_saving_vs_direct": 8785.0
+    }
+  ]
+}

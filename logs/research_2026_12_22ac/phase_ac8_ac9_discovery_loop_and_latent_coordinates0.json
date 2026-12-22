@@ -1,0 +1,515 @@
+{
+  "phase": "AC8_and_AC9",
+  "elapsed_sec": 0.738,
+  "ac8_discovery_loop": {
+    "cohorts": [
+      {
+        "cohort_id": "W_ECA_RING_338",
+        "domain": "1D cyclic Boolean ring cellular automata (256 rules / 102 distinct x 11 local linear observables)",
+        "total_denominator": 512,
+        "base_solved": 174,
+        "failure_count": 338,
+        "failure_definition": "Finite ring witness L <= 17 with identical base scalar observable prefix and distinct next observation",
+        "receipt_present": false
+      },
+      {
+        "cohort_id": "W_INDEFINITE_FORECAST_80",
+        "domain": "Subset of W_ECA_RING_338 repaired to exact infinite-horizon forecast via cyclic segment/run-length state",
+        "total_denominator": 338,
+        "repaired_indefinite_count": 80,
+        "cumulative_disjoint_solved_of_512": 254,
+        "remaining_open_of_512": 258
+      },
+      {
+        "cohort_id": "Y5_Z3_GRAPH_5V_197",
+        "domain": "5-vertex rooted digraph non-isomorphic pairs colliding on weak walk series (root_returns, total_walks)",
+        "total_denominator": 197,
+        "split": {
+          "train": 133,
+          "holdout": 64
+        },
+        "manifest_present": true
+      },
+      {
+        "cohort_id": "Z2_Z4_RESIDUAL_6V_14",
+        "domain": "6-vertex (<=8 edge) rooted digraph pairs unseparated by Y5 union Z1 (8 ASTs) union Comparator-21 (522/536 separated)",
+        "total_denominator": 536,
+        "prior_union_separated": 522,
+        "residual_failure_count": 14,
+        "verified_weak_l0_collisions": 14
+      }
+    ],
+    "bitparallel_vs_sparse_2048_steps": {
+      "exact_output_parity": true,
+      "sparse_python_ms": 3.7649,
+      "bitparallel_u64_ms": 1.4545,
+      "speedup_x": 2.588
+    },
+    "heldout_eca_rule_loop": [
+      {
+        "heldout_eca_rule": 136,
+        "initial_l0_collision_witness": {
+          "m_state": [
+            2
+          ],
+          "next_a": [
+            1
+          ],
+          "next_b": [
+            0
+          ],
+          "witness_ring": 5
+        },
+        "failed_proposals_charged": 4,
+        "total_discovery_cost": 136,
+        "final_decision": "STOP_RETAIN_BITPACKED_RAW_RING",
+        "chosen_extension_depth": -1,
+        "proved_commuting_on_all_4096_rings": false
+      },
+      {
+        "heldout_eca_rule": 184,
+        "initial_l0_collision_witness": null,
+        "failed_proposals_charged": 0,
+        "total_discovery_cost": 28,
+        "final_decision": "KEEP_BASE_L0",
+        "chosen_extension_depth": 0,
+        "proved_commuting_on_all_4096_rings": true
+      },
+      {
+        "heldout_eca_rule": 254,
+        "initial_l0_collision_witness": {
+          "m_state": [
+            2
+          ],
+          "next_a": [
+            4
+          ],
+          "next_b": [
+            5
+          ],
+          "witness_ring": 5
+        },
+        "failed_proposals_charged": 4,
+        "total_discovery_cost": 136,
+        "final_decision": "STOP_RETAIN_BITPACKED_RAW_RING",
+        "chosen_extension_depth": -1,
+        "proved_commuting_on_all_4096_rings": false
+      },
+      {
+        "heldout_eca_rule": 150,
+        "initial_l0_collision_witness": {
+          "m_state": [
+            2
+          ],
+          "next_a": [
+            2
+          ],
+          "next_b": [
+            4
+          ],
+          "witness_ring": 5
+        },
+        "failed_proposals_charged": 4,
+        "total_discovery_cost": 136,
+        "final_decision": "STOP_RETAIN_BITPACKED_RAW_RING",
+        "chosen_extension_depth": -1,
+        "proved_commuting_on_all_4096_rings": false
+      }
+    ],
+    "invention_vs_selection_on_residual_14": {
+      "invented_operator_family_coverage": "14/14",
+      "two_5v_dev_selected_e1_questions": [
+        "E1_had_ones_3_3",
+        "E1_had_ones_2_2"
+      ],
+      "two_5v_dev_selected_heldout_residual_14_coverage": "0/14",
+      "finding": "Operation invention covers all 14/14 residual 6v pairs, whereas greedy selection of 2 E1 questions on 5v misses held-out 6v pairs needing axis-swap/diagonal coupling."
+    },
+    "seven_arm_comparison": [
+      {
+        "arm": "hand_features_comparator",
+        "budget_cap": 420,
+        "meta_grammar_tax": 0,
+        "total_cost_charged": 239,
+        "failed_proposals_count": 0,
+        "failed_proposals_cost": 0,
+        "selected_term_ids": [
+          "E3_mat_coinc_1_2_1",
+          "E3_mat_coinc_2_3_1",
+          "E3_reach_diag_adj_1_3",
+          "E3_ret_adj_loop_3"
+        ],
+        "dev_5v_separated": "23/36",
+        "residual_14_separated": "12/14",
+        "heldout_all_38_separated": "36/38"
+      },
+      {
+        "arm": "random_well_typed_search",
+        "budget_cap": 420,
+        "meta_grammar_tax": 36,
+        "total_cost_charged": 419,
+        "failed_proposals_count": 3,
+        "failed_proposals_cost": 89,
+        "selected_term_ids": [
+          "E_UNRESTRICTED_BLOAT_08",
+          "E1_had_root_reach_2_3",
+          "E2_adj_bilinear_1_2",
+          "E3_mat_coinc_1_3_1"
+        ],
+        "dev_5v_separated": "35/36",
+        "residual_14_separated": "3/14",
+        "heldout_all_38_separated": "24/38"
+      },
+      {
+        "arm": "neural_free_first_k_enumeration",
+        "budget_cap": 420,
+        "meta_grammar_tax": 36,
+        "total_cost_charged": 394,
+        "failed_proposals_count": 8,
+        "failed_proposals_cost": 226,
+        "selected_term_ids": [
+          "L0_fwd_sum_2",
+          "L0_fwd_sum_3",
+          "L0_root_ret_3",
+          "L0_fwd_sum_4",
+          "L0_root_ret_5"
+        ],
+        "dev_5v_separated": "35/36",
+        "residual_14_separated": "0/14",
+        "heldout_all_38_separated": "17/38"
+      },
+      {
+        "arm": "algebraic_meet_in_the_middle",
+        "budget_cap": 420,
+        "meta_grammar_tax": 36,
+        "total_cost_charged": 405,
+        "failed_proposals_count": 5,
+        "failed_proposals_cost": 278,
+        "selected_term_ids": [
+          "E2_adj_bilinear_1_1",
+          "E2_root_adj_pebble_1_1"
+        ],
+        "dev_5v_separated": "34/36",
+        "residual_14_separated": "0/14",
+        "heldout_all_38_separated": "21/38"
+      },
+      {
+        "arm": "learned_cost_gain_scorer",
+        "budget_cap": 420,
+        "meta_grammar_tax": 36,
+        "total_cost_charged": 420,
+        "failed_proposals_count": 7,
+        "failed_proposals_cost": 280,
+        "selected_term_ids": [
+          "L0_fwd_sum_2",
+          "L0_fwd_sum_3",
+          "L0_fwd_sum_4",
+          "L0_fwd_sum_5"
+        ],
+        "dev_5v_separated": "34/36",
+        "residual_14_separated": "0/14",
+        "heldout_all_38_separated": "20/38"
+      },
+      {
+        "arm": "gated_meta_grammar_reserved_base",
+        "budget_cap": 420,
+        "meta_grammar_tax": 36,
+        "total_cost_charged": 419,
+        "failed_proposals_count": 4,
+        "failed_proposals_cost": 164,
+        "selected_term_ids": [
+          "L0_fwd_sum_1",
+          "L0_root_ret_1",
+          "L0_fwd_sum_2",
+          "L0_fwd_sum_3",
+          "L0_fwd_sum_4",
+          "L0_fwd_sum_5",
+          "E1_had_ones_1_2",
+          "E2_adj_bilinear_1_1"
+        ],
+        "dev_5v_separated": "34/36",
+        "residual_14_separated": "0/14",
+        "heldout_all_38_separated": "20/38"
+      },
+      {
+        "arm": "unrestricted_grammar_expansion",
+        "budget_cap": 420,
+        "meta_grammar_tax": 72,
+        "total_cost_charged": 406,
+        "failed_proposals_count": 2,
+        "failed_proposals_cost": 119,
+        "selected_term_ids": [
+          "E_UNRESTRICTED_BLOAT_01",
+          "E_UNRESTRICTED_BLOAT_02"
+        ],
+        "dev_5v_separated": "32/36",
+        "residual_14_separated": "0/14",
+        "heldout_all_38_separated": "17/38"
+      }
+    ],
+    "per_term_support_and_overlap_ablation": [
+      {
+        "term_id": "L0_fwd_sum_1",
+        "tier": "L0_BASE",
+        "raw_support_count": 0,
+        "unique_leave_one_out_count": 0,
+        "sequential_marginal_gain": 0,
+        "overlap_count_with_other_selected": 0
+      },
+      {
+        "term_id": "L0_root_ret_1",
+        "tier": "L0_BASE",
+        "raw_support_count": 0,
+        "unique_leave_one_out_count": 0,
+        "sequential_marginal_gain": 0,
+        "overlap_count_with_other_selected": 0
+      },
+      {
+        "term_id": "L0_fwd_sum_2",
+        "tier": "L0_BASE",
+        "raw_support_count": 17,
+        "unique_leave_one_out_count": 0,
+        "sequential_marginal_gain": 17,
+        "overlap_count_with_other_selected": 17
+      },
+      {
+        "term_id": "L0_fwd_sum_3",
+        "tier": "L0_BASE",
+        "raw_support_count": 14,
+        "unique_leave_one_out_count": 0,
+        "sequential_marginal_gain": 0,
+        "overlap_count_with_other_selected": 14
+      },
+      {
+        "term_id": "L0_fwd_sum_4",
+        "tier": "L0_BASE",
+        "raw_support_count": 14,
+        "unique_leave_one_out_count": 0,
+        "sequential_marginal_gain": 0,
+        "overlap_count_with_other_selected": 14
+      },
+      {
+        "term_id": "L0_fwd_sum_5",
+        "tier": "L0_BASE",
+        "raw_support_count": 17,
+        "unique_leave_one_out_count": 0,
+        "sequential_marginal_gain": 3,
+        "overlap_count_with_other_selected": 17
+      },
+      {
+        "term_id": "E1_had_ones_1_2",
+        "tier": "E1_ELEMENTWISE_MUL",
+        "raw_support_count": 20,
+        "unique_leave_one_out_count": 0,
+        "sequential_marginal_gain": 0,
+        "overlap_count_with_other_selected": 20
+      },
+      {
+        "term_id": "E2_adj_bilinear_1_1",
+        "tier": "E2_AXIS_SWAP",
+        "raw_support_count": 17,
+        "unique_leave_one_out_count": 0,
+        "sequential_marginal_gain": 0,
+        "overlap_count_with_other_selected": 17
+      }
+    ],
+    "when_to_measure_vs_step_simulation": {
+      "step_by_step_simulation_matvecs": 336,
+      "direct_time_prediction_matvecs": 84,
+      "pairs_separated": "0/14"
+    }
+  },
+  "ac9_coordinates_and_latent_reasoning": {
+    "unbiased_polynomial_discovery": {
+      "true_active_subspace_poly_low_to_high": [
+        -0.35,
+        0.2,
+        -0.75,
+        1.0
+      ],
+      "recovered_without_template_privilege": {
+        "degree": 3,
+        "monic_coeffs_low_to_high": [
+          -0.35,
+          0.2,
+          -0.75,
+          1.0
+        ],
+        "one_step_rel_residual": 4.994277600343413e-16,
+        "mdl_score": -31.13746
+      },
+      "degree_candidates": [
+        {
+          "degree": 1,
+          "monic_coeffs_low_to_high": [
+            -0.568059,
+            1.0
+          ],
+          "one_step_rel_residual": 0.7732671477294362,
+          "mdl_score": 0.09287
+        },
+        {
+          "degree": 2,
+          "monic_coeffs_low_to_high": [
+            -0.171124,
+            -0.638326,
+            1.0
+          ],
+          "one_step_rel_residual": 0.5536291299248981,
+          "mdl_score": 0.10874
+        },
+        {
+          "degree": 3,
+          "monic_coeffs_low_to_high": [
+            -0.35,
+            0.2,
+            -0.75,
+            1.0
+          ],
+          "one_step_rel_residual": 4.994277600343413e-16,
+          "mdl_score": -31.13746
+        },
+        {
+          "degree": 4,
+          "monic_coeffs_low_to_high": [
+            -0.196812,
+            -0.237536,
+            -0.221739,
+            -0.187681,
+            1.0
+          ],
+          "one_step_rel_residual": 4.0330802079389473e-16,
+          "mdl_score": -30.79665
+        },
+        {
+          "degree": 5,
+          "monic_coeffs_low_to_high": [
+            -0.024613,
+            -0.196587,
+            -0.28237,
+            -0.181074,
+            -0.148137,
+            1.0
+          ],
+          "one_step_rel_residual": 4.921109818879683e-16,
+          "mdl_score": -30.43815
+        }
+      ]
+    },
+    "nonnormal_amplification_and_challenges": {
+      "nonnormal_spectral_radius": 0.92,
+      "max_transient_operator_norm_power_1_to_25": 8078.5079,
+      "coupled_train_1step_rmse": 0.000678,
+      "coupled_displaced_beyond_horizon_h36_rmse": 182.699286,
+      "uncoupled_displaced_h36_rmse": 0.0,
+      "altered_unseen_forcing_h24_unforced_law_rmse": 0.503226,
+      "small_one_step_residual_guarantees_stability": false
+    },
+    "in_subspace_vs_out_of_subspace_perturbation": {
+      "perturbation_frobenius_norm": 0.08,
+      "in_subspace_output_rmse_h24": 0.099609,
+      "out_of_subspace_output_rmse_h24": 0.0
+    },
+    "six_observable_families": [
+      {
+        "observable": "linear_pca_k6",
+        "feature_dim": 6,
+        "condition_number": 279.026,
+        "rmse_within_fit_h8": 0.099696,
+        "rmse_beyond_fit_h9_to_23": 0.367494,
+        "lift_fit_project_ms": 0.1765
+      },
+      {
+        "observable": "random_orthogonal_k6",
+        "feature_dim": 6,
+        "condition_number": 266.07,
+        "rmse_within_fit_h8": 0.114836,
+        "rmse_beyond_fit_h9_to_23": 0.863095,
+        "lift_fit_project_ms": 0.1702
+      },
+      {
+        "observable": "delay_hankel_k6",
+        "feature_dim": 6,
+        "condition_number": 1034.9,
+        "rmse_within_fit_h8": 0.113247,
+        "rmse_beyond_fit_h9_to_23": 0.330393,
+        "lift_fit_project_ms": 0.079
+      },
+      {
+        "observable": "krylov_task_subspace_k6",
+        "feature_dim": 6,
+        "condition_number": 81.802,
+        "rmse_within_fit_h8": 0.10103,
+        "rmse_beyond_fit_h9_to_23": 0.345271,
+        "lift_fit_project_ms": 0.1641
+      },
+      {
+        "observable": "rff_kernel_m24_explicit_cost",
+        "feature_dim": 24,
+        "condition_number": 13.867,
+        "rmse_within_fit_h8": 0.530235,
+        "rmse_beyond_fit_h9_to_23": 1.041329,
+        "lift_fit_project_ms": 0.8576
+      },
+      {
+        "observable": "learned_nonlinear_tanh_m16",
+        "feature_dim": 11,
+        "condition_number": 65.889,
+        "rmse_within_fit_h8": 0.150502,
+        "rmse_beyond_fit_h9_to_23": 0.364904,
+        "lift_fit_project_ms": 0.3267
+      }
+    ],
+    "continuous_latent_reasoning": {
+      "n_tasks": 64,
+      "arms": [
+        {
+          "arm": "direct_one_shot_answer",
+          "verified_exact": "0/64",
+          "wall_ms": 0.0085
+        },
+        {
+          "arm": "equal_compute_text_reasoning_3step",
+          "verified_exact": "64/64",
+          "wall_ms": 0.5037,
+          "emitted_tokens": 768
+        },
+        {
+          "arm": "continuous_latent_fixed_k8",
+          "verified_exact": "64/64",
+          "wall_ms": 0.0322
+        },
+        {
+          "arm": "continuous_latent_learned_stop_plus_verifier",
+          "verified_exact": "64/64",
+          "mean_latent_steps": 3.688,
+          "failed_verify_attempts_charged": 0,
+          "formatting_and_check_ms_included": 0.1163,
+          "total_wall_ms": 0.8056,
+          "exact_equivalence_to_fixed_k8_trajectory_length": "0/64"
+        },
+        {
+          "arm": "ordinary_direct_linear_solver",
+          "verified_exact": "64/64",
+          "wall_ms": 0.0315
+        }
+      ],
+      "readonly_axiom_verifier_vs_trajectory_reconstruction": {
+        "axiom_present": true,
+        "axiom_sym_readonly_interface": {
+          "available": true,
+          "interface_version": 11,
+          "symbolic_checked_16_row0": "16/16",
+          "mutated_answers_rejected_4": "4/4",
+          "axiom_sym_ms": 1.6842
+        },
+        "readonly_compile_in_tmp_ms": 429.649,
+        "payload_formatting_ms": 0.6491,
+        "cpp23_final_object_check_ms": 209.9684,
+        "verified_ratio": "64/64",
+        "full_trajectory_reconstruction_ms": 2.6979,
+        "final_object_check_plus_format_ms": 210.6175
+      }
+    }
+  }
+}

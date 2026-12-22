@@ -95,6 +95,9 @@ def test_new_corrective_lean_modules_hygiene() -> None:
         "ModAddSharpness.lean",
         "CosineModAdd.lean",
         "BridgeDepAudit.lean",
+        "BiasFree.lean",
+        "SharedFour.lean",
+        "PhaseAC5RelatedTasks.lean",
     ]:
         clean = _strip_comments((LEAN_DIR / name).read_text(encoding="utf-8"))
         for pat in forbidden:
@@ -131,6 +134,9 @@ def test_red_before_receipt_and_green_after_claim_registry() -> None:
         "SkipFour.lean",
         "ModAddSharpness.lean",
         "CosineModAdd.lean",
+        "BiasFree.lean",
+        "SharedFour.lean",
+        "PhaseAC5RelatedTasks.lean",
     ]:
         txt = _strip_comments((LEAN_DIR / fname).read_text(encoding="utf-8"))
         ns_stack: list[str] = []

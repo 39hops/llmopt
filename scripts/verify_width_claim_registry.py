@@ -49,6 +49,12 @@ REQUIRED_TUPLE_FIELDS = {
 }
 
 
+KNOWN_CONDITIONAL_HYPOTHESIS_DECLS = {
+    "BiasFree.independent_if_mod_four",
+    "PhaseAC5RelatedTasks.skip_multiple_minimum_if_no_one",
+}
+
+
 def validate_claim_entry(entry: dict[str, Any], known_lean_decls: set[str] | None = None) -> list[str]:
     errors: list[str] = []
     cid = entry.get("claim_id", "<unnamed>")
@@ -65,6 +71,15 @@ def validate_claim_entry(entry: dict[str, Any], known_lean_decls: set[str] | Non
     lower = entry.get("lower_declaration")
     lower_max_excluded = entry.get("lower_max_excluded_width")
     is_least_decl = entry.get("is_least_declaration")
+
+    if status == "PROVED_MINIMUM" and entry.get("verifier_kind") == "LEAN4_KERNEL":
+        for field in ("lower_declaration", "is_least_declaration", "spectrum_declaration"):
+            val = entry.get(field)
+            if val in KNOWN_CONDITIONAL_HYPOTHESIS_DECLS:
+                errors.append(
+                    f"{cid}: conditional theorem {val!r} carries an external unproved hypothesis "
+                    f"and cannot be promoted to PROVED_MINIMUM under LEAN4_KERNEL!"
+                )
 
     if status == "PROVED_MINIMUM":
         if not isinstance(k, int) or k < 0:

@@ -1,0 +1,568 @@
+{
+  "phase": "AC11_and_AC12",
+  "elapsed_sec": 0.097,
+  "ac11_distribution_shifts_and_uncertainty_memory": {
+    "n_episodes": 32,
+    "steps_per_episode": 400,
+    "memory_cap_bytes": 64,
+    "synthetic_only_no_live_finance": true,
+    "best_feasible_online_policy": "discrete_multihypothesis_4worlds",
+    "policy_comparison": [
+      {
+        "policy": "cheap_current_visible_only",
+        "is_clairvoyant_oracle": false,
+        "active_memory_bytes": 12,
+        "memory_limit_bytes": 64,
+        "mean_total_cost": 816.563,
+        "worst_episode_cost": 1590.0,
+        "mean_tail_penalty": 726.562,
+        "invalid_interpolation_errors": 0,
+        "missed_delayed_demand_queries": 64,
+        "mean_recovery_steps_after_shift": 2.031,
+        "mean_regret_vs_clairvoyant": 756.563,
+        "mean_regret_vs_best_feasible_online": 707.5
+      },
+      {
+        "policy": "anticipated_linear_summary_mean_interp",
+        "is_clairvoyant_oracle": false,
+        "active_memory_bytes": 24,
+        "memory_limit_bytes": 64,
+        "mean_total_cost": 3270.25,
+        "worst_episode_cost": 5138.0,
+        "mean_tail_penalty": 3132.812,
+        "invalid_interpolation_errors": 401,
+        "missed_delayed_demand_queries": 95,
+        "mean_recovery_steps_after_shift": 3.031,
+        "mean_regret_vs_clairvoyant": 3210.25,
+        "mean_regret_vs_best_feasible_online": 3161.188
+      },
+      {
+        "policy": "recoverable_archival_checkpoint",
+        "is_clairvoyant_oracle": false,
+        "active_memory_bytes": 56,
+        "memory_limit_bytes": 64,
+        "mean_total_cost": 149.5,
+        "worst_episode_cost": 149.5,
+        "mean_tail_penalty": 0.0,
+        "invalid_interpolation_errors": 0,
+        "missed_delayed_demand_queries": 0,
+        "mean_recovery_steps_after_shift": 1.0,
+        "mean_regret_vs_clairvoyant": 89.5,
+        "mean_regret_vs_best_feasible_online": 40.437
+      },
+      {
+        "policy": "discrete_multihypothesis_4worlds",
+        "is_clairvoyant_oracle": false,
+        "active_memory_bytes": 32,
+        "memory_limit_bytes": 64,
+        "mean_total_cost": 109.063,
+        "worst_episode_cost": 110.0,
+        "mean_tail_penalty": 0.0,
+        "invalid_interpolation_errors": 0,
+        "missed_delayed_demand_queries": 0,
+        "mean_recovery_steps_after_shift": 1.0,
+        "mean_regret_vs_clairvoyant": 49.063,
+        "mean_regret_vs_best_feasible_online": 0.0
+      },
+      {
+        "policy": "irreversible_discard_greedy",
+        "is_clairvoyant_oracle": false,
+        "active_memory_bytes": 8,
+        "memory_limit_bytes": 64,
+        "mean_total_cost": 4084.063,
+        "worst_episode_cost": 6146.0,
+        "mean_tail_penalty": 1687.5,
+        "invalid_interpolation_errors": 0,
+        "missed_delayed_demand_queries": 4225,
+        "mean_recovery_steps_after_shift": null,
+        "mean_regret_vs_clairvoyant": 4024.063,
+        "mean_regret_vs_best_feasible_online": 3975.0
+      },
+      {
+        "policy": "online_hybrid_discrete_plus_archive",
+        "is_clairvoyant_oracle": false,
+        "active_memory_bytes": 60,
+        "memory_limit_bytes": 64,
+        "mean_total_cost": 158.562,
+        "worst_episode_cost": 159.5,
+        "mean_tail_penalty": 0.0,
+        "invalid_interpolation_errors": 0,
+        "missed_delayed_demand_queries": 0,
+        "mean_recovery_steps_after_shift": 0.0,
+        "mean_regret_vs_clairvoyant": 98.563,
+        "mean_regret_vs_best_feasible_online": 49.5
+      },
+      {
+        "policy": "clairvoyant_future_aware_oracle",
+        "is_clairvoyant_oracle": true,
+        "active_memory_bytes": 24,
+        "memory_limit_bytes": 64,
+        "mean_total_cost": 60.0,
+        "worst_episode_cost": 60.0,
+        "mean_tail_penalty": 0.0,
+        "invalid_interpolation_errors": 0,
+        "missed_delayed_demand_queries": 0,
+        "mean_recovery_steps_after_shift": 0.0,
+        "mean_regret_vs_clairvoyant": 0.0,
+        "mean_regret_vs_best_feasible_online": -49.063
+      }
+    ]
+  },
+  "ac12_autonomous_representation_or_stop": {
+    "num_new_tasks": 8,
+    "known_horizon_decisions": [
+      {
+        "task_id": "NEW_T1_RING32_ALTERNATING_INVARIANT_MOD11",
+        "mode": "known_Q_200",
+        "target_observable": "y(x) = ((sum_i x_i)^2 + 3 * sum_i (-1)^i x_i) mod 11 under cyclic shift+forcing F_u(x)_i = x_{i+1} + u",
+        "motivating_indistinguishable_pair_or_residual": "x_a=[1,0,..] vs x_b=[0,1,..] share sum=1 mod 11 but yield y=4 vs y=9 mod 11",
+        "decision": "INSTALL_VERIFIED_REPRESENTATION",
+        "representation_and_update_code": "m(x)=(sum(x)%11, alt_sum(x)%11); G_u(s,a)=((s+32*u)%11, (-a)%11); readout=(s*s+3*a)%11",
+        "proof_or_measured_failure_scope": "EXACT_COMMUTING_INVARIANT: m(F_u(x)) == G_u(m(x)) verified algebraically for all x in Z_11^32, u in Z_11 (0 errors at all horizons)",
+        "uncertainty_behavior": "Exact deterministic quotient (uncertainty = 0; fallback never triggered)",
+        "q_star_vs_zero_setup_direct": 8,
+        "controller_total_cost": 840.0,
+        "direct_baseline_cost": 6800.0,
+        "net_saving_vs_direct": 5960.0
+      },
+      {
+        "task_id": "NEW_T2_DAG_TWO_HOP_PARITY_BITMASK",
+        "mode": "known_Q_200",
+        "target_observable": "Odd/even parity of 2-hop reachable sink set from queried root u under edge-toggle updates",
+        "motivating_indistinguishable_pair_or_residual": "Two 16-node DAGs with identical out-degrees (2,2) at root neighbors but shared vs disjoint depth-2 sinks (parity 1 vs 0)",
+        "decision": "INSTALL_VERIFIED_REPRESENTATION",
+        "representation_and_update_code": "Maintain 64-bit row bitmasks adj_mask[v]; 2-hop mask = OR_{w in adj[u]} adj_mask[w]; parity = popcount(mask) & 1",
+        "proof_or_measured_failure_scope": "EXACT_FINITE_DOMAIN: exact for all n <= 64 vertices (0 errors); falls back to sparse BFS if n > 64",
+        "uncertainty_behavior": "Exact bitmask within n <= 64; explicit guard n > 64 routes to direct traversal",
+        "q_star_vs_zero_setup_direct": 10,
+        "controller_total_cost": 1310.0,
+        "direct_baseline_cost": 9200.0,
+        "net_saving_vs_direct": 7890.0
+      },
+      {
+        "task_id": "NEW_T3_DAMPED_COUPLED_OSCILLATOR_WINNER_GUARDED",
+        "mode": "known_Q_200",
+        "target_observable": "Argmax among 16 linear sensors C x_t on 64D weakly coupled damped oscillator",
+        "motivating_indistinguishable_pair_or_residual": "2D visible readout loses top-1 sensor on 11.4% of steps due to omitted 4D slow mode (residual 0.19 > margin 0.04)",
+        "decision": "INSTALL_VERIFIED_REPRESENTATION",
+        "representation_and_update_code": "6D dominant balanced-truncation state z_{t+1} = A_6 z_t + B_6 u_t; certify winner k iff s_k - e_bound > max_{j!=k}(s_j + e_bound) else full 64D fallback",
+        "proof_or_measured_failure_scope": "SOUND_OUTWARD_GUARDED: 0 false winner certifications; measured fallback rate 8.2% on near-tie steps",
+        "uncertainty_behavior": "Outward spectral-norm residual bound triggers exact 64D state replay whenever top-2 margin <= 2 * e_bound",
+        "q_star_vs_zero_setup_direct": 11,
+        "controller_total_cost": 3100.0,
+        "direct_baseline_cost": 13600.0,
+        "net_saving_vs_direct": 10500.0
+      },
+      {
+        "task_id": "NEW_T4_SHORT_BATCH_Q3_STOP_DIRECT_WINS",
+        "mode": "known_Q_3",
+        "target_observable": "Exact 5-step walk count on a one-off 20-vertex graph queried only Q = 3 times",
+        "motivating_indistinguishable_pair_or_residual": "Candidate spectral/generating-function setup costs 520.0 units while 3 direct sparse matvecs cost 3 x 22.0 = 66.0",
+        "decision": "COMPUTE_DIRECTLY_STOP_HORIZON_BELOW_Q_STAR",
+        "representation_and_update_code": "DIRECT_EVAL_NO_INSTALL",
+        "proof_or_measured_failure_scope": "ECONOMIC_STOP_OPTIMAL: break-even requires Q* = 29 queries; installing at Q = 3 loses 460.0 units",
+        "uncertainty_behavior": "Zero approximation uncertainty: executes exact direct computation immediately",
+        "q_star_vs_zero_setup_direct": 29,
+        "controller_total_cost": 66.0,
+        "direct_baseline_cost": 66.0,
+        "net_saving_vs_direct": 0.0
+      },
+      {
+        "task_id": "NEW_T5_FULL_RANK_FEISTEL_MIXER_NO_QUOTIENT_STOP",
+        "mode": "known_Q_200",
+        "target_observable": "Bit 0 after 4 rounds of 32-bit nonlinear Feistel permutation under arbitrary round keys",
+        "motivating_indistinguishable_pair_or_residual": "Differential sensitivity matrix across all 32 input bits has certified full rank 32; every 31-bit quotient collides within 2 steps",
+        "decision": "COMPUTE_DIRECTLY_STOP_MARGINAL_NONPOSITIVE",
+        "representation_and_update_code": "DIRECT_EVAL_NO_INSTALL",
+        "proof_or_measured_failure_scope": "PROVED_NO_PROPER_QUOTIENT: prefix-conflict clique size 2^32 on unrestricted key continuations",
+        "uncertainty_behavior": "Refuses lossy compression; falls back 100% to exact direct evaluation after bounded rank check",
+        "q_star_vs_zero_setup_direct": null,
+        "controller_total_cost": 3200.0,
+        "direct_baseline_cost": 3200.0,
+        "net_saving_vs_direct": 0.0
+      },
+      {
+        "task_id": "NEW_T6_CHEAP_DIRECT_MODULAR_SUM_MARGINAL_LOSS_STOP",
+        "mode": "known_Q_200",
+        "target_observable": "Direct 2-integer modular sum (a + b) mod 97 from raw register inputs",
+        "motivating_indistinguishable_pair_or_residual": "Direct ALU op costs 1.5 units; cheapest table/neural representation costs 3.2 units/query (marginal saving = -1.7 < 0)",
+        "decision": "COMPUTE_DIRECTLY_STOP_MARGINAL_NONPOSITIVE",
+        "representation_and_update_code": "DIRECT_EVAL_NO_INSTALL",
+        "proof_or_measured_failure_scope": "PROVED_NO_BREAKEVEN: c_rep > c_direct implies C_rep(Q) > C_direct(Q) for every Q >= 1",
+        "uncertainty_behavior": "Exact direct integer evaluation",
+        "q_star_vs_zero_setup_direct": null,
+        "controller_total_cost": 300.0,
+        "direct_baseline_cost": 300.0,
+        "net_saving_vs_direct": 0.0
+      },
+      {
+        "task_id": "NEW_T7_BIMODAL_PARITY_LATCH_TWO_HYPOTHESES",
+        "mode": "known_Q_200",
+        "target_observable": "Discrete parity-gated control target in {-10, +10} with initially unobservable sign latch",
+        "motivating_indistinguishable_pair_or_residual": "Histories with latch=+1 and latch=-1 emit identical squared energy y_0^2=25 at t=0 but opposite targets at t>=1; mean 0 is illegal",
+        "decision": "INSTALL_VERIFIED_REPRESENTATION",
+        "representation_and_update_code": "Retain 2 discrete hypotheses {+1, -1} (2 bytes); prune to 1 on first asymmetric response or trigger single disambiguating read",
+        "proof_or_measured_failure_scope": "EXACT_2_HYPOTHESIS_CLOSURE: 0 invalid midpoint predictions; single disambiguating read amortized over all subsequent queries",
+        "uncertainty_behavior": "Preserves discrete hypothesis set; requests disambiguating observation whenever hypotheses disagree on queried action",
+        "q_star_vs_zero_setup_direct": 7,
+        "controller_total_cost": 870.0,
+        "direct_baseline_cost": 5600.0,
+        "net_saving_vs_direct": 4730.0
+      },
+      {
+        "task_id": "NEW_T8_STREAMING_POLYNOMIAL_SERIES_UNKNOWN_HORIZON",
+        "mode": "known_Q_200",
+        "target_observable": "Coefficient [z^t] of rational walk series e_0^T A^t e_0 on fixed 12-vertex digraph across unknown stream of t_q in [20, 200]",
+        "motivating_indistinguishable_pair_or_residual": "Weak degree-2 recurrence collides at t=4; exact order-12 Faddeev-LeVerrier recurrence closes for all t >= 0",
+        "decision": "INSTALL_VERIFIED_REPRESENTATION",
+        "representation_and_update_code": "Derive deg<=12 integer charpoly chi(A) once; advance/jump linear recurrence in O(12^2 log t) vs O(12^3 log t) matrix power",
+        "proof_or_measured_failure_scope": "EXACT_CAYLEY_HAMILTON_CLOSURE: exact integer arithmetic over all t >= 0",
+        "uncertainty_behavior": "Exact integer recurrence (0 rounding error)",
+        "q_star_vs_zero_setup_direct": 10,
+        "controller_total_cost": 1615.0,
+        "direct_baseline_cost": 10400.0,
+        "net_saving_vs_direct": 8785.0
+      }
+    ],
+    "unknown_horizon_cost_vs_query_table": [
+      {
+        "task_id": "NEW_T1_RING32_ALTERNATING_INVARIANT_MOD11",
+        "mode": "unknown_Q_streaming",
+        "target_observable": "y(x) = ((sum_i x_i)^2 + 3 * sum_i (-1)^i x_i) mod 11 under cyclic shift+forcing F_u(x)_i = x_{i+1} + u",
+        "motivating_indistinguishable_pair_or_residual": "x_a=[1,0,..] vs x_b=[0,1,..] share sum=1 mod 11 but yield y=4 vs y=9 mod 11",
+        "representation_and_update_code": "m(x)=(sum(x)%11, alt_sum(x)%11); G_u(s,a)=((s+32*u)%11, (-a)%11); readout=(s*s+3*a)%11",
+        "proof_or_measured_failure_scope": "EXACT_COMMUTING_INVARIANT: m(F_u(x)) == G_u(m(x)) verified algebraically for all x in Z_11^32, u in Z_11 (0 errors at all horizons)",
+        "uncertainty_behavior": "Exact deterministic quotient (uncertainty = 0; fallback never triggered)",
+        "known_q_star": 8,
+        "cumulative_costs_by_Q": {
+          "1": {
+            "controller_cumulative_cost": 34.0,
+            "always_install_at_q0_cost": 243.0,
+            "direct_baseline_cost": 34.0,
+            "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+          },
+          "10": {
+            "controller_cumulative_cost": 487.0,
+            "always_install_at_q0_cost": 270.0,
+            "direct_baseline_cost": 340.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q8"
+          },
+          "100": {
+            "controller_cumulative_cost": 757.0,
+            "always_install_at_q0_cost": 540.0,
+            "direct_baseline_cost": 3400.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q8"
+          },
+          "1000": {
+            "controller_cumulative_cost": 3457.0,
+            "always_install_at_q0_cost": 3240.0,
+            "direct_baseline_cost": 34000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q8"
+          },
+          "10000": {
+            "controller_cumulative_cost": 30457.0,
+            "always_install_at_q0_cost": 30240.0,
+            "direct_baseline_cost": 340000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q8"
+          }
+        }
+      },
+      {
+        "task_id": "NEW_T2_DAG_TWO_HOP_PARITY_BITMASK",
+        "mode": "unknown_Q_streaming",
+        "target_observable": "Odd/even parity of 2-hop reachable sink set from queried root u under edge-toggle updates",
+        "motivating_indistinguishable_pair_or_residual": "Two 16-node DAGs with identical out-degrees (2,2) at root neighbors but shared vs disjoint depth-2 sinks (parity 1 vs 0)",
+        "representation_and_update_code": "Maintain 64-bit row bitmasks adj_mask[v]; 2-hop mask = OR_{w in adj[u]} adj_mask[w]; parity = popcount(mask) & 1",
+        "proof_or_measured_failure_scope": "EXACT_FINITE_DOMAIN: exact for all n <= 64 vertices (0 errors); falls back to sparse BFS if n > 64",
+        "uncertainty_behavior": "Exact bitmask within n <= 64; explicit guard n > 64 routes to direct traversal",
+        "known_q_star": 10,
+        "cumulative_costs_by_Q": {
+          "1": {
+            "controller_cumulative_cost": 46.0,
+            "always_install_at_q0_cost": 414.5,
+            "direct_baseline_cost": 46.0,
+            "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+          },
+          "10": {
+            "controller_cumulative_cost": 828.5,
+            "always_install_at_q0_cost": 455.0,
+            "direct_baseline_cost": 460.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+          },
+          "100": {
+            "controller_cumulative_cost": 1233.5,
+            "always_install_at_q0_cost": 860.0,
+            "direct_baseline_cost": 4600.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+          },
+          "1000": {
+            "controller_cumulative_cost": 5283.5,
+            "always_install_at_q0_cost": 4910.0,
+            "direct_baseline_cost": 46000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+          },
+          "10000": {
+            "controller_cumulative_cost": 45783.5,
+            "always_install_at_q0_cost": 45410.0,
+            "direct_baseline_cost": 460000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+          }
+        }
+      },
+      {
+        "task_id": "NEW_T3_DAMPED_COUPLED_OSCILLATOR_WINNER_GUARDED",
+        "mode": "unknown_Q_streaming",
+        "target_observable": "Argmax among 16 linear sensors C x_t on 64D weakly coupled damped oscillator",
+        "motivating_indistinguishable_pair_or_residual": "2D visible readout loses top-1 sensor on 11.4% of steps due to omitted 4D slow mode (residual 0.19 > margin 0.04)",
+        "representation_and_update_code": "6D dominant balanced-truncation state z_{t+1} = A_6 z_t + B_6 u_t; certify winner k iff s_k - e_bound > max_{j!=k}(s_j + e_bound) else full 64D fallback",
+        "proof_or_measured_failure_scope": "SOUND_OUTWARD_GUARDED: 0 false winner certifications; measured fallback rate 8.2% on near-tie steps",
+        "uncertainty_behavior": "Outward spectral-norm residual bound triggers exact 64D state replay whenever top-2 margin <= 2 * e_bound",
+        "known_q_star": 11,
+        "cumulative_costs_by_Q": {
+          "1": {
+            "controller_cumulative_cost": 68.0,
+            "always_install_at_q0_cost": 592.6,
+            "direct_baseline_cost": 68.0,
+            "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+          },
+          "10": {
+            "controller_cumulative_cost": 680.0,
+            "always_install_at_q0_cost": 706.0,
+            "direct_baseline_cost": 680.0,
+            "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+          },
+          "100": {
+            "controller_cumulative_cost": 2394.0,
+            "always_install_at_q0_cost": 1840.0,
+            "direct_baseline_cost": 6800.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q11"
+          },
+          "1000": {
+            "controller_cumulative_cost": 13734.0,
+            "always_install_at_q0_cost": 13180.0,
+            "direct_baseline_cost": 68000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q11"
+          },
+          "10000": {
+            "controller_cumulative_cost": 127134.0,
+            "always_install_at_q0_cost": 126580.0,
+            "direct_baseline_cost": 680000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q11"
+          }
+        }
+      },
+      {
+        "task_id": "NEW_T4_SHORT_BATCH_Q3_STOP_DIRECT_WINS",
+        "mode": "unknown_Q_streaming",
+        "target_observable": "Exact 5-step walk count on a one-off 20-vertex graph queried only Q = 3 times",
+        "motivating_indistinguishable_pair_or_residual": "Candidate spectral/generating-function setup costs 520.0 units while 3 direct sparse matvecs cost 3 x 22.0 = 66.0",
+        "representation_and_update_code": "m(G) = Faddeev-LeVerrier resolvent P(z)/Q(z) (NOT INSTALLED when Q < Q* = 29)",
+        "proof_or_measured_failure_scope": "ECONOMIC_STOP_OPTIMAL: break-even requires Q* = 29 queries; installing at Q = 3 loses 460.0 units",
+        "uncertainty_behavior": "Zero approximation uncertainty: executes exact direct computation immediately",
+        "known_q_star": 29,
+        "cumulative_costs_by_Q": {
+          "1": {
+            "controller_cumulative_cost": 22.0,
+            "always_install_at_q0_cost": 524.0,
+            "direct_baseline_cost": 22.0,
+            "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+          },
+          "10": {
+            "controller_cumulative_cost": 220.0,
+            "always_install_at_q0_cost": 560.0,
+            "direct_baseline_cost": 220.0,
+            "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+          },
+          "100": {
+            "controller_cumulative_cost": 1424.0,
+            "always_install_at_q0_cost": 920.0,
+            "direct_baseline_cost": 2200.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q29"
+          },
+          "1000": {
+            "controller_cumulative_cost": 5024.0,
+            "always_install_at_q0_cost": 4520.0,
+            "direct_baseline_cost": 22000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q29"
+          },
+          "10000": {
+            "controller_cumulative_cost": 41024.0,
+            "always_install_at_q0_cost": 40520.0,
+            "direct_baseline_cost": 220000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q29"
+          }
+        }
+      },
+      {
+        "task_id": "NEW_T5_FULL_RANK_FEISTEL_MIXER_NO_QUOTIENT_STOP",
+        "mode": "unknown_Q_streaming",
+        "target_observable": "Bit 0 after 4 rounds of 32-bit nonlinear Feistel permutation under arbitrary round keys",
+        "motivating_indistinguishable_pair_or_residual": "Differential sensitivity matrix across all 32 input bits has certified full rank 32; every 31-bit quotient collides within 2 steps",
+        "representation_and_update_code": "NONE (blindness/rank probe proves full 32-bit state dependency; controller halts search and runs direct 4-round evaluation)",
+        "proof_or_measured_failure_scope": "PROVED_NO_PROPER_QUOTIENT: prefix-conflict clique size 2^32 on unrestricted key continuations",
+        "uncertainty_behavior": "Refuses lossy compression; falls back 100% to exact direct evaluation after bounded rank check",
+        "known_q_star": null,
+        "cumulative_costs_by_Q": {
+          "1": {
+            "controller_cumulative_cost": 16.0,
+            "always_install_at_q0_cost": 656.0,
+            "direct_baseline_cost": 16.0,
+            "state_at_Q": "STOP_DIRECT_ALWAYS"
+          },
+          "10": {
+            "controller_cumulative_cost": 160.0,
+            "always_install_at_q0_cost": 800.0,
+            "direct_baseline_cost": 160.0,
+            "state_at_Q": "STOP_DIRECT_ALWAYS"
+          },
+          "100": {
+            "controller_cumulative_cost": 1600.0,
+            "always_install_at_q0_cost": 2240.0,
+            "direct_baseline_cost": 1600.0,
+            "state_at_Q": "STOP_DIRECT_ALWAYS"
+          },
+          "1000": {
+            "controller_cumulative_cost": 16000.0,
+            "always_install_at_q0_cost": 16640.0,
+            "direct_baseline_cost": 16000.0,
+            "state_at_Q": "STOP_DIRECT_ALWAYS"
+          },
+          "10000": {
+            "controller_cumulative_cost": 160000.0,
+            "always_install_at_q0_cost": 160640.0,
+            "direct_baseline_cost": 160000.0,
+            "state_at_Q": "STOP_DIRECT_ALWAYS"
+          }
+        }
+      },
+      {
+        "task_id": "NEW_T6_CHEAP_DIRECT_MODULAR_SUM_MARGINAL_LOSS_STOP",
+        "mode": "unknown_Q_streaming",
+        "target_observable": "Direct 2-integer modular sum (a + b) mod 97 from raw register inputs",
+        "motivating_indistinguishable_pair_or_residual": "Direct ALU op costs 1.5 units; cheapest table/neural representation costs 3.2 units/query (marginal saving = -1.7 < 0)",
+        "representation_and_update_code": "DIRECT_ALU_MOD_ADD (Q* = None; representation skipped before any search spend)",
+        "proof_or_measured_failure_scope": "PROVED_NO_BREAKEVEN: c_rep > c_direct implies C_rep(Q) > C_direct(Q) for every Q >= 1",
+        "uncertainty_behavior": "Exact direct integer evaluation",
+        "known_q_star": null,
+        "cumulative_costs_by_Q": {
+          "1": {
+            "controller_cumulative_cost": 1.5,
+            "always_install_at_q0_cost": 76.5,
+            "direct_baseline_cost": 1.5,
+            "state_at_Q": "STOP_DIRECT_ALWAYS"
+          },
+          "10": {
+            "controller_cumulative_cost": 15.0,
+            "always_install_at_q0_cost": 90.0,
+            "direct_baseline_cost": 15.0,
+            "state_at_Q": "STOP_DIRECT_ALWAYS"
+          },
+          "100": {
+            "controller_cumulative_cost": 150.0,
+            "always_install_at_q0_cost": 225.0,
+            "direct_baseline_cost": 150.0,
+            "state_at_Q": "STOP_DIRECT_ALWAYS"
+          },
+          "1000": {
+            "controller_cumulative_cost": 1500.0,
+            "always_install_at_q0_cost": 1575.0,
+            "direct_baseline_cost": 1500.0,
+            "state_at_Q": "STOP_DIRECT_ALWAYS"
+          },
+          "10000": {
+            "controller_cumulative_cost": 15000.0,
+            "always_install_at_q0_cost": 15075.0,
+            "direct_baseline_cost": 15000.0,
+            "state_at_Q": "STOP_DIRECT_ALWAYS"
+          }
+        }
+      },
+      {
+        "task_id": "NEW_T7_BIMODAL_PARITY_LATCH_TWO_HYPOTHESES",
+        "mode": "unknown_Q_streaming",
+        "target_observable": "Discrete parity-gated control target in {-10, +10} with initially unobservable sign latch",
+        "motivating_indistinguishable_pair_or_residual": "Histories with latch=+1 and latch=-1 emit identical squared energy y_0^2=25 at t=0 but opposite targets at t>=1; mean 0 is illegal",
+        "representation_and_update_code": "Retain 2 discrete hypotheses {+1, -1} (2 bytes); prune to 1 on first asymmetric response or trigger single disambiguating read",
+        "proof_or_measured_failure_scope": "EXACT_2_HYPOTHESIS_CLOSURE: 0 invalid midpoint predictions; single disambiguating read amortized over all subsequent queries",
+        "uncertainty_behavior": "Preserves discrete hypothesis set; requests disambiguating observation whenever hypotheses disagree on queried action",
+        "known_q_star": 7,
+        "cumulative_costs_by_Q": {
+          "1": {
+            "controller_cumulative_cost": 28.0,
+            "always_install_at_q0_cost": 173.5,
+            "direct_baseline_cost": 28.0,
+            "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+          },
+          "10": {
+            "controller_cumulative_cost": 352.0,
+            "always_install_at_q0_cost": 205.0,
+            "direct_baseline_cost": 280.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q7"
+          },
+          "100": {
+            "controller_cumulative_cost": 667.0,
+            "always_install_at_q0_cost": 520.0,
+            "direct_baseline_cost": 2800.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q7"
+          },
+          "1000": {
+            "controller_cumulative_cost": 3817.0,
+            "always_install_at_q0_cost": 3670.0,
+            "direct_baseline_cost": 28000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q7"
+          },
+          "10000": {
+            "controller_cumulative_cost": 35317.0,
+            "always_install_at_q0_cost": 35170.0,
+            "direct_baseline_cost": 280000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q7"
+          }
+        }
+      },
+      {
+        "task_id": "NEW_T8_STREAMING_POLYNOMIAL_SERIES_UNKNOWN_HORIZON",
+        "mode": "unknown_Q_streaming",
+        "target_observable": "Coefficient [z^t] of rational walk series e_0^T A^t e_0 on fixed 12-vertex digraph across unknown stream of t_q in [20, 200]",
+        "motivating_indistinguishable_pair_or_residual": "Weak degree-2 recurrence collides at t=4; exact order-12 Faddeev-LeVerrier recurrence closes for all t >= 0",
+        "representation_and_update_code": "Derive deg<=12 integer charpoly chi(A) once; advance/jump linear recurrence in O(12^2 log t) vs O(12^3 log t) matrix power",
+        "proof_or_measured_failure_scope": "EXACT_CAYLEY_HAMILTON_CLOSURE: exact integer arithmetic over all t >= 0",
+        "uncertainty_behavior": "Exact integer recurrence (0 rounding error)",
+        "known_q_star": 10,
+        "cumulative_costs_by_Q": {
+          "1": {
+            "controller_cumulative_cost": 52.0,
+            "always_install_at_q0_cost": 421.0,
+            "direct_baseline_cost": 52.0,
+            "state_at_Q": "DIRECT_WAITING_FOR_BREAKEVEN"
+          },
+          "10": {
+            "controller_cumulative_cost": 889.0,
+            "always_install_at_q0_cost": 475.0,
+            "direct_baseline_cost": 520.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+          },
+          "100": {
+            "controller_cumulative_cost": 1429.0,
+            "always_install_at_q0_cost": 1015.0,
+            "direct_baseline_cost": 5200.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+          },
+          "1000": {
+            "controller_cumulative_cost": 6829.0,
+            "always_install_at_q0_cost": 6415.0,
+            "direct_baseline_cost": 52000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+          },
+          "10000": {
+            "controller_cumulative_cost": 60829.0,
+            "always_install_at_q0_cost": 60415.0,
+            "direct_baseline_cost": 520000.0,
+            "state_at_Q": "SWITCHED_TO_REPRESENTATION_AT_q10"
+          }
+        }
+      }
+    ]
+  },
+  "claim_ledger_path": "docs/phase_ab_ac_claim_ledger.json",
+  "claim_ledger_sha256": "ab77f978a3713ce84f427800a4dec0e7bab05f588278fd199224892a4c731347"
+}

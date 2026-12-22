@@ -43,3 +43,12 @@ name = "BridgeDepAudit"
 
 [[lean_lib]]
 name = "AB2AffineRankCert"
+
+[[lean_lib]]
+name = "BiasFree"
+
+[[lean_lib]]
+name = "SharedFour"
+
+[[lean_lib]]
+name = "PhaseAC5RelatedTasks"
