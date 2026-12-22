@@ -12,6 +12,7 @@ See RESULTS.md for every number below.)
 | Riff (as proposed) | Became | Verdict |
 |---|---|---|
 | "Markov chains predict — can they help predict the next move?" (from half a Veritasium video) | MarkovPrior, the engine's brain for two days | beat the fine-tuned 0.5B in-search at zero inference cost |
+| "When should the system change the mathematics it uses?" (Phase Z relay, 2026-12-21) | Complete `Z0–Z17` stack: 8-class failure diagnosis, domain-agnostic AST edits `E1..E6`, exact-`Q` closure across `A1/A2/A3`, 4-state Moore quotient, `Z13+Z14` zero-alloc SRAM-transpose `W(12,9)` | `11/14` residual 6v pairs proved impossible in `A1` / `14/14` separated in pure-forward `A2`; `W12_k9_Metal_Transpose` wins 3-way `16p+16c` (`5.9069` at 640, `5.6424` at 1280) + sustained 64-tok decode (`0.721 ms`, Fixed `0.705 ms` vs `Dense_INT4g64` `0.761 ms`); Lean 4 `292/292` |
 | "Put the equation in a quantum state, estimate its magic" | the magic estimator (hardness prediction) | rho 0.9, then the router's dispatcher |
 | "Have we tried stabilizer codes / qLDPC? Syndromes?" | rule-fire syndrome bits; the syndrome policy | production brain (98v96 at -36% wall OOS) |
 | "Make it regret the wrong node — the teacher can also participate" | DAgger rounds; later the regret probe | policy parity->dominance; probe AUC 0.914 |

@@ -1,0 +1,349 @@
+{
+  "experiment_id": "PHASE-Z8-Z9-FORGETTING-AND-OPTIMIZER-0",
+  "phase": "Z",
+  "tracks": [
+    "Z8",
+    "Z9"
+  ],
+  "claim_status": "MEASURED_SANDBOX_SERVICE_AND_CONTINUOUS_TIMER",
+  "evaluation_module": "llmopt/weightspace/phase_z8_z9_forgetting_and_system_optimizer.py",
+  "evaluation_module_sha256": "1bba627b68d0d0f9ca066cd7200ac353ed69866f962b85fb272cd5c64d10474a",
+  "scipy_imported": false,
+  "runtime_s": 0.25,
+  "all_verdicts_pass": true,
+  "z8_safe_forgetting": {
+    "measured_bytes": {
+      "raw_graphs_bytes": 254,
+      "full_6_hypothesis_cache_bytes": 6146,
+      "zlib_compressed_bytes": 434,
+      "lzma_archive_bytes": 452,
+      "single_identified_state_bytes": 1024
+    },
+    "measured_latencies_ms": {
+      "zlib_enc_ms": 0.4179,
+      "zlib_dec_ms": 0.0278,
+      "lzma_enc_ms": 0.8697,
+      "lzma_dec_ms": 0.0469,
+      "recomp_ms": 0.0378,
+      "separating_query_ms": 0.0053
+    },
+    "buy_1_more_query_beats_retaining_6_bytes": true,
+    "regimes": {
+      "calibrated_reuse_10": {
+        "policies": {
+          "1_immediate_working_state": {
+            "bytes": 6146,
+            "total_ms": 0.0112,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "2_compressed_conditional_options": {
+            "bytes": 434,
+            "total_ms": 0.6954,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "3_recoverable_archive": {
+            "bytes": 452,
+            "total_ms": 1.3389,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "4_discard_with_recomputation": {
+            "bytes": 0,
+            "total_ms": 0.3783,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "5_irrecoverable_loss_sandbox": {
+            "bytes": 0,
+            "total_ms": 0.0,
+            "unrecoverable": 10,
+            "wrong_unique": 0
+          }
+        },
+        "hindsight_oracle_winner": "1_immediate_working_state"
+      },
+      "workload_reversal_10": {
+        "policies": {
+          "1_immediate_working_state": {
+            "bytes": 6146,
+            "total_ms": 0.0112,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "2_compressed_conditional_options": {
+            "bytes": 434,
+            "total_ms": 0.6954,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "3_recoverable_archive": {
+            "bytes": 452,
+            "total_ms": 1.3389,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "4_discard_with_recomputation": {
+            "bytes": 0,
+            "total_ms": 0.3783,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "5_irrecoverable_loss_sandbox": {
+            "bytes": 0,
+            "total_ms": 0.0,
+            "unrecoverable": 10,
+            "wrong_unique": 0
+          }
+        },
+        "hindsight_oracle_winner": "1_immediate_working_state"
+      },
+      "correlated_burst_30": {
+        "policies": {
+          "1_immediate_working_state": {
+            "bytes": 6146,
+            "total_ms": 0.0312,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "2_compressed_conditional_options": {
+            "bytes": 434,
+            "total_ms": 1.2504,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "3_recoverable_archive": {
+            "bytes": 452,
+            "total_ms": 2.2772,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "4_discard_with_recomputation": {
+            "bytes": 0,
+            "total_ms": 1.135,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "5_irrecoverable_loss_sandbox": {
+            "bytes": 0,
+            "total_ms": 0.0,
+            "unrecoverable": 30,
+            "wrong_unique": 0
+          }
+        },
+        "hindsight_oracle_winner": "1_immediate_working_state"
+      },
+      "adversarially_inverted_0": {
+        "policies": {
+          "1_immediate_working_state": {
+            "bytes": 6146,
+            "total_ms": 0.0012,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "2_compressed_conditional_options": {
+            "bytes": 434,
+            "total_ms": 0.4179,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "3_recoverable_archive": {
+            "bytes": 452,
+            "total_ms": 0.8697,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "4_discard_with_recomputation": {
+            "bytes": 0,
+            "total_ms": 0.0,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "5_irrecoverable_loss_sandbox": {
+            "bytes": 0,
+            "total_ms": 0.0,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          }
+        },
+        "hindsight_oracle_winner": "4_discard_with_recomputation"
+      },
+      "zero_future_demand": {
+        "policies": {
+          "1_immediate_working_state": {
+            "bytes": 6146,
+            "total_ms": 0.0012,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "2_compressed_conditional_options": {
+            "bytes": 434,
+            "total_ms": 0.4179,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "3_recoverable_archive": {
+            "bytes": 452,
+            "total_ms": 0.8697,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "4_discard_with_recomputation": {
+            "bytes": 0,
+            "total_ms": 0.0,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          },
+          "5_irrecoverable_loss_sandbox": {
+            "bytes": 0,
+            "total_ms": 0.0,
+            "unrecoverable": 0,
+            "wrong_unique": 0
+          }
+        },
+        "hindsight_oracle_winner": "4_discard_with_recomputation"
+      }
+    }
+  },
+  "z9_system_optimizer": {
+    "n_queries": 160,
+    "policies": {
+      "measured_direct": {
+        "median_ms": 21.8232,
+        "mean_ms": 21.7839,
+        "max_ms": 21.9431,
+        "raw_ms": [
+          21.9431,
+          21.6235,
+          21.8778,
+          21.652,
+          21.8232
+        ]
+      },
+      "pruned": {
+        "median_ms": 0.1739,
+        "mean_ms": 0.1721,
+        "max_ms": 0.1777,
+        "raw_ms": [
+          0.1777,
+          0.173,
+          0.1611,
+          0.1739,
+          0.1749
+        ]
+      },
+      "lazy_cache": {
+        "median_ms": 19.3351,
+        "mean_ms": 19.3199,
+        "max_ms": 19.4544,
+        "raw_ms": [
+          19.3351,
+          19.2036,
+          19.4544,
+          19.3668,
+          19.2395
+        ]
+      },
+      "prebuilt_two_entry_table": {
+        "median_ms": 0.0147,
+        "mean_ms": 0.0153,
+        "max_ms": 0.0176,
+        "raw_ms": [
+          0.0176,
+          0.0145,
+          0.0147,
+          0.0153,
+          0.0145
+        ]
+      },
+      "cold_certified_discovery": {
+        "median_ms": 0.6577,
+        "mean_ms": 0.6639,
+        "max_ms": 0.6822,
+        "raw_ms": [
+          0.6577,
+          0.6525,
+          0.6753,
+          0.6822,
+          0.6519
+        ]
+      },
+      "warm_certified_reuse": {
+        "median_ms": 0.505,
+        "mean_ms": 0.5078,
+        "max_ms": 0.5218,
+        "raw_ms": [
+          0.4996,
+          0.51,
+          0.5026,
+          0.505,
+          0.5218
+        ]
+      },
+      "robust_extrapolation": {
+        "median_ms": 0.0142,
+        "mean_ms": 0.0145,
+        "max_ms": 0.016,
+        "raw_ms": [
+          0.016,
+          0.0149,
+          0.014,
+          0.0135,
+          0.0142
+        ]
+      },
+      "bounded_race": {
+        "median_ms": 0.6746,
+        "mean_ms": 0.6717,
+        "max_ms": 0.6893,
+        "raw_ms": [
+          0.6893,
+          0.6759,
+          0.6658,
+          0.6746,
+          0.653
+        ]
+      },
+      "causal_routing": {
+        "median_ms": 1.263,
+        "mean_ms": 1.2695,
+        "max_ms": 1.3069,
+        "raw_ms": [
+          1.263,
+          1.3069,
+          1.2715,
+          1.2451,
+          1.2609
+        ]
+      }
+    },
+    "cold_sample_10bucket_reconcile": {
+      "continuous_wall_ms": 0.6577,
+      "attributed_sum_ms": 0.6559,
+      "unattributed_overhead_ms": 0.0019,
+      "buckets_ms": {
+        "discovery": 0.0774,
+        "verification": 0.0002,
+        "encoding": 0.0,
+        "failed_attempts": 0.0,
+        "observation": 0.0,
+        "dispatch": 0.0,
+        "maintenance": 0.0,
+        "recovery": 0.0,
+        "fallback": 0.0,
+        "query_execution": 0.5783
+      }
+    },
+    "breakeven_analysis": {
+      "direct_per_q_ms": 0.136395,
+      "warm_per_q_ms": 0.003156,
+      "marginal_saving_ms": 0.133239,
+      "cold_setup_ms": 0.1527,
+      "q_star_defined": true,
+      "q_star_queries": 1.15
+    },
+    "steady_state_winner": "prebuilt_two_entry_table",
+    "cold_amortized_winner_over_160q": "robust_extrapolation"
+  }
+}

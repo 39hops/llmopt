@@ -3018,6 +3018,126 @@
           "threshold": true
         }
       ]
+    },
+    {
+      "claim_id": "Z0_COMPLETE_AUDIT_GATE_7_OF_7",
+      "study_id": "Z0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "All 7/7 Phase Z0 audit repair gates pass with pre-fix failing regressions and superseding receipts.",
+      "receipt_relpath": "logs/research_2026_12_21z/phase_z0_complete_audit_gate0.json",
+      "expected_experiment_id": "PHASE-Z0-COMPLETE-AUDIT-GATE-0",
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_z0_complete_audit_repairs.py",
+      "evaluation_module_sha256_path": "evaluation_module_sha256",
+      "require_head_module_sha256": true
+    },
+    {
+      "claim_id": "Z4_Z5_14_RESIDUALS_A2_PURE_FORWARD",
+      "study_id": "Z4_Z5",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "All 14 residual 6-vertex pairs (522/536 -> 536/536) separate in purely root-forward multi-pebble Hadamard algebra A2 while 11/14 are proved impossible in 1-pebble forward A1.",
+      "receipt_relpath": "logs/research_2026_12_21z/phase_z3_z4_z5_reconciliation_and_14residuals0.json",
+      "expected_experiment_id": "PHASE-Z3-Z4-Z5-RECONCILIATION-AND-14RESIDUALS-0",
+      "field_path": "results/z4_mutual_teaching_and_14_residuals/fourteen_residuals_dissection/A2_multipebble_pure_forward_separable",
+      "unit": "count",
+      "direction": "==",
+      "threshold": 14,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_z3_z4_z5_reconciliation_adaptive_and_closure.py",
+      "evaluation_module_sha256_path": "evaluation_module_sha256",
+      "require_head_module_sha256": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "results/z4_mutual_teaching_and_14_residuals/fourteen_residuals_dissection/A1_1pebble_forward_proved_impossible",
+          "direction": "==",
+          "threshold": 11
+        },
+        {
+          "field_path": "results/z4_mutual_teaching_and_14_residuals/six_vertex_536_counts/y5_union_z1_union_rules",
+          "direction": "==",
+          "threshold": 522
+        },
+        {
+          "field_path": "results/z4_mutual_teaching_and_14_residuals/six_vertex_536_counts/carbon_z1_union_rules",
+          "direction": "==",
+          "threshold": 488
+        }
+      ]
+    },
+    {
+      "claim_id": "Z13_W12K9_TRANSPOSE_BALANCED_16P_16C_640",
+      "study_id": "Z13",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "W12_k9_Metal_Transpose (976,765 B) achieves 5.90685 tok-weighted NLL across 5 paired seeds on sealed 16-prose + 16-code cohort.",
+      "receipt_relpath": "logs/research_2026_12_21z/phase_z13_balanced_lm_confirmation0.json",
+      "expected_experiment_id": "PHASE-Z13-BALANCED-LM-CONFIRMATION-0",
+      "field_path": "summary_by_arm/W12_k9_Metal_Transpose/step_640/mean_tok_nll_all",
+      "unit": "nats",
+      "direction": "approx_eq",
+      "threshold": 5.90685,
+      "abs_tol": 0.0001,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_z13_balanced_lm_confirmation.py",
+      "evaluation_module_sha256_path": "evaluation_module_sha256",
+      "require_head_module_sha256": true
+    },
+    {
+      "claim_id": "Z14_W12K9_NO_PRODUCTION_PROMOTION",
+      "study_id": "Z14",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Z14 sustained 64-token Metal decode receipt passes with production_promotion explicitly false.",
+      "receipt_relpath": "logs/research_2026_12_21z/phase_z14_real_metal_decode0.json",
+      "expected_experiment_id": "PHASE-Z14-REAL-METAL-DECODE-0",
+      "field_path": "production_promotion",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": false,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_z14_metal_decode_benchmark.py",
+      "evaluation_module_sha256_path": "evaluation_module_sha256",
+      "require_head_module_sha256": true
+    },
+    {
+      "claim_id": "Z16_LEAN4_292_AND_13_MUTATIONS",
+      "study_id": "Z16",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Z16 rejects 13/13 negative mutations, passes 120/120 relabeling invariance, and verifies Lean 4 PZ_CERT_1..8 (284 -> 292 cumulative).",
+      "receipt_relpath": "logs/research_2026_12_21z/phase_z16_executable_verdicts_and_lean0.json",
+      "expected_experiment_id": "PHASE-Z16-EXECUTABLE-VERDICTS-AND-LEAN-0",
+      "field_path": "results/lean_pz_cert_1_to_8/cumulative_propositions",
+      "unit": "count",
+      "direction": "==",
+      "threshold": 292,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_z16_executable_verdicts_and_lean.py",
+      "evaluation_module_sha256_path": "evaluation_module_sha256",
+      "require_head_module_sha256": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "results/all_13_rejected",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "results/lean_pz_cert_1_to_8/live_check/verified_8_of_8",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "Z17_ALL_6_ABLATIONS_WORSE_OR_INVALID",
+      "study_id": "Z17",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "Frozen full Phase Z system ranks #2 behind unrestricted offline oracle with 0 silent errors; all 6 one-at-a-time ablations are strictly worse or invalid.",
+      "receipt_relpath": "logs/research_2026_12_21z/phase_z17_integrated_challenge0.json",
+      "expected_experiment_id": "PHASE-Z17-INTEGRATED-CHALLENGE-0",
+      "field_path": "results/all_6_ablations_strictly_worse_or_invalid",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "evaluator_module_relpath": "llmopt/weightspace/phase_z17_integrated_challenge.py",
+      "evaluation_module_sha256_path": "evaluation_module_sha256",
+      "require_head_module_sha256": true
     }
   ]
 }

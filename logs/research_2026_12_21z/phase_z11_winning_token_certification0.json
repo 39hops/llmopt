@@ -1,0 +1,79 @@
+{
+  "experiment_id": "PHASE-Z11-WINNING-TOKEN-CERTIFICATION-0",
+  "phase": "Z",
+  "track": "Z11",
+  "claim_status": "EMPIRICAL_MLX_FULL_VOCAB_PARITY",
+  "evaluation_module": "llmopt/weightspace/phase_z11_winning_token_certification.py",
+  "evaluation_module_sha256": "da159e271d0af76cff200293bc9162f0504b5699a6d82af26724a530f1e37c60",
+  "scipy_imported": false,
+  "runtime_s": 3.228,
+  "all_verdicts_pass": true,
+  "qwen25_05b_4bit": {
+    "available": true,
+    "model_id": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+    "load_s": 0.371,
+    "total_tokens_generated": 32,
+    "exact_full_vocab_token_matches": "32/32",
+    "rival_outside_shortlist_caught": "4/4",
+    "kv_recovery_cost_total_ms": 93.41,
+    "arm_times_ms": {
+      "direct_greedy": 1102.236,
+      "top_rivals": 156.452,
+      "certified_dual_norm_bounds": 1102.25,
+      "early_exit": 887.022,
+      "prompt_lookup": 1102.293,
+      "speculative_verify": 1157.348,
+      "true_precomputed_replay": 0.006,
+      "charged_koopman_proposal": 1102.303
+    },
+    "per_prompt": [
+      {
+        "prompt": "standard_math",
+        "prompt_tokens": 32,
+        "generated_tokens": 8,
+        "min_logit_margin": 0.1094,
+        "mean_logit_margin": 3.8711,
+        "cert_margin_gt_1p5_count": 5,
+        "prompt_lookup_hits": 5,
+        "direct_ms": 217.62
+      },
+      {
+        "prompt": "long_prompt",
+        "prompt_tokens": 212,
+        "generated_tokens": 8,
+        "min_logit_margin": 0.25,
+        "mean_logit_margin": 1.6855,
+        "cert_margin_gt_1p5_count": 3,
+        "prompt_lookup_hits": 6,
+        "direct_ms": 531.7
+      },
+      {
+        "prompt": "distribution_shift",
+        "prompt_tokens": 30,
+        "generated_tokens": 8,
+        "min_logit_margin": 0.1562,
+        "mean_logit_margin": 0.8604,
+        "cert_margin_gt_1p5_count": 1,
+        "prompt_lookup_hits": 2,
+        "direct_ms": 193.02
+      },
+      {
+        "prompt": "near_tie_choice",
+        "prompt_tokens": 11,
+        "generated_tokens": 8,
+        "min_logit_margin": 0.0938,
+        "mean_logit_margin": 1.502,
+        "cert_margin_gt_1p5_count": 3,
+        "prompt_lookup_hits": 2,
+        "direct_ms": 159.9
+      }
+    ],
+    "peak_rss_bytes": 742768640
+  },
+  "qwen3_30b_a3b_4bit": {
+    "available": true,
+    "cached_path_exists": true,
+    "execution_status": "SKIPPED_MEMORY_GUARD_36GIB_CONCURRENT_LM_METAL_BUDGET",
+    "note": "Model present locally (~17 GB); preserved 36 GiB unified memory headroom for serialized Z13/Z14 MLX training & Metal decode suites."
+  }
+}

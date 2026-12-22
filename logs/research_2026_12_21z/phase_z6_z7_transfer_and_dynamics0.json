@@ -1,0 +1,222 @@
+{
+  "experiment_id": "PHASE-Z6-Z7-TRANSFER-AND-DYNAMICS-0",
+  "phase": "Z",
+  "tracks": [
+    "Z6",
+    "Z7"
+  ],
+  "claim_status": "PROVED_TRANSFER_CONTROLS_AND_NON_NESTED_DYNAMICS",
+  "evaluation_module": "llmopt/weightspace/phase_z6_z7_transfer_and_answer_dynamics.py",
+  "evaluation_module_sha256": "c72a2bc48b741b0adcd5ffbe1a3dcae97f7d39a3bde5ad97c4cf191ea1c9977d",
+  "scipy_imported": false,
+  "runtime_s": 0.002,
+  "all_verdicts_pass": true,
+  "z6_transfer_and_guards": {
+    "mined_library": [
+      "iter_affine_mod",
+      "iter_lin_rec2"
+    ],
+    "library_bytes_charged": 122,
+    "branching_vs_search_saving": {
+      "base_primitive_depth": 5,
+      "with_mined_library_depth": 1,
+      "branching_added": 2
+    },
+    "controls": {
+      "mined_library": {
+        "solved": "4/6",
+        "evals_used": 9,
+        "false_accepts": 0
+      },
+      "ablated_primitive_no_affine_mod": {
+        "solved": "1/6",
+        "evals_used": 6,
+        "false_accepts": 0
+      },
+      "shuffled_implementation": {
+        "solved": "4/6",
+        "evals_used": 11,
+        "false_accepts": 0
+      },
+      "equivalent_renamed_functions": {
+        "solved": "4/6",
+        "evals_used": 9,
+        "false_accepts": 0
+      },
+      "equal_byte_random_library": {
+        "solved": "0/6",
+        "evals_used": 12,
+        "false_accepts": 0
+      }
+    },
+    "delayed_divergence_repair_comparison": {
+      "constant_correction": {
+        "errors": 10,
+        "extra_bits": 8
+      },
+      "plus_one_bit_guard_h_ge_10": {
+        "errors": 0,
+        "extra_bits": 1
+      },
+      "plus_one_scalar": {
+        "errors": 0,
+        "extra_bits": 32
+      },
+      "exception_table": {
+        "errors": 0,
+        "extra_bits": 160
+      },
+      "restart_on_guard": {
+        "errors": 0,
+        "extra_bits": 64
+      },
+      "full_fallback": {
+        "errors": 0,
+        "extra_bits": 0
+      }
+    },
+    "out_of_grammar_safely_rejected": true
+  },
+  "z7_answer_dynamics_storage": {
+    "y4_278_witness": {
+      "abs_error_verified_in_y4": 278,
+      "raw": {
+        "start": "idlelib.grep",
+        "dest": "abc",
+        "h": 140,
+        "predicted": "1745654976951530327426659208819470328578720527079130235931205035882323151646701125702072256930469624",
+        "actual": "1745654976951530327426659208819470328578720527079130235931205035882323151646701125702072256930469902",
+        "actual_decimal_digits": 100,
+        "error": "-278",
+        "abs_error": 278
+      }
+    },
+    "y4_684_coverage_curve_ref": [],
+    "y4_288_to_144_audit": {
+      "endpoints": [
+        "__hello__",
+        "__phello__",
+        "__phello__.spam",
+        "_collections_abc",
+        "_compat_pickle"
+      ],
+      "individual_degrees": [
+        1,
+        1,
+        1,
+        144,
+        141
+      ],
+      "sum_of_degrees": 288,
+      "lcm_degree": 144,
+      "field_provenance": "mod p=1000003 polynomial degree (NOT byte count)",
+      "exact_z_small_endpoint_count": 441
+    },
+    "exact_max_cover_nestedness_counterexample": {
+      "optimal_k_sets": [
+        {
+          "k": 1,
+          "optimal_coverage": 4,
+          "optimal_indices": [
+            0
+          ],
+          "nested_from_prev": true
+        },
+        {
+          "k": 2,
+          "optimal_coverage": 8,
+          "optimal_indices": [
+            1,
+            2
+          ],
+          "nested_from_prev": false
+        },
+        {
+          "k": 3,
+          "optimal_coverage": 10,
+          "optimal_indices": [
+            1,
+            2,
+            5
+          ],
+          "nested_from_prev": true
+        },
+        {
+          "k": 4,
+          "optimal_coverage": 10,
+          "optimal_indices": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "nested_from_prev": true
+        }
+      ],
+      "all_optimal_sets_nested": false,
+      "lesson": "Optimal k-cover sets are NOT guaranteed nested (k=1 picks S0; k=2 replaces S0 with {S1,S2})."
+    },
+    "linear_vs_binary_horizon_crossover": [
+      {
+        "h": 16,
+        "linear_ms": 0.0064,
+        "binary_ms": 0.0115,
+        "winner": "linear"
+      },
+      {
+        "h": 64,
+        "linear_ms": 0.0158,
+        "binary_ms": 0.0173,
+        "winner": "linear"
+      },
+      {
+        "h": 148,
+        "linear_ms": 0.0351,
+        "binary_ms": 0.03,
+        "winner": "binary"
+      },
+      {
+        "h": 400,
+        "linear_ms": 0.1121,
+        "binary_ms": 0.046,
+        "winner": "binary"
+      },
+      {
+        "h": 1000,
+        "linear_ms": 0.241,
+        "binary_ms": 0.0509,
+        "winner": "binary"
+      },
+      {
+        "h": 2500,
+        "linear_ms": 0.6269,
+        "binary_ms": 0.0587,
+        "winner": "binary"
+      }
+    ],
+    "uniform_vs_signed_observation_projection_artifact": {
+      "graph": "directed_3_cycle",
+      "uniform_start_1_1_1_trace": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "uniform_hankel_rank": 1,
+      "signed_start_1_m1_0_trace": [
+        1,
+        -1,
+        0,
+        1,
+        -1,
+        0
+      ],
+      "signed_hankel_rank": 2,
+      "projection_hides_modes_under_uniform": true
+    },
+    "p_lcm_exact_z_deg": 8,
+    "g_mix_n": 8
+  }
+}

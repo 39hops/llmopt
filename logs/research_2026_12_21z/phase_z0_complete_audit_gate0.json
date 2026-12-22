@@ -4,9 +4,9 @@
   "track": "Z0",
   "claim_status": "PROVED_WITH_PRE_FIX_AND_POST_FIX_REGRESSIONS",
   "evaluation_module": "llmopt/weightspace/phase_z0_complete_audit_repairs.py",
-  "evaluation_module_sha256": "3b2c2212879a18b7c4e126e2c4c84ed521153575a3055cb4186017a1483327f4",
+  "evaluation_module_sha256": "045e71cf64253b9e305a0aadbaf7435376d46e48840382e6d24854bd7df14f0b",
   "scipy_imported": false,
-  "runtime_s": 2.322,
+  "runtime_s": 2.403,
   "all_verdicts_pass": true,
   "gates": {
     "Z0.1_Y5": {
@@ -47,8 +47,8 @@
       },
       "duplicate_call_noise_control": {
         "is_noise_control": true,
-        "call_a_ms": 0.1663,
-        "call_b_ms": 0.1651,
+        "call_a_ms": 0.166,
+        "call_b_ms": 0.1649,
         "delta_ms_pure_noise": 0.0011
       },
       "real_mixed_endpoint_lcm_pooling": {
@@ -64,8 +64,8 @@
         "all_5_endpoints_annihilated_exact_z": true,
         "n_queries": 100,
         "out_lcm_exact_match_all_100": true,
-        "linear_ms": 0.1787,
-        "binary_ms": 0.1756,
+        "linear_ms": 0.1774,
+        "binary_ms": 0.1688,
         "byte_charges_linear": {
           "coeff_bytes": 11,
           "initial_condition_bytes": 414,
@@ -78,7 +78,7 @@
         }
       },
       "y4_684_exact_z_audit": {
-        "graph_n_nodes": 359,
+        "graph_n_nodes": 374,
         "check_mode": "receipt_small_examples_verified_plus_exact_z_lcm_5ep_check",
         "small_examples_exact_z_verified": 0,
         "small_examples_checked": 5,
@@ -321,9 +321,9 @@
         "unseen_initial_states_n13_all_exact": true,
         "n17_fresh_discovery_exact": true,
         "causal_switched_at_query": 6,
-        "cold_ms": 0.4861,
+        "cold_ms": 0.48,
         "warm_ms": 0.3779,
-        "causal_ms": 0.8901,
+        "causal_ms": 0.8683,
         "warm_contains_literal_39": false
       },
       "all_pass": true
@@ -349,8 +349,8 @@
           "raw_bytes": 1947,
           "stored_bytes": 603,
           "db_file_bytes": 12288,
-          "encode_and_commit_ms": 0.3699,
-          "seek_and_decode_ms": 0.0265
+          "encode_and_commit_ms": 0.4508,
+          "seek_and_decode_ms": 0.0396
         },
         "y2_modeled_simulator_ledger": {
           "ledger_kind": "MODELED_SIMULATOR_PRICE_ONLY",
@@ -366,7 +366,7 @@
     },
     "Z0.8_INFRASTRUCTURE": {
       "gate": "Z0.8_INFRASTRUCTURE",
-      "receipts_lock_total_entries": 1389,
+      "receipts_lock_total_entries": 1404,
       "missing_local_only_legacy_count": 14,
       "missing_tracked_count": 0,
       "missing_local_only_sample": [

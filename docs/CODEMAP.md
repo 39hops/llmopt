@@ -842,7 +842,7 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 
 | family | file | class | cited by | doc citations | imports | invoked by | mentions | via |
 |---|---|---|---|---|---|---|---|---|
-|  | __init__.py | spec-cited | specs | specs×2 | — | — | 1 | — |
+|  | __init__.py | spec-cited | specs | specs×2 | — | — | 2 | — |
 | adaptive | adaptive_math_engine_cli.py | library | RESULTS | RESULTS×30 | — | 6 | — | — |
 | adjudicate | adjudicate.py | library | RESULTS, specs, TOOLING | RESULTS×35, specs×5, TOOLING×2 | — | 13 | 5 | — |
 | anchor | anchor_guard.py | spec-cited | specs | specs×2 | — | — | 1 | — |

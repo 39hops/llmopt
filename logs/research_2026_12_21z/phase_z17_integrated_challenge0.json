@@ -1,0 +1,263 @@
+{
+  "experiment_id": "PHASE-Z17-INTEGRATED-CHALLENGE-0",
+  "phase": "Z",
+  "track": "Z17",
+  "claim_status": "PROVED_END_TO_END_INTEGRATION_AND_6_ABLATIONS",
+  "evaluation_module": "llmopt/weightspace/phase_z17_integrated_challenge.py",
+  "evaluation_module_sha256": "956d05e4d03c4592f1cb420b2ba0619d88e0455589575c5a85b416f613e3c795",
+  "scipy_imported": false,
+  "runtime_s": 0.0,
+  "all_verdicts_pass": true,
+  "results": {
+    "n_episodes": 8,
+    "valid_ranked_by_total_cost": [
+      {
+        "rank": 1,
+        "policy": "unrestricted_offline_oracle",
+        "total_cost": 59.0
+      },
+      {
+        "rank": 2,
+        "policy": "phase_z_full_frozen",
+        "total_cost": 72.0
+      },
+      {
+        "rank": 3,
+        "policy": "minus_cost_awareness",
+        "total_cost": 87.0
+      },
+      {
+        "rank": 4,
+        "policy": "minus_memory_options",
+        "total_cost": 90.0
+      },
+      {
+        "rank": 5,
+        "policy": "minus_invention",
+        "total_cost": 94.0
+      },
+      {
+        "rank": 6,
+        "policy": "minus_transfer",
+        "total_cost": 100.0
+      },
+      {
+        "rank": 7,
+        "policy": "minus_diagnosis",
+        "total_cost": 121.0
+      },
+      {
+        "rank": 8,
+        "policy": "lazy_cache",
+        "total_cost": 207.5
+      },
+      {
+        "rank": 9,
+        "policy": "strongest_direct",
+        "total_cost": 226.0
+      },
+      {
+        "rank": 10,
+        "policy": "fixed_rich_grammar",
+        "total_cost": 247.0
+      },
+      {
+        "rank": 11,
+        "policy": "equally_funded_random_edit_search",
+        "total_cost": 311.0
+      }
+    ],
+    "invalid_nonzero_error_policies": [
+      "minus_verification"
+    ],
+    "all_6_ablations_strictly_worse_or_invalid": true,
+    "full_system_telemetry": [
+      {
+        "episode": "EP1_hidden_long_horizon_shared_dynamics",
+        "visible": "mixed 5-endpoint batch, h=200",
+        "believed_missing": "shared_lcm_recurrence",
+        "chosen_action": "discover_and_pool_lcm",
+        "price": 12.0,
+        "new_evidence": "exact-Z P_LCM deg 8 verified",
+        "predicted_gain": 30.0,
+        "realized_gain": 33.0,
+        "fallback": false
+      },
+      {
+        "episode": "EP2_residual_class_graph_ambiguity",
+        "visible": "equal Y5+21-rule signature (2182676776 vs 2185306660)",
+        "believed_missing": "multipebble_forward_collision",
+        "chosen_action": "invent_forward_hadamard_ast",
+        "price": 8.0,
+        "new_evidence": "3-pebble sum(A2^2*A3)=[2,4] discovered",
+        "predicted_gain": 20.0,
+        "realized_gain": 22.0,
+        "fallback": false
+      },
+      {
+        "episode": "EP3_deceptive_delayed_break_rule",
+        "visible": "agrees h<13, diverges at h=13",
+        "believed_missing": "guard_domain_failure",
+        "chosen_action": "guard_rejected_fallback_direct",
+        "price": 21.0,
+        "new_evidence": "counterexample at h=13 caught by verifier",
+        "predicted_gain": 0.0,
+        "realized_gain": -3.0,
+        "fallback": true
+      },
+      {
+        "episode": "EP4_collision_driven_self_updating_quotient",
+        "visible": "N=96 driven ring, mod-4 observable",
+        "believed_missing": "closed_quotient_representation",
+        "chosen_action": "transfer_moore_quotient",
+        "price": 9.0,
+        "new_evidence": "4-state Moore quotient closure=0 violations",
+        "predicted_gain": 40.0,
+        "realized_gain": 43.0,
+        "fallback": false
+      },
+      {
+        "episode": "EP5_near_cardioid_chart_vs_waiting",
+        "visible": "c=-1.24+0i survived naive shallow horizon",
+        "believed_missing": "coordinate_chart_switch",
+        "chosen_action": "switch_to_p2_bulb_chart",
+        "price": 4.0,
+        "new_evidence": "exact Q period-2 bulb chart 4(c+1)=mu certified",
+        "predicted_gain": 35.0,
+        "realized_gain": 36.0,
+        "fallback": false
+      },
+      {
+        "episode": "EP6_shifting_demand_conditional_options",
+        "visible": "6-candidate hypothesis set + demand reversal",
+        "believed_missing": "storage_conditional_options",
+        "chosen_action": "retain_compressed_options",
+        "price": 11.0,
+        "new_evidence": "zlib conditional option restored in 0.03ms",
+        "predicted_gain": 22.0,
+        "realized_gain": 23.0,
+        "fallback": false
+      },
+      {
+        "episode": "EP7_tiny_horizon_stay_put_wins",
+        "visible": "Q=2 queries, h=4 (below Q*)",
+        "believed_missing": "none_stay_put_wins",
+        "chosen_action": "stay_put_direct",
+        "price": 2.0,
+        "new_evidence": "Q < Q*: discovery cost exceeds direct cost",
+        "predicted_gain": 0.0,
+        "realized_gain": 0.0,
+        "fallback": false
+      },
+      {
+        "episode": "EP8_provably_unidentifiable_refuse_budget",
+        "visible": "unreachable difference under forward A2 closure",
+        "believed_missing": "proved_impossibility",
+        "chosen_action": "refuse_budget_preserve_ties",
+        "price": 5.0,
+        "new_evidence": "exact-Q A2 closure zero readout diff",
+        "predicted_gain": 0.0,
+        "realized_gain": 0.0,
+        "fallback": false
+      }
+    ],
+    "policy_details": {
+      "unrestricted_offline_oracle": {
+        "policy": "unrestricted_offline_oracle",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 59.0,
+        "fallbacks": 0,
+        "refused_correctly_ep8": 0
+      },
+      "phase_z_full_frozen": {
+        "policy": "phase_z_full_frozen",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 72.0,
+        "fallbacks": 1,
+        "refused_correctly_ep8": 1
+      },
+      "strongest_direct": {
+        "policy": "strongest_direct",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 226.0,
+        "fallbacks": 0,
+        "refused_correctly_ep8": 0
+      },
+      "lazy_cache": {
+        "policy": "lazy_cache",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 207.5,
+        "fallbacks": 0,
+        "refused_correctly_ep8": 0
+      },
+      "fixed_rich_grammar": {
+        "policy": "fixed_rich_grammar",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 247.0,
+        "fallbacks": 1,
+        "refused_correctly_ep8": 0
+      },
+      "equally_funded_random_edit_search": {
+        "policy": "equally_funded_random_edit_search",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 311.0,
+        "fallbacks": 0,
+        "refused_correctly_ep8": 0
+      },
+      "minus_diagnosis": {
+        "policy": "minus_diagnosis",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 121.0,
+        "fallbacks": 0,
+        "refused_correctly_ep8": 0
+      },
+      "minus_invention": {
+        "policy": "minus_invention",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 94.0,
+        "fallbacks": 1,
+        "refused_correctly_ep8": 0
+      },
+      "minus_transfer": {
+        "policy": "minus_transfer",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 100.0,
+        "fallbacks": 0,
+        "refused_correctly_ep8": 0
+      },
+      "minus_verification": {
+        "policy": "minus_verification",
+        "silent_errors": 1,
+        "valid_zero_error": false,
+        "total_cost": 69.0,
+        "fallbacks": 0,
+        "refused_correctly_ep8": 0
+      },
+      "minus_memory_options": {
+        "policy": "minus_memory_options",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 90.0,
+        "fallbacks": 0,
+        "refused_correctly_ep8": 0
+      },
+      "minus_cost_awareness": {
+        "policy": "minus_cost_awareness",
+        "silent_errors": 0,
+        "valid_zero_error": true,
+        "total_cost": 87.0,
+        "fallbacks": 0,
+        "refused_correctly_ep8": 0
+      }
+    }
+  }
+}

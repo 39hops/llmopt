@@ -9,6 +9,7 @@
     ],
     "reason": "Refresh uncommitted Phase X1/X5/X9/integrated receipts after ruff lint fixes prior to Commit 2"
   },
+  "count": 1404,
   "receipts": {
     "logs/archive/ceiling_probe.log": {
       "bytes": 3176,
@@ -8777,26 +8778,113 @@
       "source": "results",
       "tracked": true
     },
+    "logs/research_2026_12_21z/phase_z0_complete_audit_gate0.json": {
+      "bytes": 14140,
+      "exists": true,
+      "sha256": "da85a79693183f4f4f71358d37e8ba16cee1ee2e39baaf17f0f29ed9cfc98db3",
+      "source": "results_phase_z_tracked"
+    },
     "logs/research_2026_12_21z/phase_z0_y5_measurement_repair0.json": {
+      "bytes": 131923,
       "exists": true,
       "sha256": "6fc41ac846a51dc6fada655f8ca105660ce1954cd5e1b6b683feb4a4a88fa9c6",
-      "bytes": 131923,
-      "tracked": true,
-      "source": "results"
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z10_self_updating_representations0.json": {
+      "bytes": 4539,
+      "exists": true,
+      "sha256": "e0c557c682d7fb0dff98f704b88ae0ff162b3a4fcee9fcf7149cbe17bcf2654d",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z11_winning_token_certification0.json": {
+      "bytes": 2543,
+      "exists": true,
+      "sha256": "f7988dc7d5f109410525deaf20d1116a6cc97e68f76415b0b17e1a8cb0138b96",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z12_operator_graph_predictors0.json": {
+      "bytes": 8942,
+      "exists": true,
+      "sha256": "ab6fe3531f028f7eb96f745d374cdc8382dd6fa681f35718b8a92cff76f06030",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z13_balanced_confirm_supplement_manifest0.json": {
+      "bytes": 8377,
+      "exists": true,
+      "sha256": "71e4dab0d7f549d0586da909af963d74e833496fd500bc19ad34b2b9628b9e6a",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z13_balanced_lm_confirmation0.json": {
+      "bytes": 17644,
+      "exists": true,
+      "sha256": "d6d538f0226d30997b203b3a7481d54f82c0977b33604f3a33ee392fa894acf2",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z14_real_metal_decode0.json": {
+      "bytes": 18490,
+      "exists": true,
+      "sha256": "65d0e1a8ee70f8bb04f47bb6a4596c269576f9aca27e6353c3b7c43d8845b6b6",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z15_coordinates_precision_solver0.json": {
+      "bytes": 9854,
+      "exists": true,
+      "sha256": "0ac292e660ce7c0fb245bf02f8e253d49698c988e131908c942da055c976ccea",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z16_executable_verdicts_and_lean0.json": {
+      "bytes": 4849,
+      "exists": true,
+      "sha256": "66e53c9298308a058c6870ce48ba64a3fead87bcf8cbfe87ba45b64d58eb55e2",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z17_integrated_challenge0.json": {
+      "bytes": 7994,
+      "exists": true,
+      "sha256": "3198de8dc43a576492d68efb9a3da9dbc7e729b27335dc20aa7158c1077a4289",
+      "source": "results_phase_z_tracked"
     },
     "logs/research_2026_12_21z/phase_z1_independent_challenge_postscore0.json": {
+      "bytes": 740712,
       "exists": true,
       "sha256": "8a41271f61a200c781a8f3127cf14a58ffd53f00225ae65ff91a159d5d72d583",
-      "bytes": 740712,
-      "tracked": true,
-      "source": "results"
+      "source": "results_phase_z_tracked"
     },
     "logs/research_2026_12_21z/phase_z1_prescore_freeze_manifest0.json": {
+      "bytes": 36180,
       "exists": true,
       "sha256": "4c43b547a3f95d14f29d57670abc28cfa8921554e01d0121133d6e0485804afc",
-      "bytes": 36180,
-      "tracked": true,
-      "source": "results"
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z1_z2_diagnosis_and_invention0.json": {
+      "bytes": 5589,
+      "exists": true,
+      "sha256": "1d4ba36e52803093b1276d3e62c28d06ba67aa54025ed70b3566c3d50c22ce4f",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z3_z4_z5_reconciliation_and_14residuals0.json": {
+      "bytes": 18764,
+      "exists": true,
+      "sha256": "697591c67dfd8c1a8ea1e118aad37ad6382fb8d5d126eee126c5dd050c2af551",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z6_z7_transfer_and_dynamics0.json": {
+      "bytes": 5256,
+      "exists": true,
+      "sha256": "4a95f586fe0f9c60b41fd163ab82480bd1cc52d6689fcbe83b0d990f55c003c6",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z8_z9_forgetting_and_optimizer0.json": {
+      "bytes": 9089,
+      "exists": true,
+      "sha256": "5c634c549055d35c67475a937e06574d70b7cf7901833077c0d08e4a006aa965",
+      "source": "results_phase_z_tracked"
+    },
+    "logs/research_2026_12_21z/phase_z_external_sealed_cohorts_manifest0.json": {
+      "bytes": 12831,
+      "exists": true,
+      "sha256": "4a85d533458bcfc944325af88c6d7fa825fd7bba22b9e812c6003c3cca726e19",
+      "source": "results_phase_z_tracked"
     },
     "logs/revive/crown_gates.log": {
       "bytes": 596,

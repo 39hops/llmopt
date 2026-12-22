@@ -1,0 +1,205 @@
+{
+  "experiment_id": "PHASE-Z1-Z2-DIAGNOSIS-AND-INVENTION-0",
+  "phase": "Z",
+  "tracks": [
+    "Z1",
+    "Z2"
+  ],
+  "claim_status": "PROVED_DIAGNOSIS_AND_BLIND_EXTERNAL_TRANSFER",
+  "evaluation_module": "llmopt/weightspace/phase_z1_z2_diagnosis_and_language_invention.py",
+  "evaluation_module_sha256": "1f99d8b3dcc9b43caf3880614d16dbacc55a8bd17ecff861decbdaf6c9c8d0d9",
+  "scipy_imported": false,
+  "runtime_s": 0.439,
+  "all_verdicts_pass": true,
+  "z1_diagnosis": {
+    "n_tasks": 32,
+    "n_correct": 32,
+    "by_kind_accuracy": {
+      "do_nothing_wins": "5/5",
+      "multi_remedy": "6/6",
+      "none_work": "5/5",
+      "single_remedy": "16/16"
+    },
+    "false_impossibility_declarations": 0,
+    "useless_escalations": 0,
+    "missed_easy_wins": 0,
+    "finite_exhaustion_distinct_from_impossibility": true,
+    "old_output_only_deterministic_postproc_ties_preserved": true,
+    "sample_rows": [
+      {
+        "task_id": "T_00",
+        "kind": "single_remedy",
+        "pred": "horizon",
+        "ok": true
+      },
+      {
+        "task_id": "T_01",
+        "kind": "single_remedy",
+        "pred": "horizon",
+        "ok": true
+      },
+      {
+        "task_id": "T_02",
+        "kind": "single_remedy",
+        "pred": "representation",
+        "ok": true
+      },
+      {
+        "task_id": "T_03",
+        "kind": "single_remedy",
+        "pred": "representation",
+        "ok": true
+      },
+      {
+        "task_id": "T_04",
+        "kind": "single_remedy",
+        "pred": "precision",
+        "ok": true
+      },
+      {
+        "task_id": "T_05",
+        "kind": "single_remedy",
+        "pred": "precision",
+        "ok": true
+      },
+      {
+        "task_id": "T_06",
+        "kind": "single_remedy",
+        "pred": "sensors",
+        "ok": true
+      },
+      {
+        "task_id": "T_07",
+        "kind": "single_remedy",
+        "pred": "sensors",
+        "ok": true
+      }
+    ]
+  },
+  "z2_language_invention": {
+    "split_sizes": {
+      "train_5v": 120,
+      "holdout_5v": 60,
+      "external_6v_9e": 48,
+      "external_7v_le8e": 10
+    },
+    "edit_operators_domain_agnostic": [
+      "E1_EXPOSE_INTERMEDIATE",
+      "E2_ADD_EQUALITY_CONSTRAINT",
+      "E3_TUPLE_PRODUCT_COMPOSE",
+      "E4_REORDER_AXES",
+      "E5_PARAMETERIZE_REPEAT",
+      "E6_ADD_MEMORY_SLOT"
+    ],
+    "arms": {
+      "1_old_language_more_compute": {
+        "n_measurements": 6,
+        "library_bytes": 210,
+        "eval_calls": null,
+        "failed_proposals_charged": null,
+        "wall_ms": null,
+        "train_5v": "0/120",
+        "holdout_5v": "0/60",
+        "external_6v_9e": "0/48",
+        "external_7v_le8e": "0/10"
+      },
+      "2_random_well_typed_edits": {
+        "n_measurements": 6,
+        "library_bytes": 497,
+        "eval_calls": null,
+        "failed_proposals_charged": null,
+        "wall_ms": null,
+        "train_5v": "39/120",
+        "holdout_5v": "22/60",
+        "external_6v_9e": "28/48",
+        "external_7v_le8e": "2/10"
+      },
+      "3_exhaustive_closure": {
+        "n_measurements": 3,
+        "library_bytes": 213,
+        "eval_calls": 7440,
+        "failed_proposals_charged": 111,
+        "wall_ms": 55.035,
+        "train_5v": "98/120",
+        "holdout_5v": "54/60",
+        "external_6v_9e": "22/48",
+        "external_7v_le8e": "4/10"
+      },
+      "4_z2_invented_edits": {
+        "n_measurements": 3,
+        "library_bytes": 213,
+        "eval_calls": 7440,
+        "failed_proposals_charged": 111,
+        "wall_ms": 57.121,
+        "train_5v": "98/120",
+        "holdout_5v": "54/60",
+        "external_6v_9e": "22/48",
+        "external_7v_le8e": "4/10"
+      },
+      "5_supplied_rich_grammar": {
+        "n_measurements": 10,
+        "library_bytes": 1018,
+        "eval_calls": null,
+        "failed_proposals_charged": null,
+        "wall_ms": null,
+        "train_5v": "4/120",
+        "holdout_5v": "5/60",
+        "external_6v_9e": "33/48",
+        "external_7v_le8e": "5/10"
+      },
+      "6_learned_router": {
+        "n_measurements": 3,
+        "library_bytes": 213,
+        "eval_calls": 3360,
+        "failed_proposals_charged": 45,
+        "wall_ms": 24.607,
+        "train_5v": "98/120",
+        "holdout_5v": "54/60",
+        "external_6v_9e": "22/48",
+        "external_7v_le8e": "4/10"
+      },
+      "7_router_with_reserved_fallback": {
+        "n_measurements": 3,
+        "library_bytes": 213,
+        "eval_calls": null,
+        "failed_proposals_charged": null,
+        "wall_ms": null,
+        "train_5v": "98/120",
+        "holdout_5v": "54/60",
+        "external_6v_9e": "22/48",
+        "external_7v_le8e": "4/10"
+      }
+    },
+    "z2_genealogy": [
+      {
+        "ast_sha256": "400a86274a240e4c",
+        "ancestor_sha256": "b70c169e6d2bd410",
+        "edit_operator": "E6_ADD_MEMORY_SLOT",
+        "is_new_primitive": true,
+        "train_new_pairs_separated": 82,
+        "ast_bytes": 85
+      },
+      {
+        "ast_sha256": "dff16300cc3f8274",
+        "ancestor_sha256": "3c969434230c94e2",
+        "edit_operator": "E2_ADD_EQUALITY_CONSTRAINT",
+        "is_new_primitive": true,
+        "train_new_pairs_separated": 13,
+        "ast_bytes": 43
+      },
+      {
+        "ast_sha256": "03d7cafed69d4979",
+        "ancestor_sha256": "75d250ad43ed619f",
+        "edit_operator": "E6_ADD_MEMORY_SLOT",
+        "is_new_primitive": true,
+        "train_new_pairs_separated": 3,
+        "ast_bytes": 85
+      }
+    ],
+    "primitives_created_vs_reused": {
+      "new_primitives": 3,
+      "new_compositions": 0
+    },
+    "external_cohort_accessed_only_after_freeze": true
+  }
+}

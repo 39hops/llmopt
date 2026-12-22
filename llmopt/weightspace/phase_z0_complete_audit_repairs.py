@@ -199,7 +199,7 @@ def run_z0_1_y5_complete_repair() -> dict[str, Any]:
     y5_rec = json.loads((REPO_ROOT / "logs" / "research_2026_12_21y" / "phase_y5_hidden_feedback_and_mechanism_separation0.json").read_text())
     g_fixture = y5_rec["mandatory_5v_ab_ambiguity_control"]["A"]
     rr12, tt12 = _z0_prop._walk_traces(g_fixture, 12)
-    rr8, tt8 = rr12[:8], tt12[:8]
+    _, tt8 = rr12[:8], tt12[:8]
     budget5 = {"n_vertices": 5, "max_edges": 7, "allow_self_loops": False, "require_all_reachable": True, "max_candidates": 64}
 
     # Pre-fix 1: empty menu [] in old phase_y5_blind_mechanism_proposer substitutes DEFAULT_QUERY_GRAMMAR (12 queries)!
@@ -1430,7 +1430,6 @@ def run_z0_7_y1_y2_y3_repairs() -> dict[str, Any]:
 
     # Y3 Post-fix: Causal prefix Hankel rank probe + non-oracle Fixed_Threshold (`direct` below 500, no min(d,c))
     rng = random.Random("z0-7-y3-causal")
-    true_ranks = []
     # Low-rank periodic sequence (rank 2) vs higher-rank Fibonacci-like (rank 4)
     p2 = [(i % 2) + 1 for i in range(20)]
     p4 = [1, 2, 3, 5]

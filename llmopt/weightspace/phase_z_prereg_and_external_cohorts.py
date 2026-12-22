@@ -33,8 +33,6 @@ import sys
 import time
 from typing import Any
 
-import numpy as np
-
 from llmopt.weightspace.phase_v3_joint_exported_triad import (
     _doc_5word_shingle_hashes,
     build_or_load_v3_sealed_corpus,

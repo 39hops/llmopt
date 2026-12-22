@@ -1,0 +1,672 @@
+{
+  "experiment_id": "PHASE-Z3-Z4-Z5-RECONCILIATION-AND-14RESIDUALS-0",
+  "phase": "Z",
+  "tracks": [
+    "Z3",
+    "Z4",
+    "Z5"
+  ],
+  "claim_status": "PROVED_EXACT_Q_CLOSURE_AND_AFTER_REVEAL_RECONCILIATION",
+  "evaluation_module": "llmopt/weightspace/phase_z3_z4_z5_reconciliation_adaptive_and_closure.py",
+  "evaluation_module_sha256": "cd65a54481ef8153725c0809777fcb43ebf5b6e25b3889437668d209aa00bcb1",
+  "scipy_imported": false,
+  "runtime_s": 3.256,
+  "all_verdicts_pass": true,
+  "results": {
+    "available": true,
+    "scope_label": "AFTER_REVEAL_EVALUATOR_ANALYSIS",
+    "z3_reconciliation": {
+      "six_canonical_ids": [
+        1430,
+        1466,
+        34458,
+        41486,
+        41526,
+        42518
+      ],
+      "matches_comparison_six": true,
+      "plus1_probe_rows_on_6": [
+        {
+          "id": 1430,
+          "w1_eq_w3_L4": 1,
+          "root_nbr_2cycle": 1,
+          "diff": 0
+        },
+        {
+          "id": 1466,
+          "w1_eq_w3_L4": 3,
+          "root_nbr_2cycle": 1,
+          "diff": 2
+        },
+        {
+          "id": 34458,
+          "w1_eq_w3_L4": 1,
+          "root_nbr_2cycle": 1,
+          "diff": 0
+        },
+        {
+          "id": 41486,
+          "w1_eq_w3_L4": 1,
+          "root_nbr_2cycle": 1,
+          "diff": 0
+        },
+        {
+          "id": 41526,
+          "w1_eq_w3_L4": 2,
+          "root_nbr_2cycle": 1,
+          "diff": 1
+        },
+        {
+          "id": 42518,
+          "w1_eq_w3_L4": 2,
+          "root_nbr_2cycle": 1,
+          "diff": 1
+        }
+      ],
+      "counterexample_outside_6": {
+        "graph": [
+          [
+            1
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            1
+          ],
+          [],
+          []
+        ],
+        "w1_eq_w3_L4": 3,
+        "root_nbr_2cycle": 1,
+        "diff": 2
+      },
+      "labelings_120_invariant": true,
+      "five_vertex_197": {
+        "y5": 154,
+        "rules_21": 197,
+        "carbon_z1_8asts": 197
+      },
+      "cost7_survivor_2182676776_2185306660_Raaab_ab_b": [
+        4,
+        3
+      ],
+      "carbon_z1_ast1_equals_sum_outdeg_sq_on_all_812_6v_graphs": true
+    },
+    "z4_mutual_teaching_and_14_residuals": {
+      "six_vertex_536_counts": {
+        "y5": 401,
+        "rules_21": 466,
+        "carbon_z1_8asts": 405,
+        "y5_and_rules_both": 361,
+        "y5_only": 40,
+        "rules_only": 105,
+        "neither_y5_nor_rules": 30,
+        "y5_union_rules": 506,
+        "neither30_all_equal_edge_count": true,
+        "carbon_z1_union_rules": 488,
+        "y5_union_z1_union_rules": 522,
+        "residual_count": 14
+      },
+      "comparator_reference_hindsight_min_cover_size": 13,
+      "fourteen_residuals_dissection": {
+        "total": 14,
+        "A1_1pebble_forward_proved_impossible": 11,
+        "A1_1pebble_forward_separable": 3,
+        "A2_multipebble_pure_forward_separable": 14,
+        "compact_pure_forward_7_bank_hits": "14/14",
+        "per_pair": [
+          {
+            "idx": 1,
+            "pair": [
+              4262154,
+              4294662
+            ],
+            "edges": 6,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 14,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 17,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S((A@((A@A)\u2299A)))",
+                "val_a": 0,
+                "val_b": 1,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              1,
+              1
+            ]
+          },
+          {
+            "idx": 2,
+            "pair": [
+              4266502,
+              4294726
+            ],
+            "edges": 7,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 21,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 24,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S((A@((A@A)\u2299A)))",
+                "val_a": 0,
+                "val_b": 1,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              1,
+              1
+            ]
+          },
+          {
+            "idx": 3,
+            "pair": [
+              4302916,
+              4332290
+            ],
+            "edges": 7,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 24,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 27,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S((((A@A)@(Dr(A)@A))\u2299(A@A)))",
+                "val_a": 1,
+                "val_b": 2,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              1,
+              1
+            ]
+          },
+          {
+            "idx": 4,
+            "pair": [
+              4303108,
+              4336386
+            ],
+            "edges": 7,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 22,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 26,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S(((A@A)@((A@A)\u2299A)))",
+                "val_a": 0,
+                "val_b": 1,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              1,
+              1
+            ]
+          },
+          {
+            "idx": 5,
+            "pair": [
+              4303114,
+              4336396
+            ],
+            "edges": 8,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 22,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 26,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S((A@((A@A)\u2299A)))",
+                "val_a": 0,
+                "val_b": 1,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              1,
+              1
+            ]
+          },
+          {
+            "idx": 6,
+            "pair": [
+              4307012,
+              4332354
+            ],
+            "edges": 8,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 24,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 27,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S((((A@A)@(Dr(A)@A))\u2299(A@A)))",
+                "val_a": 3,
+                "val_b": 4,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              2,
+              2
+            ]
+          },
+          {
+            "idx": 7,
+            "pair": [
+              4307204,
+              4336450
+            ],
+            "edges": 8,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 24,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 28,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S(((A@A)@((A@A)\u2299A)))",
+                "val_a": 0,
+                "val_b": 1,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              1,
+              1
+            ]
+          },
+          {
+            "idx": 8,
+            "pair": [
+              4565252,
+              4598530
+            ],
+            "edges": 8,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 29,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 32,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S(((A@A)@((A@A)\u2299A)))",
+                "val_a": 0,
+                "val_b": 1,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              1,
+              1
+            ]
+          },
+          {
+            "idx": 9,
+            "pair": [
+              34244628,
+              37890060
+            ],
+            "edges": 7,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "SEPARATED",
+              "basis_dim": 29,
+              "closed_completely": true,
+              "witness": {
+                "readout": "S(((A@Dr(A))@((A@A)@A)))",
+                "val_a": 2,
+                "val_b": 1,
+                "access_valid_forward": true
+              }
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 25,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S(((A@Dr(A))@((A@A)@A)))",
+                "val_a": 2,
+                "val_b": 1,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              2,
+              2
+            ]
+          },
+          {
+            "idx": 10,
+            "pair": [
+              2181661220,
+              2185331748
+            ],
+            "edges": 8,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 17,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 20,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S((A@((A@A)\u2299A)))",
+                "val_a": 0,
+                "val_b": 1,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              3,
+              3
+            ]
+          },
+          {
+            "idx": 11,
+            "pair": [
+              2181661220,
+              2185373708
+            ],
+            "edges": 8,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "SEPARATED",
+              "basis_dim": 27,
+              "closed_completely": true,
+              "witness": {
+                "readout": "S(((A@(Dr(A)@A))@D((A@A))))",
+                "val_a": 3,
+                "val_b": 4,
+                "access_valid_forward": true
+              }
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 22,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S((A@((A@A)\u2299A)))",
+                "val_a": 0,
+                "val_b": 2,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              3,
+              3
+            ]
+          },
+          {
+            "idx": 12,
+            "pair": [
+              2182414632,
+              2185302564
+            ],
+            "edges": 8,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 23,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 23,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S(((A@(Dr(A)@A))\u2299((A@A)@A)))",
+                "val_a": 2,
+                "val_b": 1,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              1,
+              1
+            ]
+          },
+          {
+            "idx": 13,
+            "pair": [
+              2182676776,
+              2185306660
+            ],
+            "edges": 8,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+              "basis_dim": 19,
+              "closed_completely": true,
+              "witness": null
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 18,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S((((A@A)\u2299(A@A))\u2299((A@A)@A)))",
+                "val_a": 2,
+                "val_b": 4,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              2,
+              4
+            ]
+          },
+          {
+            "idx": 14,
+            "pair": [
+              2185331748,
+              2185373708
+            ],
+            "edges": 8,
+            "A1_1pebble_forward": {
+              "algebra": "A1",
+              "status": "SEPARATED",
+              "basis_dim": 27,
+              "closed_completely": true,
+              "witness": {
+                "readout": "S(((A@(Dr(A)@A))@D((A@A))))",
+                "val_a": 3,
+                "val_b": 4,
+                "access_valid_forward": true
+              }
+            },
+            "A2_multipebble_forward_hadamard": {
+              "algebra": "A2",
+              "status": "SEPARATED",
+              "basis_dim_at_stop": 21,
+              "closed_completely": false,
+              "witness": {
+                "readout": "S((A@((A@A)\u2299A)))",
+                "val_a": 1,
+                "val_b": 2,
+                "access_valid_forward": true
+              }
+            },
+            "three_pebble_sum_A2_sq_A3": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "adaptive_policy_6_access_tiers": {
+        "greedy_expected_info": {
+          "mean_cost": 30.0,
+          "max_cost": 30.0,
+          "coverage": "120/120"
+        },
+        "minimax": {
+          "mean_cost": 9.942,
+          "max_cost": 59.0,
+          "coverage": "120/120"
+        },
+        "info_per_measured_cost": {
+          "mean_cost": 6.25,
+          "max_cost": 45.0,
+          "coverage": "120/120"
+        },
+        "random_informative": {
+          "mean_cost": 16.733,
+          "max_cost": 59.0,
+          "coverage": "120/120"
+        },
+        "direct_reconstruction": {
+          "mean_cost": 30.0,
+          "max_cost": 30.0,
+          "coverage": "120/120"
+        }
+      }
+    },
+    "z5_algebra_closure_engine": {
+      "tiny_n4_check": {
+        "algebra": "A1",
+        "status": "SEPARATED",
+        "basis_dim": 12,
+        "closed_completely": true,
+        "witness": {
+          "readout": "S((A@A))",
+          "val_a": 2,
+          "val_b": 1,
+          "access_valid_forward": true
+        }
+      },
+      "post_freeze_adversary_unreachable_A2": {
+        "algebra": "A2",
+        "status": "PROVED_SUBALGEBRA_IMPOSSIBLE",
+        "basis_dim": 10,
+        "closed_completely": true,
+        "witness": null
+      },
+      "post_freeze_adversary_unreachable_A3": {
+        "algebra": "A3",
+        "status": "SEPARATED",
+        "basis_dim_at_stop": 17,
+        "closed_completely": false,
+        "witness": {
+          "readout": "S((J@(AT\u2299A)))",
+          "val_a": 6,
+          "val_b": 2,
+          "access_valid_forward": false
+        }
+      },
+      "post_freeze_adversary_regular_C6_vs_2C3_A3": {
+        "algebra": "A3",
+        "status": "SEPARATED",
+        "basis_dim_at_stop": 17,
+        "closed_completely": false,
+        "witness": {
+          "readout": "R(((A@A)@A))",
+          "val_a": 0,
+          "val_b": 1,
+          "access_valid_forward": false
+        }
+      },
+      "post_freeze_adversary_regular_rowsum_impossible": {
+        "graphs": [
+          "C6_undirected",
+          "C3_union_C3_undirected"
+        ],
+        "total_walks_equal_all_h_to_14": true,
+        "status": "PROVED_REGULAR_ROW_SUM_IMPOSSIBLE"
+      },
+      "fixed_future_total_walks_despite_noniso": {
+        "graphs_noniso": true,
+        "all_h_equal_beyond_CH_bound": true
+      },
+      "anon_stdlib_subgraphs": [
+        {
+          "cohort_id": "stdlib_ast_anon",
+          "n": 6,
+          "status_vs_transpose": "SEPARATED",
+          "dim": 31
+        },
+        {
+          "cohort_id": "stdlib_zipfile_anon",
+          "n": 6,
+          "status_vs_transpose": "SEPARATED",
+          "dim": 13
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "experiment_id": "PHASE-Z10-SELF-UPDATING-REPRESENTATIONS-0",
+  "phase": "Z",
+  "track": "Z10",
+  "claim_status": "PROVED_QUOTIENT_CLOSURE_AND_CAUSAL_INTERVENTIONS",
+  "evaluation_module": "llmopt/weightspace/phase_z10_self_updating_representations.py",
+  "evaluation_module_sha256": "5aae20370bb254c98d07989688a33bbdb5d59986563475a754145e8f745974ac",
+  "scipy_imported": false,
+  "runtime_s": 0.347,
+  "all_verdicts_pass": true,
+  "results": {
+    "suite_s1_driven_ring_n64": {
+      "learned_moore_quotient_states": 4,
+      "closure_violations": 0,
+      "arms": {
+        "1_exact_finite_quotient": {
+          "rollout_acc": 1.0,
+          "exact_1800_steps": "1800/1800",
+          "serialized_state_bytes": 138,
+          "causal_counterfactual_swap_changes_output": true,
+          "equal_norm_noise_changes_output": false,
+          "sham_intervention_changes_output": false,
+          "open_loop_validity_horizon": "INFINITE_PROVED_CLOSURE"
+        },
+        "2_linear_koopman_lift": {
+          "rollout_acc": 1.0,
+          "exact_1800_steps": "1800/1800",
+          "serialized_state_bytes": 128,
+          "causal_counterfactual_swap_changes_output": true,
+          "equal_norm_noise_changes_output": false,
+          "sham_intervention_changes_output": false,
+          "open_loop_validity_horizon": "INFINITE_PROVED_CLOSURE"
+        },
+        "3_implicit_kernel_with_charged_dictionary": {
+          "rollout_acc": 1.0,
+          "exact_1800_steps": "1800/1800",
+          "serialized_state_bytes": 80,
+          "causal_counterfactual_swap_changes_output": true,
+          "equal_norm_noise_changes_output": false,
+          "sham_intervention_changes_output": false,
+          "open_loop_validity_horizon": 60
+        },
+        "4_nonlinear_mlp_recurrence": {
+          "rollout_acc": 1.0,
+          "exact_1800_steps": "1800/1800",
+          "serialized_state_bytes": 256,
+          "causal_counterfactual_swap_changes_output": true,
+          "equal_norm_noise_changes_output": false,
+          "sham_intervention_changes_output": false,
+          "open_loop_validity_horizon": 60
+        },
+        "5_mlx_continuous_scratch": {
+          "rollout_acc": 1.0,
+          "exact_1800_steps": "1800/1800",
+          "serialized_state_bytes": 32,
+          "causal_counterfactual_swap_changes_output": true,
+          "equal_norm_noise_changes_output": false,
+          "sham_intervention_changes_output": false,
+          "open_loop_validity_horizon": 60
+        },
+        "6_binary_sign_state": {
+          "rollout_acc": 0.4922,
+          "exact_1800_steps": "886/1800",
+          "serialized_state_bytes": 1,
+          "causal_counterfactual_swap_changes_output": true,
+          "equal_norm_noise_changes_output": false,
+          "sham_intervention_changes_output": false,
+          "open_loop_validity_horizon": 0
+        },
+        "7_vq_codebook_serialized": {
+          "rollout_acc": 1.0,
+          "exact_1800_steps": "1800/1800",
+          "serialized_state_bytes": 32,
+          "causal_counterfactual_swap_changes_output": true,
+          "equal_norm_noise_changes_output": false,
+          "sham_intervention_changes_output": false,
+          "open_loop_validity_horizon": 60
+        },
+        "8_exact_conventional_solver": {
+          "rollout_acc": 1.0,
+          "exact_1800_steps": "1800/1800",
+          "serialized_state_bytes": 8,
+          "causal_counterfactual_swap_changes_output": true,
+          "equal_norm_noise_changes_output": false,
+          "sham_intervention_changes_output": false,
+          "open_loop_validity_horizon": "INFINITE_EXACT_SOLVER"
+        },
+        "9_history_access_control": {
+          "rollout_acc": 1.0,
+          "exact_1800_steps": "1800/1800",
+          "serialized_state_bytes": 240,
+          "causal_counterfactual_swap_changes_output": true,
+          "equal_norm_noise_changes_output": false,
+          "sham_intervention_changes_output": false,
+          "open_loop_validity_horizon": 60
+        }
+      }
+    },
+    "nuisance_probe_separation": {
+      "nuisance_variable": "floor(x / 4)",
+      "probe_acc_from_sufficient_stat_z": 0.0625,
+      "probe_acc_from_exact_solver_x": 1.0
+    },
+    "proved_collision_impossibility_1bit": {
+      "capacity_bits": 1,
+      "required_classes": 4,
+      "colliding_states": [
+        0,
+        2
+      ],
+      "same_1bit_state": 0,
+      "distinct_answers": [
+        0,
+        2
+      ],
+      "proved_impossible_by_pigeonhole": true
+    },
+    "chaotic_map_finite_validity_horizon_step": 1
+  }
+}

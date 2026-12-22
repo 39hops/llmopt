@@ -1,0 +1,159 @@
+{
+  "experiment_id": "PHASE-Z16-EXECUTABLE-VERDICTS-AND-LEAN-0",
+  "phase": "Z",
+  "track": "Z16",
+  "claim_status": "PROVED_LEAN4_KERNEL_AND_13_MUTATION_REJECTION",
+  "evaluation_module": "llmopt/weightspace/phase_z16_executable_verdicts_and_lean.py",
+  "evaluation_module_sha256": "0bfc7a4b2a5c596069080bab6da8307edcc8ccc92e83df7a351bd0042380aa28",
+  "scipy_imported": false,
+  "runtime_s": 0.301,
+  "all_verdicts_pass": true,
+  "results": {
+    "clean_bundle_verdict": {
+      "overall_verdict": "VERIFIED",
+      "reasons": [],
+      "fallback_triggered": false,
+      "sub_verdicts": {
+        "mathematical_identity": "PASS",
+        "implementation_equivalence": "PASS",
+        "dataset_scope": "PASS",
+        "hardware_speed": "SEPARATE_MEASUREMENT_NOT_IMPLIED_BY_IDENTITY"
+      }
+    },
+    "thirteen_negative_mutations": {
+      "missing_edge": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "STALE_OR_CORRUPTED_ANCESTOR_HASH",
+          "EDGE_COUNT_MISMATCH"
+        ],
+        "fallback_triggered": true
+      },
+      "swapped_direction": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "SWAPPED_OR_UNDIRECTED_MODE"
+        ],
+        "fallback_triggered": true
+      },
+      "hidden_input": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "HIDDEN_OR_OVERLAPPED_INPUT_TARGET"
+        ],
+        "fallback_triggered": true
+      },
+      "mislabeled_split": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "MISLABELED_SPLIT"
+        ],
+        "fallback_triggered": true
+      },
+      "empty_predictions": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "EMPTY_PREDICTIONS",
+          "CORRUPTED_ANSWER"
+        ],
+        "fallback_triggered": true
+      },
+      "duplicate_benchmark": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "DUPLICATE_BENCHMARK_SIGNATURE"
+        ],
+        "fallback_triggered": true
+      },
+      "bad_recurrence_coeff": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "BAD_RECURRENCE_COEFF"
+        ],
+        "fallback_triggered": true
+      },
+      "impossible_guard": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "IMPOSSIBLE_GUARD"
+        ],
+        "fallback_triggered": true
+      },
+      "nonfinite_interval": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "NONFINITE_OR_INVALID_INTERVAL"
+        ],
+        "fallback_triggered": true
+      },
+      "stale_ancestor_hash": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "STALE_OR_CORRUPTED_ANCESTOR_HASH"
+        ],
+        "fallback_triggered": true
+      },
+      "wrong_operator": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "WRONG_OPERATOR"
+        ],
+        "fallback_triggered": true
+      },
+      "wrong_seed": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "WRONG_SEED"
+        ],
+        "fallback_triggered": true
+      },
+      "corrupted_answer": {
+        "verdict": "REJECTED",
+        "reasons": [
+          "CORRUPTED_ANSWER"
+        ],
+        "fallback_triggered": true
+      }
+    },
+    "all_13_rejected": true,
+    "relabeling_invariance_120_of_120": true,
+    "lean_pz_cert_1_to_8": {
+      "theorem_names": [
+        "pz_cert_1_empty_menu_cardinality_zero",
+        "pz_cert_2_mandelbrot_4way_partition_1200",
+        "pz_cert_3_period2_affine_involution_n13",
+        "pz_cert_4_period2_affine_involution_n17",
+        "pz_cert_5_cardioid_p2_bulb_exact_scale",
+        "pz_cert_6_14_residual_split_11_plus_3",
+        "pz_cert_7_pigeonhole_4classes_exceeds_1bit",
+        "pz_cert_8_z16_13_mutations_accounted"
+      ],
+      "cumulative_propositions": 292,
+      "previous_cumulative": 284,
+      "live_check": {
+        "available": true,
+        "returncode": 0,
+        "stderr_len": 0,
+        "stderr_preview": "",
+        "stdout_axioms_lines": [
+          "'pz_cert_1_empty_menu_cardinality_zero' does not depend on any axioms",
+          "'pz_cert_2_mandelbrot_4way_partition_1200' does not depend on any axioms",
+          "'pz_cert_3_period2_affine_involution_n13' depends on axioms: [propext, Quot.sound]",
+          "'pz_cert_4_period2_affine_involution_n17' depends on axioms: [propext, Quot.sound]",
+          "'pz_cert_5_cardioid_p2_bulb_exact_scale' does not depend on any axioms",
+          "'pz_cert_6_14_residual_split_11_plus_3' does not depend on any axioms",
+          "'pz_cert_7_pigeonhole_4classes_exceeds_1bit' does not depend on any axioms",
+          "'pz_cert_8_z16_13_mutations_accounted' does not depend on any axioms"
+        ],
+        "zero_sorry": true,
+        "zero_native_decide": true,
+        "verified_8_of_8": true
+      }
+    },
+    "axiom_cpp23_check": {
+      "available": true,
+      "interface_version": 11,
+      "involution_check": "EXACT_IDENTITY"
+    }
+  }
+}
