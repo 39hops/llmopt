@@ -1,0 +1,165 @@
+{
+  "date_utc": "2026-12-22",
+  "exposed_packets_isolated": [
+    "AD2.1",
+    "AD2.2",
+    "AD2.3"
+  ],
+  "protocol_id": "phase_ad_followup2_blind_selector_and_acquisition_transfer_v1",
+  "track_a_selector_transfer": {
+    "adam_lr": 0.045,
+    "adam_steps": 900,
+    "consensus_disagreement_rule": {
+      "fallback_action": "prefer_lower_anchor_flip_between_auto_and_confidence_or_raw",
+      "max_anchor_flip_without_consensus": 0.08,
+      "max_effective_shrinkage_gap": 0.35
+    },
+    "frozen_selector_arms": [
+      "raw",
+      "full_centering",
+      "ad22_auto_scores_only",
+      "scalar_isotropic_shrinkage",
+      "anisotropic_per_axis_shrinkage",
+      "true_orthogonal_projector_only",
+      "matched_within_axis_random_deletion",
+      "normalized_confidence_baseline",
+      "consensus_disagreement_fallback"
+    ],
+    "paired_seeds": [
+      510101,
+      510102,
+      510103,
+      510104
+    ],
+    "tasks": [
+      {
+        "classes": 18,
+        "family": "non_cyclic_abelian_group",
+        "id": "Z3xZ6_18",
+        "shape": [
+          18,
+          18
+        ]
+      },
+      {
+        "classes": 12,
+        "family": "non_abelian_alternating_group",
+        "id": "AltA4_12",
+        "shape": [
+          12,
+          12
+        ]
+      },
+      {
+        "classes": 11,
+        "family": "asymmetric_second_operand_main_effect",
+        "id": "ColFloorDiv2_22",
+        "shape": [
+          22,
+          22
+        ]
+      },
+      {
+        "classes": 8,
+        "family": "distance_band_adversarial_proxy_test",
+        "id": "ClippedAbsDiff7_22",
+        "shape": [
+          22,
+          22
+        ]
+      },
+      {
+        "classes": 26,
+        "family": "partial_row_override_plus_cyclic",
+        "id": "RowGatedMix_26",
+        "shape": [
+          26,
+          26
+        ]
+      },
+      {
+        "classes": 26,
+        "family": "nonlinear_row_cyclic_interaction",
+        "id": "QuadRowCyclicCol_26",
+        "shape": [
+          26,
+          26
+        ]
+      },
+      {
+        "classes": 18,
+        "family": "rectangular_domain_interaction",
+        "id": "RectMod18_18x24",
+        "shape": [
+          18,
+          24
+        ]
+      },
+      {
+        "classes": 2,
+        "family": "noisy_linear_inequality_main_effect",
+        "id": "NoisyThreshold_22",
+        "shape": [
+          22,
+          22
+        ]
+      },
+      {
+        "classes": 28,
+        "family": "non_associative_switched_latin",
+        "id": "SwitchedLatin_28",
+        "shape": [
+          28,
+          28
+        ]
+      }
+    ],
+    "unordered_train_fraction": 0.75,
+    "weight_decay": 0.0001,
+    "width_d": 64
+  },
+  "track_b_deduction_and_acquisition_transfer": {
+    "fresh_table_families": [
+      {
+        "id": "Relabeled_Z20_SuppliedAssoc",
+        "n": 20,
+        "promise_mode": "SUPPLIED_SYM_LATIN_ASSOC"
+      },
+      {
+        "id": "Relabeled_Z35_SuppliedAssoc",
+        "n": 35,
+        "promise_mode": "SUPPLIED_SYM_LATIN_ASSOC"
+      },
+      {
+        "id": "HiddenSwitched_Latin28_WeakPromise",
+        "n": 28,
+        "promise_mode": "SUPPLIED_SYM_LATIN_ONLY"
+      },
+      {
+        "id": "HiddenSwitched_Latin20_GuessedAssocAudited",
+        "n": 20,
+        "promise_mode": "GUESSED_ASSOC_WITH_AUDIT_FENCE"
+      },
+      {
+        "id": "IndependentIsotopy_Z20_NoSharedVocab",
+        "n": 20,
+        "promise_mode": "SUPPLIED_GENERAL_LATIN_ONLY"
+      },
+      {
+        "id": "OutOfFamily_MaxTable20_LatinAudit",
+        "n": 20,
+        "promise_mode": "GUESSED_LATIN_WITH_AUDIT_FENCE"
+      }
+    ],
+    "frozen_acquisition_policies": [
+      "fixed_random_batch",
+      "skip_already_deduced",
+      "focus_nearly_solved_lines",
+      "active_completion_disagreement"
+    ],
+    "seed_base": 940000,
+    "trials_per_family": 30,
+    "unordered_budget_fraction": 0.15,
+    "unverified_deduction_as_training_label_allowed": false
+  }
+}

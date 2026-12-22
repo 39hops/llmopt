@@ -297,7 +297,11 @@ def train_one_layer_relu_table(
             G_tr /= float(m_tr)
 
             gW = G_tr.T @ H_cnt[tr_a, tr_b, :] + weight_decay * W
-            gB = G_tr.sum(axis=0)  # zero-bias invariant, kept for optimizer state parity
+            # AUDIT NOTE (AD2.3 §4): sum over training examples (axis=0) is NONZERO on partial splits, so
+            # updating B optimizes softmax(D(H)W^T + B) while eval double-centering cancels B (D(HW^T + B) = D(H)W^T).
+            # Kept unchanged here to preserve historical receipt reproduction; see phase_ad_followup1_bias_and_locus_repairs.py
+            # for the clean `omit_B_throughout`, `train_and_keep_B`, and `train_with_B_drop_at_eval` comparison.
+            gB = G_tr.sum(axis=0)
             gH_cnt_full = np.zeros((n, n, d), dtype=np.float64)
             np.add.at(gH_cnt_full, (tr_a, tr_b, slice(None)), G_tr @ W)
             # Adjoint of two-way centering is itself (orthogonal projection)!
@@ -468,7 +472,8 @@ def run_phase_ad2(
                         targets = base_targets
                     sp = make_unordered_fraction_split(n, 0.70, sp_seed, targets)
 
-                    # Dev-only weight-decay selection (using raw dev accuracy for raw model, centered dev accuracy for training-time centered)
+                    # AUDIT NOTE (AD2.3 §4): raw model selects `best_wd` on `dev` and passes that same `best_wd`
+                    # to `tc_net` below; see `phase_ad_followup1_bias_and_locus_repairs.py` for independent centered dev tuning.
                     best_raw_net = None
                     best_dev_sc = -1.0
                     best_wd = 1e-4
