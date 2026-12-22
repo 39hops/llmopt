@@ -1,0 +1,82 @@
+{
+  "experiment_id": "MOD-ADD-UNIVERSAL-WIDTH3-CROSSVAL-0",
+  "date_utc": "2026-12-22",
+  "precomparison_frozen_branch": "feat/mod-add-universal-width3-lean4",
+  "precomparison_frozen_commit": "d5bcdfa2d7d8081810f1003ebd6bcad0a7a14ca8",
+  "crossval_branch": "feat/mod-add-universal-width3-crossval",
+  "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "lean_commit": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+  "mathlib_real_basic_sha256": "b1dde0e82be30e8a9ca87b23c46d04afc92be61818622ba6d4603daa4d4a9f70",
+  "modules": {
+    "ModAddMinWidth.lean": {
+      "lines": 4396,
+      "bytes": 236031,
+      "sha256": "f5edf897505ac49e07f50e0713c9302985ec26142820e245aace03e96e83c875",
+      "warning_as_error": "PASS",
+      "leanchecker_replay": "PASS",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "AB12_Universal.lean": {
+      "lines": 3045,
+      "bytes": 124482,
+      "sha256": "e42f60b2aa737b3bc1b81863fbe9d3a496359cbe6cb6ecb4727d063b8665068c",
+      "warning_as_error": "PASS",
+      "leanchecker_replay": "PASS",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "FiniteWidth.lean": {
+      "lines": 94,
+      "bytes": 3453,
+      "sha256": "90fdd0a3682b0238c10b695f164a0c1edd70b378f4b6a0ef318db9a32bf42ceb",
+      "warning_as_error": "PASS",
+      "leanchecker_replay": "PASS",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "RealWidth.lean": {
+      "lines": 97,
+      "bytes": 3716,
+      "sha256": "0cedf01693c6d945bb4004dc0f2f0e7268deeb2def03558e0f3eaf0d2996e7eb",
+      "warning_as_error": "PASS",
+      "leanchecker_replay": "PASS",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "PriorityWidth.lean": {
+      "lines": 129,
+      "bytes": 5423,
+      "sha256": "783d2c7100183d9a6b3196c68ef3094bbd4d6b91f2706741bf8734fbaacd17cb",
+      "warning_as_error": "PASS",
+      "leanchecker_replay": "PASS",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "ModAddWidthBridge.lean": {
+      "lines": 1118,
+      "bytes": 53562,
+      "sha256": "96793cf997ed0692f543e69e84702357167c99bd9a20ed450eb8b423097cfd28",
+      "warning_as_error": "PASS",
+      "leanchecker_replay": "PASS",
+      "bridge_uses_width_theorems": false,
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  },
+  "preserved_first_attempt_diagnostic": {
+    "command": "verify.py scratch/leancheck/.lake/packages/mathlib",
+    "diagnostic": "RealWidth.lean:1:0: error: unknown module prefix 'Batteries'",
+    "root_cause": "Nested Lake dependency mathlib/.lake/packages lacked links to parent scratch/leancheck/.lake/packages built transitive dependencies when Real/Basic.olean already existed.",
+    "resolution": "Linked 8 pre-built transitive Lake package directories under gitignored mathlib/.lake/packages; unmodified verify.py then passed all 4 compilations, 13 axiom checks, and 4 leanchecker -v replays."
+  },
+  "sharpness_witnesses_verified": {
+    "mod2_relu_width2": "LEAN_AND_PYTHON_VERIFIED",
+    "mod3_cos_width2": "PYTHON_VERIFIED",
+    "two_hidden_layer_relu_width_2_2_all_p_ge_2": "LEAN_AND_PYTHON_VERIFIED",
+    "direct_additive_skip_width2_mod3_int": "LEAN_AND_PYTHON_VERIFIED",
+    "direct_additive_skip_width0_impossible_all_p_ge_2": "LEAN_VERIFIED",
+    "weak_maximizer_width0_ambiguous": "LEAN_VERIFIED",
+    "fixed_priority_argmax_width3_real_and_int": "LEAN_VERIFIED"
+  },
+  "governance": {
+    "pr33_unmerged": true,
+    "mod5_claim_ledger_status": "ON_HOLD_PENDING_EXTERNAL_REVIEW",
+    "receipt_lock_paths": 1418,
+    "external_publication": false
+  }
+}

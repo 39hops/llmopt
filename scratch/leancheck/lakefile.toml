@@ -7,3 +7,21 @@ scope = "leanprover-community"
 
 [[lean_lib]]
 name = "Certs"
+
+[[lean_lib]]
+name = "AB12_Universal"
+
+[[lean_lib]]
+name = "FiniteWidth"
+
+[[lean_lib]]
+name = "RealWidth"
+
+[[lean_lib]]
+name = "PriorityWidth"
+
+[[lean_lib]]
+name = "ModAddMinWidth"
+
+[[lean_lib]]
+name = "ModAddWidthBridge"
