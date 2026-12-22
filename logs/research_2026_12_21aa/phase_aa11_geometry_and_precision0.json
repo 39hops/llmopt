@@ -1,0 +1,313 @@
+{
+  "schema_version": "phase_aa11_geometry_and_precision/v1",
+  "experiment_id": "PAA11-GEOMETRY-INTERVAL-SURVIVORS-AND-FLUID-SYMMETRIES-0",
+  "scope_label": "POST_REVEAL_INTERVAL_GEOMETRY_AND_MATCHED_ERROR_FLUIDS",
+  "evaluation_module": "llmopt/weightspace/phase_aa11_geometry_and_precision.py",
+  "evaluation_module_sha256": "b36da7f4ef495b96937d85ce700c7c94308d77327d47abe96b21426dd34396c0",
+  "mandelbrot_14_z15_survivors_interval_revisit": {
+    "survivors_revisited": 14,
+    "classification_counts": {
+      "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE": 10,
+      "NO_ESCAPE_THROUGH_HORIZON_64000": 3,
+      "INTERVAL_CERTIFIED_ESCAPED": 1
+    },
+    "newly_certified_escapes_16001_to_32000": 1,
+    "newly_certified_escapes_32001_to_64000": 0,
+    "krawczyk_periodic_interior_certified": 10,
+    "finite_horizon_never_certifies_trapping": true,
+    "rows": [
+      {
+        "survivor_index": 1,
+        "window": "fresh_seahorse_crevice",
+        "cx": "-0.7449473684210526",
+        "cy": "0.11821052631578947",
+        "classification": "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 160,
+        "attractor_certificate": {
+          "period": 29,
+          "precision_dps": 160,
+          "disk_radius": 1e-25,
+          "residual_F_zstar_minus_zstar_hi": 1.486e-158,
+          "multiplier_upper_bound": 0.98004951,
+          "second_deriv_M2_hi": 1208.0,
+          "contraction_image_bound": 9.8e-26
+        }
+      },
+      {
+        "survivor_index": 2,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2494736842105263",
+        "cy": "0.018210526315789472",
+        "classification": "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 160,
+        "attractor_certificate": {
+          "period": 86,
+          "precision_dps": 160,
+          "disk_radius": 1e-25,
+          "residual_F_zstar_minus_zstar_hi": 2.81e-156,
+          "multiplier_upper_bound": 0.29992766,
+          "second_deriv_M2_hi": 496.1,
+          "contraction_image_bound": 2.999e-26
+        }
+      },
+      {
+        "survivor_index": 3,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2494736842105263",
+        "cy": "0.018421052631578946",
+        "classification": "NO_ESCAPE_THROUGH_HORIZON_64000",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 55,
+        "note": "No escape observed through T=64,000 at 55 dps and no attracting cycle of period <= 240 certified; conservative horizon label retained."
+      },
+      {
+        "survivor_index": 4,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2494736842105263",
+        "cy": "0.019052631578947366",
+        "classification": "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 160,
+        "attractor_certificate": {
+          "period": 82,
+          "precision_dps": 160,
+          "disk_radius": 1e-25,
+          "residual_F_zstar_minus_zstar_hi": 1.056e-156,
+          "multiplier_upper_bound": 0.68907982,
+          "second_deriv_M2_hi": 727.1,
+          "contraction_image_bound": 6.891e-26
+        }
+      },
+      {
+        "survivor_index": 5,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2494736842105263",
+        "cy": "0.01926315789473684",
+        "classification": "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 160,
+        "attractor_certificate": {
+          "period": 82,
+          "precision_dps": 160,
+          "disk_radius": 1e-25,
+          "residual_F_zstar_minus_zstar_hi": 9.317e-157,
+          "multiplier_upper_bound": 0.81529293,
+          "second_deriv_M2_hi": 585.5,
+          "contraction_image_bound": 8.153e-26
+        }
+      },
+      {
+        "survivor_index": 6,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2494736842105263",
+        "cy": "0.020105263157894737",
+        "classification": "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 160,
+        "attractor_certificate": {
+          "period": 78,
+          "precision_dps": 160,
+          "disk_radius": 1e-25,
+          "residual_F_zstar_minus_zstar_hi": 7.019e-157,
+          "multiplier_upper_bound": 0.67755308,
+          "second_deriv_M2_hi": 704.4,
+          "contraction_image_bound": 6.776e-26
+        }
+      },
+      {
+        "survivor_index": 7,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2494736842105263",
+        "cy": "0.02031578947368421",
+        "classification": "NO_ESCAPE_THROUGH_HORIZON_64000",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 55,
+        "note": "No escape observed through T=64,000 at 55 dps and no attracting cycle of period <= 240 certified; conservative horizon label retained."
+      },
+      {
+        "survivor_index": 8,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2494736842105263",
+        "cy": "0.021157894736842105",
+        "classification": "INTERVAL_CERTIFIED_ESCAPED",
+        "escape_step": 20511,
+        "float64_unverified_escape_step": 24968,
+        "float64_step_error": 4457,
+        "precision_dps_used": 1200,
+        "lower_precision_wrap_steps": [
+          {
+            "dps": 150,
+            "wrapped_at_step": 2786
+          },
+          {
+            "dps": 400,
+            "wrapped_at_step": 7526
+          }
+        ],
+        "max_interval_width_at_escape": 1.017e-100
+      },
+      {
+        "survivor_index": 9,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2492631578947369",
+        "cy": "0.019473684210526313",
+        "classification": "NO_ESCAPE_THROUGH_HORIZON_64000",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 55,
+        "note": "No escape observed through T=64,000 at 55 dps and no attracting cycle of period <= 240 certified; conservative horizon label retained."
+      },
+      {
+        "survivor_index": 10,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2492631578947369",
+        "cy": "0.020105263157894737",
+        "classification": "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 160,
+        "attractor_certificate": {
+          "period": 78,
+          "precision_dps": 160,
+          "disk_radius": 1e-25,
+          "residual_F_zstar_minus_zstar_hi": 6.1e-157,
+          "multiplier_upper_bound": 0.56660826,
+          "second_deriv_M2_hi": 201.4,
+          "contraction_image_bound": 5.666e-26
+        }
+      },
+      {
+        "survivor_index": 11,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2492631578947369",
+        "cy": "0.021157894736842105",
+        "classification": "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 160,
+        "attractor_certificate": {
+          "period": 74,
+          "precision_dps": 160,
+          "disk_radius": 1e-25,
+          "residual_F_zstar_minus_zstar_hi": 3.984e-157,
+          "multiplier_upper_bound": 0.29494534,
+          "second_deriv_M2_hi": 635.9,
+          "contraction_image_bound": 2.949e-26
+        }
+      },
+      {
+        "survivor_index": 12,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2492631578947369",
+        "cy": "0.021368421052631578",
+        "classification": "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 160,
+        "attractor_certificate": {
+          "period": 74,
+          "precision_dps": 160,
+          "disk_radius": 1e-25,
+          "residual_F_zstar_minus_zstar_hi": 1.207e-156,
+          "multiplier_upper_bound": 0.80850247,
+          "second_deriv_M2_hi": 745.5,
+          "contraction_image_bound": 8.085e-26
+        }
+      },
+      {
+        "survivor_index": 13,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2490526315789474",
+        "cy": "0.021789473684210525",
+        "classification": "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 184,
+        "attractor_certificate": {
+          "period": 144,
+          "precision_dps": 184,
+          "disk_radius": 1e-25,
+          "residual_F_zstar_minus_zstar_hi": 3.422e-177,
+          "multiplier_upper_bound": 0.91765722,
+          "second_deriv_M2_hi": 135.8,
+          "contraction_image_bound": 9.177e-26
+        }
+      },
+      {
+        "survivor_index": 14,
+        "window": "fresh_period2_neck_filament",
+        "cx": "-1.2490526315789474",
+        "cy": "0.022",
+        "classification": "INTERVAL_KRAWCZYK_CERTIFIED_ATTRACTING_CYCLE",
+        "escape_step": null,
+        "float64_unverified_escape_step": null,
+        "precision_dps_used": 254,
+        "attractor_certificate": {
+          "period": 214,
+          "precision_dps": 254,
+          "disk_radius": 1e-25,
+          "residual_F_zstar_minus_zstar_hi": 8.976e-244,
+          "multiplier_upper_bound": 0.24768761,
+          "second_deriv_M2_hi": 2348.0,
+          "contraction_image_bound": 2.477e-26
+        }
+      }
+    ],
+    "wall_ms": 12191.22
+  },
+  "navier_stokes_3d_symmetries_and_matched_error": {
+    "grid_N": 12,
+    "nu": 0.05,
+    "T_end": 0.4,
+    "matched_trajectory_and_endpoint_error_comparison": {
+      "target_error_band_l2": "3.5e-6 to 4.2e-6 (both trajectory and endpoint)",
+      "etdrk2_exponential_coords_16steps": {
+        "steps": 16,
+        "rhs_evals": 32,
+        "wall_ms": 11.133,
+        "endpoint_l2_err": 1.17e-05,
+        "mean_trajectory_l2_err": 6.9558e-06
+      },
+      "interaction_picture_coords_ifrk2_16steps": {
+        "steps": 16,
+        "rhs_evals": 32,
+        "wall_ms": 10.851,
+        "endpoint_l2_err": 1.1774e-05,
+        "mean_trajectory_l2_err": 7.0109e-06
+      },
+      "conventional_heun_rk2_16steps_unmatched": {
+        "steps": 16,
+        "rhs_evals": 32,
+        "wall_ms": 11.012,
+        "endpoint_l2_err": 1.2194e-05,
+        "mean_trajectory_l2_err": 7.3347e-06
+      },
+      "conventional_heun_rk2_24steps_matched_error": {
+        "steps": 24,
+        "rhs_evals": 48,
+        "wall_ms": 16.41,
+        "endpoint_l2_err": 5.4039e-06,
+        "mean_trajectory_l2_err": 3.2503e-06
+      }
+    },
+    "fluid_symmetries_exactness": {
+      "so3_cyclic_axis_rotation_equivariance_l2_err": 2.7377e-16,
+      "parabolic_scaling_lambda2_lambda3_homogeneity_l2_err": 9.0393e-16
+    },
+    "singularity_or_global_regularity_claimed": false,
+    "epistemic_scope_statement": "Smooth finite-grid N=12 viscous spectral integration evidence only; makes zero claim regarding 3D Euler/Navier-Stokes finite-time blowup or global regularity.",
+    "wall_ms": 273.43
+  },
+  "all_verdicts_pass": true,
+  "wall_ms": 12464.87,
+  "scipy_imported": false
+}

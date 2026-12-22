@@ -1,6 +1,19 @@
 {
   "schema_version": "phase_aa_full_relay_prereg/v1",
   "prereg_id": "phase-aa-full-relay-2026-12-21aa",
+  "results_id": "PHASE-AA-FULL-RELAY-2026-12-21AA",
+  "receipts": [
+    "logs/research_2026_12_21aa/phase_aa0_evidence_chain_repair0.json",
+    "logs/research_2026_12_21aa/phase_aa1_aa2_pilot_and_joint_laws0.json",
+    "logs/research_2026_12_21aa/phase_aa3_conditional_memory_and_switching0.json",
+    "logs/research_2026_12_21aa/phase_aa4_aa5_causal_c_and_memory_banks0.json",
+    "logs/research_2026_12_21aa/phase_aa6_aa7_fourteen_timing_and_pricing0.json",
+    "logs/research_2026_12_21aa/phase_aa8_aa9_neural_transfer_and_quotients0.json",
+    "logs/research_2026_12_21aa/phase_aa10_metal_10seed_confirmation0.json",
+    "logs/research_2026_12_21aa/phase_aa11_geometry_and_precision0.json",
+    "logs/research_2026_12_21aa/phase_aa12_executable_lean_axiom0.json",
+    "logs/research_2026_12_21aa/phase_aa13_sealed_joint_challenge0.json"
+  ],
   "base_freeze_commits": {
     "pretest_freeze": "2ae0c4f909eeb2bbfc11d1ba92c2e28389980c90",
     "posttest_evaluation": "7bafff1d103c82f4fc502795ea56b38ec3f33d88"

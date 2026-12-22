@@ -1,0 +1,2360 @@
+{
+  "schema_version": "phase_aa6_aa7_fourteen_timing_and_pricing/v1",
+  "experiment_id": "PAA6-PAA7-FOURTEEN-TIMING-AND-PRICING-0",
+  "scope_label": "POST_REVEAL_RATIONAL_GF_TIMING_AND_SENSOR_PRICING",
+  "evaluation_module": "llmopt/weightspace/phase_aa6_aa7_fourteen_timing_and_pricing.py",
+  "evaluation_module_sha256": "6a07643717480fb498c89beb9305e60bdd1fbee55b2c7e17e49b675aefb8060a",
+  "aa6_measurement_timing_and_generating_functions": {
+    "fourteen_pairs_reproduced": true,
+    "schedule_15x14_transpose_assisted": [
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -2,
+        1,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -1,
+        -2,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -1,
+        -4,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -2,
+        -8,
+        -2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -3,
+        0,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -4,
+        -16,
+        -4,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -5,
+        0,
+        -5,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -7,
+        -32,
+        -7,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -9,
+        0,
+        -9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -12,
+        -64,
+        -12,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -16,
+        0,
+        -16,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -21,
+        -128,
+        -21,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "schedule_15x14_pure_forward_a2": [
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -2,
+        1,
+        -2,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -1,
+        -2,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -1,
+        -4,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -2,
+        -8,
+        -2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -3,
+        0,
+        -3,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -4,
+        -16,
+        -4,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -5,
+        0,
+        -5,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -7,
+        -32,
+        -7,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -9,
+        0,
+        -9,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -12,
+        -64,
+        -12,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -16,
+        0,
+        -16,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -21,
+        -128,
+        -21,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "schedule_15x14_combined_canonical": [
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -2,
+        1,
+        -2,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -1,
+        -2,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -1,
+        -4,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -2,
+        -8,
+        -2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -3,
+        0,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -4,
+        -16,
+        -4,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -5,
+        0,
+        -5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -7,
+        -32,
+        -7,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -9,
+        0,
+        -9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -12,
+        -64,
+        -12,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -16,
+        0,
+        -16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -21,
+        -128,
+        -21,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "t1_vs_t2_coincidence_summary": {
+      "transpose_assisted_t1_separated_of_14": 14,
+      "transpose_assisted_t2_separated_of_14": 1,
+      "pure_forward_a2_t1_separated_of_14": 14,
+      "pure_forward_a2_t2_separated_of_14": 1,
+      "combined_canonical_t1_separated_of_14": 14,
+      "combined_canonical_t2_separated_of_14": 0
+    },
+    "pairs_6_and_8_padovan_1_minus_z2_minus_z3_verified": true,
+    "series_t40_discrepancies": 0,
+    "remote_t25_t50_t100_discrepancies": 0,
+    "per_pair_rational_generating_functions": [
+      {
+        "pair_one_based": 1,
+        "pair_ids": [
+          4262154,
+          4294662
+        ],
+        "det_I_minus_zA_asc": [
+          1
+        ],
+        "det_I_minus_zB_asc": [
+          1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          0,
+          0
+        ],
+        "transpose_probe": {
+          "kind": "Sa(a(ab)ab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S((A@((A@A)\u2299A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 2,
+        "pair_ids": [
+          4266502,
+          4294726
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          -1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          -1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          2,
+          0
+        ],
+        "transpose_probe": {
+          "kind": "Sa(a(ab)ab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S((A@((A@A)\u2299A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": -1,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 3,
+        "pair_ids": [
+          4302916,
+          4332290
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          0,
+          -1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          0,
+          -1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          0,
+          3
+        ],
+        "transpose_probe": {
+          "kind": "Sa(a(ab)ab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S((((A@A)@(Dr(A)@A))\u2299(A@A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": -1,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": -1,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 4,
+        "pair_ids": [
+          4303108,
+          4336386
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          -1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          -1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          2,
+          0
+        ],
+        "transpose_probe": {
+          "kind": "Saa(aab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S(((A@A)@((A@A)\u2299A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": -1,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 5,
+        "pair_ids": [
+          4303114,
+          4336396
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          -1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          -1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          2,
+          0
+        ],
+        "transpose_probe": {
+          "kind": "Sa(aaaab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S((A@((A@A)\u2299A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": -1,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 6,
+        "pair_ids": [
+          4307012,
+          4332354
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          -1,
+          -1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          -1,
+          -1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          2,
+          3
+        ],
+        "transpose_probe": {
+          "kind": "Sa(a(ab)ab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -2,
+            -2,
+            -3,
+            -4,
+            -5,
+            -7,
+            -9,
+            -12,
+            -16,
+            -21
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S((((A@A)@(Dr(A)@A))\u2299(A@A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -2,
+            -2,
+            -3,
+            -4,
+            -5,
+            -7,
+            -9,
+            -12,
+            -16,
+            -21
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": -351,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": -396655,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": -506505428836,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 7,
+        "pair_ids": [
+          4307204,
+          4336450
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          -2
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          -2
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          4,
+          0
+        ],
+        "transpose_probe": {
+          "kind": "Saa(aab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-2"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -2,
+            0,
+            -4,
+            0,
+            -8,
+            0,
+            -16,
+            0,
+            -32,
+            0,
+            -64,
+            0,
+            -128
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S(((A@A)@((A@A)\u2299A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-2"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -2,
+            0,
+            -4,
+            0,
+            -8,
+            0,
+            -16,
+            0,
+            -32,
+            0,
+            -64,
+            0,
+            -128
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": -4096,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 8,
+        "pair_ids": [
+          4565252,
+          4598530
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          -1,
+          -1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          -1,
+          -1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          2,
+          3
+        ],
+        "transpose_probe": {
+          "kind": "Saa(aab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -2,
+            -2,
+            -3,
+            -4,
+            -5,
+            -7,
+            -9,
+            -12,
+            -16,
+            -21
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S(((A@A)@((A@A)\u2299A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -2,
+            -2,
+            -3,
+            -4,
+            -5,
+            -7,
+            -9,
+            -12,
+            -16,
+            -21
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": -351,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": -396655,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": -506505428836,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 9,
+        "pair_ids": [
+          34244628,
+          37890060
+        ],
+        "det_I_minus_zA_asc": [
+          1
+        ],
+        "det_I_minus_zB_asc": [
+          1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          0,
+          0
+        ],
+        "transpose_probe": {
+          "kind": "Sa(a(ab)ab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S(((A@Dr(A))@((A@A)@A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "1"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 10,
+        "pair_ids": [
+          2181661220,
+          2185331748
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          -1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          -1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          2,
+          0
+        ],
+        "transpose_probe": {
+          "kind": "Sa(a(ab)ab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S((A@((A@A)\u2299A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 11,
+        "pair_ids": [
+          2181661220,
+          2185373708
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          -1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          -1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          2,
+          0
+        ],
+        "transpose_probe": {
+          "kind": "Sa(a(ab)ab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-2"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            -2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S((A@((A@A)\u2299A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-2"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            -2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 12,
+        "pair_ids": [
+          2182414632,
+          2185302564
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          2,
+          3
+        ],
+        "transpose_probe": {
+          "kind": "Sa(aaaab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "0",
+            "-1"
+          ],
+          "diffs_t1_to_t15": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S(((A@(Dr(A)@A))\u2299((A@A)@A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": 1,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 13,
+        "pair_ids": [
+          2182676776,
+          2185306660
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          0,
+          -1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          0,
+          -1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          0,
+          3
+        ],
+        "transpose_probe": {
+          "kind": "Raaab(ab)b",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "1"
+          ],
+          "reduced_Q_asc": [
+            "1",
+            "1",
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            1,
+            -1,
+            0,
+            1,
+            -1,
+            0,
+            1,
+            -1,
+            0,
+            1,
+            -1,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S((((A@A)\u2299(A@A))\u2299((A@A)@A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-2"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            -2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": 1,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": -1,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 1,
+            "gf_series_match": true
+          }
+        }
+      },
+      {
+        "pair_one_based": 14,
+        "pair_ids": [
+          2185331748,
+          2185373708
+        ],
+        "det_I_minus_zA_asc": [
+          1,
+          0,
+          -1
+        ],
+        "det_I_minus_zB_asc": [
+          1,
+          0,
+          -1
+        ],
+        "return_walk_traces_L1_L2_L3_graphA": [
+          0,
+          2,
+          0
+        ],
+        "transpose_probe": {
+          "kind": "Sa(a(ab)ab)",
+          "requires_reverse_edges": true,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "forward_a2_probe": {
+          "expr": "S((A@((A@A)\u2299A)))",
+          "requires_reverse_edges": false,
+          "reduced_P_asc": [
+            "-1"
+          ],
+          "reduced_Q_asc": [
+            "1"
+          ],
+          "diffs_t1_to_t15": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "remote_horizon_verification": {
+          "t_25": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_50": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          },
+          "t_100": {
+            "repeated_squaring_diff": 0,
+            "gf_series_match": true
+          }
+        }
+      }
+    ],
+    "unrestricted_6v_return_polynomial_search": {
+      "graphs_scanned": 320,
+      "distinct_det_I_minus_zA_count": 25,
+      "top_10_polynomials_asc": [
+        {
+          "det_I_minus_zA_asc": [
+            1
+          ],
+          "count": 104
+        },
+        {
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            -1
+          ],
+          "count": 83
+        },
+        {
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "count": 25
+        },
+        {
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            -1,
+            -1
+          ],
+          "count": 18
+        },
+        {
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          "count": 13
+        },
+        {
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            0,
+            -2,
+            -1
+          ],
+          "count": 9
+        },
+        {
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "count": 8
+        },
+        {
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            -2
+          ],
+          "count": 8
+        },
+        {
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            -1,
+            0,
+            -1
+          ],
+          "count": 6
+        },
+        {
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "count": 6
+        }
+      ],
+      "negative_recurrence_polynomials_discovered": [
+        {
+          "graph_id": 435500,
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            -2,
+            -1,
+            1
+          ]
+        },
+        {
+          "graph_id": 8659230,
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            -2,
+            0,
+            1
+          ]
+        },
+        {
+          "graph_id": 180359686,
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            -2,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "graph_id": 2182414632,
+          "det_I_minus_zA_asc": [
+            1,
+            0,
+            -1,
+            -1,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "untouched_and_stress_family_validation": {
+      "external_holdouts": {
+        "6v_9e_external": {
+          "total_pairs": 48,
+          "single_forward_sensor_time_series_separations": 36,
+          "pairs_rescued_solely_by_later_horizon_t_gt_1": 17
+        },
+        "7v_le8e_external": {
+          "total_pairs": 10,
+          "single_forward_sensor_time_series_separations": 4,
+          "pairs_rescued_solely_by_later_horizon_t_gt_1": 3
+        }
+      },
+      "stress_1_indistinguishable_probe_certified_zero_by_t_le_2n": true,
+      "stress_2_early_cancellation_t1_to_t4_zero_t5_nonzero": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "stress_3_negative_recurrence_pair12_det": [
+        1,
+        0,
+        -1,
+        -1,
+        0,
+        1
+      ],
+      "stress_4_true_unknown_8v_first_nonzero_t": null
+    },
+    "wall_ms": 95.05
+  },
+  "aa7_measurement_pricing_and_stopping": {
+    "scope_fence": "Finite-order rational resolvent equivalence certified on n-vertex linear walk functionals (order <= 2n); NO claim of a general Skolem-Mahler-Lech zero-set decision procedure.",
+    "direct_scan_vs_repeated_squaring_crossover": {
+      "crossover_horizon_t": null,
+      "horizons": {
+        "t_1": {
+          "direct_walk_scan_ops": 16,
+          "direct_walk_storage_bytes": 96,
+          "repeated_squaring_ops": 504,
+          "repeated_squaring_storage_bytes": 576,
+          "cheaper_method": "direct_walk_scan"
+        },
+        "t_2": {
+          "direct_walk_scan_ops": 32,
+          "direct_walk_storage_bytes": 96,
+          "repeated_squaring_ops": 504,
+          "repeated_squaring_storage_bytes": 576,
+          "cheaper_method": "direct_walk_scan"
+        },
+        "t_4": {
+          "direct_walk_scan_ops": 64,
+          "direct_walk_storage_bytes": 96,
+          "repeated_squaring_ops": 1368,
+          "repeated_squaring_storage_bytes": 576,
+          "cheaper_method": "direct_walk_scan"
+        },
+        "t_8": {
+          "direct_walk_scan_ops": 128,
+          "direct_walk_storage_bytes": 96,
+          "repeated_squaring_ops": 2232,
+          "repeated_squaring_storage_bytes": 576,
+          "cheaper_method": "direct_walk_scan"
+        },
+        "t_16": {
+          "direct_walk_scan_ops": 256,
+          "direct_walk_storage_bytes": 96,
+          "repeated_squaring_ops": 3096,
+          "repeated_squaring_storage_bytes": 576,
+          "cheaper_method": "direct_walk_scan"
+        },
+        "t_32": {
+          "direct_walk_scan_ops": 512,
+          "direct_walk_storage_bytes": 96,
+          "repeated_squaring_ops": 3960,
+          "repeated_squaring_storage_bytes": 576,
+          "cheaper_method": "direct_walk_scan"
+        },
+        "t_64": {
+          "direct_walk_scan_ops": 1024,
+          "direct_walk_storage_bytes": 96,
+          "repeated_squaring_ops": 4824,
+          "repeated_squaring_storage_bytes": 576,
+          "cheaper_method": "direct_walk_scan"
+        },
+        "t_100": {
+          "direct_walk_scan_ops": 1600,
+          "direct_walk_storage_bytes": 96,
+          "repeated_squaring_ops": 4392,
+          "repeated_squaring_storage_bytes": 576,
+          "cheaper_method": "direct_walk_scan"
+        }
+      }
+    },
+    "non_nested_sensor_menu_verified": true,
+    "priced_policies_on_14_residuals": {
+      "1_best_single_common_sensor_plus_fallback": {
+        "sensor": "S_TR_transpose_Sa_a_ab_ab",
+        "separated_of_14": 11,
+        "fallbacks_charged": 3,
+        "misses": 0,
+        "mean_total_priced_cost_per_pair": 167.471
+      },
+      "2_pair_specific_hindsight_oracle": {
+        "fallbacks_charged": 2,
+        "misses": 0,
+        "mean_total_priced_cost_per_pair": 100.107
+      },
+      "3a_naive_exhaust_all_sensors_policy": {
+        "ordered_menu": [
+          "S_A2_forward_hadamard_t1",
+          "S_TR_transpose_Sa_a_ab_ab",
+          "S_A2_forward_deg_hadamard",
+          "S_A2_forward_hadamard_t3",
+          "S_A1_forward_1pebble"
+        ],
+        "fallbacks_charged": 2,
+        "misses": 0,
+        "mean_total_priced_cost_per_pair": 190.907
+      },
+      "3b_learned_stopping_sequential_policy": {
+        "selected_stopping_schedule": [
+          "S_TR_transpose_Sa_a_ab_ab",
+          "S_A2_forward_hadamard_t3"
+        ],
+        "fallbacks_charged": 2,
+        "misses": 0,
+        "mean_total_priced_cost_per_pair": 159.55
+      },
+      "4_unconditional_exact_fallback_only": {
+        "fallbacks_charged": 14,
+        "misses": 0,
+        "mean_total_priced_cost_per_pair": 320.0
+      }
+    },
+    "noisy_horizon_bayesian_stopping_pair6": {
+      "naive_fixed_t2_coincidence_trap": {
+        "accuracy": 0.5,
+        "miss_rate": 0.5,
+        "fallback_rate": 0.0,
+        "mean_multi_hypothesis_retention_steps": 0.0,
+        "mean_total_priced_cost_including_miss_penalty": 518.0
+      },
+      "single_shot_t1_unverified": {
+        "accuracy": 0.7075,
+        "miss_rate": 0.2925,
+        "fallback_rate": 0.0,
+        "mean_multi_hypothesis_retention_steps": 0.0,
+        "mean_total_priced_cost_including_miss_penalty": 308.5
+      },
+      "bayesian_adaptive_stopping_and_multi_hypothesis": {
+        "accuracy": 1.0,
+        "miss_rate": 0.0,
+        "fallback_rate": 0.0,
+        "mean_multi_hypothesis_retention_steps": 2.155,
+        "mean_total_priced_cost_including_miss_penalty": 69.291
+      }
+    },
+    "wall_ms": 2.05
+  },
+  "all_verdicts_pass": true,
+  "wall_ms": 97.23,
+  "scipy_imported": false
+}

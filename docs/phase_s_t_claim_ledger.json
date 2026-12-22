@@ -3308,6 +3308,286 @@
       "unit": "boolean",
       "direction": "==",
       "threshold": true
+    },
+    {
+      "claim_id": "PAA_C1_AA0_NATIVE_ASSETS_AND_EVIDENCE_CHAIN_REPAIR",
+      "study_id": "AA0",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "AA0 verifies 13/13 native .npz archives (rejecting 4/4 mutations), independently re-verifies all 828 perturbation trials and single-coeff invariants, certifies 3/3 weights-only intertwining subspaces (rejecting 9/9 non-exact and 6/6 corruptions), prices R=16 both-path refresh honestly (>1.06x full 48D), and binds 3 retained Phase Z .safetensors checkpoints across loss, KV parity, and byte-tamper rejection.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa0_evidence_chain_repair0.json",
+      "expected_experiment_id": "PAA0-EVIDENCE-CHAIN-REPAIR-0",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_aa0_evidence_chain_repair.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "aa0_1_native_archive_verification/passed",
+          "direction": "==",
+          "threshold": 13
+        },
+        {
+          "field_path": "aa0_2_independent_receipt_consistency/n_perturbation_trials_verified",
+          "direction": "==",
+          "threshold": 828
+        },
+        {
+          "field_path": "aa0_3_discovered_intertwining_and_m01_ties/exact_controls_certified_3_of_3",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA_C2_AA1_AA2_PILOT_55_AND_10_Q_IRREDUCIBILITY_CERTS",
+      "study_id": "AA1_AA2",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "AA1+AA2 reproduces all 55 comparator pilot runs and 106 SHA256SUMS, verifies 10/10 degree-48 Q-irreducibility Frobenius certificates via bit-level IEEE-754 dyadic extraction + integer Faddeev-LeVerrier (0 SymPy), proves orthogonal-conjugation invariance (diff=0.0) and Cayley-Hamilton naive projection leakage trap, and dates Q-irreducibility onset to training step 1.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa1_aa2_pilot_and_joint_laws0.json",
+      "expected_experiment_id": "PAA1-PAA2-PILOT-AND-JOINT-LAWS-0",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_aa1_aa2_pilot_repro_and_joint_law_search.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "aa1_pilot_reproduction/sha256sums_checked",
+          "direction": "==",
+          "threshold": 106
+        },
+        {
+          "field_path": "aa1_pilot_reproduction/live_weight_forward_checks",
+          "direction": "==",
+          "threshold": 55
+        },
+        {
+          "field_path": "aa2_joint_polynomial_and_support/orthogonal_conjugation_invariance_diff",
+          "direction": "==",
+          "threshold": 0.0
+        },
+        {
+          "field_path": "aa2_joint_polynomial_and_support/cayley_hamilton_projection_trap_verified",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA_C3_AA3_FRESH_BLIND_6_OF_6_CONDITIONAL_MEMORY_AND_SWITCHING",
+      "study_id": "AA3",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "AA3 benchmarks 10 input-vs-memory update families, eliminates 5/6 factorial phase-0 quadratic blowups (5/6 -> 0/6, 0 false locks on independent flags) via blind conserved-regime + validation-stability switching, cuts conditional-gate KL 11x-36x at 0.12x-0.14x FLOPs via predictive 10D gate-Krylov retention, and confirms 6/6 untouched blinded controls (E_00..E_05) in python -I.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa3_conditional_memory_and_switching0.json",
+      "expected_experiment_id": "PAA3-INPUT-VS-MEMORY-AND-BLIND-CONDITIONAL-SWITCHING-0",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_aa3_conditional_memory_and_switching.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "original_m07_m08_first_pass_misses_preserved",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "blind_proposer_sha256_frozen_before_draw",
+          "direction": "==",
+          "threshold": "6eda2c755c96604a9acb17a34e6adaec4cc777ffded32f7c58a928366ec9a349"
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA_C4_AA4_AA5_JURY_CUBIC_9_OF_9_AND_11_MEMORY_BANKS",
+      "study_id": "AA4_AA5",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "AA4+AA5 confirms 9/9 analytic Jury cubic stability predictions before sweeping c, verifies bit-identical untouched 45 units on localized 3-unit literal companion/cubic mechanisms, classifies 4 outward-interval depressed-cubic regimes, and separates 11 structured memory-bank arms across stability, multi-delay recall ([87.5%, 90.23%, 100%]), and trainability.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa4_aa5_causal_c_and_memory_banks0.json",
+      "expected_experiment_id": "PAA4-PAA5-CAUSAL-C-AND-STRUCTURED-MEMORY-BANKS-0",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_aa4_aa5_causal_c_and_memory_banks.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "aa4_causal_constant_term_and_cubic_plane/jury_vs_empirical_root_radius_exact_matches",
+          "direction": "==",
+          "threshold": "9/9"
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA_C5_AA6_AA7_PADOVAN_RATIONAL_GF_AND_BAYESIAN_PRICING",
+      "study_id": "AA6_AA7",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "AA6+AA7 derives exact reduced rational generating functions across all 14 residual 6v<=8 pairs (0 discrepancies through t=40 and t in {25,50,100}), proves Padovan denominator 1 - z^2 - z^3 on Pairs 6 & 8 explains t=2 zero coincidence (13/14 zero at t=2, Pair 13 cyclotomic 1 + z + z^2 zero at t=3), and prices sequential/noisy Bayesian stopping.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa6_aa7_fourteen_timing_and_pricing0.json",
+      "expected_experiment_id": "PAA6-PAA7-FOURTEEN-TIMING-AND-PRICING-0",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_aa6_aa7_fourteen_timing_and_pricing.py",
+      "require_head_module_sha256": true,
+      "field_path": "all_verdicts_pass",
+      "unit": "boolean",
+      "direction": "==",
+      "threshold": true,
+      "cross_field_assertions": [
+        {
+          "field_path": "aa6_measurement_timing_and_generating_functions/fourteen_pairs_reproduced",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA_C6_AA8_AA9_FULL_VOCAB_DUAL_NORM_ZERO_FALSE_CERTS",
+      "study_id": "AA8_AA9",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "AA8+AA9 separates layer depth from token time on retained Z13 checkpoints and live Qwen2.5-0.5B-4bit (reporting honest wall loss once KV patch + repair are charged), proves 0/300 false certifications for full-vocab dual-norm Lipschitz bounds vs 61/300 shortlist-16, and shows non-divisor x mod 5 and threshold 1[x>=29] blow up Z10's N=64 quotient from 4 to 64 states.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa8_aa9_neural_transfer_and_quotients0.json",
+      "expected_experiment_id": "PAA8-PAA9-NEURAL-OPERATOR-TRANSFER-AND-OUTPUT-QUOTIENTS-0",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_aa8_aa9_neural_operator_transfer_and_output_quotients.py",
+      "require_head_module_sha256": true,
+      "field_path": "aa9_output_simplicity_and_quotients/margin_certification_300_adversarial_trials/certified_full_vocab_dual_norm_false_certifications",
+      "unit": "count",
+      "direction": "==",
+      "threshold": 0,
+      "cross_field_assertions": [
+        {
+          "field_path": "aa9_output_simplicity_and_quotients/margin_certification_300_adversarial_trials/shortlist_top16_only_false_certifications",
+          "direction": "==",
+          "threshold": 61
+        },
+        {
+          "field_path": "aa9_output_simplicity_and_quotients/z10_replay_independent_of_convenient_quotient/nondivisor_x_mod_5_minimal_quotient_states",
+          "direction": "==",
+          "threshold": 64
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA_C7_AA10_10SEED_METAL_CONFIRMATION_AND_GS_W16_13_DISCOVERY",
+      "study_id": "AA10",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "AA10 confirms W12_k9_Metal_Transpose (976,765 B, mean 6.52731) across 10 paired seeds (10/10 seed wins over Fixed, Paley12, S12, LowRank_r2, Dense_FP16, and Dense_INT4g64; Holm sign-flip p = 0.01367 < 0.05), demonstrates >10.48M-token Metal decode speed crossover at d=1024 and d=1536, and constructively discovers verified ternary W(16,13) matrices in both 4-circulant and 4-negacyclic Goethals-Seidel families.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa10_metal_10seed_confirmation0.json",
+      "expected_experiment_id": "PAA10-METAL-10SEED-SCALING-AND-W16-13-0",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_aa10_metal_10seed_and_scaling.py",
+      "require_head_module_sha256": true,
+      "field_path": "statistical_comparisons_w12_transpose_vs_rivals/0/p_exact_sign_flip_holm",
+      "unit": "p_value",
+      "direction": "<",
+      "threshold": 0.05,
+      "cross_field_assertions": [
+        {
+          "field_path": "statistical_comparisons_w12_transpose_vs_rivals/0/wins_a_lt_b",
+          "direction": "==",
+          "threshold": 10
+        },
+        {
+          "field_path": "extended_w16_13_search/families_exhaustive_meet_in_the_middle/four_circulant_goethals_seidel/verified_W16_13_found",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "extended_w16_13_search/families_exhaustive_meet_in_the_middle/four_negacyclic_goethals_seidel/verified_W16_13_found",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA_C8_AA11_Z15_SURVIVORS_10_BULBS_AND_STEP_20511_ESCAPE",
+      "study_id": "AA11",
+      "epistemic_class": "CHECKED_EXACT_INSTANCE",
+      "summary": "AA11 resolves 11/14 Z15 T=16,000 Mandelbrot survivors rigorously (10 inside period-29..214 hyperbolic attracting bulbs via Taylor-Banach contraction + Fatou, 1 at exact 1,200-dps outward-interval escape step 20,511 vs float64 24,968, 3 NO_ESCAPE_THROUGH_HORIZON_64000) and verifies 3D spectral Navier-Stokes SO(3) and parabolic scaling symmetries with zero blowup claims.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa11_geometry_and_precision0.json",
+      "expected_experiment_id": "PAA11-GEOMETRY-INTERVAL-SURVIVORS-AND-FLUID-SYMMETRIES-0",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_aa11_geometry_and_precision.py",
+      "require_head_module_sha256": true,
+      "field_path": "mandelbrot_14_z15_survivors_interval_revisit/krawczyk_periodic_interior_certified",
+      "unit": "count",
+      "direction": "==",
+      "threshold": 10,
+      "cross_field_assertions": [
+        {
+          "field_path": "mandelbrot_14_z15_survivors_interval_revisit/newly_certified_escapes_16001_to_32000",
+          "direction": "==",
+          "threshold": 1
+        },
+        {
+          "field_path": "navier_stokes_3d_symmetries_and_matched_error/singularity_or_global_regularity_claimed",
+          "direction": "==",
+          "threshold": false
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA_C9_AA12_LEAN_300_CPP23_ASAN_UBSAN_AND_14_MUTATIONS",
+      "study_id": "AA12",
+      "epistemic_class": "PROVED_LEAN",
+      "summary": "AA12 live-compiles PAA_CERT_1..8 to reach 300/300 cumulative Lean 4 propositions (0 warnings, zero unproved axioms), runs C++23 -O2 -fsanitize=address,undefined bound to trained_11 (p=911, rank F=48, rank(F-I)=47) rejecting mutated certificates, and rejects 14/14 negative bundle mutations fail-closed.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa12_executable_lean_axiom0.json",
+      "expected_experiment_id": "PAA12-EXECUTABLE-LEAN4-CPP23-AND-14-MUTATIONS-0",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_aa12_executable_lean_axiom_checks.py",
+      "require_head_module_sha256": true,
+      "field_path": "lean4_paa_cert_1_to_8/cumulative_propositions",
+      "unit": "propositions",
+      "direction": "==",
+      "threshold": 300,
+      "cross_field_assertions": [
+        {
+          "field_path": "lean4_paa_cert_1_to_8/all_8_proved_cleanly",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "axiom_and_cpp23_sanitized_verifier/mutated_certificate_rejected_by_cpp23",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "fourteen_negative_mutations_suite/mutations_rejected",
+          "direction": "==",
+          "threshold": 14
+        }
+      ]
+    },
+    {
+      "claim_id": "PAA_C10_AA13_SEALED_JOINT_CONTROLLER_ZERO_MISSES",
+      "study_id": "AA13",
+      "epistemic_class": "MEASURED_EMPIRICAL",
+      "summary": "Frozen Phase AA meta-controller achieves 0 silent misses across 10 sealed multi-domain episodes (vs 6 unguarded misses) while cutting total priced cost 48.9% below direct execution (103,629.869 vs 202,663.808), exercising all 6 action families (including DO_NOTHING_RUN_DIRECT wins) and reporting Q* only for strictly positive per-query savings.",
+      "receipt_relpath": "logs/research_2026_12_21aa/phase_aa13_sealed_joint_challenge0.json",
+      "expected_experiment_id": "PAA13-SEALED-JOINT-DECISION-CHALLENGE-0",
+      "evaluator_module_relpath": "llmopt/weightspace/phase_aa13_sealed_joint_challenge.py",
+      "require_head_module_sha256": true,
+      "field_path": "systems_evaluated/phase_aa_frozen_meta_controller/rank_1_silent_misses_count",
+      "unit": "misses",
+      "direction": "==",
+      "threshold": 0,
+      "cross_field_assertions": [
+        {
+          "field_path": "systems_evaluated/always_unguarded_subspace/rank_1_silent_misses_count",
+          "direction": "==",
+          "threshold": 6
+        },
+        {
+          "field_path": "do_nothing_wins_cases_included",
+          "direction": "==",
+          "threshold": true
+        },
+        {
+          "field_path": "breakeven_reported_only_for_positive_per_query_savings",
+          "direction": "==",
+          "threshold": true
+        }
+      ]
     }
   ]
 }

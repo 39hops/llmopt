@@ -1,0 +1,990 @@
+{
+  "schema_version": "phase_aa1_aa2_pilot_and_joint_laws/v1",
+  "experiment_id": "PAA1-PAA2-PILOT-AND-JOINT-LAWS-0",
+  "scope_label": "POST_REVEAL_COMPARATOR_REPRODUCTION_AND_JOINT_LAW_SEARCH",
+  "evaluation_module": "llmopt/weightspace/phase_aa1_aa2_pilot_repro_and_joint_law_search.py",
+  "evaluation_module_sha256": "cf9f08c9584e95eb156d10fec6ee76af79858a847d6c179a412242663185c715",
+  "aa1_pilot_reproduction": {
+    "pilot_archive_available": true,
+    "sha256sums_checked": 106,
+    "sha256sums_mismatches": [],
+    "local_python_version": "3.12.4",
+    "archive_python_version": "3.12.16",
+    "stdlib_manifest_comparison": {
+      "total_manifest_files": 164,
+      "matched_exact_sha256": 94,
+      "differing_files_count": 69,
+      "differing_files_sample": [
+        "_collections_abc.py",
+        "_pydatetime.py",
+        "_pydecimal.py",
+        "_strptime.py",
+        "argparse.py",
+        "ast.py",
+        "bdb.py",
+        "calendar.py",
+        "cgi.py",
+        "code.py",
+        "colorsys.py",
+        "configparser.py"
+      ],
+      "missing_files_count": 1,
+      "missing_files": [
+        "_sysconfigdata__linux_x86_64-linux-gnu.py"
+      ]
+    },
+    "runs_55_metric_parity_verified": true,
+    "live_weight_forward_checks": 55,
+    "exact_10_irreducibility_certificates": {
+      "cubic_train_11": {
+        "denominator_pow2": 39,
+        "charpoly_exact_match": true,
+        "witness_prime": 113,
+        "rank_F": 48,
+        "rank_F_minus_I": 47
+      },
+      "cubic_train_23": {
+        "denominator_pow2": 37,
+        "charpoly_exact_match": true,
+        "witness_prime": 83,
+        "rank_F": 48,
+        "rank_F_minus_I": 47
+      },
+      "cubic_train_47": {
+        "denominator_pow2": 37,
+        "charpoly_exact_match": true,
+        "witness_prime": 163,
+        "rank_F": 48,
+        "rank_F_minus_I": 47
+      },
+      "cubic_train_71": {
+        "denominator_pow2": 38,
+        "charpoly_exact_match": true,
+        "witness_prime": 107,
+        "rank_F": 48,
+        "rank_F_minus_I": 47
+      },
+      "cubic_train_97": {
+        "denominator_pow2": 36,
+        "charpoly_exact_match": true,
+        "witness_prime": 239,
+        "rank_F": 48,
+        "rank_F_minus_I": 47
+      },
+      "trained_11": {
+        "denominator_pow2": 41,
+        "charpoly_exact_match": true,
+        "witness_prime": 911,
+        "rank_F": 48,
+        "rank_F_minus_I": 47
+      },
+      "trained_23": {
+        "denominator_pow2": 35,
+        "charpoly_exact_match": true,
+        "witness_prime": 139,
+        "rank_F": 48,
+        "rank_F_minus_I": 47
+      },
+      "trained_47": {
+        "denominator_pow2": 37,
+        "charpoly_exact_match": true,
+        "witness_prime": 73,
+        "rank_F": 48,
+        "rank_F_minus_I": 47
+      },
+      "trained_71": {
+        "denominator_pow2": 37,
+        "charpoly_exact_match": true,
+        "witness_prime": 257,
+        "rank_F": 48,
+        "rank_F_minus_I": 47
+      },
+      "trained_97": {
+        "denominator_pow2": 36,
+        "charpoly_exact_match": true,
+        "witness_prime": 457,
+        "rank_F": 48,
+        "rank_F_minus_I": 47
+      }
+    },
+    "changed_entry_and_forged_vs_irreducible_vs_reducible": {
+      "trained_11_1ulp_forged_old_cert_rejected": true,
+      "trained_11_1ulp_is_itself_irreducible": true,
+      "trained_11_1ulp_new_witness_prime": 373,
+      "reducible_rank1_split_mutant_no_irred_witness": true
+    },
+    "controls_reproduced": {
+      "embedded_12d_rotated_partial_positive": {
+        "p": [
+          1,
+          0,
+          -1,
+          -1
+        ],
+        "score": 2.0454907359009891e-16,
+        "nullity": 12,
+        "max_nullity": 12,
+        "leak": 0.5390806475430104
+      },
+      "cubic_train_quartic_init_preserving_null_wins_of_95": 53,
+      "cubic_train_quartic_row_perm_wins_of_95": 0,
+      "ordinary_step26_r2_replay_mean": 0.807247,
+      "ordinary_step26_r2_zero_history_mean": 0.807248,
+      "ordinary_step26_r2_wrong_stream_mean": -0.754537,
+      "ordinary_delta_bpc_replay_mean": 0.073142,
+      "ordinary_delta_bpc_zero_history_mean": 0.092237,
+      "ordinary_delta_bpc_wrong_stream_mean": 1.057368,
+      "ordinary_delta_bpc_var1_mean": 0.073162,
+      "cubic_delta_bpc_replay_mean": 0.06309,
+      "cubic_delta_bpc_var1_mean": 0.04689,
+      "states_count": 55,
+      "driven_count": 10
+    },
+    "wall_ms": 9379.27
+  },
+  "aa2_joint_polynomial_and_support": {
+    "suites_7_joint_discovery": {
+      "1_trap_1d_coupled_eigenmode": {
+        "sparse_integer": {
+          "deg": 4,
+          "p_desc": [
+            1,
+            1,
+            1,
+            2,
+            1
+          ],
+          "complexity_charge": {
+            "dimension_k": 1,
+            "degree_d": 4,
+            "coeff_precision_bits": 9.29,
+            "basis_storage_bits": 752.0,
+            "selection_mdl_bits": 9.61,
+            "total_charged_bits": 770.9
+          },
+          "metrics": {
+            "p_W_full_rel": 1.1178117,
+            "Q_T_p_W_rel": 0.0006263,
+            "p_QT_W_Q_rel": 0.0006367,
+            "invariance_leakage": 0.0010513,
+            "nonlinear_traj_rel_residual": 1.5012166
+          }
+        },
+        "bounded_rational": {
+          "deg": 1,
+          "p_desc": [
+            1.0,
+            -0.5
+          ],
+          "complexity_charge": {
+            "dimension_k": 1,
+            "degree_d": 1,
+            "coeff_precision_bits": 3.7,
+            "basis_storage_bits": 1504.0,
+            "selection_mdl_bits": 11.22,
+            "total_charged_bits": 1518.92
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9913894,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.8841246
+          }
+        },
+        "continuous_joint": {
+          "deg": 1,
+          "p_desc": [
+            1.0,
+            0.6842307
+          ],
+          "complexity_charge": {
+            "dimension_k": 1,
+            "degree_d": 1,
+            "coeff_precision_bits": 64.0,
+            "basis_storage_bits": 3008.0,
+            "selection_mdl_bits": 2.0,
+            "total_charged_bits": 3074.0
+          },
+          "metrics": {
+            "p_W_full_rel": 1.0092946,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.7586481
+          }
+        },
+        "factored_roots": {
+          "factor_label": "(x-+0.50)",
+          "deg": 1,
+          "p_desc": [
+            1.0,
+            -0.5
+          ],
+          "complexity_charge": {
+            "dimension_k": 1,
+            "degree_d": 1,
+            "coeff_precision_bits": 3.0,
+            "basis_storage_bits": 1504.0,
+            "selection_mdl_bits": 4.86,
+            "total_charged_bits": 1511.86
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9913894,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.8841246
+          }
+        }
+      },
+      "2_trap_2d_complex_rotated": {
+        "sparse_integer": {
+          "deg": 4,
+          "p_desc": [
+            1,
+            2,
+            -2,
+            -1,
+            1
+          ],
+          "complexity_charge": {
+            "dimension_k": 2,
+            "degree_d": 4,
+            "coeff_precision_bits": 9.29,
+            "basis_storage_bits": 1488.0,
+            "selection_mdl_bits": 9.61,
+            "total_charged_bits": 1506.9
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9831075,
+            "Q_T_p_W_rel": 0.0109186,
+            "p_QT_W_Q_rel": 0.0086164,
+            "invariance_leakage": 0.0132285,
+            "nonlinear_traj_rel_residual": 2.5288434
+          }
+        },
+        "bounded_rational": {
+          "deg": 2,
+          "p_desc": [
+            1.0,
+            -1.0,
+            0.5
+          ],
+          "complexity_charge": {
+            "dimension_k": 2,
+            "degree_d": 2,
+            "coeff_precision_bits": 7.4,
+            "basis_storage_bits": 2976.0,
+            "selection_mdl_bits": 11.22,
+            "total_charged_bits": 2994.62
+          },
+          "metrics": {
+            "p_W_full_rel": 0.986957,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.9225293
+          }
+        },
+        "continuous_joint": {
+          "deg": 2,
+          "p_desc": [
+            1.0,
+            -1.3679146,
+            0.5188152
+          ],
+          "complexity_charge": {
+            "dimension_k": 2,
+            "degree_d": 2,
+            "coeff_precision_bits": 128.0,
+            "basis_storage_bits": 5952.0,
+            "selection_mdl_bits": 2.0,
+            "total_charged_bits": 6082.0
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9864053,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.9720543
+          }
+        },
+        "factored_roots": {
+          "factor_label": "quad(-1.0,0.5)",
+          "deg": 2,
+          "p_desc": [
+            1.0,
+            -1.0,
+            0.5
+          ],
+          "complexity_charge": {
+            "dimension_k": 2,
+            "degree_d": 2,
+            "coeff_precision_bits": 6.0,
+            "basis_storage_bits": 2976.0,
+            "selection_mdl_bits": 4.86,
+            "total_charged_bits": 2986.86
+          },
+          "metrics": {
+            "p_W_full_rel": 0.986957,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.9225293
+          }
+        }
+      },
+      "3_repeated_root_jordan_6d": {
+        "sparse_integer": {
+          "deg": 4,
+          "p_desc": [
+            1,
+            -2,
+            0,
+            2,
+            -1
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 4,
+            "coeff_precision_bits": 9.29,
+            "basis_storage_bits": 4272.0,
+            "selection_mdl_bits": 9.61,
+            "total_charged_bits": 4290.9
+          },
+          "metrics": {
+            "p_W_full_rel": 0.473664,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.5064735
+          }
+        },
+        "bounded_rational": {
+          "deg": 3,
+          "p_desc": [
+            1.0,
+            -2.0,
+            1.0,
+            0.0
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 3,
+            "coeff_precision_bits": 11.1,
+            "basis_storage_bits": 8544.0,
+            "selection_mdl_bits": 11.22,
+            "total_charged_bits": 8566.32
+          },
+          "metrics": {
+            "p_W_full_rel": 0.4964883,
+            "Q_T_p_W_rel": 0.0134737,
+            "p_QT_W_Q_rel": 0.0073094,
+            "invariance_leakage": 0.0317686,
+            "nonlinear_traj_rel_residual": 0.6346959
+          }
+        },
+        "continuous_joint": {
+          "deg": 3,
+          "p_desc": [
+            1.0,
+            -3.0,
+            3.0,
+            -1.0
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 3,
+            "coeff_precision_bits": 192.0,
+            "basis_storage_bits": 17088.0,
+            "selection_mdl_bits": 2.0,
+            "total_charged_bits": 17282.0
+          },
+          "metrics": {
+            "p_W_full_rel": 0.6498745,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.5745111
+          }
+        },
+        "factored_roots": {
+          "factor_label": "(x-+1.0)^3(x--1.0)",
+          "deg": 4,
+          "p_desc": [
+            1.0,
+            -2.0,
+            0.0,
+            2.0,
+            -1.0
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 4,
+            "coeff_precision_bits": 12.0,
+            "basis_storage_bits": 8544.0,
+            "selection_mdl_bits": 4.86,
+            "total_charged_bits": 8560.86
+          },
+          "metrics": {
+            "p_W_full_rel": 0.473664,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.5064735
+          }
+        }
+      },
+      "4_decoupled_rational_cubic_6d": {
+        "sparse_integer": {
+          "deg": 4,
+          "p_desc": [
+            1,
+            -2,
+            0,
+            2,
+            -1
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 4,
+            "coeff_precision_bits": 9.29,
+            "basis_storage_bits": 4272.0,
+            "selection_mdl_bits": 9.61,
+            "total_charged_bits": 4290.9
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9600539,
+            "Q_T_p_W_rel": 0.0178167,
+            "p_QT_W_Q_rel": 0.016887,
+            "invariance_leakage": 0.0530855,
+            "nonlinear_traj_rel_residual": 1.4689931
+          }
+        },
+        "bounded_rational": {
+          "deg": 3,
+          "p_desc": [
+            1.0,
+            0.0,
+            -0.5,
+            -0.25
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 3,
+            "coeff_precision_bits": 11.1,
+            "basis_storage_bits": 8544.0,
+            "selection_mdl_bits": 11.22,
+            "total_charged_bits": 8566.32
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9092112,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.9079536
+          }
+        },
+        "continuous_joint": {
+          "deg": 3,
+          "p_desc": [
+            1.0,
+            -2.246622,
+            1.6913804,
+            -0.4287132
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 3,
+            "coeff_precision_bits": 192.0,
+            "basis_storage_bits": 17088.0,
+            "selection_mdl_bits": 2.0,
+            "total_charged_bits": 17282.0
+          },
+          "metrics": {
+            "p_W_full_rel": 1.0123881,
+            "Q_T_p_W_rel": 0.0010217,
+            "p_QT_W_Q_rel": 0.0011048,
+            "invariance_leakage": 0.0087956,
+            "nonlinear_traj_rel_residual": 1.2437982
+          }
+        },
+        "factored_roots": {
+          "factor_label": "(x--1.0)^3(x--1.0)",
+          "deg": 4,
+          "p_desc": [
+            1.0,
+            4.0,
+            6.0,
+            4.0,
+            1.0
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 4,
+            "coeff_precision_bits": 12.0,
+            "basis_storage_bits": 8544.0,
+            "selection_mdl_bits": 4.86,
+            "total_charged_bits": 8560.86
+          },
+          "metrics": {
+            "p_W_full_rel": 1.0878092,
+            "Q_T_p_W_rel": 0.0046128,
+            "p_QT_W_Q_rel": 0.0051222,
+            "invariance_leakage": 0.0217255,
+            "nonlinear_traj_rel_residual": 3.7767563
+          }
+        }
+      },
+      "5_orthogonal_conjugated_rational_6d": {
+        "sparse_integer": {
+          "deg": 4,
+          "p_desc": [
+            1,
+            -2,
+            0,
+            2,
+            -1
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 4,
+            "coeff_precision_bits": 9.29,
+            "basis_storage_bits": 4272.0,
+            "selection_mdl_bits": 9.61,
+            "total_charged_bits": 4290.9
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9600539,
+            "Q_T_p_W_rel": 0.0178167,
+            "p_QT_W_Q_rel": 0.016887,
+            "invariance_leakage": 0.0530855,
+            "nonlinear_traj_rel_residual": 1.4396865
+          }
+        },
+        "bounded_rational": {
+          "deg": 3,
+          "p_desc": [
+            1.0,
+            0.0,
+            -0.5,
+            -0.25
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 3,
+            "coeff_precision_bits": 11.1,
+            "basis_storage_bits": 8544.0,
+            "selection_mdl_bits": 11.22,
+            "total_charged_bits": 8566.32
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9092112,
+            "Q_T_p_W_rel": 0.0,
+            "p_QT_W_Q_rel": 0.0,
+            "invariance_leakage": 0.0,
+            "nonlinear_traj_rel_residual": 0.885067
+          }
+        },
+        "continuous_joint": {
+          "deg": 3,
+          "p_desc": [
+            1.0,
+            -2.246622,
+            1.6913804,
+            -0.4287132
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 3,
+            "coeff_precision_bits": 192.0,
+            "basis_storage_bits": 17088.0,
+            "selection_mdl_bits": 2.0,
+            "total_charged_bits": 17282.0
+          },
+          "metrics": {
+            "p_W_full_rel": 1.0123881,
+            "Q_T_p_W_rel": 0.0010217,
+            "p_QT_W_Q_rel": 0.0011048,
+            "invariance_leakage": 0.0087956,
+            "nonlinear_traj_rel_residual": 1.2198662
+          }
+        },
+        "factored_roots": {
+          "factor_label": "(x--1.0)^3(x--1.0)",
+          "deg": 4,
+          "p_desc": [
+            1.0,
+            4.0,
+            6.0,
+            4.0,
+            1.0
+          ],
+          "complexity_charge": {
+            "dimension_k": 6,
+            "degree_d": 4,
+            "coeff_precision_bits": 12.0,
+            "basis_storage_bits": 8544.0,
+            "selection_mdl_bits": 4.86,
+            "total_charged_bits": 8560.86
+          },
+          "metrics": {
+            "p_W_full_rel": 1.0878092,
+            "Q_T_p_W_rel": 0.0046128,
+            "p_QT_W_Q_rel": 0.0051222,
+            "invariance_leakage": 0.0217255,
+            "nonlinear_traj_rel_residual": 3.8629836
+          }
+        }
+      },
+      "6_nearly_defective_nonnormal_4d": {
+        "sparse_integer": {
+          "deg": 4,
+          "p_desc": [
+            1,
+            2,
+            -1,
+            -2,
+            1
+          ],
+          "complexity_charge": {
+            "dimension_k": 4,
+            "degree_d": 4,
+            "coeff_precision_bits": 9.29,
+            "basis_storage_bits": 2912.0,
+            "selection_mdl_bits": 9.61,
+            "total_charged_bits": 2930.9
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9471052,
+            "Q_T_p_W_rel": 0.0083544,
+            "p_QT_W_Q_rel": 0.0037902,
+            "invariance_leakage": 0.0093364,
+            "nonlinear_traj_rel_residual": 2.3957139
+          }
+        },
+        "bounded_rational": {
+          "deg": 3,
+          "p_desc": [
+            1.0,
+            0.5,
+            -1.5,
+            0.5
+          ],
+          "complexity_charge": {
+            "dimension_k": 4,
+            "degree_d": 3,
+            "coeff_precision_bits": 11.1,
+            "basis_storage_bits": 5824.0,
+            "selection_mdl_bits": 11.22,
+            "total_charged_bits": 5846.32
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9385321,
+            "Q_T_p_W_rel": 0.0022839,
+            "p_QT_W_Q_rel": 0.0022959,
+            "invariance_leakage": 0.0205772,
+            "nonlinear_traj_rel_residual": 1.2953699
+          }
+        },
+        "continuous_joint": {
+          "deg": 2,
+          "p_desc": [
+            1.0,
+            -1.2255638,
+            0.376708
+          ],
+          "complexity_charge": {
+            "dimension_k": 4,
+            "degree_d": 2,
+            "coeff_precision_bits": 128.0,
+            "basis_storage_bits": 11648.0,
+            "selection_mdl_bits": 2.0,
+            "total_charged_bits": 11778.0
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9084737,
+            "Q_T_p_W_rel": 0.0027229,
+            "p_QT_W_Q_rel": 0.0012863,
+            "invariance_leakage": 0.0095613,
+            "nonlinear_traj_rel_residual": 0.8285425
+          }
+        },
+        "factored_roots": {
+          "factor_label": "(x-+0.50)(x-+0.50)",
+          "deg": 2,
+          "p_desc": [
+            1.0,
+            -1.0,
+            0.25
+          ],
+          "complexity_charge": {
+            "dimension_k": 4,
+            "degree_d": 2,
+            "coeff_precision_bits": 6.0,
+            "basis_storage_bits": 5824.0,
+            "selection_mdl_bits": 4.86,
+            "total_charged_bits": 5834.86
+          },
+          "metrics": {
+            "p_W_full_rel": 0.8989712,
+            "Q_T_p_W_rel": 0.002133,
+            "p_QT_W_Q_rel": 0.0038169,
+            "invariance_leakage": 0.0213921,
+            "nonlinear_traj_rel_residual": 0.9117585
+          }
+        }
+      },
+      "7_cubic_init_plus_random_update": {
+        "sparse_integer": {
+          "deg": 4,
+          "p_desc": [
+            1,
+            -2,
+            0,
+            2,
+            -1
+          ],
+          "complexity_charge": {
+            "dimension_k": 8,
+            "degree_d": 4,
+            "coeff_precision_bits": 9.29,
+            "basis_storage_bits": 5568.0,
+            "selection_mdl_bits": 9.61,
+            "total_charged_bits": 5586.9
+          },
+          "metrics": {
+            "p_W_full_rel": 0.6699693,
+            "Q_T_p_W_rel": 0.0118752,
+            "p_QT_W_Q_rel": 0.0097386,
+            "invariance_leakage": 0.0273044,
+            "nonlinear_traj_rel_residual": 0.3609371
+          }
+        },
+        "bounded_rational": {
+          "deg": 3,
+          "p_desc": [
+            1.0,
+            -2.0,
+            -0.25,
+            1.5
+          ],
+          "complexity_charge": {
+            "dimension_k": 8,
+            "degree_d": 3,
+            "coeff_precision_bits": 11.1,
+            "basis_storage_bits": 11136.0,
+            "selection_mdl_bits": 11.22,
+            "total_charged_bits": 11158.32
+          },
+          "metrics": {
+            "p_W_full_rel": 0.735255,
+            "Q_T_p_W_rel": 0.0055847,
+            "p_QT_W_Q_rel": 0.0040022,
+            "invariance_leakage": 0.0303418,
+            "nonlinear_traj_rel_residual": 0.3613101
+          }
+        },
+        "continuous_joint": {
+          "deg": 4,
+          "p_desc": [
+            1.0,
+            -5.185663,
+            10.0889201,
+            -8.7279222,
+            2.832826
+          ],
+          "complexity_charge": {
+            "dimension_k": 8,
+            "degree_d": 4,
+            "coeff_precision_bits": 256.0,
+            "basis_storage_bits": 22272.0,
+            "selection_mdl_bits": 2.0,
+            "total_charged_bits": 22530.0
+          },
+          "metrics": {
+            "p_W_full_rel": 0.9375278,
+            "Q_T_p_W_rel": 5e-07,
+            "p_QT_W_Q_rel": 6e-07,
+            "invariance_leakage": 0.0126433,
+            "nonlinear_traj_rel_residual": 1.2307491
+          }
+        },
+        "factored_roots": {
+          "factor_label": "(x-+1.0)^3(x-+1.0)",
+          "deg": 4,
+          "p_desc": [
+            1.0,
+            -4.0,
+            6.0,
+            -4.0,
+            1.0
+          ],
+          "complexity_charge": {
+            "dimension_k": 8,
+            "degree_d": 4,
+            "coeff_precision_bits": 12.0,
+            "basis_storage_bits": 11136.0,
+            "selection_mdl_bits": 4.86,
+            "total_charged_bits": 11152.86
+          },
+          "metrics": {
+            "p_W_full_rel": 0.8842294,
+            "Q_T_p_W_rel": 0.0006327,
+            "p_QT_W_Q_rel": 0.0005426,
+            "invariance_leakage": 0.0236758,
+            "nonlinear_traj_rel_residual": 0.8089402
+          }
+        }
+      }
+    },
+    "orthogonal_conjugation_invariance_diff": 0.0,
+    "cayley_hamilton_naive_projection_trap_metrics": {
+      "p_W_full_rel": 0.9913894,
+      "Q_T_p_W_rel": 2.6544433,
+      "p_QT_W_Q_rel": 0.0,
+      "invariance_leakage": 0.9797764,
+      "nonlinear_traj_rel_residual": 0.8475845
+    },
+    "cayley_hamilton_projection_trap_verified": true,
+    "checkpoint_law_dating": {
+      "cubic_start": [
+        {
+          "step": 0,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.0,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.017503,
+          "quartic_k8_leakage": 0.010196,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 1,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.000638,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.012256,
+          "quartic_k8_leakage": 0.016728,
+          "exact_Q_irreducibility_witness_prime": 509
+        },
+        {
+          "step": 10,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.003375,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.003839,
+          "quartic_k8_leakage": 0.027381,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 25,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.004668,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.00204,
+          "quartic_k8_leakage": 0.057433,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 50,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.006286,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.001822,
+          "quartic_k8_leakage": 0.029603,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 100,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.014929,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.001774,
+          "quartic_k8_leakage": 0.06274,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 200,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.043223,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.002328,
+          "quartic_k8_leakage": 0.051648,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 400,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.058361,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.007406,
+          "quartic_k8_leakage": 0.198517,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 650,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.04354,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.007151,
+          "quartic_k8_leakage": 0.282854,
+          "exact_Q_irreducibility_witness_prime": 107
+        }
+      ],
+      "orthogonal_start": [
+        {
+          "step": 0,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.314622,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.07088,
+          "quartic_k8_leakage": 0.0,
+          "exact_Q_irreducibility_witness_prime": 151
+        },
+        {
+          "step": 1,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.303999,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.071524,
+          "quartic_k8_leakage": 0.004822,
+          "exact_Q_irreducibility_witness_prime": 197
+        },
+        {
+          "step": 10,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.204363,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.059384,
+          "quartic_k8_leakage": 0.235323,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 25,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.161594,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.04386,
+          "quartic_k8_leakage": 0.230644,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 50,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.175176,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.061005,
+          "quartic_k8_leakage": 0.240788,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 100,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.126374,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.065316,
+          "quartic_k8_leakage": 0.270628,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 200,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.098128,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.056224,
+          "quartic_k8_leakage": 0.340669,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 400,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.075385,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.032089,
+          "quartic_k8_leakage": 0.282295,
+          "exact_Q_irreducibility_witness_prime": null
+        },
+        {
+          "step": 650,
+          "cubic_x3_minus_x_minus_1_k8_rms": 0.072081,
+          "quartic_x4_minus_2x3_plus_2x_minus_1_k8_rms": 0.023463,
+          "quartic_k8_leakage": 0.324171,
+          "exact_Q_irreducibility_witness_prime": 317
+        }
+      ]
+    },
+    "exact_irreducibility_onset_step_cubic_start": 1,
+    "approximate_quartic_crossover_step_cubic_start": 25,
+    "wall_ms": 11034.46
+  },
+  "all_verdicts_pass": true,
+  "wall_ms": 20414.16,
+  "scipy_imported": false
+}

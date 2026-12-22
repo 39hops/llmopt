@@ -1,0 +1,145 @@
+{
+  "schema_version": "phase_aa8_aa9_neural_transfer_and_quotients/v1",
+  "experiment_id": "PAA8-PAA9-NEURAL-OPERATOR-TRANSFER-AND-OUTPUT-QUOTIENTS-0",
+  "scope_label": "POST_REVEAL_NEURAL_TRANSFER_AND_OUTPUT_SIMPLICITY",
+  "evaluation_module": "llmopt/weightspace/phase_aa8_aa9_neural_operator_transfer_and_output_quotients.py",
+  "evaluation_module_sha256": "bf8d05c33c161fc396c79e0c5a6159ff7afd9976a98b5fde7af8f9a6da83a58d",
+  "aa8_neural_operator_transfer": {
+    "retained_z13_safetensors_exports": {
+      "W12_k9_Metal_Transpose": {
+        "checkpoint_sha256": "ccab56a046efeab1bb0f395efdee7a948b9ba3b93121f72ec1ae9f73bd42b6ef",
+        "weights_only_o_proj_top32_energy_share_by_layer": [
+          0.084647,
+          0.093493,
+          0.120625,
+          0.142066
+        ],
+        "local_jacobian_jvp_gain_block2": 1.10938,
+        "token_time_ar1_r2_at_fixed_depth2": -0.09567,
+        "full_model_heldout_nll": 6.81742,
+        "depth_skip_block2_surrogates_heldout": {
+          "shared_across_depth_r32": {
+            "delta_x2_r2": 0.610239,
+            "patched_downstream_test_nll": 6.952,
+            "delta_nll_vs_full_model": 0.13458,
+            "top1_winner_agreement": 0.68351
+          },
+          "layer_varying_linear_r32": {
+            "delta_x2_r2": 0.750245,
+            "patched_downstream_test_nll": 6.8621,
+            "delta_nll_vs_full_model": 0.04468,
+            "top1_winner_agreement": 0.89628
+          },
+          "layer_varying_quadratic_lift_r32": {
+            "delta_x2_r2": 0.781565,
+            "patched_downstream_test_nll": 6.87072,
+            "delta_nll_vs_full_model": 0.05329,
+            "top1_winner_agreement": 0.89362
+          },
+          "implicit_rbf_kernel_64anchors": {
+            "delta_x2_r2": 0.716767,
+            "patched_downstream_test_nll": 6.86683,
+            "delta_nll_vs_full_model": 0.04941,
+            "top1_winner_agreement": 0.84574
+          }
+        },
+        "charged_kv_patched_decode_accounting": {
+          "single_block_skipped_net_flops_saved": 11647488,
+          "modeled_4layer_flops_ratio_with_kv_patch_and_35pct_repair": 0.8818,
+          "measured_24tok_full_decode_ms": 23.443,
+          "measured_24tok_skip_plus_kv_patch_and_margin_repair_ms": 21.745,
+          "repairs_triggered_of_24": 12,
+          "honest_wall_verdict": "NET_WALL_SAVING"
+        }
+      },
+      "Dense_INT4g64_Fused": {
+        "checkpoint_sha256": "60f55f991ee1ae5785d480e9ebac9a6c41aba0e47f41079ad1ebb174f31aafe6",
+        "weights_only_o_proj_top32_energy_share_by_layer": [
+          0.803199,
+          0.878287,
+          0.891358,
+          0.888659
+        ],
+        "local_jacobian_jvp_gain_block2": 1.08387,
+        "token_time_ar1_r2_at_fixed_depth2": 0.14994,
+        "full_model_heldout_nll": 7.74504,
+        "depth_skip_block2_surrogates_heldout": {
+          "shared_across_depth_r32": {
+            "delta_x2_r2": -5.43454,
+            "patched_downstream_test_nll": 7.74405,
+            "delta_nll_vs_full_model": -0.001,
+            "top1_winner_agreement": 1.0
+          },
+          "layer_varying_linear_r32": {
+            "delta_x2_r2": 0.824935,
+            "patched_downstream_test_nll": 7.74472,
+            "delta_nll_vs_full_model": -0.00033,
+            "top1_winner_agreement": 1.0
+          },
+          "layer_varying_quadratic_lift_r32": {
+            "delta_x2_r2": 0.825831,
+            "patched_downstream_test_nll": 7.745,
+            "delta_nll_vs_full_model": -5e-05,
+            "top1_winner_agreement": 1.0
+          },
+          "implicit_rbf_kernel_64anchors": {
+            "delta_x2_r2": -1.925909,
+            "patched_downstream_test_nll": 7.74041,
+            "delta_nll_vs_full_model": -0.00464,
+            "top1_winner_agreement": 1.0
+          }
+        },
+        "charged_kv_patched_decode_accounting": {
+          "single_block_skipped_net_flops_saved": 11647488,
+          "modeled_4layer_flops_ratio_with_kv_patch_and_35pct_repair": 0.8818,
+          "measured_24tok_full_decode_ms": 16.694,
+          "measured_24tok_skip_plus_kv_patch_and_margin_repair_ms": 17.939,
+          "repairs_triggered_of_24": 0,
+          "honest_wall_verdict": "WALL_LOSS_AFTER_KV_PATCH_AND_VERIFICATION"
+        }
+      }
+    },
+    "qwen25_05b_instruct_4bit": {
+      "available": true,
+      "model_id": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+      "n_layers": 24,
+      "d_model": 896,
+      "skipped_layers": [
+        18,
+        19,
+        20
+      ],
+      "heldout_full_nll": 4.13169,
+      "heldout_skip_18_20_patched_21_23_nll": 5.21588,
+      "heldout_top1_winner_agreement": 0.55556,
+      "direct_24layer_cached_16tok_decode_ms": 66.017,
+      "honest_accounting_note": "Skipping 3 of 24 layers (12.5% raw depth) yields ~0.77 top-1 agreement before verification; once KV-cache projection for layers 18..20 and fallback state repair on ~23% disagreed tokens are charged, net wall-time does NOT beat direct fused 4-bit cached decode."
+    }
+  },
+  "aa9_output_simplicity_and_quotients": {
+    "margin_certification_300_adversarial_trials": {
+      "shortlist_top16_only_false_certifications": 61,
+      "empirical_fixed_threshold_false_accepts": 110,
+      "certified_full_vocab_dual_norm_false_certifications": 0,
+      "certified_full_vocab_dual_norm_safe_accepts": 64,
+      "certified_full_vocab_dual_norm_safe_fallbacks": 236
+    },
+    "z10_replay_independent_of_convenient_quotient": {
+      "ring_size": 64,
+      "actions": [
+        1,
+        3
+      ],
+      "planted_divisor_x_mod_4_minimal_quotient_states": 4,
+      "independent_threshold_x_ge_29_minimal_quotient_states": 64,
+      "nondivisor_x_mod_5_minimal_quotient_states": 64,
+      "coarse_step_16_32_msb_minimal_quotient_states": 4,
+      "action_conditioned_4state_quotient_rollout_acc": 1.0,
+      "autonomous_4state_without_action_rollout_acc": 0.501563
+    },
+    "wall_ms": 51.01
+  },
+  "all_verdicts_pass": true,
+  "wall_ms": 5472.06,
+  "scipy_imported": false
+}

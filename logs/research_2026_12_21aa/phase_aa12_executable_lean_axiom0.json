@@ -1,0 +1,163 @@
+{
+  "schema_version": "phase_aa12_executable_lean_axiom/v1",
+  "experiment_id": "PAA12-EXECUTABLE-LEAN4-CPP23-AND-14-MUTATIONS-0",
+  "scope_label": "POST_REVEAL_FORMAL_AND_SANITIZED_EXECUTABLE_VERIFICATION",
+  "evaluation_module": "llmopt/weightspace/phase_aa12_executable_lean_axiom_checks.py",
+  "evaluation_module_sha256": "975ebb9423453a03944e114da525bcdc1f69928648aaf7c9e77c3af0417d5787",
+  "lean4_paa_cert_1_to_8": {
+    "available": true,
+    "returncode": 0,
+    "stderr_empty": true,
+    "stderr_preview": "",
+    "theorem_names": [
+      "paa_cert_1_bezout_polynomial_exclusion",
+      "paa_cert_2_scaled_dyadic_cubic_homogeneity",
+      "paa_cert_3_padovan_t2_zero_coincidence",
+      "paa_cert_4_invariant_subspace_zero_leakage",
+      "paa_cert_5_moore_quotient_mod4_closure_vs_mod5_break",
+      "paa_cert_6_dual_norm_full_vocab_winner_safety",
+      "paa_cert_7_safe_fallback_zero_silent_error",
+      "paa_cert_8_ten_seed_sign_flip_and_cumulative_300"
+    ],
+    "previous_cumulative_propositions": 292,
+    "new_propositions_proved": 8,
+    "cumulative_propositions": 300,
+    "axiom_audit_lines": [
+      "'paa_cert_1_bezout_polynomial_exclusion' depends on axioms: [propext, Quot.sound]",
+      "'paa_cert_2_scaled_dyadic_cubic_homogeneity' depends on axioms: [propext]",
+      "'paa_cert_3_padovan_t2_zero_coincidence' does not depend on any axioms",
+      "'paa_cert_4_invariant_subspace_zero_leakage' depends on axioms: [propext, Quot.sound]",
+      "'paa_cert_5_moore_quotient_mod4_closure_vs_mod5_break' does not depend on any axioms",
+      "'paa_cert_6_dual_norm_full_vocab_winner_safety' depends on axioms: [propext, Quot.sound]",
+      "'paa_cert_7_safe_fallback_zero_silent_error' does not depend on any axioms",
+      "'paa_cert_8_ten_seed_sign_flip_and_cumulative_300' does not depend on any axioms"
+    ],
+    "all_8_proved_cleanly": true
+  },
+  "axiom_and_cpp23_sanitized_verifier": {
+    "axiom_sym": {
+      "available": true,
+      "interface_version": 11,
+      "dyadic_cubic_scaling_equivalence": "EXACT_IDENTITY"
+    },
+    "cpp23_binary_available": true,
+    "sanitizers_enabled": "address,undefined",
+    "bound_frobenius_degree": 48,
+    "bound_witness_prime": 911,
+    "clean_run_output": {
+      "cpp23_asan_ubsan_verified": true,
+      "frob_rank_F": 48,
+      "frob_rank_F_minus_I": 47,
+      "moore_sizes": [
+        4,
+        64,
+        64
+      ]
+    },
+    "mutated_certificate_rejected_by_cpp23": true,
+    "mutated_exit_code": 12
+  },
+  "fourteen_negative_mutations_suite": {
+    "clean_bundle_verified": true,
+    "mutations_tested": 14,
+    "mutations_rejected": 14,
+    "all_14_rejected_fail_closed": true,
+    "per_mutation": {
+      "01_coeff_frobenius_poly_corrupt": {
+        "valid": false,
+        "reasons": [
+          "COEFF_FROBENIUS_CERT_INVALID"
+        ]
+      },
+      "02_coeff_padovan_denominator_corrupt": {
+        "valid": false,
+        "reasons": [
+          "COEFF_PADOVAN_RECURRENCE_MISMATCH"
+        ]
+      },
+      "03_signal_order_time_reversed": {
+        "valid": false,
+        "reasons": [
+          "SIGNAL_ORDER_HASH_MISMATCH",
+          "STREAM_ALIGNMENT_NEXT_TOKEN_SHIFT_BROKEN",
+          "TRAJECTORY_OR_STREAM_PAIRING_MISMATCH"
+        ]
+      },
+      "04_signal_order_swap_positions": {
+        "valid": false,
+        "reasons": [
+          "SIGNAL_ORDER_HASH_MISMATCH",
+          "TRAJECTORY_OR_STREAM_PAIRING_MISMATCH"
+        ]
+      },
+      "05_checkpoint_bytes_1bit_flip": {
+        "valid": false,
+        "reasons": [
+          "CHECKPOINT_BYTE_DIGEST_MISMATCH"
+        ]
+      },
+      "06_checkpoint_w12_9_entry_corrupt": {
+        "valid": false,
+        "reasons": [
+          "CHECKPOINT_W12_9_ORTHOGONALITY_CORRUPT"
+        ]
+      },
+      "07_stream_alignment_target_off_by_one": {
+        "valid": false,
+        "reasons": [
+          "STREAM_ALIGNMENT_NEXT_TOKEN_SHIFT_BROKEN"
+        ]
+      },
+      "08_stream_alignment_wrong_trajectory_pairing": {
+        "valid": false,
+        "reasons": [
+          "TRAJECTORY_OR_STREAM_PAIRING_MISMATCH"
+        ]
+      },
+      "09_basis_orientation_row_sign_flip": {
+        "valid": false,
+        "reasons": [
+          "BASIS_INTERTWINING_LEAKAGE_VIOLATION",
+          "BASIS_READOUT_ORIENTATION_MISMATCH",
+          "TRAJECTORY_OR_STREAM_PAIRING_MISMATCH"
+        ]
+      },
+      "10_basis_non_orthonormal_shear": {
+        "valid": false,
+        "reasons": [
+          "BASIS_NOT_ORTHONORMAL",
+          "BASIS_INTERTWINING_LEAKAGE_VIOLATION",
+          "BASIS_READOUT_ORIENTATION_MISMATCH",
+          "TRAJECTORY_OR_STREAM_PAIRING_MISMATCH"
+        ]
+      },
+      "11_kv_cache_stale_offset": {
+        "valid": false,
+        "reasons": [
+          "KV_CACHE_OFFSET_DESYNC"
+        ]
+      },
+      "12_kv_cache_unpatched_skipped_layer": {
+        "valid": false,
+        "reasons": [
+          "KV_CACHE_UNPATCHED_OR_LOGIT_DRIFT"
+        ]
+      },
+      "13_cost_ledger_omitted_full_path_refresh": {
+        "valid": false,
+        "reasons": [
+          "COST_LEDGER_OMITTED_BOTH_PATHS_REFRESH"
+        ]
+      },
+      "14_cost_ledger_breakeven_on_negative_saving": {
+        "valid": false,
+        "reasons": [
+          "COST_LEDGER_ILLEGAL_BREAKEVEN_ON_NONPOSITIVE_SAVINGS"
+        ]
+      }
+    }
+  },
+  "all_verdicts_pass": true,
+  "wall_ms": 1504.81,
+  "scipy_imported": false
+}
