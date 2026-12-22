@@ -40,3 +40,6 @@ name = "CosineModAdd"
 
 [[lean_lib]]
 name = "BridgeDepAudit"
+
+[[lean_lib]]
+name = "AB2AffineRankCert"

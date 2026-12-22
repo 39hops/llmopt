@@ -1,0 +1,1027 @@
+{
+  "schema_version": "phase_ab11_ab13_trained_models_and_joint_challenge/v1",
+  "experiment_id": "PAB11-PAB13-TRAINED-MODELS-AND-CAUSAL-JOINT-CHALLENGE-0",
+  "pushed_freeze_commit": "9618b62ec9f0d748815c941e6542ea469634acce",
+  "frozen_proposer_sha256": "2f6651963b6719c24b6a719dea15a4612a87f6afdbe281d8ad28f82484f40988",
+  "ab11_shadow_and_small_decoder_tap": {
+    "shadow_m07_intervention_restoration": {
+      "original_sha256_preserved": true,
+      "state_restored_bit_exact_after_step32_probe": true,
+      "activation_scalars_read": 6192
+    },
+    "trained_4block_w12_decoder_layer2_tap_512tokens": {
+      "activation_scalars_read_per_token_tap": 768,
+      "activation_scalars_read_per_token_full": 3072,
+      "early_exit_logits_top1_agree": 0.31641,
+      "projected_residual_r32_top1_agree": 0.94141,
+      "projected_residual_r32_extra_flops": 98304,
+      "banked_delay3_summary_r32_top1_agree": 0.92773,
+      "rbf_kernel_64anchor_top1_agree": 0.93945,
+      "rbf_kernel_explicit_feature_flops": 153600,
+      "ORACLE_CONTROL_post_inference_true_residual_certs_of_512": 0,
+      "EMPIRICAL_RISK_safety_envelope_certs_of_512": 0,
+      "EMPIRICAL_RISK_false_certs_of_512": 0
+    }
+  },
+  "ab11_live_qwen25_05b_verification_and_speed": {
+    "available": true,
+    "model_id": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+    "qserve_untouched": true,
+    "koopman_wall_time_loss_reproduced": true,
+    "aggregate_4prompt_128tok_wall_ms": {
+      "ordinary_24layer_kv_decode_ms": 957.04,
+      "koopman_k4_block_verified_ms": 1775.98,
+      "koopman_speedup_vs_ordinary_kv": 0.5389,
+      "prefix_ngram_k4_learned_trigger_verified_ms": 892.41,
+      "ngram_speedup_vs_ordinary_kv": 1.0724,
+      "stateless_recomputation_equiv_ms": 1825.85
+    },
+    "all_verified_arms_token_identical_to_greedy": true,
+    "all_post_rollback_kv_caches_consistent": true,
+    "missing_kv_entries_note": "Skipping layers without causal block verification leaves skipped-layer KV slots unpopulated; exact continuation requires either block KV backfill/verification or an explicit approximate arm.",
+    "per_prompt_cohort": {
+      "near_tie_ambiguous": {
+        "gen_tokens": 32,
+        "mean_top2_logit_gap": 2.1147,
+        "ordinary_kv_decode_ms": 247.98,
+        "koopman_k4_verified_ms": 436.8,
+        "koopman_accepted_draft_tokens": 1,
+        "ngram_k4_learned_trigger_verified_ms": 219.08,
+        "ngram_accepted_draft_tokens": 3,
+        "ngram_longest_verified_burst": 3,
+        "ngram_fallback_causes": {
+          "no_ngram_match": 17,
+          "low_confidence_trigger_gate": 10,
+          "draft_mismatch_rollback": 1
+        },
+        "direct_stateless_recomp_equiv32_ms": 390.44,
+        "exact_greedy_continuation_token_identical": true,
+        "post_rollback_next_logit_max_abs_diff": 0.056519
+      },
+      "unseen_multilingual": {
+        "gen_tokens": 32,
+        "mean_top2_logit_gap": 3.223,
+        "ordinary_kv_decode_ms": 227.38,
+        "koopman_k4_verified_ms": 444.98,
+        "koopman_accepted_draft_tokens": 0,
+        "ngram_k4_learned_trigger_verified_ms": 215.74,
+        "ngram_accepted_draft_tokens": 6,
+        "ngram_longest_verified_burst": 4,
+        "ngram_fallback_causes": {
+          "no_ngram_match": 15,
+          "low_confidence_trigger_gate": 6,
+          "draft_mismatch_rollback": 3
+        },
+        "direct_stateless_recomp_equiv32_ms": 381.45,
+        "exact_greedy_continuation_token_identical": true,
+        "post_rollback_next_logit_max_abs_diff": 0.070312
+      },
+      "domain_shift_prose_to_json": {
+        "gen_tokens": 32,
+        "mean_top2_logit_gap": 1.4839,
+        "ordinary_kv_decode_ms": 239.74,
+        "koopman_k4_verified_ms": 433.17,
+        "koopman_accepted_draft_tokens": 0,
+        "ngram_k4_learned_trigger_verified_ms": 236.55,
+        "ngram_accepted_draft_tokens": 0,
+        "ngram_longest_verified_burst": 0,
+        "ngram_fallback_causes": {
+          "no_ngram_match": 13,
+          "low_confidence_trigger_gate": 18,
+          "draft_mismatch_rollback": 0
+        },
+        "direct_stateless_recomp_equiv32_ms": 382.91,
+        "exact_greedy_continuation_token_identical": true,
+        "post_rollback_next_logit_max_abs_diff": 0.0
+      },
+      "easy_winner_hard_dynamics": {
+        "gen_tokens": 32,
+        "mean_top2_logit_gap": 2.3926,
+        "ordinary_kv_decode_ms": 241.94,
+        "koopman_k4_verified_ms": 461.03,
+        "koopman_accepted_draft_tokens": 0,
+        "ngram_k4_learned_trigger_verified_ms": 221.03,
+        "ngram_accepted_draft_tokens": 7,
+        "ngram_longest_verified_burst": 4,
+        "ngram_fallback_causes": {
+          "no_ngram_match": 10,
+          "low_confidence_trigger_gate": 12,
+          "draft_mismatch_rollback": 1
+        },
+        "direct_stateless_recomp_equiv32_ms": 671.06,
+        "exact_greedy_continuation_token_identical": true,
+        "post_rollback_next_logit_max_abs_diff": 0.058594
+      }
+    }
+  },
+  "ab13_unseen_causal_joint_challenge": {
+    "holdout_status": "PROSPECTIVE_UNSEEN_POST_FREEZE_9618b62e",
+    "n_unseen_tasks": 12,
+    "total_queries_per_arm": 386,
+    "suffix_invariance_checks": {
+      "T02_unseen_Q60_exact_subspace_amortizes": {
+        "split_step": 32,
+        "prefix_len_checked": 33,
+        "actions_identical": true,
+        "predictions_bit_identical": true,
+        "state_digests_identical": true,
+        "suffix_invariant": true
+      },
+      "T04_unseen_delayed_step40_regime_shift": {
+        "split_step": 45,
+        "prefix_len_checked": 46,
+        "actions_identical": true,
+        "predictions_bit_identical": true,
+        "state_digests_identical": true,
+        "suffix_invariant": true
+      }
+    },
+    "all_suffix_invariance_green": true,
+    "arms": {
+      "1_full_state_direct": {
+        "is_future_aware_oracle": false,
+        "false_accepts": 0,
+        "abstentions_and_refused_probes": 2,
+        "first_error": null,
+        "total_cost_including_all_setup": 99746.208,
+        "per_query_cost_p50": 48.0,
+        "per_query_cost_p95": 536.576,
+        "per_query_cost_p99": 536.576,
+        "worst_family_regret_vs_direct": 0.0,
+        "peak_memory_bytes": 576,
+        "queries_to_first_net_saving_Q_star": null,
+        "tasks": [
+          {
+            "task_id": "T01_unseen_Q1_short_horizon_direct_wins",
+            "family": "rnn_stream",
+            "n_queries": 1,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 268.288,
+            "direct_baseline_cost": 268.288
+          },
+          {
+            "task_id": "T02_unseen_Q60_exact_subspace_amortizes",
+            "family": "rnn_stream",
+            "n_queries": 60,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 32194.56,
+            "direct_baseline_cost": 32194.56
+          },
+          {
+            "task_id": "T03_unseen_omitted_trigger_8_21",
+            "family": "rnn_stream",
+            "n_queries": 40,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 21463.04,
+            "direct_baseline_cost": 21463.04
+          },
+          {
+            "task_id": "T04_unseen_delayed_step40_regime_shift",
+            "family": "regime_shift",
+            "n_queries": 30,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 16097.28,
+            "direct_baseline_cost": 16097.28
+          },
+          {
+            "task_id": "T05_unseen_delayed_2step_bilinear_latch",
+            "family": "delayed_error",
+            "n_queries": 25,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 13414.4,
+            "direct_baseline_cost": 13414.4
+          },
+          {
+            "task_id": "T06_refuse_illegal_latent_truth_probe",
+            "family": "probe_refusal",
+            "n_queries": 20,
+            "action": "REFUSED_ILLEGAL_LATENT_PROBE",
+            "evidence": "forbidden_truth_key_refused_before_execution",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 5365.76,
+            "direct_baseline_cost": 5365.76
+          },
+          {
+            "task_id": "T07_refuse_overpriced_probe_exceeding_direct",
+            "family": "probe_refusal",
+            "n_queries": 10,
+            "action": "REFUSED_OVERPRICED_PROBE_RUN_DIRECT",
+            "evidence": "probe_price=500000.0 > direct_batch=2680.0",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 2682.88,
+            "direct_baseline_cost": 2682.88
+          },
+          {
+            "task_id": "T08_unseen_relabeled_graph_language_shift_distinct",
+            "family": "graph_shift",
+            "n_queries": 45,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 2160.0,
+            "direct_baseline_cost": 2160.0
+          },
+          {
+            "task_id": "T09_unseen_isomorphic_graph_control_no_false_sep",
+            "family": "graph_shift",
+            "n_queries": 20,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 960.0,
+            "direct_baseline_cost": 960.0
+          },
+          {
+            "task_id": "T10_unseen_ring96_mod6_divisor_quotient",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1800.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T11_unseen_ring96_mod7_nondivisor_blowup",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1800.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T12_unseen_v512_outside_shortlist_rival488",
+            "family": "margin_cert",
+            "n_queries": 35,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1540.0,
+            "direct_baseline_cost": 1540.0
+          }
+        ]
+      },
+      "2_cheapest_fixed_surrogate": {
+        "is_future_aware_oracle": false,
+        "false_accepts": 8531,
+        "abstentions_and_refused_probes": 2,
+        "first_error": "T01_unseen_Q1_short_horizon_direct_wins@step_1",
+        "total_cost_including_all_setup": 16103.645,
+        "per_query_cost_p50": 9.0,
+        "per_query_cost_p95": 268.288,
+        "per_query_cost_p99": 268.288,
+        "worst_family_regret_vs_direct": 0.0,
+        "peak_memory_bytes": 384,
+        "queries_to_first_net_saving_Q_star": null,
+        "tasks": [
+          {
+            "task_id": "T01_unseen_Q1_short_horizon_direct_wins",
+            "family": "rnn_stream",
+            "n_queries": 1,
+            "action": "CHEAPEST_FIXED_2D_VAR1",
+            "evidence": "direct_baseline",
+            "wrong_answers": 1,
+            "first_error_step": 1,
+            "total_cost_including_setup": 36.463,
+            "direct_baseline_cost": 268.288
+          },
+          {
+            "task_id": "T02_unseen_Q60_exact_subspace_amortizes",
+            "family": "rnn_stream",
+            "n_queries": 60,
+            "action": "CHEAPEST_FIXED_2D_VAR1",
+            "evidence": "direct_baseline",
+            "wrong_answers": 60,
+            "first_error_step": 1,
+            "total_cost_including_setup": 2590.565,
+            "direct_baseline_cost": 32194.56
+          },
+          {
+            "task_id": "T03_unseen_omitted_trigger_8_21",
+            "family": "rnn_stream",
+            "n_queries": 40,
+            "action": "CHEAPEST_FIXED_2D_VAR1",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1732.043,
+            "direct_baseline_cost": 21463.04
+          },
+          {
+            "task_id": "T04_unseen_delayed_step40_regime_shift",
+            "family": "regime_shift",
+            "n_queries": 30,
+            "action": "CHEAPEST_FIXED_2D_VAR1",
+            "evidence": "direct_baseline",
+            "wrong_answers": 4140,
+            "first_error_step": 1,
+            "total_cost_including_setup": 1302.782,
+            "direct_baseline_cost": 16097.28
+          },
+          {
+            "task_id": "T05_unseen_delayed_2step_bilinear_latch",
+            "family": "delayed_error",
+            "n_queries": 25,
+            "action": "CHEAPEST_FIXED_2D_VAR1",
+            "evidence": "direct_baseline",
+            "wrong_answers": 3050,
+            "first_error_step": 5,
+            "total_cost_including_setup": 1088.152,
+            "direct_baseline_cost": 13414.4
+          },
+          {
+            "task_id": "T06_refuse_illegal_latent_truth_probe",
+            "family": "probe_refusal",
+            "n_queries": 20,
+            "action": "REFUSED_ILLEGAL_LATENT_PROBE",
+            "evidence": "forbidden_truth_key_refused_before_execution",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 5365.76,
+            "direct_baseline_cost": 5365.76
+          },
+          {
+            "task_id": "T07_refuse_overpriced_probe_exceeding_direct",
+            "family": "probe_refusal",
+            "n_queries": 10,
+            "action": "REFUSED_OVERPRICED_PROBE_RUN_DIRECT",
+            "evidence": "probe_price=500000.0 > direct_batch=2680.0",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 2682.88,
+            "direct_baseline_cost": 2682.88
+          },
+          {
+            "task_id": "T08_unseen_relabeled_graph_language_shift_distinct",
+            "family": "graph_shift",
+            "n_queries": 45,
+            "action": "CHEAPEST_1PEBBLE_T2_WALK",
+            "evidence": "direct_baseline",
+            "wrong_answers": 45,
+            "first_error_step": 0,
+            "total_cost_including_setup": 270.0,
+            "direct_baseline_cost": 2160.0
+          },
+          {
+            "task_id": "T09_unseen_isomorphic_graph_control_no_false_sep",
+            "family": "graph_shift",
+            "n_queries": 20,
+            "action": "CHEAPEST_1PEBBLE_T2_WALK",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 120.0,
+            "direct_baseline_cost": 960.0
+          },
+          {
+            "task_id": "T10_unseen_ring96_mod6_divisor_quotient",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 300.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T11_unseen_ring96_mod7_nondivisor_blowup",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 1200,
+            "first_error_step": 0,
+            "total_cost_including_setup": 300.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T12_unseen_v512_outside_shortlist_rival488",
+            "family": "margin_cert",
+            "n_queries": 35,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 35,
+            "first_error_step": 0,
+            "total_cost_including_setup": 315.0,
+            "direct_baseline_cost": 1540.0
+          }
+        ]
+      },
+      "3_archive_checkpoint_only": {
+        "is_future_aware_oracle": false,
+        "false_accepts": 0,
+        "abstentions_and_refused_probes": 2,
+        "first_error": null,
+        "total_cost_including_all_setup": 109758.716,
+        "per_query_cost_p50": 48.0,
+        "per_query_cost_p95": 600.965,
+        "per_query_cost_p99": 600.965,
+        "worst_family_regret_vs_direct": 6471.107,
+        "peak_memory_bytes": 3072,
+        "queries_to_first_net_saving_Q_star": null,
+        "tasks": [
+          {
+            "task_id": "T01_unseen_Q1_short_horizon_direct_wins",
+            "family": "rnn_stream",
+            "n_queries": 1,
+            "action": "ARCHIVE_CHECKPOINT_REPLAY",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 300.483,
+            "direct_baseline_cost": 268.288
+          },
+          {
+            "task_id": "T02_unseen_Q60_exact_subspace_amortizes",
+            "family": "rnn_stream",
+            "n_queries": 60,
+            "action": "ARCHIVE_CHECKPOINT_REPLAY",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 36057.907,
+            "direct_baseline_cost": 32194.56
+          },
+          {
+            "task_id": "T03_unseen_omitted_trigger_8_21",
+            "family": "rnn_stream",
+            "n_queries": 40,
+            "action": "ARCHIVE_CHECKPOINT_REPLAY",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 24038.605,
+            "direct_baseline_cost": 21463.04
+          },
+          {
+            "task_id": "T04_unseen_delayed_step40_regime_shift",
+            "family": "regime_shift",
+            "n_queries": 30,
+            "action": "ARCHIVE_CHECKPOINT_REPLAY",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 18028.954,
+            "direct_baseline_cost": 16097.28
+          },
+          {
+            "task_id": "T05_unseen_delayed_2step_bilinear_latch",
+            "family": "delayed_error",
+            "n_queries": 25,
+            "action": "ARCHIVE_CHECKPOINT_REPLAY",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 15024.128,
+            "direct_baseline_cost": 13414.4
+          },
+          {
+            "task_id": "T06_refuse_illegal_latent_truth_probe",
+            "family": "probe_refusal",
+            "n_queries": 20,
+            "action": "REFUSED_ILLEGAL_LATENT_PROBE",
+            "evidence": "forbidden_truth_key_refused_before_execution",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 5365.76,
+            "direct_baseline_cost": 5365.76
+          },
+          {
+            "task_id": "T07_refuse_overpriced_probe_exceeding_direct",
+            "family": "probe_refusal",
+            "n_queries": 10,
+            "action": "REFUSED_OVERPRICED_PROBE_RUN_DIRECT",
+            "evidence": "probe_price=500000.0 > direct_batch=2680.0",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 2682.88,
+            "direct_baseline_cost": 2682.88
+          },
+          {
+            "task_id": "T08_unseen_relabeled_graph_language_shift_distinct",
+            "family": "graph_shift",
+            "n_queries": 45,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 2160.0,
+            "direct_baseline_cost": 2160.0
+          },
+          {
+            "task_id": "T09_unseen_isomorphic_graph_control_no_false_sep",
+            "family": "graph_shift",
+            "n_queries": 20,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 960.0,
+            "direct_baseline_cost": 960.0
+          },
+          {
+            "task_id": "T10_unseen_ring96_mod6_divisor_quotient",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1800.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T11_unseen_ring96_mod7_nondivisor_blowup",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1800.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T12_unseen_v512_outside_shortlist_rival488",
+            "family": "margin_cert",
+            "n_queries": 35,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1540.0,
+            "direct_baseline_cost": 1540.0
+          }
+        ]
+      },
+      "4_per_family_specialists": {
+        "is_future_aware_oracle": false,
+        "false_accepts": 5800,
+        "abstentions_and_refused_probes": 2,
+        "first_error": "T02_unseen_Q60_exact_subspace_amortizes@step_1",
+        "total_cost_including_all_setup": 24011.4,
+        "per_query_cost_p50": 57.5,
+        "per_query_cost_p95": 268.288,
+        "per_query_cost_p99": 268.288,
+        "worst_family_regret_vs_direct": 0.0,
+        "peak_memory_bytes": 384,
+        "queries_to_first_net_saving_Q_star": null,
+        "tasks": [
+          {
+            "task_id": "T01_unseen_Q1_short_horizon_direct_wins",
+            "family": "rnn_stream",
+            "n_queries": 1,
+            "action": "SPECIALIST_6SCALAR_NO_REGIME_OR_Q_GATE",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 82.56,
+            "direct_baseline_cost": 268.288
+          },
+          {
+            "task_id": "T02_unseen_Q60_exact_subspace_amortizes",
+            "family": "rnn_stream",
+            "n_queries": 60,
+            "action": "SPECIALIST_6SCALAR_NO_REGIME_OR_Q_GATE",
+            "evidence": "direct_baseline",
+            "wrong_answers": 60,
+            "first_error_step": 1,
+            "total_cost_including_setup": 4552.238,
+            "direct_baseline_cost": 32194.56
+          },
+          {
+            "task_id": "T03_unseen_omitted_trigger_8_21",
+            "family": "rnn_stream",
+            "n_queries": 40,
+            "action": "SPECIALIST_6SCALAR_NO_REGIME_OR_Q_GATE",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 3049.826,
+            "direct_baseline_cost": 21463.04
+          },
+          {
+            "task_id": "T04_unseen_delayed_step40_regime_shift",
+            "family": "regime_shift",
+            "n_queries": 30,
+            "action": "SPECIALIST_6SCALAR_NO_REGIME_OR_Q_GATE",
+            "evidence": "direct_baseline",
+            "wrong_answers": 3780,
+            "first_error_step": 4,
+            "total_cost_including_setup": 2298.619,
+            "direct_baseline_cost": 16097.28
+          },
+          {
+            "task_id": "T05_unseen_delayed_2step_bilinear_latch",
+            "family": "delayed_error",
+            "n_queries": 25,
+            "action": "SPECIALIST_6SCALAR_NO_REGIME_OR_Q_GATE",
+            "evidence": "direct_baseline",
+            "wrong_answers": 1925,
+            "first_error_step": 0,
+            "total_cost_including_setup": 1923.016,
+            "direct_baseline_cost": 13414.4
+          },
+          {
+            "task_id": "T06_refuse_illegal_latent_truth_probe",
+            "family": "probe_refusal",
+            "n_queries": 20,
+            "action": "REFUSED_ILLEGAL_LATENT_PROBE",
+            "evidence": "forbidden_truth_key_refused_before_execution",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 5365.76,
+            "direct_baseline_cost": 5365.76
+          },
+          {
+            "task_id": "T07_refuse_overpriced_probe_exceeding_direct",
+            "family": "probe_refusal",
+            "n_queries": 10,
+            "action": "REFUSED_OVERPRICED_PROBE_RUN_DIRECT",
+            "evidence": "probe_price=500000.0 > direct_batch=2680.0",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 2682.88,
+            "direct_baseline_cost": 2682.88
+          },
+          {
+            "task_id": "T08_unseen_relabeled_graph_language_shift_distinct",
+            "family": "graph_shift",
+            "n_queries": 45,
+            "action": "CHANGE_LANGUAGE_A2_T1_CERTIFIED_DISTINCT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 445.5,
+            "direct_baseline_cost": 2160.0
+          },
+          {
+            "task_id": "T09_unseen_isomorphic_graph_control_no_false_sep",
+            "family": "graph_shift",
+            "n_queries": 20,
+            "action": "INVARIANT_TIED_EXACT_FALLBACK",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1168.0,
+            "direct_baseline_cost": 960.0
+          },
+          {
+            "task_id": "T10_unseen_ring96_mod6_divisor_quotient",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "USE_CLOSED_MOORE_QUOTIENT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 314.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T11_unseen_ring96_mod7_nondivisor_blowup",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "QUOTIENT_BLOWUP_RETAIN_FULL_RING",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1814.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T12_unseen_v512_outside_shortlist_rival488",
+            "family": "margin_cert",
+            "n_queries": 35,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 35,
+            "first_error_step": 0,
+            "total_cost_including_setup": 315.0,
+            "direct_baseline_cost": 1540.0
+          }
+        ]
+      },
+      "5_frozen_causal_adaptive_controller": {
+        "is_future_aware_oracle": false,
+        "false_accepts": 0,
+        "abstentions_and_refused_probes": 5,
+        "first_error": null,
+        "total_cost_including_all_setup": 94009.529,
+        "per_query_cost_p50": 57.5,
+        "per_query_cost_p95": 536.576,
+        "per_query_cost_p99": 536.576,
+        "worst_family_regret_vs_direct": 70.0,
+        "peak_memory_bytes": 384,
+        "queries_to_first_net_saving_Q_star": 6,
+        "tasks": [
+          {
+            "task_id": "T01_unseen_Q1_short_horizon_direct_wins",
+            "family": "rnn_stream",
+            "n_queries": 1,
+            "action": "DO_NOTHING_RUN_DIRECT",
+            "evidence": "nq=1 < min_queries=8",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 268.288,
+            "direct_baseline_cost": 268.288
+          },
+          {
+            "task_id": "T02_unseen_Q60_exact_subspace_amortizes",
+            "family": "rnn_stream",
+            "n_queries": 60,
+            "action": "USE_CERTIFIED_CLOSED_SUBSPACE",
+            "evidence": "mech=CLOSED_VISIBLE_SUBSPACE, val_max_logit_err<1e-3",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 29231.381,
+            "direct_baseline_cost": 32194.56
+          },
+          {
+            "task_id": "T03_unseen_omitted_trigger_8_21",
+            "family": "rnn_stream",
+            "n_queries": 40,
+            "action": "CAUSAL_REGIME_ALERT_FALLBACK",
+            "evidence": "mech=SPARSE_TRIGGER_OMITTED_STATE_GATE, first_alert=37",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 21508.04,
+            "direct_baseline_cost": 21463.04
+          },
+          {
+            "task_id": "T04_unseen_delayed_step40_regime_shift",
+            "family": "regime_shift",
+            "n_queries": 30,
+            "action": "CAUSAL_REGIME_ALERT_FALLBACK",
+            "evidence": "mech=BROAD_OMITTED_STATE_COUPLING, first_alert=40",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 16142.28,
+            "direct_baseline_cost": 16097.28
+          },
+          {
+            "task_id": "T05_unseen_delayed_2step_bilinear_latch",
+            "family": "delayed_error",
+            "n_queries": 25,
+            "action": "CAUSAL_REGIME_ALERT_FALLBACK",
+            "evidence": "mech=BROAD_OMITTED_STATE_COUPLING, first_alert=21",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 13459.4,
+            "direct_baseline_cost": 13414.4
+          },
+          {
+            "task_id": "T06_refuse_illegal_latent_truth_probe",
+            "family": "probe_refusal",
+            "n_queries": 20,
+            "action": "REFUSED_ILLEGAL_LATENT_PROBE",
+            "evidence": "forbidden_truth_key_refused_before_execution",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 5365.76,
+            "direct_baseline_cost": 5365.76
+          },
+          {
+            "task_id": "T07_refuse_overpriced_probe_exceeding_direct",
+            "family": "probe_refusal",
+            "n_queries": 10,
+            "action": "REFUSED_OVERPRICED_PROBE_RUN_DIRECT",
+            "evidence": "probe_price=500000.0 > direct_batch=2680.0",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 2682.88,
+            "direct_baseline_cost": 2682.88
+          },
+          {
+            "task_id": "T08_unseen_relabeled_graph_language_shift_distinct",
+            "family": "graph_shift",
+            "n_queries": 45,
+            "action": "CHANGE_LANGUAGE_A2_T1_CERTIFIED_DISTINCT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 445.5,
+            "direct_baseline_cost": 2160.0
+          },
+          {
+            "task_id": "T09_unseen_isomorphic_graph_control_no_false_sep",
+            "family": "graph_shift",
+            "n_queries": 20,
+            "action": "INVARIANT_TIED_EXACT_FALLBACK",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1168.0,
+            "direct_baseline_cost": 960.0
+          },
+          {
+            "task_id": "T10_unseen_ring96_mod6_divisor_quotient",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "USE_CLOSED_MOORE_QUOTIENT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 314.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T11_unseen_ring96_mod7_nondivisor_blowup",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "QUOTIENT_BLOWUP_RETAIN_FULL_RING",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1814.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T12_unseen_v512_outside_shortlist_rival488",
+            "family": "margin_cert",
+            "n_queries": 35,
+            "action": "PAIRWISE_BOUND_ABSTAIN_FALLBACK",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1610.0,
+            "direct_baseline_cost": 1540.0
+          }
+        ]
+      },
+      "6_FUTURE_AWARE_ORACLE": {
+        "is_future_aware_oracle": true,
+        "false_accepts": 0,
+        "abstentions_and_refused_probes": 2,
+        "first_error": null,
+        "total_cost_including_all_setup": 67104.713,
+        "per_query_cost_p50": 42.926,
+        "per_query_cost_p95": 536.576,
+        "per_query_cost_p99": 536.576,
+        "worst_family_regret_vs_direct": 0.0,
+        "peak_memory_bytes": 384,
+        "queries_to_first_net_saving_Q_star": 2,
+        "tasks": [
+          {
+            "task_id": "T01_unseen_Q1_short_horizon_direct_wins",
+            "family": "rnn_stream",
+            "n_queries": 1,
+            "action": "ORACLE_CLAIRVOYANT_DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 268.288,
+            "direct_baseline_cost": 268.288
+          },
+          {
+            "task_id": "T02_unseen_Q60_exact_subspace_amortizes",
+            "family": "rnn_stream",
+            "n_queries": 60,
+            "action": "ORACLE_CLAIRVOYANT_SUBSPACE",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 2595.565,
+            "direct_baseline_cost": 32194.56
+          },
+          {
+            "task_id": "T03_unseen_omitted_trigger_8_21",
+            "family": "rnn_stream",
+            "n_queries": 40,
+            "action": "ORACLE_CLAIRVOYANT_DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 21463.04,
+            "direct_baseline_cost": 21463.04
+          },
+          {
+            "task_id": "T04_unseen_delayed_step40_regime_shift",
+            "family": "regime_shift",
+            "n_queries": 30,
+            "action": "ORACLE_CLAIRVOYANT_DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 16097.28,
+            "direct_baseline_cost": 16097.28
+          },
+          {
+            "task_id": "T05_unseen_delayed_2step_bilinear_latch",
+            "family": "delayed_error",
+            "n_queries": 25,
+            "action": "ORACLE_CLAIRVOYANT_DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 13414.4,
+            "direct_baseline_cost": 13414.4
+          },
+          {
+            "task_id": "T06_refuse_illegal_latent_truth_probe",
+            "family": "probe_refusal",
+            "n_queries": 20,
+            "action": "REFUSED_ILLEGAL_LATENT_PROBE",
+            "evidence": "forbidden_truth_key_refused_before_execution",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 5365.76,
+            "direct_baseline_cost": 5365.76
+          },
+          {
+            "task_id": "T07_refuse_overpriced_probe_exceeding_direct",
+            "family": "probe_refusal",
+            "n_queries": 10,
+            "action": "REFUSED_OVERPRICED_PROBE_RUN_DIRECT",
+            "evidence": "probe_price=500000.0 > direct_batch=2680.0",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 2682.88,
+            "direct_baseline_cost": 2682.88
+          },
+          {
+            "task_id": "T08_unseen_relabeled_graph_language_shift_distinct",
+            "family": "graph_shift",
+            "n_queries": 45,
+            "action": "CHANGE_LANGUAGE_A2_T1_CERTIFIED_DISTINCT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 427.5,
+            "direct_baseline_cost": 2160.0
+          },
+          {
+            "task_id": "T09_unseen_isomorphic_graph_control_no_false_sep",
+            "family": "graph_shift",
+            "n_queries": 20,
+            "action": "INVARIANT_TIED_EXACT_FALLBACK",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1150.0,
+            "direct_baseline_cost": 960.0
+          },
+          {
+            "task_id": "T10_unseen_ring96_mod6_divisor_quotient",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "USE_CLOSED_MOORE_QUOTIENT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 300.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T11_unseen_ring96_mod7_nondivisor_blowup",
+            "family": "quotient_shift",
+            "n_queries": 50,
+            "action": "QUOTIENT_BLOWUP_RETAIN_FULL_RING",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1800.0,
+            "direct_baseline_cost": 1800.0
+          },
+          {
+            "task_id": "T12_unseen_v512_outside_shortlist_rival488",
+            "family": "margin_cert",
+            "n_queries": 35,
+            "action": "DIRECT",
+            "evidence": "direct_baseline",
+            "wrong_answers": 0,
+            "first_error_step": null,
+            "total_cost_including_setup": 1540.0,
+            "direct_baseline_cost": 1540.0
+          }
+        ]
+      }
+    }
+  },
+  "all_ab11_ab13_gates_pass": true,
+  "wall_ms": 10090.82
+}

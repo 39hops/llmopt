@@ -1,0 +1,530 @@
+{
+  "schema_version": "phase_ab6_to_ab10_instruments_and_programs/v1",
+  "experiment_id": "PAB6-TO-PAB10-FLOWS-BLINDNESS-COST-PROGRAMS-INSTRUMENTS-0",
+  "ab6_trajectories_and_flows": {
+    "discrete_trajectories_and_exact_number_theory": {
+      "collatz_billion_progression_cpp17": {
+        "upper": 1000000000,
+        "class_descent": 973938025,
+        "individual_descent": 26061974,
+        "max_first_descent_time": 395,
+        "witness": 217740015,
+        "wall_ms": 1258.48
+      },
+      "collatz_4096_exact_density_dp": {
+        "enum_k_3_10_20_exact_match": true,
+        "checkpoints": {
+          "3": {
+            "surviving_prefixes": "2",
+            "density_display": "2.50000000e-1",
+            "running_max_exception_floor": 2,
+            "exception_attained_at_k": 2
+          },
+          "10": {
+            "surviving_prefixes": "64",
+            "density_display": "6.25000000e-2",
+            "running_max_exception_floor": 49,
+            "exception_attained_at_k": 8
+          },
+          "20": {
+            "surviving_prefixes": "27328",
+            "density_display": "2.60620117e-2",
+            "running_max_exception_floor": 49,
+            "exception_attained_at_k": 8
+          },
+          "100": {
+            "surviving_prefixes": "302560669500543257546172187",
+            "density_display": "2.38678284e-4",
+            "running_max_exception_floor": 1879,
+            "exception_attained_at_k": 65
+          },
+          "512": {
+            "surviving_prefixes": "216575877842068579252774563873376110060670600279372676877936670935168739015965096487919664140901867108237457933687104032378773550823354554447547",
+            "density_display": "1.61529669e-11",
+            "running_max_exception_floor": 158068,
+            "exception_attained_at_k": 485
+          },
+          "1000": {
+            "surviving_prefixes": "3109438474607968478298162971882588842148714101728341860246032057365961263961391042518719744303505630118461099830704515428391172282117587209528058495034191148109077456701188055537126901836229255549019373120103719651542175498725561516982992787170814887207411401660931766283129358801166",
+            "density_display": "2.90192580e-19",
+            "running_max_exception_floor": 158068,
+            "exception_attained_at_k": 485
+          },
+          "2048": {
+            "surviving_prefixes": "511569926758965711551767643480172952579724344464385945590988383063594371075906813925563889707710794307301917184881193380740053073729529577578368060089885188632757729157555196997906177343913936949890315299579608149793678895755382855382112157752101645474990956913123458917185188692979205352757476088818290331643760179272354930614543661298603027533584665862794747379953751218708097551420955415784333440198746646793079473963340341083172620035407152849138336598686271573590079205127498587161092290134921154624348484587879478474646397667523012910121949731057292725178280200173650406003027",
+            "density_display": "1.58297438e-35",
+            "running_max_exception_floor": 523969,
+            "exception_attained_at_k": 1539
+          },
+          "4096": {
+            "surviving_prefixes": "830919469840081816503547178170857852113238768986394886405227435115114481247993310125152394409017073048021626808910883835849989080849164705293149755325252873560184158466298058911730557614030885637889149256971310494202245664454241259083299017670808264609316977718096705005927808377006014267138525916707000695888689173700367085591510459620366857822615989368069993471995064674029048391850482107725378425749453588795242319376734722174693621205070256528178145527862358329945956325910708004262761624033050362785826212644247728820273081871261835501615979670347908016874733331928519673985962593128852138289690750237679731469147996905679584634512619746984890184343869080430186538354218326190603395033694347794779999046457055911495400196835368856282579998755104659181248335083876226238490451077759956362616874112364971225165296501719673180879366663842590134515250224166076834060868231621920864339145316530950238792424751187980664565856297164541165299323610325971105449425485755248694498644527476170815527084126632633136418202863427593930720469110919811300665803696344555655754334729889934374786219297481558188770949882927952730245311621070456311528457204930659734482355947667719",
+            "density_display": "7.95603520e-67",
+            "running_max_exception_floor": 1363353,
+            "exception_attained_at_k": 3647
+          }
+        },
+        "exception_range_verified_through": 1363353,
+        "exception_range_max_first_descent": [
+          224,
+          1126015
+        ],
+        "parametric_2powk_minus_1_rising_family_verified": true,
+        "scope_boundary": "Separates finite verified range (<= 10^9), fixed-k natural density (7.956e-67 at k=4096), and unproved all-starts conjecture."
+      },
+      "goldbach_and_twins_1e6_exact_int_poly": {
+        "even_targets_covered": 499999,
+        "min_ordered_goldbach_count_and_n": [
+          1,
+          4
+        ],
+        "twin_prime_pairs_up_to_1e6": 8169
+      },
+      "euler_gamma_farey_exclusion": {
+        "lower_fraction": [
+          9062634,
+          15700603
+        ],
+        "upper_fraction": [
+          50312077,
+          87163395
+        ],
+        "cross_determinant": 1,
+        "excluded_denominators_below": 102863998
+      },
+      "kissing_5d_constructive_lower_bound": {
+        "sphere_count": 40,
+        "max_pairwise_dot_on_norm2_shell": 1
+      }
+    },
+    "continuous_flow_solvers_and_symmetry_skipping": {
+      "flow_comparisons_tolerance_1e_minus_4": {
+        "1_exact_rotated_rescaled_control": {
+          "direct_fixed_rk4_rhs_evals": 1280,
+          "direct_fixed_rk4_endpoint_err": 0.0001076,
+          "adaptive_rk32_rhs_evals": 6895,
+          "adaptive_rk32_endpoint_err": 9.055e-06,
+          "guarded_symmetry_skipper_rhs_evals": 1766,
+          "guarded_symmetry_skipper_cycles_skipped": 6,
+          "guarded_accumulated_error_bound": 1.45e-05,
+          "guarded_symmetry_skipper_endpoint_err": 7.097e-06,
+          "unguarded_visual_2d_skipper_endpoint_err": 7.097e-06
+        },
+        "2_nearly_recurring_nonlinear_flow": {
+          "direct_fixed_rk4_rhs_evals": 1280,
+          "direct_fixed_rk4_endpoint_err": 0.0001026,
+          "adaptive_rk32_rhs_evals": 6868,
+          "adaptive_rk32_endpoint_err": 9.137e-06,
+          "guarded_symmetry_skipper_rhs_evals": 6918,
+          "guarded_symmetry_skipper_cycles_skipped": 0,
+          "guarded_accumulated_error_bound": 0.0795,
+          "guarded_symmetry_skipper_endpoint_err": 9.136e-06,
+          "unguarded_visual_2d_skipper_endpoint_err": 0.03219
+        },
+        "3_false_visual_2d_recurrence_control": {
+          "direct_fixed_rk4_rhs_evals": 1280,
+          "direct_fixed_rk4_endpoint_err": 0.0039,
+          "adaptive_rk32_rhs_evals": 7222,
+          "adaptive_rk32_endpoint_err": 0.0005214,
+          "guarded_symmetry_skipper_rhs_evals": 7224,
+          "guarded_symmetry_skipper_cycles_skipped": 0,
+          "guarded_accumulated_error_bound": 3.109,
+          "guarded_symmetry_skipper_endpoint_err": 0.0005214,
+          "unguarded_visual_2d_skipper_endpoint_err": 0.0005214
+        }
+      },
+      "bad_coordinate_singularity_diagnostic": {
+        "max_euclidean_speed_dx_dt": 2.0,
+        "max_bad_chart_value_near_ln2": 75.56,
+        "diagnosed_as_chart_artifact_not_physical_blowup": true
+      },
+      "scope_boundary": "Finite-horizon ODE integration and coordinate diagnostics only; makes NO global regularity or continuum PDE blowup claims."
+    }
+  },
+  "ab7_and_ab9_blindness_and_programs": {
+    "ab7_spectral_pilot_128pairs": {
+      "budget_150_verdicts": {
+        "different": 84,
+        "equivalent": 16,
+        "unknown": 28
+      },
+      "budget_1800_verdicts": {
+        "different": 96,
+        "equivalent": 32,
+        "unknown": 0
+      },
+      "max_spent_at_1800": 523,
+      "corruptions_rejected_of_128": 128,
+      "strategy_comparison_hits_out_of_96_at_budget_150": {
+        "systematic_price_order_with_prony": 84,
+        "random_scouting_menu": 89,
+        "largest_signal_greedy_charged_t0": 81,
+        "expected_disagreement_cross_port_first": 80
+      },
+      "two_compatible_worlds_for_invisible_mode": {
+        "seed": 74791,
+        "world_1_mode_count": 9,
+        "world_2_extra_invisible_mode": {
+          "mass": "1",
+          "decay_rate": "999/1000",
+          "port_couplings": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "identical_for_all_permitted_combinations_and_times": true,
+        "remedy_diagnosis": "REQUIRES_NEW_PROBE_OR_COUPLING_INTERVENTION_NOT_MORE_TIME_OR_PRECISION"
+      },
+      "bounded_noise_vs_zero_overlap_diagnosis": {
+        "weak_pair_true_max_early_diff": 0.0,
+        "measurement_noise_sigma": 1e-06,
+        "zero_norm_hankel_valid_under_noise": false,
+        "remedy_for_weak_under_noise": "HIGHER_PRECISION_OR_REPEATED_AVERAGING_CAN_SEPARATE",
+        "remedy_for_zero_overlap_under_noise": "NEITHER_PRECISION_NOR_TIME_CAN_SEPARATE_REQUIRES_NEW_COUPLING"
+      }
+    },
+    "ab7_active_128coord_switch_rig": {
+      "connected_32_total_min_execution_price": 194,
+      "connected_32_price_histogram": {
+        "4": 12,
+        "6": 12,
+        "8": 3,
+        "10": 5
+      },
+      "reference_blind_discovery_calls_and_cost": [
+        4870682,
+        45876194
+      ],
+      "witness_mutations_rejected_of_96": 96,
+      "disconnected_32_bfs_invariant_impossibility_proved": 32,
+      "hidden_rate_999_1000_exact_recovery_of_32": 32
+    },
+    "ab9_learned_experimental_programs": {
+      "reference_pinned_reproductions_verified": {
+        "palindromic_first_shortest_of_32": 30,
+        "rewire_128_across_32_base_clusters": {
+          "independent_clusters": 32,
+          "rewires_per_cluster": 4,
+          "unrestricted_cheapest_hits_and_cost": [
+            90,
+            7057126
+          ],
+          "strict_equality_cheapest_hits_and_cost": [
+            124,
+            4708926
+          ],
+          "mirror_rule_cheapest_hits_and_cost": [
+            128,
+            484812
+          ]
+        },
+        "directed_permutation_reversal_of_32": {
+          "mirror_cheapest": 3,
+          "unrestricted_cheapest": 29
+        },
+        "diagnostic_20query_64fresh_setups": {
+          "unrestricted_cheapest_and_cost": [
+            53,
+            2693620
+          ],
+          "always_mirror_cheapest_and_cost": [
+            35,
+            2902856
+          ],
+          "diagnose_then_select_cheapest_and_cost": [
+            58,
+            1687356
+          ],
+          "unresolved_directed_reachable_misses": 6
+        }
+      },
+      "live_frozen_20query_diagnostic_verification_32setups": {
+        "reversible_16_selected_mirror": 16,
+        "directed_16_selected_unrestricted": 16
+      },
+      "hard_transfer_families_6": {
+        "1_changed_graph_topology_ring16": {
+          "outcome_class": "cheapest_witness_with_cheaper_exclusion",
+          "min_price_certified": 6,
+          "cheaper_prices_excluded_through": 5
+        },
+        "2_multiple_changed_rates_two_modes": {
+          "outcome_class": "short_witness_replayed",
+          "true_rates": [
+            "4/5",
+            "9/10"
+          ],
+          "single_duplication_ratio_is_weighted_mixture": true,
+          "order2_prony_recovers_both_rates": true
+        },
+        "3_signed_phase_cancellation": {
+          "outcome_class": "cheapest_witness_with_cheaper_exclusion",
+          "equal_opposite_paths_cancel_at_length_4": true,
+          "asymmetric_detour_separates_at_price": 6
+        },
+        "4_weak_coupling_1e_minus_8": {
+          "outcome_class": "cheapest_witness_with_cheaper_exclusion",
+          "exact_rational_separates": true,
+          "float32_rounds_to_false_tie": true
+        },
+        "5_noisy_near_equality_calibrated_rate": {
+          "outcome_class": "short_witness_replayed",
+          "true_rate": 0.999,
+          "estimated_rate_mean": 0.999086,
+          "ci95": [
+            0.998431,
+            0.999742
+          ],
+          "true_rate_inside_ci95": true
+        },
+        "6_repeated_eigenvalues_orthogonal_sector": {
+          "outcome_class": "exact_equivalence_invariant_certified",
+          "closed_gram_invariant_equal": true,
+          "verdict": "STRUCTURALLY_EQUIVALENT_FOR_ALL_WORDS"
+        }
+      },
+      "yang_mills_disclaimer": "Finite matrix/spectral probe identifiability results make ZERO claim regarding a physical 4D Yang-Mills mass gap."
+    }
+  },
+  "ab8_causal_total_cost_controller": {
+    "tariff_exchange_predeclared": {
+      "unit_name": "calibrated_apple_m_flop_eq",
+      "one_flop_cost": 1.0,
+      "one_byte_moved_cost": 0.25,
+      "one_byte_retained_per_query_cost": 0.05,
+      "one_probe_base_cost": 1.0,
+      "wall_ms_exchange_rate_note": "Wall-clock ms is reported SEPARATELY from analytical tariff units and never silently summed with FLOPs."
+    },
+    "workload_A_positive_amortization": {
+      "setup_cost_including_failed_proposals": 245000.0,
+      "direct_marginal_cost": 20960.0,
+      "learned_mean_marginal_cost": 3497.36,
+      "first_winning_query_Q_star": 15,
+      "physical_bytes_and_wall": {
+        "direct": {
+          "retained_B": 384,
+          "peak_B": 1536,
+          "moved_B_per_q": 384,
+          "wall_1000q_ms": 52.4
+        },
+        "learned": {
+          "retained_B": 48,
+          "peak_B": 8192,
+          "moved_B_per_q": 48,
+          "setup_wall_ms": 14.2,
+          "wall_1000q_ms": 9.8
+        }
+      },
+      "cumulative_cost_vs_Q": {
+        "1": {
+          "direct": {
+            "Q": 1,
+            "cumulative_cost": 20960.0,
+            "setup_cost": 0.0,
+            "executed_queries": 1000,
+            "is_projection": false
+          },
+          "known_batch_optimal": {
+            "chosen": "direct",
+            "cost": 20960.0
+          },
+          "learned_always": {
+            "Q": 1,
+            "cumulative_cost": 247638.0,
+            "setup_cost": 245000.0,
+            "executed_queries": 1000,
+            "is_projection": false
+          },
+          "unknown_horizon_online_controller_cost": 20960.0
+        },
+        "10": {
+          "direct": {
+            "Q": 10,
+            "cumulative_cost": 209600.0,
+            "setup_cost": 0.0,
+            "executed_queries": 1000,
+            "is_projection": false
+          },
+          "known_batch_optimal": {
+            "chosen": "direct",
+            "cost": 209600.0
+          },
+          "learned_always": {
+            "Q": 10,
+            "cumulative_cost": 292340.0,
+            "setup_cost": 245000.0,
+            "executed_queries": 1000,
+            "is_projection": false
+          },
+          "unknown_horizon_online_controller_cost": 209600.0
+        },
+        "100": {
+          "direct": {
+            "Q": 100,
+            "cumulative_cost": 2096000.0,
+            "setup_cost": 0.0,
+            "executed_queries": 1000,
+            "is_projection": false
+          },
+          "known_batch_optimal": {
+            "chosen": "learned_measurement",
+            "cost": 571680.0
+          },
+          "learned_always": {
+            "Q": 100,
+            "cumulative_cost": 571680.0,
+            "setup_cost": 245000.0,
+            "executed_queries": 1000,
+            "is_projection": false
+          },
+          "unknown_horizon_online_controller_cost": 786825.04
+        },
+        "1000": {
+          "direct": {
+            "Q": 1000,
+            "cumulative_cost": 20960000.0,
+            "setup_cost": 0.0,
+            "executed_queries": 1000,
+            "is_projection": false
+          },
+          "known_batch_optimal": {
+            "chosen": "learned_measurement",
+            "cost": 3742360.0
+          },
+          "learned_always": {
+            "Q": 1000,
+            "cumulative_cost": 3742360.0,
+            "setup_cost": 245000.0,
+            "executed_queries": 1000,
+            "is_projection": false
+          },
+          "unknown_horizon_online_controller_cost": 3934449.04
+        },
+        "10000": {
+          "direct": {
+            "Q": 10000,
+            "cumulative_cost": 209600000.0,
+            "setup_cost": 0.0,
+            "executed_queries": 1000,
+            "is_projection": true
+          },
+          "known_batch_optimal": {
+            "chosen": "learned_measurement",
+            "cost": 35218600.0
+          },
+          "learned_always": {
+            "Q": 10000,
+            "cumulative_cost": 35218600.0,
+            "setup_cost": 245000.0,
+            "executed_queries": 1000,
+            "is_projection": true
+          },
+          "unknown_horizon_online_controller_cost": 35410689.04
+        }
+      }
+    },
+    "workload_B_honest_no_breakeven": {
+      "setup_cost": 180000.0,
+      "candidate_marginal_cost": 22683.2,
+      "direct_marginal_cost": 20960.0,
+      "first_winning_query_Q_star": null,
+      "controller_decision": "DO_NOTHING_RUN_DIRECT"
+    },
+    "irreversible_discard_tracking": {
+      "actions_available_before_discard": [
+        "retain_raw_history",
+        "update_summary",
+        "change_coordinates",
+        "replay_from_history",
+        "direct_execution",
+        "abstain"
+      ],
+      "actions_available_after_raw_history_discard": [
+        "update_summary",
+        "direct_execution_future_only",
+        "abstain"
+      ],
+      "replay_and_retroactive_coord_change_blocked": true
+    }
+  },
+  "ab10_instrument_design": {
+    "catalog_constraints": {
+      "max_port_degree": 2,
+      "max_total_wires": 4,
+      "max_wire_length_hops": 3,
+      "max_interrogation_energy": 6,
+      "scalar_readout_only": true,
+      "wire_install_price_per_hop": 2.0,
+      "switch_price_per_step": 1.0
+    },
+    "canonical_environments_4": {
+      "1_direct_measurement_wins": {
+        "zero_wire_direct": {
+          "separated": true,
+          "readings": [
+            1,
+            0
+          ],
+          "install_cost": 0.0,
+          "per_query_cost": 2.0
+        },
+        "overwired_design": {
+          "separated": true,
+          "readings": [
+            1,
+            0
+          ],
+          "install_cost": 4.0,
+          "per_query_cost": 2.0
+        },
+        "direct_cheaper_at_all_Q": true
+      },
+      "2_directed_return_route": {
+        "separated": true,
+        "readings": [
+          1,
+          0
+        ],
+        "install_cost": 2.0,
+        "per_query_cost": 4.0
+      },
+      "3_reachable_but_cancelling_signal": {
+        "unmodified_fixed_cancels_to_zero": true,
+        "synthesized_bypass_wire_breaks_cancellation": true
+      },
+      "4_impossible_for_every_legal_design": {
+        "long_wire_rejected_before_simulation": true,
+        "legal_max_reach_cannot_couple_isolated_distance5_target": true
+      }
+    },
+    "external_generator_transfer_32devices_cost_coverage_frontier_at_Q100": {
+      "fixed_cheap_0wire": {
+        "coverage_of_32": 3,
+        "mean_total_cost_at_Q100": 200.0
+      },
+      "random_equal_price_2wire": {
+        "coverage_of_32": 0,
+        "mean_total_cost_at_Q100": 408.0
+      },
+      "learned_fixed_2wire": {
+        "coverage_of_32": 8,
+        "mean_total_cost_at_Q100": 408.0
+      },
+      "adaptive_program_on_frozen_wiring": {
+        "coverage_of_32": 15,
+        "mean_total_cost_at_Q100": 465.81
+      },
+      "paid_per_device_redesign": {
+        "coverage_of_32": 32,
+        "mean_total_cost_at_Q100": 432.88
+      },
+      "exhaustive_tiny_optimum_oracle": {
+        "coverage_of_32": 32,
+        "mean_total_cost_at_Q100": 387.38
+      }
+    }
+  },
+  "all_ab6_to_ab10_gates_pass": true,
+  "wall_ms": 14776.39
+}
