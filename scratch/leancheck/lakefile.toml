@@ -61,3 +61,9 @@ name = "PhaseAD29QPortAutomata"
 
 [[lean_lib]]
 name = "PhaseAD211QQuantileIdentities"
+
+[[lean_lib]]
+name = "PhaseAD210QConditionalUniqueness"
+
+[[lean_lib]]
+name = "PhaseAD212QTrigramCoveringBounds"

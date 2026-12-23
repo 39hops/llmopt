@@ -1,0 +1,634 @@
+{
+  "experiment": "phase_ad_followup9b_ad210q_audit_uniqueness_and_scale",
+  "scope": "AD2.10-Q Items 2-4 post-key audit, Lean 4 uniqueness sharpness, and clean-room scale checks",
+  "input_mode": "packet_verified_and_cleanroom_checked",
+  "honest_framing": "Deliberately biased semilattice + join-irreducible coordinate-equality synthesis; not blind human discovery or unconstrained architecture invention. Fixed-size scalar memorization (domain == 1) is counted strictly as a failure to generalize.",
+  "item2_transitions_alignment_and_controls": {
+    "discovery_ms": 438.106,
+    "prekey_freeze_verification": {
+      "prekey_receipt_exists": true,
+      "prekey_receipt_sha256": "37b524abfa50557061f630c7d59952d3acb08e44ce67013bce982789b6fc7d52",
+      "matches_pinned_sha256": true,
+      "all_memorizers_avoided": true,
+      "total_cells_verified": 29862
+    },
+    "packet_learned_exact_matches": 9,
+    "small_transitions_verified": 29862,
+    "axis_alignments": [
+      {
+        "model_index": 0,
+        "states": 16,
+        "task": "route",
+        "axis_perm": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "model_index": 1,
+        "states": 25,
+        "task": "exit",
+        "axis_perm": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "model_index": 2,
+        "states": 16,
+        "task": "route",
+        "axis_perm": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "model_index": 3,
+        "states": 25,
+        "task": "exit",
+        "axis_perm": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "model_index": 4,
+        "states": 64,
+        "task": "joint",
+        "axis_perm": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "model_index": 5,
+        "states": 25,
+        "task": "exit",
+        "axis_perm": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "model_index": 6,
+        "states": 16,
+        "task": "route",
+        "axis_perm": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "model_index": 7,
+        "states": 64,
+        "task": "joint",
+        "axis_perm": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "model_index": 8,
+        "states": 64,
+        "task": "joint",
+        "axis_perm": [
+          1,
+          0,
+          2
+        ]
+      }
+    ],
+    "exit_25_row_saturation_convention": "QUOTIENT_CODING_CONVENTION_ONLY: D(1,0) C_exit(i) => C(i,j) identifies interchangeable ordinary bits once exit is guaranteed; never physical paths.",
+    "controls": {
+      "consistent_shuffles_recovered": "24/24",
+      "misaligned_operator_ids_rejected": {
+        "unreconstructed_operation": 24
+      },
+      "misaligned_rejection_rate": "24/24",
+      "single_cell_edits_rejected": {
+        "no_unique_semilattice": 101,
+        "unreconstructed_operation": 91
+      },
+      "single_cell_rejection_rate": "192/192",
+      "unrelated_join_products_outcomes": {
+        "scalar_memorization_failure": 58
+      },
+      "unrelated_join_generalization_rate": "0/58 (58/58 scalar memorization counted as failure to generalize)"
+    }
+  },
+  "item3_conditional_uniqueness_and_countermodels": {
+    "lean4_module": "scratch/leancheck/PhaseAD210QConditionalUniqueness.lean",
+    "lean4_sorry_count": 0,
+    "positive_theorems_verified": [
+      "ordinary_matrix_unit_conditional_uniqueness",
+      "joint_exit_conditional_uniqueness",
+      "saturated_exit_conditional_uniqueness"
+    ],
+    "audit_catch_zero_vs_nonempty_joins": {
+      "E0_mul_zero_equals_E0": true,
+      "E0_mul_zero_equals_zero": false,
+      "finding": "In 25-state and 64-state exit models, E_i * 0 = E_i != 0 (left-unary absorbing exit rule L(1,1)). Right distributivity holds over NONEMPTY binary joins y v z, NOT empty joins! Assuming x * 0 = 0 globally makes the exit hypothesis bundle inconsistent."
+    },
+    "countermodels": {
+      "A_drop_associativity_thinOrdMul": {
+        "k=2": {
+          "unit_differences": 0,
+          "associativity_failures": 0
+        },
+        "k=3": {
+          "unit_differences": 6,
+          "associativity_failures": 12
+        }
+      },
+      "B_drop_binary_distributivity_threePortTopMul": {
+        "monotone_and_zero_preserving": true,
+        "agrees_on_two_label_subalgebras": true,
+        "breaks_on_three_port_join": "(R_00 v R_11) * R_22 = Top != Bot"
+      },
+      "C_drop_zero_annihilation_topFloorMul": {
+        "associative_and_nonempty_join_distributive": true,
+        "bot_mul_bot": "Top != Bot"
+      },
+      "D_saturated_exit_support_satForgetExitMul": {
+        "sat_E0_ordinary_row0_at_k3": [
+          1,
+          1,
+          1
+        ],
+        "finding": "At k >= 3, satExitGen(p) has active ordinary bits across all k columns. Restricting 2-label laws strictly to <= 2-column states excludes satExitGen(p) and permits satForgetExitMul."
+      },
+      "E_additional_hidden_generators_parityGradedMul": {
+        "ambient_generators_at_k3": 18,
+        "two_label_subalgebra_transitions_exact": 768,
+        "generator_associativity_triples_verified": 5832,
+        "R01_mul_R12": [
+          [
+            0,
+            2,
+            0
+          ]
+        ],
+        "R02_visible": [
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "breaks_uniqueness": true
+      }
+    }
+  },
+  "item4_cleanroom_scale_chains_and_costs": {
+    "k3_exhaustive": {
+      "raw_operator_comparisons_verified": 100663296,
+      "distinct_projected_counts_by_family": {
+        "16": 512,
+        "25": 729,
+        "64": 4096
+      },
+      "distinct_projected_transitions": 35141602,
+      "verification_wall_s": 14.227
+    },
+    "word_boundaries_and_adversarial_densities": {
+      "orders_tested": [
+        2,
+        3,
+        4,
+        8,
+        16,
+        32,
+        63,
+        64,
+        65,
+        127,
+        128,
+        129,
+        257,
+        512
+      ],
+      "densities_tested": [
+        0.005,
+        0.02,
+        0.23,
+        0.8,
+        1.0
+      ],
+      "total_kernel_instance_checks_passed": 23760,
+      "zero_mismatches": true
+    },
+    "long_chains_without_reencoding": {
+      "standard_186240_schedule": [
+        {
+          "n": 3,
+          "batch": 128,
+          "leaves": 129,
+          "intermediate_checks": 49152,
+          "positive_root_0_to_1": 44,
+          "negative_root_0_to_1": 84,
+          "positive_root_0_to_exit": 128,
+          "negative_root_0_to_exit": 0
+        },
+        {
+          "n": 4,
+          "batch": 128,
+          "leaves": 129,
+          "intermediate_checks": 49152,
+          "positive_root_0_to_1": 1,
+          "negative_root_0_to_1": 127,
+          "positive_root_0_to_exit": 108,
+          "negative_root_0_to_exit": 20
+        },
+        {
+          "n": 8,
+          "batch": 128,
+          "leaves": 129,
+          "intermediate_checks": 49152,
+          "positive_root_0_to_1": 20,
+          "negative_root_0_to_1": 108,
+          "positive_root_0_to_exit": 127,
+          "negative_root_0_to_exit": 1
+        },
+        {
+          "n": 16,
+          "batch": 64,
+          "leaves": 129,
+          "intermediate_checks": 24576,
+          "positive_root_0_to_1": 3,
+          "negative_root_0_to_1": 61,
+          "positive_root_0_to_exit": 61,
+          "negative_root_0_to_exit": 3
+        },
+        {
+          "n": 32,
+          "batch": 32,
+          "leaves": 129,
+          "intermediate_checks": 12288,
+          "positive_root_0_to_1": 0,
+          "negative_root_0_to_1": 32,
+          "positive_root_0_to_exit": 21,
+          "negative_root_0_to_exit": 11
+        },
+        {
+          "n": 64,
+          "batch": 8,
+          "leaves": 65,
+          "intermediate_checks": 1536,
+          "positive_root_0_to_1": 0,
+          "negative_root_0_to_1": 8,
+          "positive_root_0_to_exit": 1,
+          "negative_root_0_to_exit": 7
+        },
+        {
+          "n": 128,
+          "batch": 4,
+          "leaves": 33,
+          "intermediate_checks": 384,
+          "positive_root_0_to_1": 0,
+          "negative_root_0_to_1": 4,
+          "positive_root_0_to_exit": 0,
+          "negative_root_0_to_exit": 4
+        }
+      ],
+      "standard_total_intermediate_checks": 186240,
+      "calibrated_nondegenerate_root_schedule": [
+        {
+          "n": 32,
+          "batch": 32,
+          "leaves": 65,
+          "intermediate_checks": 6144,
+          "positive_root_0_to_1": 18,
+          "negative_root_0_to_1": 14,
+          "positive_root_0_to_exit": 10,
+          "negative_root_0_to_exit": 22
+        },
+        {
+          "n": 64,
+          "batch": 32,
+          "leaves": 65,
+          "intermediate_checks": 6144,
+          "positive_root_0_to_1": 19,
+          "negative_root_0_to_1": 13,
+          "positive_root_0_to_exit": 16,
+          "negative_root_0_to_exit": 16
+        },
+        {
+          "n": 128,
+          "batch": 24,
+          "leaves": 49,
+          "intermediate_checks": 3456,
+          "positive_root_0_to_1": 10,
+          "negative_root_0_to_1": 14,
+          "positive_root_0_to_exit": 5,
+          "negative_root_0_to_exit": 19
+        },
+        {
+          "n": 257,
+          "batch": 16,
+          "leaves": 33,
+          "intermediate_checks": 1536,
+          "positive_root_0_to_1": 6,
+          "negative_root_0_to_1": 10,
+          "positive_root_0_to_exit": 3,
+          "negative_root_0_to_exit": 13
+        }
+      ]
+    },
+    "separate_cost_accounting": {
+      "cpp_compile_ms": 115.78,
+      "packing_and_memory_footprint": [
+        {
+          "n": 128,
+          "family": 16,
+          "bytes_per_packed_state": 2048,
+          "conversion_us_per_instance": 1.791
+        },
+        {
+          "n": 128,
+          "family": 25,
+          "bytes_per_packed_state": 2064,
+          "conversion_us_per_instance": 7.246
+        },
+        {
+          "n": 128,
+          "family": 64,
+          "bytes_per_packed_state": 2064,
+          "conversion_us_per_instance": 2.029
+        },
+        {
+          "n": 512,
+          "family": 16,
+          "bytes_per_packed_state": 32768,
+          "conversion_us_per_instance": 19.922
+        },
+        {
+          "n": 512,
+          "family": 25,
+          "bytes_per_packed_state": 32832,
+          "conversion_us_per_instance": 108.091
+        },
+        {
+          "n": 512,
+          "family": 64,
+          "bytes_per_packed_state": 32832,
+          "conversion_us_per_instance": 22.036
+        }
+      ],
+      "kernel_median_of_3_trial_medians_us": [
+        {
+          "n": 63,
+          "family": 16,
+          "density": 0.23,
+          "batch": 64,
+          "clause_unfused_us": 1.0671,
+          "conventional_single_pass_us": 0.9694,
+          "conventional_shortcircuit_fast_us": 1.002
+        },
+        {
+          "n": 63,
+          "family": 25,
+          "density": 0.23,
+          "batch": 64,
+          "clause_unfused_us": 2.3014,
+          "conventional_single_pass_us": 2.2246,
+          "conventional_shortcircuit_fast_us": 0.179
+        },
+        {
+          "n": 63,
+          "family": 64,
+          "density": 0.23,
+          "batch": 64,
+          "clause_unfused_us": 1.1458,
+          "conventional_single_pass_us": 1.0299,
+          "conventional_shortcircuit_fast_us": 1.0124
+        },
+        {
+          "n": 64,
+          "family": 16,
+          "density": 0.23,
+          "batch": 64,
+          "clause_unfused_us": 1.0963,
+          "conventional_single_pass_us": 1.0026,
+          "conventional_shortcircuit_fast_us": 1.041
+        },
+        {
+          "n": 64,
+          "family": 25,
+          "density": 0.23,
+          "batch": 64,
+          "clause_unfused_us": 2.3867,
+          "conventional_single_pass_us": 2.3086,
+          "conventional_shortcircuit_fast_us": 0.1803
+        },
+        {
+          "n": 64,
+          "family": 64,
+          "density": 0.23,
+          "batch": 64,
+          "clause_unfused_us": 1.1823,
+          "conventional_single_pass_us": 1.0729,
+          "conventional_shortcircuit_fast_us": 1.0514
+        },
+        {
+          "n": 65,
+          "family": 16,
+          "density": 0.23,
+          "batch": 64,
+          "clause_unfused_us": 1.8451,
+          "conventional_single_pass_us": 1.7982,
+          "conventional_shortcircuit_fast_us": 1.8197
+        },
+        {
+          "n": 65,
+          "family": 25,
+          "density": 0.23,
+          "batch": 64,
+          "clause_unfused_us": 3.9004,
+          "conventional_single_pass_us": 3.5397,
+          "conventional_shortcircuit_fast_us": 0.3307
+        },
+        {
+          "n": 65,
+          "family": 64,
+          "density": 0.23,
+          "batch": 64,
+          "clause_unfused_us": 1.9499,
+          "conventional_single_pass_us": 1.8802,
+          "conventional_shortcircuit_fast_us": 1.7168
+        },
+        {
+          "n": 128,
+          "family": 16,
+          "density": 0.005,
+          "batch": 48,
+          "clause_unfused_us": 0.3802,
+          "conventional_single_pass_us": 0.3767,
+          "conventional_shortcircuit_fast_us": 0.3759
+        },
+        {
+          "n": 128,
+          "family": 25,
+          "density": 0.005,
+          "batch": 48,
+          "clause_unfused_us": 0.6754,
+          "conventional_single_pass_us": 0.6658,
+          "conventional_shortcircuit_fast_us": 0.5391
+        },
+        {
+          "n": 128,
+          "family": 64,
+          "density": 0.005,
+          "batch": 48,
+          "clause_unfused_us": 0.48,
+          "conventional_single_pass_us": 0.4514,
+          "conventional_shortcircuit_fast_us": 0.5286
+        },
+        {
+          "n": 128,
+          "family": 16,
+          "density": 0.02,
+          "batch": 48,
+          "clause_unfused_us": 0.6779,
+          "conventional_single_pass_us": 0.6311,
+          "conventional_shortcircuit_fast_us": 0.6302
+        },
+        {
+          "n": 128,
+          "family": 25,
+          "density": 0.02,
+          "batch": 48,
+          "clause_unfused_us": 1.5339,
+          "conventional_single_pass_us": 1.5156,
+          "conventional_shortcircuit_fast_us": 0.7708
+        },
+        {
+          "n": 128,
+          "family": 64,
+          "density": 0.02,
+          "batch": 48,
+          "clause_unfused_us": 0.7804,
+          "conventional_single_pass_us": 0.7778,
+          "conventional_shortcircuit_fast_us": 0.796
+        },
+        {
+          "n": 128,
+          "family": 16,
+          "density": 0.23,
+          "batch": 48,
+          "clause_unfused_us": 6.993,
+          "conventional_single_pass_us": 7.0026,
+          "conventional_shortcircuit_fast_us": 6.7856
+        },
+        {
+          "n": 128,
+          "family": 25,
+          "density": 0.23,
+          "batch": 48,
+          "clause_unfused_us": 13.8741,
+          "conventional_single_pass_us": 13.4714,
+          "conventional_shortcircuit_fast_us": 0.6536
+        },
+        {
+          "n": 128,
+          "family": 64,
+          "density": 0.23,
+          "batch": 48,
+          "clause_unfused_us": 7.3073,
+          "conventional_single_pass_us": 6.9419,
+          "conventional_shortcircuit_fast_us": 6.7309
+        },
+        {
+          "n": 128,
+          "family": 16,
+          "density": 0.8,
+          "batch": 48,
+          "clause_unfused_us": 28.1042,
+          "conventional_single_pass_us": 26.7951,
+          "conventional_shortcircuit_fast_us": 27.5625
+        },
+        {
+          "n": 128,
+          "family": 25,
+          "density": 0.8,
+          "batch": 48,
+          "clause_unfused_us": 35.1328,
+          "conventional_single_pass_us": 14.638,
+          "conventional_shortcircuit_fast_us": 0.5521
+        },
+        {
+          "n": 128,
+          "family": 64,
+          "density": 0.8,
+          "batch": 48,
+          "clause_unfused_us": 28.9123,
+          "conventional_single_pass_us": 27.4028,
+          "conventional_shortcircuit_fast_us": 10.8958
+        },
+        {
+          "n": 257,
+          "family": 16,
+          "density": 0.23,
+          "batch": 12,
+          "clause_unfused_us": 46.4792,
+          "conventional_single_pass_us": 46.243,
+          "conventional_shortcircuit_fast_us": 46.3681
+        },
+        {
+          "n": 257,
+          "family": 25,
+          "density": 0.23,
+          "batch": 12,
+          "clause_unfused_us": 82.5243,
+          "conventional_single_pass_us": 82.3056,
+          "conventional_shortcircuit_fast_us": 2.1112
+        },
+        {
+          "n": 257,
+          "family": 64,
+          "density": 0.23,
+          "batch": 12,
+          "clause_unfused_us": 47.059,
+          "conventional_single_pass_us": 46.25,
+          "conventional_shortcircuit_fast_us": 44.1354
+        },
+        {
+          "n": 512,
+          "family": 16,
+          "density": 0.23,
+          "batch": 8,
+          "clause_unfused_us": 185.1198,
+          "conventional_single_pass_us": 179.5625,
+          "conventional_shortcircuit_fast_us": 183.0
+        },
+        {
+          "n": 512,
+          "family": 25,
+          "density": 0.23,
+          "batch": 8,
+          "clause_unfused_us": 332.2864,
+          "conventional_single_pass_us": 331.3802,
+          "conventional_shortcircuit_fast_us": 3.9584
+        },
+        {
+          "n": 512,
+          "family": 64,
+          "density": 0.23,
+          "batch": 8,
+          "clause_unfused_us": 184.8125,
+          "conventional_single_pass_us": 182.7709,
+          "conventional_shortcircuit_fast_us": 183.9062
+        }
+      ],
+      "platform_finding": "On Apple Silicon (clang++ -O3), clause-unfused set-bit emission matches single-pass conventional on 16-state routing (1 pass over A), but pays a ~1.8x-2.8x 2-pass penalty on 25-state exit and 64-state joint models; short-circuit conventional row saturation further accelerates 25-state dense products. No general speedup claim over hand-fused C++."
+    }
+  },
+  "total_wall_s": 21.607
+}

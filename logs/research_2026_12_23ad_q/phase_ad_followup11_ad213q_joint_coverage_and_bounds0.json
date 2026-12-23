@@ -1,0 +1,1803 @@
+{
+  "experiment": "phase_ad_followup11_ad213q_joint_coverage_and_bounds",
+  "protocol_path": "logs/research_2026_12_23ad_q/phase_ad_followup11_ad213q_frozen_protocol0.json",
+  "track_a_finite_covering_bounds_and_schedules": {
+    "problem_statement": "Minimum number Q of legal ternary words of length <= 9 needed to jointly cover all 342 non-reversal unordered trigram pairs (and 351 all-distinct pairs).",
+    "bounds_summary_342_non_reversal_pairs": {
+      "ad212q_naive_pair_count_lower_bound": 17,
+      "lean4_schonheim_degree_lower_bound": 20,
+      "exact_integer_dual_lp_lower_bound": 21,
+      "explicit_attainable_schedule_upper_bound": 28
+    },
+    "bounds_summary_351_all_distinct_pairs": {
+      "naive_pair_count_lower_bound": 17,
+      "lean4_schonheim_degree_lower_bound": 20,
+      "exact_integer_dual_lp_lower_bound": 21,
+      "explicit_attainable_schedule_upper_bound": 29
+    },
+    "lean4_formal_verification": {
+      "module": "scratch/leancheck/PhaseAD212QTrigramCoveringBounds.lean",
+      "theorems": [
+        "ad212q_sixteen_query_and_impossibility",
+        "ad213q_tighter_twenty_query_lower_bound"
+      ],
+      "sorry_count": 0
+    },
+    "dual_lp_integer_certificate_342": {
+      "total_integer_edge_weight": 11144050,
+      "max_single_word_integer_weight_over_all_19683_words": 552519,
+      "exact_rational_ratio": 20.169533,
+      "certified_integer_lower_bound_queries": 21,
+      "heaviest_length9_word_example": "222002111",
+      "all_19683_words_exhaustively_checked": true,
+      "weights_sha256": "55de014d6ec422606303c020c2b0a9e050a69b6b43b7fa8f42b05e8217f6298e"
+    },
+    "dual_lp_integer_certificate_351": {
+      "total_integer_edge_weight": 11223596,
+      "max_single_word_integer_weight_over_all_19683_words": 556167,
+      "exact_rational_ratio": 20.180262,
+      "certified_integer_lower_bound_queries": 21,
+      "heaviest_length9_word_example": "111221000",
+      "all_19683_words_exhaustively_checked": true,
+      "weights_sha256": "a9cbbd5f95aae3bad2ae2dff4c91f18d1e936097dc7c412f067c37ee400addb5"
+    },
+    "attainable_schedule_342": {
+      "greedy_schedule_queries": 31,
+      "optimized_attainable_queries": 28,
+      "pairs_covered_at_16_queries": 272,
+      "prefix_coverage_curve": [
+        21,
+        42,
+        63,
+        84,
+        104,
+        123,
+        142,
+        159,
+        176,
+        192,
+        207,
+        222,
+        236,
+        249,
+        261,
+        272,
+        283,
+        291,
+        299,
+        307,
+        315,
+        321,
+        325,
+        329,
+        333,
+        336,
+        339,
+        342
+      ],
+      "schedule_words": [
+        "010121200",
+        "111000202",
+        "111210221",
+        "201122021",
+        "021102001",
+        "222100212",
+        "000120222",
+        "100220101",
+        "222012110",
+        "010111222",
+        "221220001",
+        "221010202",
+        "210011200",
+        "120122111",
+        "002011212",
+        "021101000",
+        "011022122",
+        "121000122",
+        "220212111",
+        "102012002",
+        "102022200",
+        "000112012",
+        "210021102",
+        "200101112",
+        "220120210",
+        "011021120",
+        "002001221",
+        "000211022"
+      ]
+    },
+    "attainable_schedule_351": {
+      "greedy_schedule_queries": 31,
+      "optimized_attainable_queries": 29,
+      "pairs_covered_at_16_queries": 274,
+      "prefix_coverage_curve": [
+        21,
+        42,
+        63,
+        84,
+        105,
+        124,
+        142,
+        160,
+        178,
+        194,
+        209,
+        224,
+        238,
+        251,
+        263,
+        274,
+        283,
+        292,
+        300,
+        308,
+        315,
+        321,
+        327,
+        332,
+        337,
+        342,
+        346,
+        349,
+        351
+      ],
+      "schedule_words": [
+        "012202102",
+        "120112122",
+        "100010221",
+        "121110020",
+        "222001101",
+        "012002211",
+        "202221210",
+        "000210111",
+        "010120201",
+        "010211222",
+        "020001212",
+        "111021201",
+        "111220221",
+        "212201002",
+        "210011200",
+        "202211011",
+        "010200111",
+        "122202000",
+        "111001222",
+        "112101020",
+        "001002021",
+        "120022201",
+        "000112012",
+        "220021121",
+        "002210201",
+        "211000101",
+        "021221101",
+        "110211210",
+        "022010211"
+      ]
+    },
+    "wall_s": 39.936
+  },
+  "track_b_multi_seed_active_discovery": {
+    "frozen_protocol_sha256": "b2e7e092dc4d18bd4f70a543d117ec205e6a8a33b2cdf885c48f0b9a9cc1b63f",
+    "dictionary_architecture": {
+      "total_deduplicated_rules": 9567,
+      "tier0_base_rules": 1,
+      "tier1_count_and_single_window_s3_rules": 791,
+      "tier2_pairwise_trigram_boolean_s3_rules": 8775,
+      "len9_distinct_7trigram_base_representatives": 8085,
+      "isolated_dictionary_setup_s": 0.767
+    },
+    "five_seed_aggregate_by_policy": {
+      "ordinary_disagreement_split": {
+        "expressible_exact_rate_pct": {
+          "mean": 87.308,
+          "std": 2.916,
+          "min": 84.615,
+          "max": 92.308
+        },
+        "expressible_exact_of_104": {
+          "mean": 90.8,
+          "std": 3.033,
+          "min": 88.0,
+          "max": 96.0
+        },
+        "rare_and_exact_of_24": {
+          "mean": 11.2,
+          "std": 2.775,
+          "min": 9.0,
+          "max": 16.0
+        },
+        "rare_and_exact_rate_pct": {
+          "mean": 46.667,
+          "std": 11.562,
+          "min": 37.5,
+          "max": 66.667
+        },
+        "rare_and_triggered_of_24": {
+          "mean": 14.2,
+          "std": 3.194,
+          "min": 12.0,
+          "max": 19.0
+        },
+        "stable_controls_exact_of_24": {
+          "mean": 24.0,
+          "std": 0.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "wasted_purchases_on_24_stable_controls": {
+          "mean": 384.0,
+          "std": 0.0,
+          "min": 384.0,
+          "max": 384.0
+        },
+        "unseen_justified_abstentions_of_16": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "unseen_false_singletons_of_16": {
+          "mean": 13.0,
+          "std": 0.0,
+          "min": 13.0,
+          "max": 13.0
+        },
+        "total_purchases_on_120": {
+          "mean": 1575.6,
+          "std": 16.994,
+          "min": 1549.0,
+          "max": 1596.0
+        },
+        "isolated_planning_ms": {
+          "mean": 30751.838,
+          "std": 703.262,
+          "min": 29844.87,
+          "max": 31791.88
+        },
+        "combined_cost_units": {
+          "mean": 3113.192,
+          "std": 51.235,
+          "min": 3041.244,
+          "max": 3185.594
+        }
+      },
+      "tiered_gate_K8_disagreement": {
+        "expressible_exact_rate_pct": {
+          "mean": 77.115,
+          "std": 1.72,
+          "min": 75.0,
+          "max": 78.846
+        },
+        "expressible_exact_of_104": {
+          "mean": 80.2,
+          "std": 1.789,
+          "min": 78.0,
+          "max": 82.0
+        },
+        "rare_and_exact_of_24": {
+          "mean": 4.4,
+          "std": 2.074,
+          "min": 2.0,
+          "max": 7.0
+        },
+        "rare_and_exact_rate_pct": {
+          "mean": 18.333,
+          "std": 8.64,
+          "min": 8.333,
+          "max": 29.167
+        },
+        "rare_and_triggered_of_24": {
+          "mean": 5.4,
+          "std": 1.949,
+          "min": 4.0,
+          "max": 8.0
+        },
+        "stable_controls_exact_of_24": {
+          "mean": 24.0,
+          "std": 0.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "wasted_purchases_on_24_stable_controls": {
+          "mean": 384.0,
+          "std": 0.0,
+          "min": 384.0,
+          "max": 384.0
+        },
+        "unseen_justified_abstentions_of_16": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "unseen_false_singletons_of_16": {
+          "mean": 13.0,
+          "std": 0.0,
+          "min": 13.0,
+          "max": 13.0
+        },
+        "total_purchases_on_120": {
+          "mean": 1658.8,
+          "std": 6.14,
+          "min": 1650.0,
+          "max": 1664.0
+        },
+        "isolated_planning_ms": {
+          "mean": 2346.138,
+          "std": 26.682,
+          "min": 2309.82,
+          "max": 2377.94
+        },
+        "combined_cost_units": {
+          "mean": 1776.107,
+          "std": 5.545,
+          "min": 1767.711,
+          "max": 1781.965
+        }
+      },
+      "joint_event_coverage_then_split": {
+        "expressible_exact_rate_pct": {
+          "mean": 86.731,
+          "std": 2.836,
+          "min": 82.692,
+          "max": 89.423
+        },
+        "expressible_exact_of_104": {
+          "mean": 90.2,
+          "std": 2.95,
+          "min": 86.0,
+          "max": 93.0
+        },
+        "rare_and_exact_of_24": {
+          "mean": 11.4,
+          "std": 2.074,
+          "min": 9.0,
+          "max": 14.0
+        },
+        "rare_and_exact_rate_pct": {
+          "mean": 47.5,
+          "std": 8.64,
+          "min": 37.5,
+          "max": 58.333
+        },
+        "rare_and_triggered_of_24": {
+          "mean": 15.6,
+          "std": 2.302,
+          "min": 12.0,
+          "max": 18.0
+        },
+        "stable_controls_exact_of_24": {
+          "mean": 24.0,
+          "std": 0.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "wasted_purchases_on_24_stable_controls": {
+          "mean": 384.0,
+          "std": 0.0,
+          "min": 384.0,
+          "max": 384.0
+        },
+        "unseen_justified_abstentions_of_16": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "unseen_false_singletons_of_16": {
+          "mean": 13.0,
+          "std": 0.0,
+          "min": 13.0,
+          "max": 13.0
+        },
+        "total_purchases_on_120": {
+          "mean": 1595.8,
+          "std": 16.529,
+          "min": 1575.0,
+          "max": 1621.0
+        },
+        "isolated_planning_ms": {
+          "mean": 5027.766,
+          "std": 226.234,
+          "min": 4768.14,
+          "max": 5343.08
+        },
+        "combined_cost_units": {
+          "mean": 1847.188,
+          "std": 27.514,
+          "min": 1813.407,
+          "max": 1888.154
+        }
+      },
+      "cost_aware_coverage_stop_balanced": {
+        "expressible_exact_rate_pct": {
+          "mean": 84.231,
+          "std": 4.385,
+          "min": 76.923,
+          "max": 88.462
+        },
+        "expressible_exact_of_104": {
+          "mean": 87.6,
+          "std": 4.561,
+          "min": 80.0,
+          "max": 92.0
+        },
+        "rare_and_exact_of_24": {
+          "mean": 9.8,
+          "std": 2.49,
+          "min": 6.0,
+          "max": 12.0
+        },
+        "rare_and_exact_rate_pct": {
+          "mean": 40.833,
+          "std": 10.375,
+          "min": 25.0,
+          "max": 50.0
+        },
+        "rare_and_triggered_of_24": {
+          "mean": 9.8,
+          "std": 2.49,
+          "min": 6.0,
+          "max": 12.0
+        },
+        "stable_controls_exact_of_24": {
+          "mean": 24.0,
+          "std": 0.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "wasted_purchases_on_24_stable_controls": {
+          "mean": 240.0,
+          "std": 0.0,
+          "min": 240.0,
+          "max": 240.0
+        },
+        "unseen_justified_abstentions_of_16": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "unseen_false_singletons_of_16": {
+          "mean": 13.0,
+          "std": 0.0,
+          "min": 13.0,
+          "max": 13.0
+        },
+        "total_purchases_on_120": {
+          "mean": 1335.6,
+          "std": 11.908,
+          "min": 1315.0,
+          "max": 1345.0
+        },
+        "isolated_planning_ms": {
+          "mean": 3608.8,
+          "std": 107.929,
+          "min": 3423.25,
+          "max": 3689.82
+        },
+        "combined_cost_units": {
+          "mean": 1516.04,
+          "std": 10.765,
+          "min": 1499.491,
+          "max": 1527.916
+        }
+      },
+      "cost_aware_coverage_stop_frugal": {
+        "expressible_exact_rate_pct": {
+          "mean": 76.538,
+          "std": 3.01,
+          "min": 72.115,
+          "max": 79.808
+        },
+        "expressible_exact_of_104": {
+          "mean": 79.6,
+          "std": 3.13,
+          "min": 75.0,
+          "max": 83.0
+        },
+        "rare_and_exact_of_24": {
+          "mean": 6.0,
+          "std": 1.225,
+          "min": 4.0,
+          "max": 7.0
+        },
+        "rare_and_exact_rate_pct": {
+          "mean": 25.0,
+          "std": 5.103,
+          "min": 16.667,
+          "max": 29.167
+        },
+        "rare_and_triggered_of_24": {
+          "mean": 6.0,
+          "std": 1.225,
+          "min": 4.0,
+          "max": 7.0
+        },
+        "stable_controls_exact_of_24": {
+          "mean": 24.0,
+          "std": 0.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "wasted_purchases_on_24_stable_controls": {
+          "mean": 144.0,
+          "std": 0.0,
+          "min": 144.0,
+          "max": 144.0
+        },
+        "unseen_justified_abstentions_of_16": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "unseen_false_singletons_of_16": {
+          "mean": 13.0,
+          "std": 0.0,
+          "min": 13.0,
+          "max": 13.0
+        },
+        "total_purchases_on_120": {
+          "mean": 1096.4,
+          "std": 19.034,
+          "min": 1071.0,
+          "max": 1116.0
+        },
+        "isolated_planning_ms": {
+          "mean": 2521.108,
+          "std": 53.566,
+          "min": 2465.16,
+          "max": 2607.09
+        },
+        "combined_cost_units": {
+          "mean": 1222.455,
+          "std": 20.143,
+          "min": 1195.523,
+          "max": 1246.355
+        }
+      },
+      "fixed_covering_schedule_prefix16": {
+        "expressible_exact_rate_pct": {
+          "mean": 50.769,
+          "std": 1.85,
+          "min": 49.038,
+          "max": 53.846
+        },
+        "expressible_exact_of_104": {
+          "mean": 52.8,
+          "std": 1.924,
+          "min": 51.0,
+          "max": 56.0
+        },
+        "rare_and_exact_of_24": {
+          "mean": 0.8,
+          "std": 0.447,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "rare_and_exact_rate_pct": {
+          "mean": 3.333,
+          "std": 1.863,
+          "min": 0.0,
+          "max": 4.167
+        },
+        "rare_and_triggered_of_24": {
+          "mean": 16.4,
+          "std": 2.074,
+          "min": 13.0,
+          "max": 18.0
+        },
+        "stable_controls_exact_of_24": {
+          "mean": 24.0,
+          "std": 0.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "wasted_purchases_on_24_stable_controls": {
+          "mean": 384.0,
+          "std": 0.0,
+          "min": 384.0,
+          "max": 384.0
+        },
+        "unseen_justified_abstentions_of_16": {
+          "mean": 3.0,
+          "std": 0.0,
+          "min": 3.0,
+          "max": 3.0
+        },
+        "unseen_false_singletons_of_16": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "total_purchases_on_120": {
+          "mean": 1914.0,
+          "std": 0.0,
+          "min": 1914.0,
+          "max": 1914.0
+        },
+        "isolated_planning_ms": {
+          "mean": 0.404,
+          "std": 0.021,
+          "min": 0.38,
+          "max": 0.43
+        },
+        "combined_cost_units": {
+          "mean": 1914.02,
+          "std": 0.001,
+          "min": 1914.019,
+          "max": 1914.022
+        }
+      },
+      "uniform_random_16": {
+        "expressible_exact_rate_pct": {
+          "mean": 46.154,
+          "std": 2.04,
+          "min": 43.269,
+          "max": 48.077
+        },
+        "expressible_exact_of_104": {
+          "mean": 48.0,
+          "std": 2.121,
+          "min": 45.0,
+          "max": 50.0
+        },
+        "rare_and_exact_of_24": {
+          "mean": 0.4,
+          "std": 0.548,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "rare_and_exact_rate_pct": {
+          "mean": 1.667,
+          "std": 2.282,
+          "min": 0.0,
+          "max": 4.167
+        },
+        "rare_and_triggered_of_24": {
+          "mean": 11.0,
+          "std": 3.162,
+          "min": 6.0,
+          "max": 14.0
+        },
+        "stable_controls_exact_of_24": {
+          "mean": 24.0,
+          "std": 0.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "wasted_purchases_on_24_stable_controls": {
+          "mean": 384.0,
+          "std": 0.0,
+          "min": 384.0,
+          "max": 384.0
+        },
+        "unseen_justified_abstentions_of_16": {
+          "mean": 9.0,
+          "std": 1.414,
+          "min": 7.0,
+          "max": 11.0
+        },
+        "unseen_false_singletons_of_16": {
+          "mean": 0.8,
+          "std": 0.837,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "total_purchases_on_120": {
+          "mean": 1878.2,
+          "std": 19.563,
+          "min": 1860.0,
+          "max": 1907.0
+        },
+        "isolated_planning_ms": {
+          "mean": 46.756,
+          "std": 5.64,
+          "min": 42.79,
+          "max": 56.43
+        },
+        "combined_cost_units": {
+          "mean": 1880.538,
+          "std": 19.389,
+          "min": 1862.821,
+          "max": 1909.14
+        }
+      }
+    },
+    "per_seed_detailed": {
+      "ad213q-seed-0": {
+        "ordinary_disagreement_split": {
+          "exact_29523_expressible_of_104": 90,
+          "exact_29523_overall_of_120": 90,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 16,
+            "rare_and_conjunctions": 10,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 10,
+          "rare_and_triggered_of_24": 12,
+          "rare_and_3cycle_exact": "8/10",
+          "rare_and_transposition_exact": "2/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1577,
+          "isolated_planning_ms": 30682.05,
+          "combined_cost_units": 3111.102
+        },
+        "tiered_gate_K8_disagreement": {
+          "exact_29523_expressible_of_104": 82,
+          "exact_29523_overall_of_120": 82,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 14,
+            "rare_and_conjunctions": 4,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 4,
+          "rare_and_triggered_of_24": 4,
+          "rare_and_3cycle_exact": "3/10",
+          "rare_and_transposition_exact": "1/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1650,
+          "isolated_planning_ms": 2354.21,
+          "combined_cost_units": 1767.711
+        },
+        "joint_event_coverage_then_split": {
+          "exact_29523_expressible_of_104": 86,
+          "exact_29523_overall_of_120": 86,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 19,
+            "asymmetric_inhibited_gates": 14,
+            "rare_and_conjunctions": 9,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 9,
+          "rare_and_triggered_of_24": 12,
+          "rare_and_3cycle_exact": "6/10",
+          "rare_and_transposition_exact": "3/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1621,
+          "isolated_planning_ms": 5343.08,
+          "combined_cost_units": 1888.154
+        },
+        "cost_aware_coverage_stop_balanced": {
+          "exact_29523_expressible_of_104": 80,
+          "exact_29523_overall_of_120": 80,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 19,
+            "dense_or_xor_gates": 19,
+            "asymmetric_inhibited_gates": 12,
+            "rare_and_conjunctions": 6,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 6,
+          "rare_and_triggered_of_24": 6,
+          "rare_and_3cycle_exact": "5/10",
+          "rare_and_transposition_exact": "1/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 240,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1315,
+          "isolated_planning_ms": 3689.82,
+          "combined_cost_units": 1499.491
+        },
+        "cost_aware_coverage_stop_frugal": {
+          "exact_29523_expressible_of_104": 75,
+          "exact_29523_overall_of_120": 75,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 19,
+            "dense_or_xor_gates": 18,
+            "asymmetric_inhibited_gates": 10,
+            "rare_and_conjunctions": 4,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 4,
+          "rare_and_triggered_of_24": 4,
+          "rare_and_3cycle_exact": "4/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 144,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1071,
+          "isolated_planning_ms": 2490.47,
+          "combined_cost_units": 1195.523
+        },
+        "fixed_covering_schedule_prefix16": {
+          "exact_29523_expressible_of_104": 53,
+          "exact_29523_overall_of_120": 53,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 15,
+            "dense_or_xor_gates": 11,
+            "asymmetric_inhibited_gates": 2,
+            "rare_and_conjunctions": 1,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 1,
+          "rare_and_triggered_of_24": 18,
+          "rare_and_3cycle_exact": "1/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 3,
+          "unseen_false_singletons_of_16": 0,
+          "total_purchases_on_120": 1914,
+          "isolated_planning_ms": 0.39,
+          "combined_cost_units": 1914.019
+        },
+        "uniform_random_16": {
+          "exact_29523_expressible_of_104": 50,
+          "exact_29523_overall_of_120": 50,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 13,
+            "dense_or_xor_gates": 11,
+            "asymmetric_inhibited_gates": 1,
+            "rare_and_conjunctions": 1,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 1,
+          "rare_and_triggered_of_24": 10,
+          "rare_and_3cycle_exact": "1/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 7,
+          "unseen_false_singletons_of_16": 1,
+          "total_purchases_on_120": 1907,
+          "isolated_planning_ms": 42.79,
+          "combined_cost_units": 1909.14
+        }
+      },
+      "ad213q-seed-1": {
+        "ordinary_disagreement_split": {
+          "exact_29523_expressible_of_104": 90,
+          "exact_29523_overall_of_120": 90,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 16,
+            "rare_and_conjunctions": 10,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 10,
+          "rare_and_triggered_of_24": 12,
+          "rare_and_3cycle_exact": "6/10",
+          "rare_and_transposition_exact": "4/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1575,
+          "isolated_planning_ms": 30903.44,
+          "combined_cost_units": 3120.172
+        },
+        "tiered_gate_K8_disagreement": {
+          "exact_29523_expressible_of_104": 79,
+          "exact_29523_overall_of_120": 79,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 12,
+            "rare_and_conjunctions": 3,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 3,
+          "rare_and_triggered_of_24": 4,
+          "rare_and_3cycle_exact": "0/10",
+          "rare_and_transposition_exact": "3/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1655,
+          "isolated_planning_ms": 2377.94,
+          "combined_cost_units": 1773.897
+        },
+        "joint_event_coverage_then_split": {
+          "exact_29523_expressible_of_104": 90,
+          "exact_29523_overall_of_120": 90,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 15,
+            "rare_and_conjunctions": 11,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 11,
+          "rare_and_triggered_of_24": 15,
+          "rare_and_3cycle_exact": "8/10",
+          "rare_and_transposition_exact": "3/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1597,
+          "isolated_planning_ms": 5148.22,
+          "combined_cost_units": 1854.411
+        },
+        "cost_aware_coverage_stop_balanced": {
+          "exact_29523_expressible_of_104": 88,
+          "exact_29523_overall_of_120": 88,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 14,
+            "rare_and_conjunctions": 10,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 10,
+          "rare_and_triggered_of_24": 10,
+          "rare_and_3cycle_exact": "7/10",
+          "rare_and_transposition_exact": "3/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 240,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1339,
+          "isolated_planning_ms": 3664.9,
+          "combined_cost_units": 1522.245
+        },
+        "cost_aware_coverage_stop_frugal": {
+          "exact_29523_expressible_of_104": 79,
+          "exact_29523_overall_of_120": 79,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 18,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 11,
+            "rare_and_conjunctions": 6,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 6,
+          "rare_and_triggered_of_24": 6,
+          "rare_and_3cycle_exact": "3/10",
+          "rare_and_transposition_exact": "3/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 144,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1095,
+          "isolated_planning_ms": 2518.64,
+          "combined_cost_units": 1220.932
+        },
+        "fixed_covering_schedule_prefix16": {
+          "exact_29523_expressible_of_104": 51,
+          "exact_29523_overall_of_120": 51,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 12,
+            "dense_or_xor_gates": 14,
+            "asymmetric_inhibited_gates": 1,
+            "rare_and_conjunctions": 0,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 0,
+          "rare_and_triggered_of_24": 13,
+          "rare_and_3cycle_exact": "0/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 3,
+          "unseen_false_singletons_of_16": 0,
+          "total_purchases_on_120": 1914,
+          "isolated_planning_ms": 0.38,
+          "combined_cost_units": 1914.019
+        },
+        "uniform_random_16": {
+          "exact_29523_expressible_of_104": 48,
+          "exact_29523_overall_of_120": 48,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 15,
+            "dense_or_xor_gates": 9,
+            "asymmetric_inhibited_gates": 0,
+            "rare_and_conjunctions": 0,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 0,
+          "rare_and_triggered_of_24": 6,
+          "rare_and_3cycle_exact": "0/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 9,
+          "unseen_false_singletons_of_16": 0,
+          "total_purchases_on_120": 1871,
+          "isolated_planning_ms": 42.8,
+          "combined_cost_units": 1873.14
+        }
+      },
+      "ad213q-seed-2": {
+        "ordinary_disagreement_split": {
+          "exact_29523_expressible_of_104": 90,
+          "exact_29523_overall_of_120": 90,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 19,
+            "asymmetric_inhibited_gates": 16,
+            "rare_and_conjunctions": 11,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 11,
+          "rare_and_triggered_of_24": 16,
+          "rare_and_3cycle_exact": "6/10",
+          "rare_and_transposition_exact": "5/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1596,
+          "isolated_planning_ms": 31791.88,
+          "combined_cost_units": 3185.594
+        },
+        "tiered_gate_K8_disagreement": {
+          "exact_29523_expressible_of_104": 82,
+          "exact_29523_overall_of_120": 82,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 19,
+            "asymmetric_inhibited_gates": 13,
+            "rare_and_conjunctions": 6,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 6,
+          "rare_and_triggered_of_24": 7,
+          "rare_and_3cycle_exact": "3/10",
+          "rare_and_transposition_exact": "3/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1661,
+          "isolated_planning_ms": 2329.43,
+          "combined_cost_units": 1777.471
+        },
+        "joint_event_coverage_then_split": {
+          "exact_29523_expressible_of_104": 93,
+          "exact_29523_overall_of_120": 93,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 16,
+            "rare_and_conjunctions": 13,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 13,
+          "rare_and_triggered_of_24": 17,
+          "rare_and_3cycle_exact": "7/10",
+          "rare_and_transposition_exact": "6/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1575,
+          "isolated_planning_ms": 4768.14,
+          "combined_cost_units": 1813.407
+        },
+        "cost_aware_coverage_stop_balanced": {
+          "exact_29523_expressible_of_104": 92,
+          "exact_29523_overall_of_120": 92,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 16,
+            "rare_and_conjunctions": 12,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 12,
+          "rare_and_triggered_of_24": 12,
+          "rare_and_3cycle_exact": "6/10",
+          "rare_and_transposition_exact": "6/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 240,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1342,
+          "isolated_planning_ms": 3423.25,
+          "combined_cost_units": 1513.162
+        },
+        "cost_aware_coverage_stop_frugal": {
+          "exact_29523_expressible_of_104": 83,
+          "exact_29523_overall_of_120": 83,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 18,
+            "asymmetric_inhibited_gates": 14,
+            "rare_and_conjunctions": 7,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 7,
+          "rare_and_triggered_of_24": 7,
+          "rare_and_3cycle_exact": "4/10",
+          "rare_and_transposition_exact": "3/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 144,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1114,
+          "isolated_planning_ms": 2465.16,
+          "combined_cost_units": 1237.258
+        },
+        "fixed_covering_schedule_prefix16": {
+          "exact_29523_expressible_of_104": 52,
+          "exact_29523_overall_of_120": 52,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 14,
+            "dense_or_xor_gates": 10,
+            "asymmetric_inhibited_gates": 3,
+            "rare_and_conjunctions": 1,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 1,
+          "rare_and_triggered_of_24": 17,
+          "rare_and_3cycle_exact": "1/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 3,
+          "unseen_false_singletons_of_16": 0,
+          "total_purchases_on_120": 1914,
+          "isolated_planning_ms": 0.4,
+          "combined_cost_units": 1914.02
+        },
+        "uniform_random_16": {
+          "exact_29523_expressible_of_104": 47,
+          "exact_29523_overall_of_120": 47,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 11,
+            "dense_or_xor_gates": 7,
+            "asymmetric_inhibited_gates": 5,
+            "rare_and_conjunctions": 0,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 0,
+          "rare_and_triggered_of_24": 12,
+          "rare_and_3cycle_exact": "0/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 11,
+          "unseen_false_singletons_of_16": 1,
+          "total_purchases_on_120": 1860,
+          "isolated_planning_ms": 56.43,
+          "combined_cost_units": 1862.821
+        }
+      },
+      "ad213q-seed-3": {
+        "ordinary_disagreement_split": {
+          "exact_29523_expressible_of_104": 96,
+          "exact_29523_overall_of_120": 96,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 16,
+            "rare_and_conjunctions": 16,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 16,
+          "rare_and_triggered_of_24": 19,
+          "rare_and_3cycle_exact": "8/10",
+          "rare_and_transposition_exact": "8/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1549,
+          "isolated_planning_ms": 29844.87,
+          "combined_cost_units": 3041.244
+        },
+        "tiered_gate_K8_disagreement": {
+          "exact_29523_expressible_of_104": 80,
+          "exact_29523_overall_of_120": 80,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 18,
+            "asymmetric_inhibited_gates": 11,
+            "rare_and_conjunctions": 7,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 7,
+          "rare_and_triggered_of_24": 8,
+          "rare_and_3cycle_exact": "3/10",
+          "rare_and_transposition_exact": "4/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1664,
+          "isolated_planning_ms": 2309.82,
+          "combined_cost_units": 1779.491
+        },
+        "joint_event_coverage_then_split": {
+          "exact_29523_expressible_of_104": 93,
+          "exact_29523_overall_of_120": 93,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 15,
+            "rare_and_conjunctions": 14,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 14,
+          "rare_and_triggered_of_24": 16,
+          "rare_and_3cycle_exact": "7/10",
+          "rare_and_transposition_exact": "7/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1591,
+          "isolated_planning_ms": 4876.94,
+          "combined_cost_units": 1834.847
+        },
+        "cost_aware_coverage_stop_balanced": {
+          "exact_29523_expressible_of_104": 90,
+          "exact_29523_overall_of_120": 90,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 19,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 15,
+            "rare_and_conjunctions": 12,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 12,
+          "rare_and_triggered_of_24": 12,
+          "rare_and_3cycle_exact": "6/10",
+          "rare_and_transposition_exact": "6/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 240,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1345,
+          "isolated_planning_ms": 3658.33,
+          "combined_cost_units": 1527.916
+        },
+        "cost_aware_coverage_stop_frugal": {
+          "exact_29523_expressible_of_104": 79,
+          "exact_29523_overall_of_120": 79,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 18,
+            "dense_or_xor_gates": 19,
+            "asymmetric_inhibited_gates": 12,
+            "rare_and_conjunctions": 6,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 6,
+          "rare_and_triggered_of_24": 6,
+          "rare_and_3cycle_exact": "3/10",
+          "rare_and_transposition_exact": "3/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 144,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1086,
+          "isolated_planning_ms": 2524.18,
+          "combined_cost_units": 1212.209
+        },
+        "fixed_covering_schedule_prefix16": {
+          "exact_29523_expressible_of_104": 52,
+          "exact_29523_overall_of_120": 52,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 15,
+            "dense_or_xor_gates": 11,
+            "asymmetric_inhibited_gates": 1,
+            "rare_and_conjunctions": 1,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 1,
+          "rare_and_triggered_of_24": 18,
+          "rare_and_3cycle_exact": "1/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 3,
+          "unseen_false_singletons_of_16": 0,
+          "total_purchases_on_120": 1914,
+          "isolated_planning_ms": 0.42,
+          "combined_cost_units": 1914.021
+        },
+        "uniform_random_16": {
+          "exact_29523_expressible_of_104": 50,
+          "exact_29523_overall_of_120": 50,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 12,
+            "dense_or_xor_gates": 10,
+            "asymmetric_inhibited_gates": 3,
+            "rare_and_conjunctions": 1,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 1,
+          "rare_and_triggered_of_24": 14,
+          "rare_and_3cycle_exact": "1/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 9,
+          "unseen_false_singletons_of_16": 0,
+          "total_purchases_on_120": 1864,
+          "isolated_planning_ms": 46.49,
+          "combined_cost_units": 1866.325
+        }
+      },
+      "ad213q-seed-4": {
+        "ordinary_disagreement_split": {
+          "exact_29523_expressible_of_104": 88,
+          "exact_29523_overall_of_120": 88,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 19,
+            "asymmetric_inhibited_gates": 16,
+            "rare_and_conjunctions": 9,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 9,
+          "rare_and_triggered_of_24": 12,
+          "rare_and_3cycle_exact": "4/10",
+          "rare_and_transposition_exact": "5/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1581,
+          "isolated_planning_ms": 30536.95,
+          "combined_cost_units": 3107.848
+        },
+        "tiered_gate_K8_disagreement": {
+          "exact_29523_expressible_of_104": 78,
+          "exact_29523_overall_of_120": 78,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 19,
+            "asymmetric_inhibited_gates": 13,
+            "rare_and_conjunctions": 2,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 2,
+          "rare_and_triggered_of_24": 4,
+          "rare_and_3cycle_exact": "2/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1664,
+          "isolated_planning_ms": 2359.29,
+          "combined_cost_units": 1781.965
+        },
+        "joint_event_coverage_then_split": {
+          "exact_29523_expressible_of_104": 89,
+          "exact_29523_overall_of_120": 89,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 15,
+            "rare_and_conjunctions": 10,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 10,
+          "rare_and_triggered_of_24": 18,
+          "rare_and_3cycle_exact": "4/10",
+          "rare_and_transposition_exact": "6/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1595,
+          "isolated_planning_ms": 5002.45,
+          "combined_cost_units": 1845.123
+        },
+        "cost_aware_coverage_stop_balanced": {
+          "exact_29523_expressible_of_104": 88,
+          "exact_29523_overall_of_120": 88,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 20,
+            "asymmetric_inhibited_gates": 15,
+            "rare_and_conjunctions": 9,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 9,
+          "rare_and_triggered_of_24": 9,
+          "rare_and_3cycle_exact": "3/10",
+          "rare_and_transposition_exact": "6/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 240,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1337,
+          "isolated_planning_ms": 3607.7,
+          "combined_cost_units": 1517.385
+        },
+        "cost_aware_coverage_stop_frugal": {
+          "exact_29523_expressible_of_104": 82,
+          "exact_29523_overall_of_120": 82,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 20,
+            "dense_or_xor_gates": 17,
+            "asymmetric_inhibited_gates": 14,
+            "rare_and_conjunctions": 7,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 7,
+          "rare_and_triggered_of_24": 7,
+          "rare_and_3cycle_exact": "2/10",
+          "rare_and_transposition_exact": "5/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 144,
+          "unseen_justified_abstentions_of_16": 0,
+          "unseen_false_singletons_of_16": 13,
+          "total_purchases_on_120": 1116,
+          "isolated_planning_ms": 2607.09,
+          "combined_cost_units": 1246.355
+        },
+        "fixed_covering_schedule_prefix16": {
+          "exact_29523_expressible_of_104": 56,
+          "exact_29523_overall_of_120": 56,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 16,
+            "dense_or_xor_gates": 13,
+            "asymmetric_inhibited_gates": 2,
+            "rare_and_conjunctions": 1,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 1,
+          "rare_and_triggered_of_24": 16,
+          "rare_and_3cycle_exact": "1/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 3,
+          "unseen_false_singletons_of_16": 0,
+          "total_purchases_on_120": 1914,
+          "isolated_planning_ms": 0.43,
+          "combined_cost_units": 1914.022
+        },
+        "uniform_random_16": {
+          "exact_29523_expressible_of_104": 45,
+          "exact_29523_overall_of_120": 45,
+          "exact_by_stratum": {
+            "stable_controls": 24,
+            "single_motif_or_count": 12,
+            "dense_or_xor_gates": 9,
+            "asymmetric_inhibited_gates": 0,
+            "rare_and_conjunctions": 0,
+            "unseen_out_of_dictionary": 0
+          },
+          "rare_and_exact_of_24": 0,
+          "rare_and_triggered_of_24": 13,
+          "rare_and_3cycle_exact": "0/10",
+          "rare_and_transposition_exact": "0/14",
+          "stable_controls_exact_of_24": 24,
+          "wasted_purchases_on_24_stable_controls": 384,
+          "unseen_justified_abstentions_of_16": 9,
+          "unseen_false_singletons_of_16": 2,
+          "total_purchases_on_120": 1889,
+          "isolated_planning_ms": 45.27,
+          "combined_cost_units": 1891.264
+        }
+      }
+    },
+    "sample_unseen_refutation_witnesses": [
+      {
+        "seed": "ad213q-seed-0",
+        "policy": "fixed_covering_schedule_prefix16",
+        "unseen_subkind": "alternating_position_mod3_r2",
+        "witness_prefix": [
+          {
+            "word": "010121200",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 7579
+          },
+          {
+            "word": "111000202",
+            "observed_trit": 2,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 748
+          },
+          {
+            "word": "111210221",
+            "observed_trit": 2,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 542
+          },
+          {
+            "word": "201122021",
+            "observed_trit": 2,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 378
+          },
+          {
+            "word": "021102001",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 252
+          },
+          {
+            "word": "222100212",
+            "observed_trit": 0,
+            "base_sum_trit": 0,
+            "remaining_dictionary_survivors": 210
+          },
+          {
+            "word": "000120222",
+            "observed_trit": 0,
+            "base_sum_trit": 0,
+            "remaining_dictionary_survivors": 177
+          },
+          {
+            "word": "100220101",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 124
+          },
+          {
+            "word": "222012110",
+            "observed_trit": 2,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 111
+          },
+          {
+            "word": "010111222",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 97
+          },
+          {
+            "word": "221220001",
+            "observed_trit": 2,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 21
+          },
+          {
+            "word": "221010202",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 20
+          },
+          {
+            "word": "210011200",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 19
+          },
+          {
+            "word": "120122111",
+            "observed_trit": 0,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 0
+          }
+        ]
+      },
+      {
+        "seed": "ad213q-seed-0",
+        "policy": "fixed_covering_schedule_prefix16",
+        "unseen_subkind": "alternating_position_mod3_r2",
+        "witness_prefix": [
+          {
+            "word": "010121200",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 7579
+          },
+          {
+            "word": "111000202",
+            "observed_trit": 2,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 748
+          },
+          {
+            "word": "111210221",
+            "observed_trit": 2,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 542
+          },
+          {
+            "word": "201122021",
+            "observed_trit": 2,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 378
+          },
+          {
+            "word": "021102001",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 252
+          },
+          {
+            "word": "222100212",
+            "observed_trit": 0,
+            "base_sum_trit": 0,
+            "remaining_dictionary_survivors": 210
+          },
+          {
+            "word": "000120222",
+            "observed_trit": 0,
+            "base_sum_trit": 0,
+            "remaining_dictionary_survivors": 177
+          },
+          {
+            "word": "100220101",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 124
+          },
+          {
+            "word": "222012110",
+            "observed_trit": 2,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 111
+          },
+          {
+            "word": "010111222",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 97
+          },
+          {
+            "word": "221220001",
+            "observed_trit": 2,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 21
+          },
+          {
+            "word": "221010202",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 20
+          },
+          {
+            "word": "210011200",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 19
+          },
+          {
+            "word": "120122111",
+            "observed_trit": 0,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 0
+          }
+        ]
+      },
+      {
+        "seed": "ad213q-seed-0",
+        "policy": "fixed_covering_schedule_prefix16",
+        "unseen_subkind": "alternating_position_mod3_r2",
+        "witness_prefix": [
+          {
+            "word": "010121200",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 7579
+          },
+          {
+            "word": "111000202",
+            "observed_trit": 2,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 748
+          },
+          {
+            "word": "111210221",
+            "observed_trit": 2,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 542
+          },
+          {
+            "word": "201122021",
+            "observed_trit": 2,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 378
+          },
+          {
+            "word": "021102001",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 252
+          },
+          {
+            "word": "222100212",
+            "observed_trit": 0,
+            "base_sum_trit": 0,
+            "remaining_dictionary_survivors": 210
+          },
+          {
+            "word": "000120222",
+            "observed_trit": 0,
+            "base_sum_trit": 0,
+            "remaining_dictionary_survivors": 177
+          },
+          {
+            "word": "100220101",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 124
+          },
+          {
+            "word": "222012110",
+            "observed_trit": 2,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 111
+          },
+          {
+            "word": "010111222",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 97
+          },
+          {
+            "word": "221220001",
+            "observed_trit": 2,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 21
+          },
+          {
+            "word": "221010202",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 20
+          },
+          {
+            "word": "210011200",
+            "observed_trit": 1,
+            "base_sum_trit": 1,
+            "remaining_dictionary_survivors": 19
+          },
+          {
+            "word": "120122111",
+            "observed_trit": 0,
+            "base_sum_trit": 2,
+            "remaining_dictionary_survivors": 0
+          }
+        ]
+      }
+    ],
+    "wall_s": 223.668
+  },
+  "total_wall_s": 264.385
+}

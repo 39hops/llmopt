@@ -10,24 +10,24 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 56,
+    "total_claims": 61,
     "by_theme": {
       "precision": 4,
       "phase_rotations": 2,
       "flow_recurrence": 2,
-      "graph_languages": 4,
+      "graph_languages": 6,
       "koopman_and_latent_computation": 3,
       "structured_models": 3,
       "mathematical_widths": 12,
-      "arithmetic": 23,
+      "arithmetic": 26,
       "memory": 3
     },
     "by_classification": {
-      "implemented": 17,
-      "independently_replayed": 15,
+      "implemented": 18,
+      "independently_replayed": 17,
       "incomplete": 2,
       "superseded": 8,
-      "failed": 8,
+      "failed": 10,
       "blocked": 2,
       "still_open": 4
     },
@@ -584,10 +584,11 @@
     {
       "phase": "AD",
       "coverage_tier": "FULL_PER_CLAIM_MACHINE_AUDITED",
-      "test_files_count": 6,
+      "test_files_count": 7,
       "test_files": [
         "tests/test_phase_ad0_to_ad3.py",
         "tests/test_phase_ad4_to_ad9.py",
+        "tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py",
         "tests/test_phase_ad_followup_ad211q_ad212q.py",
         "tests/test_phase_ad_followup_ad21_ad23.py",
         "tests/test_phase_ad_followup_ad24_ad25.py",
@@ -598,7 +599,12 @@
         "logs/research_2026_12_23ad_q"
       ],
       "handoff_files": [
-        "docs/handoffs/2026-12-22-5-phase-ad-hidden-interactions-and-coverage.md"
+        "docs/handoffs/2026-12-22-5-phase-ad-hidden-interactions-and-coverage.md",
+        "docs/handoffs/2026-12-22-6-phase-ad21-ad23-audit-blind-transfer-and-bank.md",
+        "docs/handoffs/2026-12-22-7-phase-ad24l-ad25q-audit-replay-and-ad26q-bank.md",
+        "docs/handoffs/2026-12-23-0-phase-ad26q-ad29q-audit-and-layer-discovery.md",
+        "docs/handoffs/2026-12-23-1-phase-ad211q-ad212q-one-trit-and-misspecification.md",
+        "docs/handoffs/2026-12-23-2-phase-ad210q-ad212q-ad213q-complete-closure.md"
       ],
       "claim_ledgers": [
         "docs/phase_ad_coverage_inventory.json"
@@ -1358,6 +1364,75 @@
       "receipt_sha256": "099f34e2c4a4193998ca2b6311b210aa5c58f790f433f92d2782ab82d4944373"
     },
     {
+      "claim_id": "CLM_AD_FOLLOWUP10_AD212Q_CLEANROOM_REPLAY_AND_CHALLENGES",
+      "theme": "arithmetic",
+      "subtheme": "historical_singleton_reopening_and_equal_count_witnesses",
+      "phase": "AD",
+      "requested_experiment": "Independently replay `AD2.12-Q` on the `187` Panel-2 variable-arm singletons (`139` core + `16` `twin` + `32` `alarm/delay` = `16` matched pairs), challenge with row shuffles and unobserved-label perturbations, trace every purchase including `155` correct controls, verify `465` classes, `16` width-4 three-way witnesses, `{3: 16, 2: 16}` set-cover teaching minima, `578 -> 854 -> 7,130` window/Boolean expansions (`34/36` equal-count contradictions, `18` reversals = `9` unique functions), and formalize the `342`-pair 16-query AND impossibility proof in Lean 4.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup10_ad212q_cleanroom_replay_and_challenges.py",
+        "scratch/leancheck/PhaseAD212QTrigramCoveringBounds.lean"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py"
+      ],
+      "replay_command": "lake --dir scratch/leancheck build PhaseAD212QTrigramCoveringBounds && .venv/bin/pytest tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup10_ad212q_cleanroom_replay_and_challenges0.json",
+      "assumptions": "Conditional on human-supplied linear-count, window, and pairwise Boolean grammars over legal coded words of lengths `1..9` (`29,523` words); teaching minima are post-unsealing instructor bounds, not blind learner costs.",
+      "evidence_tier": "LEAN4_KERNEL_AND_BYTE_IDENTICAL_REPLAY",
+      "outcome": "Reconstructed all `187` singletons (`0` mismatches on `5` row shuffles, `0` violations on `48` unobserved-label challenges), separated `4`-answer top-choice exactness (`32/32`, `0/32` unique) from `5`-answer uniqueness (`32/32`, `1,400` total purchases with `1,240` on `155` correct controls vs `balance` `1,232` total & `144/187` unique), verified all `16` width-4 three-way witnesses and `{3: 16, 2: 16}` teaching minima, verified `34/36` equal-histogram contradictions (`29/36` exact on `pair`) and `48/67 -> 66/67` gate recovery (`18/18` reversals), and proved `ad212q_sixteen_query_and_impossibility` (`16 * 21 = 336 < 342`) in Lean 4 (`0` `sorry`).",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (scratch/leancheck + llmopt/weightspace)",
+      "receipt_sha256": "71dc1d95b4659c7731247ff500abc1cf31aed5dd5ccb8bee0e16c4f2f21264aa"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP11_AD213Q_JOINT_COVERAGE_AND_TIGHTER_BOUNDS",
+      "theme": "arithmetic",
+      "subtheme": "joint_event_coverage_s3_permutations_and_covering_bounds",
+      "phase": "AD",
+      "requested_experiment": "Under pre-frozen protocol `AD2.13-Q-FROZEN-PROTOCOL-0`, derive tighter finite lower bounds and explicit attainable schedules on the `342`/`351` length-9 trigram-pair covering problem, and evaluate explicit untested joint-event coverage against disagreement, tiered `K=8`, fixed schedule, random, and cost-aware stopping across `5` seeds (`600` anonymous tasks, all `5` non-identity `S_3` permutations, no promised AND label, and an unseen out-of-dictionary family).",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup11_ad213q_joint_coverage_and_bounds.py",
+        "scratch/leancheck/PhaseAD212QTrigramCoveringBounds.lean"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py"
+      ],
+      "replay_command": "lake --dir scratch/leancheck build PhaseAD212QTrigramCoveringBounds && .venv/bin/pytest tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup11_ad213q_joint_coverage_and_bounds0.json",
+      "assumptions": "Protocol `b2e7e092...` frozen before execution; 16-query single-trit cap over `29,511` queryable words (`29,523` legal domain); all `5` non-identity `S_3` output permutations included without promised AND labels.",
+      "evidence_tier": "LEAN4_KERNEL_INTEGER_DUAL_LP_AND_MULTI_SEED_BENCHMARK",
+      "outcome": "Tightened finite length-9 covering lower bound from `17` to `20` in Lean 4 (`ad213q_tighter_twenty_query_lower_bound`, `0` `sorry`) and `21` via exhaustive 19,683-word positive-integer LP dual certificates (`11,144,050 / 552,519 = 20.17` on `342` pairs; `20.18` on `351` pairs), paired with explicit `28`-query (`342/342`) and `29`-query (`351/351`) schedules; across `5` seeds (`600` tasks, `9,567` rules), `joint_event_coverage_then_split` lifted rare-AND exactness `2.59x` over `tiered_gate_K8` (`11.4 \u00b1 2.1 / 24 = 47.5%` vs `4.4 \u00b1 2.1 / 24 = 18.3%`) and matched whole-pool splitting (`11.2 / 24`) at `6.12x` lower planning CPU (`5,027.8` vs `30,751.8 ms`), while `cost_aware_coverage_stop_balanced` retained `9.8 / 24` rare-AND exactness at `-37.5%` lower stable-control waste (`384 -> 240`).",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (scratch/leancheck + llmopt/weightspace)",
+      "receipt_sha256": "645ef59557029190c87956c0b68cd1c0a44d312d7f14485110f3bc0d03bb2677"
+    },
+    {
+      "claim_id": "CLM_AD212Q_AD213Q_FRESH_AND_0_OF_12_AND_SINGLETON_STOP_NEGATIVES",
+      "theme": "arithmetic",
+      "subtheme": "rare_conjunction_and_singleton_halt_blind_spots",
+      "phase": "AD",
+      "requested_experiment": "Test whether `AD2.12-Q` narrow-first `K=8` challenge splitting recovers fresh two-trigram AND gates (`12` cases), whether `AD2.12-Q` `Rich` (`7,130` rules) avoids false singletons on odd-length `alternating`, whether non-adaptive `AD2.13-Q` 16-query covering prefixes identify triggered rare ANDs without adaptive post-splitting, or whether `stop_at_singleton` policies detect unseen non-local mirror/checksum tasks.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup10_ad212q_cleanroom_replay_and_challenges.py",
+        "llmopt/weightspace/phase_ad_followup11_ad213q_joint_coverage_and_bounds.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py"
+      ],
+      "replay_command": ".venv/bin/pytest tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup11_ad213q_joint_coverage_and_bounds0.json",
+      "assumptions": "16-query budget over lengths `1..9` without post-singleton open-world sentinel probes.",
+      "evidence_tier": "EMPIRICAL_AND_COMBINATORIAL_NEGATIVE_CONFIRMED",
+      "outcome": "FAILED / HONEST NEGATIVES PRESERVED: (1) `AD2.12-Q` fresh AND scores `0/12` at `K=8` (`10/12` never triggered) and `Rich` locks a false singleton on `alternating` (`000`: pred `0`, truth `1`); (2) non-adaptive `fixed_covering_schedule_prefix16` triggers `16.4/24` rare ANDs yet solves only `0.8/24` (`3.3%`) without post-trigger splitting; (3) `S_3` transpositions suffer `1/3` fixed-point masking vs 3-cycles; (4) halting at `|survivors| == 1` suffers `13.0/16` false singletons (`0/16` abstentions) on unseen non-local tasks whereas continuing random queries achieves `9.0/16` justified abstentions with explicit `0`-survivor refutation witnesses.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.12-Q + Carbon AD2.13-Q",
+      "receipt_sha256": "645ef59557029190c87956c0b68cd1c0a44d312d7f14485110f3bc0d03bb2677"
+    },
+    {
       "claim_id": "CLM_AD7_VERIFIER_BOUNDARY_V1_FIXTURES",
       "theme": "arithmetic",
       "subtheme": "verifier_boundary",
@@ -1627,6 +1702,53 @@
       "historical_replacement": null,
       "owner": "Carbon (llmopt/weightspace)",
       "receipt_sha256": "88cbf1399611288058a476822514c00a882d86e360c23d3c8a10f9f13e04fd9c"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP9_AD210Q_PREKEY_AND_LEAN4_CONDITIONAL_UNIQUENESS",
+      "theme": "graph_languages",
+      "subtheme": "anonymous_table_to_program_and_conditional_uniqueness",
+      "phase": "AD",
+      "requested_experiment": "Isolate `AD2.10-Q` `anonymous.json` and freeze an independent table-only decomposition before opening `key.json`/`learned.json`/`synth.py`; verify `29,862` small transitions, axis alignment, quotient exit convention, and `24/24/192/58` controls; stress-test and formalize conditional uniqueness (ordinary matrix units first, then surviving exit variants) in Lean 4; and reconstruct clean-room C++ reference kernels across `100,663,296` raw vs `35,141,602` projected `k=3` checks, word boundaries up to `512`, `186,240+` chain checks, and separated costs.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup9_ad210q_prekey_table_decomposition.py",
+        "llmopt/weightspace/phase_ad_followup9b_ad210q_audit_uniqueness_and_scale.py",
+        "scratch/leancheck/PhaseAD210QConditionalUniqueness.lean"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py"
+      ],
+      "replay_command": "lake --dir scratch/leancheck build PhaseAD210QConditionalUniqueness && .venv/bin/pytest tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup9b_ad210q_audit_uniqueness_and_scale0.json",
+      "assumptions": "Deliberately biased semilattice + coordinate-equality search (never blind human discovery); `25`-state `C_exit(i) => C(i, j)` treated strictly as a quotient coding convention; conditional uniqueness requires fixed generator set with zero extra hidden generators and `E_i * 0 = E_i != 0` nonempty right-join law.",
+      "evidence_tier": "PREKEY_FROZEN_LEAN4_KERNEL_AND_CLEANROOM_CPP",
+      "outcome": "Pre-key Commit 1 (`9f8a7512`, receipt `37b524ab...`) recovered `9/9` models (`29,862` cells, `0` memorizers); post-key audit verified axis alignment, `24/24` shuffles, `24/24` misaligned rejections, `192/192` single-edit rejections, `100,663,296` raw vs `35,141,602` projected `k=3` checks, word boundaries `2..512`, `186,240` + non-degenerate chain checks, and proved all 3 conditional uniqueness theorems + model inhabitations (`E_i * 0 = E_i != 0`) in Lean 4 (`PhaseAD210QConditionalUniqueness.lean`, `0` `sorry`).",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (scratch/leancheck + llmopt/weightspace)",
+      "receipt_sha256": "ee91bdc1d083ef013f669530b5950eb6979a9fedf31aad44a32f9140646268c6"
+    },
+    {
+      "claim_id": "CLM_AD210Q_UNRELATED_JOIN_MEMORIZATION_AND_HIDDEN_GEN_NEGATIVES",
+      "theme": "graph_languages",
+      "subtheme": "memorization_fallback_and_uniqueness_countermodels",
+      "phase": "AD",
+      "requested_experiment": "Test whether `AD2.10-Q` coordinate-equality synthesis generalizes on `58` (`50 + 8`) random join-compatible products, whether conditional uniqueness survives dropping associativity, binary distributivity, zero annihilation, full-row saturated exit support, or hidden-generator exclusion, or whether clause-unfused set-bit C++ universally beats single-pass conventional C++ on Apple Silicon.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup9b_ad210q_audit_uniqueness_and_scale.py",
+        "scratch/leancheck/PhaseAD210QConditionalUniqueness.lean"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py"
+      ],
+      "replay_command": "lake --dir scratch/leancheck build PhaseAD210QConditionalUniqueness && .venv/bin/pytest tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup9b_ad210q_audit_uniqueness_and_scale0.json",
+      "assumptions": "Fixed-size `domain == 1` scalar memorization counted strictly as a failure to generalize; Apple Silicon `clang++ -O3` timing.",
+      "evidence_tier": "LEAN4_COUNTERMODELS_AND_EMPIRICAL_NEGATIVE",
+      "outcome": "FAILED / HONEST NEGATIVES PRESERVED: (1) `0/58` generalization on unrelated join-compatible products (`58/58` fall back to `domain == 1` scalar memorization); (2) all 5 uniqueness assumptions are proved sharp by Lean 4 countermodels \u2014 including `ParityOrdRel 3` (`18` generators), where additional hidden generators break `R_{01} * R_{12} = R_{02}` even under associativity, distributivity, zero annihilation, and `768/768` exact 2-label subalgebra transitions; (3) on Apple Silicon `clang++ -O3`, clause-unfused set-bit emission pays a ~`1.8x-2.8x` 2-pass penalty against single-pass/short-circuit conventional C++ on `25`- and `64`-state exit models.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.10-Q + Carbon Lean/C++ Audit",
+      "receipt_sha256": "ee91bdc1d083ef013f669530b5950eb6979a9fedf31aad44a32f9140646268c6"
     },
     {
       "claim_id": "CLM_AC9_AD0_MINIMAL_POLY_NONNORMAL_AND_AXIOM_COST_SPLIT",

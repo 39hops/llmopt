@@ -1,0 +1,70 @@
+{
+  "protocol_id": "AD2.13-Q-FROZEN-PROTOCOL-0",
+  "frozen_before_execution": true,
+  "parent_relay": "Carbon_AD212Q.md Item 4",
+  "scope_fence": "Pure finite active symbolic synthesis, Boolean/combinatorial covering bounds, and S_3 permutation triggers over ternary words of length <= 9 (29,523 words). Zero chemistry/biology. Zero language modeling or transformer code.",
+  "track_a_finite_covering_problem": {
+    "universe_trigrams": 27,
+    "all_distinct_pairs": 351,
+    "non_reversal_pairs": 342,
+    "max_word_length": 9,
+    "max_trigrams_per_word": 7,
+    "max_pairs_per_word": 21,
+    "ad212q_baseline_lower_bound": 17,
+    "lean4_analytic_schonheim_lower_bound": 20,
+    "dual_lp_integer_certificate_target": "exact positive integer weights w in N^342 and N^351 verified across all 3^9 = 19,683 length-9 words proving Q_min >= ceil(sum(w) / max_word_weight)",
+    "attainable_schedule_target": "explicit verified list of length-9 ternary words covering 342/342 non-reversal pairs and 351/351 all-distinct pairs with full prefix coverage curve"
+  },
+  "track_b_multi_seed_active_discovery_benchmark": {
+    "seeds": [
+      "ad213q-seed-0",
+      "ad213q-seed-1",
+      "ad213q-seed-2",
+      "ad213q-seed-3",
+      "ad213q-seed-4"
+    ],
+    "tasks_per_seed": 120,
+    "total_tasks_across_seeds": 600,
+    "query_budget_cap": 16,
+    "short_table_given": "lengths 1 and 2 (12 words matching ternary sum mod 3)",
+    "legal_evaluation_domain_words": 29523,
+    "queryable_words_lengths_3_to_9": 29511,
+    "output_permutations_used": [
+      [1, 2, 0],
+      [2, 0, 1],
+      [0, 2, 1],
+      [2, 1, 0],
+      [1, 0, 2]
+    ],
+    "no_promised_and_label": true,
+    "task_strata_per_seed": {
+      "stable_controls": 24,
+      "single_motif_or_count": 20,
+      "dense_or_xor_gates": 20,
+      "asymmetric_inhibited_gates": 16,
+      "rare_and_conjunctions": 24,
+      "unseen_out_of_dictionary": 16
+    },
+    "unseen_out_of_dictionary_families": [
+      "nonlocal_endpoint_mirror_symmetry",
+      "position_weighted_mod3_checksum"
+    ],
+    "policies_compared": [
+      "ordinary_disagreement_split",
+      "tiered_gate_K8_disagreement",
+      "joint_event_coverage_then_split",
+      "cost_aware_coverage_stop_balanced",
+      "cost_aware_coverage_stop_frugal",
+      "fixed_covering_schedule_prefix16",
+      "uniform_random_16"
+    ],
+    "required_outputs": [
+      "exact_29523_word_agreement_overall_and_by_stratum",
+      "rare_and_sensitivity_vs_stable_control_wasted_purchases",
+      "unseen_family_justified_abstention_and_counterexample_witnesses_vs_false_confidence",
+      "isolated_dictionary_setup_and_per_policy_planning_ms",
+      "total_observation_and_compute_cost",
+      "five_seed_mean_std_min_max_variation"
+    ]
+  }
+}
