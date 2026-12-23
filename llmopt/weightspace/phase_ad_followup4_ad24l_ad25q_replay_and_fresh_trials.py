@@ -1459,8 +1459,9 @@ def _generate_fresh_distribution_table(
         return Y_bad, Y_clean
 
     if did == "Fresh_Size24_Order3Coset_CycleSwitch_IdentityPreserving":
-        # Brand-new corruption mechanism: 3x3 order-3 coset Latin trade (`+8 mod 24` on `{u, u+8, u+16} x {v, v+8, v+16}`
-        # with `u, v in {1..7}`, preserving symmetry, Latin property, AND the identity row `0` without ANY 2x2 intercalate!)
+        # Order-three edits only: 3x3 order-3 coset Latin trade (`+8` or `+16 mod 24` on `{u, u+8, u+16} x {v, v+8, v+16}`
+        # with `u, v in {1..7}`, applying zero 2x2 swap edits while preserving symmetry, Latin property, and identity row `0`;
+        # note the resulting Z_3 x Z_8 table still contains 144 2x2 intercalates — see Follow-Up 5 audit).
         n = 24
         p = rng.permutation(n)
         inv = np.argsort(p)

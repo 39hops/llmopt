@@ -55,3 +55,6 @@ name = "PhaseAC5RelatedTasks"
 
 [[lean_lib]]
 name = "PhaseAD3CenteringProofs"
+
+[[lean_lib]]
+name = "PhaseAD29QPortAutomata"

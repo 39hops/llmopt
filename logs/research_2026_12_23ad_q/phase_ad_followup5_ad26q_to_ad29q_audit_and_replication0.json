@@ -1,0 +1,654 @@
+{
+  "phase": "AD_followup5_ad26q_to_ad29q_assumptions_audit_and_replication",
+  "elapsed_sec": 69.901,
+  "part1_experimental_assumptions_audit": {
+    "architecture_direction_fence": {
+      "focus": "mathematical_discovery_and_graph_reasoning_inside_architecture",
+      "language_modeling_included": false,
+      "transformer_training_included": false,
+      "looped_transformer_development_included": false,
+      "ad27q_ad28q_attention_code_status": "HISTORICAL_EVIDENCE_FOR_AUDIT_ONLY"
+    },
+    "order3_generator_audit": {
+      "clean_z24_2x2_intercalates": 144,
+      "non_identity_order3_choices_tested": 56,
+      "all_56_choices_have_144_intercalates": true,
+      "corrected_generator_wording": "order-three 3x3 coset edits only (zero 2x2 swap edits applied; 144 2x2 intercalates remain)",
+      "ad27q_proof_step_audit": {
+        "ad27q_claimed_reason": "Adding 12 to either operand preserves its residue modulo 8, hence the shift is the same throughout each original rectangle.",
+        "twelve_mod_eight": 4,
+        "preserves_residue_mod_8": false,
+        "original_rectangles_preserved_all_56": false,
+        "exact_56_case_decomposition": [
+          {
+            "regime": "mod4_paired_off_diagonal_v_eq_u_plus_4_mod_8",
+            "cases": 6,
+            "kept_original": 144,
+            "broken_original": 0,
+            "newly_created": 0,
+            "total_intercalates": 144
+          },
+          {
+            "regime": "diagonal_coset_u_eq_v",
+            "cases": 14,
+            "kept_original": 135,
+            "broken_original": 9,
+            "newly_created": 9,
+            "total_intercalates": 144
+          },
+          {
+            "regime": "generic_off_diagonal_v_neq_u_and_v_neq_u_plus_4",
+            "cases": 36,
+            "kept_original": 126,
+            "broken_original": 18,
+            "newly_created": 18,
+            "total_intercalates": 144
+          }
+        ],
+        "true_conservation_mechanism": "Z_24 ~= Z_3 x Z_8: adding +-8 mod 24 shifts only the Z_3 fiber conditioned on Z_8 cosets, leaving the Z_8 order-2 projection untouched; broken {r, r+12} rectangles are replaced 1-for-1 by {r, r+4} or {r, r+20} Z_3-fiber partners."
+      }
+    },
+    "ad26q_assumptions_audit": {
+      "offline_multiset_and_forward_propagation_assumptions": [
+        "symmetric_operation_a_star_b_eq_b_star_a",
+        "associative_operation_ab_c_eq_a_bc"
+      ],
+      "latin_cancellation_extra_promise_isolated": {
+        "extra_assumption": "injective_latin_rows_a_star_x_eq_a_star_y_implies_x_eq_y",
+        "additional_refutations_depending_on_latin_cancellation": 1,
+        "trial_identified": [
+          370,
+          "random",
+          "keep"
+        ],
+        "note": "Does not hold on non-cancellative commutative semigroups (e.g., max or zero semigroups)."
+      },
+      "archive_stopping_length_caveat": "AD2.5-Q logs had variable lengths due to early stopping (33.27 mean purchases for learned vs 43.57 for random), so offline mining compares untouched information inside fixed historical records rather than equal-budget acquisition; 350/350 is conditional on having touched an edit.",
+      "online_dsl_assumptions_and_negative_findings": {
+        "prng_distribution_sensitivity": "C++ mt19937 + libstdc++ uniform_int_distribution stream-specific",
+        "stall_fallback_rule": "After 12 zero-new-purchase rounds, force 1 random unseen purchase (triggered twice on xor16 carry loop)",
+        "clean_search_vs_random_equations_30k_tie": "+0.20 pp [-0.56, +0.94] (16,205 vs 16,146; separate iid seed 16,338)",
+        "diagonal_protection_vulnerability": "Both selected programs query w = x * x every round; protecting diagonal cells reverses distinct-pair's +2.32 pp win into a loss on size-24 no_diag (2,297 vs 2,648 random equations) and size-16 xor16 (1,905 vs 2,373)."
+      }
+    },
+    "ad27q_ad28q_symbolic_credit_vs_realtime_boundary_audit": {
+      "ad27q_symbolic_tariff_boundary": {
+        "billed_in_36_credit_cap": [
+          "A_purchase_4_cells_plus_direct_check",
+          "D_parallel_deduction_wave",
+          "M_5leaf_multiset_regroup"
+        ],
+        "unbilled_excluded_from_credits": [
+          "router_neural_or_tree_forward_pass_39_to_139_us",
+          "snapshot_feature_extraction",
+          "offline_policy_training_and_candidate_simulation"
+        ],
+        "confound_and_negative_controls_preserved": {
+          "privileged_stream_provenance_baseline_beats_tree": "1,275 vs 1,245 (tree gains +43 on equation streams, loses -11 on random-cell streams)",
+          "hub_concentrated_reversal": "Tree loses to fixed_dev on hubs (382 vs 404, -1.83 pp [-3.25, -0.42]) and concentrated (326 vs 337)",
+          "recurrent_3_pass_vs_1_pass_null": "1,233 vs 1,234 (-0.03 pp [-0.17, +0.08])"
+        }
+      },
+      "ad28q_realtime_clock_boundary": {
+        "on_the_clock": [
+          "prefix_copy_and_initial_direct_check",
+          "feature_generation",
+          "exit_gate_and_neural_passes",
+          "local_unix_socket_ipc_roundtrip",
+          "symbolic_deduction_or_multiset_search_and_return_assembly"
+        ],
+        "off_the_clock_shared_setup": "25.60 s total cold build/data/profile/fit/selection (25.60 s / Q amortized, not added per trial)",
+        "key_negative_and_engineering_findings": {
+          "dev_selector_with_fixed_fallback": "Chose fixed schedule at every deadline (85, 180, 380 us)",
+          "primary_size24_zero_attention_passes": "6,690 / 6,690 adaptive decisions executed 0 attention passes yet paid gate overhead (score 39.67 vs 40.64 fixed)",
+          "uncapped_pass4_vs_pass1_net_value": "732 / 3,348 changed decisions yielded 31 gains, 39 losses, 662 ties",
+          "kedmd_linear_projection_winner_mismatch": "Lowered score RMSE 0.0470 -> 0.0406 while losing 77 argmax winner matches (2,616 -> 2,539)",
+          "specialized_compiled_tree": "Partial evaluation + C++ feature specialization saved 6.36 us over cheap tree (4,741 vs 4,687 fixed on-time; score 39.21 vs 39.46 fixed)",
+          "machine_dependence_fence": "All microsecond/nanosecond clock outcomes depend on CPU, OS scheduler, compiler, IPC, and load; zero claim of machine-independent dominance."
+        }
+      }
+    },
+    "ad29q_theorem_scope_and_four_metric_separation": {
+      "exact_theorem_scope": "Total deterministic bottom-up compositional interfaces h(op_k(x, y)) = T_k[h(x), h(y)] with root readout r(h(root)) over the specified generating alphabet (empty component, all singleton ordinary-source edges, permanent absorbing exit self-loop E -> E) and context operations (series composition and parallel union).",
+      "non_equivalence_of_metrics": "Minimum automaton state count does NOT minimize parameter count, circuit gate count, or serial wall-clock latency: explicit transition tables scale as 2 * |S|^2 (33.55M entries at k=3 joint) whereas factorized Boolean port/context rules scale as O(k^3) (~78 gate ops at k=3), and reducing tree depth 255 -> 8 on a 256-leaf chain without shared subtrees retains 255 serial merges with no stable serial wall-time gain.",
+      "scaling_comparison_k2_k3_k4": [
+        {
+          "ordinary_ports_k": 2,
+          "min_states": {
+            "ordinary_0_to_1": 16,
+            "absorbing_exit_0_to_E": 25,
+            "both_joint": 64
+          },
+          "fixed_length_state_bits": {
+            "ordinary_0_to_1": 4,
+            "absorbing_exit_0_to_E": 5,
+            "both_joint": 6
+          },
+          "explicit_two_op_transition_table_entries": {
+            "ordinary_0_to_1": 512,
+            "absorbing_exit_0_to_E": 1250,
+            "both_joint": 8192
+          },
+          "factorized_boolean_circuit_gate_ops_both": {
+            "parallel_or_gates": 6,
+            "series_and_or_gates": 24
+          }
+        },
+        {
+          "ordinary_ports_k": 3,
+          "min_states": {
+            "ordinary_0_to_1": 512,
+            "absorbing_exit_0_to_E": 729,
+            "both_joint": 4096
+          },
+          "fixed_length_state_bits": {
+            "ordinary_0_to_1": 9,
+            "absorbing_exit_0_to_E": 10,
+            "both_joint": 12
+          },
+          "explicit_two_op_transition_table_entries": {
+            "ordinary_0_to_1": 524288,
+            "absorbing_exit_0_to_E": 1062882,
+            "both_joint": 33554432
+          },
+          "factorized_boolean_circuit_gate_ops_both": {
+            "parallel_or_gates": 12,
+            "series_and_or_gates": 72
+          }
+        },
+        {
+          "ordinary_ports_k": 4,
+          "min_states": {
+            "ordinary_0_to_1": 65536,
+            "absorbing_exit_0_to_E": 83521,
+            "both_joint": 1048576
+          },
+          "fixed_length_state_bits": {
+            "ordinary_0_to_1": 16,
+            "absorbing_exit_0_to_E": 17,
+            "both_joint": 20
+          },
+          "explicit_two_op_transition_table_entries": {
+            "ordinary_0_to_1": 8589934592,
+            "absorbing_exit_0_to_E": 13951514882,
+            "both_joint": 2199023255552
+          },
+          "factorized_boolean_circuit_gate_ops_both": {
+            "parallel_or_gates": 20,
+            "series_and_or_gates": 160
+          }
+        }
+      ]
+    }
+  },
+  "part2_ad26q_cleanroom_replication": {
+    "offline_archive_mining_1800_changed_1200_clean": {
+      "extra_random_cell_refutations_zero_new_queries": 243,
+      "by_arm": {
+        "random": {
+          "leaves_le_3_direct": 107,
+          "leaves_le_4": 235,
+          "leaves_le_5": 316,
+          "leaves_le_6": 346,
+          "plus_forced_propagation": 349,
+          "plus_injective_latin_rows": 350,
+          "touched_edit_reference": 350,
+          "clean_false_alarms": 0
+        },
+        "learned": {
+          "leaves_le_3_direct": 290,
+          "leaves_le_4": 291,
+          "leaves_le_5": 291,
+          "leaves_le_6": 291,
+          "plus_forced_propagation": 292,
+          "plus_injective_latin_rows": 292,
+          "touched_edit_reference": 298,
+          "clean_false_alarms": 0
+        },
+        "triple": {
+          "leaves_le_3_direct": 310,
+          "leaves_le_4": 320,
+          "leaves_le_5": 335,
+          "leaves_le_6": 336,
+          "plus_forced_propagation": 336,
+          "plus_injective_latin_rows": 336,
+          "touched_edit_reference": 337,
+          "clean_false_alarms": 0
+        }
+      },
+      "trial_3_four_leaf_witness": {
+        "trial_index": 3,
+        "leaf_count": 4,
+        "tree_a": [
+          11,
+          [
+            17,
+            [
+              3,
+              6
+            ]
+          ]
+        ],
+        "tree_b": [
+          6,
+          [
+            3,
+            [
+              11,
+              17
+            ]
+          ]
+        ],
+        "values": [
+          8,
+          0
+        ]
+      },
+      "sole_latin_cancellation_dependent_case": {
+        "changed_trial_index": 370,
+        "arm": "random",
+        "family": "keep",
+        "step_count": 5,
+        "steps": [
+          [
+            "forward",
+            0,
+            21,
+            12
+          ],
+          [
+            "forward",
+            0,
+            21,
+            6
+          ],
+          [
+            "forward",
+            0,
+            6,
+            11
+          ],
+          [
+            "forward",
+            0,
+            6,
+            23
+          ],
+          [
+            "forward",
+            1,
+            1,
+            21
+          ]
+        ]
+      }
+    },
+    "cleanroom_online_acquisition_and_verifier_depth_controls": {
+      "uniform_24": {
+        "trials": 200,
+        "budget": 45,
+        "direct_3leaf_detections": {
+          "random_cells": 39,
+          "clean_carry_loop": 81,
+          "fresh_pair": 92,
+          "fresh_distinct_pair": 90,
+          "iid_whole_equations": 75
+        },
+        "deeper_6leaf_detections": {
+          "random_cells": 91,
+          "clean_carry_loop": 87,
+          "fresh_pair": 99,
+          "fresh_distinct_pair": 93,
+          "iid_whole_equations": 81
+        },
+        "stall_fallbacks": {
+          "iid_whole_equations": 0,
+          "clean_carry_loop": 0,
+          "fresh_pair": 0,
+          "fresh_distinct_pair": 0
+        }
+      },
+      "keep_24": {
+        "trials": 200,
+        "budget": 45,
+        "direct_3leaf_detections": {
+          "clean_carry_loop": 78,
+          "fresh_pair": 89,
+          "fresh_distinct_pair": 84,
+          "random_cells": 17,
+          "iid_whole_equations": 78
+        },
+        "deeper_6leaf_detections": {
+          "clean_carry_loop": 84,
+          "fresh_pair": 91,
+          "fresh_distinct_pair": 84,
+          "random_cells": 101,
+          "iid_whole_equations": 84
+        },
+        "stall_fallbacks": {
+          "iid_whole_equations": 0,
+          "clean_carry_loop": 0,
+          "fresh_pair": 0,
+          "fresh_distinct_pair": 0
+        }
+      },
+      "three_24": {
+        "trials": 200,
+        "budget": 45,
+        "direct_3leaf_detections": {
+          "iid_whole_equations": 167,
+          "clean_carry_loop": 155,
+          "fresh_pair": 164,
+          "fresh_distinct_pair": 171,
+          "random_cells": 47
+        },
+        "deeper_6leaf_detections": {
+          "iid_whole_equations": 170,
+          "clean_carry_loop": 156,
+          "fresh_pair": 166,
+          "fresh_distinct_pair": 177,
+          "random_cells": 162
+        },
+        "stall_fallbacks": {
+          "iid_whole_equations": 0,
+          "clean_carry_loop": 0,
+          "fresh_pair": 0,
+          "fresh_distinct_pair": 0
+        }
+      },
+      "no_diag_24": {
+        "trials": 200,
+        "budget": 45,
+        "direct_3leaf_detections": {
+          "iid_whole_equations": 76,
+          "fresh_pair": 75,
+          "random_cells": 25,
+          "fresh_distinct_pair": 77,
+          "clean_carry_loop": 62
+        },
+        "deeper_6leaf_detections": {
+          "iid_whole_equations": 86,
+          "fresh_pair": 77,
+          "random_cells": 111,
+          "fresh_distinct_pair": 78,
+          "clean_carry_loop": 62
+        },
+        "stall_fallbacks": {
+          "iid_whole_equations": 0,
+          "clean_carry_loop": 0,
+          "fresh_pair": 0,
+          "fresh_distinct_pair": 0
+        }
+      },
+      "no_diag_xor16": {
+        "trials": 200,
+        "budget": 20,
+        "direct_3leaf_detections": {
+          "clean_carry_loop": 62,
+          "fresh_pair": 62,
+          "iid_whole_equations": 90,
+          "random_cells": 17,
+          "fresh_distinct_pair": 60
+        },
+        "deeper_6leaf_detections": {
+          "clean_carry_loop": 63,
+          "fresh_pair": 62,
+          "random_cells": 59,
+          "iid_whole_equations": 95,
+          "fresh_distinct_pair": 60
+        },
+        "stall_fallbacks": {
+          "iid_whole_equations": 0,
+          "clean_carry_loop": 0,
+          "fresh_pair": 0,
+          "fresh_distinct_pair": 0
+        }
+      },
+      "clean_24": {
+        "trials": 100,
+        "budget": 45,
+        "direct_3leaf_detections": {},
+        "deeper_6leaf_detections": {},
+        "stall_fallbacks": {
+          "iid_whole_equations": 0,
+          "clean_carry_loop": 0,
+          "fresh_pair": 0,
+          "fresh_distinct_pair": 0
+        }
+      }
+    },
+    "packet_archive_cross_check": {
+      "inspected": true,
+      "repeat_30k_totals": {
+        "clean_search": 16205,
+        "iid": 16146,
+        "separate": 16338,
+        "distinct": 16180,
+        "reset": 16737
+      },
+      "followup_18k_equal_mix_totals": {
+        "iid_new": 9705,
+        "reset": 9975,
+        "top_train": 10123,
+        "clean_search": 9764
+      },
+      "followup_6k_no_diag_totals": {
+        "iid_new": 2648,
+        "reset": 2330,
+        "top_train": 2297,
+        "clean_search": 2234
+      },
+      "followup_6k_xor16_totals": {
+        "iid_new": 2373,
+        "reset": 1810,
+        "top_train": 1905,
+        "clean_search": 1802
+      }
+    }
+  },
+  "part3_ad27q_ad28q_credit_vs_clock_and_trace_audit": {
+    "world172_five_leaf_multiset_witness_verified": {
+      "leaf_count": 5,
+      "conflicting_values": [
+        13,
+        19
+      ]
+    },
+    "premise_indexed_d_wave_derivation_verified": {
+      "rule": "((a*b)*c)=((a*c)*b)",
+      "substitution": {
+        "a": 0,
+        "b": 10,
+        "c": 5
+      },
+      "premise_fact_indices": [
+        0,
+        1,
+        2
+      ],
+      "tentative_forced_cell": [
+        10,
+        12,
+        1
+      ],
+      "clashing_recorded_fact_index": 3,
+      "clashing_recorded_cell": [
+        10,
+        12,
+        15
+      ],
+      "tentative_inserted_as_purchased_fact": false
+    },
+    "readonly_axiom_sym_validation": {
+      "axiom_sym_loaded": false,
+      "sibling_repo_modified": false
+    },
+    "ad27q_128k_trace_audit": {
+      "inspected": true,
+      "traces_verified": 128000,
+      "verified_hits": 37282,
+      "clean_traces_zero_false_alarms": 19991,
+      "max_credit_spend": 36
+    },
+    "ad28q_280k_timed_trace_audit": {
+      "inspected": true,
+      "runs": 280800,
+      "all_proofs": 125131,
+      "on_time": 123631,
+      "late_proofs": 1500,
+      "clean_runs": 44340,
+      "overruns": 49122,
+      "main_adaptive_nonzero_passes": 0,
+      "main_adaptive_decisions": 6690
+    }
+  },
+  "part4_ad29q_automata_certifier_mutations_and_lean4": {
+    "models_certified": 21,
+    "separating_contexts_replayed": 90,
+    "per_task_seed29_summary": {
+      "add": {
+        "min_hidden_states": 7,
+        "reachable_reference_states": 7,
+        "reachable_product_pairs": 7,
+        "seed29_distinct_queries": 5809,
+        "seed29_state_progression": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "subtract": {
+        "min_hidden_states": 7,
+        "reachable_reference_states": 7,
+        "reachable_product_pairs": 7,
+        "seed29_distinct_queries": 5676,
+        "seed29_state_progression": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "selector": {
+        "min_hidden_states": 2,
+        "reachable_reference_states": 2,
+        "reachable_product_pairs": 2,
+        "seed29_distinct_queries": 3684,
+        "seed29_state_progression": [
+          2
+        ]
+      },
+      "route": {
+        "min_hidden_states": 16,
+        "reachable_reference_states": 64,
+        "reachable_product_pairs": 64,
+        "seed29_distinct_queries": 8208,
+        "seed29_state_progression": [
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "exit": {
+        "min_hidden_states": 25,
+        "reachable_reference_states": 64,
+        "reachable_product_pairs": 64,
+        "seed29_distinct_queries": 13479,
+        "seed29_state_progression": [
+          2,
+          3,
+          5,
+          10,
+          15,
+          25
+        ]
+      },
+      "threshold": {
+        "min_hidden_states": 16,
+        "reachable_reference_states": 16,
+        "reachable_product_pairs": 16,
+        "seed29_distinct_queries": 9310,
+        "seed29_state_progression": [
+          2,
+          3,
+          5,
+          9,
+          12,
+          15,
+          16
+        ]
+      },
+      "joint": {
+        "min_hidden_states": 64,
+        "reachable_reference_states": 64,
+        "reachable_product_pairs": 64,
+        "seed29_distinct_queries": 55872,
+        "seed29_state_progression": [
+          4,
+          6,
+          24,
+          36,
+          48,
+          64
+        ]
+      }
+    },
+    "negative_and_corruption_suite": {
+      "total_corruptions_rejected": 56,
+      "breakdown": {
+        "malformed_ragged_transition_table_rejected": 1,
+        "malformed_bool_disguised_as_int_rejected": 1,
+        "incomplete_missing_operator_rejected": 1,
+        "incomplete_out_of_range_state_rejected": 1,
+        "swapped_operand_order_rejected": 5,
+        "omitted_exit_self_loop_rejected": 2,
+        "wrong_alphabet_leaf_in_context_rejected": 1,
+        "wrong_alphabet_operator_in_context_rejected": 1,
+        "wrong_alphabet_in_refinement_proof_rejected": 1,
+        "root_readout_corruptions_rejected": 21,
+        "transition_cell_corruptions_rejected": 21
+      }
+    },
+    "row_quotient_finite_checks_k2_and_k3": {
+      "k_2": {
+        "ordinary_ports": 2,
+        "total_legal_components": 64,
+        "ordinary_query_min_states": 16,
+        "exit_query_min_states": 25,
+        "both_queries_min_states": 64,
+        "ordered_component_pairs_covered_per_operator": 4096
+      },
+      "k_3": {
+        "ordinary_ports": 3,
+        "total_legal_components": 4096,
+        "ordinary_query_min_states": 512,
+        "exit_query_min_states": 729,
+        "both_queries_min_states": 4096,
+        "ordered_component_pairs_covered_per_operator": 16777216
+      }
+    },
+    "lean4_formalization": {
+      "path": "scratch/leancheck/PhaseAD29QPortAutomata.lean",
+      "sha256": "3436786c8792c9c9bcb21f28eb887482301e4e6cbe79dddfb9a39abd3e656729",
+      "theorems_proved": [
+        "edgeRel_seriesComp",
+        "ordSummary_parallelComp",
+        "ordSummary_seriesComp",
+        "queryOrdinary_eq_of_ordSummary_eq",
+        "exists_ordinary_context_separating",
+        "exitRowSummary_parallelComp",
+        "exitRowSummary_seriesComp",
+        "queryExit_eq_of_exitRowSummary_eq",
+        "exists_exit_context_separating",
+        "component_eq_of_ordSummary_and_exit_eq",
+        "ad29q_state_counts_k2_k3_k4"
+      ]
+    }
+  }
+}

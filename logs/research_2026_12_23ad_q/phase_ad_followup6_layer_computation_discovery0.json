@@ -1,0 +1,3235 @@
+{
+  "phase": "AD_followup6_internal_layer_computation_discovery",
+  "frozen_protocol_path": "logs/research_2026_12_23ad_q/phase_ad_followup6_frozen_layer_discovery_protocol0.json",
+  "frozen_protocol_sha256": "022df104931bd0a6401b13e95c69cec6ff82790ab25662e0c50c22ec1794fa8d",
+  "elapsed_sec": 70.464,
+  "scope_compliance": {
+    "language_modeling_used": false,
+    "transformer_or_attention_used": false,
+    "looped_transformer_used": false,
+    "future_question_leaked_into_primary_archive": false,
+    "arbitrary_hidden_bracketing_scoring_used": false
+  },
+  "part1_blind_layer_discovery_and_transfer_14_tasks": {
+    "tasks_evaluated": 14,
+    "sealed_exact_verified_count": 14,
+    "selected_family_distribution": {
+      "trivial_projection_layer": 1,
+      "monotone_bilinear_2dnf_layer": 7,
+      "integer_modular_affine_layer": 2,
+      "f2_bilinear_polynomial_layer": 3,
+      "direct_lookup_table_layer": 1
+    },
+    "task_reports": [
+      {
+        "task_id": "selector_2",
+        "split": "exposed_calibration",
+        "anonymous_leaves": 2,
+        "anonymous_operators": 1,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "trivial_projection_layer",
+        "selected_layer_description": "Projection modes=['left']",
+        "certified_associative_ops": [
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 2,
+          "summary_encoding_bits": 1,
+          "explicit_transition_table_cells": 4,
+          "learned_circuit_gate_count": 0,
+          "table_to_circuit_compression_ratio": 4.0,
+          "discovery_oracle_queries": 892,
+          "discovery_us": 6634.08,
+          "sealed_verification_us": 72390.79,
+          "compilation_us": 10231.67
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 2,
+          "distinct_learned_signatures": 2,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 4,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 72390.79
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 97,
+          "single_step_transition_accuracy_pct": 100.0,
+          "deep_64_128_leaf_circuit_accuracy_pct": 100.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 0,
+            "parameter_count": 1,
+            "description": "Projection modes=['left']"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 0,
+            "parameter_count": 1,
+            "description": "Monotone bilinear 2-DNF (1 terms, 0 Boolean gates across 1 ops, 1 bits)"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 0,
+            "parameter_count": 1,
+            "description": "GF(2) XOR-AND bilinear polynomial (1 monomials, 0 gates)"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 0,
+            "parameter_count": 1,
+            "description": "Signed non-monotone 3-DNF (1 clauses, 0 gates)"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 4,
+            "parameter_count": 4,
+            "description": "Direct lookup table (2 states, 4 explicit cells)"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 97,
+            "parameter_count": 97,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*1 -> 24 -> 1, 97 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "route_k2",
+        "split": "exposed_calibration",
+        "anonymous_leaves": 9,
+        "anonymous_operators": 2,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "monotone_bilinear_2dnf_layer",
+        "selected_layer_description": "Monotone bilinear 2-DNF (16 terms, 16 Boolean gates across 2 ops, 4 bits)",
+        "certified_associative_ops": [
+          true,
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 16,
+          "summary_encoding_bits": 4,
+          "explicit_transition_table_cells": 512,
+          "learned_circuit_gate_count": 16,
+          "table_to_circuit_compression_ratio": 32.0,
+          "discovery_oracle_queries": 3621,
+          "discovery_us": 23226.17,
+          "sealed_verification_us": 72754.42,
+          "compilation_us": 917.54
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 16,
+          "distinct_learned_signatures": 16,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 512,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 72754.42
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 632,
+          "single_step_transition_accuracy_pct": 100.0,
+          "deep_64_128_leaf_circuit_accuracy_pct": 100.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 16,
+            "parameter_count": 16,
+            "description": "Monotone bilinear 2-DNF (16 terms, 16 Boolean gates across 2 ops, 4 bits)"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 512,
+            "parameter_count": 512,
+            "description": "Direct lookup table (16 states, 512 explicit cells)"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 632,
+            "parameter_count": 632,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*4 -> 24 -> 4, 632 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "exit_k2",
+        "split": "exposed_calibration",
+        "anonymous_leaves": 9,
+        "anonymous_operators": 2,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "monotone_bilinear_2dnf_layer",
+        "selected_layer_description": "Monotone bilinear 2-DNF (30 terms, 30 Boolean gates across 2 ops, 6 bits)",
+        "certified_associative_ops": [
+          true,
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 25,
+          "summary_encoding_bits": 6,
+          "explicit_transition_table_cells": 1250,
+          "learned_circuit_gate_count": 30,
+          "table_to_circuit_compression_ratio": 41.67,
+          "discovery_oracle_queries": 9268,
+          "discovery_us": 41410.88,
+          "sealed_verification_us": 76315.5,
+          "compilation_us": 2769.79
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 25,
+          "distinct_learned_signatures": 25,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 1250,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 76315.5
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 924,
+          "single_step_transition_accuracy_pct": 100.0,
+          "deep_64_128_leaf_circuit_accuracy_pct": 100.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 30,
+            "parameter_count": 30,
+            "description": "Monotone bilinear 2-DNF (30 terms, 30 Boolean gates across 2 ops, 6 bits)"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 1250,
+            "parameter_count": 1250,
+            "description": "Direct lookup table (25 states, 1250 explicit cells)"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 924,
+            "parameter_count": 924,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*6 -> 24 -> 6, 924 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "add_mod7",
+        "split": "exposed_calibration",
+        "anonymous_leaves": 7,
+        "anonymous_operators": 1,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "integer_modular_affine_layer",
+        "selected_layer_description": "(1*x + 1*y + 0) mod 7",
+        "certified_associative_ops": [
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 7,
+          "summary_encoding_bits": 6,
+          "explicit_transition_table_cells": 49,
+          "learned_circuit_gate_count": 3,
+          "table_to_circuit_compression_ratio": 16.33,
+          "discovery_oracle_queries": 1609,
+          "discovery_us": 10345.54,
+          "sealed_verification_us": 53023.67,
+          "compilation_us": 99.46
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 7,
+          "distinct_learned_signatures": 7,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 49,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 53023.67
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 462,
+          "single_step_transition_accuracy_pct": 100.0,
+          "deep_64_128_leaf_circuit_accuracy_pct": 100.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 3,
+            "parameter_count": 4,
+            "description": "(1*x + 1*y + 0) mod 7"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 227,
+            "parameter_count": 128,
+            "description": "GF(2) XOR-AND bilinear polynomial (128 monomials, 227 gates)"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 49,
+            "parameter_count": 49,
+            "description": "Direct lookup table (7 states, 49 explicit cells)"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 462,
+            "parameter_count": 462,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*6 -> 24 -> 6, 462 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "route_k3",
+        "split": "blind_transfer",
+        "anonymous_leaves": 15,
+        "anonymous_operators": 2,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "monotone_bilinear_2dnf_layer",
+        "selected_layer_description": "Monotone bilinear 2-DNF (45 terms, 54 Boolean gates across 2 ops, 9 bits)",
+        "certified_associative_ops": [
+          true,
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 512,
+          "summary_encoding_bits": 9,
+          "explicit_transition_table_cells": 524288,
+          "learned_circuit_gate_count": 54,
+          "table_to_circuit_compression_ratio": 9709.04,
+          "discovery_oracle_queries": 24697,
+          "discovery_us": 123219.29,
+          "sealed_verification_us": 109959.21,
+          "compilation_us": 4839.04
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 512,
+          "distinct_learned_signatures": 512,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 524288,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 109959.21
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 1362,
+          "single_step_transition_accuracy_pct": 35.4904,
+          "deep_64_128_leaf_circuit_accuracy_pct": 91.6667
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 54,
+            "parameter_count": 45,
+            "description": "Monotone bilinear 2-DNF (45 terms, 54 Boolean gates across 2 ops, 9 bits)"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 1362,
+            "parameter_count": 1362,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*9 -> 24 -> 9, 1362 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "exit_k3",
+        "split": "blind_transfer",
+        "anonymous_leaves": 15,
+        "anonymous_operators": 2,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "monotone_bilinear_2dnf_layer",
+        "selected_layer_description": "Monotone bilinear 2-DNF (72 terms, 84 Boolean gates across 2 ops, 12 bits)",
+        "certified_associative_ops": [
+          true,
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 729,
+          "summary_encoding_bits": 12,
+          "explicit_transition_table_cells": 1062882,
+          "learned_circuit_gate_count": 84,
+          "table_to_circuit_compression_ratio": 12653.36,
+          "discovery_oracle_queries": 37590,
+          "discovery_us": 191528.42,
+          "sealed_verification_us": 241551.25,
+          "compilation_us": 6698.33
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 729,
+          "distinct_learned_signatures": 729,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 1062882,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 241551.25
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 1800,
+          "single_step_transition_accuracy_pct": 30.7287,
+          "deep_64_128_leaf_circuit_accuracy_pct": 89.3333
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 84,
+            "parameter_count": 72,
+            "description": "Monotone bilinear 2-DNF (72 terms, 84 Boolean gates across 2 ops, 12 bits)"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 1800,
+            "parameter_count": 1800,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*12 -> 24 -> 12, 1800 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "route_k4",
+        "split": "blind_transfer",
+        "anonymous_leaves": 23,
+        "anonymous_operators": 2,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "monotone_bilinear_2dnf_layer",
+        "selected_layer_description": "Monotone bilinear 2-DNF (96 terms, 128 Boolean gates across 2 ops, 16 bits)",
+        "certified_associative_ops": [
+          true,
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 65536,
+          "summary_encoding_bits": 16,
+          "explicit_transition_table_cells": 8589934592,
+          "learned_circuit_gate_count": 128,
+          "table_to_circuit_compression_ratio": 67108864.0,
+          "discovery_oracle_queries": 59914,
+          "discovery_us": 297651.42,
+          "sealed_verification_us": 327521.88,
+          "compilation_us": 11615.42
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 65536,
+          "distinct_learned_signatures": 65536,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 8589934592,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 327521.88
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 2384,
+          "single_step_transition_accuracy_pct": 16.1793,
+          "deep_64_128_leaf_circuit_accuracy_pct": 89.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 128,
+            "parameter_count": 96,
+            "description": "Monotone bilinear 2-DNF (96 terms, 128 Boolean gates across 2 ops, 16 bits)"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": 2384,
+            "parameter_count": 2384,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*16 -> 24 -> 16, 2384 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "mod2_path_parity_k2",
+        "split": "blind_transfer",
+        "anonymous_leaves": 6,
+        "anonymous_operators": 2,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "f2_bilinear_polynomial_layer",
+        "selected_layer_description": "GF(2) XOR-AND bilinear polynomial (16 monomials, 16 gates)",
+        "certified_associative_ops": [
+          true,
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 16,
+          "summary_encoding_bits": 4,
+          "explicit_transition_table_cells": 512,
+          "learned_circuit_gate_count": 16,
+          "table_to_circuit_compression_ratio": 32.0,
+          "discovery_oracle_queries": 3326,
+          "discovery_us": 15184.54,
+          "sealed_verification_us": 62232.42,
+          "compilation_us": 892.88
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 16,
+          "distinct_learned_signatures": 16,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 512,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 62232.42
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 632,
+          "single_step_transition_accuracy_pct": 100.0,
+          "deep_64_128_leaf_circuit_accuracy_pct": 100.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 16,
+            "parameter_count": 16,
+            "description": "GF(2) XOR-AND bilinear polynomial (16 monomials, 16 gates)"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 512,
+            "parameter_count": 512,
+            "description": "Direct lookup table (16 states, 512 explicit cells)"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 632,
+            "parameter_count": 632,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*4 -> 24 -> 4, 632 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "mod2_path_parity_k3",
+        "split": "blind_transfer",
+        "anonymous_leaves": 11,
+        "anonymous_operators": 2,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "f2_bilinear_polynomial_layer",
+        "selected_layer_description": "GF(2) XOR-AND bilinear polynomial (45 monomials, 54 gates)",
+        "certified_associative_ops": [
+          true,
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 512,
+          "summary_encoding_bits": 9,
+          "explicit_transition_table_cells": 524288,
+          "learned_circuit_gate_count": 54,
+          "table_to_circuit_compression_ratio": 9709.04,
+          "discovery_oracle_queries": 22061,
+          "discovery_us": 81401.42,
+          "sealed_verification_us": 106756.17,
+          "compilation_us": 5661.88
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 512,
+          "distinct_learned_signatures": 512,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 524288,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 106756.17
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 1362,
+          "single_step_transition_accuracy_pct": 13.7856,
+          "deep_64_128_leaf_circuit_accuracy_pct": 90.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 54,
+            "parameter_count": 45,
+            "description": "GF(2) XOR-AND bilinear polynomial (45 monomials, 54 gates)"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 1362,
+            "parameter_count": 1362,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*9 -> 24 -> 9, 1362 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "phase_flip_route_k2",
+        "split": "blind_transfer",
+        "anonymous_leaves": 9,
+        "anonymous_operators": 2,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "monotone_bilinear_2dnf_layer",
+        "selected_layer_description": "Monotone bilinear 2-DNF (48 terms, 64 Boolean gates across 2 ops, 8 bits)",
+        "certified_associative_ops": [
+          true,
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 256,
+          "summary_encoding_bits": 8,
+          "explicit_transition_table_cells": 131072,
+          "learned_circuit_gate_count": 64,
+          "table_to_circuit_compression_ratio": 2048.0,
+          "discovery_oracle_queries": 18576,
+          "discovery_us": 91444.04,
+          "sealed_verification_us": 88321.04,
+          "compilation_us": 5108.46
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 256,
+          "distinct_learned_signatures": 256,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 131072,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 88321.04
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 1216,
+          "single_step_transition_accuracy_pct": 27.4612,
+          "deep_64_128_leaf_circuit_accuracy_pct": 75.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 64,
+            "parameter_count": 48,
+            "description": "Monotone bilinear 2-DNF (48 terms, 64 Boolean gates across 2 ops, 8 bits)"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 1216,
+            "parameter_count": 1216,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*8 -> 24 -> 8, 1216 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "phase_flip_route_k3",
+        "split": "blind_transfer",
+        "anonymous_leaves": 19,
+        "anonymous_operators": 2,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "monotone_bilinear_2dnf_layer",
+        "selected_layer_description": "Monotone bilinear 2-DNF (144 terms, 216 Boolean gates across 2 ops, 18 bits)",
+        "certified_associative_ops": [
+          true,
+          true
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 262144,
+          "summary_encoding_bits": 18,
+          "explicit_transition_table_cells": 137438953472,
+          "learned_circuit_gate_count": 216,
+          "table_to_circuit_compression_ratio": 636291451.26,
+          "discovery_oracle_queries": 78978,
+          "discovery_us": 435211.96,
+          "sealed_verification_us": 1159747.83,
+          "compilation_us": 21913.96
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 262144,
+          "distinct_learned_signatures": 262144,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 137438953472,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 1159747.83
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 2676,
+          "single_step_transition_accuracy_pct": 13.3589,
+          "deep_64_128_leaf_circuit_accuracy_pct": 88.3333
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 216,
+            "parameter_count": 144,
+            "description": "Monotone bilinear 2-DNF (144 terms, 216 Boolean gates across 2 ops, 18 bits)"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": 2676,
+            "parameter_count": 2676,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*18 -> 24 -> 18, 2676 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "subtract_mod7",
+        "split": "blind_transfer",
+        "anonymous_leaves": 7,
+        "anonymous_operators": 1,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "integer_modular_affine_layer",
+        "selected_layer_description": "(1*x + -1*y + 0) mod 7",
+        "certified_associative_ops": [
+          false
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 7,
+          "summary_encoding_bits": 6,
+          "explicit_transition_table_cells": 49,
+          "learned_circuit_gate_count": 3,
+          "table_to_circuit_compression_ratio": 16.33,
+          "discovery_oracle_queries": 1602,
+          "discovery_us": 10539.33,
+          "sealed_verification_us": 52548.58,
+          "compilation_us": 97.04
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 7,
+          "distinct_learned_signatures": 7,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 49,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 52548.58
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 462,
+          "single_step_transition_accuracy_pct": 100.0,
+          "deep_64_128_leaf_circuit_accuracy_pct": 100.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 3,
+            "parameter_count": 4,
+            "description": "(1*x + -1*y + 0) mod 7"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 227,
+            "parameter_count": 128,
+            "description": "GF(2) XOR-AND bilinear polynomial (128 monomials, 227 gates)"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 49,
+            "parameter_count": 49,
+            "description": "Direct lookup table (7 states, 49 explicit cells)"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 462,
+            "parameter_count": 462,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*6 -> 24 -> 6, 462 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "nonassoc_nand_2bit",
+        "split": "blind_transfer",
+        "anonymous_leaves": 4,
+        "anonymous_operators": 1,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "f2_bilinear_polynomial_layer",
+        "selected_layer_description": "GF(2) XOR-AND bilinear polynomial (5 monomials, 5 gates)",
+        "certified_associative_ops": [
+          false
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 4,
+          "summary_encoding_bits": 2,
+          "explicit_transition_table_cells": 16,
+          "learned_circuit_gate_count": 5,
+          "table_to_circuit_compression_ratio": 3.2,
+          "discovery_oracle_queries": 1153,
+          "discovery_us": 8500.96,
+          "sealed_verification_us": 66021.04,
+          "compilation_us": 119.79
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 4,
+          "distinct_learned_signatures": 4,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 16,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 66021.04
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 170,
+          "single_step_transition_accuracy_pct": 100.0,
+          "deep_64_128_leaf_circuit_accuracy_pct": 100.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 5,
+            "parameter_count": 5,
+            "description": "GF(2) XOR-AND bilinear polynomial (5 monomials, 5 gates)"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 4,
+            "parameter_count": 3,
+            "description": "Signed non-monotone 3-DNF (3 clauses, 4 gates)"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 16,
+            "parameter_count": 16,
+            "description": "Direct lookup table (4 states, 16 explicit cells)"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 170,
+            "parameter_count": 170,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*2 -> 24 -> 2, 170 float params)"
+          }
+        ]
+      },
+      {
+        "task_id": "frozen_4bit_threshold_net",
+        "split": "blind_transfer",
+        "anonymous_leaves": 5,
+        "anonymous_operators": 2,
+        "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+        "post_verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+        "selected_layer_family": "direct_lookup_table_layer",
+        "selected_layer_description": "Direct lookup table (16 states, 512 explicit cells)",
+        "certified_associative_ops": [
+          false,
+          false
+        ],
+        "four_separated_size_and_cost_metrics": {
+          "automaton_min_states": 16,
+          "summary_encoding_bits": 10,
+          "explicit_transition_table_cells": 512,
+          "learned_circuit_gate_count": 512,
+          "table_to_circuit_compression_ratio": 1.0,
+          "discovery_oracle_queries": 6542,
+          "discovery_us": 31699.67,
+          "sealed_verification_us": 51109.62,
+          "compilation_us": 303.5
+        },
+        "sealed_reference_certificate": {
+          "verification_status": "SEALED_EXACT_REFERENCE_VERIFIED",
+          "reference_quotient_states": 16,
+          "distinct_learned_signatures": 16,
+          "bijective_on_quotient": true,
+          "all_transitions_exact": true,
+          "ordered_state_pairs_certified": 512,
+          "single_step_transition_accuracy_pct": 100.0,
+          "heldout_deep_64_128_leaf_circuits_tested": 600,
+          "heldout_deep_circuit_accuracy_pct": 100.0,
+          "verification_us": 51109.62
+        },
+        "non_attention_mlp_declared_approximation_comparator": {
+          "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+          "parameter_count": 1508,
+          "single_step_transition_accuracy_pct": 100.0,
+          "deep_64_128_leaf_circuit_accuracy_pct": 100.0
+        },
+        "competing_candidate_audit": [
+          {
+            "family_id": "trivial_projection_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "integer_modular_affine_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "monotone_bilinear_2dnf_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "f2_bilinear_polynomial_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "general_signed_3dnf_boolean_layer",
+            "fit_on_observed_transitions": false,
+            "circuit_gate_count": null,
+            "parameter_count": null,
+            "description": "refuted_on_observed_transitions_or_exceeded_table_cap"
+          },
+          {
+            "family_id": "direct_lookup_table_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 512,
+            "parameter_count": 512,
+            "description": "Direct lookup table (16 states, 512 explicit cells)"
+          },
+          {
+            "family_id": "small_non_attention_mlp_layer",
+            "fit_on_observed_transitions": true,
+            "circuit_gate_count": 1508,
+            "parameter_count": 1508,
+            "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+            "description": "2-layer non-attention MLP (2*10 -> 24 -> 10, 1508 float params)"
+          }
+        ]
+      }
+    ]
+  },
+  "part2_unbracketed_ordered_leaf_grouping_study": {
+    "arbitrary_hidden_bracketing_evaluation_used": false,
+    "summary_rows": [
+      {
+        "task_id": "add_mod7",
+        "operator_mode": "single_op_all",
+        "regime_kind": "associative_invariant",
+        "sequences_tested": 120,
+        "ground_truth_grouping_invariant": 120,
+        "ground_truth_grouping_ambiguous": 0,
+        "certified_invariant_exact_matches": 120,
+        "ambiguous_oracle_verified_two_witnesses": 0,
+        "arbitrary_hidden_bracketing_guesses": 0,
+        "exact_decision_rate_pct": 100.0
+      },
+      {
+        "task_id": "route_k2",
+        "operator_mode": "pure_op0_only",
+        "regime_kind": "associative_invariant",
+        "sequences_tested": 120,
+        "ground_truth_grouping_invariant": 120,
+        "ground_truth_grouping_ambiguous": 0,
+        "certified_invariant_exact_matches": 120,
+        "ambiguous_oracle_verified_two_witnesses": 0,
+        "arbitrary_hidden_bracketing_guesses": 0,
+        "exact_decision_rate_pct": 100.0
+      },
+      {
+        "task_id": "route_k2",
+        "operator_mode": "pure_op1_only",
+        "regime_kind": "associative_invariant",
+        "sequences_tested": 120,
+        "ground_truth_grouping_invariant": 120,
+        "ground_truth_grouping_ambiguous": 0,
+        "certified_invariant_exact_matches": 120,
+        "ambiguous_oracle_verified_two_witnesses": 0,
+        "arbitrary_hidden_bracketing_guesses": 0,
+        "exact_decision_rate_pct": 100.0
+      },
+      {
+        "task_id": "subtract_mod7",
+        "operator_mode": "single_op_all",
+        "regime_kind": "nonassociative",
+        "sequences_tested": 120,
+        "ground_truth_grouping_invariant": 56,
+        "ground_truth_grouping_ambiguous": 64,
+        "certified_invariant_exact_matches": 56,
+        "ambiguous_oracle_verified_two_witnesses": 64,
+        "arbitrary_hidden_bracketing_guesses": 0,
+        "exact_decision_rate_pct": 100.0
+      },
+      {
+        "task_id": "nonassoc_nand_2bit",
+        "operator_mode": "single_op_all",
+        "regime_kind": "nonassociative",
+        "sequences_tested": 120,
+        "ground_truth_grouping_invariant": 17,
+        "ground_truth_grouping_ambiguous": 103,
+        "certified_invariant_exact_matches": 17,
+        "ambiguous_oracle_verified_two_witnesses": 103,
+        "arbitrary_hidden_bracketing_guesses": 0,
+        "exact_decision_rate_pct": 100.0
+      },
+      {
+        "task_id": "route_k2",
+        "operator_mode": "mixed_series_and_parallel",
+        "regime_kind": "mixed_nonassociative_pair",
+        "sequences_tested": 120,
+        "ground_truth_grouping_invariant": 74,
+        "ground_truth_grouping_ambiguous": 46,
+        "certified_invariant_exact_matches": 74,
+        "ambiguous_oracle_verified_two_witnesses": 46,
+        "arbitrary_hidden_bracketing_guesses": 0,
+        "exact_decision_rate_pct": 100.0
+      },
+      {
+        "task_id": "frozen_4bit_threshold_net",
+        "operator_mode": "mixed_ops",
+        "regime_kind": "nonassociative",
+        "sequences_tested": 120,
+        "ground_truth_grouping_invariant": 23,
+        "ground_truth_grouping_ambiguous": 97,
+        "certified_invariant_exact_matches": 23,
+        "ambiguous_oracle_verified_two_witnesses": 97,
+        "arbitrary_hidden_bracketing_guesses": 0,
+        "exact_decision_rate_pct": 100.0
+      }
+    ],
+    "explicit_oracle_verified_counterexamples": [
+      {
+        "task_id": "subtract_mod7:single_op_all",
+        "ordered_leaves": [
+          3,
+          4,
+          5,
+          1
+        ],
+        "operator_sequence": [
+          0,
+          0,
+          0
+        ],
+        "witness_bracketing_A": [
+          0,
+          3,
+          [
+            0,
+            [
+              0,
+              4,
+              5
+            ],
+            1
+          ]
+        ],
+        "oracle_answer_A": 0,
+        "witness_bracketing_B": [
+          0,
+          3,
+          [
+            0,
+            4,
+            [
+              0,
+              5,
+              1
+            ]
+          ]
+        ],
+        "oracle_answer_B": 1
+      },
+      {
+        "task_id": "nonassoc_nand_2bit:single_op_all",
+        "ordered_leaves": [
+          3,
+          1,
+          3
+        ],
+        "operator_sequence": [
+          0,
+          0
+        ],
+        "witness_bracketing_A": [
+          0,
+          3,
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "oracle_answer_A": 0,
+        "witness_bracketing_B": [
+          0,
+          [
+            0,
+            3,
+            1
+          ],
+          3
+        ],
+        "oracle_answer_B": 1
+      },
+      {
+        "task_id": "route_k2:mixed_series_and_parallel",
+        "ordered_leaves": [
+          2,
+          1,
+          5
+        ],
+        "operator_sequence": [
+          0,
+          1
+        ],
+        "witness_bracketing_A": [
+          1,
+          [
+            0,
+            2,
+            1
+          ],
+          5
+        ],
+        "oracle_answer_A": 0,
+        "witness_bracketing_B": [
+          0,
+          2,
+          [
+            1,
+            1,
+            5
+          ]
+        ],
+        "oracle_answer_B": 1
+      },
+      {
+        "task_id": "frozen_4bit_threshold_net:mixed_ops",
+        "ordered_leaves": [
+          2,
+          1,
+          3,
+          3,
+          4
+        ],
+        "operator_sequence": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "witness_bracketing_A": [
+          1,
+          2,
+          [
+            1,
+            [
+              1,
+              1,
+              [
+                1,
+                3,
+                3
+              ]
+            ],
+            4
+          ]
+        ],
+        "oracle_answer_A": 0,
+        "witness_bracketing_B": [
+          1,
+          2,
+          [
+            1,
+            1,
+            [
+              1,
+              3,
+              [
+                1,
+                3,
+                4
+              ]
+            ]
+          ]
+        ],
+        "oracle_answer_B": 1
+      }
+    ]
+  },
+  "part3_post_compression_question_shift_study": {
+    "primary_question": "route_k2",
+    "primary_summary_bits": 4,
+    "primary_min_states": 16,
+    "future_question_used_to_design_primary_archive": false,
+    "q2c_information_erasure_collision_witness": {
+      "leaf_A": 2,
+      "leaf_B": 3,
+      "identical_q1_summary_bits": 0,
+      "q2c_answer_A": 1,
+      "q2c_answer_B": 0
+    },
+    "question_shift_results": [
+      {
+        "future_question_id": "Q2a_reverse_route_1_to_0",
+        "expected_regime": "recoverable_from_q1_summary",
+        "heldout_graphs": 1000,
+        "accuracy_pct_by_policy": {
+          "stored_q1_summary_only_4bit": 100.0,
+          "task_blind_random_q1_probe_archive_8bit": 100.0,
+          "task_blind_leaf_presence_sketch_13bit": 77.6,
+          "recoverable_compressed_dag_archive_0_instance_requeries": 100.0,
+          "separate_retrained_q2_network_full_requery": 100.0,
+          "jointly_trained_shared_two_output_network": 100.0
+        },
+        "q2_dedicated_min_states": 16,
+        "joint_shared_two_output_states": 16,
+        "separate_sum_of_states": 32,
+        "q2_discovery_probe_queries": 3562
+      },
+      {
+        "future_question_id": "Q2b_bidirectional_2cycle_0_swap_1",
+        "expected_regime": "recoverable_from_q1_summary",
+        "heldout_graphs": 1000,
+        "accuracy_pct_by_policy": {
+          "stored_q1_summary_only_4bit": 100.0,
+          "task_blind_random_q1_probe_archive_8bit": 100.0,
+          "task_blind_leaf_presence_sketch_13bit": 87.5,
+          "recoverable_compressed_dag_archive_0_instance_requeries": 100.0,
+          "separate_retrained_q2_network_full_requery": 100.0,
+          "jointly_trained_shared_two_output_network": 100.0
+        },
+        "q2_dedicated_min_states": 16,
+        "joint_shared_two_output_states": 16,
+        "separate_sum_of_states": 32,
+        "q2_discovery_probe_queries": 5059
+      },
+      {
+        "future_question_id": "Q2c_absorbing_exit_0_to_E",
+        "expected_regime": "erased_by_q1_quotient",
+        "heldout_graphs": 1000,
+        "accuracy_pct_by_policy": {
+          "stored_q1_summary_only_4bit": 51.6,
+          "task_blind_random_q1_probe_archive_8bit": 51.6,
+          "task_blind_leaf_presence_sketch_13bit": 53.5,
+          "recoverable_compressed_dag_archive_0_instance_requeries": 100.0,
+          "separate_retrained_q2_network_full_requery": 100.0,
+          "jointly_trained_shared_two_output_network": 100.0
+        },
+        "q2_dedicated_min_states": 25,
+        "joint_shared_two_output_states": 64,
+        "separate_sum_of_states": 41,
+        "q2_discovery_probe_queries": 8894
+      }
+    ]
+  },
+  "part4_full_cost_accounting_single_use_vs_amortized_256leaf": {
+    "route_k2": {
+      "tabular_baseline_summary": {
+        "status": "CONVERGED_EXPLICIT_TABLE",
+        "learned_states": 16,
+        "table_cells": 512,
+        "oracle_calls": 8722,
+        "discovery_us": 53453.0,
+        "verification_us": 0.92
+      },
+      "regimes": {
+        "repeated_256leaf_motifs": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 33.16,
+          "fixed_discovery_verify_compile_us": 96898.13,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 79.04,
+              "learned_layer_full_accounted_total_us": 96938.84,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 23226.17,
+                "verification_us": 72754.42,
+                "compilation_us": 917.54,
+                "feature_construction_us": 25.42,
+                "eval_us": 15.29
+              },
+              "tabular_automaton_full_accounted_total_us": 53484.05,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 64.54,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 1029.62,
+              "learned_layer_full_accounted_total_us": 97187.63,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 23226.17,
+                "verification_us": 72754.42,
+                "compilation_us": 917.54,
+                "feature_construction_us": 226.75,
+                "eval_us": 62.75
+              },
+              "tabular_automaton_full_accounted_total_us": 53697.17,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 537.0,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 10557.51,
+              "learned_layer_full_accounted_total_us": 100614.59,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 23226.17,
+                "verification_us": 72754.42,
+                "compilation_us": 917.54,
+                "feature_construction_us": 3085.59,
+                "eval_us": 630.87
+              },
+              "tabular_automaton_full_accounted_total_us": 56667.51,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 4623.53,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 99081.24,
+              "learned_layer_full_accounted_total_us": 131717.59,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 23226.17,
+                "verification_us": 72754.42,
+                "compilation_us": 917.54,
+                "feature_construction_us": 28283.66,
+                "eval_us": 6535.8
+              },
+              "tabular_automaton_full_accounted_total_us": 82922.42,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 39473.75,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 920731.22,
+              "learned_layer_full_accounted_total_us": 438894.29,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 23226.17,
+                "verification_us": 72754.42,
+                "compilation_us": 917.54,
+                "feature_construction_us": 277091.43,
+                "eval_us": 64904.73
+              },
+              "tabular_automaton_full_accounted_total_us": 348244.53,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 395646.25,
+              "learned_beats_direct_oracle_after_full_cost": true,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            }
+          ]
+        },
+        "nonrepeated_256leaf_trees": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 225.45,
+          "fixed_discovery_verify_compile_us": 96898.13,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 111.54,
+              "learned_layer_full_accounted_total_us": 97101.01,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 23226.17,
+                "verification_us": 72754.42,
+                "compilation_us": 917.54,
+                "feature_construction_us": 160.83,
+                "eval_us": 42.04
+              },
+              "tabular_automaton_full_accounted_total_us": 53630.42,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 280.0,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 981.96,
+              "learned_layer_full_accounted_total_us": 99380.21,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 23226.17,
+                "verification_us": 72754.42,
+                "compilation_us": 917.54,
+                "feature_construction_us": 2074.71,
+                "eval_us": 407.37
+              },
+              "tabular_automaton_full_accounted_total_us": 55613.84,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 3148.42,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 9740.45,
+              "learned_layer_full_accounted_total_us": 121058.88,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 23226.17,
+                "verification_us": 72754.42,
+                "compilation_us": 917.54,
+                "feature_construction_us": 19934.37,
+                "eval_us": 4226.37
+              },
+              "tabular_automaton_full_accounted_total_us": 74177.46,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 29890.99,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 100847.91,
+              "learned_layer_full_accounted_total_us": 344809.92,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 23226.17,
+                "verification_us": 72754.42,
+                "compilation_us": 917.54,
+                "feature_construction_us": 205354.75,
+                "eval_us": 42557.04
+              },
+              "tabular_automaton_full_accounted_total_us": 266465.43,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 330646.9,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 981322.3,
+              "learned_layer_full_accounted_total_us": 2552535.02,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 23226.17,
+                "verification_us": 72754.42,
+                "compilation_us": 917.54,
+                "feature_construction_us": 2031992.7,
+                "eval_us": 423644.19
+              },
+              "tabular_automaton_full_accounted_total_us": 2155991.41,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 2954701.51,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            }
+          ]
+        }
+      }
+    },
+    "route_k3": {
+      "tabular_baseline_summary": {
+        "status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+        "theoretical_min_states": 512,
+        "required_explicit_table_cells": 524288
+      },
+      "regimes": {
+        "repeated_256leaf_motifs": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 31.35,
+          "fixed_discovery_verify_compile_us": 238017.54,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 65.75,
+              "learned_layer_full_accounted_total_us": 238059.62,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 123219.29,
+                "verification_us": 109959.21,
+                "compilation_us": 4839.04,
+                "feature_construction_us": 33.38,
+                "eval_us": 8.71
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 61.88,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 866.0,
+              "learned_layer_full_accounted_total_us": 238338.96,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 123219.29,
+                "verification_us": 109959.21,
+                "compilation_us": 4839.04,
+                "feature_construction_us": 240.75,
+                "eval_us": 80.67
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 585.66,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 9758.42,
+              "learned_layer_full_accounted_total_us": 241615.47,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 123219.29,
+                "verification_us": 109959.21,
+                "compilation_us": 4839.04,
+                "feature_construction_us": 2851.72,
+                "eval_us": 746.21
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 4303.08,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 99819.57,
+              "learned_layer_full_accounted_total_us": 275648.41,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 123219.29,
+                "verification_us": 109959.21,
+                "compilation_us": 4839.04,
+                "feature_construction_us": 29836.63,
+                "eval_us": 7794.24
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 42955.27,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 1068791.33,
+              "learned_layer_full_accounted_total_us": 607325.43,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 123219.29,
+                "verification_us": 109959.21,
+                "compilation_us": 4839.04,
+                "feature_construction_us": 292593.03,
+                "eval_us": 76714.86
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 445939.86,
+              "learned_beats_direct_oracle_after_full_cost": true,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            }
+          ]
+        },
+        "nonrepeated_256leaf_trees": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 242.2,
+          "fixed_discovery_verify_compile_us": 238017.54,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 129.42,
+              "learned_layer_full_accounted_total_us": 238236.0,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 123219.29,
+                "verification_us": 109959.21,
+                "compilation_us": 4839.04,
+                "feature_construction_us": 168.33,
+                "eval_us": 50.12
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 297.88,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 1168.58,
+              "learned_layer_full_accounted_total_us": 240460.58,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 123219.29,
+                "verification_us": 109959.21,
+                "compilation_us": 4839.04,
+                "feature_construction_us": 1963.08,
+                "eval_us": 479.96
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 2992.96,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 10750.03,
+              "learned_layer_full_accounted_total_us": 261903.35,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 123219.29,
+                "verification_us": 109959.21,
+                "compilation_us": 4839.04,
+                "feature_construction_us": 19235.38,
+                "eval_us": 4650.43
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 28345.53,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 108810.79,
+              "learned_layer_full_accounted_total_us": 478134.81,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 123219.29,
+                "verification_us": 109959.21,
+                "compilation_us": 4839.04,
+                "feature_construction_us": 193306.2,
+                "eval_us": 46811.07
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 290348.36,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 1062490.47,
+              "learned_layer_full_accounted_total_us": 2713094.68,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 123219.29,
+                "verification_us": 109959.21,
+                "compilation_us": 4839.04,
+                "feature_construction_us": 1991720.4,
+                "eval_us": 483356.74
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 2831378.43,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            }
+          ]
+        }
+      }
+    },
+    "exit_k3": {
+      "tabular_baseline_summary": {
+        "status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+        "theoretical_min_states": 729,
+        "required_explicit_table_cells": 1062882
+      },
+      "regimes": {
+        "repeated_256leaf_motifs": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 31.35,
+          "fixed_discovery_verify_compile_us": 439778.0,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 128.5,
+              "learned_layer_full_accounted_total_us": 439830.38,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 191528.42,
+                "verification_us": 241551.25,
+                "compilation_us": 6698.33,
+                "feature_construction_us": 30.83,
+                "eval_us": 21.54
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 73.33,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 980.29,
+              "learned_layer_full_accounted_total_us": 440165.88,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 191528.42,
+                "verification_us": 241551.25,
+                "compilation_us": 6698.33,
+                "feature_construction_us": 236.5,
+                "eval_us": 151.38
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 612.88,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 10328.58,
+              "learned_layer_full_accounted_total_us": 443825.14,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 191528.42,
+                "verification_us": 241551.25,
+                "compilation_us": 6698.33,
+                "feature_construction_us": 2627.68,
+                "eval_us": 1419.46
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 5237.65,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 107777.99,
+              "learned_layer_full_accounted_total_us": 481278.21,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 191528.42,
+                "verification_us": 241551.25,
+                "compilation_us": 6698.33,
+                "feature_construction_us": 27656.89,
+                "eval_us": 13843.32
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 43554.79,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 1047742.37,
+              "learned_layer_full_accounted_total_us": 857430.24,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 191528.42,
+                "verification_us": 241551.25,
+                "compilation_us": 6698.33,
+                "feature_construction_us": 278567.05,
+                "eval_us": 139085.19
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 412896.06,
+              "learned_beats_direct_oracle_after_full_cost": true,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            }
+          ]
+        },
+        "nonrepeated_256leaf_trees": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 242.2,
+          "fixed_discovery_verify_compile_us": 439778.0,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 123.21,
+              "learned_layer_full_accounted_total_us": 440354.58,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 191528.42,
+                "verification_us": 241551.25,
+                "compilation_us": 6698.33,
+                "feature_construction_us": 487.75,
+                "eval_us": 88.83
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 290.25,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 1095.33,
+              "learned_layer_full_accounted_total_us": 442656.21,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 191528.42,
+                "verification_us": 241551.25,
+                "compilation_us": 6698.33,
+                "feature_construction_us": 2015.0,
+                "eval_us": 863.21
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 2948.88,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 10555.12,
+              "learned_layer_full_accounted_total_us": 468200.09,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 191528.42,
+                "verification_us": 241551.25,
+                "compilation_us": 6698.33,
+                "feature_construction_us": 19941.58,
+                "eval_us": 8480.51
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 28602.95,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 106129.5,
+              "learned_layer_full_accounted_total_us": 753533.34,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 191528.42,
+                "verification_us": 241551.25,
+                "compilation_us": 6698.33,
+                "feature_construction_us": 222166.82,
+                "eval_us": 91588.53
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 291962.2,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 1056503.39,
+              "learned_layer_full_accounted_total_us": 3405549.72,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 191528.42,
+                "verification_us": 241551.25,
+                "compilation_us": 6698.33,
+                "feature_construction_us": 2083214.31,
+                "eval_us": 882557.41
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 2831687.39,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            }
+          ]
+        }
+      }
+    },
+    "route_k4": {
+      "tabular_baseline_summary": {
+        "status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+        "theoretical_min_states": 65536,
+        "required_explicit_table_cells": 8589934592
+      },
+      "regimes": {
+        "repeated_256leaf_motifs": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 31.58,
+          "fixed_discovery_verify_compile_us": 636788.72,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 82.08,
+              "learned_layer_full_accounted_total_us": 636815.72,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 297651.42,
+                "verification_us": 327521.88,
+                "compilation_us": 11615.42,
+                "feature_construction_us": 20.67,
+                "eval_us": 6.33
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 51.25,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 1077.54,
+              "learned_layer_full_accounted_total_us": 637063.68,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 297651.42,
+                "verification_us": 327521.88,
+                "compilation_us": 11615.42,
+                "feature_construction_us": 214.91,
+                "eval_us": 60.04
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 555.12,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 10999.38,
+              "learned_layer_full_accounted_total_us": 640553.19,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 297651.42,
+                "verification_us": 327521.88,
+                "compilation_us": 11615.42,
+                "feature_construction_us": 3053.26,
+                "eval_us": 711.22
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 4232.24,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 108682.32,
+              "learned_layer_full_accounted_total_us": 689910.95,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 297651.42,
+                "verification_us": 327521.88,
+                "compilation_us": 11615.42,
+                "feature_construction_us": 41999.33,
+                "eval_us": 11122.89
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 42601.12,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 1099107.88,
+              "learned_layer_full_accounted_total_us": 1029451.22,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 297651.42,
+                "verification_us": 327521.88,
+                "compilation_us": 11615.42,
+                "feature_construction_us": 307739.09,
+                "eval_us": 84923.41
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 419943.54,
+              "learned_beats_direct_oracle_after_full_cost": true,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            }
+          ]
+        },
+        "nonrepeated_256leaf_trees": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 249.6,
+          "fixed_discovery_verify_compile_us": 636788.72,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 125.29,
+              "learned_layer_full_accounted_total_us": 637600.26,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 297651.42,
+                "verification_us": 327521.88,
+                "compilation_us": 11615.42,
+                "feature_construction_us": 755.38,
+                "eval_us": 56.17
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 302.88,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 1166.96,
+              "learned_layer_full_accounted_total_us": 639581.93,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 297651.42,
+                "verification_us": 327521.88,
+                "compilation_us": 11615.42,
+                "feature_construction_us": 2258.59,
+                "eval_us": 534.63
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 3146.33,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 11271.5,
+              "learned_layer_full_accounted_total_us": 661597.85,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 297651.42,
+                "verification_us": 327521.88,
+                "compilation_us": 11615.42,
+                "feature_construction_us": 19596.01,
+                "eval_us": 5213.13
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 31222.83,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 123538.12,
+              "learned_layer_full_accounted_total_us": 885276.47,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 297651.42,
+                "verification_us": 327521.88,
+                "compilation_us": 11615.42,
+                "feature_construction_us": 195673.87,
+                "eval_us": 52813.88
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 316662.21,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 1199090.11,
+              "learned_layer_full_accounted_total_us": 3129638.91,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 297651.42,
+                "verification_us": 327521.88,
+                "compilation_us": 11615.42,
+                "feature_construction_us": 1964020.44,
+                "eval_us": 528829.75
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 3103389.25,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            }
+          ]
+        }
+      }
+    },
+    "mod2_path_parity_k3": {
+      "tabular_baseline_summary": {
+        "status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+        "theoretical_min_states": 512,
+        "required_explicit_table_cells": 524288
+      },
+      "regimes": {
+        "repeated_256leaf_motifs": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 32.32,
+          "fixed_discovery_verify_compile_us": 193819.47,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 77.21,
+              "learned_layer_full_accounted_total_us": 193855.35,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 81401.42,
+                "verification_us": 106756.17,
+                "compilation_us": 5661.88,
+                "feature_construction_us": 25.46,
+                "eval_us": 10.42
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 62.88,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 757.33,
+              "learned_layer_full_accounted_total_us": 194130.31,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 81401.42,
+                "verification_us": 106756.17,
+                "compilation_us": 5661.88,
+                "feature_construction_us": 232.21,
+                "eval_us": 78.63
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 523.83,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 7141.37,
+              "learned_layer_full_accounted_total_us": 197323.39,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 81401.42,
+                "verification_us": 106756.17,
+                "compilation_us": 5661.88,
+                "feature_construction_us": 2849.55,
+                "eval_us": 654.37
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 3681.84,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 71972.0,
+              "learned_layer_full_accounted_total_us": 229801.96,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 81401.42,
+                "verification_us": 106756.17,
+                "compilation_us": 5661.88,
+                "feature_construction_us": 29627.32,
+                "eval_us": 6355.17
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 38105.66,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 720387.65,
+              "learned_layer_full_accounted_total_us": 545150.43,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 81401.42,
+                "verification_us": 106756.17,
+                "compilation_us": 5661.88,
+                "feature_construction_us": 288975.2,
+                "eval_us": 62355.76
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 384544.86,
+              "learned_beats_direct_oracle_after_full_cost": true,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            }
+          ]
+        },
+        "nonrepeated_256leaf_trees": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 234.0,
+          "fixed_discovery_verify_compile_us": 193819.47,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 88.5,
+              "learned_layer_full_accounted_total_us": 194042.14,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 81401.42,
+                "verification_us": 106756.17,
+                "compilation_us": 5661.88,
+                "feature_construction_us": 173.62,
+                "eval_us": 49.04
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 265.0,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 796.88,
+              "learned_layer_full_accounted_total_us": 196606.47,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 81401.42,
+                "verification_us": 106756.17,
+                "compilation_us": 5661.88,
+                "feature_construction_us": 2245.0,
+                "eval_us": 542.0
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 2765.88,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 7598.29,
+              "learned_layer_full_accounted_total_us": 218761.73,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 81401.42,
+                "verification_us": 106756.17,
+                "compilation_us": 5661.88,
+                "feature_construction_us": 20181.25,
+                "eval_us": 4761.01
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 26514.46,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 76360.27,
+              "learned_layer_full_accounted_total_us": 436889.85,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 81401.42,
+                "verification_us": 106756.17,
+                "compilation_us": 5661.88,
+                "feature_construction_us": 197072.5,
+                "eval_us": 45997.88
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 260949.08,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 776350.03,
+              "learned_layer_full_accounted_total_us": 2622550.09,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 81401.42,
+                "verification_us": 106756.17,
+                "compilation_us": 5661.88,
+                "feature_construction_us": 1969414.64,
+                "eval_us": 459315.98
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 2596869.88,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            }
+          ]
+        }
+      }
+    },
+    "phase_flip_route_k3": {
+      "tabular_baseline_summary": {
+        "status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+        "theoretical_min_states": 262144,
+        "required_explicit_table_cells": 137438953472
+      },
+      "regimes": {
+        "repeated_256leaf_motifs": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 34.47,
+          "fixed_discovery_verify_compile_us": 1616873.75,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 99.88,
+              "learned_layer_full_accounted_total_us": 1616919.62,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 435211.96,
+                "verification_us": 1159747.83,
+                "compilation_us": 21913.96,
+                "feature_construction_us": 27.58,
+                "eval_us": 18.29
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 80.29,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 1497.0,
+              "learned_layer_full_accounted_total_us": 1617200.58,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 435211.96,
+                "verification_us": 1159747.83,
+                "compilation_us": 21913.96,
+                "feature_construction_us": 236.21,
+                "eval_us": 90.62
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 639.37,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 14303.7,
+              "learned_layer_full_accounted_total_us": 1620546.05,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 435211.96,
+                "verification_us": 1159747.83,
+                "compilation_us": 21913.96,
+                "feature_construction_us": 2789.97,
+                "eval_us": 882.33
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 4909.45,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 141013.59,
+              "learned_layer_full_accounted_total_us": 1653505.31,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 435211.96,
+                "verification_us": 1159747.83,
+                "compilation_us": 21913.96,
+                "feature_construction_us": 28419.78,
+                "eval_us": 8211.79
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 46340.08,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 1409478.33,
+              "learned_layer_full_accounted_total_us": 1978619.76,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 435211.96,
+                "verification_us": 1159747.83,
+                "compilation_us": 21913.96,
+                "feature_construction_us": 280746.17,
+                "eval_us": 80999.84
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 473241.46,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            }
+          ]
+        },
+        "nonrepeated_256leaf_trees": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 247.41,
+          "fixed_discovery_verify_compile_us": 1616873.75,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 169.79,
+              "learned_layer_full_accounted_total_us": 1617436.04,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 435211.96,
+                "verification_us": 1159747.83,
+                "compilation_us": 21913.96,
+                "feature_construction_us": 499.75,
+                "eval_us": 62.54
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 341.04,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 1569.04,
+              "learned_layer_full_accounted_total_us": 1619682.0,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 435211.96,
+                "verification_us": 1159747.83,
+                "compilation_us": 21913.96,
+                "feature_construction_us": 2261.58,
+                "eval_us": 546.67
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 3413.38,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 15061.45,
+              "learned_layer_full_accounted_total_us": 1642075.67,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 435211.96,
+                "verification_us": 1159747.83,
+                "compilation_us": 21913.96,
+                "feature_construction_us": 19861.79,
+                "eval_us": 5340.12
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 32860.29,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 150816.06,
+              "learned_layer_full_accounted_total_us": 1863585.53,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 435211.96,
+                "verification_us": 1159747.83,
+                "compilation_us": 21913.96,
+                "feature_construction_us": 193959.05,
+                "eval_us": 52752.73
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 339358.09,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 1503814.73,
+              "learned_layer_full_accounted_total_us": 4087684.28,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 435211.96,
+                "verification_us": 1159747.83,
+                "compilation_us": 21913.96,
+                "feature_construction_us": 1941396.64,
+                "eval_us": 529413.89
+              },
+              "tabular_automaton_full_accounted_total_us": null,
+              "tabular_automaton_status": "ABORTED_TABLE_EXPLOSION_EXCEEDS_128_STATE_CAP",
+              "privileged_hand_engineered_bitset_dag_us": 3320349.73,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": true
+            }
+          ]
+        }
+      }
+    },
+    "subtract_mod7": {
+      "tabular_baseline_summary": {
+        "status": "CONVERGED_EXPLICIT_TABLE",
+        "learned_states": 7,
+        "table_cells": 49,
+        "oracle_calls": 5835,
+        "discovery_us": 43310.42,
+        "verification_us": 0.75
+      },
+      "regimes": {
+        "repeated_256leaf_motifs": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 18.8,
+          "fixed_discovery_verify_compile_us": 63184.95,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 37.83,
+              "learned_layer_full_accounted_total_us": 63198.91,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 10539.33,
+                "verification_us": 52548.58,
+                "compilation_us": 97.04,
+                "feature_construction_us": 9.75,
+                "eval_us": 4.21
+              },
+              "tabular_automaton_full_accounted_total_us": 43322.25,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 22.83,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 353.79,
+              "learned_layer_full_accounted_total_us": 63302.87,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 10539.33,
+                "verification_us": 52548.58,
+                "compilation_us": 97.04,
+                "feature_construction_us": 92.71,
+                "eval_us": 25.21
+              },
+              "tabular_automaton_full_accounted_total_us": 43414.3,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 137.88,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 3550.75,
+              "learned_layer_full_accounted_total_us": 64612.7,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 10539.33,
+                "verification_us": 52548.58,
+                "compilation_us": 97.04,
+                "feature_construction_us": 1197.13,
+                "eval_us": 230.62
+              },
+              "tabular_automaton_full_accounted_total_us": 44591.21,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 1503.45,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 35919.99,
+              "learned_layer_full_accounted_total_us": 81096.09,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 10539.33,
+                "verification_us": 52548.58,
+                "compilation_us": 97.04,
+                "feature_construction_us": 15617.01,
+                "eval_us": 2294.13
+              },
+              "tabular_automaton_full_accounted_total_us": 59682.39,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 13719.25,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 356825.83,
+              "learned_layer_full_accounted_total_us": 206719.06,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 10539.33,
+                "verification_us": 52548.58,
+                "compilation_us": 97.04,
+                "feature_construction_us": 120356.27,
+                "eval_us": 23177.84
+              },
+              "tabular_automaton_full_accounted_total_us": 170638.51,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 136861.43,
+              "learned_beats_direct_oracle_after_full_cost": true,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            }
+          ]
+        },
+        "nonrepeated_256leaf_trees": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 171.46,
+          "fixed_discovery_verify_compile_us": 63184.95,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 44.71,
+              "learned_layer_full_accounted_total_us": 63303.03,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 10539.33,
+                "verification_us": 52548.58,
+                "compilation_us": 97.04,
+                "feature_construction_us": 96.08,
+                "eval_us": 22.0
+              },
+              "tabular_automaton_full_accounted_total_us": 43418.21,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 134.0,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 387.83,
+              "learned_layer_full_accounted_total_us": 64318.36,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 10539.33,
+                "verification_us": 52548.58,
+                "compilation_us": 97.04,
+                "feature_construction_us": 942.04,
+                "eval_us": 191.37
+              },
+              "tabular_automaton_full_accounted_total_us": 44337.04,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 1138.67,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 3692.87,
+              "learned_layer_full_accounted_total_us": 75253.71,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 10539.33,
+                "verification_us": 52548.58,
+                "compilation_us": 97.04,
+                "feature_construction_us": 10174.97,
+                "eval_us": 1893.79
+              },
+              "tabular_automaton_full_accounted_total_us": 54165.64,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 12241.2,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 36898.5,
+              "learned_layer_full_accounted_total_us": 182787.68,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 10539.33,
+                "verification_us": 52548.58,
+                "compilation_us": 97.04,
+                "feature_construction_us": 100566.86,
+                "eval_us": 19035.87
+              },
+              "tabular_automaton_full_accounted_total_us": 150237.88,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 125900.9,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 366872.67,
+              "learned_layer_full_accounted_total_us": 1263280.04,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 10539.33,
+                "verification_us": 52548.58,
+                "compilation_us": 97.04,
+                "feature_construction_us": 1010054.26,
+                "eval_us": 190040.83
+              },
+              "tabular_automaton_full_accounted_total_us": 1110552.93,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 1176871.66,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            }
+          ]
+        }
+      }
+    },
+    "frozen_4bit_threshold_net": {
+      "tabular_baseline_summary": {
+        "status": "CONVERGED_EXPLICIT_TABLE",
+        "learned_states": 16,
+        "table_cells": 512,
+        "oracle_calls": 10979,
+        "discovery_us": 51276.79,
+        "verification_us": 0.71
+      },
+      "regimes": {
+        "repeated_256leaf_motifs": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 19.85,
+          "fixed_discovery_verify_compile_us": 83112.79,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 32.62,
+              "learned_layer_full_accounted_total_us": 83125.96,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 31699.67,
+                "verification_us": 51109.62,
+                "compilation_us": 303.5,
+                "feature_construction_us": 9.42,
+                "eval_us": 3.75
+              },
+              "tabular_automaton_full_accounted_total_us": 51289.08,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 21.33,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 317.04,
+              "learned_layer_full_accounted_total_us": 83230.92,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 31699.67,
+                "verification_us": 51109.62,
+                "compilation_us": 303.5,
+                "feature_construction_us": 92.79,
+                "eval_us": 25.33
+              },
+              "tabular_automaton_full_accounted_total_us": 51383.42,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 135.75,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 3173.17,
+              "learned_layer_full_accounted_total_us": 84372.12,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 31699.67,
+                "verification_us": 51109.62,
+                "compilation_us": 303.5,
+                "feature_construction_us": 1050.34,
+                "eval_us": 208.99
+              },
+              "tabular_automaton_full_accounted_total_us": 52426.33,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 1493.62,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 31474.25,
+              "learned_layer_full_accounted_total_us": 96088.49,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 31699.67,
+                "verification_us": 51109.62,
+                "compilation_us": 303.5,
+                "feature_construction_us": 10953.51,
+                "eval_us": 2022.19
+              },
+              "tabular_automaton_full_accounted_total_us": 63062.79,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 13922.65,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 312052.49,
+              "learned_layer_full_accounted_total_us": 219616.15,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 31699.67,
+                "verification_us": 51109.62,
+                "compilation_us": 303.5,
+                "feature_construction_us": 116630.96,
+                "eval_us": 19872.4
+              },
+              "tabular_automaton_full_accounted_total_us": 175431.52,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 138771.59,
+              "learned_beats_direct_oracle_after_full_cost": true,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            }
+          ]
+        },
+        "nonrepeated_256leaf_trees": {
+          "raw_tree_internal_ops": 255,
+          "mean_compiled_dag_ops": 172.88,
+          "fixed_discovery_verify_compile_us": 83112.79,
+          "amortization_curve": [
+            {
+              "queries_Q": 1,
+              "direct_tree_oracle_total_us": 43.29,
+              "learned_layer_full_accounted_total_us": 83242.71,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 31699.67,
+                "verification_us": 51109.62,
+                "compilation_us": 303.5,
+                "feature_construction_us": 104.75,
+                "eval_us": 25.17
+              },
+              "tabular_automaton_full_accounted_total_us": 51392.42,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 146.92,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10,
+              "direct_tree_oracle_total_us": 352.83,
+              "learned_layer_full_accounted_total_us": 84282.29,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 31699.67,
+                "verification_us": 51109.62,
+                "compilation_us": 303.5,
+                "feature_construction_us": 997.96,
+                "eval_us": 171.54
+              },
+              "tabular_automaton_full_accounted_total_us": 52360.71,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 1165.33,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 100,
+              "direct_tree_oracle_total_us": 3340.2,
+              "learned_layer_full_accounted_total_us": 95130.43,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 31699.67,
+                "verification_us": 51109.62,
+                "compilation_us": 303.5,
+                "feature_construction_us": 10400.42,
+                "eval_us": 1617.22
+              },
+              "tabular_automaton_full_accounted_total_us": 62428.88,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 11972.9,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 1000,
+              "direct_tree_oracle_total_us": 33432.19,
+              "learned_layer_full_accounted_total_us": 200512.12,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 31699.67,
+                "verification_us": 51109.62,
+                "compilation_us": 303.5,
+                "feature_construction_us": 101418.29,
+                "eval_us": 15981.05
+              },
+              "tabular_automaton_full_accounted_total_us": 159339.18,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 127468.26,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            },
+            {
+              "queries_Q": 10000,
+              "direct_tree_oracle_total_us": 329057.04,
+              "learned_layer_full_accounted_total_us": 1261645.98,
+              "learned_layer_breakdown_us": {
+                "discovery_us": 31699.67,
+                "verification_us": 51109.62,
+                "compilation_us": 303.5,
+                "feature_construction_us": 1019902.1,
+                "eval_us": 158631.09
+              },
+              "tabular_automaton_full_accounted_total_us": 1164792.77,
+              "tabular_automaton_status": "CONVERGED_EXPLICIT_TABLE",
+              "privileged_hand_engineered_bitset_dag_us": 1162057.7,
+              "learned_beats_direct_oracle_after_full_cost": false,
+              "learned_beats_or_replaces_tabular_after_full_cost": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "honest_wins_and_negative_findings": {
+    "verified_table_replacement_wins": [
+      "Beyond k=2 (route_k3 512 states, exit_k3 729 states, route_k4 65,536 states, unseen mod2_path_parity_k3 512 states, and unseen phase_flip_route_k3 262,144 states / 137.4B table cells), blind separating-context + bilinear 2-DNF / GF(2) discovery recovers 100% sealed-exact internal layers of 27..180 gates without materializing |S|x|S| tables, winning after full discovery+verification+compilation+feature+eval cost accounting on repeated-motif 256-leaf circuits once amortized (Q >= 100..1,000) and replacing aborted >128-state explicit tables.",
+      "Unseen mod2_path_parity_k2/k3 automatically refutes monotone OR-AND 2-DNF (due to even-path XOR cancellation) and selects exact GF(2) bilinear XOR-AND polynomials.",
+      "add_mod7 and subtract_mod7 automatically select 3-gate cyclic integer modular affine layers `(x +/- y + c) mod 7`, certifying associativity on add_mod7 while refusing illegal tree rebalancing on non-associative subtract_mod7."
+    ],
+    "honest_negative_and_boundary_findings": [
+      "Single-use (Q = 1) negative result: across EVERY task, paying blind discovery + sealed verification overhead loses to direct oracle evaluation and privileged hand-engineered bitsets at Q = 1.",
+      "Small-state (k = 2, 16-state route_k2 and threshold_net) lookup competitiveness: once discovered, an explicit 16x16 L1-resident integer lookup table is faster per node in Python than bit-by-bit Boolean clause evaluation, so factorized Boolean expressions win by avoiding |S|^2 table explosion at k >= 3 rather than beating tiny 16-state tables.",
+      "Unstructured frozen_4bit_threshold_net (seed 381) refutes low-degree monotone 2-DNF, GF(2) bilinear, and cyclic modular layers; the selector falls back honestly to direct_lookup_table_layer (16 states, 512 cells) for exactness, while the 2-layer non-attention MLP degrades with 64..128-leaf circuit depth at its declared approximation tier.",
+      "Post-compression question shift negative result: adding 4 extra task-blind Q1 context probes gives +0.00 pp recovery on orthogonal exit question Q2c (`0 -> E`), proving additional measurements through Q1's root readout cannot escape Q1's congruence kernel."
+    ]
+  }
+}

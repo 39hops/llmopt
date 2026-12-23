@@ -1,0 +1,109 @@
+{
+  "protocol_id": "PHASE_AD_FOLLOWUP6_FROZEN_INTERNAL_LAYER_DISCOVERY_PROTOCOL_V1",
+  "frozen_before_k_gt_2_and_unseen_family_evaluation": true,
+  "scope_fence": {
+    "focus": "mathematical_discovery_and_graph_reasoning_inside_compositional_layers",
+    "language_modeling": false,
+    "transformer_training": false,
+    "looped_transformer_development": false,
+    "attention_layers_permitted": false
+  },
+  "learner_interface_restrictions": {
+    "visible_inputs_only": [
+      "n_anonymous_leaves",
+      "n_anonymous_binary_operators",
+      "black_box_root_observation_oracle"
+    ],
+    "leaf_labels_shuffled_before_learner": true,
+    "operator_tags_shuffled_before_learner": true,
+    "graph_formulas_supplied": false,
+    "port_counts_or_row_layouts_supplied": false,
+    "target_state_counts_supplied": false,
+    "pre_verification_status": "HYPOTHESIS_UNTIL_SEALED_VERIFIED",
+    "sealed_reference_evaluator_isolated": true
+  },
+  "competing_layer_families_ordered_by_inductive_simplicity": [
+    {
+      "family_id": "trivial_projection_layer",
+      "exact_candidate": true,
+      "description": "Constant, left-operand projection u, or right-operand projection v over discovered separating-context bit signatures."
+    },
+    {
+      "family_id": "monotone_bilinear_2dnf_layer",
+      "exact_candidate": true,
+      "description": "Minimal sound OR of literals {1, u_i, v_j} and cross-conjunctions {u_i & v_j} per context bit, compiled to packed uint64 bitwise masks."
+    },
+    {
+      "family_id": "f2_bilinear_polynomial_layer",
+      "exact_candidate": true,
+      "description": "Exact GF(2) XOR-AND polynomial over {1, u_i, v_j, u_i * v_j} solved by binary Gaussian elimination, compiled to packed uint64 XOR-parity masks."
+    },
+    {
+      "family_id": "general_signed_3dnf_boolean_layer",
+      "exact_candidate": true,
+      "description": "Exact non-monotone Boolean DNF over signed literals {u_i, ~u_i, v_j, ~v_j} for small low-bit non-monotone gates (B <= 5)."
+    },
+    {
+      "family_id": "direct_lookup_table_layer",
+      "exact_candidate": true,
+      "max_explicit_states": 128,
+      "description": "Explicit |S| x |S| transition table per binary operator when discovered state count |S| <= 128; aborts cleanly when |S| > 128."
+    },
+    {
+      "family_id": "small_non_attention_mlp_layer",
+      "exact_candidate": false,
+      "declared_tier": "DECLARED_APPROXIMATION_NON_ATTENTION_MLP",
+      "hidden_width": 24,
+      "description": "Two-layer non-attention MLP (2B -> 24 -> B, ReLU + sigmoid readout) trained on observed transitions and evaluated strictly at a separately declared approximation tier."
+    }
+  ],
+  "planner_and_dag_rules": {
+    "shared_subexpression_dag_memoization": "Always legal for deterministic pure compositional functions.",
+    "associative_balanced_regrouping": "Enabled ONLY for an operator op when op passes exact associativity certification f_op(f_op(a, b), c) == f_op(a, f_op(b, c))."
+  },
+  "exposed_calibration_tasks_k_le_2": [
+    "selector_2",
+    "route_k2",
+    "exit_k2",
+    "add_mod7"
+  ],
+  "blind_transfer_and_stress_tasks": [
+    "route_k3",
+    "exit_k3",
+    "route_k4",
+    "mod2_path_parity_k2",
+    "mod2_path_parity_k3",
+    "phase_flip_route_k2",
+    "phase_flip_route_k3",
+    "subtract_mod7",
+    "nonassoc_nand_2bit",
+    "frozen_4bit_threshold_net"
+  ],
+  "unbracketed_grouping_policy": {
+    "never_score_against_arbitrary_hidden_bracketing": true,
+    "single_answer_across_all_bracketings_action": "CERTIFIED_GROUPING_INVARIANT",
+    "multiple_answers_possible_action": "AMBIGUOUS_GROUPING_WITNESS_AND_ABSTAIN"
+  },
+  "post_compression_question_shift_policy": {
+    "primary_question": "route_k2",
+    "future_questions_withheld_from_archive_design": true,
+    "primary_archive_policies": [
+      "stored_q1_summary_only",
+      "task_blind_random_q1_probe_archive_4extra",
+      "task_blind_leaf_presence_sketch",
+      "recoverable_compressed_dag_archive"
+    ],
+    "upper_bound_comparators": [
+      "separate_retrained_q2_network",
+      "jointly_trained_shared_two_output_network"
+    ]
+  },
+  "full_cost_accounting_components": [
+    "discovery_us",
+    "verification_us",
+    "compilation_us",
+    "feature_construction_us",
+    "eval_us"
+  ],
+  "amortization_query_counts": [1, 10, 100, 1000, 10000]
+}
