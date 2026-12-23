@@ -4,131 +4,13 @@
   "base_ac_tip_sha": "eef266acef3b740694ecfa7decd8609c8e90504a",
   "early_ad_checkpoint_sha": "296c3cc83b53630c25fda1ecdb7267250323796a",
   "source_evidence_audit_summary": {
-    "source_csv_inspected": true,
-    "source_csv_sha256": "f4c87360dd6e9f1f2cbeed5dd37182011e46af137793df300cd9ee43d35baa24",
-    "total_snapshot_path_entries": 735,
-    "fetched_git_blob_entries": 74,
-    "distinct_snapshots_count": 16,
-    "snapshots": [
-      {
-        "repo": "llmopt",
-        "snapshot": "main",
-        "commit": "d6f26865412ea4dad2f16b728e2995f7c8f4da59",
-        "entry_count": 44,
-        "fetched_blob_count": 11
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "t_discovery",
-        "commit": "3678f11ea216ef7a39fbd7f371ee83553238cde3",
-        "entry_count": 72,
-        "fetched_blob_count": 1
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "v_representation",
-        "commit": "9dc4a4c5dd58818205e808e2f8caca7c55539f9b",
-        "entry_count": 94,
-        "fetched_blob_count": 3
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "w_audit",
-        "commit": "8bdca0c2c83c44b24f9ef6c191ded7054252c318",
-        "entry_count": 104,
-        "fetched_blob_count": 2
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "w_forget",
-        "commit": "014b82bced3e187ce56d1fc6ab5ea11730b64a64",
-        "entry_count": 66,
-        "fetched_blob_count": 3
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "x_answer",
-        "commit": "85045b98fcd6fc6edcbd61952fd1b4e2316251c2",
-        "entry_count": 95,
-        "fetched_blob_count": 2
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "y_factorized",
-        "commit": "a5db4bf926deabf0898bf831cde15c09d9b1c104",
-        "entry_count": 69,
-        "fetched_blob_count": 2
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "z_adaptive",
-        "commit": "978acc27536213255222d761e5c44b49f962d443",
-        "entry_count": 60,
-        "fetched_blob_count": 3
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "aa_precomparison",
-        "commit": "7bafff1d103c82f4fc502795ea56b38ec3f33d88",
-        "entry_count": 20,
-        "fetched_blob_count": 0
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "aa_small",
-        "commit": "59a16593c18d84fd36e9ea5b8573d13c7faca42f",
-        "entry_count": 32,
-        "fetched_blob_count": 5
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "lean",
-        "commit": "d5bcdfa2d7d8081810f1003ebd6bcad0a7a14ca8",
-        "entry_count": 4,
-        "fetched_blob_count": 0
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "cv",
-        "commit": "ede73d5842e295bfc2b1ab8c7d23169b86b3cfc8",
-        "entry_count": 10,
-        "fetched_blob_count": 0
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "mod_add",
-        "commit": "b8c5f9ba3f50a719b61d2b034d96863e3251d08e",
-        "entry_count": 15,
-        "fetched_blob_count": 2
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "ab_observation",
-        "commit": "450b876acb51454ef17c9d9189bcdfd83a69fb31",
-        "entry_count": 17,
-        "fetched_blob_count": 14
-      },
-      {
-        "repo": "llmopt",
-        "snapshot": "ac",
-        "commit": "eef266acef3b740694ecfa7decd8609c8e90504a",
-        "entry_count": 24,
-        "fetched_blob_count": 22
-      },
-      {
-        "repo": "axiom",
-        "snapshot": "axiom",
-        "commit": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
-        "entry_count": 9,
-        "fetched_blob_count": 4
-      }
-    ],
-    "distinct_llmopt_paths_in_csv": 470,
-    "distinct_llmopt_paths_present_on_ad_head": 470,
-    "branch_specific_paths_not_on_ad_head": []
+    "source_csv_inspected": false,
+    "recorded_total_rows": 735,
+    "recorded_snapshots": 16,
+    "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 45,
+    "total_claims": 49,
     "by_theme": {
       "precision": 4,
       "phase_rotations": 2,
@@ -137,17 +19,17 @@
       "koopman_and_latent_computation": 3,
       "structured_models": 3,
       "mathematical_widths": 12,
-      "arithmetic": 14,
+      "arithmetic": 18,
       "memory": 3
     },
     "by_classification": {
-      "implemented": 14,
-      "independently_replayed": 11,
+      "implemented": 15,
+      "independently_replayed": 12,
       "incomplete": 2,
       "superseded": 7,
-      "failed": 5,
+      "failed": 6,
       "blocked": 2,
-      "still_open": 4
+      "still_open": 5
     },
     "total_phase_slots_a_to_ad": 30
   },
@@ -701,11 +583,12 @@
     {
       "phase": "AD",
       "coverage_tier": "FULL_PER_CLAIM_MACHINE_AUDITED",
-      "test_files_count": 3,
+      "test_files_count": 4,
       "test_files": [
         "tests/test_phase_ad0_to_ad3.py",
         "tests/test_phase_ad4_to_ad9.py",
-        "tests/test_phase_ad_followup_ad21_ad23.py"
+        "tests/test_phase_ad_followup_ad21_ad23.py",
+        "tests/test_phase_ad_followup_ad24_ad25.py"
       ],
       "log_dirs": [
         "logs/research_2026_12_22ad"
@@ -1220,7 +1103,7 @@
       "receipt_path": "logs/research_2026_12_22ad/phase_ad_followup1_bias_and_locus_repairs0.json",
       "assumptions": "Historical AD2 and AD4/AD5 receipts preserved bit-identical; `D(HW^T+B)=D(H)W^T` verified; single-cell non-cyclic spike `36/49` shown to survive centering.",
       "evidence_tier": "INDEPENDENT_REPLAY_AND_CAUSAL_LOCUS_AUDIT",
-      "outcome": "Reproduced `87.30% / 84.12% / 92.08%` (`n=24`, 4 changed) and `97.69% / 97.69% / 98.61%` (`n=31`, 2 changed) across the 3 bias arms and `100.0%` (`15/15` splits) under independent `dev`-tuned `omit_B_throughout` at 70%; confirmed `624/2,889` (`21.60%`) unique-absent Mod-31 test cells and `61.55%` neural positive steps; overturned readout-only attribution across all `2,889` Mod-31 cells (`locus_embedding_only` `0/2,889` raw & `310/2,889` centered vs `locus_head_plus_bias_only` `2,220/2,889 = 76.84%` raw & `2,885/2,889 = 99.86%` centered, proving embedding ReLU linearization drives the failure!).",
+      "outcome": "Reproduced `87.30% / 84.12% / 92.08%` (`n=24`, 4 changed) and `97.69% / 97.69% / 98.61%` (`n=31`, 2 changed) across the 3 bias arms and `100.0%` (`15/15` splits) under independent `dev`-tuned `omit_B_throughout` at 70%; confirmed `624/2,889` (`21.60%`) unique-absent Mod-31 test cells and `61.55%` neural positive steps; initial `locus_embedding_only` (`19.37%` raw train fit) qualified by matched-`100%`-train-fit controls and conditional retention intersection in `CLM_AD_FOLLOWUP3_AUDIT_REPAIRS_AND_MATCHED_FIT`.",
       "classification": "independently_replayed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/weightspace)",
@@ -1240,20 +1123,86 @@
       ],
       "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad_followup2_exposed_repro_and_blind_transfer",
       "receipt_path": "logs/research_2026_12_22ad/phase_ad_followup2_exposed_repro_and_blind_transfer0.json",
-      "assumptions": "AD2.1\u2013AD2.3 packet treated strictly as `EXPOSED_RESEARCH_PACKET`; fresh transfer protocol SHA-256 `af24244d...` frozen prior to scoring; `0` unverified conditional deductions used as training labels.",
+      "assumptions": "AD2.1\u2013AD2.3 packet treated strictly as `EXPOSED_RESEARCH_PACKET`; fresh transfer protocol SHA-256 `af24244d...` frozen prior to scoring; `0` unverified conditional deductions used as training labels; Track B hash-seed/heuristic/witness/conditional-state items superseded by `CLM_AD_FOLLOWUP3_AUDIT_REPAIRS_AND_MATCHED_FIT`.",
       "evidence_tier": "INDEPENDENT_REPLAY_AND_FROZEN_BLIND_TRANSFER",
-      "outcome": "Reproduced 4/4 selector traces (`distance` proxy failure `96 -> 84/108`), `80`-model AD2.2 archive (`63.72% -> 82.21%` auto vs `83.97%` confidence), `200/200` adaptive skip completions, and `100/100` size-24 competing Latin completions; on 36 fresh transfer models (`raw` `75.40%`, `full` `79.22%`), `scalar_shrinkage` hit `92.06%`, `within_axis_random_deletion` (`91.72%`) beat `projector` (`91.02%`), and `normalized_confidence` achieved `89.43%` with `28W/8T/0L`; on fresh deduction transfer, `Relabeled_Z35` completed `30/30` at `8.2%` queries while `HiddenSwitched_Latin28` constructed `30/30` competing two-witness tables.",
+      "outcome": "Reproduced 4/4 selector traces (`distance` proxy failure `96 -> 84/108`), `80`-model AD2.2 archive (`63.72% -> 82.21%` auto vs `83.97%` confidence), `200/200` adaptive skip completions, `100/100` size-24 competing Latin completions, and all 36 fresh Track A transfer models (`raw` `75.40%`, `full` `79.22%`, `scalar_shrinkage` `92.06%`, `within_axis_random_deletion` `91.72%`, `normalized_confidence` `89.43%` `28W/8T/0L`); Track B superseded in `CLM_AD_FOLLOWUP3_AUDIT_REPAIRS_AND_MATCHED_FIT`.",
       "classification": "independently_replayed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/weightspace)",
       "receipt_sha256": "51b7a3dcbb7c48fee3cfec1e2a7bc89f192f8e2403f77381abc5b872fbeff911"
     },
     {
+      "claim_id": "CLM_AD_FOLLOWUP3_AUDIT_REPAIRS_AND_MATCHED_FIT",
+      "theme": "arithmetic",
+      "subtheme": "ad25_source_audit_closure",
+      "phase": "AD",
+      "requested_experiment": "Repair `hash(fid)` `PYTHONHASHSEED` instability, separate `degree_tension_heuristic` from true `actual_completion_disagreement`, separate zero-truth solver-generated two-witness completions from ground-truth witnesses, enforce `CONDITIONAL_ON_UNVERIFIED_PROMISE` (`0` verified completions on guessed promises) & closure vs probe contradiction split (`24..48/400 = 6..12%` 6-switch accounting), add standalone transcript-only verifier + adversarial spot-check evasion fixture, and run matched-`100%`-training-fit Mod-31 controls with conditional retention intersection.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup3_audit_repairs_and_matched_fit.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad24_ad25.py"
+      ],
+      "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad_followup3_audit_repairs_and_matched_fit",
+      "receipt_path": "logs/research_2026_12_22ad/phase_ad_followup3_audit_repairs_and_matched_fit0.json",
+      "assumptions": "All historical AD and Follow-Up 1/2 receipts preserved untouched; cross-subprocess `PYTHONHASHSEED` invariance verified; solver-only witness finder receives `(n, observations)` only.",
+      "evidence_tier": "CROSS_PROCESS_DETERMINISTIC_AND_TRANSCRIPT_VERIFIED",
+      "outcome": "Cross-process `PYTHONHASHSEED` invariance verified across `901` standalone-verified transcripts (incl. adversarial 8-cell switched size-20 table passing 3/3 spot-checks kept strictly `CONDITIONAL_ON_UNVERIFIED_PROMISE`); true `actual_completion_disagreement` beat `degree_tension_heuristic` on `Relabeled_Z20` (`30/30` vs `24/30`) and `HiddenSwitched_Latin20` (`30/30` vs `25/30`), while zero-truth solver-generated two-witness completions (`2..7/30` at `n=28`, `24..27/30` on `IndependentIsotopy_Z20` under `node_cap=6000`, remainder `HONEST_UNKNOWN`) were strictly separated from external ground-truth switch witnesses (`30/30`); matched-`100.0%`-train-fit Mod-31 controls (`frozen_UV_evolved + Adam head` `0/2,889` raw, `joint_UVW_evolved + Adam B` `0/2,889` raw, `pure_UV_evolved_lr005 + Adam WB` `4/2,889 = 0.14%` raw at `~92%` ReLU saturation) vs `frozen_UV_adam + evolved head` (`2,456/2,889 = 85.01%` raw, `99.93%` centered) and `joint_UV_evolved_lr002 + Adam WB` (`2,477/2,889 = 85.74%` raw, `99.97%` centered at `54%` ReLU active) isolated the mechanism cleanly alongside `47.14%` (`1,580/3,352`) conditional train retention.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/weightspace)",
+      "receipt_sha256": "0e2bd8d66433360854c97d6271ed88e3d552cf4b9a399e520f6ebbe39da2ebe3"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP4_AD24L_AD25Q_AND_FRESH_TRIALS",
+      "theme": "arithmetic",
+      "subtheme": "law_induction_and_refutation_acquisition",
+      "phase": "AD",
+      "requested_experiment": "Independently replay `AD2.4-L` sparse law discovery (`1,428` trees, `36,478` pairs, `1,728` candidates -> `11/0/2` survivors, `30` replications, `100` proof chains, `786/4,855` fixed-point diagnostic) and `AD2.5-Q` (`13,300` primary/control trials + `1,900` whole-equation controls) with standalone transcript verification and pre-frozen fresh generator distributions (`8563177e...`).",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup4_ad24l_ad25q_replay_and_fresh_trials.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad24_ad25.py"
+      ],
+      "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad_followup4_ad24l_ad25q_replay_and_fresh_trials",
+      "receipt_path": "logs/research_2026_12_22ad/phase_ad_followup4_ad24l_ad25q_replay_and_fresh_trials0.json",
+      "assumptions": "`AD2.4-L` and `AD2.5-Q` treated as `EXPOSED_RESEARCH_PACKET`; fresh generator protocol frozen by SHA-256 prior to evaluation; standalone transcript verifier imports zero solver/generator code.",
+      "evidence_tier": "INDEPENDENT_REPLAY_AND_FROZEN_FRESH_GENERATORS",
+      "outcome": "Reproduced `AD2.4-L` (`11` survivors, `25/30` literal associativity replications, `100/100` proof chains, `1,200/7,800` & `786/4,855 = 16.19%` identity shortcut) and all `15,200` `AD2.5-Q` episodes byte-identically (`290/600` learned, `107/600` random, `219/600` tension, `252/600` most_votes, `309/600` no_output, `310/600` whole equations); across `6,720` fresh-distribution episodes (`7` distributions incl. sizes `22/26/30`, `Z_2xZ_2xZ_6`, `3x3` order-3 coset trades, and odd-prime affine quasigroup `2(a+b) mod 19`), `learned_ad25q` beat `random_cells` `294/600` (`97.4%` witness|touch) vs `91/600` (`25.8%`) with `0/120` clean false alarms and faster early-stop ordering than full-budget shuffled queries.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/weightspace)",
+      "receipt_sha256": "00e6c241f6a3eb4c416190681ad85d49083a1a937634ccdad57396e55040d192"
+    },
+    {
+      "claim_id": "CLM_AD25Q_LEARNED_VS_RANDOM_WHOLE_EQUATIONS_NEGATIVE",
+      "theme": "arithmetic",
+      "subtheme": "refutation_acquisition_negative_control",
+      "phase": "AD",
+      "requested_experiment": "Test whether `AD2.5-Q`'s learned 14-feature single-cell scoring rule (`4l + g - 4p + v + 5[h>0] - [f>0] + 5[v>0] + [v>1]`) outperforms sampling random whole equations (`((a*b)*c) == ((a*c)*b)`) with observation reuse.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup4_ad24l_ad25q_replay_and_fresh_trials.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad24_ad25.py"
+      ],
+      "replay_command": ".venv/bin/pytest tests/test_phase_ad_followup_ad24_ad25.py",
+      "receipt_path": "logs/research_2026_12_22ad/phase_ad_followup4_ad24l_ad25q_replay_and_fresh_trials0.json",
+      "assumptions": "Equal `floor(15% unordered)` query budget; direct observed witnesses only.",
+      "evidence_tier": "EMPIRICAL_NEGATIVE_CONFIRMED",
+      "outcome": "FAILED / HONEST NEGATIVE PRESERVED: Learned 14-feature single-cell rule scores `290/600` (`298` touches) vs `310/600` (`337` touches) for random whole equations (`-3.33 pp`, `[-8.67, +2.17]`, and `309/600` dropping output features), and `294/600` vs `303/600` on fresh switched distributions \u2014 motivating `AD2.6-Q` whole-experiment learning.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.5-Q + Carbon Independent Replay",
+      "receipt_sha256": "00e6c241f6a3eb4c416190681ad85d49083a1a937634ccdad57396e55040d192"
+    },
+    {
       "claim_id": "CLM_BANKED_AD24_TO_AD28_NEXT_PHASE_PROGRAM",
       "theme": "arithmetic",
       "subtheme": "banked_next_phase_investigations",
       "phase": "AD",
-      "requested_experiment": "Banked AD2.4\u2013AD2.8 next-phase investigations: (AD2.4) formal projector/idempotence verification & consensus fallback, (AD2.5) general isotopy `(pi_1, pi_2, sigma)` Reidemeister/Thomsen quadrangle deduction, (AD2.6) safe 15%-budget verified-deduction + neural hub acquisition loop, (AD2.7) rectangular & pretrained Transformer logit marginal de-biasing, and (AD2.8) WHT zero-mode compiled Metal kernels.",
+      "requested_experiment": "Banked AD2.4\u2013AD2.8 next-phase investigations (Carbon weightspace/isotopy track): (AD2.4) formal projector/idempotence verification & consensus fallback, (AD2.5) general isotopy `(pi_1, pi_2, sigma)` Reidemeister/Thomsen quadrangle deduction, (AD2.6) safe 15%-budget verified-deduction + neural hub acquisition loop, (AD2.7) rectangular & pretrained Transformer logit marginal de-biasing, and (AD2.8) WHT zero-mode compiled Metal kernels.",
       "code_paths": [
         "docs/proposals/2026-12-22-ad24-to-ad28-next-phase-research-bank.md"
       ],
@@ -1262,13 +1211,35 @@
       ],
       "replay_command": ".venv/bin/pytest tests/test_phase_ad_followup_ad21_ad23.py",
       "receipt_path": "logs/research_2026_12_22ad/phase_ad_followup2_frozen_transfer_protocol0.json",
-      "assumptions": "Banked unarmed for the next research phase (`BANKED_UNARMED_FOR_NEXT_PHASE`).",
+      "assumptions": "Banked unarmed as a separate track (`BANKED_UNARMED_FOR_NEXT_PHASE`).",
       "evidence_tier": "BANKED_NEXT_PHASE_PROPOSAL",
-      "outcome": "STILL OPEN / BANKED FOR NEXT PHASE across AD2.4, AD2.5, AD2.6, AD2.7, and AD2.8.",
+      "outcome": "STILL OPEN / BANKED FOR NEXT PHASE across Carbon's AD2.4, AD2.5, AD2.6, AD2.7, and AD2.8 track.",
       "classification": "still_open",
       "historical_replacement": null,
       "owner": "Carbon (docs/proposals/2026-12-22-ad24-to-ad28-next-phase-research-bank.md)",
       "receipt_sha256": "af24244d94466dd3047c2ec8390afcb0af13c6dc8d3d430406f91867f0de7e63"
+    },
+    {
+      "claim_id": "CLM_BANKED_AD26Q_WHOLE_EXPERIMENT_HYPOTHESIS_DISCRIMINATION",
+      "theme": "arithmetic",
+      "subtheme": "banked_next_phase_investigations",
+      "phase": "AD",
+      "requested_experiment": "Banked AD2.6-Q next-phase investigation (refutation/discovery track): learned acquisition over complete prospective multi-cell equation experiments rewarding novel-cell coverage and cross-equation evidence reuse, plus adaptive multi-hypothesis discrimination across competing algebraic theories (`AbelianGroup`, `MedialQuasigroup`, `MoufangOrBol`, `UnstructuredLatin`), with mandatory `random_whole_equations` and `shuffled_order_of_same_final_queries` controls.",
+      "code_paths": [
+        "docs/proposals/2026-12-22-ad26q-whole-experiment-hypothesis-discrimination-bank.md"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad24_ad25.py"
+      ],
+      "replay_command": ".venv/bin/pytest tests/test_phase_ad_followup_ad24_ad25.py",
+      "receipt_path": "logs/research_2026_12_22ad/phase_ad_followup4_frozen_fresh_generators_protocol0.json",
+      "assumptions": "Banked unarmed (`BANKED_UNARMED_FOR_NEXT_PHASE`) alongside Carbon's separate AD2.4\u2013AD2.8 track.",
+      "evidence_tier": "BANKED_NEXT_PHASE_PROPOSAL",
+      "outcome": "STILL OPEN / BANKED FOR NEXT PHASE (`AD2.6-Q`).",
+      "classification": "still_open",
+      "historical_replacement": null,
+      "owner": "Carbon + Astra Relay (docs/proposals/2026-12-22-ad26q-whole-experiment-hypothesis-discrimination-bank.md)",
+      "receipt_sha256": "8563177e678f610bae96a45f2a7b3fb062da47004e5c80a96387920cbaf1d905"
     },
     {
       "claim_id": "CLM_AD7_VERIFIER_BOUNDARY_V1_FIXTURES",

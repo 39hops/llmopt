@@ -1,0 +1,98 @@
+{
+  "budget_formula": "floor(0.15 * n * (n + 1) / 2)",
+  "date_utc": "2026-12-22",
+  "evaluated_arms": [
+    "learned_ad25q",
+    "random_cells",
+    "degree_tension_observed",
+    "most_votes",
+    "no_output_ablation",
+    "random_whole_equations",
+    "shuffled_final_queries_of_learned",
+    "shuffled_final_queries_of_whole_equations"
+  ],
+  "exposed_packets_isolated": [
+    "AD2.1",
+    "AD2.2",
+    "AD2.3",
+    "AD2.4-L",
+    "AD2.5-Q"
+  ],
+  "fresh_distributions": [
+    {
+      "base_algebra": "cyclic_Z22",
+      "corruption": "1_uniform_identity_preserving_half_shift_switch",
+      "dist_code": 401,
+      "expected_associative": false,
+      "id": "Fresh_Size22_IdentityPreserving_1Switch",
+      "n": 22
+    },
+    {
+      "base_algebra": "cyclic_Z26",
+      "corruption": "2_uniform_identity_preserving_half_shift_switches",
+      "dist_code": 402,
+      "expected_associative": false,
+      "id": "Fresh_Size26_IdentityPreserving_2Switches",
+      "n": 26
+    },
+    {
+      "base_algebra": "direct_product_Z15xZ2",
+      "corruption": "1_uniform_identity_preserving_z2_bit_switch",
+      "dist_code": 403,
+      "expected_associative": false,
+      "id": "Fresh_Size30_Z15xZ2_IdentityPreserving_1Switch",
+      "n": 30
+    },
+    {
+      "base_algebra": "non_cyclic_Z2xZ2xZ6",
+      "corruption": "1_uniform_identity_preserving_involution_switch",
+      "dist_code": 404,
+      "expected_associative": false,
+      "id": "Fresh_Size24_ElementaryAbelian_Z2xZ2xZ6_1Switch",
+      "n": 24
+    },
+    {
+      "base_algebra": "cyclic_Z24",
+      "corruption": "1_uniform_identity_preserving_3x3_order3_coset_latin_trade",
+      "dist_code": 405,
+      "expected_associative": false,
+      "id": "Fresh_Size24_Order3Coset_CycleSwitch_IdentityPreserving",
+      "n": 24
+    },
+    {
+      "base_algebra": "relabeled_2_times_a_plus_b_mod_19",
+      "corruption": "zero_switches_globally_nonassociative_commutative_quasigroup",
+      "dist_code": 406,
+      "expected_associative": false,
+      "id": "Fresh_Size19_AffineDoubleSum_OddPrimeQuasigroup",
+      "n": 19
+    },
+    {
+      "base_algebra": "clean_relabeled_Z22_Z26_Z15xZ2_cycle",
+      "corruption": "none_clean_control",
+      "dist_code": 407,
+      "expected_associative": true,
+      "id": "Fresh_Clean_Abelian_Controls_22_26_30",
+      "n": -1
+    }
+  ],
+  "frozen_ad25q_weights": [
+    4,
+    0,
+    0,
+    1,
+    -4,
+    1,
+    0,
+    0,
+    5,
+    -1,
+    0,
+    0,
+    5,
+    1
+  ],
+  "protocol_id": "phase_ad_followup4_fresh_generator_distributions_v1",
+  "seed_base": 3801000,
+  "trials_per_distribution": 120
+}

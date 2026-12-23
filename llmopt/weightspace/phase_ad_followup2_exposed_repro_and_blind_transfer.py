@@ -105,12 +105,12 @@ FROZEN_TRANSFER_PROTOCOL: dict[str, Any] = {
             "active_completion_disagreement",
         ],
         "fresh_table_families": [
-            {"id": "Relabeled_Z20_SuppliedAssoc", "n": 20, "promise_mode": "SUPPLIED_SYM_LATIN_ASSOC"},
-            {"id": "Relabeled_Z35_SuppliedAssoc", "n": 35, "promise_mode": "SUPPLIED_SYM_LATIN_ASSOC"},
-            {"id": "HiddenSwitched_Latin28_WeakPromise", "n": 28, "promise_mode": "SUPPLIED_SYM_LATIN_ONLY"},
-            {"id": "HiddenSwitched_Latin20_GuessedAssocAudited", "n": 20, "promise_mode": "GUESSED_ASSOC_WITH_AUDIT_FENCE"},
-            {"id": "IndependentIsotopy_Z20_NoSharedVocab", "n": 20, "promise_mode": "SUPPLIED_GENERAL_LATIN_ONLY"},
-            {"id": "OutOfFamily_MaxTable20_LatinAudit", "n": 20, "promise_mode": "GUESSED_LATIN_WITH_AUDIT_FENCE"},
+            {"id": "Relabeled_Z20_SuppliedAssoc", "family_code": 101, "n": 20, "promise_mode": "SUPPLIED_SYM_LATIN_ASSOC"},
+            {"id": "Relabeled_Z35_SuppliedAssoc", "family_code": 102, "n": 35, "promise_mode": "SUPPLIED_SYM_LATIN_ASSOC"},
+            {"id": "HiddenSwitched_Latin28_WeakPromise", "family_code": 103, "n": 28, "promise_mode": "SUPPLIED_SYM_LATIN_ONLY"},
+            {"id": "HiddenSwitched_Latin20_GuessedAssocAudited", "family_code": 104, "n": 20, "promise_mode": "GUESSED_ASSOC_WITH_AUDIT_FENCE"},
+            {"id": "IndependentIsotopy_Z20_NoSharedVocab", "family_code": 105, "n": 20, "promise_mode": "SUPPLIED_GENERAL_LATIN_ONLY"},
+            {"id": "OutOfFamily_MaxTable20_LatinAudit", "family_code": 106, "n": 20, "promise_mode": "GUESSED_LATIN_WITH_AUDIT_FENCE"},
         ],
         "unverified_deduction_as_training_label_allowed": False,
     },
@@ -973,7 +973,11 @@ def run_frozen_track_b_deduction_and_acquisition(cfg: dict[str, Any]) -> dict[st
             false_verified_completions = 0
 
             for tr_idx in range(n_trials):
-                rng = np.random.default_rng(cfg["seed_base"] + 1000 * n + 37 * tr_idx + hash(fid) % 997)
+                # Historical commit ddab34b7 used `hash(fid) % 997` (whose receipt is preserved untouched on disk
+                # and superseded for Track B by `phase_ad_followup3_audit_repairs_and_matched_fit.py`).
+                # Use explicit cross-process-deterministic `family_code` here so zero `PYTHONHASHSEED` drift remains.
+                fam_code = int(fam.get("family_code", 100))
+                rng = np.random.default_rng(cfg["seed_base"] + 1000 * n + 37 * tr_idx + fam_code)
                 # Build ground-truth table for this family
                 p = rng.permutation(n)
                 inv_p = np.argsort(p)
@@ -1044,8 +1048,11 @@ def run_frozen_track_b_deduction_and_acquisition(cfg: dict[str, Any]) -> dict[st
                             scores_line = np.maximum(r_kn[I_c[open_els]], c_kn[J_c[open_els]])
                             pick = int(open_els[int(np.argmax(scores_line))])
                         elif pol == "active_completion_disagreement":
-                            # Prioritize open cells with MAXIMUM fewest-remaining-candidates constraint tension
-                            # OR untouched 2x2 block coverage so competing completions disagree maximally!
+                            # NOTE: In historical followup2 receipt (preserved untouched), this arm computed the
+                            # observed degree-tension heuristic `|r_used - c_used| + 0.5*(r_used + c_used)`.
+                            # Superseding `phase_ad_followup3_audit_repairs_and_matched_fit.py` renames this baseline
+                            # `degree_tension_heuristic` and compares it against true solver-constructed two-completion
+                            # disagreement (`actual_completion_disagreement`)!
                             r_used = [(T[r] >= 0).sum() for r in range(n)]
                             c_used = [(T[:, c] >= 0).sum() for c in range(n)]
                             # Balance hub creation (high degree on one axis + low degree on opposite axis to trigger assoc triples!)

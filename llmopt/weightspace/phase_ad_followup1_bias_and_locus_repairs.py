@@ -449,8 +449,9 @@ def _train_original_mod31_group_locus_arm(
     lr_adam: float = 0.045,
 ) -> dict[str, Any]:
     """Replicate `_train_modadd_batch(31, 64, num_seeds=3, seed_base=init_seed, shared=False, ...)`
-    bit-for-bit (`all_evolved` matches `AD23/inputs/*evo*.npz` to `0.0`), while routing each parameter
-    tensor `(U, V, W, B)` to either `FrozenAC62Step(1000)` or `Adam(lr=0.045)` according to `locus_arm`!
+    to float64 numerical parity (`all_evolved` matches `AD23/inputs/*evo*.npz` within `< 1.5e-11` max abs
+    difference across platforms/BLAS builds), while routing each parameter tensor `(U, V, W, B)` to either
+    `FrozenAC62Step(1000)` or `Adam(lr=0.045)` according to `locus_arm`!
     """
     n = 31
     spl = make_leakage_free_modadd_splits(n, split_seed)
