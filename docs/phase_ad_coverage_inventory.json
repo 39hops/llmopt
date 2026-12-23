@@ -10,7 +10,7 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 53,
+    "total_claims": 56,
     "by_theme": {
       "precision": 4,
       "phase_rotations": 2,
@@ -19,15 +19,15 @@
       "koopman_and_latent_computation": 3,
       "structured_models": 3,
       "mathematical_widths": 12,
-      "arithmetic": 20,
+      "arithmetic": 23,
       "memory": 3
     },
     "by_classification": {
-      "implemented": 16,
-      "independently_replayed": 14,
+      "implemented": 17,
+      "independently_replayed": 15,
       "incomplete": 2,
       "superseded": 8,
-      "failed": 7,
+      "failed": 8,
       "blocked": 2,
       "still_open": 4
     },
@@ -584,10 +584,11 @@
     {
       "phase": "AD",
       "coverage_tier": "FULL_PER_CLAIM_MACHINE_AUDITED",
-      "test_files_count": 5,
+      "test_files_count": 6,
       "test_files": [
         "tests/test_phase_ad0_to_ad3.py",
         "tests/test_phase_ad4_to_ad9.py",
+        "tests/test_phase_ad_followup_ad211q_ad212q.py",
         "tests/test_phase_ad_followup_ad21_ad23.py",
         "tests/test_phase_ad_followup_ad24_ad25.py",
         "tests/test_phase_ad_followup_ad26q_to_ad29q.py"
@@ -1287,6 +1288,74 @@
       "historical_replacement": null,
       "owner": "Astra AD2.6-Q..AD2.8-Q + Carbon Audit",
       "receipt_sha256": "c4772bfdc143649b42b91cbb810122f1b4779e4ae9f79906c6606a05c7d00a8c"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP7_AD211Q_ONE_TRIT_AUDIT_AND_LEAN4_MOD4_THEOREMS",
+      "theme": "arithmetic",
+      "subtheme": "one_trit_anonymous_selection_and_mod4_audit",
+      "phase": "AD",
+      "requested_experiment": "Independently reproduce `AD2.11-Q` public-only `(9, 81)` one-trit selection across all 3 panels (`840` targets) + `AD2.10-Q` two-rival `k=3` probe (`0 -> 2 -> 1`, `36,864 / 262,144`), freeze all decisions and contingent buckets before single-call unsealing, audit all `12` Panel-2 width-4 failures (`195 -> 183`) and positive equivalence identities in Lean 4, time candidate generation separately from query planning on the fixed-five control (`177 vs 179`), and preserve the `32` incorrect stress singleton verdicts.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup7_ad211q_audit_and_replication.py",
+        "scratch/leancheck/PhaseAD211QQuantileIdentities.lean"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad211q_ad212q.py"
+      ],
+      "replay_command": "lake --dir scratch/leancheck build PhaseAD211QQuantileIdentities && .venv/bin/pytest tests/test_phase_ad_followup_ad211q_ad212q.py",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup7_ad211q_audit_and_replication0.json",
+      "assumptions": "Public `(9, 81)` tape only prior to SHA-256 freeze; `OneShotSingleTritOracle` blocks any second question; counterfactual arms isolated; `AD2.10-Q` probe scoped strictly as a two-rival diagnostic where both hypotheses were already known.",
+      "evidence_tier": "LEAN4_KERNEL_AND_BYTE_IDENTICAL_REPLAY",
+      "outcome": "Reproduced all 3 panels with byte-identical locked decision SHA-256 digests (`152/161/176` Panel 1; `153/175/164/183` Panel 2; `165/177/179` Panel 3 fixed-five control `4W/2L`, `+0.93 pp [-1.39, +3.24]` at ~`40x` higher planning cost for variable width) and `AD2.10-Q` (`36,864/262,144 = 14.0625%`); proved in Lean 4 (`PhaseAD211QQuantileIdentities.lean`, `0` `sorry`) that all `12` Panel-2 downgrades (`0` singletons: `9` `rank` with `2` survivors, `3` `threshold` with `6` survivors) stem from omitting `4 | n` from `[10, 17, 33, 65]` (`11/12` have `0` errors at EVERY `n` not divisible by 4, `1/12` `id=19` combines `4 | n` cut-3 ties with exponential `7n/4 < S < 2n` tail rarity), while preserving all `32` incorrect stress singleton verdicts (`16` `alarm` + `16` `delay`) plus `16` dormant `twin` traps.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (scratch/leancheck + llmopt/weightspace)",
+      "receipt_sha256": "645c7522598f726ed8dec5c33b9774cc38e02233771892499711a96a2ce74171"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP8_AD212Q_GRAMMAR_CHALLENGER_AND_MISSPECIFICATION",
+      "theme": "arithmetic",
+      "subtheme": "misspecification_challenger_and_verified_reward",
+      "phase": "AD",
+      "requested_experiment": "Execute `AD2.12-Q` under pre-frozen protocol holding out entire operation families (`threshold`, non-associative `fold`, `carry5_sum_mod3`, `plurality_mode_vote`) plus `hidden_4state`, detectable shifts (`n>=4,5`), non-canonical fiber splits, and dormant changes (`n>=11 > W_max=9`), comparing `no_query`, `fixed_five`, `matched_random`, `informative_random`, and `adaptive_width` survivor minimization against challenger-augmented downstream verified-reward maximization (`+1.0` correct, `-1.25` wrong, `0.0` calibrated abstention/enlargement, `-0.05` trit).",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup8_ad212q_misspecification_and_challenger.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad211q_ad212q.py"
+      ],
+      "replay_command": ".venv/bin/python -m llmopt.weightspace.phase_ad_followup8_ad212q_misspecification_and_challenger",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup8_ad212q_misspecification_and_challenger0.json",
+      "assumptions": "Zero LM/attention code; decisions frozen from `(9, 81)` tape before single-call 1-trit oracle execution; entire held-out families excluded from learner grammar.",
+      "evidence_tier": "FROZEN_BLIND_PROTOCOL_AND_EXACT_CERTIFICATES",
+      "outcome": "Across `300` targets (`140` in-grammar + `80` held-out families + `80` stress/dormant), `survivor_min` (`-22.0` net reward, `120` wrong) actually loses to `informative_random` (`-12.0`, `41` grammar refutations vs `24`) because 3-bucket splitting leaves `0` empty sentinel buckets; `fixed_five_challenger_reward_max` (`+42.45` net reward, `39` wrong, `72` grammar refutations) and `adaptive_width_challenger_reward_max` (`+54.20` net reward, `127` correct, `48` wrong, `0/140` in-grammar wrong deployments) catch `20/20` `heldout_carry5_sum_mod3`, `20/20` `heldout_plurality_mode_vote`, and `20/20` `detectable_shift_w4_w5` targets while emitting explicit state-collision, grammar-refutation, calibrated-abstention, and width-10 minimal dormant-indistinguishability certificates.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/weightspace)",
+      "receipt_sha256": "099f34e2c4a4193998ca2b6311b210aa5c58f790f433f92d2782ab82d4944373"
+    },
+    {
+      "claim_id": "CLM_AD211Q_AD212Q_STRESS_SINGLETON_AND_DORMANT_HORIZON_NEGATIVES",
+      "theme": "arithmetic",
+      "subtheme": "singleton_fallacy_and_dormant_impossibility",
+      "phase": "AD",
+      "requested_experiment": "Test whether uniqueness within a supplied candidate grammar (`|survivors| == 1`) certifies truth on out-of-grammar stress tasks, whether adaptive width (`3..9`) beats fixed width 5 in closed-world `AD2.11-Q` Panel 3, or whether any legal `(9, 81) + 1 trit (n <= 9)` policy can detect dormant shifts beyond `W_max = 9`.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup7_ad211q_audit_and_replication.py",
+        "llmopt/weightspace/phase_ad_followup8_ad212q_misspecification_and_challenger.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad211q_ad212q.py"
+      ],
+      "replay_command": ".venv/bin/pytest tests/test_phase_ad_followup_ad211q_ad212q.py",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup8_ad212q_misspecification_and_challenger0.json",
+      "assumptions": "Legal query widths restricted to `n in {3..9}` with at most 1 additional trit.",
+      "evidence_tier": "CONSTRUCTIVE_IMPOSSIBILITY_AND_EMPIRICAL_NEGATIVE",
+      "outcome": "FAILED / HONEST NEGATIVES PRESERVED: (1) `32/48` `AD2.11-Q` stress singletons (`alarm` + `delay`) are false due to bucket mimicry (plus `16/48` dormant `twin`); (2) closed-world Panel-3 adaptive sizing yields an uncertain `179 vs 177` (`[-1.39, +3.24]` pp) at ~`40x` higher planning cost than fixed-5; (3) `dormant_beyond_legal_width_w11` achieves `0/20` detection across ALL 7 `AD2.12-Q` policies (`20/20` wrong on `survivor_min` & `adaptive_width_challenger`), proven indistinguishable without enlarging `W_max` via explicit width-10 dormant witnesses.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.11-Q + Carbon AD2.12-Q",
+      "receipt_sha256": "099f34e2c4a4193998ca2b6311b210aa5c58f790f433f92d2782ab82d4944373"
     },
     {
       "claim_id": "CLM_AD7_VERIFIER_BOUNDARY_V1_FIXTURES",

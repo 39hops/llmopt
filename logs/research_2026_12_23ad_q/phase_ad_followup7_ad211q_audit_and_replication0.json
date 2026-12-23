@@ -1,0 +1,829 @@
+{
+  "phase": "AD_followup7_ad211q_one_trit_audit_and_replication",
+  "elapsed_sec": 10.073,
+  "panel1_fixed_width4_312_instances": {
+    "pre_oracle_freeze_sha256": "f5d359f04a1b2b59d1d129493c916f9a2fd57d0a75f614681ff9c5267b07c02f",
+    "second_oracle_question_blocked_test": true,
+    "purchases_by_arm": {
+      "none": 0,
+      "random": 232,
+      "active": 232
+    },
+    "core_paid_questions": 168,
+    "core_paid_theoretically_isolatable": 12,
+    "core_paid_isolated_by_active": 11,
+    "core_planned_suite_matches_216": {
+      "none": 154,
+      "random": 162,
+      "active": 176
+    },
+    "core_counterfactual_uniform_expected_suite": 162.765,
+    "core_counterfactual_informative_expected_suite": 170.077,
+    "core_audited_universal_laws_216": {
+      "none": 152,
+      "random": 161,
+      "active": 176
+    },
+    "core_sole_surviving_and_correct_216": {
+      "none": 48,
+      "random": 54,
+      "active": 59
+    },
+    "core_downgraded_after_audit": {
+      "none": 2,
+      "random": 1,
+      "active": 0
+    },
+    "design_wall_ms_host_specific": 280.13
+  },
+  "panel2_variable_width_3_to_9_312_instances": {
+    "pre_oracle_freeze_sha256": "705e62229a91faa0237d26d88731512325da7050e23111a14254d125dc081b9e",
+    "purchases_by_arm": {
+      "none": 0,
+      "fixed": 231,
+      "matched": 231,
+      "variable": 231
+    },
+    "core_selected_width_distribution": {
+      "0": 49,
+      "3": 2,
+      "4": 26,
+      "5": 131,
+      "9": 8
+    },
+    "network_64_lower_median_trace": {
+      "raw_question": [
+        1,
+        0,
+        5,
+        5,
+        5
+      ],
+      "local_codes": [
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "four_survivor_predictions": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "observed_trit": 2,
+      "surviving_count": 1
+    },
+    "core_planned_suite_matches_216": {
+      "none": 154,
+      "fixed": 175,
+      "matched": 167,
+      "variable": 195
+    },
+    "core_audited_universal_laws_216": {
+      "none": 153,
+      "fixed": 175,
+      "matched": 164,
+      "variable": 183
+    },
+    "core_sole_surviving_and_correct_216": {
+      "none": 49,
+      "fixed": 59,
+      "matched": 85,
+      "variable": 139
+    },
+    "core_downgraded_after_audit": {
+      "none": 1,
+      "fixed": 0,
+      "matched": 3,
+      "variable": 12
+    },
+    "break_even_observation_price_reward_units": 0.1796,
+    "twelve_width4_adversarial_failures_audit": {
+      "count": 12,
+      "rank_failures": 9,
+      "threshold_failures": 3,
+      "exact_zero_error_at_all_non_mul4_widths_count": 11,
+      "compound_mod4_plus_extreme_tail_count": 1,
+      "singleton_survivors_among_12_failures": 0,
+      "root_cause": "All 12 wrong forecasts were multi-survivor tie-break choices (`2` survivors on all 9 `rank`, `6` on all 3 `threshold`; `0` singletons). `11/12` (`9` rank + `2` odd-cut thresholds `[3,5]` and `[3,7]`) have `0` mismatches at EVERY width `n` not divisible by 4 (`10, 17, 33, 65` have `n mod 4 in {1,2}`) and fail iff `4 | n`; `1/12` (`id=19`, `cuts=[3,8]` vs reversed `[1,5]`) combines a `4 | n` cut-3 error (`15/81` at `n=4`) with an exponentially rare extreme-tail discrepancy `7n/4 < S < 2n` (`5/243` at `n=5`, `<5e-4` at `n>=10`) missed by 2,048 uniform draws.",
+      "cases": [
+        {
+          "instance_id": 19,
+          "task": "threshold",
+          "teacher_out_perm": [
+            2,
+            0,
+            1
+          ],
+          "teacher_param": [
+            3,
+            8
+          ],
+          "selected_query_width": 5,
+          "surviving_candidate_count": 6,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "threshold",
+            [
+              [
+                1,
+                0,
+                2
+              ],
+              1,
+              5
+            ]
+          ],
+          "failure_mechanism": "compound_mod4_cut3_tie_plus_exponential_extreme_tail_7n_over_4_lt_S_lt_2n",
+          "width4_counterexample": {
+            "raw_input": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "forecast_pred": 2,
+            "teacher_truth": 0
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 5,
+            "6": 6,
+            "7": 7,
+            "4": 16
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 18,
+          "width4_abstract_grid_81_mismatches": 16
+        },
+        {
+          "instance_id": 32,
+          "task": "rank",
+          "teacher_out_perm": [
+            2,
+            1,
+            0
+          ],
+          "teacher_param": 3,
+          "selected_query_width": 5,
+          "surviving_candidate_count": 2,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "quantile",
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              1,
+              null
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "forecast_pred": 0,
+            "teacher_truth": 1
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 36
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 36
+        },
+        {
+          "instance_id": 33,
+          "task": "rank",
+          "teacher_out_perm": [
+            2,
+            1,
+            0
+          ],
+          "teacher_param": 1,
+          "selected_query_width": 5,
+          "surviving_candidate_count": 2,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "quantile",
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              3,
+              null
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "forecast_pred": 0,
+            "teacher_truth": 1
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 36
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 36
+        },
+        {
+          "instance_id": 39,
+          "task": "threshold",
+          "teacher_out_perm": [
+            2,
+            0,
+            1
+          ],
+          "teacher_param": [
+            3,
+            5
+          ],
+          "selected_query_width": 9,
+          "surviving_candidate_count": 6,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "threshold",
+            [
+              [
+                1,
+                0,
+                2
+              ],
+              3,
+              5
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "forecast_pred": 0,
+            "teacher_truth": 1
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 32
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 32
+        },
+        {
+          "instance_id": 78,
+          "task": "rank",
+          "teacher_out_perm": [
+            2,
+            0,
+            1
+          ],
+          "teacher_param": 3,
+          "selected_query_width": 5,
+          "surviving_candidate_count": 2,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "quantile",
+            [
+              [
+                1,
+                0,
+                2
+              ],
+              1,
+              null
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "forecast_pred": 1,
+            "teacher_truth": 0
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 36
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 36
+        },
+        {
+          "instance_id": 145,
+          "task": "rank",
+          "teacher_out_perm": [
+            2,
+            0,
+            1
+          ],
+          "teacher_param": 3,
+          "selected_query_width": 5,
+          "surviving_candidate_count": 2,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "quantile",
+            [
+              [
+                1,
+                0,
+                2
+              ],
+              1,
+              null
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "forecast_pred": 1,
+            "teacher_truth": 0
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 36
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 36
+        },
+        {
+          "instance_id": 177,
+          "task": "rank",
+          "teacher_out_perm": [
+            2,
+            0,
+            1
+          ],
+          "teacher_param": 3,
+          "selected_query_width": 5,
+          "surviving_candidate_count": 2,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "quantile",
+            [
+              [
+                1,
+                0,
+                2
+              ],
+              1,
+              null
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              3,
+              3,
+              3,
+              0
+            ],
+            "forecast_pred": 1,
+            "teacher_truth": 0
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 36
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 36
+        },
+        {
+          "instance_id": 196,
+          "task": "rank",
+          "teacher_out_perm": [
+            2,
+            0,
+            1
+          ],
+          "teacher_param": 3,
+          "selected_query_width": 5,
+          "surviving_candidate_count": 2,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "quantile",
+            [
+              [
+                1,
+                0,
+                2
+              ],
+              1,
+              null
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "forecast_pred": 1,
+            "teacher_truth": 0
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 36
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 36
+        },
+        {
+          "instance_id": 212,
+          "task": "threshold",
+          "teacher_out_perm": [
+            2,
+            0,
+            1
+          ],
+          "teacher_param": [
+            3,
+            7
+          ],
+          "selected_query_width": 5,
+          "surviving_candidate_count": 6,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "threshold",
+            [
+              [
+                1,
+                0,
+                2
+              ],
+              1,
+              5
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              3,
+              3,
+              3,
+              1
+            ],
+            "forecast_pred": 2,
+            "teacher_truth": 0
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 20
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 20
+        },
+        {
+          "instance_id": 270,
+          "task": "rank",
+          "teacher_out_perm": [
+            1,
+            2,
+            0
+          ],
+          "teacher_param": 3,
+          "selected_query_width": 5,
+          "surviving_candidate_count": 2,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "quantile",
+            [
+              [
+                0,
+                2,
+                1
+              ],
+              1,
+              null
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              3,
+              0,
+              0,
+              0
+            ],
+            "forecast_pred": 0,
+            "teacher_truth": 1
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 36
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 36
+        },
+        {
+          "instance_id": 302,
+          "task": "rank",
+          "teacher_out_perm": [
+            1,
+            2,
+            0
+          ],
+          "teacher_param": 3,
+          "selected_query_width": 5,
+          "surviving_candidate_count": 2,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "quantile",
+            [
+              [
+                0,
+                2,
+                1
+              ],
+              1,
+              null
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              0,
+              5,
+              5,
+              5
+            ],
+            "forecast_pred": 0,
+            "teacher_truth": 1
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 36
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 36
+        },
+        {
+          "instance_id": 311,
+          "task": "rank",
+          "teacher_out_perm": [
+            2,
+            0,
+            1
+          ],
+          "teacher_param": 1,
+          "selected_query_width": 5,
+          "surviving_candidate_count": 2,
+          "was_singleton_survivor": false,
+          "wrong_forecast_program": [
+            "quantile",
+            [
+              [
+                1,
+                0,
+                2
+              ],
+              3,
+              null
+            ]
+          ],
+          "failure_mechanism": "exact_mod4_periodicity_zero_errors_at_all_widths_not_div_by_4",
+          "width4_counterexample": {
+            "raw_input": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "forecast_pred": 0,
+            "teacher_truth": 2
+          },
+          "per_width_abstract_grid_mismatches_n1_to_7": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "4": 36
+          },
+          "exhaustive_non_mul4_widths_1_2_3_5_6_7_inputs_checked": 3198,
+          "exhaustive_non_mul4_mismatches": 0,
+          "width4_abstract_grid_81_mismatches": 36
+        }
+      ]
+    },
+    "stress_96_out_of_grammar_audit": {
+      "total_singleton_verdicts": 48,
+      "incorrect_singleton_verdicts_on_finite_suite": 32,
+      "dormant_twin_singleton_traps_at_1e6": 16,
+      "by_stress_family": {
+        "alarm": {
+          "instances": 16,
+          "incompatible_local_declined": 0,
+          "singleton_verdicts": 16,
+          "finite_suite_passes": 0,
+          "universal_law_matches": 0,
+          "incorrect_singleton_verdicts_on_finite_suite": 16,
+          "dormant_horizon_singleton_traps": 0
+        },
+        "delay": {
+          "instances": 16,
+          "incompatible_local_declined": 0,
+          "singleton_verdicts": 16,
+          "finite_suite_passes": 0,
+          "universal_law_matches": 0,
+          "incorrect_singleton_verdicts_on_finite_suite": 16,
+          "dormant_horizon_singleton_traps": 0
+        },
+        "noise": {
+          "instances": 16,
+          "incompatible_local_declined": 16,
+          "singleton_verdicts": 0,
+          "finite_suite_passes": 0,
+          "universal_law_matches": 0,
+          "incorrect_singleton_verdicts_on_finite_suite": 0,
+          "dormant_horizon_singleton_traps": 0
+        },
+        "twin": {
+          "instances": 16,
+          "incompatible_local_declined": 0,
+          "singleton_verdicts": 16,
+          "finite_suite_passes": 16,
+          "universal_law_matches": 0,
+          "incorrect_singleton_verdicts_on_finite_suite": 0,
+          "dormant_horizon_singleton_traps": 16
+        },
+        "offgrid": {
+          "instances": 16,
+          "incompatible_local_declined": 0,
+          "singleton_verdicts": 0,
+          "finite_suite_passes": 0,
+          "universal_law_matches": 0,
+          "incorrect_singleton_verdicts_on_finite_suite": 0,
+          "dormant_horizon_singleton_traps": 0
+        },
+        "hidden": {
+          "instances": 16,
+          "incompatible_local_declined": 16,
+          "singleton_verdicts": 0,
+          "finite_suite_passes": 0,
+          "universal_law_matches": 0,
+          "incorrect_singleton_verdicts_on_finite_suite": 0,
+          "dormant_horizon_singleton_traps": 0
+        }
+      }
+    }
+  },
+  "panel3_fixed_five_control_and_separated_timings_216_core": {
+    "pre_oracle_freeze_sha256": "efa9f1b4d133abe2676fe06abb5745275583bb73850a69b681c127da3d193525",
+    "arms": {
+      "random5": {
+        "correct_universal_laws": 165,
+        "questions_purchased": 167,
+        "total_queried_positions": 835,
+        "single_survivor_count": 98
+      },
+      "five": {
+        "correct_universal_laws": 177,
+        "questions_purchased": 167,
+        "total_queried_positions": 835,
+        "single_survivor_count": 138
+      },
+      "variable": {
+        "correct_universal_laws": 179,
+        "questions_purchased": 167,
+        "total_queried_positions": 817,
+        "single_survivor_count": 138
+      }
+    },
+    "variable_vs_fixed_five_wins_losses": [
+      4,
+      2
+    ],
+    "separated_offline_and_service_timings_ms_host_specific": {
+      "candidate_generation_ms": 57.992,
+      "fixed_five_query_planning_ms": 3.021,
+      "variable_width_3_to_9_query_planning_ms": 257.777,
+      "variable_over_fixed_five_planning_cost_ratio": 85.33,
+      "oracle_observation_service_ms": 4.025,
+      "universal_certification_ms": 0.542
+    }
+  },
+  "ad210q_two_rival_three_port_sanity_check": {
+    "scope_fence": "Two-rival diagnostic sanity check ONLY: both candidate rules were already known prior to selecting the 1-bit probe.",
+    "k2_all_4096_pairs_identical": true,
+    "k3_total_matrix_pairs": 262144,
+    "k3_separating_pairs": 36864,
+    "uniform_random_separation_probability": 0.140625,
+    "minimal_edge_probe": {
+      "A_mask": 4,
+      "A_edge": "0->2",
+      "B_mask": 128,
+      "B_edge": "2->1"
+    },
+    "observed_bit": 1,
+    "eliminated_rival": "endpoint_restricted_len_src_j_dst_lt_3"
+  },
+  "lean4_formal_identities": {
+    "path": "scratch/leancheck/PhaseAD211QQuantileIdentities.lean",
+    "sha256": "59264db49d2c036abd13558ef23a8a23823e2f778f951bd97f16f0b3aa595aa1",
+    "theorems_proved": [
+      "rank_index_formula_equiv",
+      "reversed_ceil_mean_eq_flipped_floor_mean",
+      "threshold_4_8_eq_floor_mean",
+      "reversed_quartile_coincides_iff_not_dvd_four",
+      "reversed_quartile_gap_at_mul_four",
+      "panel2_test_widths_miss_quartile_reversal",
+      "odd_cut_tie_impossible_when_not_dvd_four"
+    ]
+  },
+  "packet_archive_cross_check": {
+    "inspected": true,
+    "sha256sums_entries_verified": 83,
+    "locked_decision_hashes_byte_identical": true
+  }
+}

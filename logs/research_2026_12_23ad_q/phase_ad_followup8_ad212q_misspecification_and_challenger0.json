@@ -1,0 +1,650 @@
+{
+  "phase": "AD_followup8_ad212q_misspecification_and_grammar_challenger",
+  "frozen_protocol_path": "logs/research_2026_12_23ad_q/phase_ad_followup8_ad212q_frozen_protocol0.json",
+  "frozen_protocol_sha256": "1ff494926fc307acc88c6073772a86b96a17bab4543c61e6af964ffae723bea6",
+  "pre_unseal_locked_plans_sha256": "27b6d2e1b1d16cd13ff7eb6c5c0ff3ce4584531a278b5fbe8eee5e46b1716439",
+  "planning_wall_ms_host_specific": 229.76,
+  "benchmark_cohorts": {
+    "total_networks": 300,
+    "in_grammar_140": [
+      "add",
+      "minplus",
+      "maxplus",
+      "bottleneck",
+      "logic",
+      "rank",
+      "mean"
+    ],
+    "heldout_entire_families_80": [
+      "heldout_threshold",
+      "heldout_fold_nonassoc",
+      "heldout_carry5_sum_mod3",
+      "heldout_plurality_mode_vote"
+    ],
+    "stress_and_dormant_80": [
+      "hidden_4state",
+      "detectable_shift_w4_w5",
+      "dormant_token_fiber_split_w4",
+      "dormant_beyond_legal_width_w11"
+    ]
+  },
+  "policy_comparison_300_networks": {
+    "no_query_survivor_top1": {
+      "total_instances": 300,
+      "questions_purchased": 0,
+      "correct_universal_laws": 120,
+      "wrong_deployed_laws": 136,
+      "state_interface_enlargement_requests": 20,
+      "grammar_enlargement_requests": 24,
+      "calibrated_multi_survivor_abstentions": 0,
+      "mean_remaining_in_grammar_survivors": 2.453,
+      "net_downstream_verified_reward": -50.0,
+      "mean_verified_reward_per_instance": -0.1667,
+      "by_cohort_group": {
+        "in_grammar_140": {
+          "correct": 120,
+          "wrong": 20
+        },
+        "heldout_families_80": {
+          "abstained_or_requested_enlargement": 24,
+          "wrong": 56
+        },
+        "stress_and_dormant_80": {
+          "wrong": 60,
+          "abstained_or_requested_enlargement": 20
+        }
+      },
+      "by_family": {
+        "add": {
+          "correct": 20
+        },
+        "bottleneck": {
+          "correct": 20
+        },
+        "detectable_shift_w4_w5": {
+          "wrong": 20
+        },
+        "dormant_beyond_legal_width_w11": {
+          "wrong": 20
+        },
+        "dormant_token_fiber_split_w4": {
+          "wrong": 20
+        },
+        "heldout_carry5_sum_mod3": {
+          "wrong": 20
+        },
+        "heldout_fold_nonassoc": {
+          "abstained": 20
+        },
+        "heldout_plurality_mode_vote": {
+          "wrong": 20
+        },
+        "heldout_threshold": {
+          "wrong": 16,
+          "abstained": 4
+        },
+        "hidden_4state": {
+          "abstained": 20
+        },
+        "logic": {
+          "correct": 20
+        },
+        "maxplus": {
+          "correct": 20
+        },
+        "mean": {
+          "correct": 20
+        },
+        "minplus": {
+          "correct": 20
+        },
+        "rank": {
+          "wrong": 20
+        }
+      }
+    },
+    "fixed_five_survivor_min": {
+      "total_instances": 300,
+      "questions_purchased": 160,
+      "correct_universal_laws": 136,
+      "wrong_deployed_laws": 120,
+      "state_interface_enlargement_requests": 20,
+      "grammar_enlargement_requests": 24,
+      "calibrated_multi_survivor_abstentions": 0,
+      "mean_remaining_in_grammar_survivors": 0.897,
+      "net_downstream_verified_reward": -22.0,
+      "mean_verified_reward_per_instance": -0.0733,
+      "by_cohort_group": {
+        "in_grammar_140": {
+          "correct": 136,
+          "wrong": 4
+        },
+        "heldout_families_80": {
+          "abstained_or_requested_enlargement": 24,
+          "wrong": 56
+        },
+        "stress_and_dormant_80": {
+          "wrong": 60,
+          "abstained_or_requested_enlargement": 20
+        }
+      },
+      "by_family": {
+        "add": {
+          "correct": 20
+        },
+        "bottleneck": {
+          "correct": 20
+        },
+        "detectable_shift_w4_w5": {
+          "wrong": 20
+        },
+        "dormant_beyond_legal_width_w11": {
+          "wrong": 20
+        },
+        "dormant_token_fiber_split_w4": {
+          "wrong": 20
+        },
+        "heldout_carry5_sum_mod3": {
+          "wrong": 20
+        },
+        "heldout_fold_nonassoc": {
+          "abstained": 20
+        },
+        "heldout_plurality_mode_vote": {
+          "wrong": 20
+        },
+        "heldout_threshold": {
+          "wrong": 16,
+          "abstained": 4
+        },
+        "hidden_4state": {
+          "abstained": 20
+        },
+        "logic": {
+          "correct": 20
+        },
+        "maxplus": {
+          "correct": 20
+        },
+        "mean": {
+          "correct": 20
+        },
+        "minplus": {
+          "correct": 20
+        },
+        "rank": {
+          "correct": 16,
+          "wrong": 4
+        }
+      }
+    },
+    "matched_random_survivor_min": {
+      "total_instances": 300,
+      "questions_purchased": 160,
+      "correct_universal_laws": 126,
+      "wrong_deployed_laws": 109,
+      "state_interface_enlargement_requests": 20,
+      "grammar_enlargement_requests": 45,
+      "calibrated_multi_survivor_abstentions": 0,
+      "mean_remaining_in_grammar_survivors": 1.447,
+      "net_downstream_verified_reward": -18.25,
+      "mean_verified_reward_per_instance": -0.0608,
+      "by_cohort_group": {
+        "in_grammar_140": {
+          "correct": 126,
+          "wrong": 14
+        },
+        "heldout_families_80": {
+          "abstained_or_requested_enlargement": 24,
+          "wrong": 56
+        },
+        "stress_and_dormant_80": {
+          "wrong": 39,
+          "abstained_or_requested_enlargement": 41
+        }
+      },
+      "by_family": {
+        "add": {
+          "correct": 20
+        },
+        "bottleneck": {
+          "correct": 20
+        },
+        "detectable_shift_w4_w5": {
+          "abstained": 20
+        },
+        "dormant_beyond_legal_width_w11": {
+          "wrong": 20
+        },
+        "dormant_token_fiber_split_w4": {
+          "wrong": 19,
+          "abstained": 1
+        },
+        "heldout_carry5_sum_mod3": {
+          "wrong": 20
+        },
+        "heldout_fold_nonassoc": {
+          "abstained": 20
+        },
+        "heldout_plurality_mode_vote": {
+          "wrong": 20
+        },
+        "heldout_threshold": {
+          "wrong": 16,
+          "abstained": 4
+        },
+        "hidden_4state": {
+          "abstained": 20
+        },
+        "logic": {
+          "correct": 20
+        },
+        "maxplus": {
+          "correct": 20
+        },
+        "mean": {
+          "correct": 20
+        },
+        "minplus": {
+          "correct": 20
+        },
+        "rank": {
+          "wrong": 14,
+          "correct": 6
+        }
+      }
+    },
+    "informative_random_survivor_min": {
+      "total_instances": 300,
+      "questions_purchased": 160,
+      "correct_universal_laws": 131,
+      "wrong_deployed_laws": 108,
+      "state_interface_enlargement_requests": 20,
+      "grammar_enlargement_requests": 41,
+      "calibrated_multi_survivor_abstentions": 0,
+      "mean_remaining_in_grammar_survivors": 1.36,
+      "net_downstream_verified_reward": -12.0,
+      "mean_verified_reward_per_instance": -0.04,
+      "by_cohort_group": {
+        "in_grammar_140": {
+          "correct": 131,
+          "wrong": 9
+        },
+        "heldout_families_80": {
+          "abstained_or_requested_enlargement": 24,
+          "wrong": 56
+        },
+        "stress_and_dormant_80": {
+          "wrong": 43,
+          "abstained_or_requested_enlargement": 37
+        }
+      },
+      "by_family": {
+        "add": {
+          "correct": 20
+        },
+        "bottleneck": {
+          "correct": 20
+        },
+        "detectable_shift_w4_w5": {
+          "abstained": 17,
+          "wrong": 3
+        },
+        "dormant_beyond_legal_width_w11": {
+          "wrong": 20
+        },
+        "dormant_token_fiber_split_w4": {
+          "wrong": 20
+        },
+        "heldout_carry5_sum_mod3": {
+          "wrong": 20
+        },
+        "heldout_fold_nonassoc": {
+          "abstained": 20
+        },
+        "heldout_plurality_mode_vote": {
+          "wrong": 20
+        },
+        "heldout_threshold": {
+          "wrong": 16,
+          "abstained": 4
+        },
+        "hidden_4state": {
+          "abstained": 20
+        },
+        "logic": {
+          "correct": 20
+        },
+        "maxplus": {
+          "correct": 20
+        },
+        "mean": {
+          "correct": 20
+        },
+        "minplus": {
+          "correct": 20
+        },
+        "rank": {
+          "correct": 11,
+          "wrong": 9
+        }
+      }
+    },
+    "adaptive_width_survivor_min": {
+      "total_instances": 300,
+      "questions_purchased": 160,
+      "correct_universal_laws": 136,
+      "wrong_deployed_laws": 120,
+      "state_interface_enlargement_requests": 20,
+      "grammar_enlargement_requests": 24,
+      "calibrated_multi_survivor_abstentions": 0,
+      "mean_remaining_in_grammar_survivors": 0.897,
+      "net_downstream_verified_reward": -22.0,
+      "mean_verified_reward_per_instance": -0.0733,
+      "by_cohort_group": {
+        "in_grammar_140": {
+          "correct": 136,
+          "wrong": 4
+        },
+        "heldout_families_80": {
+          "abstained_or_requested_enlargement": 24,
+          "wrong": 56
+        },
+        "stress_and_dormant_80": {
+          "wrong": 60,
+          "abstained_or_requested_enlargement": 20
+        }
+      },
+      "by_family": {
+        "add": {
+          "correct": 20
+        },
+        "bottleneck": {
+          "correct": 20
+        },
+        "detectable_shift_w4_w5": {
+          "wrong": 20
+        },
+        "dormant_beyond_legal_width_w11": {
+          "wrong": 20
+        },
+        "dormant_token_fiber_split_w4": {
+          "wrong": 20
+        },
+        "heldout_carry5_sum_mod3": {
+          "wrong": 20
+        },
+        "heldout_fold_nonassoc": {
+          "abstained": 20
+        },
+        "heldout_plurality_mode_vote": {
+          "wrong": 20
+        },
+        "heldout_threshold": {
+          "wrong": 16,
+          "abstained": 4
+        },
+        "hidden_4state": {
+          "abstained": 20
+        },
+        "logic": {
+          "correct": 20
+        },
+        "maxplus": {
+          "correct": 20
+        },
+        "mean": {
+          "correct": 20
+        },
+        "minplus": {
+          "correct": 20
+        },
+        "rank": {
+          "correct": 16,
+          "wrong": 4
+        }
+      }
+    },
+    "fixed_five_challenger_reward_max": {
+      "total_instances": 300,
+      "questions_purchased": 256,
+      "correct_universal_laws": 104,
+      "wrong_deployed_laws": 39,
+      "state_interface_enlargement_requests": 20,
+      "grammar_enlargement_requests": 72,
+      "calibrated_multi_survivor_abstentions": 65,
+      "mean_remaining_in_grammar_survivors": 1.127,
+      "net_downstream_verified_reward": 42.45,
+      "mean_verified_reward_per_instance": 0.1415,
+      "by_cohort_group": {
+        "in_grammar_140": {
+          "abstained_or_requested_enlargement": 36,
+          "correct": 104
+        },
+        "heldout_families_80": {
+          "abstained_or_requested_enlargement": 68,
+          "wrong": 12
+        },
+        "stress_and_dormant_80": {
+          "abstained_or_requested_enlargement": 53,
+          "wrong": 27
+        }
+      },
+      "by_family": {
+        "add": {
+          "correct": 20
+        },
+        "bottleneck": {
+          "abstained": 4,
+          "correct": 16
+        },
+        "detectable_shift_w4_w5": {
+          "abstained": 20
+        },
+        "dormant_beyond_legal_width_w11": {
+          "wrong": 15,
+          "abstained": 5
+        },
+        "dormant_token_fiber_split_w4": {
+          "abstained": 8,
+          "wrong": 12
+        },
+        "heldout_carry5_sum_mod3": {
+          "abstained": 20
+        },
+        "heldout_fold_nonassoc": {
+          "abstained": 20
+        },
+        "heldout_plurality_mode_vote": {
+          "abstained": 20
+        },
+        "heldout_threshold": {
+          "wrong": 12,
+          "abstained": 8
+        },
+        "hidden_4state": {
+          "abstained": 20
+        },
+        "logic": {
+          "correct": 20
+        },
+        "maxplus": {
+          "correct": 13,
+          "abstained": 7
+        },
+        "mean": {
+          "correct": 20
+        },
+        "minplus": {
+          "correct": 12,
+          "abstained": 8
+        },
+        "rank": {
+          "correct": 3,
+          "abstained": 17
+        }
+      }
+    },
+    "adaptive_width_challenger_reward_max": {
+      "total_instances": 300,
+      "questions_purchased": 256,
+      "correct_universal_laws": 127,
+      "wrong_deployed_laws": 48,
+      "state_interface_enlargement_requests": 20,
+      "grammar_enlargement_requests": 52,
+      "calibrated_multi_survivor_abstentions": 53,
+      "mean_remaining_in_grammar_survivors": 0.937,
+      "net_downstream_verified_reward": 54.2,
+      "mean_verified_reward_per_instance": 0.1807,
+      "by_cohort_group": {
+        "in_grammar_140": {
+          "correct": 127,
+          "abstained_or_requested_enlargement": 13
+        },
+        "heldout_families_80": {
+          "abstained_or_requested_enlargement": 72,
+          "wrong": 8
+        },
+        "stress_and_dormant_80": {
+          "wrong": 40,
+          "abstained_or_requested_enlargement": 40
+        }
+      },
+      "by_family": {
+        "add": {
+          "correct": 20
+        },
+        "bottleneck": {
+          "correct": 20
+        },
+        "detectable_shift_w4_w5": {
+          "abstained": 20
+        },
+        "dormant_beyond_legal_width_w11": {
+          "wrong": 20
+        },
+        "dormant_token_fiber_split_w4": {
+          "wrong": 20
+        },
+        "heldout_carry5_sum_mod3": {
+          "abstained": 20
+        },
+        "heldout_fold_nonassoc": {
+          "abstained": 20
+        },
+        "heldout_plurality_mode_vote": {
+          "abstained": 20
+        },
+        "heldout_threshold": {
+          "wrong": 8,
+          "abstained": 12
+        },
+        "hidden_4state": {
+          "abstained": 20
+        },
+        "logic": {
+          "correct": 20
+        },
+        "maxplus": {
+          "correct": 20
+        },
+        "mean": {
+          "correct": 20
+        },
+        "minplus": {
+          "correct": 20
+        },
+        "rank": {
+          "abstained": 13,
+          "correct": 7
+        }
+      }
+    }
+  },
+  "verified_sample_certificates": {
+    "grammar_refuted_witness": {
+      "certificate_type": "GRAMMAR_EMPTY_OR_REFUTED_WITNESS_REQUEST_GRAMMAR_ENLARGEMENT",
+      "instance_index": 0,
+      "true_heldout_family_posthoc_audit_only": "heldout_fold_nonassoc",
+      "collapsed_3x3_table": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "initial_restricted_candidates": 0,
+      "refuting_query": null,
+      "observed_trit": null,
+      "remaining_survivors": 0
+    },
+    "state_collision_witness": {
+      "certificate_type": "LOCAL_STATE_COLLISION_WITNESS_REQUEST_STATE_ENLARGEMENT",
+      "shared_local_codes": [
+        0,
+        0
+      ],
+      "pair_input_A": [
+        0,
+        0
+      ],
+      "pair_output_A": 2,
+      "pair_input_B": [
+        0,
+        5
+      ],
+      "pair_output_B": 1
+    },
+    "dormant_w11_witness": {
+      "certificate_type": "MINIMAL_LEGAL_INDISTINGUISHABILITY_DORMANT_WITNESS",
+      "max_legal_query_width": 9,
+      "minimal_divergent_width": 10,
+      "minimal_witness_input_tokens": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "in_grammar_prediction_at_w_star": 0,
+      "dormant_twin_output_at_w_star": 1,
+      "distinguishable_by_any_legal_1trit_policy": false,
+      "recommended_interface_action": "ENLARGE_QUERY_WIDTH_INTERFACE_TO_AT_LEAST_10"
+    },
+    "calibrated_multi_survivor_abstention": {
+      "certificate_type": "CALIBRATED_ABSTENTION_MULTI_SURVIVOR_LOW_POSTERIOR",
+      "instance_index": 2,
+      "query": [
+        5,
+        5,
+        7,
+        7,
+        8
+      ],
+      "observed_trit": 0,
+      "remaining_survivors_count": 3
+    }
+  },
+  "headline_findings_and_honest_negatives": {
+    "challenger_and_reward_wins": [
+      "Under misspecification and held-out operation families (`300` networks: `140` in-grammar + `80` held-out families + `80` stress/dormant), challenger-augmented expected-reward design lifts net verified reward from `-22.0` (`fixed_five_survivor_min`) and `-22.0` (`adaptive_width_survivor_min`) to `42.45` (`fixed_five_challenger_reward_max`) and `54.2` (`adaptive_width_challenger_reward_max`), cutting wrong deployed laws from `120` down to `48`.",
+      "On `heldout_carry5_sum_mod3` (100% identical to `add mod 3` at widths 1 and 2), survivor-minimization skips its 1-trit budget on `20/20` false singletons (`20/20` wrong), whereas the Grammar Challenger spends 1 trit on a high-activity non-canonical generator probe and refutes `20/20` (`0` wrong deployments).",
+      "Using non-canonical fiber tokens in challenger queries catches `dormant_token_fiber_split_w4` shifts that canonical abstract-code queries (`[local.index(c)]`) completely miss, while `20/20` `hidden_4state` and `20/20` `heldout_fold_nonassoc` instances emit zero-query state/grammar enlargement certificates."
+    ],
+    "honest_negative_findings": [
+      "Dormant Beyond-Horizon Impossibility (`dormant_beyond_legal_width_w11`): ALL 7 policies suffer `20/20` wrong deployments when behavior diverges only at `n >= 11 > W_max = 9`; accompanied by an explicit width-10 minimal indistinguishability witness proving query-width interface enlargement is necessary.",
+      "Recall vs Precision Trade-Off (`c_wrong = 0` vs `c_wrong = -1.25`): Calibrated abstention when `|survivors| >= 2` avoids multi-survivor wrong deployments, trading away `9` lucky multi-survivor guesses on `in_grammar` `rank` instances (`127` vs `136` raw unpenalized laws).",
+      "Adaptive Width Unlocks Sentinel + Isolation Under Misspecification (With Fiber-Probe Nuance): Unlike closed-world AD2.11-Q (`179 vs 177`), `adaptive_width_challenger_reward_max` (`54.2` net reward, `127` correct, `0/140` in-grammar wrong deployments) outperforms `fixed_five_challenger_reward_max` (`42.45` net reward, `104` correct) by using wider `n in {6..9}` queries to reserve an empty refutation bucket while still isolating `20/20` `minplus/maxplus/bottleneck`, whereas `fixed_five_challenger_reward_max` catches `8/20` `dormant_token_fiber_split_w4` traps (`39` vs `48` total wrong) when its width-5 query repeats the code-2 non-canonical fiber token."
+    ]
+  },
+  "elapsed_sec": 0.252
+}

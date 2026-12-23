@@ -1,0 +1,29 @@
+# Handoff 2026-12-23-1: Phase AD Follow-Up 7 & 8 — `AD2.11-Q` One-Trit Selection Audit & Lean 4 `4 ∣ n` Proofs, `AD2.10-Q` Two-Rival Probe, and `AD2.12-Q` Grammar Challenger Under Misspecification
+
+## Branch & Governance Status
+- **Review Branch:** `feat/phase-ad211q-ad212q-one-trit-and-misspecification` (branched from `feat/phase-ad26q-ad29q-audit-and-layer-discovery` at `0e612bf80bd77575a3e14bea5c5fbc269a2b7a29`, preserving `feat/phase-ad26q-ad29q-audit-and-layer-discovery` at `0e612bf8`, `feat/phase-ad-hidden-interactions-and-audit` at `650aab5c`, and all historical Phase AD / Follow-Up 1–6 receipts bit-identical).
+- **Track & Scope Fence:** Mathematical discovery and active experiment design only — zero language modeling, zero transformer training, zero attention/looped-transformer code. Carbon's separate `AD2.4–AD2.8` proposal bank remains `still_open` and untouched; PR #33 remains `OPEN` / unmerged (`autoMergeRequest: null`); Mod-5 promotion hold remains active; `qserve.py` and sibling `../axiom` remain untouched; private packet archives remain outside Git.
+
+## Summary of Delivered Artifacts & Verified Results
+
+1. **`AD2.11-Q` Clean-Room Replication, 12 Width-Four Failure Audit, Fixed-Five Control, & `AD2.10-Q` Two-Rival Check (`llmopt/weightspace/phase_ad_followup7_ad211q_audit_and_replication.py`, `scratch/leancheck/PhaseAD211QQuantileIdentities.lean`):**
+   - **Strict Public-Only Freeze & Single-Call Isolation:** Verified `83/83` `SHA256SUMS` entries and reproduced all 3 panels (`840` instances) from public `(9, 81)` short tapes alone, matching archived `locked.json`, `extra_locked.json`, and `five_locked.json` SHA-256 digests byte-for-byte before unsealing isolated `OneShotSingleTritOracle` instances (`RuntimeError` verified on any second call).
+   - **Exact Audit of All 12 Panel-2 Width-Four Failures (`195 -> 183`) & Positive Identities in Lean 4 (`PhaseAD211QQuantileIdentities.lean`, `0` `sorry`):**
+     - Zero of the 12 downgraded forecasts was a singleton survivor (`9` `rank` had `2` survivors, `3` `threshold` had `6` survivors; `139/139` core singletons remained universally correct, whereas `32/48` stress singletons failed on `[10,17,33,65]` and `16/48` `twin` failed at dormant horizon $10^6$).
+     - Machine-checked in Lean 4 that `(n - 1)/4 = n - 1 - (3n - 1)/4 ↔ ¬(4 ∣ n)` and that odd-cut ties `4S = (2m + 1)n` cannot occur when `¬(4 ∣ n)`: `11 / 12` failures (`9` `rank` + `2` odd-cut `threshold` `[3,5], [3,7]`) have **`0` mismatches across ALL $3^n$ inputs at every non-multiple-of-4 width** (`10 ≡ 2`, `17, 33, 65 ≡ 1 mod 4`), while `1 / 12` (`id = 19`, `cuts = [3, 8]` vs reversed `[1, 5]`) combines a `4 ∣ n` cut-3 tie (`15/81` at $n = 4$) with an exponentially rare tail discrepancy `7n/4 < S < 2n` (`5/243` at $n = 5$, `< 5e-4` at $n \ge 10$). Also proved all positive equivalence identities (`(nq+3)/4 - 1 = (nq-1)/4`, reversed ternary ceiling = flipped floor mean, `[4, 8]` two-threshold = floor mean) in Lean 4.
+   - **Fixed-Five Control & Separated Timing:** Reproduced `random5 = 165`, `five = 177`, `variable = 179 / 216` (`4W/2L`, `+0.93 pp [-1.39, +3.24]`, `138` vs `138` singletons, `835` vs `817` positions), timing candidate generation separately from `fixed5` and `variable_3..9` planning (`~40x` higher planning cost for variable width) and pricing observations (`0.1796` reward-units/trit break-even on Panel 2).
+   - **`AD2.10-Q` Two-Rival Three-Port Graph Probe:** Confirmed `4,096/4,096` $k = 2$ agreement and `36,864 / 262,144 = 9 / 64 = 14.0625%` $k = 3$ disagreement on `0 -> 1` (minimal probe `A = 4 [0->2]`, `B = 128 [2->1]`, `y = 1`), scoped strictly as a two-rival sanity check where both hypotheses were already known.
+
+2. **`AD2.12-Q` Grammar Challenger, Held-Out Operation Families, & Dormant Indistinguishability (`llmopt/weightspace/phase_ad_followup8_ad212q_misspecification_and_challenger.py`):**
+   - Pre-frozen protocol (`logs/research_2026_12_23ad_q/phase_ad_followup8_ad212q_frozen_protocol0.json`) evaluated across `300` networks (`140` in-grammar + `80` entire held-out families [`threshold`, non-associative `fold`, `carry5_sum_mod3`, `plurality_mode_vote`] + `80` out-of-interface/shift/dormant [`hidden_4state`, `detectable_shift_w4_w5`, `dormant_token_fiber_split_w4`, `dormant_beyond_legal_width_w11`]).
+   - **Key Finding:** Closed-world survivor-count minimization (`fixed_five_survivor_min` `-22.0`, `adaptive_width_survivor_min` `-22.0`, `120` wrong deployments) populates all 3 response buckets (`b_0, b_1, b_2 > 0`), leaving `0` empty sentinel buckets and losing downstream verified reward even to `informative_random_survivor_min` (`-12.0`, `41` grammar refutations) and `matched_random_survivor_min` (`-18.25`, `45` refutations).
+   - **Challenger + Expected-Reward Design:** Lifts net verified reward to **`+42.45`** (`fixed_five_challenger_reward_max`: `104` correct, `39` wrong, `72` grammar refutations) and **`+54.20`** (`adaptive_width_challenger_reward_max`: `127` correct, `48` wrong, **`0 / 140` in-grammar wrong deployments**), catching `20/20` `heldout_carry5_sum_mod3` false singletons, `20/20` `heldout_plurality_mode_vote`, and `20/20` `detectable_shift_w4_w5` targets while emitting explicit state-collision, grammar-refutation, calibrated-abstention, and width-10 minimal dormant-indistinguishability witnesses.
+   - **Honest Negatives Preserved:** `0 / 20` detection across all 7 legal policies on `dormant_beyond_legal_width_w11` (`n >= 11 > W_max = 9`), and raw unpenalized recall trade-off (`127` vs `136` when `c_wrong = 0`).
+
+## Verification Commands
+```bash
+lake --dir scratch/leancheck build PhaseAD29QPortAutomata PhaseAD211QQuantileIdentities
+.venv/bin/python scripts/verify_coverage_inventory.py
+.venv/bin/python scripts/verify_width_claim_registry.py
+.venv/bin/pytest tests/test_path_hygiene.py tests/test_phase_ad_followup_ad26q_to_ad29q.py tests/test_phase_ad_followup_ad211q_ad212q.py
+```

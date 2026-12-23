@@ -58,3 +58,6 @@ name = "PhaseAD3CenteringProofs"
 
 [[lean_lib]]
 name = "PhaseAD29QPortAutomata"
+
+[[lean_lib]]
+name = "PhaseAD211QQuantileIdentities"

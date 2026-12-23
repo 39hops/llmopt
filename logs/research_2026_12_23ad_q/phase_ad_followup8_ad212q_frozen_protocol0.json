@@ -1,0 +1,63 @@
+{
+  "protocol_id": "PHASE_AD_FOLLOWUP8_AD212Q_FROZEN_MISSPECIFICATION_AND_CHALLENGER_PROTOCOL_V1",
+  "frozen_before_teacher_unsealing": true,
+  "scope_fence": {
+    "focus": "mathematical_discovery_under_grammar_misspecification_and_dormant_indistinguishability",
+    "language_modeling": false,
+    "transformer_training": false,
+    "attention_or_looped_transformer": false
+  },
+  "public_interface_and_budget": {
+    "given_short_tapes": ["all_9_length1_answers", "all_81_length2_answers"],
+    "additional_active_budget_trits": 1,
+    "legal_query_widths": [3, 4, 5, 6, 7, 8, 9],
+    "single_call_oracle_isolation": true,
+    "decisions_frozen_before_unsealing": true
+  },
+  "learner_restricted_candidate_grammar": {
+    "included_families": [
+      "add",
+      "minplus",
+      "maxplus",
+      "bottleneck",
+      "logic",
+      "rank",
+      "mean"
+    ],
+    "entire_held_out_core_families_excluded_from_learner": [
+      "threshold",
+      "fold"
+    ],
+    "entire_unseen_held_out_families_excluded_from_learner": [
+      "carry5_sum_mod3",
+      "plurality_mode_vote"
+    ],
+    "stress_and_dormant_families_excluded_from_learner": [
+      "hidden_4state",
+      "detectable_shift_w4_w5",
+      "dormant_beyond_legal_width_w11",
+      "dormant_token_fiber_split_w4"
+    ]
+  },
+  "downstream_verified_reward_schedule": {
+    "correct_universal_law_reward": 1.0,
+    "wrong_deployed_law_penalty": -1.25,
+    "calibrated_abstention_or_enlargement_request_reward": 0.0,
+    "additional_trit_observation_cost": -0.05
+  },
+  "required_certificates_under_misspecification": [
+    "LOCAL_STATE_COLLISION_WITNESS_REQUEST_STATE_ENLARGEMENT",
+    "GRAMMAR_EMPTY_OR_REFUTED_WITNESS_REQUEST_GRAMMAR_ENLARGEMENT",
+    "CALIBRATED_ABSTENTION_MULTI_SURVIVOR_LOW_POSTERIOR",
+    "MINIMAL_LEGAL_INDISTINGUISHABILITY_DORMANT_WITNESS"
+  ],
+  "compared_same_budget_baselines": [
+    "no_query_survivor_top1",
+    "fixed_five_survivor_min",
+    "matched_random_survivor_min",
+    "informative_random_survivor_min",
+    "adaptive_width_survivor_min",
+    "fixed_five_challenger_reward_max",
+    "adaptive_width_challenger_reward_max"
+  ]
+}
