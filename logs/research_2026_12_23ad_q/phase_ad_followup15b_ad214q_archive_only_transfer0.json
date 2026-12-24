@@ -1,0 +1,80 @@
+{
+  "experiment": "phase_ad_followup15b_ad214q_archive_only_transfer",
+  "raw_bank_access_prohibited_and_unimported": true,
+  "human_specifications_supplied_no_goal_inference_claimed": true,
+  "verified_against_stage1_frozen_archive_digests": true,
+  "word_objective_evaluations_checked_across_8_goals": 1119883968,
+  "total_layer_suffix_checks_stage1_plus_stage2": 640080,
+  "stage2_layer_suffix_checks": 355600,
+  "stage2_layer_suffix_mismatches": 0,
+  "distinct_objective_classes_of_7112": {
+    "final": 6886,
+    "ever": 3077,
+    "last4": 7097,
+    "first": 3083,
+    "odd": 3712,
+    "returned": 2269,
+    "flip": 919,
+    "turns": 4952
+  },
+  "joint_final_and_turns_distinct_pairs_of_7112": 7112,
+  "joint_final_and_turns_injective_on_7112": true,
+  "binary_reversal_exceeds_3way_final_peak_states_count": 2748,
+  "postfreeze_objective_state_and_transition_summaries": {
+    "first": {
+      "median_peak_states": 9,
+      "min_peak_states": 1,
+      "max_peak_states": 16,
+      "live_register_bits_at_median": 4,
+      "median_theoretical_packed_transition_bits": 561
+    },
+    "odd": {
+      "median_peak_states": 10,
+      "min_peak_states": 1,
+      "max_peak_states": 24,
+      "live_register_bits_at_median": 4,
+      "median_theoretical_packed_transition_bits": 486
+    },
+    "returned": {
+      "median_peak_states": 5,
+      "min_peak_states": 1,
+      "max_peak_states": 16,
+      "live_register_bits_at_median": 3,
+      "median_theoretical_packed_transition_bits": 249
+    },
+    "flip": {
+      "median_peak_states": 19,
+      "min_peak_states": 1,
+      "max_peak_states": 68,
+      "live_register_bits_at_median": 5,
+      "median_theoretical_packed_transition_bits": 1074
+    },
+    "turns": {
+      "median_peak_states": 23,
+      "min_peak_states": 8,
+      "max_peak_states": 58,
+      "live_register_bits_at_median": 5,
+      "median_theoretical_packed_transition_bits": 1485
+    }
+  },
+  "frequency_preserving_256_network_shuffle_controls": {
+    "networks_tested": 256,
+    "shuffled_final_strictly_larger_than_original_of_256": 256,
+    "original_median_peak_states_subset256": {
+      "final": 25.0,
+      "odd": 10.0,
+      "flip": 21.0
+    },
+    "shuffled_median_peak_states_subset256": {
+      "final": 2069.0,
+      "odd": 644.0,
+      "flip": 715.5
+    }
+  },
+  "transfer_arrays_digests": {
+    "stats_raw_sha256": "9aa30a58c3121066be38d2a1e77706e0fcc9c4fa9c4854b8820b86f6c151aabb",
+    "goals_raw_sha256": "863c6988955d76187650d10a78a629a7d23c816bfcdc5162cd7805b92811cb94",
+    "metrics_raw_sha256": "294211a4c2e0b171ce2e610a90aeaf524ba865918c7c979cc6a21a2e6e422784"
+  },
+  "wall_s": 60.777
+}

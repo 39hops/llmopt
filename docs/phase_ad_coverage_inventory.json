@@ -10,7 +10,7 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 65,
+    "total_claims": 68,
     "by_theme": {
       "precision": 4,
       "phase_rotations": 2,
@@ -19,15 +19,15 @@
       "koopman_and_latent_computation": 3,
       "structured_models": 3,
       "mathematical_widths": 12,
-      "arithmetic": 30,
+      "arithmetic": 33,
       "memory": 3
     },
     "by_classification": {
-      "implemented": 19,
-      "independently_replayed": 18,
+      "implemented": 20,
+      "independently_replayed": 19,
       "incomplete": 2,
       "superseded": 8,
-      "failed": 11,
+      "failed": 12,
       "blocked": 2,
       "still_open": 5
     },
@@ -584,13 +584,14 @@
     {
       "phase": "AD",
       "coverage_tier": "FULL_PER_CLAIM_MACHINE_AUDITED",
-      "test_files_count": 8,
+      "test_files_count": 9,
       "test_files": [
         "tests/test_phase_ad0_to_ad3.py",
         "tests/test_phase_ad4_to_ad9.py",
         "tests/test_phase_ad_followup_ad210q_ad212q_ad213q.py",
         "tests/test_phase_ad_followup_ad211q_ad212q.py",
         "tests/test_phase_ad_followup_ad213q_comparison_and_ad214q.py",
+        "tests/test_phase_ad_followup_ad214q_and_ad215q.py",
         "tests/test_phase_ad_followup_ad21_ad23.py",
         "tests/test_phase_ad_followup_ad24_ad25.py",
         "tests/test_phase_ad_followup_ad26q_to_ad29q.py"
@@ -606,7 +607,8 @@
         "docs/handoffs/2026-12-23-0-phase-ad26q-ad29q-audit-and-layer-discovery.md",
         "docs/handoffs/2026-12-23-1-phase-ad211q-ad212q-one-trit-and-misspecification.md",
         "docs/handoffs/2026-12-23-2-phase-ad210q-ad212q-ad213q-complete-closure.md",
-        "docs/handoffs/2026-12-23-3-phase-ad213q-audit-and-precomparison-ad214q.md"
+        "docs/handoffs/2026-12-23-3-phase-ad213q-audit-and-precomparison-ad214q.md",
+        "docs/handoffs/2026-12-23-4-phase-ad214q-verification-and-ad215q-long-horizon.md"
       ],
       "claim_ledgers": [
         "docs/phase_ad_coverage_inventory.json"
@@ -1524,6 +1526,76 @@
       "historical_replacement": null,
       "owner": "Carbon (llmopt/weightspace)",
       "receipt_sha256": "80923a8869cb788ef98c036bec16ebc8a1c092b3dbf41813639c991aecd86e4e"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP15_AD214Q_CLEANROOM_TRANSDUCER_AND_SIDEINFO",
+      "theme": "arithmetic",
+      "subtheme": "finite_horizon_prefix_transducers_and_conditional_sideinfo",
+      "phase": "AD",
+      "requested_experiment": "Reconstruct the `7,112` distinct `AD2.13-Q` teachers (`061146dc...`), freeze the Stage-1 prefix-transducer archive (`7f8023f3`) before post-freeze transfer (`phase_ad_followup15b`, zero raw-bank imports), verify all `640,080` (`284,480 + 355,600`) layer counts (`0..9`) against raw suffix equivalence, verify `7,056` profile ties (`0` arc-emission conflicts), Network `170` `000` vs `012` (`3 -> 4` live bits), `(final, turns)` `7,112/7,112` joint injectivity, solver-free `30 / 6 / 3` conditional shorter-probe budgets + Lean 4 7-member binary-branching theorem, all `234` active trees (`-39.42%` `12`-word & `-37.54%` `16`-fresh-word `returned` probe savings), and lazy single-path objective evaluation without a full `7,112` objective table.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup15a_ad214q_stage1_archive_freeze.py",
+        "llmopt/weightspace/phase_ad_followup15b_ad214q_archive_only_transfer.py",
+        "llmopt/weightspace/phase_ad_followup15c_ad214q_sideinfo_and_active_trees.py",
+        "scratch/leancheck/PhaseAD214QFiniteHorizonMinimization.lean"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad214q_and_ad215q.py"
+      ],
+      "replay_command": "lake --dir scratch/leancheck build PhaseAD214QFiniteHorizonMinimization && .venv/bin/pytest tests/test_phase_ad_followup_ad214q_and_ad215q.py",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup15c_ad214q_sideinfo_and_active_trees0.json",
+      "assumptions": "Stage-1 archive frozen at Commit 1 (`7f8023f3`) before Stage-2 transfer; new specifications explicitly framed as human-supplied (zero goal inference from labels claimed); conditional `30 / 6 / 3` shorter-probe budgets strictly conditioned on a known full length-9 table.",
+      "evidence_tier": "LEAN4_KERNEL_STAGE1_FROZEN_ARCHIVE_AND_CLEANROOM_VERIFICATION",
+      "outcome": "Matched `bank.npy` (`061146dc...`) and `dev.npy` (`868be672...`), verified `640,080` layer suffix checks (`0` mismatches across `1,119,883,968` word-objective outputs), `7,056` profile ties (`0` arc-emission conflicts), Network `170` `000` vs `012` (`8 -> 9` states, `3 -> 4` live bits), `(final, turns)` `7,112/7,112` joint injectivity, `2,748` `flip > final` networks, `256`-network shuffle explosions (`25 -> 2,069.0`, `10 -> 644.0`, `21 -> 715.5`), exact solver-free `30 / 6 / 3` conditional budgets (`738` and `555` probes, Lean-proved depth-3 lower bound on `5` binary-only 7-member groups), `234/234` certified trees (`0` inconsistent decisions), `-39.42%` (`12` words, `5,008/5,067` rare positives vs `98.02%` constant-`no` base rate) and `-37.54%` (`16` fresh words x `3` fresh grids) `returned` probe savings, and `3.39x` fewer candidate evaluations (`2.96x` wall speedup) via lazy post-split4 survivor-only single-path evaluation.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.14-Q + Carbon Clean-Room Verification",
+      "receipt_sha256": "7976f9b31643832eada148dcce00df782f9ede8f6fe1a759b73c0df9695c9718"
+    },
+    {
+      "claim_id": "CLM_AD214Q_DIRECT_PREDICTION_AND_54_OUTSIDE_NEGATIVES",
+      "theme": "arithmetic",
+      "subtheme": "cross_answer_splitting_direct_and_openworld_negatives",
+      "phase": "AD",
+      "requested_experiment": "Test whether objective-aware cross-answer splitting (`mode 3`) improves certified accuracy over unweighted `balance + early consensus` (`mode 1`) on fine-grained direct output objectives (`final`, `one`, `first_one`, `turns_one`, `flip_one`) or avoids false consensus on the `54` excluded position-dependent outside rules.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup15c_ad214q_sideinfo_and_active_trees.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad214q_and_ad215q.py"
+      ],
+      "replay_command": ".venv/bin/pytest tests/test_phase_ad_followup_ad214q_and_ad215q.py",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup15c_ad214q_sideinfo_and_active_trees0.json",
+      "assumptions": "`<= 16` shorter probes (`lengths 3..8`) on `7,112` dictionary rules and `54` excluded position-dependent outside rules (`162` runs across 3 grids).",
+      "evidence_tier": "EMPIRICAL_NEGATIVE_CONFIRMED",
+      "outcome": "FAILED / HONEST NEGATIVES PRESERVED: While `mode 3` wins strongly on coarse invariant `returned` (`92.92% @ 7.29 -> 98.82% @ 4.42`), it certifies FEWER networks than `mode 1` on direct predictions (`6,086.89 -> 6,063.14` on 12-word `final`, `6,117.56 -> 6,086.33` on 16 fresh words, `6,097.67 -> 6,057.33` on `one`, `6,055.33 -> 5,972.67` on `flip_one`) and increases false consensus on the `54` excluded position-dependent rules from `4 / 162` (`mode 1`) to `10 / 162` (`mode 3`) with `0 / 162` outside refutations without a dedicated refutation probe.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.14-Q + Carbon Independent Audit",
+      "receipt_sha256": "7976f9b31643832eada148dcce00df782f9ede8f6fe1a759b73c0df9695c9718"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP16_AD215Q_LONG_HORIZON_INCREMENTAL_COMPOSITION",
+      "theme": "arithmetic",
+      "subtheme": "long_horizon_monitor_composition_without_3H_and_certificates",
+      "phase": "AD",
+      "requested_experiment": "Execute `AD2.15-Q` strictly after Stage-1 freeze (`7f8023f3`): compile compressed Mealy machines (`128`-network panel) and compose post-freeze stream monitors (`M1..M4`), single-pass reversal flip (`NL1`, `f(w) != f(w^rev)`), and half-horizon repeat (`NL2a/NL2b`) at horizons `H in {14, 18, 24, 30, 48}` without `3^H` input expansion; cross-check against exhaustive `3^H` compilation on `H = 7..11`; verify Lean-backed polynomial-size minimality certificates (`PhaseAD214QFiniteHorizonMinimization.lean`); price break-even `Q*`; and test mandatory pre-promotion refutation probes on an open-world `H = 24` task.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup16_ad215q_long_horizon_monitor_composition.py",
+        "scratch/leancheck/PhaseAD214QFiniteHorizonMinimization.lean"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad214q_and_ad215q.py"
+      ],
+      "replay_command": "lake --dir scratch/leancheck build PhaseAD214QFiniteHorizonMinimization && .venv/bin/python -m llmopt.weightspace.phase_ad_followup16_ad215q_long_horizon_monitor_composition",
+      "receipt_path": "logs/research_2026_12_23ad_q/phase_ad_followup16_ad215q_long_horizon_monitor_composition0.json",
+      "assumptions": "Post-freeze objectives chosen strictly after Commit 1 (`7f8023f3`); signed-count integer clipping horizon explicitly scoped (`max_signed_horizon = 56 >= H_max = 48`); exponential `3^(H/2)` live-state lower bound on half-horizon equality reported as a genuine nonlocal wall rather than hidden.",
+      "evidence_tier": "LEAN4_CERTIFICATE_SOUNDNESS_AND_LONG_HORIZON_BENCHMARK",
+      "outcome": "Matched exhaustive `3^H` compilation across `H = 7..11` with `0` layer-width or output mismatches (`31.35x` speedup at `H = 11`); compiled and standalone-certified `128` networks through `H = 48` (`3^48 ~ 7.98e22` inputs, `4/4` corrupted certificates rejected fail-closed), automatically telescoping `M3` (`33 == 33` median live states at `H = 18..48`, `Q* = 580..1,529`), compiling single-pass `NL1` reversal at `H = 24` (`3^24 ~ 2.82e11` inputs, median `5` live states, `240` bytes, `Q* = 2,904`), separating `NL2a` input half-repeat (`27, 81, 243, 729 = 3^(H/2)`) from `NL2b` linear running-sum `Z_3`-quotient (`9, 27, 81, 243 = 3^(H/2 - 1)`) and nonlinear Net `170` (`17, 46, 113, 287`), and cutting open-world `H = 24` wrong promotions `19 -> 12 -> 9 -> 6` (`-68.4%`, `0/60` in-pool false alarms) via `collision_plus_1_long_horizon_refutation_probe`.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (scratch/leancheck + llmopt/weightspace)",
+      "receipt_sha256": "2a7c69d3eca5c533d8e2621cc046fc4cb083212f3303e97609be3cf3198c863d"
     },
     {
       "claim_id": "CLM_AD7_VERIFIER_BOUNDARY_V1_FIXTURES",
