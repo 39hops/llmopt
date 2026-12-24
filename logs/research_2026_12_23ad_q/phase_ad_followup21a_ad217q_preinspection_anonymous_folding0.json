@@ -1,0 +1,1726 @@
+{
+  "experiment": "phase_ad_followup21a_ad217q_preinspection_anonymous_folding",
+  "pre_inspection_provenance": {
+    "ad217q_sources_or_results_inspected": false,
+    "zero_counter_commutation_inverse_or_phase_hints": true,
+    "solver_script_sha256": "45810787b0c9739e8a30c307a9056b9f936b7bb25444aecf8310d0ab187f7d4c",
+    "lean4_proof_module": "scratch/leancheck/PhaseAD216QAndAD217QCoordinateAndFoldingProofs.lean",
+    "lean4_proof_sha256": "f2accc5c6656517a9801cceb85f598d6001977e16d340c021746ff2697a14cf7",
+    "horizon": 1000000000
+  },
+  "bounded_6774_summary": {
+    "total_cases": 6774,
+    "baseline_match": 6589,
+    "reduced_to_width_W": 185,
+    "certified_excluded": 0,
+    "unsolved_budget_or_open": 0,
+    "power_of_two_bit_crossings": 51,
+    "exclusion_breakdown": {},
+    "method_breakdown": {
+      "anchor_bipartite_kernel_alignment": 150,
+      "periodic_congruence_fold_p1": 35,
+      "stationary_quotient": 6589
+    },
+    "paired_two_symbol_evaluated": 0,
+    "paired_achieves_le_one_symbol_W": 0,
+    "paired_achieves_exact_two_step_W_pair": 0,
+    "mean_solve_us": 1639.0,
+    "max_search_nodes": 729
+  },
+  "six_prior_challenges_summary": {
+    "total_cases": 6,
+    "baseline_match": 0,
+    "reduced_to_width_W": 6,
+    "certified_excluded": 0,
+    "unsolved_budget_or_open": 0,
+    "power_of_two_bit_crossings": 6,
+    "exclusion_breakdown": {},
+    "method_breakdown": {
+      "anchor_bipartite_kernel_alignment": 6
+    },
+    "paired_two_symbol_evaluated": 0,
+    "paired_achieves_le_one_symbol_W": 0,
+    "paired_achieves_exact_two_step_W_pair": 0,
+    "mean_solve_us": 2369.22,
+    "max_search_nodes": 8
+  },
+  "six_prior_challenges_witnesses": [
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 12,
+      "stationary_baseline_W": 12,
+      "exact_peak_W": 8,
+      "best_one_table_W": 8,
+      "power_of_two_bit_crossing": true,
+      "bits_before": 4,
+      "bits_after": 3,
+      "status": "reduced_to_width_W",
+      "method": "anchor_bipartite_kernel_alignment",
+      "exclusion_kind": null,
+      "exclusion_detail": {},
+      "search_nodes": 8,
+      "joint_period": 3,
+      "h_A": 3,
+      "h_B": 2,
+      "paired_two_symbol_fallback": null,
+      "solve_us": 2396.38,
+      "table": [
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          6,
+          1,
+          4
+        ],
+        [
+          5,
+          2,
+          7
+        ],
+        [
+          7,
+          3,
+          4
+        ],
+        [
+          1,
+          4,
+          6
+        ],
+        [
+          6,
+          5,
+          4
+        ],
+        [
+          4,
+          6,
+          1
+        ],
+        [
+          4,
+          7,
+          1
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        0,
+        2,
+        0,
+        2,
+        2,
+        1
+      ],
+      "bank_index": 170
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 12,
+      "stationary_baseline_W": 12,
+      "exact_peak_W": 8,
+      "best_one_table_W": 8,
+      "power_of_two_bit_crossing": true,
+      "bits_before": 4,
+      "bits_after": 3,
+      "status": "reduced_to_width_W",
+      "method": "anchor_bipartite_kernel_alignment",
+      "exclusion_kind": null,
+      "exclusion_detail": {},
+      "search_nodes": 8,
+      "joint_period": 3,
+      "h_A": 3,
+      "h_B": 2,
+      "paired_two_symbol_fallback": null,
+      "solve_us": 2338.33,
+      "table": [
+        [
+          6,
+          0,
+          4
+        ],
+        [
+          2,
+          1,
+          5
+        ],
+        [
+          5,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          1,
+          5,
+          2
+        ],
+        [
+          2,
+          6,
+          3
+        ],
+        [
+          2,
+          7,
+          5
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "bank_index": 171
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 12,
+      "stationary_baseline_W": 12,
+      "exact_peak_W": 8,
+      "best_one_table_W": 8,
+      "power_of_two_bit_crossing": true,
+      "bits_before": 4,
+      "bits_after": 3,
+      "status": "reduced_to_width_W",
+      "method": "anchor_bipartite_kernel_alignment",
+      "exclusion_kind": null,
+      "exclusion_detail": {},
+      "search_nodes": 8,
+      "joint_period": 3,
+      "h_A": 3,
+      "h_B": 2,
+      "paired_two_symbol_fallback": null,
+      "solve_us": 2375.62,
+      "table": [
+        [
+          2,
+          0,
+          6
+        ],
+        [
+          4,
+          1,
+          5
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          4,
+          3,
+          5
+        ],
+        [
+          5,
+          4,
+          1
+        ],
+        [
+          1,
+          5,
+          4
+        ],
+        [
+          4,
+          6,
+          7
+        ],
+        [
+          1,
+          7,
+          4
+        ]
+      ],
+      "labels": [
+        1,
+        0,
+        0,
+        2,
+        1,
+        2,
+        2,
+        0
+      ],
+      "bank_index": 174
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 12,
+      "stationary_baseline_W": 12,
+      "exact_peak_W": 8,
+      "best_one_table_W": 8,
+      "power_of_two_bit_crossing": true,
+      "bits_before": 4,
+      "bits_after": 3,
+      "status": "reduced_to_width_W",
+      "method": "anchor_bipartite_kernel_alignment",
+      "exclusion_kind": null,
+      "exclusion_detail": {},
+      "search_nodes": 8,
+      "joint_period": 3,
+      "h_A": 3,
+      "h_B": 2,
+      "paired_two_symbol_fallback": null,
+      "solve_us": 2366.38,
+      "table": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          7,
+          5,
+          1
+        ],
+        [
+          6,
+          3,
+          2
+        ],
+        [
+          2,
+          6,
+          3
+        ],
+        [
+          5,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          5
+        ],
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          6,
+          3,
+          7
+        ]
+      ],
+      "labels": [
+        2,
+        0,
+        2,
+        0,
+        1,
+        2,
+        1,
+        1
+      ],
+      "bank_index": 205
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 12,
+      "stationary_baseline_W": 12,
+      "exact_peak_W": 8,
+      "best_one_table_W": 8,
+      "power_of_two_bit_crossing": true,
+      "bits_before": 4,
+      "bits_after": 3,
+      "status": "reduced_to_width_W",
+      "method": "anchor_bipartite_kernel_alignment",
+      "exclusion_kind": null,
+      "exclusion_detail": {},
+      "search_nodes": 8,
+      "joint_period": 3,
+      "h_A": 3,
+      "h_B": 2,
+      "paired_two_symbol_fallback": null,
+      "solve_us": 2359.21,
+      "table": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          7,
+          2,
+          1
+        ],
+        [
+          6,
+          5,
+          2
+        ],
+        [
+          5,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          6,
+          5
+        ],
+        [
+          5,
+          2,
+          6
+        ],
+        [
+          2,
+          6,
+          7
+        ]
+      ],
+      "labels": [
+        2,
+        0,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "bank_index": 206
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 12,
+      "stationary_baseline_W": 12,
+      "exact_peak_W": 8,
+      "best_one_table_W": 8,
+      "power_of_two_bit_crossing": true,
+      "bits_before": 4,
+      "bits_after": 3,
+      "status": "reduced_to_width_W",
+      "method": "anchor_bipartite_kernel_alignment",
+      "exclusion_kind": null,
+      "exclusion_detail": {},
+      "search_nodes": 8,
+      "joint_period": 3,
+      "h_A": 3,
+      "h_B": 2,
+      "paired_two_symbol_fallback": null,
+      "solve_us": 2379.38,
+      "table": [
+        [
+          5,
+          6,
+          0
+        ],
+        [
+          2,
+          7,
+          1
+        ],
+        [
+          7,
+          3,
+          2
+        ],
+        [
+          2,
+          7,
+          3
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          4,
+          1,
+          6
+        ],
+        [
+          3,
+          2,
+          7
+        ]
+      ],
+      "labels": [
+        2,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0
+      ],
+      "bank_index": 209
+    }
+  ],
+  "exploratory_512_counters_summary": {
+    "total_cases": 512,
+    "baseline_match": 267,
+    "reduced_to_width_W": 245,
+    "certified_excluded": 0,
+    "unsolved_budget_or_open": 0,
+    "power_of_two_bit_crossings": 228,
+    "exclusion_breakdown": {},
+    "method_breakdown": {
+      "anchor_bipartite_kernel_alignment": 231,
+      "periodic_congruence_fold_p1": 14,
+      "stationary_quotient": 267
+    },
+    "paired_two_symbol_evaluated": 0,
+    "paired_achieves_le_one_symbol_W": 0,
+    "paired_achieves_exact_two_step_W_pair": 0,
+    "mean_solve_us": 2330.2,
+    "max_search_nodes": 166
+  },
+  "spotlight_counters_226_and_420": {
+    "counter_226": {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 25,
+      "stationary_baseline_W": 25,
+      "exact_peak_W": 8,
+      "best_one_table_W": 8,
+      "power_of_two_bit_crossing": true,
+      "bits_before": 5,
+      "bits_after": 3,
+      "status": "reduced_to_width_W",
+      "method": "periodic_congruence_fold_p1",
+      "exclusion_kind": null,
+      "exclusion_detail": {},
+      "search_nodes": 0,
+      "joint_period": 5,
+      "h_A": 8,
+      "h_B": 3,
+      "paired_two_symbol_fallback": null,
+      "solve_us": 1386.67,
+      "table": [
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          5,
+          5,
+          1
+        ],
+        [
+          3,
+          3,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          7,
+          7,
+          4
+        ],
+        [
+          4,
+          4,
+          5
+        ],
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          6,
+          6,
+          7
+        ]
+      ],
+      "labels": [
+        0,
+        6,
+        2,
+        4,
+        1,
+        5,
+        9,
+        8
+      ]
+    },
+    "counter_420": {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 4,
+      "stationary_baseline_W": 4,
+      "exact_peak_W": 2,
+      "best_one_table_W": 2,
+      "power_of_two_bit_crossing": true,
+      "bits_before": 2,
+      "bits_after": 1,
+      "status": "reduced_to_width_W",
+      "method": "periodic_congruence_fold_p1",
+      "exclusion_kind": null,
+      "exclusion_detail": {},
+      "search_nodes": 0,
+      "joint_period": 2,
+      "h_A": 2,
+      "h_B": 0,
+      "paired_two_symbol_fallback": null,
+      "solve_us": 428.54,
+      "table": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        3
+      ]
+    }
+  },
+  "novel_400_anonymous_holdout_overall": {
+    "total_cases": 400,
+    "baseline_match": 202,
+    "reduced_to_width_W": 54,
+    "certified_excluded": 133,
+    "unsolved_budget_or_open": 11,
+    "power_of_two_bit_crossings": 44,
+    "exclusion_breakdown": {
+      "complete_alignment_search": 2,
+      "incompatible_equality_signature": 27,
+      "output_conflict": 104
+    },
+    "method_breakdown": {
+      "anchor_bipartite_kernel_alignment": 51,
+      "complete_alignment_search": 2,
+      "incompatible_equality_signature": 27,
+      "output_conflict": 104,
+      "periodic_congruence_fold_p3": 3,
+      "stationary_fallback": 11,
+      "stationary_quotient": 196,
+      "trivial_width_1": 6
+    },
+    "paired_two_symbol_evaluated": 144,
+    "paired_achieves_le_one_symbol_W": 25,
+    "paired_achieves_exact_two_step_W_pair": 25,
+    "mean_solve_us": 9458.56,
+    "max_search_nodes": 9963
+  },
+  "novel_400_by_family": {
+    "F1_anon_random_graphs": {
+      "total_cases": 100,
+      "baseline_match": 96,
+      "reduced_to_width_W": 0,
+      "certified_excluded": 4,
+      "unsolved_budget_or_open": 0,
+      "power_of_two_bit_crossings": 0,
+      "exclusion_breakdown": {
+        "output_conflict": 4
+      },
+      "method_breakdown": {
+        "output_conflict": 4,
+        "stationary_quotient": 96
+      },
+      "paired_two_symbol_evaluated": 4,
+      "paired_achieves_le_one_symbol_W": 0,
+      "paired_achieves_exact_two_step_W_pair": 0,
+      "mean_solve_us": 762.59,
+      "max_search_nodes": 27
+    },
+    "F2_anon_clocks_and_bipartite": {
+      "total_cases": 100,
+      "baseline_match": 56,
+      "reduced_to_width_W": 4,
+      "certified_excluded": 29,
+      "unsolved_budget_or_open": 11,
+      "power_of_two_bit_crossings": 4,
+      "exclusion_breakdown": {
+        "complete_alignment_search": 2,
+        "incompatible_equality_signature": 26,
+        "output_conflict": 1
+      },
+      "method_breakdown": {
+        "anchor_bipartite_kernel_alignment": 1,
+        "complete_alignment_search": 2,
+        "incompatible_equality_signature": 26,
+        "output_conflict": 1,
+        "periodic_congruence_fold_p3": 3,
+        "stationary_fallback": 11,
+        "stationary_quotient": 50,
+        "trivial_width_1": 6
+      },
+      "paired_two_symbol_evaluated": 40,
+      "paired_achieves_le_one_symbol_W": 25,
+      "paired_achieves_exact_two_step_W_pair": 25,
+      "mean_solve_us": 845.16,
+      "max_search_nodes": 216
+    },
+    "F3_anon_lagged_readouts": {
+      "total_cases": 100,
+      "baseline_match": 0,
+      "reduced_to_width_W": 0,
+      "certified_excluded": 100,
+      "unsolved_budget_or_open": 0,
+      "power_of_two_bit_crossings": 0,
+      "exclusion_breakdown": {
+        "incompatible_equality_signature": 1,
+        "output_conflict": 99
+      },
+      "method_breakdown": {
+        "incompatible_equality_signature": 1,
+        "output_conflict": 99
+      },
+      "paired_two_symbol_evaluated": 100,
+      "paired_achieves_le_one_symbol_W": 0,
+      "paired_achieves_exact_two_step_W_pair": 0,
+      "mean_solve_us": 34286.17,
+      "max_search_nodes": 9963
+    },
+    "F4_anon_permuted_group_walks": {
+      "total_cases": 100,
+      "baseline_match": 50,
+      "reduced_to_width_W": 50,
+      "certified_excluded": 0,
+      "unsolved_budget_or_open": 0,
+      "power_of_two_bit_crossings": 40,
+      "exclusion_breakdown": {},
+      "method_breakdown": {
+        "anchor_bipartite_kernel_alignment": 50,
+        "stationary_quotient": 50
+      },
+      "paired_two_symbol_evaluated": 0,
+      "paired_achieves_le_one_symbol_W": 0,
+      "paired_achieves_exact_two_step_W_pair": 0,
+      "mean_solve_us": 1940.3,
+      "max_search_nodes": 31
+    }
+  },
+  "sample_holdout_full_witnesses": [
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 28,
+      "stationary_baseline_W": 28,
+      "exact_peak_W": 27,
+      "best_one_table_W": 28,
+      "power_of_two_bit_crossing": false,
+      "bits_before": 5,
+      "bits_after": 5,
+      "status": "certified_excluded",
+      "method": "output_conflict",
+      "exclusion_kind": "output_conflict",
+      "exclusion_detail": {
+        "nodes": 27,
+        "interior_tables_tested": 1,
+        "collision_witnesses": 27,
+        "anchor_step": 7
+      },
+      "search_nodes": 27,
+      "joint_period": 1,
+      "h_A": 6,
+      "h_B": 2,
+      "paired_two_symbol_fallback": {
+        "alphabet_size": 9,
+        "horizon_pairs": 500000000,
+        "two_step_lower_bound_W_pair": 27,
+        "paired_stationary_baseline_W": 28,
+        "paired_best_W": 28,
+        "paired_status": "certified_excluded",
+        "paired_achieves_le_1sym_W": false,
+        "paired_achieves_exact_W_pair": false,
+        "paired_table_entries_9x": 252,
+        "one_symbol_baseline_entries_3x": 84,
+        "requires_2symbol_input_buffer": true
+      },
+      "solve_us": 12399.5,
+      "table": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8
+        ],
+        [
+          8,
+          9,
+          10
+        ],
+        [
+          4,
+          11,
+          2
+        ],
+        [
+          12,
+          13,
+          7
+        ],
+        [
+          14,
+          11,
+          15
+        ],
+        [
+          16,
+          17,
+          2
+        ],
+        [
+          18,
+          2,
+          4
+        ],
+        [
+          17,
+          19,
+          20
+        ],
+        [
+          2,
+          15,
+          21
+        ],
+        [
+          13,
+          21,
+          13
+        ],
+        [
+          5,
+          22,
+          22
+        ],
+        [
+          16,
+          17,
+          14
+        ],
+        [
+          20,
+          23,
+          6
+        ],
+        [
+          11,
+          20,
+          15
+        ],
+        [
+          8,
+          12,
+          10
+        ],
+        [
+          13,
+          7,
+          17
+        ],
+        [
+          3,
+          6,
+          3
+        ],
+        [
+          12,
+          24,
+          11
+        ],
+        [
+          25,
+          20,
+          1
+        ],
+        [
+          24,
+          9,
+          3
+        ],
+        [
+          26,
+          4,
+          22
+        ],
+        [
+          23,
+          24,
+          11
+        ],
+        [
+          21,
+          1,
+          6
+        ],
+        [
+          8,
+          1,
+          6
+        ],
+        [
+          14,
+          27,
+          18
+        ],
+        [
+          10,
+          16,
+          26
+        ]
+      ],
+      "labels": [
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        2,
+        1
+      ],
+      "family": "F1_anon_random_graphs",
+      "case_id": 4
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 11,
+      "stationary_baseline_W": 11,
+      "exact_peak_W": 10,
+      "best_one_table_W": 11,
+      "power_of_two_bit_crossing": false,
+      "bits_before": 4,
+      "bits_after": 4,
+      "status": "certified_excluded",
+      "method": "output_conflict",
+      "exclusion_kind": "output_conflict",
+      "exclusion_detail": {
+        "nodes": 10,
+        "interior_tables_tested": 1,
+        "collision_witnesses": 10,
+        "anchor_step": 6
+      },
+      "search_nodes": 10,
+      "joint_period": 1,
+      "h_A": 5,
+      "h_B": 2,
+      "paired_two_symbol_fallback": {
+        "alphabet_size": 9,
+        "horizon_pairs": 500000000,
+        "two_step_lower_bound_W_pair": 10,
+        "paired_stationary_baseline_W": 11,
+        "paired_best_W": 11,
+        "paired_status": "certified_excluded",
+        "paired_achieves_le_1sym_W": false,
+        "paired_achieves_exact_W_pair": false,
+        "paired_table_entries_9x": 99,
+        "one_symbol_baseline_entries_3x": 33,
+        "requires_2symbol_input_buffer": true
+      },
+      "solve_us": 4755.04,
+      "table": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          4,
+          5
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          3,
+          6,
+          4
+        ],
+        [
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          6,
+          3
+        ],
+        [
+          8,
+          1,
+          8
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          9,
+          2,
+          1
+        ],
+        [
+          10,
+          2,
+          10
+        ],
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      "family": "F1_anon_random_graphs",
+      "case_id": 70
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 17,
+      "stationary_baseline_W": 17,
+      "exact_peak_W": 16,
+      "best_one_table_W": 17,
+      "power_of_two_bit_crossing": false,
+      "bits_before": 5,
+      "bits_after": 5,
+      "status": "certified_excluded",
+      "method": "output_conflict",
+      "exclusion_kind": "output_conflict",
+      "exclusion_detail": {
+        "nodes": 16,
+        "interior_tables_tested": 1,
+        "collision_witnesses": 16,
+        "anchor_step": 5
+      },
+      "search_nodes": 16,
+      "joint_period": 1,
+      "h_A": 4,
+      "h_B": 2,
+      "paired_two_symbol_fallback": {
+        "alphabet_size": 9,
+        "horizon_pairs": 500000000,
+        "two_step_lower_bound_W_pair": 16,
+        "paired_stationary_baseline_W": 17,
+        "paired_best_W": 17,
+        "paired_status": "certified_excluded",
+        "paired_achieves_le_1sym_W": false,
+        "paired_achieves_exact_W_pair": false,
+        "paired_table_entries_9x": 153,
+        "one_symbol_baseline_entries_3x": 51,
+        "requires_2symbol_input_buffer": true
+      },
+      "solve_us": 6887.0,
+      "table": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8
+        ],
+        [
+          9,
+          6,
+          1
+        ],
+        [
+          10,
+          11,
+          4
+        ],
+        [
+          10,
+          9,
+          7
+        ],
+        [
+          4,
+          12,
+          7
+        ],
+        [
+          5,
+          3,
+          9
+        ],
+        [
+          10,
+          6,
+          10
+        ],
+        [
+          3,
+          9,
+          13
+        ],
+        [
+          3,
+          1,
+          14
+        ],
+        [
+          3,
+          5,
+          3
+        ],
+        [
+          15,
+          12,
+          13
+        ],
+        [
+          11,
+          2,
+          16
+        ],
+        [
+          12,
+          12,
+          1
+        ],
+        [
+          8,
+          10,
+          6
+        ],
+        [
+          9,
+          2,
+          13
+        ]
+      ],
+      "labels": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "family": "F1_anon_random_graphs",
+      "case_id": 72
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 14,
+      "stationary_baseline_W": 14,
+      "exact_peak_W": 13,
+      "best_one_table_W": 14,
+      "power_of_two_bit_crossing": false,
+      "bits_before": 4,
+      "bits_after": 4,
+      "status": "certified_excluded",
+      "method": "output_conflict",
+      "exclusion_kind": "output_conflict",
+      "exclusion_detail": {
+        "nodes": 13,
+        "interior_tables_tested": 1,
+        "collision_witnesses": 13,
+        "anchor_step": 5
+      },
+      "search_nodes": 13,
+      "joint_period": 1,
+      "h_A": 4,
+      "h_B": 2,
+      "paired_two_symbol_fallback": {
+        "alphabet_size": 9,
+        "horizon_pairs": 500000000,
+        "two_step_lower_bound_W_pair": 13,
+        "paired_stationary_baseline_W": 14,
+        "paired_best_W": 14,
+        "paired_status": "certified_excluded",
+        "paired_achieves_le_1sym_W": false,
+        "paired_achieves_exact_W_pair": false,
+        "paired_table_entries_9x": 126,
+        "one_symbol_baseline_entries_3x": 42,
+        "requires_2symbol_input_buffer": true
+      },
+      "solve_us": 5690.25,
+      "table": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          6,
+          5
+        ],
+        [
+          7,
+          8,
+          2
+        ],
+        [
+          3,
+          9,
+          10
+        ],
+        [
+          5,
+          11,
+          5
+        ],
+        [
+          2,
+          9,
+          12
+        ],
+        [
+          5,
+          4,
+          12
+        ],
+        [
+          3,
+          3,
+          4
+        ],
+        [
+          7,
+          9,
+          6
+        ],
+        [
+          1,
+          6,
+          13
+        ],
+        [
+          2,
+          10,
+          10
+        ],
+        [
+          1,
+          10,
+          7
+        ],
+        [
+          5,
+          8,
+          1
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2
+      ],
+      "family": "F1_anon_random_graphs",
+      "case_id": 93
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 9,
+      "stationary_baseline_W": 9,
+      "exact_peak_W": 4,
+      "best_one_table_W": 9,
+      "power_of_two_bit_crossing": false,
+      "bits_before": 4,
+      "bits_after": 4,
+      "status": "certified_excluded",
+      "method": "incompatible_equality_signature",
+      "exclusion_kind": "incompatible_equality_signature",
+      "exclusion_detail": {
+        "subkind": "full_to_full_row_equality_mismatch",
+        "step_a": 2,
+        "step_b": 3,
+        "W": 4
+      },
+      "search_nodes": 0,
+      "joint_period": 2,
+      "h_A": 2,
+      "h_B": 2,
+      "paired_two_symbol_fallback": {
+        "alphabet_size": 9,
+        "horizon_pairs": 500000000,
+        "two_step_lower_bound_W_pair": 4,
+        "paired_stationary_baseline_W": 5,
+        "paired_best_W": 5,
+        "paired_status": "certified_excluded",
+        "paired_achieves_le_1sym_W": false,
+        "paired_achieves_exact_W_pair": false,
+        "paired_table_entries_9x": 45,
+        "one_symbol_baseline_entries_3x": 27,
+        "requires_2symbol_input_buffer": true
+      },
+      "solve_us": 1223.33,
+      "table": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          4,
+          7
+        ],
+        [
+          8,
+          3,
+          2
+        ],
+        [
+          3,
+          1,
+          8
+        ],
+        [
+          2,
+          8,
+          1
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          7,
+          6,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "family": "F2_anon_clocks_and_bipartite",
+      "case_id": 0
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 8,
+      "stationary_baseline_W": 8,
+      "exact_peak_W": 4,
+      "best_one_table_W": 8,
+      "power_of_two_bit_crossing": false,
+      "bits_before": 3,
+      "bits_after": 3,
+      "status": "certified_excluded",
+      "method": "incompatible_equality_signature",
+      "exclusion_kind": "incompatible_equality_signature",
+      "exclusion_detail": {
+        "subkind": "full_to_full_row_equality_mismatch",
+        "step_a": 2,
+        "step_b": 3,
+        "W": 4
+      },
+      "search_nodes": 0,
+      "joint_period": 2,
+      "h_A": 2,
+      "h_B": 1,
+      "paired_two_symbol_fallback": {
+        "alphabet_size": 9,
+        "horizon_pairs": 500000000,
+        "two_step_lower_bound_W_pair": 4,
+        "paired_stationary_baseline_W": 4,
+        "paired_best_W": 4,
+        "paired_status": "baseline_match",
+        "paired_achieves_le_1sym_W": true,
+        "paired_achieves_exact_W_pair": true,
+        "paired_table_entries_9x": 36,
+        "one_symbol_baseline_entries_3x": 24,
+        "requires_2symbol_input_buffer": true
+      },
+      "solve_us": 1139.62,
+      "table": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          3,
+          0
+        ],
+        [
+          6,
+          6,
+          7
+        ],
+        [
+          7,
+          7,
+          6
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          5,
+          0,
+          4
+        ],
+        [
+          0,
+          5,
+          3
+        ]
+      ],
+      "labels": [
+        0,
+        0,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      "family": "F2_anon_clocks_and_bipartite",
+      "case_id": 1
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 7,
+      "stationary_baseline_W": 6,
+      "exact_peak_W": 3,
+      "best_one_table_W": 6,
+      "power_of_two_bit_crossing": false,
+      "bits_before": 3,
+      "bits_after": 3,
+      "status": "certified_excluded",
+      "method": "incompatible_equality_signature",
+      "exclusion_kind": "incompatible_equality_signature",
+      "exclusion_detail": {
+        "subkind": "full_to_full_row_equality_mismatch",
+        "step_a": 1,
+        "step_b": 2,
+        "W": 3
+      },
+      "search_nodes": 0,
+      "joint_period": 2,
+      "h_A": 1,
+      "h_B": 2,
+      "paired_two_symbol_fallback": {
+        "alphabet_size": 9,
+        "horizon_pairs": 500000000,
+        "two_step_lower_bound_W_pair": 3,
+        "paired_stationary_baseline_W": 3,
+        "paired_best_W": 3,
+        "paired_status": "baseline_match",
+        "paired_achieves_le_1sym_W": true,
+        "paired_achieves_exact_W_pair": true,
+        "paired_table_entries_9x": 27,
+        "one_symbol_baseline_entries_3x": 18,
+        "requires_2symbol_input_buffer": true
+      },
+      "solve_us": 1082.54,
+      "table": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          4
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "labels": [
+        0,
+        2,
+        0,
+        1,
+        1,
+        2
+      ],
+      "family": "F2_anon_clocks_and_bipartite",
+      "case_id": 3
+    },
+    {
+      "horizon": 1000000000,
+      "alphabet_size": 3,
+      "raw_reachable_W": 12,
+      "stationary_baseline_W": 12,
+      "exact_peak_W": 5,
+      "best_one_table_W": 12,
+      "power_of_two_bit_crossing": false,
+      "bits_before": 4,
+      "bits_after": 4,
+      "status": "certified_excluded",
+      "method": "incompatible_equality_signature",
+      "exclusion_kind": "incompatible_equality_signature",
+      "exclusion_detail": {
+        "subkind": "full_to_full_row_equality_mismatch",
+        "step_a": 3,
+        "step_b": 4,
+        "W": 5
+      },
+      "search_nodes": 0,
+      "joint_period": 2,
+      "h_A": 3,
+      "h_B": 2,
+      "paired_two_symbol_fallback": {
+        "alphabet_size": 9,
+        "horizon_pairs": 500000000,
+        "two_step_lower_bound_W_pair": 5,
+        "paired_stationary_baseline_W": 7,
+        "paired_best_W": 7,
+        "paired_status": "certified_excluded",
+        "paired_achieves_le_1sym_W": false,
+        "paired_achieves_exact_W_pair": false,
+        "paired_table_entries_9x": 63,
+        "one_symbol_baseline_entries_3x": 36,
+        "requires_2symbol_input_buffer": true
+      },
+      "solve_us": 1327.88,
+      "table": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          0,
+          6,
+          7
+        ],
+        [
+          7,
+          0,
+          8
+        ],
+        [
+          3,
+          1,
+          9
+        ],
+        [
+          2,
+          10,
+          1
+        ],
+        [
+          10,
+          9,
+          2
+        ],
+        [
+          10,
+          9,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          6,
+          4,
+          0
+        ],
+        [
+          5,
+          11,
+          4
+        ],
+        [
+          9,
+          3,
+          10
+        ]
+      ],
+      "labels": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1
+      ],
+      "family": "F2_anon_clocks_and_bipartite",
+      "case_id": 5
+    }
+  ],
+  "wall_seconds": 19.812
+}

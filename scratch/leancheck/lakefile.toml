@@ -76,3 +76,6 @@ name = "PhaseAD214QFiniteHorizonMinimization"
 
 [[lean_lib]]
 name = "PhaseAD215QSignedCountersAndPeriodicPeaks"
+
+[[lean_lib]]
+name = "PhaseAD216QAndAD217QCoordinateAndFoldingProofs"

@@ -1,0 +1,53 @@
+{
+  "protocol_id": "phase_ad_followup22_ad218q_frozen_protocol_v1",
+  "frozen_before_ad217q_unpack": true,
+  "study": "AD2.18-Q Budgeted Adaptive Representation, Block-Reading, Minimal Width Relaxation (W+k), and Checkable Abstention",
+  "horizon_long": 1000000000,
+  "horizon_literal_stream": 8192,
+  "architecture_components": [
+    "1_small_candidate_generator",
+    "2_exact_verifier_and_impossibility_certifier",
+    "3_budgeted_cost_selector",
+    "4_reusable_executor"
+  ],
+  "action_menu": [
+    "A0_keep_current_stationary_machine",
+    "A1_change_encoding_width_W_1symbol",
+    "A2_read_two_symbol_block_9ary",
+    "A3_retain_additional_distinction_W_plus_k",
+    "A4_abstain_with_checkable_impossibility_or_budget_certificate"
+  ],
+  "width_relaxation_ladder_on_270_exclusions": {
+    "test_widths": "W+1, W+2, ..., up to W_stationary",
+    "record_smallest_useful_stationary_1symbol_width": true,
+    "require_exact_homomorphism_certificate_for_every_W_plus_k_reduction": true
+  },
+  "explicit_cost_accounting": {
+    "charge_table_construction_and_search_us": true,
+    "charge_two_symbol_block_buffering_and_9ary_table_entries": true,
+    "charge_stream_probe_for_unknown_input_format": true,
+    "probe_prefix_symbols": 128
+  },
+  "unseen_workload_families": [
+    "U1_nonperiodic_fibonacci_and_square_step_readouts",
+    "U2_sparse_delayed_k_lag_dependencies",
+    "U3_arbitrary_incompressible_literal_streams",
+    "U4_recursive_billion_horizon_unfamiliar_monitors"
+  ],
+  "mandatory_baselines": [
+    "B1_ordinary_stationary_minimization",
+    "B2_always_two_symbol_pairs",
+    "B3_fixed_last_step_exception_k1",
+    "B4_exact_layerwise_minimization"
+  ],
+  "abstention_governance": {
+    "require_independently_checkable_certificate": true,
+    "valid_abstention_certificates": [
+      "incompatible_equality_signature",
+      "output_conflict",
+      "complete_alignment_search",
+      "literal_stream_no_amortization_crossover_certificate"
+    ],
+    "penalize_unjustified_abstention": true
+  }
+}
