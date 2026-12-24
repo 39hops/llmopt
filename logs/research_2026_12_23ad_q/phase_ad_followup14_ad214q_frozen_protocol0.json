@@ -1,0 +1,84 @@
+{
+  "protocol_id": "AD214Q_OBSERVABLE_CONSENSUS_REP_HOLDOUT_AND_AUDIT_V1",
+  "frozen_before_evaluation": true,
+  "scope_constraints": {
+    "no_language_modeling_or_transformers": true,
+    "no_serving_or_axiom_changes": true,
+    "pr33_unmerged_and_mod5_hold_active": true,
+    "evaluator_targets_never_used_as_planner_signal": true
+  },
+  "seeds": [
+    "ad214q-seed-914001",
+    "ad214q-seed-914002",
+    "ad214q-seed-914003",
+    "ad214q-seed-914004",
+    "ad214q-seed-914005"
+  ],
+  "axis_1_observable_variation_fixed_teacher": {
+    "teachers_per_seed": 88,
+    "strata_per_seed": {
+      "stable_reference_controls": 12,
+      "single_window_and_count": 16,
+      "dense_and_asymmetric_pairwise": 20,
+      "rare_and_pairwise": 20,
+      "heldout_in_sensor_mechanisms": 12,
+      "heldout_dormant_width10_plus_mechanisms": 8
+    },
+    "observables_requested_per_teacher": [
+      "O1_heldout_single_target_word",
+      "O2_heldout_packet8_deployment",
+      "O3_length4_subtable_81",
+      "O4_full_legal_domain_29523",
+      "O5_extended_deployment_width10_packet8"
+    ],
+    "stopping_policies": [
+      "blind_modal_guess_0",
+      "target_consensus_stop",
+      "full_law_identification_stop"
+    ],
+    "query_budget_cap": 16
+  },
+  "axis_2_representation_tier_holdouts": {
+    "worlds": [
+      {
+        "name": "Rep0_CountsOnly_578",
+        "included": "signed trit-histogram thresholds only (578 deduplicated functions)",
+        "held_out": "all contiguous windows (repeat2, motif3), all pairwise Boolean motif compositions, all positional/order/mirror mechanisms, and dormant width-10+ mechanisms"
+      },
+      {
+        "name": "Rep1_CountsAndSingleWindows_851",
+        "included": "signed trit-histogram thresholds + single repeat2/motif3 windows (851 deduplicated legal-domain functions)",
+        "held_out": "all pairwise Boolean motif compositions (AND, OR, XOR, A-only, B-only), all positional/order/mirror mechanisms, and dormant width-10+ mechanisms"
+      },
+      {
+        "name": "Rep2_FullPairwiseS3_9567",
+        "included": "counts + single windows + all 5 binary Boolean compositions across all 5 non-identity S_3 output permutations (9,567 deduplicated legal-domain functions)",
+        "held_out": "FML anchor triples, positional modular linear forms, ordered motif precedence, mirror/halfsum relations, and dormant width-10+ mechanisms"
+      }
+    ]
+  },
+  "axis_3_false_singleton_audit_under_equal_budgets": {
+    "equal_total_query_cap": 16,
+    "equal_audit_reserve_queries": 4,
+    "primary_discovery_phase_cap_in_audited_arms": 12,
+    "equal_wall_budget_enforcement": "per-task planning time capped and calibrated so independent_challenger_audit_cap16 wall time is matched to matched_rep_collision_audit_cap16 (both recorded explicitly)",
+    "arms": [
+      "no_audit_stop16",
+      "random_audit_cap16",
+      "matched_rep_collision_audit_cap16",
+      "independent_challenger_audit_cap16"
+    ]
+  },
+  "axis_4_logical_sensor_necessity_partition": {
+    "epistemic_states": [
+      "CERTIFIED_OBSERVABLE_CONSENSUS",
+      "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE",
+      "REPRESENTATION_REFUTED_CURRENT_SENSOR",
+      "NEW_SENSOR_LOGICALLY_REQUIRED"
+    ],
+    "sensor_regimes_audited": [
+      "width_1_to_9_word_sensor_vs_width_10_deployment_observable",
+      "histogram_summary_sensor_vs_word_order_observable"
+    ]
+  }
+}

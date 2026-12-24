@@ -1,0 +1,61 @@
+{
+  "protocol_id": "AD213Q_ITEM2_DISTINCT_HELDOUT_OUTSIDE_PANEL_V1",
+  "frozen_before_evaluation": true,
+  "retains_historical_receipt": {
+    "path": "logs/research_2026_12_23ad_q/phase_ad_followup11_ad213q_joint_coverage_and_bounds0.json",
+    "sha256": "645ef59557029190c87956c0b68cd1c0a44d312d7f14485110f3bc0d03bb2677",
+    "defect_documented": "Lines 721-731 cycled 5 gates via i%5 and 5 S_3 permutations via (i+1)%5 with no seed dependence (gcd(5,5)=5), yielding only 5 distinct unseen functions repeated across 80 evaluations."
+  },
+  "panel_design": {
+    "seeds": [
+      "ad213q-seed-913001",
+      "ad213q-seed-913002",
+      "ad213q-seed-913003",
+      "ad213q-seed-913004",
+      "ad213q-seed-913005"
+    ],
+    "heldout_tasks_per_seed": 16,
+    "total_heldout_evaluations": 80,
+    "required_distinct_functions_across_all_80": 80,
+    "required_overlap_with_9567_s3_dictionary": 0,
+    "required_overlap_with_7112_cyclic_dictionary": 0,
+    "mechanisms_4_per_seed": {
+      "FML_anchor_triple_interaction": {
+        "count_per_seed": 4,
+        "total_distinct": 20,
+        "definition": "len(w) >= 5 and (w[0], w[len(w)//2], w[-1]) == (a, b, c), applying S_3 permutation pi to base sum mod 3"
+      },
+      "positional_modular_linear": {
+        "count_per_seed": 4,
+        "total_distinct": 20,
+        "definition": "len(w) >= 4 and sum(coeff[idx % period] * w[idx]) % 3 == residue with non-constant periodic/linear weights, applying S_3 permutation pi to base sum mod 3"
+      },
+      "ordered_motif_precedence": {
+        "count_per_seed": 4,
+        "total_distinct": 20,
+        "definition": "len(w) >= 5 and first_index(bigram_p, w) + 2 <= last_index(bigram_q, w) for distinct bigrams p != q (strictly order-sensitive), applying S_3 permutation pi to base sum mod 3"
+      },
+      "mirror_and_halfsum_relational": {
+        "count_per_seed": 4,
+        "total_distinct": 20,
+        "definition": "len(w) >= 5 and ((w[0] == w[-1] and (w[1] - w[-2]) % 3 == delta) or (sum(first_half) % 3 == (sum(second_half) + delta) % 3)), applying S_3 permutation pi to base sum mod 3"
+      }
+    }
+  },
+  "policies_evaluated": [
+    "ordinary_disagreement_split",
+    "tiered_gate_K8_disagreement",
+    "joint_event_coverage_then_split",
+    "cost_aware_coverage_stop_balanced",
+    "cost_aware_coverage_stop_frugal",
+    "fixed_covering_schedule_prefix16",
+    "uniform_random_16"
+  ],
+  "metrics_reported": [
+    "distinct_heldout_functions_verified_29523_and_29511",
+    "false_singletons_of_16_and_of_80",
+    "justified_empty_pool_abstentions_of_16_and_of_80",
+    "open_ambiguous_multi_survivor_of_16_and_of_80",
+    "breakdown_by_heldout_mechanism"
+  ]
+}
