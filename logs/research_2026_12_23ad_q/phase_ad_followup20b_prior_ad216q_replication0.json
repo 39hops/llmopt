@@ -1,0 +1,269 @@
+{
+  "experiment": "phase_ad_followup20b_prior_ad216q_replication",
+  "bounded_6774_census_verification": {
+    "total_bounded_rules": 6774,
+    "stationary_extra_distinctions_somewhere": 6738,
+    "payload_smaller_without_peak_bit_cap_at_L9": 1824,
+    "payload_smaller_without_peak_bit_cap_at_1e9": 6,
+    "six_challenge_ids": [
+      170,
+      171,
+      174,
+      205,
+      206,
+      209
+    ]
+  },
+  "coordinate_change_and_lean_sharpness_verification": {
+    "lean4_module": "scratch/leancheck/PhaseAD216QAndAD217QCoordinateAndFoldingProofs.lean",
+    "primary_768_commuting_bijective_letters": 0,
+    "short_horizon_product_checks_9_37_218": 2352,
+    "billion_horizon_stationary_width_checks": 784,
+    "four_invalid_shortcut_counterexamples": {
+      "1_noncommuting_bijection_fails": {
+        "witness_word": [
+          0,
+          1
+        ],
+        "true_output": 0,
+        "invalid_shortcut_output": 2,
+        "refuted": true
+      },
+      "2_nonbijective_commuting_transition_fails": {
+        "witness_word": [
+          1,
+          2
+        ],
+        "true_output": 1,
+        "all_27_candidate_pseudoinverses_fail": true,
+        "refuted": true
+      },
+      "3_wrong_horizon_L_plus_1_fails": {
+        "compiled_horizon": 4,
+        "tested_wrong_horizon": 5,
+        "valid_at_compiled_L4": true,
+        "mismatches_at_wrong_L5": true,
+        "refuted": true
+      },
+      "4_short_horizon_below_r_plus_d_stationary_exceeds_peak": {
+        "r_plus_d": 6,
+        "short_horizon_L": 3,
+        "exact_peak_at_L3": 2,
+        "stationary_quotient_width": 4,
+        "exact_peak_at_L6": 4,
+        "refuted": true
+      },
+      "all_4_invalid_shortcuts_refuted": true
+    }
+  },
+  "archived_formula_verification_entries_plus_8maps": {
+    "archived_1e9_weights": [
+      179.10489207522156,
+      3.5130583801844915,
+      0.4423794324167114,
+      0.0
+    ],
+    "archived_maps_to_entries_coeff_ratio": 7.9413,
+    "matched_test_774": 774,
+    "matched_count_512": 512,
+    "matched_phase_518": 518,
+    "total_matched_decisions": "1804 / 1804"
+  },
+  "primary_768_structural_and_apple_silicon_timing": {
+    "extra_distinctions_in_final_13_steps": "764 / 768",
+    "apple_dev_fitted_weights": {
+      "9": [
+        5.184951696524029,
+        0.0,
+        0.0,
+        0.000345299794896806
+      ],
+      "4096": [
+        8302.080618689954,
+        0.0,
+        0.0,
+        0.060918874387789534
+      ],
+      "1000000000": [
+        158.15992334752403,
+        1.6978351669411815,
+        0.3142528515649615,
+        0.0
+      ]
+    },
+    "apple_maps_to_entries_coeff_ratio": 5.4028,
+    "literal_9_symbols": {
+      "cases": 768,
+      "chose_more_states_somewhere": 768,
+      "used_extra_peak_bit": 157,
+      "chose_phase_plan": 0,
+      "strict_5pct_win_over_all_layerwise_min_both_batches": 0,
+      "geomean_speedup_vs_layered_min": 1.2373,
+      "geomean_speedup_vs_raw": 1.0,
+      "geomean_throughput_fraction_of_oracle": 0.9978,
+      "geomean_k1_over_selected_ns_ratio": 1.0007,
+      "matches_entries_plus_8maps": 0,
+      "matches_entries_only": 0,
+      "matches_fixed_k1": 0,
+      "sum_min_ns": 5012.22,
+      "sum_pick_ns": 3972.97,
+      "sum_raw_ns": 3972.84,
+      "sum_all_setup_ns": 182247,
+      "sum_min_setup_ns": 57616
+    },
+    "literal_4096_symbols": {
+      "cases": 768,
+      "chose_more_states_somewhere": 768,
+      "used_extra_peak_bit": 37,
+      "chose_phase_plan": 0,
+      "strict_5pct_win_over_all_layerwise_min_both_batches": 0,
+      "geomean_speedup_vs_layered_min": 1.0029,
+      "geomean_speedup_vs_raw": 0.9999,
+      "geomean_throughput_fraction_of_oracle": 0.9992,
+      "geomean_k1_over_selected_ns_ratio": 1.0002,
+      "matches_entries_plus_8maps": 0,
+      "matches_entries_only": 0,
+      "matches_fixed_k1": 0,
+      "sum_min_ns": 6284136.8,
+      "sum_pick_ns": 6265710.04,
+      "sum_raw_ns": 6265008.93,
+      "sum_all_setup_ns": 11873788,
+      "sum_min_setup_ns": 2261094
+    },
+    "recursive_1e9_symbols": {
+      "cases": 768,
+      "chose_more_states_somewhere": 767,
+      "used_extra_peak_bit": 0,
+      "chose_phase_plan": 0,
+      "strict_5pct_win_over_all_layerwise_min_both_batches": 763,
+      "geomean_speedup_vs_layered_min": 1.4664,
+      "geomean_speedup_vs_raw": 1.2291,
+      "geomean_throughput_fraction_of_oracle": 1.0,
+      "geomean_k1_over_selected_ns_ratio": 1.0089,
+      "matches_entries_plus_8maps": 768,
+      "matches_entries_only": 768,
+      "matches_fixed_k1": 385,
+      "sum_min_ns": 950091.84,
+      "sum_pick_ns": 649653.82,
+      "sum_raw_ns": 821389.75,
+      "sum_all_setup_ns": 17976971,
+      "sum_min_setup_ns": 6713762
+    },
+    "apple_setup_breakeven_queries_per_task": {
+      "vs_layered_min_Q_star": 2622,
+      "vs_free_raw_Q_star": 4823,
+      "archived_linux_reference": {
+        "vs_layered": 1062,
+        "vs_free_raw": 2968
+      }
+    }
+  },
+  "challenge_6_and_exploratory_512_counters_before_vs_after_coord_change": {
+    "six_challenges_before_phase": {
+      "cases": 6,
+      "chose_more_states_somewhere": 6,
+      "used_extra_peak_bit": 6,
+      "chose_phase_plan": 0,
+      "strict_5pct_win_over_all_layerwise_min_both_batches": 6,
+      "geomean_speedup_vs_layered_min": 1.0749,
+      "geomean_speedup_vs_raw": 1.0,
+      "geomean_throughput_fraction_of_oracle": 1.0,
+      "geomean_k1_over_selected_ns_ratio": 1.0346,
+      "matches_entries_plus_8maps": 6,
+      "matches_entries_only": 0,
+      "matches_fixed_k1": 0,
+      "sum_min_ns": 2366.33,
+      "sum_pick_ns": 2201.42,
+      "sum_raw_ns": 2201.42,
+      "sum_all_setup_ns": 106085,
+      "sum_min_setup_ns": 50375
+    },
+    "counters_512_before_phase": {
+      "cases": 512,
+      "chose_more_states_somewhere": 451,
+      "used_extra_peak_bit": 4,
+      "chose_phase_plan": 0,
+      "strict_5pct_win_over_all_layerwise_min_both_batches": 275,
+      "geomean_speedup_vs_layered_min": 1.6881,
+      "geomean_speedup_vs_raw": 1.0301,
+      "geomean_throughput_fraction_of_oracle": 0.999,
+      "geomean_k1_over_selected_ns_ratio": 1.047,
+      "matches_entries_plus_8maps": 500,
+      "matches_entries_only": 476,
+      "matches_fixed_k1": 14,
+      "sum_min_ns": 456563.05,
+      "sum_pick_ns": 245974.77,
+      "sum_raw_ns": 258867.08,
+      "sum_all_setup_ns": 15958780,
+      "sum_min_setup_ns": 8876297
+    },
+    "combined_518_after_commuting_bijection_phase": {
+      "cases": 518,
+      "chose_more_states_somewhere": 494,
+      "used_extra_peak_bit": 0,
+      "chose_phase_plan": 257,
+      "strict_5pct_win_over_all_layerwise_min_both_batches": 394,
+      "geomean_speedup_vs_layered_min": 2.2725,
+      "geomean_speedup_vs_raw": 1.3968,
+      "geomean_throughput_fraction_of_oracle": 0.9976,
+      "geomean_k1_over_selected_ns_ratio": 1.4194,
+      "matches_entries_plus_8maps": 518,
+      "matches_entries_only": 518,
+      "matches_fixed_k1": 10,
+      "sum_min_ns": 455869.65,
+      "sum_pick_ns": 164649.49,
+      "sum_raw_ns": 259630.82,
+      "sum_all_setup_ns": 15910580,
+      "sum_min_setup_ns": 8019034
+    },
+    "spotlight_counter_226": {
+      "layered_min": {
+        "live_states": 8,
+        "cap_ids": 8,
+        "maps": 118,
+        "entries": 2355,
+        "apple_mean_ns": 1283.0
+      },
+      "stationary_k0": {
+        "live_states": 9,
+        "cap_ids": 25,
+        "maps": 19,
+        "entries": 1425,
+        "apple_mean_ns": 621.5
+      },
+      "coordinate_changed_phase": {
+        "plan": "phase2",
+        "live_states": 8,
+        "cap_ids": 8,
+        "maps": 19,
+        "entries": 456,
+        "apple_mean_ns": 281.25
+      }
+    },
+    "spotlight_counter_420": {
+      "layered_min": {
+        "live_states": 2,
+        "cap_ids": 2,
+        "maps": 38,
+        "entries": 171,
+        "apple_mean_ns": 197.92
+      },
+      "stationary_k0": {
+        "live_states": 3,
+        "cap_ids": 4,
+        "maps": 19,
+        "entries": 228,
+        "apple_mean_ns": 175.33
+      },
+      "coordinate_changed_phase": {
+        "plan": "phase2",
+        "live_states": 2,
+        "cap_ids": 2,
+        "maps": 19,
+        "entries": 114,
+        "apple_mean_ns": 138.92
+      }
+    }
+  },
+  "wall_seconds": 50.662
+}

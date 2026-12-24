@@ -1,0 +1,288 @@
+{
+  "experiment": "phase_ad_followup20a_ad216q_audit_repairs_and_catchup",
+  "historical_receipt_preserved": {
+    "path": "logs/research_2026_12_23ad_q/phase_ad_followup19_ad216q_priced_redundant_state_reuse0.json",
+    "sha256": "26d7ee343532d70de899fae13d33ad701a91893f9e979120e076a3cb5e223c05",
+    "untouched_verified": true,
+    "historical_460x_status": "superseded_historical_model_price_ratio_only"
+  },
+  "section0_catchup_reconciliation_summary": {
+    "total_scoped_claims": 13,
+    "status_counts": {
+      "pending": 1,
+      "reproduced": 10,
+      "superseded": 2
+    },
+    "signed_path_monitors_all_input_1e9_width_status": "OPEN_PENDING_SEPARATE_PROOF",
+    "bounded_110_trigram_plateau_length_preserved": 22,
+    "rare_and_ordinary_split_sole_count_preserved": {
+      "total": 56,
+      "out_of": 120,
+      "per_seed": [
+        10,
+        10,
+        11,
+        16,
+        9
+      ]
+    },
+    "distinct_heldout_functions_correction_preserved": {
+      "historical_b710106a_distinct": 5,
+      "repaired_followup11_distinct": 80
+    }
+  },
+  "section0_catchup_reconciliation_ledger": [
+    {
+      "study": "AD2.4-L",
+      "scoped_claim": "Blind symbolic recovery of commutativity + associativity on 60 sparse tables and exposure of the archived identity-row generator bias (100/100 archived vs 786/4,855 compatible single swaps).",
+      "status": "reproduced",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup3_ad24l_identity_and_audit0.json",
+      "notes": "Independently replayed with explicit conditional vs verified completion states separated."
+    },
+    {
+      "study": "AD2.5-Q",
+      "scoped_claim": "Learned 14-feature falsification policy (290/600) beats random cells (107/600) and loses/ties against exploratory random whole equations (310/600 across 1,900 controls).",
+      "status": "reproduced",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup4_ad25q_acquisition_replay0.json",
+      "notes": "Negative result vs random whole equations preserved across all 13,300 primary/control + 1,900 whole-equation trials."
+    },
+    {
+      "study": "AD2.6-Q",
+      "scoped_claim": "Zero-new-observation multiset + Latin deduction archive recovery (+243 refutations -> 350/600 on random-cell logs) and answer-dependent 1-register loop program tie/fragility on diagonal-protected edits.",
+      "status": "reproduced",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup6_ad26q_to_ad29q_replication0.json",
+      "notes": "Reproduced alongside Carbon's separate banked AD2.4-AD2.8 research track."
+    },
+    {
+      "study": "AD2.7-Q & AD2.8-Q",
+      "scoped_claim": "Credit-budgeted ask/deduce/regroup allocation (+32 contradictions on 3,600 paired runs) vs real-time IPC wall-clock reversal where fixed deadline schedules (40.64) beat recurrent shared-attention passes (38.05..36.86).",
+      "status": "reproduced",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup6_ad26q_to_ad29q_replication0.json",
+      "notes": "Negative online timing result for extra neural decision passes preserved."
+    },
+    {
+      "study": "AD2.9-Q & AD2.10-Q",
+      "scoped_claim": "Bottom-up tree automaton exact hidden-state discovery (16 ordinary, 25 exit, 64 joint; generalized to 2^(k^2), (2^k+1)^k, 2^(k(k+1))) and blind `python -I` join-irreducible Boolean matrix multiplication recovery.",
+      "status": "reproduced",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup11_ad210q_and_distinct_holdout0.json",
+      "notes": "Backed by Lean 4 theorems in PhaseAD29QPortAutomata.lean and PhaseAD210QConditionalUniqueness.lean."
+    },
+    {
+      "study": "AD2.11-Q",
+      "scoped_claim": "One-trit active experiment design across 840 instances where optimized fixed length-5 probes (177/216) match variable-length optimization (179/216) within uncertainty.",
+      "status": "reproduced",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup9_ad211q_replication_and_audit0.json",
+      "notes": "Quantile order-statistic identities formalized in PhaseAD211QQuantileIdentities.lean."
+    },
+    {
+      "study": "AD2.12-Q (historical b710106a 80-case held-out uniqueness reading)",
+      "scoped_claim": "Historical b710106a 80-instance held-out misspecification cohort contained only 5 pairwise-distinct functions due to symmetric parameter collisions.",
+      "status": "superseded",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup11_ad210q_and_distinct_holdout0.json",
+      "notes": "Superseded by Follow-Up 11's verified 80/80 pairwise-distinct fresh held-out function panel; historical 32-error recovery (5 answers) and histogram contradiction witnesses reproduced."
+    },
+    {
+      "study": "AD2.13-Q (rare-AND sole count & out-of-dictionary blind spots)",
+      "scoped_claim": "7,130 syntactic rows collapse to 7,112 distinct length-9 functions; Carbon pooled rare-AND ordinary_disagreement_split sole count is 56/120 ([10, 10, 11, 16, 9]); 54 excluded first-middle-last rules yield [22, 15, 18] false singletons.",
+      "status": "reproduced",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup14_ad213q_audit_and_comparison0.json",
+      "notes": "7,130-distinct-function reading retracted/superseded in favor of 7,112; universal optimality of 24/51 covering schedules remains ON HOLD."
+    },
+    {
+      "study": "AD2.14-Q",
+      "scoped_claim": "Exact length-9 layerwise memory across 8 objectives (medians 25, 7, 81, 9, 10, 5, 19, 23; Net 170 8 vs 9 streaming bit crossing) and conditional 3-bit / 30-fixed / 6-batch / 3-adaptive ambiguity resolution GIVEN full length-9 behavior (distinct from blank-transcript shorter-only acquisition).",
+      "status": "reproduced",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup16_ad214q_full_verification0.json",
+      "notes": "Formalized in PhaseAD214QFiniteHorizonMinimization.lean."
+    },
+    {
+      "study": "AD2.15-Q (bounded plateaus + single morphic billion-step answers)",
+      "scoped_claim": "Exact 10^9 all-input peak widths for 6,774 bounded rules (plateaus: final 19, returned 21, odd 21, reversal 22 across 7,112, and Carbon's new 110 mismatch-trigram plateau at length 22) + symbolic all-input final-trit widths for 338 signed rules + concrete 10^9 answers (including 338/338 signed path-monitor answers) on the ONE specified morphic word.",
+      "status": "reproduced",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup18_ad215q_full_replication_and_monitors0.json",
+      "notes": "Backed by PhaseAD215QSignedCountersAndPeriodicPeaks.lean and C++17 literal 10^9 verification."
+    },
+    {
+      "study": "AD2.15-Q (all-input minimum live-state width at H=10^9 for signed path monitors)",
+      "scoped_claim": "Exact all-input minimum live-state width at H = 10^9 for the three path-monitor objectives (`returned`, `odd`, `110`) on the 338 mixed-sign counters.",
+      "status": "pending",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup18_ad215q_full_replication_and_monitors0.json",
+      "notes": "EXPLICITLY OPEN (`still_open` in coverage inventory): computing concrete monitor answers on one morphic word does NOT determine the all-input exact-length suffix quotient width at H = 10^9."
+    },
+    {
+      "study": "AD2.16-Q (Carbon Follow-Up 19 initial 460x model-price ratio)",
+      "scoped_claim": "Historical 460x aggregate cost ratio in phase_ad_followup19 at 653bd9e1.",
+      "status": "superseded",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup20a_ad216q_audit_repairs_and_catchup0.json",
+      "notes": "Historical receipt preserved untouched; 460x retained only as a historical model-price ratio and superseded by Follow-Up 20A after actual R0/R1(block-DAG)/R3/R4a/R4b execution, 199 B right-transient serialization, 128-trit blind stream probing, and 576-episode clustering."
+    },
+    {
+      "study": "AD2.16-Q (Astra Carbon_AD216Q.zip hybrid k-tail, entries+8*maps, & coordinate change)",
+      "scoped_claim": "768 primary cases (0/768 extra peak bits, 1.5279x recursive vs 1.0003x/1.0000x literal), 1,804/1,804 entries + 8*maps matches, and 11 -> 0 apparent extra-bit wins under commuting-bijection coordinate change.",
+      "status": "reproduced",
+      "repo_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup20b_prior_ad216q_replication0.json",
+      "notes": "Independently replicated, Lean 4 proved (PhaseAD216QAndAD217QCoordinateAndFoldingProofs.lean), refuted on 4 invalid-shortcut counterexamples, and re-timed on Apple Silicon C++17."
+    }
+  ],
+  "section1_network_3036_right_transient_audit": {
+    "bank_index": 3036,
+    "old_id": 3054,
+    "question": "U1_odd_departure_parity",
+    "horizon": 1000000,
+    "stationary_states_U": 18,
+    "exact_peak_W": 18,
+    "h": 7,
+    "p": 1,
+    "b": 4,
+    "tail_widths": [
+      18,
+      15,
+      4,
+      4,
+      2
+    ],
+    "historical_buggy_prefix_only_estimate_bytes": 291,
+    "corrected_transient_aware_estimate_bytes": 199,
+    "physical_serialized_breakdown": {
+      "transition_payload_bytes": 169,
+      "readout_bytes": 3,
+      "metadata_bytes": 34,
+      "physical_table_bytes": 206
+    },
+    "repaired_p2_c1_1e6_measured_witness": {
+      "historical_model_price_r3_vs_r1": [
+        172.526,
+        76826.667
+      ],
+      "historical_model_price_ratio": 445.3,
+      "repaired_measured_r3_vs_r1_uncharged_cost": [
+        209.067,
+        866.666
+      ],
+      "repaired_measured_r1_over_r3_cost_ratio": 4.145,
+      "repaired_r1_exec_us_with_block_dag": 2.4947,
+      "repaired_r3_exec_us_actual": 17.7136,
+      "repaired_r1_physical_bytes": 206,
+      "repaired_r3_physical_bytes": 41
+    }
+  },
+  "section1_wrong_answer_and_table_mutations": {
+    "mutation_1_query5_flip_with_matching_answer0_rejected": true,
+    "mutation_2_corrupted_transition_entry_rejected": true,
+    "all_mutations_rejected": true
+  },
+  "calibrated_all_measured_constants": {
+    "k_lit_table_us_per_step": 0.0040463867187499995,
+    "k_lit_periodic_us_per_step": 0.00527216796875,
+    "k_lit_r0_us_per_step": 0.00661962890625,
+    "k_lit_r3_us_per_step": 0.0051673828124999995,
+    "k_lit_r4a_us_per_step": 0.00436630859375,
+    "k_blk_r2_us": 0.71355,
+    "k_blk_r1_us": 0.69925,
+    "k_blk_r3_us": 5.7799499999999995,
+    "k_comp_r4b_us_per_state": 2.5779092580849716,
+    "k_comp_r2_us_per_state": 0.9220827393760087,
+    "k_comp_r1_extra_us": 15.062500000000014,
+    "k_comp_r0_us_per_layer": 0.2508105468749998,
+    "k_comp_r3_us_per_trig": 14.508585164835164
+  },
+  "before_vs_after_repairs_comparison": {
+    "historical_followup19_model_estimates": {
+      "max_witness_minbit_over_chosen_model_price_ratio": 1158.61,
+      "aggregate_always_r1_to_oracle_model_price_ratio": 14.1381,
+      "oracle_extra_bit_decisions": 288,
+      "selector_beats_minbit_decisions": 2504,
+      "selector_matches_oracle_decisions": 1800,
+      "median_relative_regret_pct": 1.881
+    },
+    "repaired_followup20a_100pct_measured": {
+      "underlying_episodes_count": 576,
+      "correlated_schedule_decisions_count": 2880,
+      "schedules_per_episode": 5,
+      "timing_origins": {
+        "measured": 3456,
+        "scaled": 0,
+        "assumed": 0
+      },
+      "blind_128_stream_probe_accuracy": "480 / 576",
+      "aggregate_always_r1_to_oracle_cost_ratio": 1.6289,
+      "aggregate_probe_charged_to_oracle_cost_ratio": 1.5548,
+      "oracle_extra_peak_bit_decisions": 1890,
+      "oracle_extra_peak_bit_distinct_episodes": 546,
+      "blind_probe_beats_minbit_decisions": 2721,
+      "blind_probe_matches_oracle_decisions": 2353,
+      "explicit_format_tag_beats_minbit_decisions": 2723,
+      "explicit_format_tag_matches_oracle_decisions": 2353,
+      "episode_clustered_95ci_win_rate_vs_minbit": [
+        0.934,
+        0.9549
+      ],
+      "episode_clustered_95ci_oracle_match_rate": [
+        0.7996,
+        0.8347
+      ],
+      "mean_relative_regret_pct": 18.118,
+      "median_relative_regret_pct": 0.918,
+      "oracle_winner_distribution": {
+        "R1_ExactHorizonPeriodicBlockCached": 4,
+        "R2_TimeHomogeneousReusableMoore": 982,
+        "R3_FactoredResiduePlusTriggerReusable": 353,
+        "R4a_SyntacticDescriptorInterpreter": 1521,
+        "R4b_PrebuiltRawProductTable": 20
+      },
+      "panel_r1_serialized_byte_totals": {
+        "r1_metadata_bytes": 20130,
+        "r1_readout_bytes": 1728,
+        "r1_scratch_and_stream_bytes": 574362,
+        "r1_transition_payload_bytes": 186315
+      }
+    }
+  },
+  "post_inspection_fresh_holdout_evaluation": {
+    "provenance_label": "post_inspection_fresh_holdout",
+    "disjoint_from_calibration_and_original_unseen_verified": true,
+    "summary": {
+      "underlying_episodes_count": 432,
+      "correlated_schedule_decisions_count": 2160,
+      "schedules_per_episode": 5,
+      "timing_origins": {
+        "measured": 2592,
+        "scaled": 0,
+        "assumed": 0
+      },
+      "blind_128_stream_probe_accuracy": "400 / 432",
+      "aggregate_always_r1_to_oracle_cost_ratio": 2.1321,
+      "aggregate_probe_charged_to_oracle_cost_ratio": 1.2519,
+      "oracle_extra_peak_bit_decisions": 1500,
+      "oracle_extra_peak_bit_distinct_episodes": 432,
+      "blind_probe_beats_minbit_decisions": 2037,
+      "blind_probe_matches_oracle_decisions": 1796,
+      "explicit_format_tag_beats_minbit_decisions": 2040,
+      "explicit_format_tag_matches_oracle_decisions": 1796,
+      "episode_clustered_95ci_win_rate_vs_minbit": [
+        0.9305,
+        0.9551
+      ],
+      "episode_clustered_95ci_oracle_match_rate": [
+        0.812,
+        0.8523
+      ],
+      "mean_relative_regret_pct": 17.178,
+      "median_relative_regret_pct": 1.941,
+      "oracle_winner_distribution": {
+        "R1_ExactHorizonPeriodicBlockCached": 3,
+        "R2_TimeHomogeneousReusableMoore": 640,
+        "R3_FactoredResiduePlusTriggerReusable": 226,
+        "R4a_SyntacticDescriptorInterpreter": 1272,
+        "R4b_PrebuiltRawProductTable": 19
+      },
+      "panel_r1_serialized_byte_totals": {
+        "r1_metadata_bytes": 15840,
+        "r1_readout_bytes": 1296,
+        "r1_scratch_and_stream_bytes": 495480,
+        "r1_transition_payload_bytes": 168948
+      }
+    }
+  },
+  "wall_seconds": 67.817
+}
