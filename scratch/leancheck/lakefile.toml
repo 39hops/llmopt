@@ -67,3 +67,6 @@ name = "PhaseAD210QConditionalUniqueness"
 
 [[lean_lib]]
 name = "PhaseAD212QTrigramCoveringBounds"
+
+[[lean_lib]]
+name = "PhaseAD213QTranspositionMaskingBounds"

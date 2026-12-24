@@ -1,0 +1,745 @@
+{
+  "experiment": "phase_ad_followup14_ad214q_observable_stopping_and_audits",
+  "frozen_protocol_path": "logs/research_2026_12_23ad_q/phase_ad_followup14_ad214q_frozen_protocol0.json",
+  "frozen_protocol_sha256": "aeaaa185dbe7ad8667041408c6e1a50f4a0f9e5a6fbe320f0b461b7227513b13",
+  "simulator_setup_s": 1.883,
+  "axis1_observable_variation_on_fixed_teachers_rep2": {
+    "O1_heldout_single_target_word": {
+      "blind_modal_guess_0": {
+        "overall_accuracy_pct_mean": 88.409,
+        "overall_accuracy_pct_std": 1.867,
+        "in_dictionary_accuracy_pct_mean": 86.471,
+        "mean_queries_per_88_seed": 0,
+        "mean_queries_per_teacher": 0.0,
+        "pooled_of_440": {
+          "true_consensus_stops": 0,
+          "false_consensus_stops": 0,
+          "empty_refutations": 0,
+          "epistemic_partition": {
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 440
+          }
+        }
+      },
+      "target_consensus_stop": {
+        "overall_accuracy_pct_mean": 97.5,
+        "overall_accuracy_pct_std": 1.482,
+        "in_dictionary_accuracy_pct_mean": 100.0,
+        "mean_queries_per_88_seed": 339.6,
+        "mean_queries_per_teacher": 3.859,
+        "pooled_of_440": {
+          "true_consensus_stops": 428,
+          "false_consensus_stops": 11,
+          "empty_refutations": 0,
+          "epistemic_partition": {
+            "CERTIFIED_OBSERVABLE_CONSENSUS": 428,
+            "UNREFUTED_FALSE_CONSENSUS_OMITTED_LAW": 11,
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 1
+          }
+        }
+      },
+      "full_law_identification_stop": {
+        "overall_accuracy_pct_mean": 95.682,
+        "overall_accuracy_pct_std": 2.464,
+        "in_dictionary_accuracy_pct_mean": 98.529,
+        "mean_queries_per_88_seed": 1208,
+        "mean_queries_per_teacher": 13.727,
+        "pooled_of_440": {
+          "true_consensus_stops": 254,
+          "false_consensus_stops": 12,
+          "empty_refutations": 1,
+          "epistemic_partition": {
+            "CERTIFIED_OBSERVABLE_CONSENSUS": 254,
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 173,
+            "REPRESENTATION_REFUTED_CURRENT_SENSOR": 1,
+            "UNREFUTED_FALSE_CONSENSUS_OMITTED_LAW": 12
+          }
+        }
+      },
+      "query_savings_consensus_vs_full_law_pct": 71.89
+    },
+    "O2_heldout_packet8_deployment": {
+      "blind_modal_guess_0": {
+        "overall_accuracy_pct_mean": 60.909,
+        "overall_accuracy_pct_std": 1.296,
+        "in_dictionary_accuracy_pct_mean": 60.294,
+        "mean_queries_per_88_seed": 0,
+        "mean_queries_per_teacher": 0.0,
+        "pooled_of_440": {
+          "true_consensus_stops": 0,
+          "false_consensus_stops": 0,
+          "empty_refutations": 0,
+          "epistemic_partition": {
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 440
+          }
+        }
+      },
+      "target_consensus_stop": {
+        "overall_accuracy_pct_mean": 89.318,
+        "overall_accuracy_pct_std": 2.356,
+        "in_dictionary_accuracy_pct_mean": 98.529,
+        "mean_queries_per_88_seed": 1164,
+        "mean_queries_per_teacher": 13.227,
+        "pooled_of_440": {
+          "true_consensus_stops": 192,
+          "false_consensus_stops": 39,
+          "empty_refutations": 1,
+          "epistemic_partition": {
+            "CERTIFIED_OBSERVABLE_CONSENSUS": 192,
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 208,
+            "UNREFUTED_FALSE_CONSENSUS_OMITTED_LAW": 39,
+            "REPRESENTATION_REFUTED_CURRENT_SENSOR": 1
+          }
+        }
+      },
+      "full_law_identification_stop": {
+        "overall_accuracy_pct_mean": 87.727,
+        "overall_accuracy_pct_std": 3.049,
+        "in_dictionary_accuracy_pct_mean": 96.471,
+        "mean_queries_per_88_seed": 1209.8,
+        "mean_queries_per_teacher": 13.748,
+        "pooled_of_440": {
+          "true_consensus_stops": 218,
+          "false_consensus_stops": 32,
+          "empty_refutations": 2,
+          "epistemic_partition": {
+            "CERTIFIED_OBSERVABLE_CONSENSUS": 218,
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 188,
+            "REPRESENTATION_REFUTED_CURRENT_SENSOR": 2,
+            "UNREFUTED_FALSE_CONSENSUS_OMITTED_LAW": 32
+          }
+        }
+      },
+      "query_savings_consensus_vs_full_law_pct": 3.79
+    },
+    "O3_length4_subtable_81": {
+      "blind_modal_guess_0": {
+        "overall_accuracy_pct_mean": 59.545,
+        "overall_accuracy_pct_std": 1.723,
+        "in_dictionary_accuracy_pct_mean": 52.059,
+        "mean_queries_per_88_seed": 0,
+        "mean_queries_per_teacher": 0.0,
+        "pooled_of_440": {
+          "true_consensus_stops": 0,
+          "false_consensus_stops": 0,
+          "empty_refutations": 0,
+          "epistemic_partition": {
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 440
+          }
+        }
+      },
+      "target_consensus_stop": {
+        "overall_accuracy_pct_mean": 87.955,
+        "overall_accuracy_pct_std": 3.07,
+        "in_dictionary_accuracy_pct_mean": 95.294,
+        "mean_queries_per_88_seed": 1171.8,
+        "mean_queries_per_teacher": 13.316,
+        "pooled_of_440": {
+          "true_consensus_stops": 211,
+          "false_consensus_stops": 37,
+          "empty_refutations": 0,
+          "epistemic_partition": {
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 192,
+            "CERTIFIED_OBSERVABLE_CONSENSUS": 211,
+            "UNREFUTED_FALSE_CONSENSUS_OMITTED_LAW": 37
+          }
+        }
+      },
+      "full_law_identification_stop": {
+        "overall_accuracy_pct_mean": 90.455,
+        "overall_accuracy_pct_std": 1.902,
+        "in_dictionary_accuracy_pct_mean": 95.882,
+        "mean_queries_per_88_seed": 1210.6,
+        "mean_queries_per_teacher": 13.757,
+        "pooled_of_440": {
+          "true_consensus_stops": 217,
+          "false_consensus_stops": 26,
+          "empty_refutations": 2,
+          "epistemic_partition": {
+            "CERTIFIED_OBSERVABLE_CONSENSUS": 217,
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 195,
+            "UNREFUTED_FALSE_CONSENSUS_OMITTED_LAW": 26,
+            "REPRESENTATION_REFUTED_CURRENT_SENSOR": 2
+          }
+        }
+      },
+      "query_savings_consensus_vs_full_law_pct": 3.21
+    },
+    "O4_full_legal_domain_29523": {
+      "blind_modal_guess_0": {
+        "overall_accuracy_pct_mean": 22.727,
+        "overall_accuracy_pct_std": 0.0,
+        "in_dictionary_accuracy_pct_mean": 17.647,
+        "mean_queries_per_88_seed": 0,
+        "mean_queries_per_teacher": 0.0,
+        "pooled_of_440": {
+          "true_consensus_stops": 0,
+          "false_consensus_stops": 0,
+          "empty_refutations": 0,
+          "epistemic_partition": {
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 440
+          }
+        }
+      },
+      "target_consensus_stop": {
+        "overall_accuracy_pct_mean": 69.773,
+        "overall_accuracy_pct_std": 4.727,
+        "in_dictionary_accuracy_pct_mean": 78.529,
+        "mean_queries_per_88_seed": 1208,
+        "mean_queries_per_teacher": 13.727,
+        "pooled_of_440": {
+          "true_consensus_stops": 199,
+          "false_consensus_stops": 46,
+          "empty_refutations": 1,
+          "epistemic_partition": {
+            "CERTIFIED_OBSERVABLE_CONSENSUS": 199,
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 194,
+            "REPRESENTATION_REFUTED_CURRENT_SENSOR": 1,
+            "UNREFUTED_FALSE_CONSENSUS_OMITTED_LAW": 46
+          }
+        }
+      },
+      "full_law_identification_stop": {
+        "overall_accuracy_pct_mean": 68.182,
+        "overall_accuracy_pct_std": 2.411,
+        "in_dictionary_accuracy_pct_mean": 76.471,
+        "mean_queries_per_88_seed": 1210.6,
+        "mean_queries_per_teacher": 13.757,
+        "pooled_of_440": {
+          "true_consensus_stops": 189,
+          "false_consensus_stops": 43,
+          "empty_refutations": 2,
+          "epistemic_partition": {
+            "CERTIFIED_OBSERVABLE_CONSENSUS": 189,
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 206,
+            "UNREFUTED_FALSE_CONSENSUS_OMITTED_LAW": 43,
+            "REPRESENTATION_REFUTED_CURRENT_SENSOR": 2
+          }
+        }
+      },
+      "query_savings_consensus_vs_full_law_pct": 0.21
+    },
+    "O5_extended_deployment_width10_packet8": {
+      "blind_modal_guess_0": {
+        "overall_accuracy_pct_mean": 44.773,
+        "overall_accuracy_pct_std": 3.734,
+        "in_dictionary_accuracy_pct_mean": 52.059,
+        "mean_queries_per_88_seed": 0,
+        "mean_queries_per_teacher": 0.0,
+        "pooled_of_440": {
+          "true_consensus_stops": 0,
+          "false_consensus_stops": 0,
+          "empty_refutations": 0,
+          "epistemic_partition": {
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 400,
+            "NEW_SENSOR_LOGICALLY_REQUIRED": 40
+          }
+        }
+      },
+      "target_consensus_stop": {
+        "overall_accuracy_pct_mean": 79.545,
+        "overall_accuracy_pct_std": 2.665,
+        "in_dictionary_accuracy_pct_mean": 97.059,
+        "mean_queries_per_88_seed": 1177.4,
+        "mean_queries_per_teacher": 13.38,
+        "pooled_of_440": {
+          "true_consensus_stops": 197,
+          "false_consensus_stops": 37,
+          "empty_refutations": 1,
+          "epistemic_partition": {
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 165,
+            "NEW_SENSOR_LOGICALLY_REQUIRED": 40,
+            "CERTIFIED_OBSERVABLE_CONSENSUS": 197,
+            "UNREFUTED_FALSE_CONSENSUS_OMITTED_LAW": 37,
+            "REPRESENTATION_REFUTED_CURRENT_SENSOR": 1
+          }
+        }
+      },
+      "full_law_identification_stop": {
+        "overall_accuracy_pct_mean": 75.455,
+        "overall_accuracy_pct_std": 3.274,
+        "in_dictionary_accuracy_pct_mean": 92.941,
+        "mean_queries_per_88_seed": 1210.6,
+        "mean_queries_per_teacher": 13.757,
+        "pooled_of_440": {
+          "true_consensus_stops": 206,
+          "false_consensus_stops": 36,
+          "empty_refutations": 2,
+          "epistemic_partition": {
+            "CERTIFIED_OBSERVABLE_CONSENSUS": 206,
+            "NEW_SENSOR_LOGICALLY_REQUIRED": 40,
+            "BUDGET_LIMITED_CURRENT_SENSOR_SEPARABLE": 156,
+            "UNREFUTED_FALSE_CONSENSUS_OMITTED_LAW": 36,
+            "REPRESENTATION_REFUTED_CURRENT_SENSOR": 2
+          }
+        }
+      },
+      "query_savings_consensus_vs_full_law_pct": 2.74
+    }
+  },
+  "axis2_and_3_representation_holdouts_and_equal_budget_audits": {
+    "Rep0_CountsOnly": {
+      "dictionary_size": 567,
+      "matrix_column_collision_twins_available": 150,
+      "arms": {
+        "no_audit_stop16": {
+          "in_representation_teachers": {
+            "total": 100,
+            "true_singletons": 100,
+            "true_singleton_rate_pct": 100.0,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 300,
+            "false_singletons_accepted": 288,
+            "false_singleton_rate_pct": 96.0,
+            "justified_empty_refutations_total": 12,
+            "empty_refutation_rate_pct": 4.0,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 0,
+            "open_ambiguous_multi_survivor": 0
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 4704,
+            "mean_queries_per_episode": 11.76,
+            "post_singleton_audit_queries_paid": 0,
+            "total_planning_wall_ms": 32.74,
+            "mean_planning_wall_ms_per_episode": 0.0819
+          }
+        },
+        "random_audit_cap16": {
+          "in_representation_teachers": {
+            "total": 100,
+            "true_singletons": 100,
+            "true_singleton_rate_pct": 100.0,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 300,
+            "false_singletons_accepted": 206,
+            "false_singleton_rate_pct": 68.67,
+            "justified_empty_refutations_total": 94,
+            "empty_refutation_rate_pct": 31.33,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 82,
+            "open_ambiguous_multi_survivor": 0
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 5457,
+            "mean_queries_per_episode": 13.643,
+            "post_singleton_audit_queries_paid": 753,
+            "total_planning_wall_ms": 19.89,
+            "mean_planning_wall_ms_per_episode": 0.0497
+          }
+        },
+        "matched_rep_collision_audit_cap16": {
+          "in_representation_teachers": {
+            "total": 100,
+            "true_singletons": 100,
+            "true_singleton_rate_pct": 100.0,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 300,
+            "false_singletons_accepted": 198,
+            "false_singleton_rate_pct": 66.0,
+            "justified_empty_refutations_total": 102,
+            "empty_refutation_rate_pct": 34.0,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 90,
+            "open_ambiguous_multi_survivor": 0
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 5469,
+            "mean_queries_per_episode": 13.672,
+            "post_singleton_audit_queries_paid": 765,
+            "total_planning_wall_ms": 10.69,
+            "mean_planning_wall_ms_per_episode": 0.0267
+          }
+        },
+        "independent_challenger_audit_cap16": {
+          "in_representation_teachers": {
+            "total": 100,
+            "true_singletons": 100,
+            "true_singleton_rate_pct": 100.0,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 300,
+            "false_singletons_accepted": 180,
+            "false_singleton_rate_pct": 60.0,
+            "justified_empty_refutations_total": 120,
+            "empty_refutation_rate_pct": 40.0,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 108,
+            "open_ambiguous_multi_survivor": 0
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 5386,
+            "mean_queries_per_episode": 13.465,
+            "post_singleton_audit_queries_paid": 682,
+            "total_planning_wall_ms": 107.62,
+            "mean_planning_wall_ms_per_episode": 0.269
+          }
+        }
+      }
+    },
+    "Rep1_CountsAndSingleWindows": {
+      "dictionary_size": 792,
+      "matrix_column_collision_twins_available": 256,
+      "arms": {
+        "no_audit_stop16": {
+          "in_representation_teachers": {
+            "total": 140,
+            "true_singletons": 77,
+            "true_singleton_rate_pct": 55.0,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 260,
+            "false_singletons_accepted": 162,
+            "false_singleton_rate_pct": 62.31,
+            "justified_empty_refutations_total": 11,
+            "empty_refutation_rate_pct": 4.23,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 0,
+            "open_ambiguous_multi_survivor": 87
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 4637,
+            "mean_queries_per_episode": 11.592,
+            "post_singleton_audit_queries_paid": 0,
+            "total_planning_wall_ms": 36.91,
+            "mean_planning_wall_ms_per_episode": 0.0923
+          }
+        },
+        "random_audit_cap16": {
+          "in_representation_teachers": {
+            "total": 140,
+            "true_singletons": 77,
+            "true_singleton_rate_pct": 55.0,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 260,
+            "false_singletons_accepted": 97,
+            "false_singleton_rate_pct": 37.31,
+            "justified_empty_refutations_total": 76,
+            "empty_refutation_rate_pct": 29.23,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 65,
+            "open_ambiguous_multi_survivor": 87
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 5422,
+            "mean_queries_per_episode": 13.555,
+            "post_singleton_audit_queries_paid": 785,
+            "total_planning_wall_ms": 17.63,
+            "mean_planning_wall_ms_per_episode": 0.0441
+          }
+        },
+        "matched_rep_collision_audit_cap16": {
+          "in_representation_teachers": {
+            "total": 140,
+            "true_singletons": 77,
+            "true_singleton_rate_pct": 55.0,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 260,
+            "false_singletons_accepted": 121,
+            "false_singleton_rate_pct": 46.54,
+            "justified_empty_refutations_total": 52,
+            "empty_refutation_rate_pct": 20.0,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 41,
+            "open_ambiguous_multi_survivor": 87
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 5450,
+            "mean_queries_per_episode": 13.625,
+            "post_singleton_audit_queries_paid": 813,
+            "total_planning_wall_ms": 12.01,
+            "mean_planning_wall_ms_per_episode": 0.03
+          }
+        },
+        "independent_challenger_audit_cap16": {
+          "in_representation_teachers": {
+            "total": 140,
+            "true_singletons": 77,
+            "true_singleton_rate_pct": 55.0,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 260,
+            "false_singletons_accepted": 54,
+            "false_singleton_rate_pct": 20.77,
+            "justified_empty_refutations_total": 119,
+            "empty_refutation_rate_pct": 45.77,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 108,
+            "open_ambiguous_multi_survivor": 87
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 5319,
+            "mean_queries_per_episode": 13.297,
+            "post_singleton_audit_queries_paid": 682,
+            "total_planning_wall_ms": 104.86,
+            "mean_planning_wall_ms_per_episode": 0.2621
+          }
+        }
+      }
+    },
+    "Rep2_FullPairwiseS3": {
+      "dictionary_size": 9567,
+      "matrix_column_collision_twins_available": 256,
+      "arms": {
+        "no_audit_stop16": {
+          "in_representation_teachers": {
+            "total": 340,
+            "true_singletons": 189,
+            "true_singleton_rate_pct": 55.59,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 60,
+            "false_singletons_accepted": 43,
+            "false_singleton_rate_pct": 71.67,
+            "justified_empty_refutations_total": 2,
+            "empty_refutation_rate_pct": 3.33,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 0,
+            "open_ambiguous_multi_survivor": 15
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 5413,
+            "mean_queries_per_episode": 13.533,
+            "post_singleton_audit_queries_paid": 0,
+            "total_planning_wall_ms": 85.27,
+            "mean_planning_wall_ms_per_episode": 0.2132
+          }
+        },
+        "random_audit_cap16": {
+          "in_representation_teachers": {
+            "total": 340,
+            "true_singletons": 189,
+            "true_singleton_rate_pct": 55.59,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 60,
+            "false_singletons_accepted": 23,
+            "false_singleton_rate_pct": 38.33,
+            "justified_empty_refutations_total": 22,
+            "empty_refutation_rate_pct": 36.67,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 20,
+            "open_ambiguous_multi_survivor": 15
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 6121,
+            "mean_queries_per_episode": 15.303,
+            "post_singleton_audit_queries_paid": 708,
+            "total_planning_wall_ms": 89.86,
+            "mean_planning_wall_ms_per_episode": 0.2246
+          }
+        },
+        "matched_rep_collision_audit_cap16": {
+          "in_representation_teachers": {
+            "total": 340,
+            "true_singletons": 189,
+            "true_singleton_rate_pct": 55.59,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 60,
+            "false_singletons_accepted": 22,
+            "false_singleton_rate_pct": 36.67,
+            "justified_empty_refutations_total": 23,
+            "empty_refutation_rate_pct": 38.33,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 21,
+            "open_ambiguous_multi_survivor": 15
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 6121,
+            "mean_queries_per_episode": 15.303,
+            "post_singleton_audit_queries_paid": 708,
+            "total_planning_wall_ms": 84.92,
+            "mean_planning_wall_ms_per_episode": 0.2123
+          }
+        },
+        "independent_challenger_audit_cap16": {
+          "in_representation_teachers": {
+            "total": 340,
+            "true_singletons": 189,
+            "true_singleton_rate_pct": 55.59,
+            "false_refutation_alarms": 0
+          },
+          "held_out_representation_teachers_in_sensor": {
+            "total": 60,
+            "false_singletons_accepted": 5,
+            "false_singleton_rate_pct": 8.33,
+            "justified_empty_refutations_total": 40,
+            "empty_refutation_rate_pct": 66.67,
+            "false_singletons_caught_specifically_by_post_singleton_audit": 38,
+            "open_ambiguous_multi_survivor": 15
+          },
+          "budget_accounting_pooled_400_non_dormant": {
+            "equal_query_cap_per_episode": 16,
+            "total_queries_paid": 6082,
+            "mean_queries_per_episode": 15.205,
+            "post_singleton_audit_queries_paid": 669,
+            "total_planning_wall_ms": 187.69,
+            "mean_planning_wall_ms_per_episode": 0.4692
+          }
+        }
+      }
+    }
+  },
+  "axis4_logical_sensor_necessity_report": {
+    "total_teacher_evaluations": 440,
+    "width_1_to_9_word_sensor_29523_probes": {
+      "for_O1_to_O4_in_domain_observables": {
+        "counts": {
+          "CURRENT_SENSOR_LOGICALLY_SUFFICIENT": 440
+        },
+        "new_sensor_required_rate_pct": 0.0
+      },
+      "for_O5_extended_width10_deployment_observable": {
+        "counts": {
+          "CURRENT_SENSOR_LOGICALLY_SUFFICIENT": 400,
+          "NEW_SENSOR_LOGICALLY_REQUIRED": 40
+        },
+        "new_sensor_required_count": 40,
+        "new_sensor_required_rate_pct": 9.091,
+        "dormant_width10_ambiguity_witnesses": [
+          {
+            "seed_index": 0,
+            "rule_tag": "Dormant10_5",
+            "separating_queries_among_29523_width_1_to_9": 0,
+            "width10_deployment_witness_word": "1011212010",
+            "stable_ref_answer": 0,
+            "dormant_teacher_answer": 1
+          },
+          {
+            "seed_index": 0,
+            "rule_tag": "Dormant10_7",
+            "separating_queries_among_29523_width_1_to_9": 0,
+            "width10_deployment_witness_word": "2001222112",
+            "stable_ref_answer": 1,
+            "dormant_teacher_answer": 2
+          },
+          {
+            "seed_index": 0,
+            "rule_tag": "Dormant10_4",
+            "separating_queries_among_29523_width_1_to_9": 0,
+            "width10_deployment_witness_word": "1202120112",
+            "stable_ref_answer": 0,
+            "dormant_teacher_answer": 1
+          },
+          {
+            "seed_index": 0,
+            "rule_tag": "Dormant10_1",
+            "separating_queries_among_29523_width_1_to_9": 0,
+            "width10_deployment_witness_word": "0110021201",
+            "stable_ref_answer": 2,
+            "dormant_teacher_answer": 1
+          }
+        ]
+      }
+    },
+    "histogram_summary_sensor_219_canonical_probes": {
+      "for_O4_full_1_to_9_law": {
+        "counts": {
+          "NEW_ORDER_SENSOR_LOGICALLY_REQUIRED": 300,
+          "HISTOGRAM_SENSOR_SUFFICIENT_ON_1_TO_9": 140
+        },
+        "new_order_sensor_required_count": 300,
+        "new_order_sensor_required_rate_pct": 68.182,
+        "equal_histogram_witnesses": [
+          {
+            "seed_index": 0,
+            "stratum": "rare_and_pairwise",
+            "rule_tag": "dict_row_4895",
+            "word_a": "00122",
+            "word_b": "02102",
+            "identical_histogram_0_1_2": [
+              2,
+              1,
+              2
+            ],
+            "answers_a_vs_b": [
+              2,
+              0
+            ]
+          },
+          {
+            "seed_index": 0,
+            "stratum": "single_window_and_count",
+            "rule_tag": "dict_row_711",
+            "word_a": "0111",
+            "word_b": "1011",
+            "identical_histogram_0_1_2": [
+              1,
+              3,
+              0
+            ],
+            "answers_a_vs_b": [
+              0,
+              1
+            ]
+          },
+          {
+            "seed_index": 0,
+            "stratum": "rare_and_pairwise",
+            "rule_tag": "dict_row_1144",
+            "word_a": "000112",
+            "word_b": "112000",
+            "identical_histogram_0_1_2": [
+              3,
+              2,
+              1
+            ],
+            "answers_a_vs_b": [
+              1,
+              2
+            ]
+          },
+          {
+            "seed_index": 0,
+            "stratum": "heldout_in_sensor_mechanisms",
+            "rule_tag": "Rel_mirror_d2",
+            "word_a": "00001",
+            "word_b": "00010",
+            "identical_histogram_0_1_2": [
+              4,
+              1,
+              0
+            ],
+            "answers_a_vs_b": [
+              1,
+              0
+            ]
+          },
+          {
+            "seed_index": 0,
+            "stratum": "single_window_and_count",
+            "rule_tag": "dict_row_585",
+            "word_a": "000111",
+            "word_b": "010101",
+            "identical_histogram_0_1_2": [
+              3,
+              3,
+              0
+            ],
+            "answers_a_vs_b": [
+              0,
+              2
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "wall_s": 131.637
+}
