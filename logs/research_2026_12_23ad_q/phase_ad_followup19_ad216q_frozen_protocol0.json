@@ -1,0 +1,46 @@
+{
+  "protocol_id": "AD2.16-Q-PRICED-REDUNDANT-STATE-REUSABLE-TRANSITION-PROTOCOL-0",
+  "frozen_strictly_before_inspecting_ad215q_code_or_evaluating_unseen_schedules": true,
+  "parent_branch_head_before_ad215q_zip": "d5dee9a882daef29967c1cf7ded46a9e4540308e",
+  "objective_formula": "TotalCost(R) = price_per_live_bit * PeakLiveBits(R) + price_per_table_byte * TableBytes(R) + price_per_us * (DecisionAndCompileTimeUs(R) + QueryCount * MeanQueryExecUs(R))",
+  "candidate_representations": [
+    "R0_ExactHorizonLayeredTables (minimum live bits at horizon H, H time-varying layer tables, O(H) scan)",
+    "R1_ExactHorizonPeriodicOrbitTables (minimum live bits at horizon H, T_fwd + P_joint + T_bwd layer tables, O(H) scan)",
+    "R2_TimeHomogeneousReusableMoore (keeps apparently redundant states across remaining-step phases to buy 1 single reusable transition table + O(log H) block composition on compressible inputs)",
+    "R3_FactoredResiduePlusTriggerReusable (keeps factored s_mod3 + trigger state (+1..2 bits) to avoid 3x residue product blow-up in transition table bytes)",
+    "R4_UnminimizedDirectTeacher (0 compile table bytes, direct step interpreter)"
+  ],
+  "training_calibration_split": {
+    "calibration_networks_seed": 20261601,
+    "calibration_network_count": 32,
+    "calibration_horizons": [9, 64, 512],
+    "calibration_objectives": ["final", "returned"]
+  },
+  "heldout_unseen_evaluation_axes": {
+    "unseen_networks_seed": 20261602,
+    "unseen_network_count": 64,
+    "unseen_questions": [
+      "U1_odd_departure_parity",
+      "U2_output_trigram_110_detector",
+      "U3_plateau_run2_mod3"
+    ],
+    "unseen_horizons": [27, 256, 4096, 1000000],
+    "unseen_input_compressibility_regimes": [
+      "C1_MorphicBase3DigitSum (3-uniform substitution, high block compressibility)",
+      "C2_PeriodicMacroBlocks_k16 (repeated 16-trit dictionary packets, medium compressibility)",
+      "C3_IncompressiblePRNGLiterals (distinct pseudo-random literal streams, zero block reuse)"
+    ],
+    "unseen_price_schedules_bit_byte_us": [
+      {"name": "P1_RegisterBitScarce", "price_per_live_bit": 500.0, "price_per_table_byte": 0.05, "price_per_us": 0.01, "queries": 8},
+      {"name": "P2_FlashTableByteScarce", "price_per_live_bit": 5.0, "price_per_table_byte": 4.0, "price_per_us": 0.02, "queries": 16},
+      {"name": "P3_HighThroughputCompressible", "price_per_live_bit": 10.0, "price_per_table_byte": 0.5, "price_per_us": 1.0, "queries": 64},
+      {"name": "P4_SingleShotColdStartTrap", "price_per_live_bit": 2.0, "price_per_table_byte": 0.5, "price_per_us": 2.0, "queries": 1},
+      {"name": "P5_BalancedEmbedded", "price_per_live_bit": 25.0, "price_per_table_byte": 1.0, "price_per_us": 0.25, "queries": 32}
+    ]
+  },
+  "mandatory_reporting": [
+    "rate_where_keeping_redundant_states_lowers_total_cost",
+    "charged_decision_overhead_us_and_regret_vs_hindsight_oracle",
+    "explicit_failure_cases_where_compile_or_decision_cost_loses_to_direct_or_minbit"
+  ]
+}

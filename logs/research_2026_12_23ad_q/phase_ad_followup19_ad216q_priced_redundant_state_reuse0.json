@@ -1,0 +1,327 @@
+{
+  "experiment": "phase_ad_followup19_ad216q_priced_redundant_state_reuse",
+  "frozen_protocol_sha256": "6a3ae2244dc3059e1e55f492b5ae8914ce7f6301f3224e94259e213ca17a2ca9",
+  "frozen_calibration_constants": {
+    "k_linear_us_per_step": 0.134644,
+    "k_compile_us_per_raw_state": 0.9011,
+    "k_block_composed_exec_us": 4.401
+  },
+  "overall_unseen_evaluation_2880_decisions": {
+    "total_unseen_priced_decisions": 2880,
+    "oracle_spends_extra_redundant_bits_for_reusable_R2_R3_count": 288,
+    "learned_spends_extra_redundant_bits_for_reusable_R2_R3_count": 539,
+    "learned_exact_oracle_representation_matches": 1800,
+    "learned_exact_oracle_match_rate_pct": 62.5,
+    "learned_charged_beats_exact_minbit_R0_R1_count": 2504,
+    "learned_charged_beats_exact_minbit_rate_pct": 86.94,
+    "honest_failures_losing_to_uncompiled_R4_total_count": 1836,
+    "wrong_compilation_choice_losing_to_R4_count": 169,
+    "pure_decision_probe_fee_exceeding_uncharged_R4_count": 1667,
+    "mean_charged_decision_overhead_us": 5.993,
+    "median_relative_regret_incl_decision_cost_pct": 1.881
+  },
+  "by_unseen_price_schedule": {
+    "P1_RegisterBitScarce": {
+      "decisions": 576,
+      "oracle_picks_redundant_bit_rep_R2_or_R3": 0,
+      "learned_picks_redundant_bit_rep_R2_or_R3": 3,
+      "learned_beats_exact_minbit_R0_R1": 435,
+      "learned_exact_oracle_match": 432,
+      "failure_loses_to_uncompiled_R4": 93,
+      "oracle_winner_counts": {
+        "R4_UnminimizedDirectTeacher": 3,
+        "R2_TimeHomogeneousReusableMoore": 570,
+        "R1_ExactHorizonPeriodicOrbitTables": 3
+      },
+      "learned_choice_counts": {
+        "R2_TimeHomogeneousReusableMoore": 438,
+        "R1_ExactHorizonPeriodicOrbitTables": 51,
+        "R4_UnminimizedDirectTeacher": 87
+      },
+      "total_learned_charged_cost": 1722696.41,
+      "total_oracle_uncharged_cost": 1533204.92,
+      "total_always_minbit_R1_cost": 3355580.52
+    },
+    "P2_FlashTableByteScarce": {
+      "decisions": 576,
+      "oracle_picks_redundant_bit_rep_R2_or_R3": 85,
+      "learned_picks_redundant_bit_rep_R2_or_R3": 97,
+      "learned_beats_exact_minbit_R0_R1": 574,
+      "learned_exact_oracle_match": 442,
+      "failure_loses_to_uncompiled_R4": 480,
+      "oracle_winner_counts": {
+        "R4_UnminimizedDirectTeacher": 375,
+        "R2_TimeHomogeneousReusableMoore": 116,
+        "R3_FactoredResiduePlusTriggerReusable": 85
+      },
+      "learned_choice_counts": {
+        "R4_UnminimizedDirectTeacher": 479,
+        "R3_FactoredResiduePlusTriggerReusable": 97
+      },
+      "total_learned_charged_cost": 617069.34,
+      "total_oracle_uncharged_cost": 610139.77,
+      "total_always_minbit_R1_cost": 8979322.78
+    },
+    "P3_HighThroughputCompressible": {
+      "decisions": 576,
+      "oracle_picks_redundant_bit_rep_R2_or_R3": 105,
+      "learned_picks_redundant_bit_rep_R2_or_R3": 159,
+      "learned_beats_exact_minbit_R0_R1": 469,
+      "learned_exact_oracle_match": 266,
+      "failure_loses_to_uncompiled_R4": 370,
+      "oracle_winner_counts": {
+        "R4_UnminimizedDirectTeacher": 269,
+        "R2_TimeHomogeneousReusableMoore": 202,
+        "R3_FactoredResiduePlusTriggerReusable": 105
+      },
+      "learned_choice_counts": {
+        "R4_UnminimizedDirectTeacher": 325,
+        "R2_TimeHomogeneousReusableMoore": 1,
+        "R3_FactoredResiduePlusTriggerReusable": 159,
+        "R1_ExactHorizonPeriodicOrbitTables": 91
+      },
+      "total_learned_charged_cost": 109980104.25,
+      "total_oracle_uncharged_cost": 108870136.68,
+      "total_always_minbit_R1_cost": 1556209478.25
+    },
+    "P4_SingleShotColdStartTrap": {
+      "decisions": 576,
+      "oracle_picks_redundant_bit_rep_R2_or_R3": 71,
+      "learned_picks_redundant_bit_rep_R2_or_R3": 129,
+      "learned_beats_exact_minbit_R0_R1": 528,
+      "learned_exact_oracle_match": 468,
+      "failure_loses_to_uncompiled_R4": 474,
+      "oracle_winner_counts": {
+        "R4_UnminimizedDirectTeacher": 465,
+        "R2_TimeHomogeneousReusableMoore": 40,
+        "R3_FactoredResiduePlusTriggerReusable": 71
+      },
+      "learned_choice_counts": {
+        "R4_UnminimizedDirectTeacher": 399,
+        "R3_FactoredResiduePlusTriggerReusable": 129,
+        "R1_ExactHorizonPeriodicOrbitTables": 48
+      },
+      "total_learned_charged_cost": 3557070.53,
+      "total_oracle_uncharged_cost": 3483789.74,
+      "total_always_minbit_R1_cost": 49290396.62
+    },
+    "P5_BalancedEmbedded": {
+      "decisions": 576,
+      "oracle_picks_redundant_bit_rep_R2_or_R3": 27,
+      "learned_picks_redundant_bit_rep_R2_or_R3": 151,
+      "learned_beats_exact_minbit_R0_R1": 498,
+      "learned_exact_oracle_match": 192,
+      "failure_loses_to_uncompiled_R4": 419,
+      "oracle_winner_counts": {
+        "R4_UnminimizedDirectTeacher": 202,
+        "R2_TimeHomogeneousReusableMoore": 347,
+        "R3_FactoredResiduePlusTriggerReusable": 27
+      },
+      "learned_choice_counts": {
+        "R4_UnminimizedDirectTeacher": 377,
+        "R3_FactoredResiduePlusTriggerReusable": 151,
+        "R1_ExactHorizonPeriodicOrbitTables": 48
+      },
+      "total_learned_charged_cost": 13894537.14,
+      "total_oracle_uncharged_cost": 13719209.43,
+      "total_always_minbit_R1_cost": 194901699.41
+    }
+  },
+  "redundant_state_retention_win_witnesses": [
+    {
+      "schedule": "P2_FlashTableByteScarce",
+      "network_ad214_id": 3036,
+      "question": "U1_odd_departure_parity",
+      "horizon": 1000000,
+      "regime": "C1_MorphicBase3DigitSum",
+      "chosen_rep": "R3_FactoredResiduePlusTriggerReusable",
+      "min_live_bits_R1": 5,
+      "kept_live_bits": 7,
+      "extra_redundant_bits_spent": 2,
+      "table_bytes_R1_vs_chosen": [
+        291,
+        33
+      ],
+      "charged_chosen_cost_vs_minbit_cost": [
+        172.526,
+        76826.667
+      ]
+    },
+    {
+      "schedule": "P2_FlashTableByteScarce",
+      "network_ad214_id": 3074,
+      "question": "U1_odd_departure_parity",
+      "horizon": 1000000,
+      "regime": "C1_MorphicBase3DigitSum",
+      "chosen_rep": "R3_FactoredResiduePlusTriggerReusable",
+      "min_live_bits_R1": 5,
+      "kept_live_bits": 7,
+      "extra_redundant_bits_spent": 2,
+      "table_bytes_R1_vs_chosen": [
+        398,
+        35
+      ],
+      "charged_chosen_cost_vs_minbit_cost": [
+        181.505,
+        76347.735
+      ]
+    },
+    {
+      "schedule": "P2_FlashTableByteScarce",
+      "network_ad214_id": 3376,
+      "question": "U1_odd_departure_parity",
+      "horizon": 1000000,
+      "regime": "C1_MorphicBase3DigitSum",
+      "chosen_rep": "R3_FactoredResiduePlusTriggerReusable",
+      "min_live_bits_R1": 5,
+      "kept_live_bits": 7,
+      "extra_redundant_bits_spent": 2,
+      "table_bytes_R1_vs_chosen": [
+        389,
+        40
+      ],
+      "charged_chosen_cost_vs_minbit_cost": [
+        200.817,
+        77415.702
+      ]
+    },
+    {
+      "schedule": "P4_SingleShotColdStartTrap",
+      "network_ad214_id": 3376,
+      "question": "U1_odd_departure_parity",
+      "horizon": 1000000,
+      "regime": "C1_MorphicBase3DigitSum",
+      "chosen_rep": "R3_FactoredResiduePlusTriggerReusable",
+      "min_live_bits_R1": 5,
+      "kept_live_bits": 7,
+      "extra_redundant_bits_spent": 2,
+      "table_bytes_R1_vs_chosen": [
+        389,
+        40
+      ],
+      "charged_chosen_cost_vs_minbit_cost": [
+        462.909,
+        474929.514
+      ]
+    },
+    {
+      "schedule": "P2_FlashTableByteScarce",
+      "network_ad214_id": 3659,
+      "question": "U1_odd_departure_parity",
+      "horizon": 1000000,
+      "regime": "C1_MorphicBase3DigitSum",
+      "chosen_rep": "R3_FactoredResiduePlusTriggerReusable",
+      "min_live_bits_R1": 5,
+      "kept_live_bits": 7,
+      "extra_redundant_bits_spent": 2,
+      "table_bytes_R1_vs_chosen": [
+        331,
+        31
+      ],
+      "charged_chosen_cost_vs_minbit_cost": [
+        164.242,
+        75617.499
+      ]
+    },
+    {
+      "schedule": "P4_SingleShotColdStartTrap",
+      "network_ad214_id": 3659,
+      "question": "U1_odd_departure_parity",
+      "horizon": 1000000,
+      "regime": "C1_MorphicBase3DigitSum",
+      "chosen_rep": "R3_FactoredResiduePlusTriggerReusable",
+      "min_live_bits_R1": 5,
+      "kept_live_bits": 7,
+      "extra_redundant_bits_spent": 2,
+      "table_bytes_R1_vs_chosen": [
+        331,
+        31
+      ],
+      "charged_chosen_cost_vs_minbit_cost": [
+        401.386,
+        465048.386
+      ]
+    }
+  ],
+  "honest_failure_witnesses": [
+    {
+      "failure_type": "over_compilation_loss_vs_R4",
+      "schedule": "P1_RegisterBitScarce",
+      "network_ad214_id": 185,
+      "question": "U1_odd_departure_parity",
+      "horizon": 27,
+      "regime": "C1_MorphicBase3DigitSum",
+      "picked_rep": "R2_TimeHomogeneousReusableMoore",
+      "oracle_rep": "R4_UnminimizedDirectTeacher",
+      "charged_decision_us": 10.541,
+      "learned_charged_cost": 2503.998,
+      "uncompiled_R4_cost": 2500.89
+    },
+    {
+      "failure_type": "decision_fee_tax_on_cold_R4",
+      "schedule": "P2_FlashTableByteScarce",
+      "network_ad214_id": 185,
+      "question": "U1_odd_departure_parity",
+      "horizon": 27,
+      "regime": "C1_MorphicBase3DigitSum",
+      "picked_rep": "R4_UnminimizedDirectTeacher",
+      "oracle_rep": "R4_UnminimizedDirectTeacher",
+      "charged_decision_us": 6.416,
+      "learned_charged_cost": 89.487,
+      "uncompiled_R4_cost": 89.358
+    },
+    {
+      "failure_type": "decision_fee_tax_on_cold_R4",
+      "schedule": "P3_HighThroughputCompressible",
+      "network_ad214_id": 185,
+      "question": "U1_odd_departure_parity",
+      "horizon": 27,
+      "regime": "C1_MorphicBase3DigitSum",
+      "picked_rep": "R4_UnminimizedDirectTeacher",
+      "oracle_rep": "R4_UnminimizedDirectTeacher",
+      "charged_decision_us": 5.999,
+      "learned_charged_cost": 135.666,
+      "uncompiled_R4_cost": 129.667
+    },
+    {
+      "failure_type": "over_compilation_loss_vs_R4",
+      "schedule": "P1_RegisterBitScarce",
+      "network_ad214_id": 185,
+      "question": "U1_odd_departure_parity",
+      "horizon": 256,
+      "regime": "C2_PeriodicMacroBlocks_k16",
+      "picked_rep": "R2_TimeHomogeneousReusableMoore",
+      "oracle_rep": "R4_UnminimizedDirectTeacher",
+      "charged_decision_us": 7.959,
+      "learned_charged_cost": 2504.176,
+      "uncompiled_R4_cost": 2501.548
+    },
+    {
+      "failure_type": "over_compilation_loss_vs_R4",
+      "schedule": "P2_FlashTableByteScarce",
+      "network_ad214_id": 185,
+      "question": "U1_odd_departure_parity",
+      "horizon": 256,
+      "regime": "C2_PeriodicMacroBlocks_k16",
+      "picked_rep": "R3_FactoredResiduePlusTriggerReusable",
+      "oracle_rep": "R4_UnminimizedDirectTeacher",
+      "charged_decision_us": 7.375,
+      "learned_charged_cost": 116.039,
+      "uncompiled_R4_cost": 91.992
+    },
+    {
+      "failure_type": "over_compilation_loss_vs_R4",
+      "schedule": "P4_SingleShotColdStartTrap",
+      "network_ad214_id": 185,
+      "question": "U1_odd_departure_parity",
+      "horizon": 256,
+      "regime": "C2_PeriodicMacroBlocks_k16",
+      "picked_rep": "R3_FactoredResiduePlusTriggerReusable",
+      "oracle_rep": "R4_UnminimizedDirectTeacher",
+      "charged_decision_us": 7.167,
+      "learned_charged_cost": 60.765,
+      "uncompiled_R4_cost": 36.698
+    }
+  ],
+  "wall_s": 5.854
+}

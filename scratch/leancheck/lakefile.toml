@@ -73,3 +73,6 @@ name = "PhaseAD213QTranspositionMaskingBounds"
 
 [[lean_lib]]
 name = "PhaseAD214QFiniteHorizonMinimization"
+
+[[lean_lib]]
+name = "PhaseAD215QSignedCountersAndPeriodicPeaks"

@@ -1,0 +1,333 @@
+{
+  "experiment": "phase_ad_followup17a_ad215q_preinspection_derivation",
+  "pre_inspection_guarantee": "DERIVED_AND_COMMITTED_STRICTLY_BEFORE_EXTRACTING_OR_INSPECTING_AD215Q_CODE_OR_RESULTS",
+  "item1_continuations_and_splits": {
+    "unconditional_continuation_claim_refused": true,
+    "total_descriptors": 7130,
+    "kept_ad214_representatives": 7112,
+    "representative_splits_count": 18,
+    "within_group_further_splits_count": 6,
+    "representative_split_witnesses": [
+      {
+        "kept_ad214_id": 67,
+        "desc_a": 67,
+        "desc_b": 654,
+        "shortest_word": "1222222222",
+        "answers": [
+          0,
+          2
+        ]
+      },
+      {
+        "kept_ad214_id": 67,
+        "desc_a": 67,
+        "desc_b": 852,
+        "shortest_word": "1222222222",
+        "answers": [
+          0,
+          2
+        ]
+      },
+      {
+        "kept_ad214_id": 68,
+        "desc_a": 68,
+        "desc_b": 655,
+        "shortest_word": "2022222222",
+        "answers": [
+          2,
+          0
+        ]
+      },
+      {
+        "kept_ad214_id": 68,
+        "desc_a": 68,
+        "desc_b": 853,
+        "shortest_word": "2022222222",
+        "answers": [
+          2,
+          0
+        ]
+      },
+      {
+        "kept_ad214_id": 100,
+        "desc_a": 100,
+        "desc_b": 622,
+        "shortest_word": "1011111111",
+        "answers": [
+          1,
+          0
+        ]
+      },
+      {
+        "kept_ad214_id": 100,
+        "desc_a": 100,
+        "desc_b": 760,
+        "shortest_word": "1011111111",
+        "answers": [
+          1,
+          0
+        ]
+      },
+      {
+        "kept_ad214_id": 101,
+        "desc_a": 101,
+        "desc_b": 623,
+        "shortest_word": "1011111111",
+        "answers": [
+          2,
+          0
+        ]
+      },
+      {
+        "kept_ad214_id": 101,
+        "desc_a": 101,
+        "desc_b": 761,
+        "shortest_word": "1011111111",
+        "answers": [
+          2,
+          0
+        ]
+      },
+      {
+        "kept_ad214_id": 133,
+        "desc_a": 133,
+        "desc_b": 590,
+        "shortest_word": "0000000001",
+        "answers": [
+          0,
+          2
+        ]
+      },
+      {
+        "kept_ad214_id": 133,
+        "desc_a": 133,
+        "desc_b": 668,
+        "shortest_word": "0000000001",
+        "answers": [
+          0,
+          2
+        ]
+      },
+      {
+        "kept_ad214_id": 134,
+        "desc_a": 134,
+        "desc_b": 591,
+        "shortest_word": "0000000010",
+        "answers": [
+          0,
+          1
+        ]
+      },
+      {
+        "kept_ad214_id": 134,
+        "desc_a": 134,
+        "desc_b": 669,
+        "shortest_word": "0000000010",
+        "answers": [
+          0,
+          1
+        ]
+      },
+      {
+        "kept_ad214_id": 588,
+        "desc_a": 588,
+        "desc_b": 666,
+        "shortest_word": "0000000100",
+        "answers": [
+          2,
+          1
+        ]
+      },
+      {
+        "kept_ad214_id": 589,
+        "desc_a": 589,
+        "desc_b": 667,
+        "shortest_word": "0000000100",
+        "answers": [
+          0,
+          1
+        ]
+      },
+      {
+        "kept_ad214_id": 618,
+        "desc_a": 620,
+        "desc_b": 758,
+        "shortest_word": "1101111111",
+        "answers": [
+          1,
+          0
+        ]
+      },
+      {
+        "kept_ad214_id": 619,
+        "desc_a": 621,
+        "desc_b": 759,
+        "shortest_word": "1101111111",
+        "answers": [
+          2,
+          0
+        ]
+      },
+      {
+        "kept_ad214_id": 648,
+        "desc_a": 652,
+        "desc_b": 850,
+        "shortest_word": "2202222222",
+        "answers": [
+          1,
+          0
+        ]
+      },
+      {
+        "kept_ad214_id": 649,
+        "desc_a": 653,
+        "desc_b": 851,
+        "shortest_word": "2202222222",
+        "answers": [
+          2,
+          0
+        ]
+      }
+    ],
+    "within_group_split_witnesses": [
+      {
+        "kept_ad214_id": 67,
+        "desc_a": 654,
+        "desc_b": 852,
+        "shortest_word": "22022222222",
+        "answers": [
+          0,
+          2
+        ]
+      },
+      {
+        "kept_ad214_id": 68,
+        "desc_a": 655,
+        "desc_b": 853,
+        "shortest_word": "22022222222",
+        "answers": [
+          1,
+          2
+        ]
+      },
+      {
+        "kept_ad214_id": 100,
+        "desc_a": 622,
+        "desc_b": 760,
+        "shortest_word": "11011111111",
+        "answers": [
+          2,
+          1
+        ]
+      },
+      {
+        "kept_ad214_id": 101,
+        "desc_a": 623,
+        "desc_b": 761,
+        "shortest_word": "11011111111",
+        "answers": [
+          0,
+          1
+        ]
+      },
+      {
+        "kept_ad214_id": 133,
+        "desc_a": 590,
+        "desc_b": 668,
+        "shortest_word": "00000000100",
+        "answers": [
+          2,
+          1
+        ]
+      },
+      {
+        "kept_ad214_id": 134,
+        "desc_a": 591,
+        "desc_b": 669,
+        "shortest_word": "00000000100",
+        "answers": [
+          0,
+          1
+        ]
+      }
+    ],
+    "off_dictionary_indistinguishable_through_len11_witness": {
+      "agrees_on_all_words_len_1_to_11_count": 265719,
+      "shortest_diverging_word": "000000000000",
+      "diverging_length": 12,
+      "base_vs_off_dict_answers": [
+        0,
+        1
+      ]
+    }
+  },
+  "item2_finite_moore_exact_length_summary": {
+    "finite_teachers_count": 6774,
+    "nontrivial_backward_cycle_count": 42,
+    "nontrivial_backward_cycle_sample_ids": [
+      170,
+      171,
+      174,
+      175,
+      176,
+      179,
+      180,
+      181,
+      184,
+      185,
+      186,
+      189,
+      190,
+      191,
+      194,
+      195,
+      196,
+      199,
+      200,
+      201
+    ],
+    "nontrivial_forward_cycle_count": 150,
+    "median_peak_live_states_1e9": 30,
+    "min_max_peak_live_states_1e9": [
+      3,
+      63
+    ],
+    "constant_plateau_reached_count": 6774,
+    "median_plateau_first_constant_length": 10,
+    "pair_distinguishability_spot_checks_verified": 96,
+    "compressed_1e9_distinguishing_witnesses_verified": 96,
+    "mutation_detections": {
+      "terminal_label_mutation_detected": true,
+      "phase_offset_shift_detected": true,
+      "clipped_signed_boundary_underestimate_detected": true,
+      "unclipped_vs_clipped8_h100_peak": [
+        101,
+        51
+      ]
+    }
+  },
+  "item3_mixed_signed_counters_summary": {
+    "mixed_signed_teachers_count": 338,
+    "median_peak_live_states_1e9": 1499999990,
+    "min_max_peak_live_states_1e9": [
+      999999995,
+      1500000000
+    ]
+  },
+  "item4_billion_step_morphic_execution_summary": {
+    "morphic_1e9_symbol_histogram": [
+      333333333,
+      333333334,
+      333333333
+    ],
+    "final_trit_1e9_distribution_all_7112": {
+      "0": 1632,
+      "1": 3854,
+      "2": 1626
+    },
+    "finite_6774_return_1e9_ones": 1139,
+    "finite_6774_odd_1e9_ones": 1935,
+    "brute_force_100k_cross_check_passed": true
+  },
+  "wall_s": 14.511
+}
