@@ -70,3 +70,6 @@ name = "PhaseAD212QTrigramCoveringBounds"
 
 [[lean_lib]]
 name = "PhaseAD213QTranspositionMaskingBounds"
+
+[[lean_lib]]
+name = "PhaseAD214QFiniteHorizonMinimization"
