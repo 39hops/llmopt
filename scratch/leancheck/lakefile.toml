@@ -88,3 +88,12 @@ name = "AlphabetProjection"
 
 [[lean_lib]]
 name = "ClockWidthStableCharging"
+
+[[lean_lib]]
+name = "Recovery"
+
+[[lean_lib]]
+name = "Warning"
+
+[[lean_lib]]
+name = "IsolatedPulseNecessity"

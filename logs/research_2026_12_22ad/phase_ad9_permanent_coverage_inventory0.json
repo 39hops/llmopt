@@ -1,9 +1,9 @@
 {
   "phase": "AD9_permanent_coverage_inventory",
   "inventory_path": "docs/phase_ad_coverage_inventory.json",
-  "inventory_sha256": "c33e824335b8a3378f9985792b3615de142616b2062cf3f7bdc90fbf266ba04a",
+  "inventory_sha256": "64cce90b0b591802695a245e96ab8815af5bacfdb33a6690cadda2fccf3f7c2c",
   "summary_counts": {
-    "total_claims": 83,
+    "total_claims": 87,
     "by_theme": {
       "precision": 4,
       "phase_rotations": 2,
@@ -13,14 +13,14 @@
       "structured_models": 3,
       "mathematical_widths": 15,
       "arithmetic": 36,
-      "memory": 12
+      "memory": 16
     },
     "by_classification": {
-      "implemented": 21,
+      "implemented": 23,
       "independently_replayed": 24,
       "incomplete": 2,
-      "superseded": 10,
-      "failed": 16,
+      "superseded": 11,
+      "failed": 17,
       "blocked": 2,
       "still_open": 8
     },

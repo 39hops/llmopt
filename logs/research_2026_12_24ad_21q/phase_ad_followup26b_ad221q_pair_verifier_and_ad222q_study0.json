@@ -1,0 +1,877 @@
+{
+  "experiment": "phase_ad_followup26b_ad221q_pair_verifier_and_ad222q_study",
+  "frozen_commit1_26a_blind_sha256": "d2bd391d32460ffe6cb54504b7dde5603d2cea42dd68582bc5cebc3bd1f2f521",
+  "post_freeze_retuning_performed": false,
+  "native_axiom_controller_verifier_status": "pending",
+  "raw_section_wall_times_ms": {
+    "ad221q_cleanroom_4result_replay_plus_cpp17_ms": 8074.646,
+    "pair_of_worlds_verifier_and_6_mutations_ms": 0.222,
+    "ad222q_counterexample_discovery_and_fresh_confirm_ms": 114.365
+  },
+  "ad221q_four_separated_post_reveal_results": {
+    "result_1_blind_packet_learner_vs_exact_nominal_reference": {
+      "word_length_grid_k_1_to_6": [
+        {
+          "k": 1,
+          "observed": 8,
+          "possible": 8,
+          "coverage": 1.0,
+          "novel_cal": 0
+        },
+        {
+          "k": 2,
+          "observed": 64,
+          "possible": 64,
+          "coverage": 1.0,
+          "novel_cal": 0
+        },
+        {
+          "k": 3,
+          "observed": 384,
+          "possible": 512,
+          "coverage": 0.75,
+          "novel_cal": 0
+        },
+        {
+          "k": 4,
+          "observed": 1792,
+          "possible": 4096,
+          "coverage": 0.4375,
+          "novel_cal": 0
+        },
+        {
+          "k": 5,
+          "observed": 9088,
+          "possible": 32768,
+          "coverage": 0.27734375,
+          "novel_cal": 0
+        },
+        {
+          "k": 6,
+          "observed": 39333,
+          "possible": 262144,
+          "coverage": 0.15004349,
+          "novel_cal": 339
+        }
+      ],
+      "selected_k": 5,
+      "learned_dfa_live_states": 59,
+      "exact_reference_dfa_live_states": 18,
+      "product_nominal_soundness": {
+        "pairs": 87,
+        "witness": null
+      },
+      "startup_permissiveness_gap_witness": {
+        "pairs": 7,
+        "witness": [
+          0,
+          0
+        ]
+      },
+      "learned_11regime_22000ep_totals": {
+        "would_fail": 17406,
+        "unprotected_errors": 767567,
+        "trusted_fallback_calls": 1430747,
+        "irreversible_errors": 321917,
+        "safe_no_alarm": 4120,
+        "strict_warning": 8285,
+        "no_warning": 3999,
+        "same_tick_veto": 3526,
+        "post_error_discovery": 1596,
+        "unnecessary_fallback": 474
+      },
+      "exact_11regime_22000ep_totals": {
+        "would_fail": 17406,
+        "unprotected_errors": 767567,
+        "trusted_fallback_calls": 1433442,
+        "irreversible_errors": 321236,
+        "safe_no_alarm": 4115,
+        "strict_warning": 8302,
+        "no_warning": 3980,
+        "same_tick_veto": 3550,
+        "post_error_discovery": 1574,
+        "unnecessary_fallback": 479
+      },
+      "k2_single_offset_residual_wrong_bits_now_next_twoahead": [
+        3213,
+        1249,
+        1179
+      ],
+      "apple_silicon_cpp17_1M_ticks_ns_per_tick": {
+        "unguarded_med_ns": 2.3611,
+        "unguarded_p95_ns": 2.4083,
+        "learned_59state_med_ns": 2.2889,
+        "learned_59state_p95_ns": 2.3617,
+        "exact_18state_med_ns": 2.2898,
+        "exact_18state_p95_ns": 2.3535,
+        "scope_note": "Prepacked normal bus table traversal only; no total-system speedup claim."
+      }
+    },
+    "result_2_offline_selected_even_tick_question": {
+      "selected_mask": 240,
+      "decoded_meaning": "next_answer_y_t_plus_1_NOT_parity",
+      "pulse_2000_holdout_missed_deadlines": 944
+    },
+    "result_3_post_test_isolated_pulse_3question_diagnostic": {
+      "strict_early_guarantee_masks_of_128": [],
+      "deadline_veto_guarantee_masks_of_128": [
+        60,
+        86,
+        154
+      ],
+      "decoded_three_questions": [
+        "x XOR y XOR z (60)",
+        "x XOR y (86)",
+        "y XOR z (154)"
+      ],
+      "lean4_necessity_and_impossibility_module": "scratch/leancheck/IsolatedPulseNecessity.lean"
+    },
+    "result_4_carbon_30clock_transfer_sanity_check": {
+      "veto": 40,
+      "early": 16,
+      "safe_alarm": 4
+    }
+  },
+  "independent_pair_of_worlds_verifier_6_tests": {
+    "test_1_activation_at_startup": {
+      "opaque_prefix": [
+        0,
+        0
+      ],
+      "raw_packets": [
+        5,
+        5
+      ],
+      "exact_reference_alarm_tick": 1,
+      "learned_k5_alarms_on_len2_startup": false,
+      "status": "PASS"
+    },
+    "test_2_erasure_symbol_8": {
+      "erasure_tick": 3,
+      "exact_monitor_alarm_tick": 3,
+      "unprotected_zero_substitution_wrong_output": true,
+      "protected_irreversible_errors": 0,
+      "status": "PASS"
+    },
+    "test_3_stale_packets_indistinguishable_pair": {
+      "pair_of_worlds_witness": {
+        "stale_world_true_y": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "nominal_twin_Y": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "shared_wire_packets": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          2
+        ],
+        "nominal_twin_fault_ticks": [],
+        "unprotected_error_ticks_in_stale_world": [
+          5
+        ],
+        "exact_monitor_alarms_on_prefix": false
+      },
+      "status": "PASS"
+    },
+    "test_4_alarms_after_remerging": {
+      "wire_packets": [
+        4,
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "error_ticks": [
+        2
+      ],
+      "remerged_controller_state_at_tick_3": 0,
+      "late_alarm_tick": 4,
+      "classification": "post_error_discovery",
+      "irreversible_errors_retained": 1,
+      "status": "PASS"
+    },
+    "test_5_permissive_accept_all_classifier_rejected": {
+      "nominal_false_alarms": 0,
+      "rejected_by_drift_completeness_witness": [
+        0,
+        0
+      ],
+      "status": "PASS"
+    },
+    "test_6_schedule_off_by_one_mutation_rejected": {
+      "mutated_probe_clock": "deliver q(z[t+1]) at even t instead of q(z[t])",
+      "rejected_by_nominal_false_alarm_witness": {
+        "clean_nominal_y": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "clean_nominal_packets": [
+          0,
+          0,
+          4,
+          2
+        ],
+        "false_alarm_tick_under_off_by_one_probe_clock": 2
+      },
+      "status": "PASS"
+    }
+  },
+  "ad222q_anonymous_counterexample_question_discovery": {
+    "freeze_digests_verified": true,
+    "all_default_families_free_of_output_shortcuts": true,
+    "injected_shortcut_trap_exposed": {
+      "true_output_in_default_features": false,
+      "global_latent_only_output_shortcut_masks": [
+        136,
+        138,
+        140,
+        142,
+        168,
+        170,
+        172,
+        174,
+        200,
+        202,
+        204,
+        206,
+        232,
+        234,
+        236,
+        238
+      ],
+      "has_direct_output_shortcut": true
+    },
+    "families_evaluation": {
+      "F1_AnonymousIsolatedPulse_StaticParityEmergence": {
+        "family_id": "F1_AnonymousIsolatedPulse_StaticParityEmergence",
+        "shortcut_audit": {
+          "true_output_in_default_features": false,
+          "global_latent_only_output_shortcut_masks": [],
+          "has_direct_output_shortcut": false
+        },
+        "policies": {
+          "self_contained_zero_signal": {
+            "worst_case_unresolved_pairs": 3,
+            "error_rate": 0.5,
+            "certificate": "PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 0.0,
+              "query_description_cost": 0.0,
+              "producer_state_cost": 0.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 2.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 60.0,
+              "total_6component_plus_error_cost": 63.0
+            }
+          },
+          "static_minimax_1bit": {
+            "selected_mask_hex": "0x69",
+            "cegis_rounds": 1,
+            "worst_case_unresolved_pairs": 0,
+            "error_rate": 0.0,
+            "certificate": "PROOF_ZERO_UNRESOLVED_PAIRS",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 4.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 16.0
+            }
+          },
+          "static_average_risk_1bit": {
+            "selected_mask_hex": "0x69",
+            "worst_case_unresolved_pairs": 0,
+            "error_rate": 0.0,
+            "certificate": "PROOF_ZERO_UNRESOLVED_PAIRS",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 4.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 16.0
+            }
+          },
+          "alternating_2phase_1bit": {
+            "phase_masks_hex": [
+              "0x69",
+              "0x69"
+            ],
+            "worst_case_unresolved_pairs": 0,
+            "error_rate": 0.0,
+            "costs": {
+              "clock_cost": 2.0,
+              "query_description_cost": 8.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 2.0,
+              "storage_cost": 8.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 26.0
+            }
+          },
+          "adaptive_belief_conditioned_1bit": {
+            "per_fiber_masks_hex": {
+              "0": "0x1",
+              "1": "0x2",
+              "2": "0x4",
+              "3": "0x8",
+              "4": "0x10",
+              "5": "0x20",
+              "6": "0x40",
+              "7": "0x68"
+            },
+            "worst_case_unresolved_pairs": 0,
+            "error_rate": 0.0,
+            "certificate": "PROOF_ZERO_UNRESOLVED_PAIRS",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 12.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 2.0,
+              "storage_cost": 6.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 27.0
+            }
+          },
+          "abstaining_certified_zero_error_policy": {
+            "uses_sensor_when_informative": true,
+            "worst_case_irreversible_errors": 0,
+            "alert_service_invocation_rate": 0.0,
+            "certificate": "PROOF_ZERO_ERRORS_ZERO_ALERTS",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 3.0,
+              "storage_cost": 6.5,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 20.5
+            }
+          }
+        },
+        "lowest_6component_cost_winner": "static_minimax_1bit"
+      },
+      "F2_OddCycleFibers_AdaptiveBeatsStatic": {
+        "family_id": "F2_OddCycleFibers_AdaptiveBeatsStatic",
+        "shortcut_audit": {
+          "true_output_in_default_features": false,
+          "global_latent_only_output_shortcut_masks": [],
+          "has_direct_output_shortcut": false
+        },
+        "policies": {
+          "self_contained_zero_signal": {
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.5,
+            "certificate": "PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 0.0,
+              "query_description_cost": 0.0,
+              "producer_state_cost": 0.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 1.5,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 60.0,
+              "total_6component_plus_error_cost": 62.5
+            }
+          },
+          "static_minimax_1bit": {
+            "selected_mask_hex": "0x1",
+            "cegis_rounds": 3,
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.333333,
+            "certificate": "PAIR_(2, 3)",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 3.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 40.0,
+              "total_6component_plus_error_cost": 55.0
+            }
+          },
+          "static_average_risk_1bit": {
+            "selected_mask_hex": "0x9",
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.166667,
+            "certificate": "PAIR_(2, 3)",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 3.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 20.0,
+              "total_6component_plus_error_cost": 35.0
+            }
+          },
+          "alternating_2phase_1bit": {
+            "phase_masks_hex": [
+              "0x1",
+              "0x0"
+            ],
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.416667,
+            "costs": {
+              "clock_cost": 2.0,
+              "query_description_cost": 8.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 2.0,
+              "storage_cost": 6.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 50.0,
+              "total_6component_plus_error_cost": 74.0
+            }
+          },
+          "adaptive_belief_conditioned_1bit": {
+            "per_fiber_masks_hex": {
+              "0": "0x1",
+              "1": "0x2",
+              "2": "0x1",
+              "3": "0x8",
+              "4": "0x10",
+              "5": "0x8"
+            },
+            "worst_case_unresolved_pairs": 0,
+            "error_rate": 0.0,
+            "certificate": "PROOF_ZERO_UNRESOLVED_PAIRS",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 9.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 2.0,
+              "storage_cost": 4.5,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 22.5
+            }
+          },
+          "abstaining_certified_zero_error_policy": {
+            "uses_sensor_when_informative": true,
+            "worst_case_irreversible_errors": 0,
+            "alert_service_invocation_rate": 0.0,
+            "certificate": "PROOF_ZERO_ERRORS_ZERO_ALERTS",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 9.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 3.0,
+              "storage_cost": 5.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 24.0
+            }
+          }
+        },
+        "lowest_6component_cost_winner": "adaptive_belief_conditioned_1bit"
+      },
+      "F3_SkewedPrior_AverageVsWorstCaseDivergence": {
+        "family_id": "F3_SkewedPrior_AverageVsWorstCaseDivergence",
+        "shortcut_audit": {
+          "true_output_in_default_features": false,
+          "global_latent_only_output_shortcut_masks": [],
+          "has_direct_output_shortcut": false
+        },
+        "policies": {
+          "self_contained_zero_signal": {
+            "worst_case_unresolved_pairs": 9,
+            "error_rate": 0.509804,
+            "certificate": "PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 0.0,
+              "query_description_cost": 0.0,
+              "producer_state_cost": 0.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 0.25,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 61.1765,
+              "total_6component_plus_error_cost": 62.4265
+            }
+          },
+          "static_minimax_1bit": {
+            "selected_mask_hex": "0x3",
+            "cegis_rounds": 1,
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.490196,
+            "certificate": "PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 0.5,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 58.8235,
+              "total_6component_plus_error_cost": 71.3235
+            }
+          },
+          "static_average_risk_1bit": {
+            "selected_mask_hex": "0x1",
+            "worst_case_unresolved_pairs": 4,
+            "error_rate": 0.019608,
+            "certificate": "PAIR_(1, 2)",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 0.5,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 2.353,
+              "total_6component_plus_error_cost": 14.853
+            }
+          },
+          "alternating_2phase_1bit": {
+            "phase_masks_hex": [
+              "0x3",
+              "0x3"
+            ],
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.490196,
+            "costs": {
+              "clock_cost": 2.0,
+              "query_description_cost": 8.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 2.0,
+              "storage_cost": 1.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 58.8235,
+              "total_6component_plus_error_cost": 77.8235
+            }
+          },
+          "adaptive_belief_conditioned_1bit": {
+            "per_fiber_masks_hex": {
+              "0": "0x3"
+            },
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.490196,
+            "certificate": "PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 1.5,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 2.0,
+              "storage_cost": 0.75,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 58.8235,
+              "total_6component_plus_error_cost": 70.0735
+            }
+          },
+          "abstaining_certified_zero_error_policy": {
+            "uses_sensor_when_informative": true,
+            "worst_case_irreversible_errors": 0,
+            "alert_service_invocation_rate": 0.980392,
+            "certificate": "CERTIFIED_ABSTENTION_ON_INDISTINGUISHABLE_PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 3.0,
+              "storage_cost": 1.25,
+              "alert_service_cost": 11.7647,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 27.0147
+            }
+          }
+        },
+        "lowest_6component_cost_winner": "static_average_risk_1bit"
+      },
+      "F4_OrthogonalHiddenBit_NoQuestionCanHelp": {
+        "family_id": "F4_OrthogonalHiddenBit_NoQuestionCanHelp",
+        "shortcut_audit": {
+          "true_output_in_default_features": false,
+          "global_latent_only_output_shortcut_masks": [],
+          "has_direct_output_shortcut": false
+        },
+        "policies": {
+          "self_contained_zero_signal": {
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.5,
+            "certificate": "PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 0.0,
+              "query_description_cost": 0.0,
+              "producer_state_cost": 0.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 1.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 60.0,
+              "total_6component_plus_error_cost": 62.0
+            }
+          },
+          "static_minimax_1bit": {
+            "selected_mask_hex": "0x0",
+            "cegis_rounds": 1,
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.5,
+            "certificate": "PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 2.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 60.0,
+              "total_6component_plus_error_cost": 74.0
+            }
+          },
+          "static_average_risk_1bit": {
+            "selected_mask_hex": "0x0",
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.5,
+            "certificate": "PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 2.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 60.0,
+              "total_6component_plus_error_cost": 74.0
+            }
+          },
+          "alternating_2phase_1bit": {
+            "phase_masks_hex": [
+              "0x0",
+              "0x0"
+            ],
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.5,
+            "costs": {
+              "clock_cost": 2.0,
+              "query_description_cost": 8.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 2.0,
+              "storage_cost": 4.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 60.0,
+              "total_6component_plus_error_cost": 82.0
+            }
+          },
+          "adaptive_belief_conditioned_1bit": {
+            "per_fiber_masks_hex": {
+              "0": "0x0",
+              "1": "0x0",
+              "2": "0x0",
+              "3": "0x0"
+            },
+            "worst_case_unresolved_pairs": 1,
+            "error_rate": 0.5,
+            "certificate": "PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 6.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 2.0,
+              "storage_cost": 3.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 60.0,
+              "total_6component_plus_error_cost": 78.0
+            }
+          },
+          "abstaining_certified_zero_error_policy": {
+            "uses_sensor_when_informative": false,
+            "worst_case_irreversible_errors": 0,
+            "alert_service_invocation_rate": 1.0,
+            "certificate": "CERTIFIED_ABSTENTION_ON_INDISTINGUISHABLE_PAIR_(0, 1)",
+            "costs": {
+              "clock_cost": 0.0,
+              "query_description_cost": 0.0,
+              "producer_state_cost": 0.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 1.0,
+              "alert_service_cost": 12.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 14.0
+            }
+          }
+        },
+        "lowest_6component_cost_winner": "abstaining_certified_zero_error_policy"
+      },
+      "F5_SelfContainedPublicSufficient_ZeroExternalSignal": {
+        "family_id": "F5_SelfContainedPublicSufficient_ZeroExternalSignal",
+        "shortcut_audit": {
+          "true_output_in_default_features": false,
+          "global_latent_only_output_shortcut_masks": [],
+          "has_direct_output_shortcut": false
+        },
+        "policies": {
+          "self_contained_zero_signal": {
+            "worst_case_unresolved_pairs": 0,
+            "error_rate": 0.0,
+            "certificate": "PROOF_ZERO_UNRESOLVED_PAIRS",
+            "costs": {
+              "clock_cost": 0.0,
+              "query_description_cost": 0.0,
+              "producer_state_cost": 0.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 1.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 2.0
+            }
+          },
+          "static_minimax_1bit": {
+            "selected_mask_hex": "0x0",
+            "cegis_rounds": 0,
+            "worst_case_unresolved_pairs": 0,
+            "error_rate": 0.0,
+            "certificate": "PROOF_ZERO_UNRESOLVED_PAIRS",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 2.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 14.0
+            }
+          },
+          "static_average_risk_1bit": {
+            "selected_mask_hex": "0x0",
+            "worst_case_unresolved_pairs": 0,
+            "error_rate": 0.0,
+            "certificate": "PROOF_ZERO_UNRESOLVED_PAIRS",
+            "costs": {
+              "clock_cost": 1.0,
+              "query_description_cost": 4.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 2.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 14.0
+            }
+          },
+          "alternating_2phase_1bit": {
+            "phase_masks_hex": [
+              "0x0",
+              "0x0"
+            ],
+            "worst_case_unresolved_pairs": 0,
+            "error_rate": 0.0,
+            "costs": {
+              "clock_cost": 2.0,
+              "query_description_cost": 8.0,
+              "producer_state_cost": 6.0,
+              "control_dispatch_cost": 2.0,
+              "storage_cost": 4.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 22.0
+            }
+          },
+          "adaptive_belief_conditioned_1bit": {
+            "per_fiber_masks_hex": {
+              "0": "0x0",
+              "1": "0x0",
+              "2": "0x0",
+              "3": "0x0"
+            },
+            "worst_case_unresolved_pairs": 0,
+            "error_rate": 0.0,
+            "certificate": "PROOF_ZERO_UNRESOLVED_PAIRS",
+            "costs": {
+              "clock_cost": 0.0,
+              "query_description_cost": 0.0,
+              "producer_state_cost": 0.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 1.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 2.0
+            }
+          },
+          "abstaining_certified_zero_error_policy": {
+            "uses_sensor_when_informative": false,
+            "worst_case_irreversible_errors": 0,
+            "alert_service_invocation_rate": 0.0,
+            "certificate": "PROOF_ZERO_ERRORS_ZERO_ALERTS",
+            "costs": {
+              "clock_cost": 0.0,
+              "query_description_cost": 0.0,
+              "producer_state_cost": 0.0,
+              "control_dispatch_cost": 1.0,
+              "storage_cost": 1.0,
+              "alert_service_cost": 0.0,
+              "irreversible_error_penalty": 0.0,
+              "total_6component_plus_error_cost": 2.0
+            }
+          }
+        },
+        "lowest_6component_cost_winner": "self_contained_zero_signal"
+      }
+    },
+    "fresh_postfreeze_permuted_latent_confirmations": "12 / 12",
+    "reproducible_failure_cases": {
+      "case_1_average_risk_rare_branch_collapse": {
+        "family_id": "F3_SkewedPrior_AverageVsWorstCaseDivergence",
+        "public_obs": 0,
+        "average_risk_selected_mask_hex": "0x1",
+        "adversarial_world_id": 2,
+        "adversarial_latent_reg": 2,
+        "true_y_next": 2,
+        "indistinguishable_high_prior_world_id": 1,
+        "high_prior_world_y_next": 1,
+        "failure_mechanism": "Average-risk objective assigns {world 0 (y=0, w=100)} to q=0 and merges rare worlds {2,3,4,5 (y=2, w=4)} with {world 1 (y=1, w=100)} in q=1, failing 100% of episodes on the y=2 branch (4 unresolved pairs), whereas worst-case minimax isolates {2,3,4,5} (cutting worst-case unresolved pairs 4 -> 1) and certified abstention gives 0 errors."
+      },
+      "case_2_static_question_odd_cycle_impossibility": {
+        "family_id": "F2_OddCycleFibers_AdaptiveBeatsStatic",
+        "fibers_triangle": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "static_minimax_certificate": "PAIR_(2, 3)",
+        "adaptive_belief_unresolved_pairs": 0
+      }
+    }
+  }
+}

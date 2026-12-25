@@ -10,7 +10,7 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 83,
+    "total_claims": 87,
     "by_theme": {
       "precision": 4,
       "phase_rotations": 2,
@@ -20,14 +20,14 @@
       "structured_models": 3,
       "mathematical_widths": 15,
       "arithmetic": 36,
-      "memory": 12
+      "memory": 16
     },
     "by_classification": {
-      "implemented": 21,
+      "implemented": 23,
       "independently_replayed": 24,
       "incomplete": 2,
-      "superseded": 10,
-      "failed": 16,
+      "superseded": 11,
+      "failed": 17,
       "blocked": 2,
       "still_open": 8
     },
@@ -325,11 +325,12 @@
       "log_dirs": [
         "logs/research_2026_12_15q",
         "logs/research_2026_12_23ad_q",
-        "logs/research_2026_12_24ad_19q"
+        "logs/research_2026_12_24ad_19q",
+        "logs/research_2026_12_24ad_21q"
       ],
       "handoff_files": [],
       "claim_ledgers": [],
-      "remaining_gap": "Has 1 phase pytest file(s) and 3 log dir(s), mapped to representative study_*.py scripts without per-claim SHA-256 audit ledger or dedicated phase-Q handoff."
+      "remaining_gap": "Has 1 phase pytest file(s) and 4 log dir(s), mapped to representative study_*.py scripts without per-claim SHA-256 audit ledger or dedicated phase-Q handoff."
     },
     {
       "phase": "R",
@@ -585,7 +586,7 @@
     {
       "phase": "AD",
       "coverage_tier": "FULL_PER_CLAIM_MACHINE_AUDITED",
-      "test_files_count": 12,
+      "test_files_count": 13,
       "test_files": [
         "tests/test_phase_ad0_to_ad3.py",
         "tests/test_phase_ad4_to_ad9.py",
@@ -596,6 +597,7 @@
         "tests/test_phase_ad_followup_ad215q_and_ad216q.py",
         "tests/test_phase_ad_followup_ad216q_ad217q_and_ad218q.py",
         "tests/test_phase_ad_followup_ad218q_repairs_3b_and_ad219q.py",
+        "tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py",
         "tests/test_phase_ad_followup_ad21_ad23.py",
         "tests/test_phase_ad_followup_ad24_ad25.py",
         "tests/test_phase_ad_followup_ad26q_to_ad29q.py"
@@ -615,7 +617,8 @@
         "docs/handoffs/2026-12-23-4-phase-ad214q-verification-and-ad215q-long-horizon.md",
         "docs/handoffs/2026-12-23-5-phase-ad215q-billion-horizon-replication-and-ad216q.md",
         "docs/handoffs/2026-12-24-0-phase-ad216q-repairs-ad217q-and-ad218q.md",
-        "docs/handoffs/2026-12-24-1-phase-ad218q-repairs-3b-and-ad219q-prototype.md"
+        "docs/handoffs/2026-12-24-1-phase-ad218q-repairs-3b-and-ad219q-prototype.md",
+        "docs/handoffs/2026-12-24-2-phase-ad219q-corrections-ad221q-and-ad222q.md"
       ],
       "claim_ledgers": [
         "docs/phase_ad_coverage_inventory.json"
@@ -1920,11 +1923,109 @@
       "receipt_path": "logs/research_2026_12_24ad_19q/phase_ad_followup24b_ad219q_evaluation_and_cpp_benchmarks0.json",
       "assumptions": "Commit 1 (`c49ded11`, `43e38b8a...`) frozen prior to fresh/sealed scoring (`post_freeze_retuning_performed: false`); `248` packet tasks treated strictly as `EXPOSED_DEV`; `0` canonical behavior overlap on `WL_SEALED`; sibling `../axiom` untouched (`native_axiom_controller_verifier_status: pending`).",
       "evidence_tier": "PRE_FROZEN_ASSERT_FREE_VERIFIED_AND_CPP17_BENCHMARKED",
-      "outcome": "Replicated `744 / 744` exposed certificates, `1,488 / 1,488` rejected mutations, `148 / 146 / 0` bit-saving tasks (`702 -> 461 / 482 / 702` bits, `81` tree wins, `204` memoryless infeasible, `146 / 146` 1-bit vulnerability at `p = 6`), and confirmed the 4-arm Apple Silicon C++17 producer-ownership reversal across `42` cases (`22` behaviors); scored behavior-disjoint `WL1` (`30`), `WL2` (`24`, `24/24` relabeling-invariant), `WL6` (`16` parser/BFS traces), and unsealed `WL_SEALED` (`24` resetting block automata, `0` behavior overlap, `0` verification errors, epoch-CRC8 + exact-state checkpoint rollback recovering `0` committed errors under 1-bit flip & 1-step late metadata, and typed `quotient_update_cert` fixtures verified).",
-      "classification": "independently_replayed",
-      "historical_replacement": null,
+      "outcome": "SUPERSEDED by `CLM_AD_FOLLOWUP25_AD219Q_SUPERSEDING_CORRECTIONS_AND_BLIND_SPAN` (original `43e38b8a...` and `01d60a42...` receipts retained untouched): `24a -> 24b` froze metadata/seed-prefix only (`WEAK_METADATA_ONLY_FREEZE_OPEN_GENERATOR_BODY`), `(acc + [acc>=2]) % 3 == acc & 1` made `24/24` reset tasks memoryless via exposed bits, `Q=100,000` totals were single-stream arithmetic projections omitting compile/packing/guards, and `2026-12-24-1` prose had manual transcription drift corrected programmatically in Follow-Up 25/27.",
+      "classification": "superseded",
+      "historical_replacement": "CLM_AD_FOLLOWUP25_AD219Q_SUPERSEDING_CORRECTIONS_AND_BLIND_SPAN",
       "owner": "Astra AD2.19-Q Pilot + Carbon Pre-Frozen Prototype & Sealed Evaluation",
       "receipt_sha256": "01d60a42d97bfe2691edc70722d7b303437e31055299edb1793f048bc95ae3a8"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP25_AD219Q_SUPERSEDING_CORRECTIONS_AND_BLIND_SPAN",
+      "theme": "memory",
+      "subtheme": "receipt_bound_handoff_separated_projection_host_integration_and_blind_span",
+      "phase": "AD",
+      "requested_experiment": "Reconcile `796f24cf` (`24a/24b`) programmatically from JSON receipts (`WL6` `16` tasks / `9` behaviors / `48->11` bits / `8,283.179 ms`; `WL1_external_clock` `90->40` bits / `1,122.229 s` local; `WL2` `71->39` bits / `1,195.678 s` local; `148/146/0` as `price in {1,6,40}` sweeps; `0.3707/3.0429 ns` 42-case `p95`), separate single-stream C++17 measurements (`N=21` nearest-rank `p95 = s[19]`) and directly timed `Q=64` runs from `Q=100,000` projections, separate `_exogenous_signals(T)` discovery from pre-supplied-`O` synthesis and `array<int,4>`/`array<int,5>` live storage, time real captured Python-lexer and CSR-BFS host integration including the delayed `WL6` fallback arm, freeze `WL_BLIND_SPAN_36` source+digests (`fb535bf4...`) before ranker evaluation, and quantify 5-component + zero-delay recovery scope.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup25a_ad219q_review_repairs_and_blind_span_freeze.py",
+        "llmopt/weightspace/phase_ad_followup25b_ad219q_corrected_benchmarks_and_host_recovery.py",
+        "llmopt/weightspace/phase_ad_followup27_receipt_bound_handoff_generator.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py"
+      ],
+      "replay_command": ".venv/bin/pytest tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py",
+      "receipt_path": "logs/research_2026_12_24ad_21q/phase_ad_followup25b_ad219q_corrected_benchmarks_and_host_recovery0.json",
+      "assumptions": "Original `24a`/`24b` receipts preserved untouched; Commit 1 (`add5b7e9`) froze `WL_BLIND_SPAN_36` generator source & split digests strictly before scoring (`STRONG_SOURCE_AND_SPLIT_DIGEST_FREEZE`); `rolling_poly_xor_digest8` scoped strictly as a non-universal 8-bit check; `native_axiom_controller_verifier_status: pending`.",
+      "evidence_tier": "STRONG_SOURCE_DIGEST_FROZEN_CPP17_MEASURED_AND_RECEIPT_GENERATED",
+      "outcome": "Verified all 5 numerical corrections and programmatic receipt-to-handoff parity (`0` drift); quantified packed break-even shifts once `clang++ -O3` compile + live bit-bus packing + 8-bit rolling digest guard are charged (`WL6` `10,852 -> 40,303` streams, `WL_SEALED` `7,336 -> 15,876` streams); timed captured 65,536-byte repository Python lexer integration (`0.8068 ns` host-only, `0.8380 ns` integrated supplied readout vs `0.9473 ns` duplicate tracker, `1.1724 ns` delayed 1-step metadata fallback catching skew at tick `32,853` with `0` errors) and CSR-BFS integration; confirmed `12/12/12` realized strata on `WL_BLIND_SPAN_36` (`cheapest_first` `4.6912%` regret / `24/36` optima vs `pre_eval_ranker` `6.7975%` / `13/36`); and quantified 5-component recovery across `900` schedules plus zero-delay 1-bit parity (`0` single-flip errors, `630` late-skew errors) and an explicit 2-fault `[0, 6]` `digest8 == 223` collision witness.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/weightspace)",
+      "receipt_sha256": "74671b963b21f36b799e94aee47a55f52ef480531e0421f804cdfe03ec2d137a"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP26_AD221Q_BLIND_AND_EXACT_REPLAY_PAIR_VERIFIER_AND_LEAN4_PULSE_NECESSITY",
+      "theme": "memory",
+      "subtheme": "blind_observation_drift_monitoring_and_lean4_pulse_classification",
+      "phase": "AD",
+      "requested_experiment": "Execute blind `AD2.21-Q` replication from `protocol.md` and `controller.txt` alone in Commit 1 (`add5b7e9`) BEFORE opening `AD221Q_Replay.zip` results/scripts/Lean files; afterward run bundled replay, separate exact/learned monitors from offline selected question (`mask = 240`) and post-test isolated-pulse diagnostic (`3 / 128` questions), independently implement a pair-of-worlds verifier covering 6 boundary/mutation tests, and verify `Recovery.lean`, `Warning.lean`, plus full 256-question isolated-pulse necessity (`IsolatedPulseNecessity.lean`) under Lean `4.19.0` and `4.33.0-rc2`.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup26a_ad221q_and_ad222q_blind_freeze.py",
+        "llmopt/weightspace/phase_ad_followup26b_ad221q_pair_verifier_and_ad222q_study.py",
+        "scratch/leancheck/Recovery.lean",
+        "scratch/leancheck/Warning.lean",
+        "scratch/leancheck/IsolatedPulseNecessity.lean"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py"
+      ],
+      "replay_command": "lake --dir scratch/leancheck build Recovery Warning IsolatedPulseNecessity && .venv/bin/pytest tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py",
+      "receipt_path": "logs/research_2026_12_24ad_21q/phase_ad_followup26b_ad221q_pair_verifier_and_ad222q_study0.json",
+      "assumptions": "Synthetic streams only; no claim of wall-time acceleration or native Axiom verification; blind Commit 1 (`add5b7e9`) separated from post-unsealing exact replay, offline selected question (`mask=240`), and post-test isolated-pulse theorem.",
+      "evidence_tier": "BLIND_COMMIT_LOCKED_AND_DUAL_LEAN4_KERNEL_VERIFIED",
+      "outcome": "Blind Commit 1 independently recovered `k = 5`, `18` exact causal belief states, and `0` nominal product errors (`22` states); post-reveal clean-room replay matched `59`-state learned vs `18`-state exact monitors across `4,224,000` ticks (`8,285` early / `3,526` veto / `1,596` late / `3,999` silent / `474` harmless / `321,917` residual wrong bits / `1,430,747` fallback calls; `K=2` residuals `[3213, 1249, 1179]`), offline `mask = 240` (`next`, missing `944/2,000` pulses), Carbon 30-clock transfer (`16` early, `40` veto, `4` safe), and `6 / 6` pair-of-worlds tests (`startup [0,0]`, `erasure 8`, `stale`, `remerge`, `accept_all`, `off_by_one`), while `IsolatedPulseNecessity.lean` (`0` `sorry` in Lean `4.19.0` & `4.33.0-rc2`) proved `deadlineGuarantee_iff_isAllowedThree` (`{x^y, y^z, x^y^z}` up to complement) and `noQuestionGuaranteesStrictEarlyWarning` across all `256` questions.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.21-Q + Carbon Blind Freeze, Pair Verifier, & Lean 4 Pulse Necessity",
+      "receipt_sha256": "610b4027dee513792fb59f2e47a64b48375089d08dc40ada101c006c2f3468b0"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP26_AD222Q_ANONYMOUS_COUNTEREXAMPLE_QUESTION_DISCOVERY",
+      "theme": "memory",
+      "subtheme": "counterexample_guided_unnamed_sensor_question_discovery",
+      "phase": "AD",
+      "requested_experiment": "Under Commit-1 frozen protocol (`add5b7e9`, `0` named `'parity'` features, `true_output` excluded from default features with direct-output shortcut scanning), test whether disagreeing explanation pairs `(w_a, w_b)` teach unnamed sensor questions across static, alternating, belief-conditioned adaptive, and abstaining policies at equal trusted bandwidth (`6` cost components + fresh permuted-latent generators).",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup26a_ad221q_and_ad222q_blind_freeze.py",
+        "llmopt/weightspace/phase_ad_followup26b_ad221q_pair_verifier_and_ad222q_study.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py"
+      ],
+      "replay_command": ".venv/bin/pytest tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py",
+      "receipt_path": "logs/research_2026_12_24ad_21q/phase_ad_followup26b_ad221q_pair_verifier_and_ad222q_study0.json",
+      "assumptions": "Finite anonymous world sets with explicit 6-component cost law (`clock`, `query_description`, `producer_state`, `control_dispatch`, `storage`, `alert_service` + error penalty); every guarantee backed by exhaustive zero-pair proof or minimal indistinguishable pair.",
+      "evidence_tier": "FROZEN_SOURCE_DIGEST_AND_EXACT_PAIR_CERTIFIED",
+      "outcome": "Verified `0` output shortcuts across `F1..F5` (`1/1` injected shortcut trap exposed); minimax CEGIS discovered unnamed `0x69` (3-bit parity) on `F1` (`0` unresolved pairs) and solved `12 / 12` fresh post-freeze permuted-latent tasks; belief-conditioned `adaptive_belief_conditioned_1bit` solved odd-cycle `F2` (`0` unresolved pairs) where static and alternating are impossible; `abstaining_certified_zero_error_policy` won unobservable `F4` without paying sensor/clock/producer overhead; and `self_contained_zero_signal` won `F5` at zero external bandwidth.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/weightspace)",
+      "receipt_sha256": "610b4027dee513792fb59f2e47a64b48375089d08dc40ada101c006c2f3468b0"
+    },
+    {
+      "claim_id": "CLM_AD221Q_AD222Q_PACKET_ONLY_COHERENT_BLINDNESS_AND_AVERAGE_RISK_RARE_BRANCH_NEGATIVES",
+      "theme": "memory",
+      "subtheme": "sound_alarm_impossibility_and_skewed_risk_failure_modes",
+      "phase": "AD",
+      "requested_experiment": "Test whether any zero-false-alarm packet-only monitor can detect a coherent alternative future (`Warning.noWarning`), whether any of the `128` even-tick Boolean questions guarantees a strictly early warning on an isolated 2-packet pulse, whether offline noise-selected `mask = 240` (`next`) covers isolated pulses, whether 8-bit `rolling_poly_xor_digest8` is collision-free on multi-fault bursts, or whether `average_risk` question selection protects rare adversarial branches.",
+      "code_paths": [
+        "scratch/leancheck/Warning.lean",
+        "scratch/leancheck/IsolatedPulseNecessity.lean",
+        "llmopt/weightspace/phase_ad_followup25b_ad219q_corrected_benchmarks_and_host_recovery.py",
+        "llmopt/weightspace/phase_ad_followup26b_ad221q_pair_verifier_and_ad222q_study.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py"
+      ],
+      "replay_command": ".venv/bin/pytest tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py",
+      "receipt_path": "logs/research_2026_12_24ad_21q/phase_ad_followup26b_ad221q_pair_verifier_and_ad222q_study0.json",
+      "assumptions": "Zero-false-alarm soundness constraint on legal nominal histories; `K = 2` even-tick 1-bit probe bandwidth.",
+      "evidence_tier": "LEAN4_IMPOSSIBILITY_AND_REPRODUCIBLE_COUNTEREXAMPLE_WITNESSES",
+      "outcome": "FAILED / HONEST IMPOSSIBILITIES & NEGATIVES PRESERVED: (1) Both learned (`59`-state) and exact (`18`-state) packet-only monitors detect `0 / 2,000` coherent alternative futures (`221,404` wrong bits; `Warning.noWarning`); (2) `0 / 128` even-tick Boolean questions guarantee strict early warning on an isolated 2-packet pulse (`IsolatedPulseNecessity.noQuestionGuaranteesStrictEarlyWarning`), `125 / 128` fail deadline veto (`mask=240` misses `944 / 2,000` pulses), and table monitoring adds no C++17 wall-time speedup (`~2.29-2.36 ns/tick`); (3) 2-fault burst `[0, 6]` collides `rolling_poly_xor_digest8 == 223` with `4` undetected output errors; (4) in `AD2.22-Q` `F3`, `average_risk` merges rare `y=2` worlds with `y=1` (`4` vs `1` unresolved pairs), failing `100%` of rare-branch episodes.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.21-Q + Carbon Lean 4 & Counterexample Audit",
+      "receipt_sha256": "610b4027dee513792fb59f2e47a64b48375089d08dc40ada101c006c2f3468b0"
     },
     {
       "claim_id": "CLM_AD219Q_LOCAL_PRODUCER_AND_LOW_Q_SEARCH_NEGATIVES",
