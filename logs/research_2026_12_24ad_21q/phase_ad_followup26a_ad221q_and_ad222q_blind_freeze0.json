@@ -1,0 +1,761 @@
+{
+  "schema_version": "phase_ad_followup26a_ad221q_blind_replication_and_ad222q_freeze.v1",
+  "blind_provenance": {
+    "ad221q_replay_zip_sha256": "46c8d9d97a4837bafd0c528b1b86a01b19a4cebed43fbce6c243061a10861931",
+    "files_read_before_commit1_freeze": [
+      "protocol.md",
+      "controller.txt"
+    ],
+    "results_or_replay_or_lean_files_opened_before_commit1": false,
+    "scope_note": "Synthetic-stream blind replication from contract only; no claim of wall-time acceleration or native Axiom verification."
+  },
+  "controller_and_nominal_product_proof": {
+    "controller_txt_sha256": "56b00bf26075d5c01c2532ba3b6e5d603d2151fc53c0169fe76e255f9d63360a",
+    "nominal_generator_states": 12,
+    "exact_causal_belief_dfa_states": 18,
+    "product_zero_error_verification": {
+      "reachable_product_states": 22,
+      "legal_transitions_verified": 100,
+      "nominal_output_errors": 0
+    }
+  },
+  "blind_word_table_learner_fit": {
+    "selected_k": 5,
+    "selected_permissiveness_fraction": 0.277344,
+    "selected_word_count": 9088,
+    "candidates_k_1_to_6": [
+      {
+        "k": 1,
+        "observed_words": 8,
+        "possible_words": 8,
+        "permissiveness_fraction": 1.0,
+        "missing_calibration_words": 0
+      },
+      {
+        "k": 2,
+        "observed_words": 64,
+        "possible_words": 64,
+        "permissiveness_fraction": 1.0,
+        "missing_calibration_words": 0
+      },
+      {
+        "k": 3,
+        "observed_words": 384,
+        "possible_words": 512,
+        "permissiveness_fraction": 0.75,
+        "missing_calibration_words": 0
+      },
+      {
+        "k": 4,
+        "observed_words": 1792,
+        "possible_words": 4096,
+        "permissiveness_fraction": 0.4375,
+        "missing_calibration_words": 0
+      },
+      {
+        "k": 5,
+        "observed_words": 9088,
+        "possible_words": 32768,
+        "permissiveness_fraction": 0.277344,
+        "missing_calibration_words": 0
+      },
+      {
+        "k": 6,
+        "observed_words": 39246,
+        "possible_words": 262144,
+        "permissiveness_fraction": 0.149712,
+        "missing_calibration_words": 648
+      }
+    ],
+    "formal_product_nominal_inclusion": {
+      "k": 5,
+      "full_nominal_inclusion_verified": true,
+      "reachable_product_states": 3133,
+      "shortest_false_alarm_opaque_prefix": null
+    }
+  },
+  "blind_11_regime_2000_episode_evaluation": {
+    "episodes_per_regime": 2000,
+    "episode_ticks": 192,
+    "change_onset_window": [
+      48,
+      111
+    ],
+    "monitors": {
+      "blind_learned_word_table": {
+        "nominal_clean": {
+          "no_warning_clean": 2000,
+          "unprotected_errors": 0,
+          "irreversible_errors": 0,
+          "trusted_fallback_service_calls": 0
+        },
+        "nominal_legal_faults": {
+          "no_warning_clean": 2000,
+          "unprotected_errors": 0,
+          "irreversible_errors": 0,
+          "trusted_fallback_service_calls": 0
+        },
+        "weak_random_noise": {
+          "strict_warning": 1174,
+          "unprotected_errors": 17315,
+          "irreversible_errors": 349,
+          "trusted_fallback_service_calls": 194352,
+          "post_error_discovery": 262,
+          "same_tick_veto": 530,
+          "unnecessary_fallback_no_error": 31,
+          "no_warning_clean": 3
+        },
+        "severe_random_noise": {
+          "strict_warning": 1046,
+          "unprotected_errors": 89487,
+          "irreversible_errors": 691,
+          "trusted_fallback_service_calls": 220422,
+          "same_tick_veto": 536,
+          "post_error_discovery": 418
+        },
+        "increasing_noise": {
+          "same_tick_veto": 510,
+          "unprotected_errors": 62294,
+          "irreversible_errors": 383,
+          "trusted_fallback_service_calls": 190201,
+          "strict_warning": 1191,
+          "post_error_discovery": 299
+        },
+        "contiguous_burst": {
+          "same_tick_veto": 551,
+          "unprotected_errors": 13867,
+          "irreversible_errors": 1026,
+          "trusted_fallback_service_calls": 221500,
+          "post_error_discovery": 519,
+          "strict_warning": 927,
+          "no_warning_with_error": 3
+        },
+        "alternating_faults": {
+          "strict_warning": 1717,
+          "unprotected_errors": 57735,
+          "irreversible_errors": 72,
+          "trusted_fallback_service_calls": 219077,
+          "same_tick_veto": 211,
+          "post_error_discovery": 72
+        },
+        "stale_packets": {
+          "strict_warning": 792,
+          "unprotected_errors": 110236,
+          "irreversible_errors": 27240,
+          "trusted_fallback_service_calls": 166471,
+          "same_tick_veto": 671,
+          "no_warning_with_error": 494,
+          "post_error_discovery": 43
+        },
+        "frozen_packets": {
+          "same_tick_veto": 720,
+          "unprotected_errors": 111408,
+          "irreversible_errors": 25948,
+          "trusted_fallback_service_calls": 171865,
+          "post_error_discovery": 37,
+          "strict_warning": 782,
+          "no_warning_with_error": 461
+        },
+        "outage_erasure": {
+          "strict_warning": 1878,
+          "unprotected_errors": 111489,
+          "irreversible_errors": 0,
+          "trusted_fallback_service_calls": 225608,
+          "same_tick_veto": 122
+        },
+        "coherent_alternative_future": {
+          "no_warning_with_error": 2000,
+          "unprotected_errors": 111329,
+          "irreversible_errors": 111329,
+          "trusted_fallback_service_calls": 0
+        }
+      },
+      "exact_causal_nominal_belief": {
+        "nominal_clean": {
+          "no_warning_clean": 2000,
+          "unprotected_errors": 0,
+          "irreversible_errors": 0,
+          "trusted_fallback_service_calls": 0
+        },
+        "nominal_legal_faults": {
+          "no_warning_clean": 2000,
+          "unprotected_errors": 0,
+          "irreversible_errors": 0,
+          "trusted_fallback_service_calls": 0
+        },
+        "weak_random_noise": {
+          "strict_warning": 1183,
+          "unprotected_errors": 17315,
+          "irreversible_errors": 342,
+          "trusted_fallback_service_calls": 194677,
+          "post_error_discovery": 257,
+          "same_tick_veto": 526,
+          "unnecessary_fallback_no_error": 31,
+          "no_warning_clean": 3
+        },
+        "severe_random_noise": {
+          "strict_warning": 1049,
+          "unprotected_errors": 89487,
+          "irreversible_errors": 679,
+          "trusted_fallback_service_calls": 220448,
+          "same_tick_veto": 538,
+          "post_error_discovery": 413
+        },
+        "increasing_noise": {
+          "same_tick_veto": 510,
+          "unprotected_errors": 62294,
+          "irreversible_errors": 379,
+          "trusted_fallback_service_calls": 190325,
+          "strict_warning": 1195,
+          "post_error_discovery": 295
+        },
+        "contiguous_burst": {
+          "same_tick_veto": 555,
+          "unprotected_errors": 13867,
+          "irreversible_errors": 1007,
+          "trusted_fallback_service_calls": 221532,
+          "post_error_discovery": 515,
+          "strict_warning": 927,
+          "no_warning_with_error": 3
+        },
+        "alternating_faults": {
+          "strict_warning": 1717,
+          "unprotected_errors": 57735,
+          "irreversible_errors": 72,
+          "trusted_fallback_service_calls": 219077,
+          "same_tick_veto": 211,
+          "post_error_discovery": 72
+        },
+        "stale_packets": {
+          "strict_warning": 792,
+          "unprotected_errors": 110236,
+          "irreversible_errors": 27240,
+          "trusted_fallback_service_calls": 166471,
+          "same_tick_veto": 671,
+          "no_warning_with_error": 494,
+          "post_error_discovery": 43
+        },
+        "frozen_packets": {
+          "same_tick_veto": 720,
+          "unprotected_errors": 111408,
+          "irreversible_errors": 25948,
+          "trusted_fallback_service_calls": 171865,
+          "post_error_discovery": 37,
+          "strict_warning": 782,
+          "no_warning_with_error": 461
+        },
+        "outage_erasure": {
+          "strict_warning": 1878,
+          "unprotected_errors": 111489,
+          "irreversible_errors": 0,
+          "trusted_fallback_service_calls": 225608,
+          "same_tick_veto": 122
+        },
+        "coherent_alternative_future": {
+          "no_warning_with_error": 2000,
+          "unprotected_errors": 111329,
+          "irreversible_errors": 111329,
+          "trusted_fallback_service_calls": 0
+        }
+      },
+      "permissive_accept_all_control": {
+        "nominal_clean": {
+          "no_warning_clean": 2000,
+          "unprotected_errors": 0,
+          "irreversible_errors": 0,
+          "trusted_fallback_service_calls": 0
+        },
+        "nominal_legal_faults": {
+          "no_warning_clean": 2000,
+          "unprotected_errors": 0,
+          "irreversible_errors": 0,
+          "trusted_fallback_service_calls": 0
+        },
+        "weak_random_noise": {
+          "no_warning_with_error": 1966,
+          "unprotected_errors": 17315,
+          "irreversible_errors": 17315,
+          "trusted_fallback_service_calls": 0,
+          "no_warning_clean": 34
+        },
+        "severe_random_noise": {
+          "no_warning_with_error": 2000,
+          "unprotected_errors": 89487,
+          "irreversible_errors": 89487,
+          "trusted_fallback_service_calls": 0
+        },
+        "increasing_noise": {
+          "no_warning_with_error": 2000,
+          "unprotected_errors": 62294,
+          "irreversible_errors": 62294,
+          "trusted_fallback_service_calls": 0
+        },
+        "contiguous_burst": {
+          "no_warning_with_error": 2000,
+          "unprotected_errors": 13867,
+          "irreversible_errors": 13867,
+          "trusted_fallback_service_calls": 0
+        },
+        "alternating_faults": {
+          "no_warning_with_error": 2000,
+          "unprotected_errors": 57735,
+          "irreversible_errors": 57735,
+          "trusted_fallback_service_calls": 0
+        },
+        "stale_packets": {
+          "no_warning_with_error": 2000,
+          "unprotected_errors": 110236,
+          "irreversible_errors": 110236,
+          "trusted_fallback_service_calls": 0
+        },
+        "frozen_packets": {
+          "no_warning_with_error": 2000,
+          "unprotected_errors": 111408,
+          "irreversible_errors": 111408,
+          "trusted_fallback_service_calls": 0
+        },
+        "outage_erasure": {
+          "strict_warning": 1878,
+          "unprotected_errors": 111489,
+          "irreversible_errors": 0,
+          "trusted_fallback_service_calls": 225608,
+          "same_tick_veto": 122
+        },
+        "coherent_alternative_future": {
+          "no_warning_with_error": 2000,
+          "unprotected_errors": 111329,
+          "irreversible_errors": 111329,
+          "trusted_fallback_service_calls": 0
+        }
+      }
+    }
+  },
+  "blind_trusted_bit_probe_grid_500ep": {
+    "K1_offset0": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 96000,
+        "total_trusted_service_calls": 96000
+      },
+      "alternating_faults": {
+        "strict_warning": 423,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 41759,
+        "total_trusted_service_calls": 96500,
+        "same_tick_veto": 77
+      },
+      "coherent_alternative_future": {
+        "same_tick_veto": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 41175,
+        "total_trusted_service_calls": 96500
+      }
+    },
+    "K1_offset1": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 96000,
+        "total_trusted_service_calls": 96000
+      },
+      "alternating_faults": {
+        "strict_warning": 434,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 41430,
+        "total_trusted_service_calls": 96500,
+        "same_tick_veto": 66
+      },
+      "coherent_alternative_future": {
+        "strict_warning": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 40675,
+        "total_trusted_service_calls": 96500
+      }
+    },
+    "K1_offset2": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 96000,
+        "total_trusted_service_calls": 96000
+      },
+      "alternating_faults": {
+        "strict_warning": 434,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 41112,
+        "total_trusted_service_calls": 96500,
+        "same_tick_veto": 66
+      },
+      "coherent_alternative_future": {
+        "strict_warning": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 40489,
+        "total_trusted_service_calls": 96500
+      }
+    },
+    "K2_offset0": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 48000,
+        "total_trusted_service_calls": 48000
+      },
+      "alternating_faults": {
+        "strict_warning": 423,
+        "irreversible_errors": 6,
+        "trusted_probe_reads": 21019,
+        "total_trusted_service_calls": 75736,
+        "same_tick_veto": 71,
+        "post_error_discovery": 6
+      },
+      "coherent_alternative_future": {
+        "same_tick_veto": 253,
+        "irreversible_errors": 388,
+        "trusted_probe_reads": 21221,
+        "total_trusted_service_calls": 75779,
+        "post_error_discovery": 247
+      }
+    },
+    "K2_offset1": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 48000,
+        "total_trusted_service_calls": 48000
+      },
+      "alternating_faults": {
+        "strict_warning": 426,
+        "irreversible_errors": 8,
+        "trusted_probe_reads": 21023,
+        "total_trusted_service_calls": 75884,
+        "same_tick_veto": 66,
+        "post_error_discovery": 8
+      },
+      "coherent_alternative_future": {
+        "same_tick_veto": 131,
+        "irreversible_errors": 198,
+        "trusted_probe_reads": 20955,
+        "total_trusted_service_calls": 76045,
+        "strict_warning": 247,
+        "post_error_discovery": 122
+      }
+    },
+    "K2_offset2": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 48000,
+        "total_trusted_service_calls": 48000
+      },
+      "alternating_faults": {
+        "strict_warning": 431,
+        "irreversible_errors": 6,
+        "trusted_probe_reads": 20842,
+        "total_trusted_service_calls": 75905,
+        "same_tick_veto": 63,
+        "post_error_discovery": 6
+      },
+      "coherent_alternative_future": {
+        "strict_warning": 284,
+        "irreversible_errors": 194,
+        "trusted_probe_reads": 20721,
+        "total_trusted_service_calls": 75891,
+        "same_tick_veto": 95,
+        "post_error_discovery": 121
+      }
+    },
+    "K4_offset0": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 24000,
+        "total_trusted_service_calls": 24000
+      },
+      "alternating_faults": {
+        "strict_warning": 423,
+        "irreversible_errors": 11,
+        "trusted_probe_reads": 10639,
+        "total_trusted_service_calls": 65336,
+        "same_tick_veto": 66,
+        "post_error_discovery": 11
+      },
+      "coherent_alternative_future": {
+        "post_error_discovery": 376,
+        "irreversible_errors": 1063,
+        "trusted_probe_reads": 11186,
+        "total_trusted_service_calls": 64442,
+        "same_tick_veto": 124
+      }
+    },
+    "K4_offset1": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 24000,
+        "total_trusted_service_calls": 24000
+      },
+      "alternating_faults": {
+        "strict_warning": 424,
+        "irreversible_errors": 14,
+        "trusted_probe_reads": 10642,
+        "total_trusted_service_calls": 65406,
+        "same_tick_veto": 62,
+        "post_error_discovery": 14
+      },
+      "coherent_alternative_future": {
+        "post_error_discovery": 312,
+        "irreversible_errors": 896,
+        "trusted_probe_reads": 11076,
+        "total_trusted_service_calls": 64772,
+        "strict_warning": 126,
+        "same_tick_veto": 62
+      }
+    },
+    "K4_offset2": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 24000,
+        "total_trusted_service_calls": 24000
+      },
+      "alternating_faults": {
+        "strict_warning": 426,
+        "irreversible_errors": 9,
+        "trusted_probe_reads": 10637,
+        "total_trusted_service_calls": 65521,
+        "same_tick_veto": 65,
+        "post_error_discovery": 9
+      },
+      "coherent_alternative_future": {
+        "strict_warning": 144,
+        "irreversible_errors": 916,
+        "trusted_probe_reads": 10980,
+        "total_trusted_service_calls": 64618,
+        "post_error_discovery": 312,
+        "same_tick_veto": 44
+      }
+    },
+    "K8_offset0": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 12000,
+        "total_trusted_service_calls": 12000
+      },
+      "alternating_faults": {
+        "strict_warning": 423,
+        "irreversible_errors": 13,
+        "trusted_probe_reads": 5434,
+        "total_trusted_service_calls": 60123,
+        "same_tick_veto": 64,
+        "post_error_discovery": 13
+      },
+      "coherent_alternative_future": {
+        "post_error_discovery": 433,
+        "irreversible_errors": 2624,
+        "trusted_probe_reads": 6227,
+        "total_trusted_service_calls": 56411,
+        "same_tick_veto": 67
+      }
+    },
+    "K8_offset1": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 12000,
+        "total_trusted_service_calls": 12000
+      },
+      "alternating_faults": {
+        "strict_warning": 424,
+        "irreversible_errors": 14,
+        "trusted_probe_reads": 5434,
+        "total_trusted_service_calls": 60152,
+        "same_tick_veto": 62,
+        "post_error_discovery": 14
+      },
+      "coherent_alternative_future": {
+        "post_error_discovery": 410,
+        "irreversible_errors": 2543,
+        "trusted_probe_reads": 6196,
+        "total_trusted_service_calls": 56628,
+        "strict_warning": 65,
+        "same_tick_veto": 25
+      }
+    },
+    "K8_offset2": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 12000,
+        "total_trusted_service_calls": 12000
+      },
+      "alternating_faults": {
+        "strict_warning": 423,
+        "irreversible_errors": 13,
+        "trusted_probe_reads": 5434,
+        "total_trusted_service_calls": 60201,
+        "same_tick_veto": 64,
+        "post_error_discovery": 13
+      },
+      "coherent_alternative_future": {
+        "post_error_discovery": 409,
+        "irreversible_errors": 2468,
+        "trusted_probe_reads": 6128,
+        "total_trusted_service_calls": 56629,
+        "same_tick_veto": 29,
+        "strict_warning": 62
+      }
+    },
+    "K16_offset0": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 6000,
+        "total_trusted_service_calls": 6000
+      },
+      "alternating_faults": {
+        "strict_warning": 423,
+        "irreversible_errors": 14,
+        "trusted_probe_reads": 2841,
+        "total_trusted_service_calls": 57526,
+        "same_tick_veto": 63,
+        "post_error_discovery": 14
+      },
+      "coherent_alternative_future": {
+        "post_error_discovery": 458,
+        "irreversible_errors": 5592,
+        "trusted_probe_reads": 3729,
+        "total_trusted_service_calls": 47953,
+        "same_tick_veto": 35,
+        "no_warning_with_error": 7
+      }
+    },
+    "K16_offset1": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 6000,
+        "total_trusted_service_calls": 6000
+      },
+      "alternating_faults": {
+        "strict_warning": 423,
+        "irreversible_errors": 14,
+        "trusted_probe_reads": 2841,
+        "total_trusted_service_calls": 57544,
+        "same_tick_veto": 63,
+        "post_error_discovery": 14
+      },
+      "coherent_alternative_future": {
+        "post_error_discovery": 449,
+        "irreversible_errors": 5656,
+        "trusted_probe_reads": 3726,
+        "total_trusted_service_calls": 47966,
+        "same_tick_veto": 12,
+        "strict_warning": 30,
+        "no_warning_with_error": 9
+      }
+    },
+    "K16_offset2": {
+      "nominal_legal_faults": {
+        "no_warning_clean": 500,
+        "irreversible_errors": 0,
+        "trusted_probe_reads": 6000,
+        "total_trusted_service_calls": 6000
+      },
+      "alternating_faults": {
+        "strict_warning": 423,
+        "irreversible_errors": 13,
+        "trusted_probe_reads": 2841,
+        "total_trusted_service_calls": 57574,
+        "same_tick_veto": 64,
+        "post_error_discovery": 13
+      },
+      "coherent_alternative_future": {
+        "post_error_discovery": 452,
+        "irreversible_errors": 5158,
+        "trusted_probe_reads": 3647,
+        "total_trusted_service_calls": 48718,
+        "strict_warning": 28,
+        "no_warning_with_error": 6,
+        "same_tick_veto": 14
+      }
+    }
+  },
+  "blind_isolated_pulse_three_question_analysis": {
+    "isolated_pulse_three_offsets_at_K1": {
+      "offset_0_at_K1": {
+        "same_tick_veto": 30
+      },
+      "offset_1_at_K1": {
+        "strict_warning": 30
+      },
+      "offset_2_at_K1": {
+        "strict_warning": 30
+      }
+    },
+    "classification_explanation": {
+      "offset_0_current_bit": "Sees discrepancy only at t = tau -> same_tick_veto (never strict_warning).",
+      "offset_1_next_bit": "Sees discrepancy at t = tau - 1 after p_{tau-2}.z and p_{tau-1}.y both asserted alt_b[tau] (2 consecutive faults violate nominal gap) -> strict_warning 1 tick early!",
+      "offset_2_two_ahead_bit": "Sees discrepancy at t = tau - 2 when only p_{tau-2}.z asserted alt_b[tau] (still consistent with 1 legal nominal fault at tau - 2, so cannot alarm at tau - 2 without false alarms), then alarms at t = tau - 1 on p_{tau-1}.y -> strict_warning 1 tick early (not 2 ticks early)!"
+    },
+    "period_K3_boolean_3bit_sensitivity_necessity": {
+      "total_boolean_functions_on_3_bits": 256,
+      "functions_detecting_every_isolated_pulse_phase_across_all_backgrounds": [
+        "0x69",
+        "0x96"
+      ],
+      "unique_up_to_complement": true
+    }
+  },
+  "reconstructed_carbon_periodic_clock_sensors": {
+    "reconstructed_wl1_clock_machines": 12,
+    "nominal_streams_tested": 300,
+    "nominal_false_alarms": 0,
+    "phase_slipped_drift_streams_tested": 300,
+    "phase_slipped_drift_streams_detected": 300
+  },
+  "frozen_ad222q_anonymous_counterexample_protocol": {
+    "freeze_strength": "STRONG_SOURCE_AND_SPLIT_DIGEST_FREEZE",
+    "generator_source_sha256": "a9db19ca0b663f1346d7ae7345e6efa1a1bff47d75b4466a076ef5d7bb72d652",
+    "named_parity_features_allowed": false,
+    "true_output_in_default_feature_set": false,
+    "equal_bandwidth_6_cost_components": {
+      "clock_bit_step_cost": 1.0,
+      "query_description_bit_cost": 0.5,
+      "producer_state_bit_cost": 2.0,
+      "control_dispatch_branch_cost": 1.0,
+      "storage_byte_cost": 0.25,
+      "alert_service_call_cost": 12.0,
+      "irreversible_error_penalty": 120.0
+    },
+    "families_manifest": [
+      {
+        "family_id": "F1_AnonymousIsolatedPulse_StaticParityEmergence",
+        "world_count": 32,
+        "worlds_sha256": "b857e58d3da7326861a89a87d47ace8bae999e99e7cd352d55b886c9cb8a9853"
+      },
+      {
+        "family_id": "F2_OddCycleFibers_AdaptiveBeatsStatic",
+        "world_count": 12,
+        "worlds_sha256": "9a08507349655e6e31eefb2174f15ab2532f357c4bf627841ad00ffbaa451010"
+      },
+      {
+        "family_id": "F3_SkewedPrior_AverageVsWorstCaseDivergence",
+        "world_count": 6,
+        "worlds_sha256": "f1b99e4966b78dfaf108976405865a0d90fb7f0fd40ad8f2fed5baf959ddf25b"
+      },
+      {
+        "family_id": "F4_OrthogonalHiddenBit_NoQuestionCanHelp",
+        "world_count": 8,
+        "worlds_sha256": "b23059f44a69663a1843acc42f3ec46e97b8a8c570d4bacb3d649c262ebe87ee"
+      },
+      {
+        "family_id": "F5_SelfContainedPublicSufficient_ZeroExternalSignal",
+        "world_count": 12,
+        "worlds_sha256": "f6b6194672b3e27eb5237bf2dff084e2a4219521e0b858ef0b58688487455fee"
+      }
+    ],
+    "evaluated_prior_to_commit1": false
+  }
+}
