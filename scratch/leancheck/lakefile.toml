@@ -79,3 +79,12 @@ name = "PhaseAD215QSignedCountersAndPeriodicPeaks"
 
 [[lean_lib]]
 name = "PhaseAD216QAndAD217QCoordinateAndFoldingProofs"
+
+[[lean_lib]]
+name = "ClockWidth"
+
+[[lean_lib]]
+name = "AlphabetProjection"
+
+[[lean_lib]]
+name = "ClockWidthStableCharging"

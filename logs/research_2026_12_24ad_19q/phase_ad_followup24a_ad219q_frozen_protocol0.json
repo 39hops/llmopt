@@ -1,0 +1,349 @@
+{
+  "schema_version": "phase_ad219q_frozen_generator_and_scoring_protocol.v1",
+  "frozen_before_fresh_and_sealed_scoring": true,
+  "exposed_dev_dataset_policy": {
+    "packet_tasks_count": 248,
+    "packet_unique_behaviors": 172,
+    "role": "EXPOSED_DEV_REPLICATION_AND_RANKER_FIT_ONLY_EXCLUDED_FROM_HOLDOUT_CLAIMS"
+  },
+  "predeclared_cost_and_query_contract": {
+    "model_rent_per_internal_bit": 8,
+    "model_prices_per_probe": [
+      1,
+      6,
+      40
+    ],
+    "primary_middle_price": 6,
+    "query_horizons_Q": [
+      1,
+      10,
+      1000,
+      100000
+    ],
+    "stream_length_L": 65536,
+    "search_budgets_partition_evals": [
+      16,
+      48
+    ],
+    "speed_promotion_rule": "No speed promotion from state counts, idealized prices, or conditional subset timings alone; must charge setup, feature discovery, producer ownership, verification, and fallback."
+  },
+  "frozen_ranker": {
+    "fitted_on_split": "EXPOSED_DEV_ONLY_24_ARCHIVE_CASES",
+    "budget_partition_evals_during_fit": 16,
+    "frozen_weights": [
+      4.0,
+      1.0,
+      8.0,
+      -5.0
+    ],
+    "dev_24_relative_regret_at_budget_16": 0.015061
+  },
+  "tiny_enumeration_optimality_audit": {
+    "tiny_tasks_checked": 12,
+    "exact_match_with_exhaustive_enumeration": true
+  },
+  "verifier_7_mutation_selftest": {
+    "1_mutated_output_rejected": true,
+    "2_mutated_successor_id_rejected": true,
+    "3_unhandled_input_relabeling_rejected": true,
+    "4_false_observation_rejected": true,
+    "5_corrupted_cost_rejected": true,
+    "6_inaccessible_row_rejected": true,
+    "7_missing_case_rejected": true
+  },
+  "checkpoint_recovery_selftest": {
+    "fault_mode": "flip_one_bit",
+    "stream_length": 128,
+    "checkpoint_stride": 16,
+    "checkpoint_count": 9,
+    "checkpoint_storage_bytes": 18,
+    "unguarded_output_errors": 83,
+    "unguarded_invalid_lookups": 0,
+    "guarded_recoveries_triggered": 1,
+    "guarded_replay_steps": 16,
+    "guarded_post_recovery_errors": 0,
+    "guarded_wall_us": 156.042
+  },
+  "axiom_typed_fixture_selftest": {
+    "schema_version": "llmopt.verifier_boundary.v1",
+    "valid_quotient_fixture_verified": true,
+    "corrupted_quotient_fixture_rejected": true,
+    "valid_strict_margin_fixture_verified": true,
+    "corrupted_strict_margin_fixture_rejected": true,
+    "staged_fixtures": [
+      {
+        "fixture_id": "FIX_AD219Q_QUOTIENT_8_TO_4_SYM0",
+        "schema_version": "llmopt.verifier_boundary.v1",
+        "cert_kind": "quotient_update_cert",
+        "payload": {
+          "d_full": 8,
+          "d_quot": 4,
+          "direct_step_cost_int": 24,
+          "quotient_step_cost_int": 12,
+          "F_full_int": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "M_proj_int": [
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "G_quot_int": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "fixture_id": "FIX_AD219Q_STRICT_COST_MARGIN_GRID2",
+        "schema_version": "llmopt.verifier_boundary.v1",
+        "cert_kind": "strict_margin_cert",
+        "payload": {
+          "n": 2,
+          "targets": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "scores_int": [
+            [
+              [
+                22,
+                17
+              ],
+              [
+                16,
+                21
+              ]
+            ],
+            [
+              [
+                15,
+                20
+              ],
+              [
+                23,
+                18
+              ]
+            ]
+          ],
+          "claimed_min_gap": 5
+        }
+      }
+    ],
+    "fixture_ids": [
+      "FIX_AD219Q_QUOTIENT_8_TO_4_SYM0",
+      "FIX_AD219Q_STRICT_COST_MARGIN_GRID2"
+    ],
+    "native_axiom_controller_verifier_status": "pending",
+    "external_axiom_checkout_accessed": false,
+    "axiom_repository_modified": false
+  },
+  "active_frozen_workloads": {
+    "WL1_FiniteMachines": {
+      "unique_behaviors": 30,
+      "matched_challenges": [
+        "external_clock",
+        "hidden_clock",
+        "delayed_phase",
+        "periodic_decoy",
+        "one_bit_corruption"
+      ],
+      "behavior_digests_sha256": "120e4a63108b7eb6765bca5dfbb734e0b152979f4b13dc8d141a29a7927a4e82"
+    },
+    "WL2_DirectedGraphs": {
+      "unique_behaviors": 24,
+      "queries": [
+        "reachability_and_target_class",
+        "relabeling_invariance",
+        "explicit_separating_paths"
+      ],
+      "behavior_digests_sha256": "d1b66a069f49a746504c8b91fed2064be6d27853d98b44ab0196b8cd54f52f27"
+    },
+    "WL6_RealExecutionTraces": {
+      "tasks": 16,
+      "producers": [
+        "lexer_bracket_quote_parser",
+        "csr_bfs_batch_iterator"
+      ],
+      "deployment_arms": [
+        "ordinary_self_contained",
+        "supplied_host_metadata",
+        "local_recomputed_buffer",
+        "fused_producer_and_readout",
+        "delayed_metadata_with_checkpoint_fallback"
+      ]
+    },
+    "WL_SEALED_ResettingBlockAutomata": {
+      "workload": "WL_SEALED_ResettingBlockAutomata",
+      "split": "sealed_holdout_post_freeze_only",
+      "planned_unique_behaviors": 24,
+      "seed_prefix": "ad219q-sealed-resetblock-v1",
+      "scored_prior_to_freeze": false,
+      "semantic_disjointness_contract": "Must have 0 canonical_behavior_key overlap with all 248 EXPOSED_DEV tasks and all WL1/WL2/WL6 tasks."
+    }
+  },
+  "queued_generator_bank_not_yet_executed": [
+    {
+      "workload": "WL3_ExactRecurrences",
+      "matched_challenge": "Two programs agree for long prefixes, diverge at a concealed horizon, then vary requested coordinate.",
+      "required_evidence": "Recurrence identity or exact finite certificate and failed extrapolation control.",
+      "status": "queued"
+    },
+    {
+      "workload": "WL4_SymbolicIdentities",
+      "matched_challenge": "Equivalent expressions with different domains, removable singularities, false neighbors, redundant subexpressions.",
+      "required_evidence": "Side conditions, independently checked normalizations, or concrete counterexamples.",
+      "status": "queued"
+    },
+    {
+      "workload": "WL5_PartialOperationTables",
+      "matched_challenge": "Competing completions, repeated clues, expensive observations, partial-answer objectives.",
+      "required_evidence": "Two surviving completions with different answers or proof all agree.",
+      "status": "queued"
+    }
+  ]
+}

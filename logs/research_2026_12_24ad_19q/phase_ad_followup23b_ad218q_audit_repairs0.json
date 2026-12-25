@@ -1,0 +1,537 @@
+{
+  "experiment": "phase_ad_followup23b_ad218q_audit_repairs",
+  "supersedes_receipt": "logs/research_2026_12_23ad_q/phase_ad_followup22_ad218q_adaptive_width_and_abstention0.json",
+  "historical_followup22_reconciliation": {
+    "historical_receipt_sha256_preserved": "45dd46ea0966935511e2de8747d6692e0f14f3767eaa23ebf4394045c8121ac9",
+    "historical_wins_or_ties_vs_b1_reported": 111,
+    "reconciled_wins_or_ties_vs_b1_with_80_u1_ties": 191,
+    "historical_wins_or_ties_vs_b3_reported": 109,
+    "reconciled_wins_or_ties_vs_b3_with_80_u1_ties": 189,
+    "historical_u1_b4_advantage_us_equiv": 8683338.05,
+    "historical_total_b4_advantage_us_equiv": 8892734.22,
+    "historical_u1_fraction_of_b4_gap": 0.976453,
+    "historical_u2_to_u4_saving_vs_b4_pct": 0.1412,
+    "historical_aggregate_saving_vs_b3_pct_preserved": -1.09,
+    "historical_u4_saving_vs_b1_pct_preserved": 39.92
+  },
+  "certificate_scope_and_screening_adversarial_checks": {
+    "period_17_screen_passed_as_bounded_screen": true,
+    "period_17_rejected_as_exclusion_certificate": true,
+    "period_128_literal_passed_as_bounded_screen": true,
+    "period_128_rejected_as_exclusion_certificate": true,
+    "alternating_helper_nonwitness_returns_none_not_W_plus_1": true,
+    "adjacent_without_W_precondition_returns_unknown": true,
+    "adjacent_with_verified_W_precondition_certified": true,
+    "width_W_overclaim_above_W_rejected": true,
+    "spoofed_claimed_W_rejected": true,
+    "unknown_status_rejected_by_verifier": true,
+    "sample_budget0_w4_status": "unknown"
+  },
+  "repaired_equal_execution_320_evaluation": {
+    "total_tasks_evaluated": 320,
+    "scoped_mathematical_exclusion_certificates_verified": 118,
+    "bounded_screening_decisions_verified": 160,
+    "exhausted_bounded_search_unknown_outcomes_logged": 76,
+    "action_distribution": {
+      "A0_keep_current_stationary_machine": 20,
+      "A1_change_encoding_width_W_1symbol": 23,
+      "A3_retain_additional_distinction_W_plus_k": 20,
+      "A4_abstain_with_scoped_2W_impossibility_certificate": 20,
+      "A4_keep_stationary_after_W_and_W_plus_k_unknown": 2,
+      "A4_keep_stationary_with_width_W_only_incompatible_equality_signature_and_unknown": 5,
+      "A4_keep_stationary_with_width_W_only_output_conflict_and_certified_no_1sym_below_W_stat": 1,
+      "A4_keep_stationary_with_width_W_only_output_conflict_and_unknown": 69,
+      "A4_screen_literal_prefix128_keep_stationary": 80,
+      "A4_screen_nonperiodic_mask_keep_minimized_1sym": 80
+    },
+    "overall_all_320": {
+      "count": 320,
+      "measured_wall_us_totals": {
+        "ad218": 199064413.01,
+        "b1_ordinary": 200471480.14,
+        "b2_always_pairs": 237317659.23,
+        "b3_fixed_k1": 192682102.57,
+        "b4_unbudgeted_search": 207543958.31
+      },
+      "modeled_episode_price_totals": {
+        "ad218": 199069832.85,
+        "b1_ordinary": 200477264.06,
+        "b2_always_pairs": 237327816.11,
+        "b3_fixed_k1": 192688433.61,
+        "b4_unbudgeted_search": 210215683.75
+      },
+      "measured_saving_pct": {
+        "b1_ordinary": 0.702,
+        "b2_always_pairs": 16.119,
+        "b3_fixed_k1": -3.312,
+        "b4_unbudgeted_search": 4.086
+      },
+      "modeled_saving_pct": {
+        "b1_ordinary": 0.702,
+        "b2_always_pairs": 16.12,
+        "b3_fixed_k1": -3.312,
+        "b4_unbudgeted_search": 5.302
+      },
+      "win_tie_loss_modeled": {
+        "b1_ordinary": {
+          "strict_wins": 121,
+          "exact_ties": 0,
+          "strict_losses": 199,
+          "total": 320
+        },
+        "b2_always_pairs": {
+          "strict_wins": 306,
+          "exact_ties": 0,
+          "strict_losses": 14,
+          "total": 320
+        },
+        "b3_fixed_k1": {
+          "strict_wins": 138,
+          "exact_ties": 0,
+          "strict_losses": 182,
+          "total": 320
+        },
+        "b4_unbudgeted_search": {
+          "strict_wins": 238,
+          "exact_ties": 0,
+          "strict_losses": 82,
+          "total": 320
+        }
+      },
+      "win_tie_loss_measured": {
+        "b1_ordinary": {
+          "strict_wins": 121,
+          "exact_ties": 0,
+          "strict_losses": 199,
+          "total": 320
+        },
+        "b2_always_pairs": {
+          "strict_wins": 306,
+          "exact_ties": 0,
+          "strict_losses": 14,
+          "total": 320
+        },
+        "b3_fixed_k1": {
+          "strict_wins": 138,
+          "exact_ties": 0,
+          "strict_losses": 182,
+          "total": 320
+        },
+        "b4_unbudgeted_search": {
+          "strict_wins": 237,
+          "exact_ties": 0,
+          "strict_losses": 83,
+          "total": 320
+        }
+      }
+    },
+    "u2_to_u4_excluding_u1_240": {
+      "count": 240,
+      "measured_wall_us_totals": {
+        "ad218": 152640595.17,
+        "b1_ordinary": 154567554.95,
+        "b2_always_pairs": 181064517.49,
+        "b3_fixed_k1": 146327667.91,
+        "b4_unbudgeted_search": 151869887.39
+      },
+      "modeled_episode_price_totals": {
+        "ad218": 152644204.93,
+        "b1_ordinary": 154571528.79,
+        "b2_always_pairs": 181070912.13,
+        "b3_fixed_k1": 146332169.67,
+        "b4_unbudgeted_search": 151873392.43
+      },
+      "measured_saving_pct": {
+        "b1_ordinary": 1.247,
+        "b2_always_pairs": 15.698,
+        "b3_fixed_k1": -4.314,
+        "b4_unbudgeted_search": -0.507
+      },
+      "modeled_saving_pct": {
+        "b1_ordinary": 1.247,
+        "b2_always_pairs": 15.699,
+        "b3_fixed_k1": -4.313,
+        "b4_unbudgeted_search": -0.508
+      },
+      "win_tie_loss_modeled": {
+        "b1_ordinary": {
+          "strict_wins": 102,
+          "exact_ties": 0,
+          "strict_losses": 138,
+          "total": 240
+        },
+        "b2_always_pairs": {
+          "strict_wins": 226,
+          "exact_ties": 0,
+          "strict_losses": 14,
+          "total": 240
+        },
+        "b3_fixed_k1": {
+          "strict_wins": 102,
+          "exact_ties": 0,
+          "strict_losses": 138,
+          "total": 240
+        },
+        "b4_unbudgeted_search": {
+          "strict_wins": 166,
+          "exact_ties": 0,
+          "strict_losses": 74,
+          "total": 240
+        }
+      },
+      "win_tie_loss_measured": {
+        "b1_ordinary": {
+          "strict_wins": 102,
+          "exact_ties": 0,
+          "strict_losses": 138,
+          "total": 240
+        },
+        "b2_always_pairs": {
+          "strict_wins": 226,
+          "exact_ties": 0,
+          "strict_losses": 14,
+          "total": 240
+        },
+        "b3_fixed_k1": {
+          "strict_wins": 102,
+          "exact_ties": 0,
+          "strict_losses": 138,
+          "total": 240
+        },
+        "b4_unbudgeted_search": {
+          "strict_wins": 166,
+          "exact_ties": 0,
+          "strict_losses": 74,
+          "total": 240
+        }
+      }
+    },
+    "by_family": {
+      "U1_nonperiodic_fibonacci_and_square_step_readouts": {
+        "count": 80,
+        "measured_wall_us_totals": {
+          "ad218": 46423817.85,
+          "b1_ordinary": 45903925.2,
+          "b2_always_pairs": 56253141.74,
+          "b3_fixed_k1": 46354434.66,
+          "b4_unbudgeted_search": 55674070.92
+        },
+        "modeled_episode_price_totals": {
+          "ad218": 46425627.93,
+          "b1_ordinary": 45905735.28,
+          "b2_always_pairs": 56256903.98,
+          "b3_fixed_k1": 46356263.95,
+          "b4_unbudgeted_search": 58342291.32
+        },
+        "measured_saving_pct": {
+          "b1_ordinary": -1.133,
+          "b2_always_pairs": 17.473,
+          "b3_fixed_k1": -0.15,
+          "b4_unbudgeted_search": 16.615
+        },
+        "modeled_saving_pct": {
+          "b1_ordinary": -1.133,
+          "b2_always_pairs": 17.476,
+          "b3_fixed_k1": -0.15,
+          "b4_unbudgeted_search": 20.425
+        },
+        "win_tie_loss_modeled": {
+          "b1_ordinary": {
+            "strict_wins": 19,
+            "exact_ties": 0,
+            "strict_losses": 61,
+            "total": 80
+          },
+          "b2_always_pairs": {
+            "strict_wins": 80,
+            "exact_ties": 0,
+            "strict_losses": 0,
+            "total": 80
+          },
+          "b3_fixed_k1": {
+            "strict_wins": 36,
+            "exact_ties": 0,
+            "strict_losses": 44,
+            "total": 80
+          },
+          "b4_unbudgeted_search": {
+            "strict_wins": 72,
+            "exact_ties": 0,
+            "strict_losses": 8,
+            "total": 80
+          }
+        },
+        "win_tie_loss_measured": {
+          "b1_ordinary": {
+            "strict_wins": 19,
+            "exact_ties": 0,
+            "strict_losses": 61,
+            "total": 80
+          },
+          "b2_always_pairs": {
+            "strict_wins": 80,
+            "exact_ties": 0,
+            "strict_losses": 0,
+            "total": 80
+          },
+          "b3_fixed_k1": {
+            "strict_wins": 36,
+            "exact_ties": 0,
+            "strict_losses": 44,
+            "total": 80
+          },
+          "b4_unbudgeted_search": {
+            "strict_wins": 71,
+            "exact_ties": 0,
+            "strict_losses": 9,
+            "total": 80
+          }
+        }
+      },
+      "U2_sparse_delayed_k_lag_dependencies": {
+        "count": 80,
+        "measured_wall_us_totals": {
+          "ad218": 6254318.77,
+          "b1_ordinary": 6023897.94,
+          "b2_always_pairs": 12456316.44,
+          "b3_fixed_k1": 3653630.2,
+          "b4_unbudgeted_search": 6444241.02
+        },
+        "modeled_episode_price_totals": {
+          "ad218": 6256049.33,
+          "b1_ordinary": 6025642.42,
+          "b2_always_pairs": 12458698.6,
+          "b3_fixed_k1": 3655125.24,
+          "b4_unbudgeted_search": 6445971.58
+        },
+        "measured_saving_pct": {
+          "b1_ordinary": -3.825,
+          "b2_always_pairs": 49.79,
+          "b3_fixed_k1": -71.181,
+          "b4_unbudgeted_search": 2.947
+        },
+        "modeled_saving_pct": {
+          "b1_ordinary": -3.824,
+          "b2_always_pairs": 49.786,
+          "b3_fixed_k1": -71.158,
+          "b4_unbudgeted_search": 2.946
+        },
+        "win_tie_loss_modeled": {
+          "b1_ordinary": {
+            "strict_wins": 12,
+            "exact_ties": 0,
+            "strict_losses": 68,
+            "total": 80
+          },
+          "b2_always_pairs": {
+            "strict_wins": 66,
+            "exact_ties": 0,
+            "strict_losses": 14,
+            "total": 80
+          },
+          "b3_fixed_k1": {
+            "strict_wins": 4,
+            "exact_ties": 0,
+            "strict_losses": 76,
+            "total": 80
+          },
+          "b4_unbudgeted_search": {
+            "strict_wins": 71,
+            "exact_ties": 0,
+            "strict_losses": 9,
+            "total": 80
+          }
+        },
+        "win_tie_loss_measured": {
+          "b1_ordinary": {
+            "strict_wins": 12,
+            "exact_ties": 0,
+            "strict_losses": 68,
+            "total": 80
+          },
+          "b2_always_pairs": {
+            "strict_wins": 66,
+            "exact_ties": 0,
+            "strict_losses": 14,
+            "total": 80
+          },
+          "b3_fixed_k1": {
+            "strict_wins": 4,
+            "exact_ties": 0,
+            "strict_losses": 76,
+            "total": 80
+          },
+          "b4_unbudgeted_search": {
+            "strict_wins": 71,
+            "exact_ties": 0,
+            "strict_losses": 9,
+            "total": 80
+          }
+        }
+      },
+      "U3_arbitrary_incompressible_literal_streams": {
+        "count": 80,
+        "measured_wall_us_totals": {
+          "ad218": 142329545.84,
+          "b1_ordinary": 141761991.16,
+          "b2_always_pairs": 156203355.71,
+          "b3_fixed_k1": 135834405.16,
+          "b4_unbudgeted_search": 141348429.75
+        },
+        "modeled_episode_price_totals": {
+          "ad218": 142330627.84,
+          "b1_ordinary": 141763073.16,
+          "b2_always_pairs": 156205661.71,
+          "b3_fixed_k1": 135835859.16,
+          "b4_unbudgeted_search": 141349511.75
+        },
+        "measured_saving_pct": {
+          "b1_ordinary": -0.4,
+          "b2_always_pairs": 8.882,
+          "b3_fixed_k1": -4.782,
+          "b4_unbudgeted_search": -0.694
+        },
+        "modeled_saving_pct": {
+          "b1_ordinary": -0.4,
+          "b2_always_pairs": 8.883,
+          "b3_fixed_k1": -4.781,
+          "b4_unbudgeted_search": -0.694
+        },
+        "win_tie_loss_modeled": {
+          "b1_ordinary": {
+            "strict_wins": 41,
+            "exact_ties": 0,
+            "strict_losses": 39,
+            "total": 80
+          },
+          "b2_always_pairs": {
+            "strict_wins": 80,
+            "exact_ties": 0,
+            "strict_losses": 0,
+            "total": 80
+          },
+          "b3_fixed_k1": {
+            "strict_wins": 18,
+            "exact_ties": 0,
+            "strict_losses": 62,
+            "total": 80
+          },
+          "b4_unbudgeted_search": {
+            "strict_wins": 39,
+            "exact_ties": 0,
+            "strict_losses": 41,
+            "total": 80
+          }
+        },
+        "win_tie_loss_measured": {
+          "b1_ordinary": {
+            "strict_wins": 41,
+            "exact_ties": 0,
+            "strict_losses": 39,
+            "total": 80
+          },
+          "b2_always_pairs": {
+            "strict_wins": 80,
+            "exact_ties": 0,
+            "strict_losses": 0,
+            "total": 80
+          },
+          "b3_fixed_k1": {
+            "strict_wins": 18,
+            "exact_ties": 0,
+            "strict_losses": 62,
+            "total": 80
+          },
+          "b4_unbudgeted_search": {
+            "strict_wins": 39,
+            "exact_ties": 0,
+            "strict_losses": 41,
+            "total": 80
+          }
+        }
+      },
+      "U4_recursive_billion_horizon_unfamiliar_monitors": {
+        "count": 80,
+        "measured_wall_us_totals": {
+          "ad218": 4056730.55,
+          "b1_ordinary": 6781665.84,
+          "b2_always_pairs": 12404845.34,
+          "b3_fixed_k1": 6839632.54,
+          "b4_unbudgeted_search": 4077216.62
+        },
+        "modeled_episode_price_totals": {
+          "ad218": 4057527.75,
+          "b1_ordinary": 6782813.21,
+          "b2_always_pairs": 12406551.82,
+          "b3_fixed_k1": 6841185.26,
+          "b4_unbudgeted_search": 4077909.1
+        },
+        "measured_saving_pct": {
+          "b1_ordinary": 40.181,
+          "b2_always_pairs": 67.297,
+          "b3_fixed_k1": 40.688,
+          "b4_unbudgeted_search": 0.502
+        },
+        "modeled_saving_pct": {
+          "b1_ordinary": 40.179,
+          "b2_always_pairs": 67.295,
+          "b3_fixed_k1": 40.69,
+          "b4_unbudgeted_search": 0.5
+        },
+        "win_tie_loss_modeled": {
+          "b1_ordinary": {
+            "strict_wins": 49,
+            "exact_ties": 0,
+            "strict_losses": 31,
+            "total": 80
+          },
+          "b2_always_pairs": {
+            "strict_wins": 80,
+            "exact_ties": 0,
+            "strict_losses": 0,
+            "total": 80
+          },
+          "b3_fixed_k1": {
+            "strict_wins": 80,
+            "exact_ties": 0,
+            "strict_losses": 0,
+            "total": 80
+          },
+          "b4_unbudgeted_search": {
+            "strict_wins": 56,
+            "exact_ties": 0,
+            "strict_losses": 24,
+            "total": 80
+          }
+        },
+        "win_tie_loss_measured": {
+          "b1_ordinary": {
+            "strict_wins": 49,
+            "exact_ties": 0,
+            "strict_losses": 31,
+            "total": 80
+          },
+          "b2_always_pairs": {
+            "strict_wins": 80,
+            "exact_ties": 0,
+            "strict_losses": 0,
+            "total": 80
+          },
+          "b3_fixed_k1": {
+            "strict_wins": 80,
+            "exact_ties": 0,
+            "strict_losses": 0,
+            "total": 80
+          },
+          "b4_unbudgeted_search": {
+            "strict_wins": 56,
+            "exact_ties": 0,
+            "strict_losses": 24,
+            "total": 80
+          }
+        }
+      }
+    }
+  },
+  "verifier_uses_removable_python_asserts": false
+}

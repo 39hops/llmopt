@@ -1,0 +1,342 @@
+{
+  "experiment": "phase_ad_followup23a_question3b_alphabet_repair_and_audit",
+  "base_commit_inspected": "c836a834fe81d999e50ab5cbba330fe7642b769c",
+  "seven_replay_verified_sha256": "2db2d8b19b622085bb79284099e815c1f8c70545ab8e1050885ae852b17e5ba2",
+  "ad219q_packet_verified_sha256": "2256bd74effee7626c7b344493c550da6934bbfd5fe03755ed47c01c94c11968",
+  "axiom_repository_modified": false,
+  "alphabet_projection_regressions": [
+    {
+      "width_w": 2,
+      "length_N": 7,
+      "register_bits_r": 0,
+      "binary_peak": 2,
+      "ternary_alias_peak": 2,
+      "ternary_rejection_peak": 3,
+      "binary_profile": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "ternary_alias_profile": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "ternary_rejection_profile": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "width_w": 4,
+      "length_N": 8,
+      "register_bits_r": 1,
+      "binary_peak": 4,
+      "ternary_alias_peak": 4,
+      "ternary_rejection_peak": 5,
+      "binary_profile": [
+        1,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2
+      ],
+      "ternary_alias_profile": [
+        1,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2
+      ],
+      "ternary_rejection_profile": [
+        1,
+        3,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        2
+      ]
+    },
+    {
+      "width_w": 8,
+      "length_N": 9,
+      "register_bits_r": 2,
+      "binary_peak": 8,
+      "ternary_alias_peak": 8,
+      "ternary_rejection_peak": 9,
+      "binary_profile": [
+        1,
+        2,
+        4,
+        8,
+        8,
+        8,
+        8,
+        6,
+        4,
+        2
+      ],
+      "ternary_alias_profile": [
+        1,
+        2,
+        4,
+        8,
+        8,
+        8,
+        8,
+        6,
+        4,
+        2
+      ],
+      "ternary_rejection_profile": [
+        1,
+        3,
+        5,
+        9,
+        9,
+        9,
+        9,
+        6,
+        4,
+        2
+      ]
+    },
+    {
+      "width_w": 16,
+      "length_N": 10,
+      "register_bits_r": 3,
+      "binary_peak": 16,
+      "ternary_alias_peak": 16,
+      "ternary_rejection_peak": 17,
+      "binary_profile": [
+        1,
+        2,
+        4,
+        8,
+        8,
+        16,
+        16,
+        10,
+        6,
+        4,
+        2
+      ],
+      "ternary_alias_profile": [
+        1,
+        2,
+        4,
+        8,
+        8,
+        16,
+        16,
+        10,
+        6,
+        4,
+        2
+      ],
+      "ternary_rejection_profile": [
+        1,
+        3,
+        5,
+        9,
+        9,
+        17,
+        17,
+        10,
+        6,
+        4,
+        2
+      ]
+    }
+  ],
+  "explicit_hand_proof_obligations_recorded": {
+    "alphabet_projection": "F(x) = F_2(pi(x_1)...pi(x_N)) with surjective pi : Sigma -> {0,1} and right inverse e : {0,1} -> Sigma; preserves both A(F,N) and B(F,N).",
+    "register_budget": "In-place register update on x, parity on y, leftover ignored; arrival-order query bit comparison discarding matched coordinates; mismatch shares constant-zero slot; r=0 ends at selector with equality returning 1.",
+    "windows_and_schedule": "Ascending coordinate exposes fresh bit at greatest start; F2 dependence equals nonempty zero-sum subset; max index T + 2HL - 2 <= P - 2.",
+    "charging": "At most H-2 strict increases across 2H-1 transitions gives >= (H+1)T stable incidences; each charged successor has exact multiplicity h_j(i) and receives <= 1 unit total.",
+    "suffix_evaluation": "At first suffix symbol transition directly from index q in [s] to remaining suffix truth-table residual (< s functions); labeled table count m^(a*m)*2^m retained."
+  },
+  "numerical_corrections": {
+    "schedule_cutoff_at_b16": {
+      "c_eq_3": 51544,
+      "c_eq_1": 41768
+    },
+    "cubic_dominated_by_2_pow_b_minus_1_for_b_ge_17": {
+      "c_eq_3": true,
+      "c_eq_1": true
+    },
+    "retained_proof_constant_c": 3,
+    "refuted_5500_remark_at_c1": {
+      "N": 5500,
+      "b": 13,
+      "H": 14,
+      "L_tighter_H_plus_1": 198,
+      "two_HL_tighter": 5544,
+      "L_submitted_H_plus_2": 211,
+      "two_HL_submitted": 5908,
+      "P_half_upper": 1375,
+      "inequality_2HL_le_P_half_holds": false
+    },
+    "binary_jump_N_eq_2_pow_k_plus_k_plus_1_convergence": [
+      {
+        "k": 1,
+        "N": 4,
+        "d": 2,
+        "r": 1,
+        "J": 1,
+        "exact_ratio_numerator": 13,
+        "exact_ratio_denominator": 8,
+        "ratio_float": 1.625,
+        "excess_over_1_point_5": 0.125
+      },
+      {
+        "k": 2,
+        "N": 7,
+        "d": 4,
+        "r": 2,
+        "J": 1,
+        "exact_ratio_numerator": 53,
+        "exact_ratio_denominator": 32,
+        "ratio_float": 1.65625,
+        "excess_over_1_point_5": 0.15625
+      },
+      {
+        "k": 3,
+        "N": 12,
+        "d": 8,
+        "r": 3,
+        "J": 1,
+        "exact_ratio_numerator": 789,
+        "exact_ratio_denominator": 512,
+        "ratio_float": 1.541015625,
+        "excess_over_1_point_5": 0.041015625
+      },
+      {
+        "k": 4,
+        "N": 21,
+        "d": 16,
+        "r": 4,
+        "J": 1,
+        "exact_ratio_numerator": null,
+        "exact_ratio_denominator": null,
+        "ratio_float": 1.502113342,
+        "excess_over_1_point_5": 0.002113342
+      },
+      {
+        "k": 5,
+        "N": 38,
+        "d": 32,
+        "r": 5,
+        "J": 1,
+        "exact_ratio_numerator": null,
+        "exact_ratio_denominator": null,
+        "ratio_float": 1.500007662,
+        "excess_over_1_point_5": 7.662e-06
+      },
+      {
+        "k": 6,
+        "N": 71,
+        "d": 64,
+        "r": 6,
+        "J": 1,
+        "exact_ratio_numerator": null,
+        "exact_ratio_denominator": null,
+        "ratio_float": 1.5,
+        "excess_over_1_point_5": 0.0
+      }
+    ]
+  },
+  "question_3_separated_statuses": {
+    "Q3a_binary_third_and_clock_upper": {
+      "status": "machine_checked_lean4",
+      "module": "scratch/leancheck/ClockWidth.lean",
+      "theorems": [
+        "ClockWidth.questionThree",
+        "ClockWidth.billion"
+      ]
+    },
+    "Q3a_thue_morse_one_half_bound": {
+      "status": "prior_published_literature_not_in_lean",
+      "references": [
+        "Shallit and Wang (2001), Theorem 9",
+        "Hyde and Kjos-Hanssen (2015)"
+      ]
+    },
+    "Q3b_alphabet_bridge_and_stable_incidence_charging": {
+      "status": "machine_checked_lean4_sublemmas",
+      "modules": [
+        "scratch/leancheck/AlphabetProjection.lean",
+        "scratch/leancheck/ClockWidthStableCharging.lean"
+      ],
+      "theorems": [
+        "ClockWidth.timedBudget",
+        "ClockWidth.fixedBudget",
+        "ClockWidth.extendedWitness",
+        "ClockWidthCharging.total_stable_incidences_lower_bound",
+        "ClockWidthCharging.exists_transition_more_than_half_stable",
+        "ClockWidthCharging.stable_incidence_charging_bound",
+        "ClockWidthCharging.deterministic_multiplicity_width_lower_bound"
+      ]
+    },
+    "Q3b_general_joint_asymptotic_sum": {
+      "status": "reviewed_hand_argument_not_yet_full_lean",
+      "priority_claim": false,
+      "note": "Schedule existence and full joint Theta_a(sum_t min(w, a^t, 2^(a^(N-t)))) remain a reviewed hand proof."
+    }
+  },
+  "lean_and_inventory_audit": {
+    "lean_modules_verified": {
+      "ClockWidth.lean": "420e04b11f9ecce34b0f4b1066078e21b776086c7bcef0dcb329471500e55b70",
+      "AlphabetProjection.lean": "008d66bae4972a6386176ca5a59bd9a650da96752bba011766ba21448935d059",
+      "ClockWidthStableCharging.lean": "642d848be31d8dc7a0ab834b0842fb52a01f3b3f62072391c5c2ab27c67a9387"
+    },
+    "toolchains_verified": [
+      "leanprover/lean4:v4.19.0",
+      "leanprover/lean4:v4.33.0-rc2"
+    ],
+    "inventory_total_claims_at_pinned_base": 77,
+    "inventory_digest_matched_claims": 75,
+    "inventory_distinct_referenced_files": 45,
+    "inventory_no_digest_gap_rows": [
+      "CLM_GAP_EARLY_PHASES_A_B_OMITTED_TESTS",
+      "CLM_GAP_LEGACY_PHASES_C_TO_R_UNAUDITED_CLAIMS"
+    ],
+    "inventory_status_distribution": {
+      "independently_replayed": 22,
+      "superseded": 9,
+      "implemented": 21,
+      "still_open": 6,
+      "blocked": 2,
+      "failed": 15,
+      "incomplete": 2
+    },
+    "digest_identity_scope_note": "A matching SHA-256 proves artifact immutability only and cannot upgrade a repository claim classification."
+  }
+}
