@@ -1,0 +1,998 @@
+{
+  "schema_version": "phase_ad_followup28a_ad222q_repairs_and_precomparison_temporal_cegis.v1",
+  "pre_comparison_provenance": {
+    "ad222q_replay_zip_sha256": "16492ac4116ee8133ad6070be45e1e223381d6c3b115ab85d018a135ee210aee",
+    "files_read_before_commit1": [
+      "protocol.md"
+    ],
+    "replay_or_findings_or_strict_lean_opened_before_commit1": false
+  },
+  "followup26_audit_repairs": {
+    "historical_26a_sha256": "d2bd391d32460ffe6cb54504b7dde5603d2cea42dd68582bc5cebc3bd1f2f521",
+    "historical_26b_sha256": "610b4027dee513792fb59f2e47a64b48375089d08dc40ada101c006c2f3468b0",
+    "task_relabeling": {
+      "historical_name": "F1_AnonymousIsolatedPulse_StaticParityEmergence",
+      "accurate_structural_label": "F1_StaticCube3_SingleBitFlipConflict (hypercube Q_3 conflict graph, 1 unique bipartition modulo complement)",
+      "temporal_pulse_label": "TemporalTwoPacketPulse_EvenTickProbe (3 distinct 1-bit deadline partitions modulo complement: {x^y, y^z, x^y^z})"
+    },
+    "cegis_audit_correction": {
+      "erroneous_2026_12_24_chat_claim_rounds": 4,
+      "actual_26b_json_receipt_rounds": 1,
+      "actual_26b_mask_trajectory_with_full_score_first": [
+        0,
+        105
+      ],
+      "repaired_pure_counterexample_only_rounds": 7,
+      "repaired_pure_counterexample_only_mask_trajectory": [
+        0,
+        1,
+        2,
+        6,
+        9,
+        22,
+        41,
+        105
+      ],
+      "exhaustive_normalized_cube3_partitions": [
+        "0x96"
+      ]
+    }
+  },
+  "temporal_pulse_256_shuffles_41000_to_41255": {
+    "shuffle_count": 256,
+    "shuffles_recovering_all_3_partitions": 256,
+    "first_run_seed_41000": {
+      "seed": 41000,
+      "certified_partition_count": 3,
+      "refutations": 8,
+      "verifier_calls": 11,
+      "verifier_product_states_visited": 121,
+      "proposer_hypotheses_scored": 762,
+      "decoded_raw_canonical_masks": [
+        60,
+        102,
+        150
+      ],
+      "trace_log": [
+        {
+          "event": "REFUTED_COUNTEREXAMPLE",
+          "table_row0": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paid_or_clause": [
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              7
+            ]
+          ],
+          "wire_anon": [
+            6,
+            1,
+            0
+          ],
+          "pulse_anon": [
+            0,
+            0,
+            0
+          ],
+          "nominal_anon": [
+            6,
+            1,
+            7
+          ]
+        },
+        {
+          "event": "REFUTED_COUNTEREXAMPLE",
+          "table_row0": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "paid_or_clause": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "wire_anon": [
+            0,
+            6,
+            1,
+            0
+          ],
+          "pulse_anon": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "nominal_anon": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        {
+          "event": "REFUTED_COUNTEREXAMPLE",
+          "table_row0": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "paid_or_clause": [
+            [
+              0,
+              3,
+              7
+            ]
+          ],
+          "wire_anon": [
+            6,
+            2,
+            3,
+            0
+          ],
+          "pulse_anon": [
+            6,
+            1,
+            7,
+            0
+          ],
+          "nominal_anon": [
+            6,
+            2,
+            3,
+            7
+          ]
+        },
+        {
+          "event": "REFUTED_COUNTEREXAMPLE",
+          "table_row0": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "paid_or_clause": [
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "wire_anon": [
+            6,
+            2,
+            5,
+            1
+          ],
+          "pulse_anon": [
+            6,
+            1,
+            4,
+            1
+          ],
+          "nominal_anon": [
+            6,
+            2,
+            5,
+            3
+          ]
+        },
+        {
+          "event": "CERTIFIED_SUCCESS",
+          "table_row0": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "product_states": 9
+        },
+        {
+          "event": "REFUTED_COUNTEREXAMPLE",
+          "table_row0": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "paid_or_clause": [
+            [
+              0,
+              2,
+              6
+            ]
+          ],
+          "wire_anon": [
+            0,
+            6,
+            2,
+            1
+          ],
+          "pulse_anon": [
+            0,
+            0,
+            6,
+            1
+          ],
+          "nominal_anon": [
+            0,
+            6,
+            2,
+            3
+          ]
+        },
+        {
+          "event": "REFUTED_COUNTEREXAMPLE",
+          "table_row0": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "paid_or_clause": [
+            [
+              0,
+              4,
+              7
+            ],
+            [
+              0,
+              0,
+              7
+            ]
+          ],
+          "wire_anon": [
+            6,
+            1,
+            4,
+            1,
+            0
+          ],
+          "pulse_anon": [
+            6,
+            1,
+            7,
+            0,
+            0
+          ],
+          "nominal_anon": [
+            6,
+            1,
+            4,
+            1,
+            7
+          ]
+        },
+        {
+          "event": "CERTIFIED_SUCCESS",
+          "table_row0": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_states": 9
+        },
+        {
+          "event": "REFUTED_COUNTEREXAMPLE",
+          "table_row0": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "paid_or_clause": [
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              4
+            ]
+          ],
+          "wire_anon": [
+            6,
+            1,
+            0
+          ],
+          "pulse_anon": [
+            0,
+            0,
+            0
+          ],
+          "nominal_anon": [
+            6,
+            1,
+            4
+          ]
+        },
+        {
+          "event": "REFUTED_COUNTEREXAMPLE",
+          "table_row0": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "paid_or_clause": [
+            [
+              0,
+              4,
+              7
+            ],
+            [
+              0,
+              6,
+              7
+            ]
+          ],
+          "wire_anon": [
+            6,
+            1,
+            4,
+            1,
+            6
+          ],
+          "pulse_anon": [
+            6,
+            1,
+            7,
+            0,
+            6
+          ],
+          "nominal_anon": [
+            6,
+            1,
+            4,
+            1,
+            7
+          ]
+        },
+        {
+          "event": "CERTIFIED_SUCCESS",
+          "table_row0": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "product_states": 9
+        }
+      ]
+    },
+    "refutations_min_median_max": [
+      8,
+      9,
+      11
+    ],
+    "verifier_calls_min_median_max": [
+      11,
+      12,
+      14
+    ],
+    "proposer_hypotheses_scored_total": 171753,
+    "total_256_shuffles_wall_ms": 290.771
+  },
+  "minimum_response_alphabet_grid_K2_and_K3": {
+    "K2_deadline_fixed_static": {
+      "minimum_r": 2,
+      "total_verifier_calls": 7,
+      "total_wall_ms": 0.278,
+      "escalation": [
+        {
+          "r": 1,
+          "feasible": false,
+          "refutations": 1,
+          "hypotheses_scored": 2,
+          "last_witness": {
+            "wire_anon": [
+              4,
+              3,
+              7
+            ],
+            "pulse_anon": [
+              7,
+              7,
+              7
+            ],
+            "nominal_anon": [
+              4,
+              3,
+              1
+            ]
+          }
+        },
+        {
+          "r": 2,
+          "feasible": true,
+          "refutations": 5,
+          "hypotheses_scored": 69
+        }
+      ]
+    },
+    "K2_deadline_public_conditioned": {
+      "minimum_r": 2,
+      "total_verifier_calls": 11,
+      "total_wall_ms": 0.956,
+      "escalation": [
+        {
+          "r": 1,
+          "feasible": false,
+          "refutations": 1,
+          "hypotheses_scored": 2,
+          "last_witness": {
+            "wire_anon": [
+              2,
+              3,
+              0
+            ],
+            "pulse_anon": [
+              0,
+              0,
+              0
+            ],
+            "nominal_anon": [
+              2,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "r": 2,
+          "feasible": true,
+          "refutations": 9,
+          "hypotheses_scored": 110
+        }
+      ]
+    },
+    "K2_strict_lead_fixed_static": {
+      "minimum_r": 4,
+      "total_verifier_calls": 26,
+      "total_wall_ms": 1.125,
+      "escalation": [
+        {
+          "r": 1,
+          "feasible": false,
+          "refutations": 1,
+          "hypotheses_scored": 2,
+          "last_witness": {
+            "wire_anon": [
+              4,
+              3
+            ],
+            "pulse_anon": [
+              6,
+              6
+            ],
+            "nominal_anon": [
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "r": 2,
+          "feasible": false,
+          "refutations": 4,
+          "hypotheses_scored": 180,
+          "last_witness": {
+            "wire_anon": [
+              6,
+              4,
+              5
+            ],
+            "pulse_anon": [
+              6,
+              6,
+              4
+            ],
+            "nominal_anon": [
+              6,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "r": 3,
+          "feasible": false,
+          "refutations": 8,
+          "hypotheses_scored": 33,
+          "last_witness": {
+            "wire_anon": [
+              6,
+              4,
+              3
+            ],
+            "pulse_anon": [
+              6,
+              6,
+              6
+            ],
+            "nominal_anon": [
+              6,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "r": 4,
+          "feasible": true,
+          "refutations": 12,
+          "hypotheses_scored": 54
+        }
+      ]
+    },
+    "K2_strict_lead_public_conditioned": {
+      "minimum_r": 3,
+      "total_verifier_calls": 34,
+      "total_wall_ms": 2.85,
+      "escalation": [
+        {
+          "r": 1,
+          "feasible": false,
+          "refutations": 1,
+          "hypotheses_scored": 2,
+          "last_witness": {
+            "wire_anon": [
+              6,
+              7
+            ],
+            "pulse_anon": [
+              2,
+              2
+            ],
+            "nominal_anon": [
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "r": 2,
+          "feasible": false,
+          "refutations": 8,
+          "hypotheses_scored": 53,
+          "last_witness": {
+            "wire_anon": [
+              2,
+              2,
+              2
+            ],
+            "pulse_anon": [
+              2,
+              6,
+              7
+            ],
+            "nominal_anon": [
+              2,
+              2,
+              6
+            ]
+          }
+        },
+        {
+          "r": 3,
+          "feasible": true,
+          "refutations": 24,
+          "hypotheses_scored": 344
+        }
+      ]
+    },
+    "K3_deadline_fixed_static": {
+      "minimum_r": 3,
+      "total_verifier_calls": 92,
+      "total_wall_ms": 40.275,
+      "escalation": [
+        {
+          "r": 1,
+          "feasible": false,
+          "refutations": 1,
+          "hypotheses_scored": 2,
+          "last_witness": {
+            "wire_anon": [
+              12,
+              5,
+              23
+            ],
+            "pulse_anon": [
+              23,
+              23,
+              23
+            ],
+            "nominal_anon": [
+              12,
+              5,
+              16
+            ]
+          }
+        },
+        {
+          "r": 2,
+          "feasible": false,
+          "refutations": 22,
+          "hypotheses_scored": 6642,
+          "last_witness": {
+            "wire_anon": [
+              23,
+              12,
+              5,
+              23
+            ],
+            "pulse_anon": [
+              23,
+              23,
+              23,
+              23
+            ],
+            "nominal_anon": [
+              23,
+              12,
+              5,
+              16
+            ]
+          }
+        },
+        {
+          "r": 3,
+          "feasible": true,
+          "refutations": 68,
+          "hypotheses_scored": 1259
+        }
+      ]
+    },
+    "K3_deadline_public_conditioned": {
+      "minimum_r": 2,
+      "total_verifier_calls": 139,
+      "total_wall_ms": 299.056,
+      "escalation": [
+        {
+          "r": 1,
+          "feasible": false,
+          "refutations": 1,
+          "hypotheses_scored": 2,
+          "last_witness": {
+            "wire_anon": [
+              11,
+              15,
+              8
+            ],
+            "pulse_anon": [
+              8,
+              8,
+              8
+            ],
+            "nominal_anon": [
+              11,
+              15,
+              19
+            ]
+          }
+        },
+        {
+          "r": 2,
+          "feasible": true,
+          "refutations": 137,
+          "hypotheses_scored": 11933
+        }
+      ]
+    },
+    "K3_strict_lead_fixed_static": {
+      "minimum_r": 9,
+      "total_verifier_calls": 340,
+      "total_wall_ms": 52.858,
+      "escalation": [
+        {
+          "r": 1,
+          "feasible": false,
+          "refutations": 1,
+          "hypotheses_scored": 2,
+          "last_witness": {
+            "wire_anon": [
+              16,
+              26
+            ],
+            "pulse_anon": [
+              24,
+              24
+            ],
+            "nominal_anon": [
+              16,
+              26
+            ]
+          }
+        },
+        {
+          "r": 2,
+          "feasible": false,
+          "refutations": 3,
+          "hypotheses_scored": 9,
+          "last_witness": {
+            "wire_anon": [
+              25,
+              23
+            ],
+            "pulse_anon": [
+              24,
+              24
+            ],
+            "nominal_anon": [
+              25,
+              23
+            ]
+          }
+        },
+        {
+          "r": 3,
+          "feasible": false,
+          "refutations": 10,
+          "hypotheses_scored": 36,
+          "last_witness": {
+            "wire_anon": [
+              24,
+              16,
+              8
+            ],
+            "pulse_anon": [
+              24,
+              24,
+              25
+            ],
+            "nominal_anon": [
+              24,
+              16,
+              26
+            ]
+          }
+        },
+        {
+          "r": 4,
+          "feasible": false,
+          "refutations": 22,
+          "hypotheses_scored": 106,
+          "last_witness": {
+            "wire_anon": [
+              24,
+              25,
+              23
+            ],
+            "pulse_anon": [
+              24,
+              16,
+              26
+            ],
+            "nominal_anon": [
+              24,
+              25,
+              23
+            ]
+          }
+        },
+        {
+          "r": 5,
+          "feasible": false,
+          "refutations": 43,
+          "hypotheses_scored": 386,
+          "last_witness": {
+            "wire_anon": [
+              24,
+              16,
+              5,
+              18
+            ],
+            "pulse_anon": [
+              24,
+              16,
+              26,
+              1
+            ],
+            "nominal_anon": [
+              24,
+              16,
+              5,
+              18
+            ]
+          }
+        },
+        {
+          "r": 6,
+          "feasible": false,
+          "refutations": 47,
+          "hypotheses_scored": 459,
+          "last_witness": {
+            "wire_anon": [
+              24,
+              16,
+              8,
+              21
+            ],
+            "pulse_anon": [
+              24,
+              16,
+              26,
+              1
+            ],
+            "nominal_anon": [
+              24,
+              16,
+              8,
+              21
+            ]
+          }
+        },
+        {
+          "r": 7,
+          "feasible": false,
+          "refutations": 51,
+          "hypotheses_scored": 528,
+          "last_witness": {
+            "wire_anon": [
+              24,
+              25,
+              23
+            ],
+            "pulse_anon": [
+              24,
+              16,
+              26
+            ],
+            "nominal_anon": [
+              24,
+              25,
+              15
+            ]
+          }
+        },
+        {
+          "r": 8,
+          "feasible": false,
+          "refutations": 54,
+          "hypotheses_scored": 577,
+          "last_witness": {
+            "wire_anon": [
+              24,
+              25,
+              23
+            ],
+            "pulse_anon": [
+              24,
+              16,
+              26
+            ],
+            "nominal_anon": [
+              24,
+              25,
+              13
+            ]
+          }
+        },
+        {
+          "r": 9,
+          "feasible": true,
+          "refutations": 108,
+          "hypotheses_scored": 1543
+        }
+      ]
+    },
+    "K3_strict_lead_public_conditioned": {
+      "minimum_r": 3,
+      "total_verifier_calls": 147,
+      "total_wall_ms": 179.942,
+      "escalation": [
+        {
+          "r": 1,
+          "feasible": false,
+          "refutations": 1,
+          "hypotheses_scored": 2,
+          "last_witness": {
+            "wire_anon": [
+              23,
+              4
+            ],
+            "pulse_anon": [
+              11,
+              11
+            ],
+            "nominal_anon": [
+              23,
+              4
+            ]
+          }
+        },
+        {
+          "r": 2,
+          "feasible": false,
+          "refutations": 12,
+          "hypotheses_scored": 127,
+          "last_witness": {
+            "wire_anon": [
+              11,
+              11,
+              11
+            ],
+            "pulse_anon": [
+              11,
+              23,
+              4
+            ],
+            "nominal_anon": [
+              11,
+              11,
+              23
+            ]
+          }
+        },
+        {
+          "r": 3,
+          "feasible": true,
+          "refutations": 133,
+          "hypotheses_scored": 9614
+        }
+      ]
+    }
+  }
+}
