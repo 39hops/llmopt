@@ -122,8 +122,11 @@ from llmopt.math_engine.synthesis05r_external_pins import (
 )
 
 
-DEFAULT_S05R_MANIFEST_OUT = (
+PRESERVED_S05R_COMMIT2_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis04_05_repairs" / "synthesis05r_prospective_frozen_manifest0.json"
+)
+DEFAULT_S05R_MANIFEST_OUT = (
+    REPO_ROOT / "logs" / "synthesis04_05_repairs" / "synthesis05r_prospective_commit2b_frozen_manifest0.json"
 )
 DEFAULT_S05R_RESULTS_OUT = (
     REPO_ROOT / "logs" / "synthesis04_05_repairs" / "synthesis05r_prospective_postfreeze_results0.json"
@@ -918,9 +921,18 @@ def run_synthesis05r_prospective_evaluation(
             "4_alternate_L2_only_fixed_affine": _evaluate_representation_arm_on_rules(engine, prospective_rules, L1_WINDOW_NONE_L2_ONLY),
         }
 
-        # Verify matched level-30 affine coverage across all 4 compiled representations:
-        cov_set = {v["total_level_30_compiled_coverage"] for v in rep_arms.values()}
-        require_contract(len(cov_set) == 1, f"Expected matched level-30 affine coverage across representations, got {cov_set}")
+        # Verify identical L1+L2 level-30 coverage across narrow/stride3/full_primary, and >= L2_only affine coverage
+        # (L1+L2 can strictly exceed L2_only when a nonlinear shift-absorptive rule such as ECA Rule 244 closes to level 30 in L1!):
+        l1_l2_covs = {
+            rep_arms["1_narrow_L1_s_le_2_plus_L2"]["total_level_30_compiled_coverage"],
+            rep_arms["2_stride3_L1_s_le_3_plus_L2"]["total_level_30_compiled_coverage"],
+            rep_arms["3_full_primary_L1_plus_L2"]["total_level_30_compiled_coverage"],
+        }
+        l2_only_cov = rep_arms["4_alternate_L2_only_fixed_affine"]["total_level_30_compiled_coverage"]
+        require_contract(
+            len(l1_l2_covs) == 1 and next(iter(l1_l2_covs)) >= l2_only_cov,
+            f"Unexpected level-30 coverage relationship: L1+L2={l1_l2_covs} vs L2_only={l2_only_cov}",
+        )
         require_contract(
             all(v["fast_4pt_probe_false_negatives"] == 0 for v in rep_arms.values()),
             "Fast 4-point probe had false negatives on prospective cohort!",
@@ -1049,25 +1061,37 @@ def run_synthesis05r_prospective_evaluation(
                 "policies": rep_q,
             }
 
-        # Matched-coverage end-to-end 5-process M3 comparison across the 4 representations at Q=1 and Q=64
-        # on `cheapest_state_aware_deterministic_cpp` and `prepaid_compile_all_plus_every_4`:
+        # Full-72 AND exact matched-affine-coverage subset (the 13 affine-at-F^2 rules where all 4 compiled
+        # representations achieve 100% identical level-30 coverage!) 5-process M3 comparison at Q=1 and Q=64:
+        matched_affine_subset_rules: list[S05RuleDescriptor] = []
+        for r_cand in prospective_rules:
+            sp_c = make_canonical_s05_ir_spec(r_cand.topology_id, r_cand.num_cells)
+            cert_l2c = CS05ShortcutDiscoveryCert()
+            engine.lib.s05_discover_shortcut_l1_to_l2_ex(ctypes.byref(sp_c), r_cand.tt32, 0, L1_WINDOW_NONE_L2_ONLY, ctypes.byref(cert_l2c))
+            if int(cert_l2c.max_verified_level) == 30:
+                matched_affine_subset_rules.append(r_cand)
+        require_contract(len(matched_affine_subset_rules) == l2_only_cov, "Matched affine subset count mismatch")
+
         matched_coverage_m3_by_rep: dict[str, Any] = {}
         rep_pols = [POLICY_PREPAID_COMPILE_ALL_PLUS_EVERY_4, POLICY_CHEAPEST_STATE_AWARE_DETERMINISTIC, POLICY_ADAPTIVE_CHECK_BUYER_NO_COMPILE]
-        for q_rep, rnd_r in ((1, 9), (64, 5)):
-            stream_r = _build_query_stream(
-                prospective_rules, queries_per_rule=q_rep, horizons=unseen_horizons,
-                step_budget_cap=2048, seed_tag=f"s05r-prospective-q{q_rep}-v1",
-            )
-            by_wmode: dict[str, Any] = {}
-            for w_label, w_id in (
-                ("narrow_s_le_2_plus_L2", L1_WINDOW_NARROW_S2),
-                ("stride3_s_le_3_plus_L2", L1_WINDOW_STRIDE3),
-                ("full_primary_L1_plus_L2", L1_WINDOW_FULL_PRIMARY),
-                ("L2_only_fixed_affine", L1_WINDOW_NONE_L2_ONLY),
-            ):
-                t_r = _benchmark_s05r_5proc_m3(engine, stream_r, n_slots, w_id, rep_pols, tree_nodes, neural_weights, rounds_per_proc=rnd_r)
-                by_wmode[w_label] = {POLICY_NAMES[p]: t_r[p] for p in rep_pols}
-            matched_coverage_m3_by_rep[f"Q_{q_rep}"] = by_wmode
+        for cohort_key, c_rules in (("all_72_prospective_rules", prospective_rules), ("exact_matched_13_affine_rules_subset", matched_affine_subset_rules)):
+            sub_dict: dict[str, Any] = {}
+            for q_rep, rnd_r in ((1, 9), (64, 5)):
+                stream_r = _build_query_stream(
+                    c_rules, queries_per_rule=q_rep, horizons=unseen_horizons,
+                    step_budget_cap=2048, seed_tag=f"s05r-{cohort_key}-q{q_rep}-v1",
+                )
+                by_wmode: dict[str, Any] = {}
+                for w_label, w_id in (
+                    ("narrow_s_le_2_plus_L2", L1_WINDOW_NARROW_S2),
+                    ("stride3_s_le_3_plus_L2", L1_WINDOW_STRIDE3),
+                    ("full_primary_L1_plus_L2", L1_WINDOW_FULL_PRIMARY),
+                    ("L2_only_fixed_affine", L1_WINDOW_NONE_L2_ONLY),
+                ):
+                    t_r = _benchmark_s05r_5proc_m3(engine, stream_r, len(c_rules), w_id, rep_pols, tree_nodes, neural_weights, rounds_per_proc=rnd_r)
+                    by_wmode[w_label] = {POLICY_NAMES[p]: t_r[p] for p in rep_pols}
+                sub_dict[f"Q_{q_rep}"] = by_wmode
+            matched_coverage_m3_by_rep[cohort_key] = sub_dict
 
         # ======================================================================
         # Part 3: Prospective `4 x 4` Mechanism Isolation Factorial (`Q in {1, 8, 64}`)
