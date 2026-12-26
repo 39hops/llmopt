@@ -121,8 +121,11 @@ LEAN_S06_07_PATH = REPO_ROOT / "scratch" / "leancheck" / "Synthesis06And07Proofs
 PRESERVED_S06_07_COMMIT2_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_frozen_manifest0.json"
 )
-DEFAULT_S06_07_BLIND_MANIFEST_OUT = (
+PRESERVED_S06_07_COMMIT2B_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2b_frozen_manifest0.json"
+)
+DEFAULT_S06_07_BLIND_MANIFEST_OUT = (
+    REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2c_frozen_manifest0.json"
 )
 DEFAULT_S06_07_BLIND_RESULTS_OUT = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_postfreeze_results0.json"
@@ -1476,7 +1479,7 @@ def run_s06_4_and_5_and_s07_5_studies(induced_stopping_spec: dict[str, Any]) -> 
     # 1. S06.4 on exact historical `U4_Repaired` seed-0 cohort (`1 s` generous deadline, matched 1 vs 3 passes):
     train_items = _generate_clockfree_varied_topology_graphs("s04-fix6-clockfree-train-v1", 80)
     test_items = _generate_clockfree_varied_topology_graphs("s04-fix6-clockfree-test-v1", 80)
-    w_ctrl, _, z_const = _train_u4_controllers_for_seed(train_items, 0)
+    w_ctrl, z_const, _ = _train_u4_controllers_for_seed(train_items, 0)
 
     # Algebraically fold `z_const` into a single `HIDDEN_DIM x 2` linear readout `(W_folded, b_folded)` (`0` runtime GRU ops!):
     zm_c = z_const @ w_ctrl.w_iz
@@ -1484,8 +1487,6 @@ def run_s06_4_and_5_and_s07_5_studies(induced_stopping_spec: dict[str, Any]) -> 
     b_folded = w_ctrl.b_head + (z_const @ w_ctrl.w_head[2 * HIDDEN_DIM :, :])
 
     # Verify algebraic identity `[H, H*zm_c, z_const] @ W_head + b_head == H @ W_folded + b_folded` to `< 1e-14`!
-    _, x_chk = _build_clockfree_restricted_options(*test_items[0][:3], test_items[0][1], test_items[0][2])  # type: ignore[misc]
-    # Wait: unpack `test_items[0]` cleanly:
     g0_t, nn0, tg0, _ = test_items[0]
     _, x_chk = _build_clockfree_restricted_options(g0_t, [(g0_t.anchor_x0, g0_t.anchor_x0)] + [(0, 15)] * (nn0 - 1), 0, nn0, tg0)
     h_chk = np.tanh(x_chk @ w_ctrl.w_opt + w_ctrl.b_opt)
