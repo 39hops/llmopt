@@ -1,0 +1,1339 @@
+{
+  "m1_full_64_affine_exposure_ledger_and_60_unexposed_reeval": {
+    "overlap_accounting_by_axis_on_s05r_72": {
+      "by_geometry_tt32_pair_vs_all_committed_tracked_suites": "0/72",
+      "by_geometry_tt32_pair_vs_offrepo_scratch_smoke": "9/72 (63/72 untouched everywhere incl. all 60 non-affine & all 3 ring-53 affine)",
+      "by_geometry_vs_all_committed_tracked_suites": "0/4",
+      "by_geometry_vs_offrepo_scratch_affine_smoke_disclosure": "3/4 (1D_ring_53_prime untouched everywhere)",
+      "by_horizon_vs_all_prior_suites": {
+        "ordinary_horizons_overlap": "0/5",
+        "shared_asymptotic_horizons_1e9_and_2pow30": "2/2",
+        "total_horizon_overlap": "2/7"
+      },
+      "by_truth_function_tt32_vs_full_64_affine_stress_union": "12/72",
+      "by_truth_function_tt32_vs_pre_stress_ledger": "0/72",
+      "includes_both_stride3_prime_ring_gains_in_function_overlap": true,
+      "overlapping_12_affine_functions": [
+        {
+          "bucket": "s05r_brick7x9_affine",
+          "num_cells": 63,
+          "topology": "2D_shifted_brick_7x9",
+          "tt32_hex": "0xc3c3c3c3"
+        },
+        {
+          "bucket": "s05r_brick7x9_affine",
+          "num_cells": 63,
+          "topology": "2D_shifted_brick_7x9",
+          "tt32_hex": "0x99999999"
+        },
+        {
+          "bucket": "s05r_brick7x9_affine",
+          "num_cells": 63,
+          "topology": "2D_shifted_brick_7x9",
+          "tt32_hex": "0x55aaaa55"
+        },
+        {
+          "bucket": "s05r_torus4x4x4_affine",
+          "num_cells": 64,
+          "topology": "3D_torus_4x4x4",
+          "tt32_hex": "0xa5a5a5a5"
+        },
+        {
+          "bucket": "s05r_torus4x4x4_affine",
+          "num_cells": 64,
+          "topology": "3D_torus_4x4x4",
+          "tt32_hex": "0x5a5aa5a5"
+        },
+        {
+          "bucket": "s05r_torus4x4x4_affine",
+          "num_cells": 64,
+          "topology": "3D_torus_4x4x4",
+          "tt32_hex": "0x5aa55aa5"
+        },
+        {
+          "bucket": "s05r_ring59_affine",
+          "num_cells": 59,
+          "topology": "1D_ring_59_prime",
+          "tt32_hex": "0x55555555"
+        },
+        {
+          "bucket": "s05r_ring59_affine",
+          "num_cells": 59,
+          "topology": "1D_ring_59_prime",
+          "tt32_hex": "0x55aa55aa"
+        },
+        {
+          "bucket": "s05r_ring59_affine",
+          "num_cells": 59,
+          "topology": "1D_ring_59_prime",
+          "tt32_hex": "0x96969696"
+        },
+        {
+          "bucket": "s05r_ring53_affine",
+          "num_cells": 53,
+          "topology": "1D_ring_53_prime",
+          "tt32_hex": "0x5a5a5a5a"
+        },
+        {
+          "bucket": "s05r_ring53_affine",
+          "num_cells": 53,
+          "topology": "1D_ring_53_prime",
+          "tt32_hex": "0xaa55aa55"
+        },
+        {
+          "bucket": "s05r_ring53_affine",
+          "num_cells": 53,
+          "topology": "1D_ring_53_prime",
+          "tt32_hex": "0x69696969"
+        }
+      ],
+      "reclassification_verdict": "Reclassify S05R's 12 1-step affine rules (including both stride-3 gains on N=59 and N=53) as FUNCTION_EXPOSED_NEW_GEOMETRY_PAIR_TRANSFER, while retaining the 60 1-step non-affine rules (2 level-30 L1 closures: constant-F^2 0xfcfffcff on 1D_ring_59_prime [which also closes in L2_only] and nonlinear ECA Rule 244 0xff30ff30 on 1D_ring_53_prime [refused by L2_only]; 1 partial level-1 L1 rule 0xffff00f0 on 3D_torus_4x4x4; and 57 out-of-language rules) as STRICTLY_UNEXPOSED_FUNCTION_AND_GEOMETRY.",
+      "strictly_unexposed_non_affine_truth_functions_count": 60,
+      "total_s05r_rules": 72
+    },
+    "strictly_unexposed_60_rules_re_evaluation": {
+      "policies_by_reuse_Q": {
+        "Q_1": {
+          "adaptive_check_buyer_no_compile": {
+            "abstained": 4,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                2565.983,
+                2778.467
+              ],
+              "cold_api_median_ns_per_query": 2641.667,
+              "inner_loop_5proc_range_ns": [
+                2300.0,
+                2538.2
+              ],
+              "inner_loop_median_ns_per_query": 2359.717,
+              "warm_api_5proc_range_ns": [
+                2448.617,
+                2698.617
+              ],
+              "warm_api_median_ns_per_query": 2498.6
+            },
+            "solved_exact": 56,
+            "wrong_emissions": 0
+          },
+          "cheapest_state_aware_deterministic_cpp": {
+            "abstained": 4,
+            "fast_probes_bought": 16,
+            "full_compiles_bought": 2,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                2760.417,
+                2962.5
+              ],
+              "cold_api_median_ns_per_query": 2766.667,
+              "inner_loop_5proc_range_ns": [
+                2468.05,
+                2651.4
+              ],
+              "inner_loop_median_ns_per_query": 2519.433,
+              "warm_api_5proc_range_ns": [
+                2617.367,
+                2804.167
+              ],
+              "warm_api_median_ns_per_query": 2666.667
+            },
+            "solved_exact": 56,
+            "wrong_emissions": 0
+          },
+          "constant_check_every_4": {
+            "abstained": 4,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                2902.083,
+                3165.283
+              ],
+              "cold_api_median_ns_per_query": 3157.65,
+              "inner_loop_5proc_range_ns": [
+                2619.45,
+                2864.583
+              ],
+              "inner_loop_median_ns_per_query": 2861.8,
+              "warm_api_5proc_range_ns": [
+                2768.067,
+                3035.417
+              ],
+              "warm_api_median_ns_per_query": 3010.417
+            },
+            "solved_exact": 56,
+            "wrong_emissions": 0
+          },
+          "ir_bound_fast_scalar_literal": {
+            "abstained": 16,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                3277.783,
+                3515.283
+              ],
+              "cold_api_median_ns_per_query": 3509.733,
+              "inner_loop_5proc_range_ns": [
+                3004.867,
+                3227.083
+              ],
+              "inner_loop_median_ns_per_query": 3222.917,
+              "warm_api_5proc_range_ns": [
+                3138.2,
+                3398.617
+              ],
+              "warm_api_median_ns_per_query": 3365.967
+            },
+            "solved_exact": 44,
+            "wrong_emissions": 0
+          },
+          "learned_compiled_int_tree_cpp": {
+            "abstained": 4,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 2,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                5509.033,
+                6020.833
+              ],
+              "cold_api_median_ns_per_query": 5758.333,
+              "inner_loop_5proc_range_ns": [
+                5240.267,
+                5720.833
+              ],
+              "inner_loop_median_ns_per_query": 5359.017,
+              "warm_api_5proc_range_ns": [
+                5375.683,
+                5888.883
+              ],
+              "warm_api_median_ns_per_query": 5518.05
+            },
+            "solved_exact": 56,
+            "wrong_emissions": 0
+          },
+          "learned_float64_neural_controller": {
+            "abstained": 4,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                2669.433,
+                2961.8
+              ],
+              "cold_api_median_ns_per_query": 2864.583,
+              "inner_loop_5proc_range_ns": [
+                2398.6,
+                2627.083
+              ],
+              "inner_loop_median_ns_per_query": 2620.833,
+              "warm_api_5proc_range_ns": [
+                2544.433,
+                2788.2
+              ],
+              "warm_api_median_ns_per_query": 2770.133
+            },
+            "solved_exact": 56,
+            "wrong_emissions": 0
+          },
+          "prepaid_compile_all_plus_every_4": {
+            "abstained": 4,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 60,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                76662.5,
+                82038.9
+              ],
+              "cold_api_median_ns_per_query": 80850.7,
+              "inner_loop_5proc_range_ns": [
+                75835.417,
+                81276.383
+              ],
+              "inner_loop_median_ns_per_query": 80540.267,
+              "warm_api_5proc_range_ns": [
+                75972.217,
+                81421.533
+              ],
+              "warm_api_median_ns_per_query": 80687.5
+            },
+            "solved_exact": 56,
+            "wrong_emissions": 0
+          }
+        },
+        "Q_64": {
+          "adaptive_check_buyer_no_compile": {
+            "abstained": 267,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                2695.497,
+                2858.529
+              ],
+              "cold_api_median_ns_per_query": 2836.784,
+              "inner_loop_5proc_range_ns": [
+                2676.193,
+                2826.562
+              ],
+              "inner_loop_median_ns_per_query": 2822.71,
+              "warm_api_5proc_range_ns": [
+                2682.693,
+                2832.628
+              ],
+              "warm_api_median_ns_per_query": 2829.59
+            },
+            "solved_exact": 3573,
+            "wrong_emissions": 0
+          },
+          "cheapest_state_aware_deterministic_cpp": {
+            "abstained": 267,
+            "fast_probes_bought": 60,
+            "full_compiles_bought": 12,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                2692.209,
+                3013.26
+              ],
+              "cold_api_median_ns_per_query": 2849.382,
+              "inner_loop_5proc_range_ns": [
+                2693.772,
+                2999.62
+              ],
+              "inner_loop_median_ns_per_query": 2842.383,
+              "warm_api_5proc_range_ns": [
+                2699.447,
+                3009.516
+              ],
+              "warm_api_median_ns_per_query": 2848.068
+            },
+            "solved_exact": 3573,
+            "wrong_emissions": 0
+          },
+          "constant_check_every_4": {
+            "abstained": 267,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                3014.8,
+                3146.202
+              ],
+              "cold_api_median_ns_per_query": 3129.926,
+              "inner_loop_5proc_range_ns": [
+                2996.137,
+                3135.699
+              ],
+              "inner_loop_median_ns_per_query": 3122.602,
+              "warm_api_5proc_range_ns": [
+                3001.4,
+                3141.482
+              ],
+              "warm_api_median_ns_per_query": 3129.329
+            },
+            "solved_exact": 3573,
+            "wrong_emissions": 0
+          },
+          "ir_bound_fast_scalar_literal": {
+            "abstained": 1096,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                3182.965,
+                3409.169
+              ],
+              "cold_api_median_ns_per_query": 3400.51,
+              "inner_loop_5proc_range_ns": [
+                3169.683,
+                3406.63
+              ],
+              "inner_loop_median_ns_per_query": 3391.862,
+              "warm_api_5proc_range_ns": [
+                3175.662,
+                3412.478
+              ],
+              "warm_api_median_ns_per_query": 3397.504
+            },
+            "solved_exact": 2744,
+            "wrong_emissions": 0
+          },
+          "learned_compiled_int_tree_cpp": {
+            "abstained": 267,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 24,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                3261.621,
+                3433.995
+              ],
+              "cold_api_median_ns_per_query": 3424.154,
+              "inner_loop_5proc_range_ns": [
+                3252.235,
+                3425.076
+              ],
+              "inner_loop_median_ns_per_query": 3415.592,
+              "warm_api_5proc_range_ns": [
+                3257.943,
+                3430.924
+              ],
+              "warm_api_median_ns_per_query": 3421.246
+            },
+            "solved_exact": 3573,
+            "wrong_emissions": 0
+          },
+          "learned_float64_neural_controller": {
+            "abstained": 267,
+            "fast_probes_bought": 20,
+            "full_compiles_bought": 42,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                3461.252,
+                3634.69
+              ],
+              "cold_api_median_ns_per_query": 3608.42,
+              "inner_loop_5proc_range_ns": [
+                3420.779,
+                3646.517
+              ],
+              "inner_loop_median_ns_per_query": 3611.762,
+              "warm_api_5proc_range_ns": [
+                3426.063,
+                3652.322
+              ],
+              "warm_api_median_ns_per_query": 3617.48
+            },
+            "solved_exact": 3573,
+            "wrong_emissions": 0
+          },
+          "prepaid_compile_all_plus_every_4": {
+            "abstained": 267,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 60,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                4181.391,
+                4368.414
+              ],
+              "cold_api_median_ns_per_query": 4358.973,
+              "inner_loop_5proc_range_ns": [
+                4170.757,
+                4361.643
+              ],
+              "inner_loop_median_ns_per_query": 4353.993,
+              "warm_api_5proc_range_ns": [
+                4176.552,
+                4367.448
+              ],
+              "warm_api_median_ns_per_query": 4359.733
+            },
+            "solved_exact": 3573,
+            "wrong_emissions": 0
+          }
+        },
+        "Q_8": {
+          "adaptive_check_buyer_no_compile": {
+            "abstained": 31,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                2466.058,
+                2661.806
+              ],
+              "cold_api_median_ns_per_query": 2646.008,
+              "inner_loop_5proc_range_ns": [
+                2449.131,
+                2624.394
+              ],
+              "inner_loop_median_ns_per_query": 2604.167,
+              "warm_api_5proc_range_ns": [
+                2468.75,
+                2648.698
+              ],
+              "warm_api_median_ns_per_query": 2627.256
+            },
+            "solved_exact": 449,
+            "wrong_emissions": 0
+          },
+          "cheapest_state_aware_deterministic_cpp": {
+            "abstained": 31,
+            "fast_probes_bought": 60,
+            "full_compiles_bought": 12,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                2561.806,
+                2807.985
+              ],
+              "cold_api_median_ns_per_query": 2784.635,
+              "inner_loop_5proc_range_ns": [
+                2528.819,
+                2768.838
+              ],
+              "inner_loop_median_ns_per_query": 2744.185,
+              "warm_api_5proc_range_ns": [
+                2548.525,
+                2790.365
+              ],
+              "warm_api_median_ns_per_query": 2765.8
+            },
+            "solved_exact": 449,
+            "wrong_emissions": 0
+          },
+          "constant_check_every_4": {
+            "abstained": 31,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                2773.698,
+                2930.904
+              ],
+              "cold_api_median_ns_per_query": 2919.792,
+              "inner_loop_5proc_range_ns": [
+                2805.208,
+                2890.277
+              ],
+              "inner_loop_median_ns_per_query": 2884.808,
+              "warm_api_5proc_range_ns": [
+                2828.906,
+                2912.673
+              ],
+              "warm_api_median_ns_per_query": 2905.99
+            },
+            "solved_exact": 449,
+            "wrong_emissions": 0
+          },
+          "ir_bound_fast_scalar_literal": {
+            "abstained": 136,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                3196.008,
+                3420.573
+              ],
+              "cold_api_median_ns_per_query": 3409.983,
+              "inner_loop_5proc_range_ns": [
+                3143.662,
+                3397.223
+              ],
+              "inner_loop_median_ns_per_query": 3361.546,
+              "warm_api_5proc_range_ns": [
+                3168.404,
+                3420.312
+              ],
+              "warm_api_median_ns_per_query": 3384.896
+            },
+            "solved_exact": 344,
+            "wrong_emissions": 0
+          },
+          "learned_compiled_int_tree_cpp": {
+            "abstained": 31,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 5,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                3634.027,
+                3852.777
+              ],
+              "cold_api_median_ns_per_query": 3828.819,
+              "inner_loop_5proc_range_ns": [
+                3523.177,
+                3792.448
+              ],
+              "inner_loop_median_ns_per_query": 3779.515,
+              "warm_api_5proc_range_ns": [
+                3543.835,
+                3814.756
+              ],
+              "warm_api_median_ns_per_query": 3801.996
+            },
+            "solved_exact": 449,
+            "wrong_emissions": 0
+          },
+          "learned_float64_neural_controller": {
+            "abstained": 31,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 0,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                2644.619,
+                2860.504
+              ],
+              "cold_api_median_ns_per_query": 2820.833,
+              "inner_loop_5proc_range_ns": [
+                2593.317,
+                2803.992
+              ],
+              "inner_loop_median_ns_per_query": 2792.448,
+              "warm_api_5proc_range_ns": [
+                2612.933,
+                2827.604
+              ],
+              "warm_api_median_ns_per_query": 2813.629
+            },
+            "solved_exact": 449,
+            "wrong_emissions": 0
+          },
+          "prepaid_compile_all_plus_every_4": {
+            "abstained": 31,
+            "fast_probes_bought": 0,
+            "full_compiles_bought": 60,
+            "m3_pro_timings_ns_per_query": {
+              "cold_api_5proc_range_ns": [
+                12007.9,
+                12786.719
+              ],
+              "cold_api_median_ns_per_query": 12686.979,
+              "inner_loop_5proc_range_ns": [
+                12022.135,
+                12703.992
+              ],
+              "inner_loop_median_ns_per_query": 12693.229,
+              "warm_api_5proc_range_ns": [
+                12042.708,
+                12725.433
+              ],
+              "warm_api_median_ns_per_query": 12715.019
+            },
+            "solved_exact": 449,
+            "wrong_emissions": 0
+          }
+        }
+      },
+      "representation_summary": {
+        "1_narrow_L1_s_le_2_plus_L2": {
+          "L1_level_30": 2,
+          "L1_partial": 1,
+          "L2_level_30": 0,
+          "median_compile_us_per_rule": 80.045,
+          "refused_out_of_language": 57
+        },
+        "2_stride3_L1_s_le_3_plus_L2": {
+          "L1_level_30": 2,
+          "L1_partial": 1,
+          "L2_level_30": 0,
+          "median_compile_us_per_rule": 73.316,
+          "refused_out_of_language": 57
+        },
+        "3_full_primary_L1_plus_L2": {
+          "L1_level_30": 2,
+          "L1_partial": 1,
+          "L2_level_30": 0,
+          "median_compile_us_per_rule": 93.696,
+          "refused_out_of_language": 57
+        },
+        "4_alternate_L2_only_fixed_affine": {
+          "L1_level_30": 0,
+          "L1_partial": 0,
+          "L2_level_30": 1,
+          "median_compile_us_per_rule": 73.329,
+          "refused_out_of_language": 59
+        }
+      }
+    }
+  },
+  "m2_binary_wire_serializer_roundtrip_and_matched13_bytes": {
+    "exact_matched_13_affine_subset_serialized_bytes_for_timing_table": {
+      "1_narrow_L1_s_le_2_plus_L2": {
+        "packed_active_cells_wire_bytes": {
+          "compiled_L1_operator_payload_bytes": 450,
+          "compiled_L2_operator_payload_bytes": 120240,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 116,
+          "include_refusal_witnesses": false,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 0,
+          "total_serialized_bytes": 120806
+        },
+        "padded_64col_wire_bytes_total": 125366
+      },
+      "2_stride3_L1_s_le_3_plus_L2": {
+        "packed_active_cells_wire_bytes": {
+          "compiled_L1_operator_payload_bytes": 630,
+          "compiled_L2_operator_payload_bytes": 92880,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 116,
+          "include_refusal_witnesses": false,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 0,
+          "total_serialized_bytes": 93626
+        },
+        "padded_64col_wire_bytes_total": 94346
+      },
+      "3_full_primary_L1_plus_L2": {
+        "packed_active_cells_wire_bytes": {
+          "compiled_L1_operator_payload_bytes": 630,
+          "compiled_L2_operator_payload_bytes": 92880,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 116,
+          "include_refusal_witnesses": false,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 0,
+          "total_serialized_bytes": 93626
+        },
+        "padded_64col_wire_bytes_total": 94346
+      },
+      "4_alternate_L2_only_fixed_affine": {
+        "packed_active_cells_wire_bytes": {
+          "compiled_L1_operator_payload_bytes": 0,
+          "compiled_L2_operator_payload_bytes": 189360,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 116,
+          "include_refusal_witnesses": false,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 0,
+          "total_serialized_bytes": 189476
+        },
+        "padded_64col_wire_bytes_total": 202916
+      }
+    },
+    "roundtrip_deserialization_and_power_evals_verified": 948,
+    "strictly_unexposed_60_deck_serialized_bytes": {
+      "1_narrow_L1_s_le_2_plus_L2": {
+        "compiled_L1_operator_payload_bytes": 183,
+        "compiled_L2_operator_payload_bytes": 0,
+        "decoder_runtime_requirements": {
+          "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+          "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+          "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+          "per_query_stack_state_bytes": 24
+        },
+        "header_and_rule_metadata_bytes": 492,
+        "include_refusal_witnesses": false,
+        "pack_l2_to_active_cells": true,
+        "refusal_counterexample_payload_bytes": 0,
+        "total_serialized_bytes": 675
+      },
+      "2_stride3_L1_s_le_3_plus_L2": {
+        "compiled_L1_operator_payload_bytes": 183,
+        "compiled_L2_operator_payload_bytes": 0,
+        "decoder_runtime_requirements": {
+          "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+          "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+          "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+          "per_query_stack_state_bytes": 24
+        },
+        "header_and_rule_metadata_bytes": 492,
+        "include_refusal_witnesses": false,
+        "pack_l2_to_active_cells": true,
+        "refusal_counterexample_payload_bytes": 0,
+        "total_serialized_bytes": 675
+      },
+      "3_full_primary_L1_plus_L2": {
+        "compiled_L1_operator_payload_bytes": 183,
+        "compiled_L2_operator_payload_bytes": 0,
+        "decoder_runtime_requirements": {
+          "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+          "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+          "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+          "per_query_stack_state_bytes": 24
+        },
+        "header_and_rule_metadata_bytes": 492,
+        "include_refusal_witnesses": false,
+        "pack_l2_to_active_cells": true,
+        "refusal_counterexample_payload_bytes": 0,
+        "total_serialized_bytes": 675
+      },
+      "4_alternate_L2_only_fixed_affine": {
+        "compiled_L1_operator_payload_bytes": 0,
+        "compiled_L2_operator_payload_bytes": 14400,
+        "decoder_runtime_requirements": {
+          "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+          "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+          "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+          "per_query_stack_state_bytes": 24
+        },
+        "header_and_rule_metadata_bytes": 492,
+        "include_refusal_witnesses": false,
+        "pack_l2_to_active_cells": true,
+        "refusal_counterexample_payload_bytes": 0,
+        "total_serialized_bytes": 14892
+      }
+    },
+    "whole_72_deck_serialized_bytes_separated": {
+      "1_narrow_L1_s_le_2_plus_L2": {
+        "audit_bundle_including_refusal_witnesses": {
+          "compiled_L1_operator_payload_bytes": 543,
+          "compiled_L2_operator_payload_bytes": 120240,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 588,
+          "include_refusal_witnesses": true,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 1026,
+          "total_serialized_bytes": 122397
+        },
+        "runtime_deployment_omitting_refusal_witnesses": {
+          "compiled_L1_operator_payload_bytes": 543,
+          "compiled_L2_operator_payload_bytes": 120240,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 588,
+          "include_refusal_witnesses": false,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 0,
+          "total_serialized_bytes": 121371
+        }
+      },
+      "2_stride3_L1_s_le_3_plus_L2": {
+        "audit_bundle_including_refusal_witnesses": {
+          "compiled_L1_operator_payload_bytes": 723,
+          "compiled_L2_operator_payload_bytes": 92880,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 588,
+          "include_refusal_witnesses": true,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 1026,
+          "total_serialized_bytes": 95217
+        },
+        "runtime_deployment_omitting_refusal_witnesses": {
+          "compiled_L1_operator_payload_bytes": 723,
+          "compiled_L2_operator_payload_bytes": 92880,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 588,
+          "include_refusal_witnesses": false,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 0,
+          "total_serialized_bytes": 94191
+        }
+      },
+      "3_full_primary_L1_plus_L2": {
+        "audit_bundle_including_refusal_witnesses": {
+          "compiled_L1_operator_payload_bytes": 723,
+          "compiled_L2_operator_payload_bytes": 92880,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 588,
+          "include_refusal_witnesses": true,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 1026,
+          "total_serialized_bytes": 95217
+        },
+        "runtime_deployment_omitting_refusal_witnesses": {
+          "compiled_L1_operator_payload_bytes": 723,
+          "compiled_L2_operator_payload_bytes": 92880,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 588,
+          "include_refusal_witnesses": false,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 0,
+          "total_serialized_bytes": 94191
+        }
+      },
+      "4_alternate_L2_only_fixed_affine": {
+        "audit_bundle_including_refusal_witnesses": {
+          "compiled_L1_operator_payload_bytes": 0,
+          "compiled_L2_operator_payload_bytes": 189360,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 588,
+          "include_refusal_witnesses": true,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 1062,
+          "total_serialized_bytes": 191010
+        },
+        "runtime_deployment_omitting_refusal_witnesses": {
+          "compiled_L1_operator_payload_bytes": 0,
+          "compiled_L2_operator_payload_bytes": 189360,
+          "decoder_runtime_requirements": {
+            "L1_level_eval_ops": "3 primary-axis bit-word shifts + 8-minterm 64-bit bitwise mux (0 lookup arrays)",
+            "L2_level_eval_ops": "popcount(x) <= 64 uint64 XOR accumulations + 1 constant XOR",
+            "fallback_for_refused_or_odd_remainder": "requires 5-tap topology stencil stepper for refused rules or odd horizon bits (T & 1)",
+            "per_query_stack_state_bytes": 24
+          },
+          "header_and_rule_metadata_bytes": 588,
+          "include_refusal_witnesses": false,
+          "pack_l2_to_active_cells": true,
+          "refusal_counterexample_payload_bytes": 0,
+          "total_serialized_bytes": 189948
+        }
+      }
+    },
+    "wire_format": "S05B v1 little-endian binary (12-byte deck header + 8-byte per-rule metadata + L1/L2/optional-refusal payload)"
+  },
+  "m3_mixed_slot_cache_and_factorial_return_gating": {
+    "capacity_exhaustion_rejected_rc": -42,
+    "conflicting_explicit_slot_rejected_rc": -37,
+    "mixed_mode_specification": "Supported: explicit rule_slot in [0 .. num_rule_slots - 1] binds ws.entries[rule_slot] while UINT32_MAX (0xFFFFFFFF) resolves canonically in disjoint ws.auto_entries under total distinct-rule budget bound_explicit_count + auto_next_slot <= num_rule_slots (rc=-37 conflict, rc=-33 OOB, rc=-42 exhaustion).",
+    "oob_explicit_slot_rejected_rc": -33,
+    "order_a_slot0_then_uintmax": {
+      "outputs": [
+        5,
+        0
+      ],
+      "rc": 0
+    },
+    "order_b_uintmax_then_slot0": {
+      "outputs": [
+        0,
+        5
+      ],
+      "rc": 0
+    },
+    "reused_workspace_factorial_both_orders_verified": true
+  },
+  "m4_u4_risk2_donor_time_alignment_and_4factor_isolation": {
+    "facts_by_stall_detection_by_deadline_factorial": {
+      "deadline_1000000_us": {
+        "facts_OFF__stall_detect_OFF": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "facts_OFF__stall_detect_ON": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 2.8488,
+          "solves_ratio": "49/68",
+          "stalled_passes": 31
+        },
+        "facts_ON__stall_detect_OFF": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "facts_ON__stall_detect_ON": {
+          "deadline_stops": 0,
+          "facts_requested": 14,
+          "mean_penalized_cost": 2.2775,
+          "solves_ratio": "60/68",
+          "stalled_passes": 31
+        }
+      },
+      "deadline_150_us": {
+        "facts_OFF__stall_detect_OFF": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "facts_OFF__stall_detect_ON": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 2.8488,
+          "solves_ratio": "49/68",
+          "stalled_passes": 31
+        },
+        "facts_ON__stall_detect_OFF": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "facts_ON__stall_detect_ON": {
+          "deadline_stops": 0,
+          "facts_requested": 14,
+          "mean_penalized_cost": 2.2775,
+          "solves_ratio": "60/68",
+          "stalled_passes": 31
+        }
+      },
+      "deadline_450_us": {
+        "facts_OFF__stall_detect_OFF": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "facts_OFF__stall_detect_ON": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 2.8488,
+          "solves_ratio": "49/68",
+          "stalled_passes": 31
+        },
+        "facts_ON__stall_detect_OFF": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "facts_ON__stall_detect_ON": {
+          "deadline_stops": 0,
+          "facts_requested": 14,
+          "mean_penalized_cost": 2.2775,
+          "solves_ratio": "60/68",
+          "stalled_passes": 31
+        }
+      }
+    },
+    "five_seed_risk2_1s_summary": {
+      "donor_1_initial_state_only_t0": {
+        "costs": [
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456
+        ],
+        "mean_cost_5seed": 3.1456,
+        "solves": [
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68"
+        ],
+        "trace_diffs_vs_rec3": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "donor_2_pre_update_step_aligned_z_tm1": {
+        "costs": [
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456
+        ],
+        "mean_cost_5seed": 3.1456,
+        "solves": [
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68"
+        ],
+        "trace_diffs_vs_rec3": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "donor_3_post_update_every_step_replacement_z_t": {
+        "costs": [
+          4.5181,
+          3.1456,
+          3.1456,
+          3.1456,
+          4.5181
+        ],
+        "mean_cost_5seed": 3.6946,
+        "solves": [
+          "31/68",
+          "49/68",
+          "49/68",
+          "49/68",
+          "31/68"
+        ],
+        "trace_diffs_vs_rec3": [
+          18,
+          0,
+          0,
+          0,
+          18
+        ]
+      },
+      "fixed_depth_recurrent_1pass": {
+        "costs": [
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456,
+          4.1488
+        ],
+        "mean_cost_5seed": 3.3462,
+        "solves": [
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68"
+        ],
+        "trace_diffs_vs_rec3": [
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      },
+      "fixed_depth_recurrent_3pass": {
+        "costs": [
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456
+        ],
+        "mean_cost_5seed": 3.1456,
+        "solves": [
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68"
+        ],
+        "trace_diffs_vs_rec3": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "fixed_learned_vector_risk2": {
+        "costs": [
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456
+        ],
+        "mean_cost_5seed": 3.1456,
+        "solves": [
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68"
+        ],
+        "trace_diffs_vs_rec3": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "reset_1pass": {
+        "costs": [
+          5.9669,
+          5.0419,
+          4.3125,
+          3.1456,
+          13.695
+        ],
+        "mean_cost_5seed": 6.4324,
+        "solves": [
+          "12/68",
+          "17/68",
+          "37/68",
+          "49/68",
+          "0/68"
+        ],
+        "trace_diffs_vs_rec3": [
+          37,
+          63,
+          27,
+          0,
+          80
+        ]
+      },
+      "reset_3pass": {
+        "costs": [
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456,
+          3.1456
+        ],
+        "mean_cost_5seed": 3.1456,
+        "solves": [
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68",
+          "49/68"
+        ],
+        "trace_diffs_vs_rec3": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "zero_state": {
+        "costs": [
+          5.6,
+          13.695,
+          13.695,
+          4.92,
+          13.695
+        ],
+        "mean_cost_5seed": 10.321,
+        "solves": [
+          "0/68",
+          "0/68",
+          "0/68",
+          "12/68",
+          "0/68"
+        ],
+        "trace_diffs_vs_rec3": [
+          80,
+          80,
+          80,
+          68,
+          80
+        ]
+      }
+    },
+    "risk_multiplier_matched_to_recurrent_controller_line_378": 2.0,
+    "seed0_1s_donor_time_alignment_and_depth_comparison": {
+      "arm_summaries": {
+        "donor_1_initial_state_only_t0": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves": 49,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "donor_2_pre_update_step_aligned_z_tm1": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves": 49,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "donor_3_post_update_every_step_replacement_z_t": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 4.5181,
+          "solves": 31,
+          "solves_ratio": "31/68",
+          "stalled_passes": 126
+        },
+        "fixed_depth_recurrent_1pass": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves": 49,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "fixed_depth_recurrent_3pass": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves": 49,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "fixed_learned_vector_risk2": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves": 49,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "reset_1pass": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 5.9669,
+          "solves": 12,
+          "solves_ratio": "12/68",
+          "stalled_passes": 126
+        },
+        "reset_3pass": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 3.1456,
+          "solves": 49,
+          "solves_ratio": "49/68",
+          "stalled_passes": 126
+        },
+        "zero_state": {
+          "deadline_stops": 0,
+          "facts_requested": 0,
+          "mean_penalized_cost": 5.6,
+          "solves": 0,
+          "solves_ratio": "0/68",
+          "stalled_passes": 0
+        }
+      },
+      "time_alignment_explanation": "donor_1 replaces z_0 only and then runs normal episode updates (collapsing to 49/68, 0 trace diffs); donor_2 feeds donor z_{t-1} into current step-t 3-pass GRU updates with current X_t (collapsing to 49/68); donor_3 replaces post-update readout state z_t at every step directly without current-episode GRU updates, yielding 31/68 solves and 18 trace differences at risk_weight=2.0 (matching the audit replay).",
+      "trace_differences_vs_fixed_depth_recurrent_3pass": {
+        "donor_1_initial_state_only_t0": 0,
+        "donor_2_pre_update_step_aligned_z_tm1": 0,
+        "donor_3_post_update_every_step_replacement_z_t": 18,
+        "fixed_depth_recurrent_1pass": 0,
+        "fixed_depth_recurrent_3pass": 0,
+        "fixed_learned_vector_risk2": 0,
+        "reset_1pass": 37,
+        "reset_3pass": 0,
+        "zero_state": 80
+      }
+    }
+  },
+  "preserved_a98908d7_receipts_sha256": {
+    "synthesis04_05_diagnostic_repairs_and_reclassification0.json": "e6649d924b6bb2513e9464c869e7ccf6ce9b912db38a92303822bc8acf630e9b",
+    "synthesis05r_prospective_commit2b_frozen_manifest0.json": "639360d0e3d362164a2e0afa35a055170d2deb0cde36b459f419ee322da05e84",
+    "synthesis05r_prospective_frozen_manifest0.json": "04d13cb2884ff1badb4189d694677a3fc22112c2990bdfd3180c597ad233eba1",
+    "synthesis05r_prospective_postfreeze_results0.json": "d46d8b90c1a884ae63d5ae35f3fcc31894b1dfc8f7dd61976a0b45c5de9a5340"
+  },
+  "schema_version": "synthesis05r_a98908d7_maintenance_followup.v1",
+  "total_wall_seconds": 71.92
+}

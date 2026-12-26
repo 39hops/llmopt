@@ -312,16 +312,24 @@ def test_synthesis05r_prospective_freeze_disjointness_and_results() -> None:
         DEFAULT_S05R_MANIFEST_OUT,
         required_paths=S05R_FROZEN_SOURCE_RELPATHS,
         pinned_self_digest=PINNED_S05R_MANIFEST_SELF_DIGEST,
+        historical_git_commit_for_repaired_files="a98908d738387268c6a07954dd162a7d24ebfb75",
+        repaired_files_since_historical_commit=frozenset(
+            {
+                "llmopt/math_engine/csrc/synthesis05_whole_input_engine.cpp",
+                "llmopt/math_engine/synthesis05r_prospective_benchmark.py",
+            }
+        ),
     )
     _check(ver["freeze_intact"] is True, "Prospective S05R Commit-2b freeze verification failed")
 
-    # 2. Verify 72/72 unique unexposed tt32 truth functions & zero historical geometry overlap:
+    # 2. Verify 72/72 unique tt32 truth functions, exact 12-function overlap with the 64-affine stress
+    #    suite (60 strictly unexposed non-affine tt32 functions), & zero historical geometry overlap:
     p_rules = build_s05r_prospective_unseen_rules()
-    exposed_tt = get_all_exposed_historical_tt32()
+    full_exposed_tt = get_all_exposed_historical_tt32(include_64_affine_stress=True)
     p_tts = {r.tt32 for r in p_rules}
     _check(
-        len(p_rules) == 72 and len(p_tts) == 72 and len(p_tts & exposed_tt) == 0,
-        "Prospective S05R truth-function uniqueness or historical disjointness violated",
+        len(p_rules) == 72 and len(p_tts) == 72 and len(p_tts & full_exposed_tt) == 12,
+        f"Expected 12 affine tt32 overlaps and 60 strictly unexposed tt32s, got {len(p_tts & full_exposed_tt)}",
     )
 
     # 3. Verify prospective results receipt:

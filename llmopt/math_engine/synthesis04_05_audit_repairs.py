@@ -1055,7 +1055,7 @@ def _train_u4_controllers_for_seed(
     feat_rows_1v: list[np.ndarray] = []
     y_rows_1v: list[float] = []
     for _pXs, X, sc, yc, yr in traj_samples:
-        target_score = yc + 2.5 * yr
+        target_score = yc + 2.0 * yr
         for r_i in range(X.shape[0]):
             xi = X[r_i]
             feat_rows_1v.append(np.concatenate([xi, sc * xi, [sc, 1.0]]))
@@ -1203,7 +1203,7 @@ def run_repaired_s04_u4_progress_vs_deadline_audit() -> dict[str, Any]:
                         out = feat @ w.w_head + w.b_head
                         pred_c = out[:, 0]
                         pred_r = 1.0 / (1.0 + np.exp(-np.clip(out[:, 1], -30.0, 30.0)))
-                        chosen = a_ids[int(np.argmin(pred_c + 2.5 * pred_r))]
+                        chosen = a_ids[int(np.argmin(pred_c + 2.0 * pred_r))]
                     else:
                         pk, diag = ctrl.rank_options(X, action_ids=a_ids, deadline_ns=ep_dl)  # type: ignore[union-attr]
                         if diag.get("deadline_fallback_triggered"):

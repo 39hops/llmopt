@@ -146,29 +146,41 @@ EXPOSED_AUDIT_PROBE_TT32: frozenset[int] = frozenset(
     {0xFFFF0000, 0xAAAAAAAA, 0xF0F0F0F0, 0x00000000, 0x0F0F0F0F}
 )
 
+EXPOSED_64_AFFINE_5TAP_STRESS_TT32: frozenset[int] = frozenset(
+    build_affine_5tap_tt32(m5, cb) for m5 in range(32) for cb in (0, 1)
+)
+
 
 # ==============================================================================
-# 1. Strict Exclude-Guarded Prospective Cohort (`72` Fresh Rules = `72` Fresh `tt32`)
+# 1. Exposure Ledger (Including Full 64-Affine Stress Suite) & Prospective Cohorts
 # ==============================================================================
 
 
-def get_all_exposed_historical_tt32() -> set[int]:
-    """Returns the complete union of EVERY `tt32` truth table touched in historical Commit 1,
-    historical Commit 2, or the exposed audit counterexamples!
+def get_pre_stress_historical_tt32() -> set[int]:
+    """Historical Commit-1 + Commit-2 + direct 5-probe `tt32` union used at `a98908d7` (omitted the
+    64-function affine stress loop in `synthesis04_05_audit_repairs.py` lines 287-307).
     """
     tr = build_commit1_training_rules()
     ho = build_commit2_unseen_holdout_rules(exclude_train=tr)
     return {r.tt32 for r in tr} | {r.tt32 for r in ho} | set(EXPOSED_AUDIT_PROBE_TT32)
 
 
-def build_s05r_prospective_unseen_rules() -> list[S05RuleDescriptor]:
-    """Builds `72` fresh prospective rules across `4` unseen geometries (`18` rules per geometry),
-    enforcing:
-      1. ZERO `(topology_id, num_cells)` overlap with historical Commit 1 or Commit 2,
-      2. ZERO `tt32` truth-function overlap with `get_all_exposed_historical_tt32()`,
-      3. 100% 1-to-1 `tt32` uniqueness across all `72` prospective rules (`0` cross-geometry repeats!).
+def get_all_exposed_historical_tt32(*, include_64_affine_stress: bool = True) -> set[int]:
+    """Returns the complete union of EVERY `tt32` truth table touched prior to `Synthesis 05R`,
+    including all 64 5-tap affine truth tables from `synthesis04_05_audit_repairs.py` lines 287-307!
     """
-    forbidden_tt = get_all_exposed_historical_tt32()
+    base = get_pre_stress_historical_tt32()
+    if include_64_affine_stress:
+        return base | set(EXPOSED_64_AFFINE_5TAP_STRESS_TT32)
+    return base
+
+
+def build_s05r_prospective_unseen_rules() -> list[S05RuleDescriptor]:
+    """Reconstructs the 72-rule `Synthesis 05R` cohort from `a98908d7` (`12` affine functions that
+    overlapped `EXPOSED_64_AFFINE_5TAP_STRESS_TT32` by function on new geometries + `60` strictly
+    unexposed non-affine truth functions with `0` overlap against the full exposure union).
+    """
+    forbidden_tt = get_pre_stress_historical_tt32()
     used_tt: set[int] = set(forbidden_tt)
     rules: list[S05RuleDescriptor] = []
 
@@ -891,10 +903,13 @@ def run_synthesis05r_prospective_evaluation(
     )
 
     prospective_rules = build_s05r_prospective_unseen_rules()
-    exposed_tt = get_all_exposed_historical_tt32()
+    full_exposed_tt = get_all_exposed_historical_tt32(include_64_affine_stress=True)
+    pre_stress_exposed_tt = get_pre_stress_historical_tt32()
     require_contract(
-        len({r.tt32 for r in prospective_rules}) == 72 and len({r.tt32 for r in prospective_rules} & exposed_tt) == 0,
-        "Prospective truth-function disjointness failed",
+        len({r.tt32 for r in prospective_rules}) == 72
+        and len({r.tt32 for r in prospective_rules} & pre_stress_exposed_tt) == 0
+        and len({r.tt32 for r in prospective_rules} & full_exposed_tt) == 12,
+        "Prospective truth-function exposure accounting mismatch",
     )
 
     engine = CompiledS05WholeInputEngine()
@@ -1111,6 +1126,8 @@ def run_synthesis05r_prospective_evaluation(
                 out_s = (ctypes.c_uint64 * n_q)()
                 out_st = (ctypes.c_int32 * n_q)()
                 pq_u = (ctypes.c_uint64 * n_q)()
+                out_s_ref = (ctypes.c_uint64 * n_q)()
+                out_st_ref = (ctypes.c_int32 * n_q)()
                 grid: dict[str, Any] = {}
                 reps = 5 if q_f < 64 else 3
                 for cm_id, cm_name in compile_modes.items():
@@ -1118,17 +1135,48 @@ def run_synthesis05r_prospective_evaluation(
                         cold_s: list[float] = []
                         warm_s: list[float] = []
                         inner_s: list[float] = []
-                        for _ in range(reps):
+                        for rep_i in range(reps):
                             bs_c = CS05BatchSummary()
-                            engine.lib.s05_execute_factorial_batch(
-                                None, cm_id, ck_id, L1_WINDOW_NARROW_S2, arr_q, n_q, n_slots, out_s, out_st, pq_u, ctypes.byref(bs_c)
+                            rc_c = int(
+                                engine.lib.s05_execute_factorial_batch(
+                                    None, cm_id, ck_id, L1_WINDOW_NARROW_S2, arr_q, n_q, n_slots, out_s, out_st, pq_u, ctypes.byref(bs_c)
+                                )
                             )
+                            require_contract(
+                                rc_c == 0 and int(bs_c.rc) == 0
+                                and int(bs_c.exact_solved_count + bs_c.abstained_budget_count) == n_q,
+                                f"Cold factorial ({cm_id},{ck_id}) failed rc={rc_c}, summary_rc={bs_c.rc}",
+                            )
+                            if rep_i == 0:
+                                for i_q in range(n_q):
+                                    st_q = int(out_st[i_q])
+                                    require_contract(
+                                        st_q in (SOLVE_OK_EXACT, SOLVE_ABSTAIN_BUDGET_EXCEEDED)
+                                        and int(pq_u[i_q]) <= int(q_rows[i_q][6]),
+                                        f"Invalid cold factorial status/cap at {i_q}: st={st_q}, upd={pq_u[i_q]}",
+                                    )
+                                    out_s_ref[i_q] = out_s[i_q]
+                                    out_st_ref[i_q] = out_st[i_q]
                             cold_s.append(float(bs_c.cold_api_wall_ns) / n_q)
 
                             bs_w = CS05BatchSummary()
-                            engine.lib.s05_execute_factorial_batch(
-                                ws, cm_id, ck_id, L1_WINDOW_NARROW_S2, arr_q, n_q, n_slots, out_s, out_st, pq_u, ctypes.byref(bs_w)
+                            rc_w = int(
+                                engine.lib.s05_execute_factorial_batch(
+                                    ws, cm_id, ck_id, L1_WINDOW_NARROW_S2, arr_q, n_q, n_slots, out_s, out_st, pq_u, ctypes.byref(bs_w)
+                                )
                             )
+                            require_contract(
+                                rc_w == 0 and int(bs_w.rc) == 0
+                                and int(bs_w.exact_solved_count + bs_w.abstained_budget_count) == n_q,
+                                f"Warm reused-workspace factorial ({cm_id},{ck_id}) failed rc={rc_w}, summary_rc={bs_w.rc}",
+                            )
+                            for i_q in range(n_q):
+                                require_contract(
+                                    int(out_st[i_q]) == int(out_st_ref[i_q])
+                                    and int(out_s[i_q]) == int(out_s_ref[i_q])
+                                    and int(pq_u[i_q]) <= int(q_rows[i_q][6]),
+                                    f"Warm reused-workspace factorial output/cap mismatch at {i_q}!",
+                                )
                             warm_s.append(float(bs_w.warm_api_wall_ns) / n_q)
                             inner_s.append(float(bs_w.elapsed_wall_ns) / n_q)
 

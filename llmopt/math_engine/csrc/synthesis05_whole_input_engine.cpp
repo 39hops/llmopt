@@ -1322,7 +1322,9 @@ struct S05RuleLedgerEntry {
 };
 
 struct S05Workspace {
-    std::vector<S05RuleLedgerEntry> entries;
+    std::vector<S05RuleLedgerEntry> entries;      // Explicit rule_slot in [0 .. max_rule_slots - 1]
+    std::vector<S05RuleLedgerEntry> auto_entries; // Canonical auto-keyed rule_slot == 0xFFFFFFFFU
+    int32_t bound_explicit_count = 0;
     int32_t auto_next_slot = 0;
 };
 
@@ -1331,7 +1333,10 @@ S05Workspace* s05_workspace_create(int32_t max_rule_slots) noexcept {
     auto* ws = new (std::nothrow) S05Workspace();
     if (!ws) return nullptr;
     ws->entries.resize(static_cast<size_t>(max_rule_slots));
+    ws->auto_entries.resize(static_cast<size_t>(max_rule_slots));
     std::memset(ws->entries.data(), 0, ws->entries.size() * sizeof(S05RuleLedgerEntry));
+    std::memset(ws->auto_entries.data(), 0, ws->auto_entries.size() * sizeof(S05RuleLedgerEntry));
+    ws->bound_explicit_count = 0;
     ws->auto_next_slot = 0;
     return ws;
 }
@@ -1342,6 +1347,11 @@ void s05_workspace_reset(S05Workspace* ws, int32_t active_slots) noexcept {
                      ? static_cast<size_t>(active_slots)
                      : ws->entries.size();
     std::memset(ws->entries.data(), 0, cnt * sizeof(S05RuleLedgerEntry));
+    const size_t acnt = (active_slots > 0 && static_cast<size_t>(active_slots) <= ws->auto_entries.size())
+                      ? static_cast<size_t>(active_slots)
+                      : ws->auto_entries.size();
+    std::memset(ws->auto_entries.data(), 0, acnt * sizeof(S05RuleLedgerEntry));
+    ws->bound_explicit_count = 0;
     ws->auto_next_slot = 0;
 }
 
@@ -1349,6 +1359,14 @@ void s05_workspace_destroy(S05Workspace* ws) noexcept {
     delete ws;
 }
 
+// Mixed-mode explicit + auto-keyed (`0xFFFFFFFFU`) cache resolver:
+//   - Explicit `rule_slot in [0 .. num_rule_slots - 1]` binds `ws.entries[rule_slot]` strictly to
+//     `(105, topology_id, num_cells, tt32)`; conflicting reuse fails closed with `rc = -37`;
+//     out-of-range explicit slots fail closed with `rc = -33`.
+//   - Automatic `rule_slot == 0xFFFFFFFFU` resolves by canonical `(105, topology_id, num_cells, tt32)`
+//     in the disjoint `ws.auto_entries` pool (so explicit slot 0 + UINT32_MAX never collide in
+//     either arrival order!), enforcing total distinct rule capacity
+//     `ws.bound_explicit_count + ws.auto_next_slot <= num_rule_slots` (`rc = -42` on exhaustion).
 static inline int32_t bind_or_resolve_ledger_slot(
     S05Workspace& ws,
     int32_t num_rule_slots,
@@ -1356,9 +1374,8 @@ static inline int32_t bind_or_resolve_ledger_slot(
     S05RuleLedgerEntry*& out_entry
 ) noexcept {
     if (q.rule_slot == 0xFFFFFFFFU) {
-        // Canonical rule-identity auto-key lookup `(105, topology_id, num_cells, tt32)`:
         for (int32_t s = 0; s < ws.auto_next_slot; ++s) {
-            S05RuleLedgerEntry& e = ws.entries[static_cast<size_t>(s)];
+            S05RuleLedgerEntry& e = ws.auto_entries[static_cast<size_t>(s)];
             if (e.bound && e.bound_sem_version == 105 &&
                 e.bound_topology_id == q.topology_id &&
                 e.bound_num_cells == q.num_cells &&
@@ -1367,8 +1384,12 @@ static inline int32_t bind_or_resolve_ledger_slot(
                 return 0;
             }
         }
-        if (ws.auto_next_slot >= num_rule_slots) return -33;
-        S05RuleLedgerEntry& fresh = ws.entries[static_cast<size_t>(ws.auto_next_slot++)];
+        if (ws.bound_explicit_count + ws.auto_next_slot >= num_rule_slots ||
+            static_cast<size_t>(ws.auto_next_slot) >= ws.auto_entries.size()) {
+            return -42; // Fail closed on distinct-rule ledger capacity exhaustion!
+        }
+        S05RuleLedgerEntry& fresh = ws.auto_entries[static_cast<size_t>(ws.auto_next_slot++)];
+        std::memset(&fresh, 0, sizeof(S05RuleLedgerEntry));
         fresh.bound = 1U;
         fresh.bound_sem_version = 105;
         fresh.bound_topology_id = q.topology_id;
@@ -1381,11 +1402,15 @@ static inline int32_t bind_or_resolve_ledger_slot(
     if (q.rule_slot >= static_cast<uint32_t>(num_rule_slots)) return -33;
     S05RuleLedgerEntry& e = ws.entries[static_cast<size_t>(q.rule_slot)];
     if (!e.bound) {
+        if (ws.bound_explicit_count + ws.auto_next_slot >= num_rule_slots) {
+            return -42; // Fail closed if mixed auto+explicit distinct rules exceed num_rule_slots!
+        }
         e.bound = 1U;
         e.bound_sem_version = 105;
         e.bound_topology_id = q.topology_id;
         e.bound_num_cells = q.num_cells;
         e.bound_tt32 = q.tt32;
+        ++ws.bound_explicit_count;
     } else if (
         e.bound_sem_version != 105 ||
         e.bound_topology_id != q.topology_id ||

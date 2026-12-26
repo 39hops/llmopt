@@ -2997,9 +2997,9 @@
       "receipt_sha256": "b14c7a57a5082a07053f934568f57c30110279ca8361fdb153e1c07c9a10fb5c",
       "assumptions": "Commit 1 (2d99c075) preserved untouched; Commit 1b (8a65977c, eff397d6...) verified intact (7/7 files, bit-exact det_f64_matmul retraining SHA-256s); 100% of solved outputs verified on separate timer against coordinate-decoded per-cell stepping and row-wise GF(2) binary matrix powering.",
       "evidence_tier": "PRE_FROZEN_COMMIT1_HOLDOUT_AND_LEAN4_KERNEL",
-      "outcome": "SUPERSEDED by CLM_SYNTHESIS04_05_DIAGNOSTIC_AUDIT_REPAIRS_AND_RECLASSIFICATION and CLM_SYNTHESIS05R_PROSPECTIVE_UNEXPOSED_REPRESENTATIONS_AND_FACTORIAL: historical receipt b14c7a57... is preserved untouched (0/92,196 wrong on the published 156 stream), while general L1 exactness, the 62 L2 count, and universal budget enforcement held back because level-1 L1 zeroed outside-cone bits (60/3,072 targeted affine errors incl. 0xffff0000/0xaaaaaaaa -> 0/3,072 post-fix) and dropped equal-read invariants (reclassifying L2 62 -> 60 -> 42 narrow -> 37 stride-3 across 156 triples / 111 distinct tt32 / 30 shared train tt32), rule_slot lacked rule binding (rc=-37 post-fix), and lag-2 odd remainder bypassed step_budget_cap (T=7, cap=2 -> 2 updates post-fix).",
+      "outcome": "SUPERSEDED by CLM_SYNTHESIS04_05_DIAGNOSTIC_AUDIT_REPAIRS_AND_RECLASSIFICATION and CLM_SYNTHESIS05R_MAINTENANCE_RECLASSIFICATION_AND_S05B_SERIALIZER: historical receipt b14c7a57... is preserved untouched (0/92,196 wrong on the published 156 stream), while general L1 exactness, the 62 L2 count, and universal budget enforcement held back because level-1 L1 zeroed outside-cone bits (60/3,072 targeted affine errors incl. 0xffff0000/0xaaaaaaaa -> 0/3,072 post-fix) and dropped equal-read invariants (reclassifying L2 62 -> 60 -> 42 narrow -> 37 stride-3 across 156 triples / 111 distinct tt32 / 30 shared train tt32), rule_slot lacked rule binding (rc=-37 post-fix), and lag-2 odd remainder bypassed step_budget_cap (T=7, cap=2 -> 2 updates post-fix).",
       "classification": "superseded",
-      "historical_replacement": "CLM_SYNTHESIS05R_PROSPECTIVE_UNEXPOSED_REPRESENTATIONS_AND_FACTORIAL",
+      "historical_replacement": "CLM_SYNTHESIS05R_MAINTENANCE_RECLASSIFICATION_AND_S05B_SERIALIZER",
       "owner": "Carbon (llmopt/math_engine)"
     },
     {
@@ -3072,7 +3072,33 @@
       "receipt_sha256": "d46d8b90c1a884ae63d5ae35f3fcc31894b1dfc8f7dd61976a0b45c5de9a5340",
       "assumptions": "External manifest and loaded-array SHA-256 pins verified before dispatch; prospective neural controller uses IEEE-754 +, -, *, /, sqrt, math.fsum only (zero libm tanh/log1p); Apple M3 Pro 5-process cold/warm/inner solver clocks kept separate from external coordinate/GF(2)-matrix verifier wall time.",
       "evidence_tier": "PRE_FROZEN_PROSPECTIVE_UNEXPOSED_COHORT_M3_PRO",
-      "outcome": "PASS: 0 wrong emissions, 0 cap breaches, and 0 fast-probe false negatives across all policies and Q in {1,8,64}; stride-3 L1+L2 (8 L1_30 + 1 partial + 6 L2_30 + 57 refused, 63.3 us/rule, 95,235 B) recovers +2 stride-3 prime-ring rules over narrow L1+L2 (6 + 1 + 8 + 57, 66.6 us/rule, 126,255 B), while exhaustive primary L1+L2 costs +25.7% compile time (79.5 us/rule, +22.8% Q=1 prepaid latency 84.5 vs 68.8 us) for 0 extra closures, and L1+L2 strictly exceeds L2-only (14 vs 13 level-30 closures, 203,744 B = 2.14x larger) by closing nonlinear shift-absorptive ECA Rule 244 (0xff30ff30) to 2^30 in 90 B while beating L2-only on the exact matched-13 affine subset at Q=64 (147.9 vs 180.9 ns inner, 1.22x); 4x4 Q=1 factorial isolates lazy demand (65,047 -> 20,958 ns = 3.10x), 4-pt probe (20,958 -> 3,856 ns = 5.44x, 20->6 compiles), and adaptive backoff (3,856 -> 3,358 ns = 1.15x); cheapest_state_aware_deterministic_cpp ties learned_int_tree at Q=1 (3,591 vs 3,550 ns cold, overlapping ranges) and wins Q=8 (2,446 vs 3,228 ns) & Q=64 (2,223 vs 2,649 ns).",
+      "outcome": "SUPERSEDED by CLM_SYNTHESIS05R_MAINTENANCE_RECLASSIFICATION_AND_S05B_SERIALIZER (historical receipt d46d8b90... preserved untouched): extending the exposure ledger to include all 64 5-tap affine stress truth tables exercised in synthesis04_05_audit_repairs.py:287-307 reveals 12/72 tt32 function overlaps (all 12 1-step affine rules in S05R, including both stride-3 prime-ring gains), reclassifying those 12 rules as FUNCTION_EXPOSED_NEW_GEOMETRY_PAIR_TRANSFER (0/4 tracked geometry, 0/72 tracked pair, 2/7 asymptotic horizon overlap) while retaining valid new-geometry transfer results and confirming the remaining 60/72 non-affine rules are STRICTLY_UNEXPOSED_FUNCTION_AND_GEOMETRY.",
+      "classification": "superseded",
+      "historical_replacement": "CLM_SYNTHESIS05R_MAINTENANCE_RECLASSIFICATION_AND_S05B_SERIALIZER",
+      "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS05R_MAINTENANCE_RECLASSIFICATION_AND_S05B_SERIALIZER",
+      "theme": "flow_recurrence",
+      "subtheme": "extended_64_affine_exposure_reclassification_s05b_binary_serializer_mixed_slots_and_u4_risk2",
+      "phase": "SYNTHESIS_05R_FOLLOWUP",
+      "requested_experiment": "Correct the record at a98908d7 before Synthesis 06-07: extend the exposure ledger to include all 64 5-tap affine stress functions and count overlaps by function/geometry/pair/horizon separately while re-evaluating the 60 strictly unexposed non-affine rules; separate matched-13 byte footprint from whole-deck estimates via a real binary serializer and round-trip decoder; gate factorial invocations on status/outputs and support mixed explicit slot 0 + UINT32_MAX in both arrival orders; and match U4 risk multiplier 2.5 -> 2.0 across all 5 seeds while separating initial vs pre-update vs post-update donor alignment and facts x stall x depth x deadline.",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis05_whole_input_engine.cpp",
+        "llmopt/math_engine/synthesis04_05_audit_repairs.py",
+        "llmopt/math_engine/synthesis05r_prospective_benchmark.py",
+        "llmopt/math_engine/synthesis05r_audit_followup.py"
+      ],
+      "test_paths": [
+        "tests/test_synthesis04_05_audit_repairs_and_prospective.py",
+        "tests/test_synthesis05r_followup_and_s06_07.py"
+      ],
+      "replay_command": "python3 -W error -O -m llmopt.math_engine.synthesis05r_audit_followup",
+      "receipt_path": "logs/synthesis05r_followup_and_s06_07/synthesis05r_maintenance_followup0.json",
+      "receipt_sha256": "a9a26caf23bb43e993938759db249eb0525ef822090e5684557e22862e6af308",
+      "assumptions": "Preserves 2d99c075, 8a65977c, 862831ea, 7ed8d7ba, 1ddde22b, 02f755c5, a98908d7, and all prior JSON receipts byte-for-byte untouched; discloses off-repo scratch affine smoke on 3/4 geometries (leaving 1D_ring_53_prime untouched everywhere).",
+      "evidence_tier": "AUDIT_RECORD_RECLASSIFICATION_AND_BINARY_WIRE_ROUNDTRIP",
+      "outcome": "PASS: Extended exposure ledger counts 12/72 tt32 function overlaps (all 12 1-step affine rules, incl. both stride-3 gains), 0/4 tracked geometry overlaps, 0/72 tracked pair overlaps (63/72 untouched everywhere), and 2/7 asymptotic horizon overlaps, reclassifying the 12 affine rules as FUNCTION_EXPOSED_NEW_GEOMETRY_PAIR_TRANSFER and verifying the 60 strictly unexposed non-affine rules (2 L1_30 closures [0xfcfffcff + ECA Rule 244 0xff30ff30] + 1 partial + 57 refused, 0 wrong across all 7 policies and Q in {1,8,64}); S05B v1 binary wire round-trip (0/948 decode mismatches, tamper rejected) separates matched-13 bytes (120,806 B narrow / 93,626 B stride-3 / 189,476 B L2_only packed) from 60-rule (675 B / 14,892 B) and 72-rule (121,371 / 94,191 / 189,948 B runtime, +1,026/+1,062 B refusals) decks; mixed slot 0 + UINT32_MAX returns [5,0] & [0,5] (rc=0) in both orders with rc=-42 exhaustion and gated factorial status/outputs; U4 risk_weight=2.0 confirms seed-0 1 s post-update donor 31/68 solves & 18 trace diffs vs 49/68 for t=0 and z_{t-1} donors.",
       "classification": "implemented",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine)"
