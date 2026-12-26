@@ -75,8 +75,11 @@ CSRC_IR_PATH = REPO_ROOT / "llmopt" / "math_engine" / "csrc" / "synthesis04_cpu_
 HISTORICAL_S04_COMMIT1_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit1_frozen_manifest0.json"
 )
-DEFAULT_S04_MANIFEST_OUT = (
+HISTORICAL_S04_COMMIT1B_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit1b_frozen_manifest0.json"
+)
+DEFAULT_S04_MANIFEST_OUT = (
+    REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit1c_frozen_manifest0.json"
 )
 DEFAULT_S04_HOLDOUT_OUT = (
     REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit2_postfreeze_results0.json"
@@ -573,6 +576,18 @@ def _exact_task_oracle(
     n_tracks = 3 if objective.endswith("_3track") else 2
     require_contract(n >= 1, "Expected non-empty route word")
 
+    if n > 7 and objective in ("bottleneck_2track", "bottleneck_3track"):
+        regs = [0] * n_tracks
+        for row in word:
+            regs = [
+                min(
+                    max(regs[src], label_to_rank[int(row[chan_perm[n_tracks * src + dst]])])
+                    for src in range(n_tracks)
+                )
+                for dst in range(n_tracks)
+            ]
+        return rank_to_canonical_label[min(regs)]
+
     path_ranks: list[int] = []
     for path in itertools.product(range(n_tracks), repeat=n + 1):
         if objective == "fixed_0to2_widest_3track" and (path[0] != 0 or path[-1] != 2):
@@ -994,7 +1009,9 @@ def _estimate_hankel_distinguishing_classes(
             suf = w[cut:]
             table.setdefault(pref, {})[suf] = y
 
-    prefs = list(table.keys())
+    # Order candidate prefixes by suffix-probe coverage descending so singleton prefixes with
+    # disjoint suffixes cannot block pairwise-conflicting multi-probe cliques:
+    prefs = sorted(table.keys(), key=lambda p: (-len(table[p]), p))
     # Greedy clique of pairwise conflicting prefixes (two prefixes conflict iff they share a suffix `suf`
     # on which their true answers differ!):
     clique: list[tuple[tuple[int, ...], ...]] = []
@@ -1045,7 +1062,7 @@ def run_s04_u1_general_codebook_closure_holdout() -> dict[str, Any]:
     #   v3: 3-track 9-channel bottleneck or unique_min_bottleneck (width=2 MUST FAIL with lower bound / counterexample!)
     for k_idx, K in enumerate(K_list):
         for v_idx in range(4):
-            rng = random.Random(f"s04-u1-unseen-r2-K{K}-v{v_idx}")
+            rng = random.Random(f"s04-u1-unseen-r3-K{K}-v{v_idx}")
             perm_labels = list(range(K))
             rng.shuffle(perm_labels)
             chan_perm = [0, 1, 2, 3]
