@@ -1,0 +1,52 @@
+{
+  "schema_version": "phase_ad_followup32a_ad224q_active_ambiguity_freeze.v1",
+  "ad223q_replay_zip_sha256": "f2e09e5d051dae90de830b9bd2081d879cc118605ba8cb32eeef94dfa2c15b36",
+  "ad223q_replay_zip_unpacked_before_commit1": false,
+  "prior_freeze_and_liveness_audit_record": {
+    "prior_28a_29a_commit1_sha": "3fb0aef871d690aa1d1e0b82b79da5921cc0f113",
+    "prior_28b_29b_commit2_sha": "4ac21adcfb856c04bbfcc7d1c1907454322f9229",
+    "ad222q_replay_opened_before_3fb0aef8": false,
+    "ad223q_replay_opened_before_4ac21adc": false,
+    "followup28a_liveness_diagnosis": {
+      "stalled_task_id": "task-11503",
+      "stalled_pid": 95302,
+      "elapsed_wall_and_cpu_at_inspection": "08:26:28 wall / ~98.6% single-core CPU",
+      "completed_before_stall": [
+        "reconcile_26a_26b (7 pure counterexample rounds [0,1,2,6,9,22,41,105])",
+        "all 256 binary shuffles 41000..41255 (seed 41000: 8 refutations + 3 certified = 11 calls)",
+        "K=2 all 4 r-minima (2/2 deadline, 4/3 strict lead) + K=3 deadline (3/2)"
+      ],
+      "slowest_stalled_case": "K3_strict_lead_fixed_static at active K=3, reply budget r=8 (UNSAT before r=9)",
+      "preserved_stalled_source_sha256": "8794007be274579396294a7f46dac4a97a7462c634f654e47c26fa5d42185fb0",
+      "repair_and_resumed_wall_s": 0.87,
+      "k3_strict_lead_fixed_static_repaired_ms": 52.86
+    }
+  },
+  "frozen_ad224q_protocol": {
+    "solver_bundle_sha256": "07ba566d0b2a3e4b1aafe605873edcaf7b61465658755faf473b375b88986a02",
+    "canonical_encoding_classes_mod_global_rename": 20160,
+    "worst_case_cold_start_binary_query_lower_bound": 15,
+    "informed_teacher_positive_edge_minimum": 6,
+    "informed_teacher_valid_as_cold_start_policy": false,
+    "dev_identity_sanity_probes_used": 14,
+    "arms_frozen": [
+      "arm1_directed_membership_probes_pos_and_neg",
+      "arm2_feasible_counterexample_requests_true_histories_only"
+    ],
+    "goals_frozen": [
+      "recover_whole_encoding",
+      "answer_single_equality_question"
+    ],
+    "policies_frozen": [
+      "random",
+      "balanced_split",
+      "worst_case_active",
+      "fixed_offline_evidence"
+    ],
+    "post_freeze_holdouts_pending_32b": [
+      "64_shuffled_8token_graphs_arm1_and_arm2_x_2goals_x_4policies",
+      "independent_unequal_depth_histories_w2_w3_w4_and_unequal_trace_lengths",
+      "unidentifiable_requested_coordinates_with_mandatory_two_world_witnesses"
+    ]
+  }
+}
