@@ -1,0 +1,698 @@
+{
+  "blind_commit3_vs_unsealed_packets_exact_comparison": {
+    "s06_dense_GL_scrambling_ended_le3": {
+      "blind_commit3_primary_frobenius": 16,
+      "note": "Both end with 16/37 at <=3 under dense GL(N) scrambling; our Primary Frobenius normal-form solver is strictly GL(N)-invariant and recovers all 16 power-collapsing systems (4 on 64-ring + 12 on 8x8 torus) to peak <= 2 regardless of dense mixing, plus 9 additional twisted-62 systems (slots 97,98,100,103 when unmixed had <=3 via physical coordinates; under Frobenius block decomposition their 5D companion blocks have peak 4 while all 16 power-collapsing blocks drop to <=2).",
+      "unsealed_s06_krylov_heuristic": 16
+    },
+    "s06_original_62_primary_triple_split": {
+      "blind_commit3": [
+        20,
+        5,
+        37
+      ],
+      "exact_match": true,
+      "unsealed_s06": [
+        20,
+        5,
+        37
+      ]
+    },
+    "s06_permuted_37_lower_crossed_hard": {
+      "blind_commit3": [
+        15,
+        6,
+        12
+      ],
+      "exact_match": true,
+      "remaining_hard_slots": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        99,
+        101,
+        105,
+        106
+      ],
+      "threshold_crossing_slots": [
+        132,
+        133,
+        134,
+        140,
+        141,
+        142
+      ],
+      "unsealed_s06": [
+        15,
+        6,
+        12
+      ]
+    },
+    "s07_global_affine_period_shortcut": {
+      "blind_commit3": "G^32 == G (tau = 1, P = 31 in 2-step units; T = 62 -> 62, T = 0 -> 0)",
+      "exact_match": true,
+      "unsealed_s07": "G^32 == G (t' = 2*(1 + ((t/2 - 1) mod 31)); T = 62 -> 62, T = 0 -> 0)"
+    },
+    "s07_prime61_long_blocks_and_memory_budget_refusal": {
+      "exact_match": true,
+      "slots_60_61_66_67_blocks_1_30_30_d3_bits": {
+        "blind_at_cap_2048_status": "REFUSED_MEMORY_BUDGET_EXCEEDED",
+        "blind_at_cap_8192_vs_unsealed": [
+          6139,
+          6139
+        ]
+      },
+      "slots_62_to_65_blocks_1_60_d3_bits": {
+        "blind_at_cap_2048_status": "REFUSED_MEMORY_BUDGET_EXCEEDED",
+        "blind_required_bits_vs_unsealed": [
+          3145726,
+          3145726
+        ]
+      }
+    },
+    "s07_twisted62_positive_time_T_ge_2_contract_extension": {
+      "d1_M_and_Delta": [
+        186,
+        124
+      ],
+      "d2_M_and_Delta": [
+        82,
+        20
+      ],
+      "d3_M_and_Delta": [
+        62,
+        0
+      ],
+      "mechanism": "Factoring out the 2-dimensional 1-step kernel ker(A) with affine coset decoder offset dec_offset = b ^ D(E(b)) (essential on slot 105 where b notin im(A)) saves 2 stored bits at every fan-in, achieving M = 62 (Delta = 0 extra bits!) at d = 3 for all positive even T >= 2."
+    },
+    "s07_twisted62_slots_99_101_105_106_t0_stored_bits": {
+      "d1_block_restricted_blind": 374,
+      "d1_unrestricted_blind_vs_unsealed": [
+        188,
+        188
+      ],
+      "d2_blind_vs_unsealed": [
+        84,
+        84
+      ],
+      "d3_blind_vs_unsealed": [
+        64,
+        64
+      ],
+      "exact_match_across_all_fan_ins": true
+    }
+  },
+  "exposure_and_protocol_label": "POST_FREEZE_EXPOSED_REPLAY_AND_COMPARISON",
+  "off_repo_unsealed_archive_replay_verification": {
+    "Synthesis06_Replay_zip": {
+      "apple_m3_pro_cpp20_bench_ns_mean_37": {
+        "T_1000000000": {
+          "direct_physical_jumps_ns": 157.71,
+          "directly_fused_ns": 11.15,
+          "fused_via_learned_ns": 11.13,
+          "improved_15_subset_direct_vs_converted_ns": [
+            2.9,
+            35.82
+          ],
+          "learned_jumps_with_conversion_ns": 171.14
+        },
+        "T_1000000002": {
+          "direct_physical_jumps_ns": 175.72,
+          "directly_fused_ns": 15.17,
+          "fused_via_learned_ns": 15.16,
+          "learned_jumps_with_conversion_ns": 188.19
+        },
+        "T_1073741822": {
+          "direct_physical_jumps_ns": 361.75,
+          "directly_fused_ns": 15.04,
+          "fused_via_learned_ns": 15.11,
+          "learned_jumps_with_conversion_ns": 373.11
+        },
+        "compiler_flag_adaptation_off_repo": "-march=native -> -mcpu=native on Apple clang++ ARM64"
+      },
+      "archive_sha256": "4a1aff693823b14bcf9b1bb7886793c38053d02e0c7e8ab27a446024ad1f1cc8",
+      "discover_py_frozen_sha256_verified": true,
+      "internal_SHA256SUMS_verified": "34/34",
+      "standalone_ab_py": "2,048 anonymous wire tasks (688 functional, 1,360 impossible, 6,657 counterexamples); physical 62 split = 20 primary2 + 5 primary3 + 5 translated-2D-line + 14 arbitrary-triple + 18 >3-reads; 16-bit 1-in-65,536 impostor refused on refit",
+      "standalone_verify_py": "37/37 affine conjugacies + inverse checks; main/relabel 15 lower, 6 crossed; mixed 36 lower, 16 crossed; fresh 11 lower, 10 crossed; 400/400 traces.json & scalar_traces.json identical"
+    },
+    "Synthesis07_Replay_zip": {
+      "apple_m3_pro_cpp20_bench_ns_mean_4slots": {
+        "encoded_64bit_byte_tables_with_conversions_ns": 128.03,
+        "period_reduced_physical_rotations_and_xor_ns": 5.257,
+        "period_reduced_precomposed_byte_table_ns": 4.321,
+        "physical_byte_tables_ns": 111.823,
+        "physical_rotations_and_xor_ns": 43.098,
+        "same_rotation_kernel_period_reduction_speedup": 8.2
+      },
+      "archive_sha256": "4bbbb55f6a9265f16d27736343d710a54b734ea1009b8604af559c9ac9e4a881",
+      "freeze_sha256_search_and_algebra_verified": "2/2",
+      "internal_SHA256SUMS_verified": "38/38",
+      "minimum_cpp_exact_5d_diff_vs_bundled_min_log": "0 bytes diff (exact bit-for-bit match across all 16 lines)",
+      "standalone_challenge_py": "8-world erased-prefix (2,3,7) witness -> 3 bits necessary & sufficient (best memoryless 12/24); compiled C++ x[8]==x[9] stump 136/136 intervals",
+      "standalone_one_read_py": "p(t) = 0b111011 (t^5 + t^4 + t^3 + t + 1) quotient nullity 30 -> 6 disjoint 31-cycles + 2 = 188 exact lower bound matched on slots 99,101,105,106",
+      "standalone_validate_py": "slots 99,101,105,106 certified at widths 64 (k=3), 84 (k=2), 188 (k=1) with 30/30 jump mutations rejected & 64 large-horizon simulations per plan; symbolic chunk widths 6,139 (slots 60,61,66,67) & 3,145,726 (slots 62..65) verified"
+    }
+  },
+  "postreveal_priority_extensions": {
+    "cheap_presearch_global_period_gate": {
+      "all_37_cases_total_scan_us": 164812.0,
+      "detected_cases": [
+        {
+          "period_P_two_step_units": 16,
+          "slot": 32,
+          "tau_two_step_units": 0,
+          "topology_name": "1D_ring_64"
+        },
+        {
+          "period_P_two_step_units": 16,
+          "slot": 33,
+          "tau_two_step_units": 0,
+          "topology_name": "1D_ring_64"
+        },
+        {
+          "period_P_two_step_units": 32,
+          "slot": 34,
+          "tau_two_step_units": 0,
+          "topology_name": "1D_ring_64"
+        },
+        {
+          "period_P_two_step_units": 32,
+          "slot": 35,
+          "tau_two_step_units": 0,
+          "topology_name": "1D_ring_64"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 97,
+          "tau_two_step_units": 0,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 98,
+          "tau_two_step_units": 0,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 99,
+          "tau_two_step_units": 1,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 100,
+          "tau_two_step_units": 0,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 101,
+          "tau_two_step_units": 1,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 103,
+          "tau_two_step_units": 0,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 105,
+          "tau_two_step_units": 1,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 106,
+          "tau_two_step_units": 1,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 107,
+          "tau_two_step_units": 0,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 1,
+          "slot": 132,
+          "tau_two_step_units": 2,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 2,
+          "slot": 133,
+          "tau_two_step_units": 0,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 1,
+          "slot": 134,
+          "tau_two_step_units": 2,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 1,
+          "slot": 135,
+          "tau_two_step_units": 2,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 4,
+          "slot": 136,
+          "tau_two_step_units": 0,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 1,
+          "slot": 137,
+          "tau_two_step_units": 4,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 1,
+          "slot": 138,
+          "tau_two_step_units": 4,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 2,
+          "slot": 139,
+          "tau_two_step_units": 0,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 1,
+          "slot": 140,
+          "tau_two_step_units": 4,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 1,
+          "slot": 141,
+          "tau_two_step_units": 4,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 1,
+          "slot": 142,
+          "tau_two_step_units": 4,
+          "topology_name": "2D_torus_8x8"
+        },
+        {
+          "period_P_two_step_units": 4,
+          "slot": 143,
+          "tau_two_step_units": 0,
+          "topology_name": "2D_torus_8x8"
+        }
+      ],
+      "hard_12_short_period_hits": [
+        {
+          "period_P_two_step_units": 31,
+          "slot": 99,
+          "tau_two_step_units": 1,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 101,
+          "tau_two_step_units": 1,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 105,
+          "tau_two_step_units": 1,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        },
+        {
+          "period_P_two_step_units": 31,
+          "slot": 106,
+          "tau_two_step_units": 1,
+          "topology_name": "coupled_2lane_2x31_twisted_mobius"
+        }
+      ],
+      "max_scan_steps": 64,
+      "mean_us_per_case": 4454.38,
+      "short_period_cases_detected_among_37": 25
+    },
+    "cross_component_10d_mixing_d2_and_d3": {
+      "d2_0x2f_0x2f_extended_projection_exhaustion_up_to_size8": {
+        "m11_found": false,
+        "proj_8x6_orbit_pairs_checked": 165,
+        "proj_8x8_orbit_pairs_checked": 27225,
+        "size7_projection_sets_exist": false
+      },
+      "d3_0x2f_0x2f_gl2_f32_anchored_m11_walksat_6M_steps": {
+        "attained_by": "unmixed 5 + 6 block assignment missing 1 of 55 required jump targets",
+        "minimum_deficit_reached": 1,
+        "symmetry_group_used": "GL(2, GF(32)) of order 1,014,912 fixing w0=(1,0), w1=(0,1)",
+        "total_steps": 6000000
+      },
+      "elapsed_wall_ms": 21361.682,
+      "mechanistic_contrast_d1_vs_d2_d3": "At d=1, every stored mask generates its full 31-element <T>-orbit, so Chinese-Remainder mixing across coprime degree-5 minimal polynomials packs 4 distinct 5D blocks into a single 31-mask cyclic orbit (cutting M = 374 -> 188, Delta = 312 -> 126, matching the 6*31 + 2 = 188 quotient lower bound). At d in {2, 3}, individual 5D blocks already compress to 5..8 masks via intra-block 2/3-term XORs; coupling (x, y) across blocks injects a parasitic y-term into every read of x whose cancellation consumes fan-in budget, yielding 0 savings across all minimal-orbit pairwise projections.",
+      "pairwise_d2_minimal_orbit_impossibility": [
+        {
+          "orbit_pairs_exhausted": 1,
+          "pair": [
+            "0x25 (x^5 + x^2 + 1)",
+            "0x25 (x^5 + x^2 + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            6
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 10,
+          "unmixed_sum_M": 12
+        },
+        {
+          "orbit_pairs_exhausted": 1,
+          "pair": [
+            "0x25 (x^5 + x^2 + 1)",
+            "0x25 (x^5 + x^2 + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            6
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 11,
+          "unmixed_sum_M": 12
+        },
+        {
+          "orbit_pairs_exhausted": 1,
+          "pair": [
+            "0x2f (x^5 + x^3 + x^2 + x + 1)",
+            "0x2f (x^5 + x^3 + x^2 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            6
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 10,
+          "unmixed_sum_M": 12
+        },
+        {
+          "orbit_pairs_exhausted": 1,
+          "pair": [
+            "0x2f (x^5 + x^3 + x^2 + x + 1)",
+            "0x2f (x^5 + x^3 + x^2 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            6
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 11,
+          "unmixed_sum_M": 12
+        },
+        {
+          "orbit_pairs_exhausted": 1,
+          "pair": [
+            "0x25 (x^5 + x^2 + 1)",
+            "0x2f (x^5 + x^3 + x^2 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            6
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 10,
+          "unmixed_sum_M": 12
+        },
+        {
+          "orbit_pairs_exhausted": 1,
+          "pair": [
+            "0x25 (x^5 + x^2 + 1)",
+            "0x2f (x^5 + x^3 + x^2 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            6
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 11,
+          "unmixed_sum_M": 12
+        },
+        {
+          "orbit_pairs_exhausted": 5,
+          "pair": [
+            "0x25 (x^5 + x^2 + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            7
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 10,
+          "unmixed_sum_M": 13
+        },
+        {
+          "orbit_pairs_exhausted": 5,
+          "pair": [
+            "0x25 (x^5 + x^2 + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            7
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 11,
+          "unmixed_sum_M": 13
+        },
+        {
+          "orbit_pairs_exhausted": 5,
+          "pair": [
+            "0x25 (x^5 + x^2 + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            7
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 12,
+          "unmixed_sum_M": 13
+        },
+        {
+          "orbit_pairs_exhausted": 5,
+          "pair": [
+            "0x2f (x^5 + x^3 + x^2 + x + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            7
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 10,
+          "unmixed_sum_M": 13
+        },
+        {
+          "orbit_pairs_exhausted": 5,
+          "pair": [
+            "0x2f (x^5 + x^3 + x^2 + x + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            7
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 11,
+          "unmixed_sum_M": 13
+        },
+        {
+          "orbit_pairs_exhausted": 5,
+          "pair": [
+            "0x2f (x^5 + x^3 + x^2 + x + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            7
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 12,
+          "unmixed_sum_M": 13
+        },
+        {
+          "orbit_pairs_exhausted": 25,
+          "pair": [
+            "0x3b (x^5 + x^4 + x^3 + x + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            7,
+            7
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 10,
+          "unmixed_sum_M": 14
+        },
+        {
+          "orbit_pairs_exhausted": 25,
+          "pair": [
+            "0x3b (x^5 + x^4 + x^3 + x + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            7,
+            7
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 11,
+          "unmixed_sum_M": 14
+        },
+        {
+          "orbit_pairs_exhausted": 25,
+          "pair": [
+            "0x3b (x^5 + x^4 + x^3 + x + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            7,
+            7
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 12,
+          "unmixed_sum_M": 14
+        },
+        {
+          "orbit_pairs_exhausted": 25,
+          "pair": [
+            "0x3b (x^5 + x^4 + x^3 + x + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            7,
+            7
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 13,
+          "unmixed_sum_M": 14
+        }
+      ],
+      "pairwise_d3_0x2f_with_5bit_block_m10_impossibility": [
+        {
+          "orbit_pairs_exhausted": 7122,
+          "pair": [
+            "0x2f (x^5 + x^3 + x^2 + x + 1)",
+            "0x25 (x^5 + x^2 + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            5
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 10,
+          "unmixed_sum_M": 11
+        },
+        {
+          "orbit_pairs_exhausted": 17805,
+          "pair": [
+            "0x2f (x^5 + x^3 + x^2 + x + 1)",
+            "0x29 (x^5 + x^3 + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            5
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 10,
+          "unmixed_sum_M": 11
+        },
+        {
+          "orbit_pairs_exhausted": 3561,
+          "pair": [
+            "0x2f (x^5 + x^3 + x^2 + x + 1)",
+            "0x3b (x^5 + x^4 + x^3 + x + 1)"
+          ],
+          "proj_sizes": [
+            6,
+            5
+          ],
+          "solution_exists_in_minimal_orbit_projections": false,
+          "target_M": 10,
+          "unmixed_sum_M": 11
+        }
+      ],
+      "projection_invariance_theorem": "For any direct sum V1 (+) V2 over GF(2) and any K-read spanning set S subset (V1 (+) V2) \\ {0} closed under {(T1 (+) T2)^(2^r) : r >= 0}, the nonzero coordinate projections S1 = pi_1(S) \\ {0} and S2 = pi_2(S) \\ {0} are valid K-read spanning sets of V1 and V2.",
+      "single_5d_block_orbit_census": [
+        {
+          "companion_last_col": 5,
+          "d2_F32_mult_orbits_at_min_M": 1,
+          "d2_min_M": 6,
+          "d2_valid_sets_at_min_M": 31,
+          "d3_F32_mult_orbits_at_min_M": 2,
+          "d3_min_M": 5,
+          "d3_valid_sets_at_min_M": 62,
+          "poly": "0x25 (x^5 + x^2 + 1)"
+        },
+        {
+          "companion_last_col": 9,
+          "d2_F32_mult_orbits_at_min_M": 180,
+          "d2_min_M": 8,
+          "d2_valid_sets_at_min_M": 5580,
+          "d3_F32_mult_orbits_at_min_M": 5,
+          "d3_min_M": 5,
+          "d3_valid_sets_at_min_M": 155,
+          "poly": "0x29 (x^5 + x^3 + 1)"
+        },
+        {
+          "companion_last_col": 15,
+          "d2_F32_mult_orbits_at_min_M": 1,
+          "d2_min_M": 6,
+          "d2_size7_valid_sets_gap": 0,
+          "d2_size8_F32_mult_orbits": 165,
+          "d2_size8_valid_sets": 5115,
+          "d2_valid_sets_at_min_M": 31,
+          "d3_F32_mult_orbits_at_min_M": 3561,
+          "d3_min_M": 6,
+          "d3_valid_sets_at_min_M": 110391,
+          "poly": "0x2f (x^5 + x^3 + x^2 + x + 1)"
+        },
+        {
+          "companion_last_col": 27,
+          "d2_F32_mult_orbits_at_min_M": 5,
+          "d2_min_M": 7,
+          "d2_valid_sets_at_min_M": 155,
+          "d3_F32_mult_orbits_at_min_M": 1,
+          "d3_min_M": 5,
+          "d3_valid_sets_at_min_M": 31,
+          "poly": "0x3b (x^5 + x^4 + x^3 + x + 1)"
+        }
+      ]
+    }
+  },
+  "schema_version": "synthesis06_07_postreveal_comparison.v1",
+  "second_checker_boundary_disclosure": {
+    "axiom_external_repo_status": "Outside active llmopt workspace sandbox boundary (Operation not permitted); recorded explicitly as unavailable/unsupported in-session per protocol.",
+    "independent_multi_language_checkers_executed": [
+      "Pure-Python exact GF(2) bitmask & polynomial algebra (independent 32-entry truth-table evaluator)",
+      "Compiled C++20 native kernel & standalone verifiers (-O3 -std=c++20 -Wall -Wextra -Werror)",
+      "Standalone Core Lean 4 formal proofs (Synthesis06And07Proofs.lean: 10 theorems, 0 sorry, 0 custom axioms under Lean 4.19.0 & Lean 4.33.0-rc2)"
+    ]
+  },
+  "untouched_blind_freeze_and_commit3_audit": {
+    "blind_commit2f_manifest_file_sha256": "23f5301591a0650d474555b683021cbe6fe61ae1a0d45d58fed2d85f075fa166",
+    "blind_commit2f_manifest_self_digest_sha256": "200d025e730116818ad3aa3fb46b382c5739467906a54687434e662dce85d11c",
+    "blind_commit3_results_file_sha256": "9cfe38c59f6f68e83584885ff56e9351245ff88e5ad4c63862863f8352b36c2c",
+    "blind_commit3_untouched_byte_for_byte": true,
+    "blind_induced_stopping_predicate_sha256": "43f66a7070960bbc66fdd0f7efaeedbb89c0ffd606f66fb4aa9ff7b975da0782",
+    "blind_presearch_predictor_sha256": "1d6621152e5e45b76a2f22ad030cec4b39db318227fcf806077868de971b592b",
+    "frozen_source_files_intact": true
+  }
+}

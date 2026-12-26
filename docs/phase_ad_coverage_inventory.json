@@ -10,25 +10,25 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 105,
+    "total_claims": 109,
     "by_theme": {
-      "mathematical_widths": 16,
+      "mathematical_widths": 17,
       "arithmetic": 36,
-      "memory": 22,
+      "memory": 23,
       "precision": 4,
       "phase_rotations": 2,
-      "flow_recurrence": 4,
+      "flow_recurrence": 5,
       "graph_languages": 9,
-      "koopman_and_latent_computation": 6,
+      "koopman_and_latent_computation": 7,
       "structured_models": 6
     },
     "by_classification": {
-      "independently_replayed": 29,
-      "superseded": 15,
+      "independently_replayed": 31,
+      "superseded": 16,
       "implemented": 27,
       "still_open": 8,
       "blocked": 2,
-      "failed": 22,
+      "failed": 23,
       "incomplete": 2
     },
     "total_phase_slots_a_to_ad": 30
@@ -3102,6 +3102,79 @@
       "classification": "implemented",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS06_07_BLIND_LATENT_CONJUGACY_REDUNDANT_CODES_AND_LEAN4",
+      "theme": "koopman_and_latent_computation",
+      "subtheme": "blind_preinspection_gf2_latent_conjugacy_shared_redundant_codes_and_lean4",
+      "phase": "SYNTHESIS_06_07",
+      "requested_experiment": "Before opening or listing Synthesis06_Replay.zip or Synthesis07_Replay.zip, freeze (Commit 2f = fbcaca4c, external pin 200d025e...) and evaluate (Commit 3 = ef027a2e) anonymous two-step GF(2)^N affine recovery with basis-agreeing spoof refusal, Primary Frobenius reversible latent conjugacy across physical/permuted/dense-GL(N) gauges and 12 non-collapsing odd-period refutation cases, <1.5 us C++20 pre-search level prediction, shared recoverable redundant encodings across jumps 2^1..2^30 for d in {1,2,3} at t=0 and positive-time T>=2 with memory-budget refusal and global affine periodicity G^(tau+P)=G^tau, U4 folded_head + 24 identical-Xt adversarial twin pairs + trace-induced stopping predicate, and 10 Core Lean 4 theorems.",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis06_07_encoding_kernel.cpp",
+        "llmopt/math_engine/synthesis06_07_algebra_and_codes.py",
+        "llmopt/math_engine/synthesis06_07_blind_replication.py",
+        "llmopt/math_engine/synthesis06_07_external_pins.py",
+        "scratch/leancheck/Synthesis06And07Proofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis05r_followup_and_s06_07.py"
+      ],
+      "replay_command": "python3 -W error -O -m pytest tests/test_synthesis05r_followup_and_s06_07.py",
+      "receipt_path": "logs/synthesis05r_followup_and_s06_07/synthesis06_07_blind_postfreeze_results0.json",
+      "receipt_sha256": "9cfe38c59f6f68e83584885ff56e9351245ff88e5ad4c63862863f8352b36c2c",
+      "assumptions": "Scoped strictly to supplied GF(2)-affine / redundant-code / symbolic-stump representation languages (no claim of autonomous invention of measurement languages); historical 37/12 slots labeled EXPOSED_HISTORICAL_COHORT separately from STRICTLY_UNEXPOSED_PROSPECTIVE_TRACK; ../axiom outside sandbox recorded explicitly.",
+      "evidence_tier": "BLIND_PREINSPECTION_FROZEN_CPP20_AND_DUAL_LEAN4_KERNEL",
+      "outcome": "PASS: Reconstructed exact 20/5/37 primary split, 15/37 lower peaks, 6 crossings {132,133,134,140,141,142}, and 12 hard slots {60..67,99,101,105,106} with 16/16 dense-GL(N) Frobenius recovery to <=2 and 12/12 non-collapsing odd-period refutations to <=3 (vs 0/12 cheap collapse & greedy Krylov); synthesized t=0 codes M=64 (+2, d=3), M=84 (+22, d=2), and M=188 (+126=6*31+2, d=1, matching tight quotient lower bound vs 374 block-restricted and 1,984 nonlinear 1-junta without mixing) plus positive-time T>=2 affine-coset codes M=62 (Delta=0!), 82, 186 on slots 99,101,105,106 (4/4 mutations rejected) and M=6,139 on slots 60,61,66,67 with G^32=G (tau=1, P=31); verified 0-pass folded_head (49/68, 0 diffs), 24/24 identical-Xt twin separation + 40/40 delayed/erased challenges, and 10/10 Core Lean 4 theorems (0 sorry, 0 custom axioms).",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS06_07_POSTREVEAL_PARITY_AND_10D_MIXING_BOUND",
+      "theme": "mathematical_widths",
+      "subtheme": "postreveal_s06_s07_parity_and_f32_orbit_mrv_10d_cross_component_bounds",
+      "phase": "SYNTHESIS_06_07",
+      "requested_experiment": "After freezing Commit 2f (fbcaca4c) and committing blind Commit 3 (ef027a2e), unseal Synthesis06_Replay.zip (34/34 SHA256SUMS) and Synthesis07_Replay.zip (38/38 SHA256SUMS) off-repo, verify standalone Python & Apple M3 Pro C++20 replays against untouched Commit-3 blind outputs, test pairwise 10D cross-component mixing of the four 5D irreducible companion blocks (0x25, 0x29, 0x2f, 0x3b) at d in {2, 3} via F_32^*-orbit-reduced MRV projection-lift search, and benchmark a cheap pre-search global affine period gate.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis06_07_postreveal_comparison.py",
+        "llmopt/math_engine/synthesis06_07_algebra_and_codes.py"
+      ],
+      "test_paths": [
+        "tests/test_synthesis05r_followup_and_s06_07.py"
+      ],
+      "replay_command": "python3 -W error -O -m llmopt.math_engine.synthesis06_07_postreveal_comparison",
+      "receipt_path": "logs/synthesis05r_followup_and_s06_07/synthesis06_07_postreveal_comparison0.json",
+      "receipt_sha256": "da5a10635713dade73d844c1910379ff7c39875bfb5bb4992496e61903cc1db8",
+      "assumptions": "Strictly labeled POST_FREEZE_EXPOSED_REPLAY_AND_COMPARISON; Commit-2f manifest (23f53015...) and Commit-3 blind receipt (9cfe38c5...) verified byte-for-byte untouched; zero archive files copied into Git.",
+      "evidence_tier": "POSTFREEZE_CROSS_REPLAY_AND_EXACT_ORBIT_MRV_EXHAUSTION",
+      "outcome": "PASS: 100% integer parity between blind Commit 3 and unsealed S06/S07 findings across 20/5/37, 15/6/12, 64/84/188, 6,139, 3,145,726, G^32=G, folded_head, and target_lb==target_ub (0 bytes diff on minimum.cpp vs min.log; M3 Pro period-reduced rotations 43.10 -> 5.26 ns = 8.20x); exact F_32^*-orbit MRV projection-lift search proved 0 bit savings across all minimal-orbit pairwise 5D+5D mixes at d=2 (incl. 0x2f+0x2f up to |S_i|<=8 with 0 size-7 sets) and at d=3 (0x2f + {0x25,0x29,0x3b} across 28,488 orbit pairs at M=10; GL(2,F_32) 6M-step WalkSAT on 0x2f+0x2f M=11 min deficit = 1); bounded max_steps=64 period gate flags slots 99,101,105,106 (tau=1, P=31) in 4.45 ms/case.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS06_07_SINGLE_QUERY_CONVERSION_LOSS_AND_STATELESS_TWIN_NEGATIVES",
+      "theme": "memory",
+      "subtheme": "coordinate_roundtrip_single_query_loss_long_block_refusal_and_stateless_twin_impossibility",
+      "phase": "SYNTHESIS_06_07",
+      "requested_experiment": "Test whether learned coordinate / 64-bit redundant-code conversions pay for their discovery and encode/decode overhead on single queries against direct or period-reduced physical execution, whether prime-61 long degree-30/60 blocks admit compact <=2,048-bit redundant encodings, whether stateless/folded/untrained-on-twins U4 policies separate identical-Xt history twins, whether unguarded w_t==0 target-singleton emission is safe under censored side-branch widths, and whether minimal-orbit pairwise 5D+5D cross-component mixing reduces d in {2, 3} stored bits.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis06_07_blind_replication.py",
+        "llmopt/math_engine/synthesis06_07_postreveal_comparison.py",
+        "scratch/leancheck/Synthesis06And07Proofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis05r_followup_and_s06_07.py"
+      ],
+      "replay_command": "python3 -W error -O -m pytest tests/test_synthesis05r_followup_and_s06_07.py",
+      "receipt_path": "logs/synthesis05r_followup_and_s06_07/synthesis06_07_blind_postfreeze_results0.json",
+      "receipt_sha256": "9cfe38c59f6f68e83584885ff56e9351245ff88e5ad4c63862863f8352b36c2c",
+      "assumptions": "All discovery, compilation, verification, and encode/decode round-trip costs charged honestly alongside warm kernel timings on Apple M3 Pro.",
+      "evidence_tier": "LEAN4_COUNTEREXAMPLE_AND_EMPIRICAL_NEGATIVE_CONFIRMED",
+      "outcome": "HONEST NEGATIVES / BOUNDARIES CONFIRMED: (1) Coordinate encode/decode round-trips lose single-query wall time to direct physical jumps (M3 Pro S06 10^9: 171.14 vs 157.71 ns across 37 rules, 35.82 vs 2.90 ns on 15 simplified; M3 Pro S07 byte tables: 128.03 vs 111.82 ns, and 5.26 ns period-reduced physical rotations); (2) prime-61 degree-30 (6,139 bits) and degree-60 (3,145,726 bits) chunk dictionaries fail closed under memory cap 2,048, requiring physical 61-bit fallback; (3) all stateless/constant/folded/recurrent-without-twins policies score 0/24 separated on bit-identical-Xt twin pairs; (4) unguarded 1-atom w_t==0 stopping emits 40/40 wrong answers when _build_clockfree_restricted_options clamps mean_w -> 0.0 over inconsistent side branches (Lean 4 targetSingletonUnsoundOnInconsistentSideSystem); (5) minimal-orbit pairwise 5D+5D cross-block mixing saves 0 bits at d in {2, 3}.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
     }
   ]
 }
