@@ -10,21 +10,21 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 103,
+    "total_claims": 105,
     "by_theme": {
       "mathematical_widths": 16,
       "arithmetic": 36,
       "memory": 22,
       "precision": 4,
       "phase_rotations": 2,
-      "flow_recurrence": 3,
+      "flow_recurrence": 4,
       "graph_languages": 9,
       "koopman_and_latent_computation": 6,
-      "structured_models": 5
+      "structured_models": 6
     },
     "by_classification": {
       "independently_replayed": 29,
-      "superseded": 13,
+      "superseded": 15,
       "implemented": 27,
       "still_open": 8,
       "blocked": 2,
@@ -2921,9 +2921,9 @@
       "receipt_sha256": "52b59e742c101a534430fb20378de9a6c878c8cef33f879906e4234ce85a97a7",
       "assumptions": "All 9 frozen source files verified byte-identical to Commit 1d (a04ed749, manifest ab0dc770...); M3 Pro C++20 scalar and NEON timings scoped strictly to Apple M3 Pro; TypedProgramIR addition requires pre-checked route_len * cap <= 2^64 - 1.",
       "evidence_tier": "PRE_FROZEN_COMMIT1_HOLDOUT_AND_LEAN4_KERNEL",
-      "outcome": "SUPERSEDED by CLM_SYNTHESIS04_AUDIT_REPAIRS_AND_EXPOSED_LOOP_REPLAY: historical receipt 52b59e74... is preserved untouched, while interpretation of S04_U2 as independent architecture discovery is formally withdrawn (regime flags in feature rows, 24 repeated test matrices, simulated 0-wrong units), native specialization is bound to verified S04ProgramSpec IR (rc=-31/-32/-33) with specialized-scalar vs specialized-NEON timings, and U4 verification now conditions on revealed_mask (0 lucky guesses) and separates 44/72 simultaneous decoy inconsistencies.",
+      "outcome": "SUPERSEDED by CLM_SYNTHESIS04_05_DIAGNOSTIC_AUDIT_REPAIRS_AND_RECLASSIFICATION: historical receipts 52b59e74... and 005e20f1... are preserved untouched, interpretation of S04_U2 as independent architecture discovery remains formally withdrawn, native specialization is bound to verified S04ProgramSpec IR, U2's (0,2) parity-skipping gate and [:24] slice are repaired with an internal consecutive cursor and 3-step wire probes, and U4's 450 us wall cutoff is separated from episode-specific state controls across 5 seeds x 4 deadlines.",
       "classification": "superseded",
-      "historical_replacement": "CLM_SYNTHESIS04_AUDIT_REPAIRS_AND_EXPOSED_LOOP_REPLAY",
+      "historical_replacement": "CLM_SYNTHESIS04_05_DIAGNOSTIC_AUDIT_REPAIRS_AND_RECLASSIFICATION",
       "owner": "Carbon (llmopt/math_engine)"
     },
     {
@@ -2972,9 +2972,9 @@
       "receipt_sha256": "005e20f16f7521ef0848a077c576e8282aca60bafcfdf520f90afb165e964d03",
       "assumptions": "Synthesis04_Replay.zip rerun explicitly labeled EXPOSED_REFERENCE_REPLAY_NOT_BLIND_REPLICATION; Apple M3 Pro timings kept separate from AMD EPYC 9V74; historical 486f6e51 / 52b59e74... receipts preserved untouched.",
       "evidence_tier": "LEAN4_DUAL_KERNEL_AND_HARDWARE_TIMED_AUDIT_CLOSURE",
-      "outcome": "PASS: Swapped IDs (rc=-31), out-of-cap inputs (rc=-32), >32-bit u32x4 caps (rc=-33), malformed shapes/bools, empty/bad-digest manifests, malformed abstentions, and unobserved lucky guesses (25->0) all fail closed; specialized NEON u64x2 is 0.94x-1.02x vs specialized scalar at B=1 and 1.10x-1.34x at B=64; U2_Repaired verified 0 train/test feature repeats (cheap_probe 26,942 calls, lookup 27,593, learned 27,819 vs single-arch 41,308..50,355); clock-free shuffled U4_Repaired verified recurrent state beats zero/reset/shuffled (3.036 vs 5.60/5.94/3.15) while deterministic fixedpoint rule wins (2.278, 60/68, 53.9 us); Skip.lean + SkipAndAffineShortcut.lean verified under Lean 4.19.0 & 4.33.0-rc2 (0 axioms) and M3 Pro 9-mode loop timings recorded (every_4 103.9 ns, learned 106.6 ns warm / 715.7 ns setup-charged).",
-      "classification": "independently_replayed",
-      "historical_replacement": null,
+      "outcome": "SUPERSEDED by CLM_SYNTHESIS04_05_DIAGNOSTIC_AUDIT_REPAIRS_AND_RECLASSIFICATION: historical receipt 005e20f1... is preserved untouched; fixes #1, #3, #4, #5, and Skip.lean dual-toolchain proofs held up, while U2's repeatability gate queried indices (0, 2) (hiding parity noise from fixed baselines, 8,334 -> 0 wrong / 12/12 abstentions under consecutive internal cursor (0, 1)) and [:24] truncation masked 789 3-reg overfit errors beyond route 24 (repaired to 0 via 3-step wire isolation), constant-Q100 overlap is 2/18, and U4's 3.0363 vs 3.1456 edge was a 450 us deadline cutoff artifact (both 3.1456, 49/68, 126 stalls, 0 facts at 1 s).",
+      "classification": "superseded",
+      "historical_replacement": "CLM_SYNTHESIS04_05_DIAGNOSTIC_AUDIT_REPAIRS_AND_RECLASSIFICATION",
       "owner": "Carbon (llmopt/math_engine)"
     },
     {
@@ -2997,9 +2997,9 @@
       "receipt_sha256": "b14c7a57a5082a07053f934568f57c30110279ca8361fdb153e1c07c9a10fb5c",
       "assumptions": "Commit 1 (2d99c075) preserved untouched; Commit 1b (8a65977c, eff397d6...) verified intact (7/7 files, bit-exact det_f64_matmul retraining SHA-256s); 100% of solved outputs verified on separate timer against coordinate-decoded per-cell stepping and row-wise GF(2) binary matrix powering.",
       "evidence_tier": "PRE_FROZEN_COMMIT1_HOLDOUT_AND_LEAN4_KERNEL",
-      "outcome": "PASS (Claims 1 & 3): In Claim 1A (2,496 unseen queries, compile=OFF), adaptive_check_buyer_no_compile (1,714.3 ns, 13,011 checks) beat ir_bound_fast_scalar_literal (4,185.6 ns, 2.442x), every_1 (2,605.4 ns), every_4 (1,930.6 ns, 1.126x), and every_16 (1,792.6 ns, 1.046x); in Claim 1B, lazy SetupLedger probing+compilation beat prepaid_compile_all across Q=1 (3,596.4 vs 23,503.2 ns = 6.535x), Q=8 (2,288.3 vs 4,228.0 ns = 1.848x), and Q=64 (1,628.4 vs 2,034.6 ns = 1.249x); in Claim 3 across 156 unseen rules, closed 25 in L1, refuted L1 with 111/111 verified collision counterexamples and discovered 30-level L2 operators on 62 rules (496/496 exact 10^9 & 2^30 GF(2) matrix-power matches, 448/448 1-bit mutations rejected), and refused 69 nonlinear rules with 70/70 verified 4-point multilinearity counterexamples.",
-      "classification": "implemented",
-      "historical_replacement": null,
+      "outcome": "SUPERSEDED by CLM_SYNTHESIS04_05_DIAGNOSTIC_AUDIT_REPAIRS_AND_RECLASSIFICATION and CLM_SYNTHESIS05R_PROSPECTIVE_UNEXPOSED_REPRESENTATIONS_AND_FACTORIAL: historical receipt b14c7a57... is preserved untouched (0/92,196 wrong on the published 156 stream), while general L1 exactness, the 62 L2 count, and universal budget enforcement held back because level-1 L1 zeroed outside-cone bits (60/3,072 targeted affine errors incl. 0xffff0000/0xaaaaaaaa -> 0/3,072 post-fix) and dropped equal-read invariants (reclassifying L2 62 -> 60 -> 42 narrow -> 37 stride-3 across 156 triples / 111 distinct tt32 / 30 shared train tt32), rule_slot lacked rule binding (rc=-37 post-fix), and lag-2 odd remainder bypassed step_budget_cap (T=7, cap=2 -> 2 updates post-fix).",
+      "classification": "superseded",
+      "historical_replacement": "CLM_SYNTHESIS05R_PROSPECTIVE_UNEXPOSED_REPRESENTATIONS_AND_FACTORIAL",
       "owner": "Carbon (llmopt/math_engine)"
     },
     {
@@ -3023,6 +3023,57 @@
       "evidence_tier": "HONEST_NEGATIVE_AND_CROSSOVER_BOUNDARY",
       "outcome": "HONEST NEGATIVES CONFIRMED: (1) In Synthesis 05 Claim 2, cheapest_state_aware_deterministic_cpp won wall latency at every reuse count (Q=1: 3,596.4 ns [148/156]; Q=8: 2,288.3 ns [1,202/1,248]; Q=64: 1,628.4 ns [9,603/9,984]), outperforming learned_compiled_int_tree_cpp (4,794.3 / 2,555.5 / 1,700.4 ns, identical 148 / 1,202 / 9,603 solves, +4.4% at Q=64 and +33.3% at Q=1 from skipping the 130-ns 4-pt fast probe) and learned_float64_neural_controller (4,384.3 / 5,141.8 / 2,130.5 ns, 136 / 1,164 / 9,569 solves); (2) in clock-free shuffled-topology U4_Repaired, state_aware_deterministic_fixedpoint_rule (2.2775 cost, 60/68 solves, 53.9 us) beat fixed_depth_recurrent (3.0363, 49/68, 392.4 us); (3) range-checked specialized NEON u32x4 lost to specialized scalar (0.59x-0.92x) once mandatory 32-bit cap validation was charged.",
       "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS04_05_DIAGNOSTIC_AUDIT_REPAIRS_AND_RECLASSIFICATION",
+      "theme": "structured_models",
+      "subtheme": "exposed_p0_p1_diagnostic_repairs_62_to_37_reclassification_and_u2_u4_controls",
+      "phase": "SYNTHESIS_04_05_REPAIRS",
+      "requested_experiment": "Independently reproduce and repair all Synthesis 04 & 05 audit findings on 862831ea: P0 L1 outside-cone & coincident-read completion (incl. even-period cL==cR!=cC), union-cone validation before mutation tests, all-layout rejection proofs, and 62 -> 60 -> 42 -> 37 L2 reclassification across 118,200 basis+zero power checks; P0 cache identity binding (rc=-37) & auto-keying; P1 universal transition debiter, <3 KiB stack / heap S05Workspace, cold/warm/inner timing split, 4x4 mechanism factorial, and external freeze pinning; S04 U2 consecutive internal cursor, shared routes, full Q_reuse audit, 3-step wire completion, and constant-Q100 overlap; and S04 U4 5-seed x 4-deadline state-specificity controls.",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis05_whole_input_engine.cpp",
+        "llmopt/math_engine/synthesis04_05_audit_repairs.py",
+        "llmopt/math_engine/synthesis04_architecture_and_eval.py",
+        "llmopt/math_engine/synthesis04_audit_repairs_and_loop_replay.py",
+        "llmopt/math_engine/synthesis05_whole_input_benchmark.py"
+      ],
+      "test_paths": [
+        "tests/test_synthesis04_audit_and_synthesis05.py",
+        "tests/test_synthesis04_05_audit_repairs_and_prospective.py"
+      ],
+      "replay_command": "python3 -W error -O -m llmopt.math_engine.synthesis04_05_audit_repairs",
+      "receipt_path": "logs/synthesis04_05_repairs/synthesis04_05_diagnostic_repairs_and_reclassification0.json",
+      "receipt_sha256": "e6649d924b6bb2513e9464c869e7ccf6ce9b912db38a92303822bc8acf630e9b",
+      "assumptions": "Explicitly labeled EXPOSED_DIAGNOSTIC_REPAIRS_ON_HISTORICAL_BENCHMARKS_SEPARATE_FROM_PROSPECTIVE_S05R; all historical commits (2d99c075, 8a65977c, 862831ea) and receipts preserved untouched; L1 and L2 framed strictly as supplied C++ representations with inferred parameters.",
+      "evidence_tier": "EXPOSED_DIAGNOSTIC_REPAIR_AND_118200_VECTOR_EXACT_VERIFICATION",
+      "outcome": "PASS: 0/3,072 targeted affine errors (down from 60/3,072, incl. 0xffff0000 & 0xaaaaaaaa -> all-ones); 24/1/62/69 -> 26/1/60/69 -> 44/1/42/69 (narrow) -> 49/1/37/69 (stride<=3, slots 30,31,96,102,104, matching full primary 49) verified across 118,200/118,200 basis+zero power checks (47,670 on 25 rerouted rules) with 20+5+37=62 primary-triple split across 156 triples / 111 distinct tt32 (30 in train); conflicting slot reuse rejected (rc=-37) & auto-key [5,0] verified; 0/1,064 cap breaches (lag-2 T=7,cap=2 -> 2 updates); stack frame cut 16.72 MiB -> 64 B (880 B _ws); 0/2,372 fast-probe false negatives; U2 consecutive cursor yields 12/12 abstentions across all guarded policies while removing [:24] exposed 789 3-reg overfit errors repaired to 0 via 3-step wire probes (constant-Q100 overlap 2/18); U4 at 1 s shows fixed_depth_recurrent == fixed_learned_vector == scalar_progress_1var == shuffled_initial_donor (3.1456, 49/68, 126 stalls, 0 facts; step_matched_donor 3.6946 5-seed mean) while fact-requesting lifts deterministic solves 12/68 -> 49/68 -> 60/68 (2.2775).",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS05R_PROSPECTIVE_UNEXPOSED_REPRESENTATIONS_AND_FACTORIAL",
+      "theme": "flow_recurrence",
+      "subtheme": "prospective_unexposed_truth_functions_fresh_geometries_and_representation_factorial",
+      "phase": "SYNTHESIS_04_05_REPAIRS",
+      "requested_experiment": "Pre-freeze (Commit 2 = 1ddde22b preserved -> Commit 2b = 02f755c5, external pin 4f4683f6...) and evaluate unmodified prospective Synthesis 05R across 72 fresh rules = 72 unique unexposed tt32 truth functions (0 tt32 or geometry overlap with historical Commit 1, Commit 2, or audit probes; 48 explicit out-of-language rules) on 4 unseen geometries (2D_shifted_brick_7x9, 3D_torus_4x4x4, 1D_ring_59_prime, 1D_ring_53_prime), comparing narrow L1 (s<=2), stride-3 L1 (s<=3), exhaustive primary L1, L2-only fixed affine, and non-compiling solvers across cold/warm/inner/verifier M3 Pro timers and the 4x4 setup x check factorial.",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis05_whole_input_engine.cpp",
+        "llmopt/math_engine/synthesis05r_prospective_benchmark.py",
+        "llmopt/math_engine/synthesis05r_external_pins.py"
+      ],
+      "test_paths": [
+        "tests/test_synthesis04_05_audit_repairs_and_prospective.py"
+      ],
+      "replay_command": "python3 -W error -O -m llmopt.math_engine.synthesis05r_prospective_benchmark --mode run_prospective",
+      "receipt_path": "logs/synthesis04_05_repairs/synthesis05r_prospective_postfreeze_results0.json",
+      "receipt_sha256": "d46d8b90c1a884ae63d5ae35f3fcc31894b1dfc8f7dd61976a0b45c5de9a5340",
+      "assumptions": "External manifest and loaded-array SHA-256 pins verified before dispatch; prospective neural controller uses IEEE-754 +, -, *, /, sqrt, math.fsum only (zero libm tanh/log1p); Apple M3 Pro 5-process cold/warm/inner solver clocks kept separate from external coordinate/GF(2)-matrix verifier wall time.",
+      "evidence_tier": "PRE_FROZEN_PROSPECTIVE_UNEXPOSED_COHORT_M3_PRO",
+      "outcome": "PASS: 0 wrong emissions, 0 cap breaches, and 0 fast-probe false negatives across all policies and Q in {1,8,64}; stride-3 L1+L2 (8 L1_30 + 1 partial + 6 L2_30 + 57 refused, 63.3 us/rule, 95,235 B) recovers +2 stride-3 prime-ring rules over narrow L1+L2 (6 + 1 + 8 + 57, 66.6 us/rule, 126,255 B), while exhaustive primary L1+L2 costs +25.7% compile time (79.5 us/rule, +22.8% Q=1 prepaid latency 84.5 vs 68.8 us) for 0 extra closures, and L1+L2 strictly exceeds L2-only (14 vs 13 level-30 closures, 203,744 B = 2.14x larger) by closing nonlinear shift-absorptive ECA Rule 244 (0xff30ff30) to 2^30 in 90 B while beating L2-only on the exact matched-13 affine subset at Q=64 (147.9 vs 180.9 ns inner, 1.22x); 4x4 Q=1 factorial isolates lazy demand (65,047 -> 20,958 ns = 3.10x), 4-pt probe (20,958 -> 3,856 ns = 5.44x, 20->6 compiles), and adaptive backoff (3,856 -> 3,358 ns = 1.15x); cheapest_state_aware_deterministic_cpp ties learned_int_tree at Q=1 (3,591 vs 3,550 ns cold, overlapping ranges) and wins Q=8 (2,446 vs 3,228 ns) & Q=64 (2,223 vs 2,649 ns).",
+      "classification": "implemented",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine)"
     }

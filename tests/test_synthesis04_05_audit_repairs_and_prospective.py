@@ -62,6 +62,20 @@ from llmopt.math_engine.synthesis05_whole_input_benchmark import (
     build_affine_5tap_tt32,
     make_canonical_s05_ir_spec,
 )
+from llmopt.math_engine.synthesis05r_external_pins import (
+    PINNED_S05R_IEEE754_NEURAL_SHA256,
+    PINNED_S05R_INT_TREE_SHA256,
+    PINNED_S05R_MANIFEST_SELF_DIGEST,
+    PRESERVED_S05R_COMMIT2_MANIFEST_SELF_DIGEST,
+)
+from llmopt.math_engine.synthesis05r_prospective_benchmark import (
+    DEFAULT_S05R_MANIFEST_OUT,
+    DEFAULT_S05R_RESULTS_OUT,
+    PRESERVED_S05R_COMMIT2_MANIFEST,
+    S05R_FROZEN_SOURCE_RELPATHS,
+    build_s05r_prospective_unseen_rules,
+    get_all_exposed_historical_tt32,
+)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -283,14 +297,70 @@ def test_s04_u2_consecutive_cursor_and_diagnostic_reclassification_receipt() -> 
     )
 
 
+def test_synthesis05r_prospective_freeze_disjointness_and_results() -> None:
+    # 1. Both preserved Commit-2 manifest and active Commit-2b manifest exist and remain distinct:
+    _check(PRESERVED_S05R_COMMIT2_MANIFEST.is_file() and DEFAULT_S05R_MANIFEST_OUT.is_file(), "S05R manifests missing")
+    m2_old = json.loads(PRESERVED_S05R_COMMIT2_MANIFEST.read_text(encoding="utf-8"))
+    m2b = json.loads(DEFAULT_S05R_MANIFEST_OUT.read_text(encoding="utf-8"))
+    _check(
+        m2_old["manifest_self_digest_sha256"] == PRESERVED_S05R_COMMIT2_MANIFEST_SELF_DIGEST
+        and m2b["manifest_self_digest_sha256"] == PINNED_S05R_MANIFEST_SELF_DIGEST
+        and m2_old["manifest_self_digest_sha256"] != m2b["manifest_self_digest_sha256"],
+        "Preserved Commit-2 and active Commit-2b S05R manifests must match external pins and remain distinct",
+    )
+    ver = verify_strict_freeze_manifest(
+        DEFAULT_S05R_MANIFEST_OUT,
+        required_paths=S05R_FROZEN_SOURCE_RELPATHS,
+        pinned_self_digest=PINNED_S05R_MANIFEST_SELF_DIGEST,
+    )
+    _check(ver["freeze_intact"] is True, "Prospective S05R Commit-2b freeze verification failed")
+
+    # 2. Verify 72/72 unique unexposed tt32 truth functions & zero historical geometry overlap:
+    p_rules = build_s05r_prospective_unseen_rules()
+    exposed_tt = get_all_exposed_historical_tt32()
+    p_tts = {r.tt32 for r in p_rules}
+    _check(
+        len(p_rules) == 72 and len(p_tts) == 72 and len(p_tts & exposed_tt) == 0,
+        "Prospective S05R truth-function uniqueness or historical disjointness violated",
+    )
+
+    # 3. Verify prospective results receipt:
+    _check(DEFAULT_S05R_RESULTS_OUT.is_file(), "Prospective S05R results receipt missing")
+    res = json.loads(DEFAULT_S05R_RESULTS_OUT.read_text(encoding="utf-8"))
+    fv = res["freeze_and_external_pin_verification"]
+    _check(
+        fv["strict_manifest_check"]["freeze_intact"] is True
+        and fv["external_loaded_int_tree_pin_sha256"] == PINNED_S05R_INT_TREE_SHA256
+        and fv["external_loaded_ieee754_neural_pin_sha256"] == PINNED_S05R_IEEE754_NEURAL_SHA256
+        and fv["ieee754_transcendental_free_retrain_exact_match"] is True,
+        "Prospective S05R external pin verification fields invalid",
+    )
+
+    reps = res["part1_narrow_vs_stride3_vs_full_primary_vs_l2_only_representations"]
+    _check(
+        reps["1_narrow_L1_s_le_2_plus_L2"]["closed_in_L1_level_30"] == 6
+        and reps["2_stride3_L1_s_le_3_plus_L2"]["closed_in_L1_level_30"] == 8
+        and reps["3_full_primary_L1_plus_L2"]["closed_in_L1_level_30"] == 8
+        and reps["4_alternate_L2_only_fixed_affine"]["closed_in_L2_level_30"] == 13
+        and reps["3_full_primary_L1_plus_L2"]["median_compile_us_per_rule"] > reps["2_stride3_L1_s_le_3_plus_L2"]["median_compile_us_per_rule"],
+        f"Prospective representation counts or wider-search compile cost mismatch: {reps}",
+    )
+
+    for q_rep in res["part2_m3_pro_5process_cold_warm_inner_and_separate_verifier_results"]["primary_narrow_arm_by_reuse_Q"].values():
+        for pol_d in q_rep["policies"].values():
+            _check(
+                pol_d["wrong_emissions"] == 0 and pol_d["max_per_query_updates_observed"] <= 2048,
+                f"Prospective S05R wrong emission or cap breach: {pol_d}",
+            )
+
+
 def test_repair_files_zero_assert_zero_hash_and_privacy_clean() -> None:
     py_targets = [
         "llmopt/math_engine/synthesis04_05_audit_repairs.py",
+        "llmopt/math_engine/synthesis05r_external_pins.py",
+        "llmopt/math_engine/synthesis05r_prospective_benchmark.py",
         "tests/test_synthesis04_05_audit_repairs_and_prospective.py",
     ]
-    s05r_path = REPO_ROOT / "llmopt/math_engine/synthesis05r_prospective_benchmark.py"
-    if s05r_path.is_file():
-        py_targets.append("llmopt/math_engine/synthesis05r_prospective_benchmark.py")
 
     for rel in py_targets:
         src = (REPO_ROOT / rel).read_text(encoding="utf-8")
