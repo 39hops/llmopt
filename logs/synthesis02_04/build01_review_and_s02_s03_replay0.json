@@ -1,0 +1,347 @@
+{
+  "schema_version": "build01_review_and_s02_s03_replay.v1",
+  "audit_item1_order_invariance_and_unit_decoding": {
+    "legacy_order_dependence_caught": {
+      "costs_0p9_then_0p2_picked": 0.9,
+      "costs_0p2_then_0p9_picked": 0.2,
+      "nonzero_setup_0p45_plus_0p45_raw_cost": 0.9,
+      "legacy_expm1_sum_of_log1p_distorted_cost": 1.1025
+    },
+    "repaired_order_invariance_verified": {
+      "carbon_check_0p9_0p2_both_orders_picked": 0.2,
+      "nonzero_setup_24_permutations_unique_winner": "direct_nonzero_setup_0p90",
+      "duplicate_safe_shortcuts_6_permutations_tie_set": [
+        "safe_shortcut_alpha",
+        "safe_shortcut_beta"
+      ],
+      "duplicate_safe_shortcuts_canonical_winner": "safe_shortcut_alpha",
+      "non_dominated_direct_refused_certified_skip": true,
+      "explicit_heuristic_mode_labeled_unproved": true
+    }
+  },
+  "audit_item2_recurrent_interaction_and_6arm_paired_changes": {
+    "retrained_controller_receipt": {
+      "train_states_count": 128,
+      "val_states_count": 32,
+      "tie_states_in_bank": 64,
+      "train_wall_ms": 617.076,
+      "initial_val_mean_regret": 4.6667,
+      "initial_val_optimal_action_rate": 0.2188,
+      "trained_val_fixed_depth_mean_regret": 0.0141,
+      "trained_val_fixed_depth_optimal_rate": 0.9375,
+      "trained_val_adaptive_exit_mean_regret": 0.0141,
+      "trained_val_adaptive_exit_optimal_rate": 0.9375,
+      "ablated_no_vector_val_mean_regret": 0.0063,
+      "ablated_no_vector_val_optimal_rate": 0.9688,
+      "ablated_reset_each_step_val_mean_regret": 0.0141,
+      "ablated_shuffled_state_val_mean_regret": 0.0115,
+      "single_step_val_paired_decision_changes_vs_fixed_depth": {
+        "zero_state": 5,
+        "reset_each_step": 2,
+        "shuffled_state": 7,
+        "adaptive_early_exit": 0,
+        "single_step_honest_note": "On 1-step fresh-reset validation states (z_0 = 0), cross-step recurrence has no prior history to carry; genuine recurrent divergence requires multi-step / multi-pass tasks."
+      }
+    },
+    "additive_head_pairwise_linear_shift_max": 9e-16,
+    "multiplicative_head_pairwise_linear_shift_max": 0.376406,
+    "val_32_mean_regret_by_arm": {
+      "zero_state": 0.0063,
+      "shuffled_state": 0.0063,
+      "reset_each_step": 0.0141,
+      "fixed_depth_vector": 0.0141,
+      "adaptive_early_exit": 0.0141,
+      "best_cheap_heuristic": 0.0062
+    },
+    "val_32_optimal_rate_by_arm": {
+      "zero_state": 0.9688,
+      "shuffled_state": 0.9688,
+      "reset_each_step": 0.9375,
+      "fixed_depth_vector": 0.9375,
+      "adaptive_early_exit": 0.9375,
+      "best_cheap_heuristic": 0.9688
+    },
+    "val_32_paired_decision_changes_matrix": {
+      "zero_state": {
+        "zero_state": 0,
+        "shuffled_state": 1,
+        "reset_each_step": 7,
+        "fixed_depth_vector": 5,
+        "adaptive_early_exit": 5,
+        "best_cheap_heuristic": 5
+      },
+      "shuffled_state": {
+        "zero_state": 1,
+        "shuffled_state": 0,
+        "reset_each_step": 8,
+        "fixed_depth_vector": 6,
+        "adaptive_early_exit": 6,
+        "best_cheap_heuristic": 6
+      },
+      "reset_each_step": {
+        "zero_state": 7,
+        "shuffled_state": 8,
+        "reset_each_step": 0,
+        "fixed_depth_vector": 2,
+        "adaptive_early_exit": 2,
+        "best_cheap_heuristic": 9
+      },
+      "fixed_depth_vector": {
+        "zero_state": 5,
+        "shuffled_state": 6,
+        "reset_each_step": 2,
+        "fixed_depth_vector": 0,
+        "adaptive_early_exit": 0,
+        "best_cheap_heuristic": 7
+      },
+      "adaptive_early_exit": {
+        "zero_state": 5,
+        "shuffled_state": 6,
+        "reset_each_step": 2,
+        "fixed_depth_vector": 0,
+        "adaptive_early_exit": 0,
+        "best_cheap_heuristic": 7
+      },
+      "best_cheap_heuristic": {
+        "zero_state": 5,
+        "shuffled_state": 6,
+        "reset_each_step": 9,
+        "fixed_depth_vector": 7,
+        "adaptive_early_exit": 7,
+        "best_cheap_heuristic": 0
+      }
+    }
+  },
+  "audit_items3_4_5_historical_receipt_scope_relabeling": {
+    "historical_receipt_path": "logs/build01_math_engine/build01_commit2_postfreeze_evaluation0.json",
+    "historical_receipt_sha256_preserved_untouched": "645764994d9b27eca9db479daf044c6ea870bd699773b7d771edd5baf4e70cd4",
+    "corrected_scope_statements": {
+      "audit_item3_recurrent_64_episodes": {
+        "previous_label": "recurrent_controller_evaluation (64 heldout multi-step episodes)",
+        "corrected_scope_classification": "PREGENERATED_STATIC_OPTION_RANKING_TEST_NOT_LIVE_TRANSITION_MDP",
+        "disclosed_limitations": [
+          "Options, waste risks, and step costs were generated upfront; action choice did not change subsequent states.",
+          "65 us CPU cap overruns (fixed_depth 14/64 within cap, adaptive 20/64, cheap_heuristic 64/64) were counted post-hoc without an active fallback.",
+          "Episode wall timer included cost lookup, and verified_validity_rate=1.0 / errors=0 were literal constants rather than live checker counts.",
+          "Permutation equivariance was asserted only on fixed_depth_vector episode 0 step 0, which missed the order-dependent loop in adaptive_early_exit."
+        ],
+        "superseding_experiment": "Synthesis 04 live action-conditioned multistep & fixed-input latent refinement suite (frozen in Commit 1 of feat/build01-review-and-synthesis-02-04)."
+      },
+      "audit_item4_build01_freeze_scope": {
+        "previous_label": "Commit-1 pre-evaluation freeze (8f8d377b -> 1604cd27)",
+        "corrected_scope_classification": "ENGINE_AND_COHORT_SPECS_FROZEN_IN_COMMIT1_EVAL_DRIVER_ADDED_IN_COMMIT2",
+        "disclosed_limitations": [
+          "Commit 1 (8f8d377b, manifest b84098ff...) froze core engine modules, fixtures, and cohort specs in frozen_benchmarks.py.",
+          "postfreeze_eval.py (containing the 64-episode synthetic recurrent generator, timing loop, and 200-corridor widest-path driver) was added in Commit 2 (1604cd27) and therefore was not pre-frozen by Commit 1."
+        ],
+        "remediation": "In Synthesis 04, ALL unseen family generators, control arms, budgets, deadlines, and scoring/timing functions are committed and SHA-256-frozen in Commit 1 prior to Commit 2 holdout execution."
+      },
+      "audit_item5_widest_clearance_wrapper": {
+        "previous_label": "U6_charged_monotone_widest_clearance_wrapper",
+        "corrected_scope_classification": "PARAMETERIZED_WRAPPER_INSTANTIATION_TEST_NOT_PROCEDURE_DISCOVERY",
+        "disclosed_limitations": [
+          "domain_sequence_synthesis.py supplied the binary-search loop, 4 threshold comparators, 2 bit encodings, and 2 search directions.",
+          "The target tuple ('ge_threshold', 'row_major_2i_plus_j', 'maximize_feasible_tau') was candidate #1 in enumeration order (1 candidate evaluated, 12 examples x 17 binary-search calls = 204 calls)."
+        ],
+        "separation_of_claims": "Validates typed wrapper instantiation and 200/200 corridor execution parity, NOT unassisted discovery of threshold binary search or one-pass min-max lifting."
+      }
+    }
+  },
+  "synthesis02_exposed_replay_and_m3_benchmark": {
+    "exposure_classification": "EXPOSED_REFERENCE_REPLAY_NOT_BLIND_REPLICATION",
+    "claim_separation": {
+      "unordered_coloring_and_tree_planner": "Searched without numeric order over shuffled Synthesis 01 Boolean tools (selected `any`, 7 thresholds, 4-4 root split).",
+      "msb_transducer_and_per_bit_decoder": "Searched 1..5 states given experimenter-supplied power-of-two K, MSB-first alignment, 1 query/bit, and bit decoder.",
+      "column_label_gate_substitution": "Experimenter-proposed column-label encoding & comparison-selector family post-freeze; AND->max and OR->min assignments searched."
+    },
+    "cleanroom_discovery_wall_ms": 494.521,
+    "coloring_and_tree_runs": [
+      {
+        "K": 2,
+        "training_examples": 210,
+        "tested": 20,
+        "constant_on_anchors": 14,
+        "contradicted": 5,
+        "surviving_thresholds": 1,
+        "tool_calls": 289,
+        "worst_tree_depth": 1,
+        "root_split": [
+          1,
+          1
+        ]
+      },
+      {
+        "K": 4,
+        "training_examples": 452,
+        "tested": 80,
+        "constant_on_anchors": 38,
+        "contradicted": 39,
+        "surviving_thresholds": 3,
+        "tool_calls": 2016,
+        "worst_tree_depth": 2,
+        "root_split": [
+          2,
+          2
+        ]
+      },
+      {
+        "K": 8,
+        "training_examples": 4296,
+        "tested": 1280,
+        "constant_on_anchors": 518,
+        "contradicted": 755,
+        "surviving_thresholds": 7,
+        "tool_calls": 49256,
+        "worst_tree_depth": 3,
+        "root_split": [
+          4,
+          4
+        ]
+      }
+    ],
+    "gate_substitution_codebook_audit_K8": {
+      "and": {
+        "outside_codebook_of_64": 0,
+        "valid_comparison_selectors": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "or": {
+        "outside_codebook_of_64": 0,
+        "valid_comparison_selectors": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "xor": {
+        "outside_codebook_of_64": 42,
+        "valid_comparison_selectors": []
+      },
+      "diff": {
+        "outside_codebook_of_64": 21,
+        "valid_comparison_selectors": []
+      }
+    },
+    "m3_pro_native_benchmark": {
+      "executed_from_archive": true,
+      "compile_wall_ms": 555.447,
+      "m3_pro_16bit_5proc_median_us_per_route": {
+        "n32_direct": 0.0415,
+        "n32_hand_bisect": 0.3737,
+        "n32_learned": 4.3834,
+        "n32_lifted": 0.0409,
+        "n32_lowered": 0.7637,
+        "n512_direct": 0.6634,
+        "n512_hand_bisect": 5.4746,
+        "n512_learned": 97.9297,
+        "n512_lifted": 0.6562,
+        "n512_lowered": 9.7773
+      },
+      "arm64_macho_disassembly_audit": "Apple clang++ ARM64 opcode mnemonics match=False (direct_insns=30, lifted_insns=31; 115-byte ELF byte-identity remains strictly scoped to supplied Linux GCC 14.2 x86-64 build)",
+      "x86_64_epyc_reference_kept_separate": {
+        "n512_learned_table_us": 141.626,
+        "n512_lowered_search_us": 12.893,
+        "n512_hand_bsearch_us": 10.469,
+        "n512_generated_onepass_us": 0.66,
+        "n512_hand_onepass_us": 0.656
+      }
+    }
+  },
+  "synthesis03_exposed_isolated_replay_and_m3_benchmark": {
+    "exposure_classification": "EXPOSED_REFERENCE_REPLAY_NOT_BLIND_REPLICATION",
+    "four_component_isolation_contract": {
+      "1_register_continuation_learner": "Queries scalar oracle with 17 extremal 1-panel continuations (23,154 calls/task); never shares state with blind C++ solver.",
+      "2_final_answer_only_cpp_solver": "Compiled standalone binary run in empty /tmp directory with 0 solution artifacts, reading 512 anonymous numeric rows on stdin.",
+      "3_discrete_bit_cell_learner": "Fits 1..4-state bit transducers from 340 width 1..4 pairs without op names.",
+      "4_independent_ast_and_proof_checker": "Normalizes register permutations (Prod.swap vs id) & commutative gates and verifies Lean 4 theorems under 4.19.0 & 4.33.0-rc2."
+    },
+    "bit_cell_all_length_and_mutation_audit": {
+      "add": {
+        "states": 2,
+        "scan_direction": "LSB_first",
+        "mutations_rejected": "24/24"
+      },
+      "lo": {
+        "states": 3,
+        "scan_direction": "MSB_first",
+        "mutations_rejected": "60/60"
+      },
+      "hi": {
+        "states": 3,
+        "scan_direction": "MSB_first",
+        "mutations_rejected": "60/60"
+      }
+    },
+    "overflow_bound_audit_task_Q": {
+      "word_mode_precondition": "len(route) * cap <= 2^64 - 1",
+      "bit_serial_precondition": "d >= bit_length(max(1, len(route)) * cap)",
+      "concrete_u64_wrap_witness_at_cap_2pow63_n3": {
+        "true_mathematical_sum": "27670116110564327424",
+        "uint64_wrapped_value": "9223372036854775808"
+      }
+    },
+    "isolated_replay_and_m3_benchmark": {
+      "executed_from_archive": true,
+      "strict_empty_dir_isolation_verified": true,
+      "isolated_blind_7tasks_wall_ms": 1661.888,
+      "isolated_expanded_YH_wall_ms": 492.147,
+      "tied_fits_raw": {
+        "D": "17874766 2 0 6 5 5 5 1 4 3 5 0 4 2",
+        "P": "52288947 2 2 5 6 6 5 0 4 3 5 2 4 1",
+        "Q": "2186402 2 0 0 5 5 5 1 4 2 5 0 4 3",
+        "Y": "unknown 54926109",
+        "J": "2511 1 0 2 6 0 4 4 2 2 0 0 0 0",
+        "H": "unknown 54926109",
+        "D_perm1032": "17870856 2 0 6 5 5 5 0 4 2 5 1 4 3"
+      },
+      "untied_expanded_fits_raw": {
+        "Y": "10336691 2 0 6 5 8 5 2 4 1 5 0 4 3 2",
+        "H": "unknown 31376268"
+      },
+      "channel_permutation_D_vs_D_perm1032_distinct_wiring": true,
+      "delayed_output_H_negative_control": {
+        "tied_status": "unknown 54926109",
+        "untied_status": "unknown 31376268",
+        "total_candidates_exhausted_without_false_fit": 86302377,
+        "scope_note": "Bounded failure within supplied 2-register 2-layer grammar (K^3 state lower bound holds for K-valued registers; intermediate arithmetic overflow prevents claiming universal impossibility from K^3 alone)."
+      },
+      "m3_pro_16bit_5proc_median_us_per_route": {
+        "n32_S02": 0.7028,
+        "n32_S03": 0.0406,
+        "n32_bit": 5.1979,
+        "n32_blind": 0.0407,
+        "n32_direct": 0.041,
+        "n512_S02": 9.616,
+        "n512_S03": 0.6669,
+        "n512_bit": 83.9303,
+        "n512_blind": 0.6676,
+        "n512_direct": 0.6664
+      },
+      "x86_64_epyc_reference_kept_separate": {
+        "n512_s02_bsearch_us": 12.308,
+        "n512_s03_bit_serial_us": 105.245,
+        "n512_s03_continuation_word_us": 0.731,
+        "n512_s03_blind_word_us": 0.724,
+        "n512_direct_hand_us": 0.67
+      }
+    }
+  },
+  "total_wall_seconds": 7.691
+}

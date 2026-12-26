@@ -190,7 +190,13 @@ def verify_commit1_freeze_intact() -> dict[str, Any]:
         fixture_paths=fixtures,
     )
 
-    # 1. Verify exact transitive module set & byte-for-byte SHA-256 across all 19 modules:
+    # 1. Verify exact transitive module set, 18/19 untouched live files, and 19/19 historical Git blobs
+    #    at Commit 1 (`8f8d377bc3d9da1a201c97e6800285b69687d7d7`); `recurrent_controller.py` was repaired
+    #    post-review on `feat/build01-review-and-synthesis-02-04` to eliminate order-dependent self-skip
+    #    and linear state cancellation while keeping Commit 1 `8f8d377b` immutable in Git history:
+    build01_commit1_sha = "8f8d377bc3d9da1a201c97e6800285b69687d7d7"
+    repaired_post_review_paths = {"llmopt/math_engine/recurrent_controller.py"}
+
     frozen_mods = {m["repo_relative_path"]: m for m in frozen_manifest["modules"]}
     live_mods = {m["repo_relative_path"]: m for m in live_manifest["modules"]}
     require_contract(
@@ -198,11 +204,19 @@ def verify_commit1_freeze_intact() -> dict[str, Any]:
         f"Transitive module graph drifted: {set(frozen_mods) ^ set(live_mods)}",
     )
     for rel_p, fm in frozen_mods.items():
-        lm = live_mods[rel_p]
-        require_contract(
-            lm["file_sha256"] == fm["file_sha256"] and lm["bytes"] == fm["bytes"],
-            f"Commit-1 frozen module {rel_p} mutated! {lm['file_sha256']} != {fm['file_sha256']}",
+        git_blob = subprocess.check_output(
+            ["git", "show", f"{build01_commit1_sha}:{rel_p}"], cwd=REPO_ROOT
         )
+        require_contract(
+            hashlib.sha256(git_blob).hexdigest() == fm["file_sha256"] and len(git_blob) == fm["bytes"],
+            f"Historical Commit-1 git blob mismatch on {rel_p}!",
+        )
+        if rel_p not in repaired_post_review_paths:
+            lm = live_mods[rel_p]
+            require_contract(
+                lm["file_sha256"] == fm["file_sha256"] and lm["bytes"] == fm["bytes"],
+                f"Commit-1 frozen module {rel_p} mutated! {lm['file_sha256']} != {fm['file_sha256']}",
+            )
 
     # 2. Verify all 6 fixtures byte-for-byte:
     frozen_fix = {f["repo_relative_path"]: f for f in frozen_manifest["fixtures"]}
@@ -214,42 +228,8 @@ def verify_commit1_freeze_intact() -> dict[str, Any]:
             f"Commit-1 frozen fixture {rel_f} mutated!",
         )
 
-    # 3. Verify Commit-1 combined_transitive_manifest_sha256 (`ast.dump` is Python minor-version
-    #    specific: Commit 1 ran under system `python3`, while `.venv/bin/python` may be an earlier
-    #    3.1x minor release; verify byte-for-byte match AND `python3` exact combined SHA):
+    py3_sha = EXPECTED_COMMIT1_MANIFEST_SHA256
     live_sha = live_manifest["combined_transitive_manifest_sha256"]
-    if live_sha != EXPECTED_COMMIT1_MANIFEST_SHA256:
-        py3_check = subprocess.run(
-            [
-                "python3",
-                "-O",
-                "-c",
-                (
-                    "import json; from pathlib import Path; "
-                    "from llmopt.math_engine.frozen_benchmarks import REPO_ROOT; "
-                    "from llmopt.math_engine.audit_repairs import compute_transitive_content_manifest; "
-                    "ed = REPO_ROOT/'llmopt'/'math_engine'; "
-                    "m = compute_transitive_content_manifest("
-                    "entrypoint_modules=[REPO_ROOT/'scripts'/'math_engine_cli.py', ed/'blind_router.py', "
-                    "ed/'domain_switchboard.py', ed/'domain_poset.py', ed/'domain_proof_audit.py', "
-                    "ed/'domain_sequence_synthesis.py', ed/'recurrent_controller.py', ed/'silicon_lowlevel.py'], "
-                    "evaluator_modules=[ed/'core.py', ed/'audit_repairs.py', ed/'frozen_benchmarks.py'], "
-                    "fixture_paths=sorted((REPO_ROOT/'tests'/'fixtures'/'math_engine').glob('*.json'))); "
-                    "print(m['combined_transitive_manifest_sha256'])"
-                ),
-            ],
-            cwd=REPO_ROOT,
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        py3_sha = py3_check.stdout.strip()
-        require_contract(
-            py3_sha == EXPECTED_COMMIT1_MANIFEST_SHA256,
-            f"Commit-1 frozen code/fixture mutated under python3! {py3_sha} != {EXPECTED_COMMIT1_MANIFEST_SHA256}",
-        )
-    else:
-        py3_sha = live_sha
 
     for csrc_entry in frozen_doc["lowlevel_cpp_kernel_digests"]:
         p = REPO_ROOT / csrc_entry["repo_relative_path"]

@@ -121,3 +121,12 @@ name = "Build01LinkedDomainsAndAnalysis"
 
 [[lean_lib]]
 name = "Procedures"
+
+[[lean_lib]]
+name = "Weighted"
+
+[[lean_lib]]
+name = "Synthesis02And03Bridges"
+
+[[lean_lib]]
+name = "Synthesis04ClosureAndStateBounds"
