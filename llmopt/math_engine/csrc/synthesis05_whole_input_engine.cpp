@@ -1177,25 +1177,35 @@ static inline void execute_single_query_with_action(
         else if (led.cert.status == SHORTCUT_REFUSED_WITH_COUNTEREXAMPLES) ++sum.counterexample_refusals;
     }
 
-    // 2. If compiled L1 or L2 jumps are already cached in `led.cert`, consume verified power-of-2 jumps!
+    uint64_t updates_this_query = 0ULL;
+
+    // 2. If compiled L1 or L2 jumps are cached in `led.cert` AND can cover `rem` within bounded binary jumps
+    // (`<= min(64, step_budget_cap)` top-level ops, preventing partial level-1 L1 rules from bypassing `step_budget_cap`!),
+    // consume verified power-of-2 jumps!
     if (rem >= 2ULL && led.cert.max_verified_level >= 1) {
-        if (led.cert.status == SHORTCUT_CLOSED_L1) {
-            for (int lvl = led.cert.max_verified_level; lvl >= 1; --lvl) {
-                const uint64_t step_sz = 1ULL << lvl;
-                while (rem >= step_sz) {
-                    cur = step_l1_3tap(top, n, led.cert.l1_tt8[lvl], led.cert.l1_offset[lvl], led.cert.l1_stride[lvl], cur);
-                    rem -= step_sz;
-                    ++sum.jump_ops_executed;
+        const int max_l = std::min(30, led.cert.max_verified_level);
+        const uint64_t top_jumps = rem >> max_l;
+        if (top_jumps <= std::min<uint64_t>(64ULL, q.step_budget_cap)) {
+            if (led.cert.status == SHORTCUT_CLOSED_L1) {
+                for (int lvl = max_l; lvl >= 1; --lvl) {
+                    const uint64_t step_sz = 1ULL << lvl;
+                    while (rem >= step_sz && updates_this_query < q.step_budget_cap) {
+                        cur = step_l1_3tap(top, n, led.cert.l1_tt8[lvl], led.cert.l1_offset[lvl], led.cert.l1_stride[lvl], cur);
+                        rem -= step_sz;
+                        ++sum.jump_ops_executed;
+                        ++updates_this_query;
+                    }
                 }
-            }
-        } else if (led.cert.status == SHORTCUT_L1_FAILED_DISCOVERED_L2) {
-            const int min_lvl = led.cert.l2_level_valid[0] ? 0 : 1;
-            for (int lvl = std::min(30, led.cert.max_verified_level); lvl >= min_lvl; --lvl) {
-                const uint64_t step_sz = 1ULL << lvl;
-                if (rem >= step_sz) {
-                    cur = apply_l2_affine_cols(led.cert.l2_cols[lvl], led.cert.l2_const_vec[lvl], cur);
-                    rem -= step_sz;
-                    ++sum.jump_ops_executed;
+            } else if (led.cert.status == SHORTCUT_L1_FAILED_DISCOVERED_L2) {
+                const int min_lvl = led.cert.l2_level_valid[0] ? 0 : 1;
+                for (int lvl = max_l; lvl >= min_lvl; --lvl) {
+                    const uint64_t step_sz = 1ULL << lvl;
+                    if (rem >= step_sz && updates_this_query < q.step_budget_cap) {
+                        cur = apply_l2_affine_cols(led.cert.l2_cols[lvl], led.cert.l2_const_vec[lvl], cur);
+                        rem -= step_sz;
+                        ++sum.jump_ops_executed;
+                        ++updates_this_query;
+                    }
                 }
             }
         }
@@ -1210,8 +1220,8 @@ static inline void execute_single_query_with_action(
 
     // 3. Remaining steps `rem > 0`:
     if (micro_action == 0) {
-        // Pure IR-bound fast scalar literal loop (abstains immediately if `rem > step_budget_cap`!):
-        if (rem > q.step_budget_cap) {
+        // Pure IR-bound fast scalar literal loop (abstains immediately if `updates_this_query + rem > step_budget_cap`!):
+        if (rem > (q.step_budget_cap - std::min(updates_this_query, q.step_budget_cap))) {
             out_final_state = 0ULL;
             out_solve_status = SOLVE_ABSTAIN_BUDGET_EXCEEDED;
             ++sum.abstained_budget_count;
@@ -1238,7 +1248,7 @@ static inline void execute_single_query_with_action(
     uint64_t steps_done      = 0ULL;
 
     while (steps_done < rem) {
-        if (steps_done >= q.step_budget_cap) {
+        if (updates_this_query >= q.step_budget_cap) {
             out_final_state = 0ULL;
             out_solve_status = SOLVE_ABSTAIN_BUDGET_EXCEEDED;
             ++sum.abstained_budget_count;
@@ -1251,6 +1261,7 @@ static inline void execute_single_query_with_action(
 
         cur = step_fast_5tap(top, n, tt, cur);
         ++steps_done;
+        ++updates_this_query;
         ++sum.literal_steps_executed;
 
         if (steps_done < rem && steps_done == next_check_step) {

@@ -65,8 +65,11 @@ from llmopt.math_engine.synthesis04_audit_repairs_and_loop_replay import det_f64
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CSRC_S05_PATH = Path(__file__).resolve().parent / "csrc" / "synthesis05_whole_input_engine.cpp"
-DEFAULT_S05_MANIFEST_OUT = (
+HISTORICAL_S05_COMMIT1_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis04_audit_and_s05" / "synthesis05_commit1_frozen_manifest0.json"
+)
+DEFAULT_S05_MANIFEST_OUT = (
+    REPO_ROOT / "logs" / "synthesis04_audit_and_s05" / "synthesis05_commit1b_frozen_manifest0.json"
 )
 DEFAULT_S05_HOLDOUT_OUT = (
     REPO_ROOT / "logs" / "synthesis04_audit_and_s05" / "synthesis05_commit2_postfreeze_results0.json"
@@ -462,7 +465,7 @@ def build_commit2_unseen_holdout_rules(exclude_train: Sequence[S05RuleDescriptor
     enforcing `exclude=` disjointness against all Commit-1 `1D_ring_64` `tt32` values!
     """
     train_1d64_tt = {r.tt32 for r in exclude_train if r.topology_id == TOPOLOGY_1D_RING}
-    rng = random.Random("s05-commit2-unseen-holdout-rules-v1")
+    rng = random.Random("s05-commit2-unseen-holdout-rules-v2-unpeeked")
 
     # Remaining 112 ECA rules never seen on `1D_ring_64` in training:
     all_holdout_eca = [
@@ -1030,6 +1033,19 @@ def run_commit1_synthetic_self_checks(engine: CompiledS05WholeInputEngine) -> di
         f"Rule 30 must refuse both L1 and L2 with counterexamples (got status={cert.status})",
     )
 
+    # Partial level-1 L1 rule (`Rule 136`: `x[i] & x[i+1]`, `max_verified_level == 1`) at `T = 10^9`
+    # MUST strictly obey `jump_ops + literal_steps <= step_budget_cap` (catching the Commit-1 unbudgeted loop!):
+    tt_r136 = embed_3tap_tt8_on_taps(136, 1, 2, 3)
+    q_p1 = CS05QuerySpec(TOPOLOGY_1D_RING, 64, tt_r136, 0, 0x0F0F0F0F0F0F0F0F, 1_000_000_000, 2048)
+    engine.lib.s05_execute_policy_batch(
+        POLICY_PREPAID_COMPILE_ALL_PLUS_EVERY_4, ctypes.byref(q_p1), 1, 1, None, 0, None,
+        ctypes.byref(out_u64), ctypes.byref(out_st), ctypes.byref(bsum),
+    )
+    require_contract(
+        int(bsum.jump_ops_executed + bsum.literal_steps_executed) <= 2048 and int(out_st.value) == SOLVE_OK_EXACT and int(out_u64.value) == 0,
+        f"Partial level-1 L1 rule violated step_budget_cap or missed fixed point: jumps={bsum.jump_ops_executed}, steps={bsum.literal_steps_executed}",
+    )
+
     return {
         "mutated_stencil_rejected_rc": rc_mut_stencil,
         "out_of_mask_state_rejected_rc": rc_oob_bits,
@@ -1037,6 +1053,7 @@ def run_commit1_synthetic_self_checks(engine: CompiledS05WholeInputEngine) -> di
         "synthetic_r90_l1_30": True,
         "synthetic_4tap_l1_cex_to_l2_30": True,
         "synthetic_r30_l1_and_l2_cex_refusal": True,
+        "partial_level1_l1_huge_horizon_budget_guarded": True,
     }
 
 
@@ -1620,7 +1637,7 @@ def run_synthesis05_postfreeze_holdout(
         ordinary_unseen_horizons = [5, 19, 73, 311, 1277]
         claim1a_stream = _build_query_stream(
             holdout_rules, queries_per_rule=16, horizons=ordinary_unseen_horizons,
-            step_budget_cap=2000, seed_tag="s05-claim1a-check-isolation-v1",
+            step_budget_cap=2000, seed_tag="s05-claim1a-check-isolation-v2-unpeeked",
         )
         claim1a_policies = [
             POLICY_IR_BOUND_FAST_SCALAR_LITERAL,
@@ -1658,7 +1675,7 @@ def run_synthesis05_postfreeze_holdout(
                 queries_per_rule=q_per_rule,
                 horizons=mixed_unseen_horizons,
                 step_budget_cap=2048,
-                seed_tag=f"s05-claim2-q{q_per_rule}-v1",
+                seed_tag=f"s05-claim2-q{q_per_rule}-v2-unpeeked",
             )
             t_5p = _benchmark_policies_5proc_m3(
                 engine, stream_q, n_slots, all_eval_policies, tree_nodes, neural_weights, rounds_per_proc=rounds
