@@ -103,3 +103,9 @@ name = "Strict"
 
 [[lean_lib]]
 name = "StrictHistoryBridge"
+
+[[lean_lib]]
+name = "Overlap"
+
+[[lean_lib]]
+name = "OverlapArbitraryLength"

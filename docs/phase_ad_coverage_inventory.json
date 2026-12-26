@@ -10,7 +10,7 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 90,
+    "total_claims": 93,
     "by_theme": {
       "precision": 4,
       "phase_rotations": 2,
@@ -20,14 +20,14 @@
       "structured_models": 3,
       "mathematical_widths": 15,
       "arithmetic": 36,
-      "memory": 19
+      "memory": 22
     },
     "by_classification": {
-      "implemented": 23,
-      "independently_replayed": 25,
+      "implemented": 24,
+      "independently_replayed": 26,
       "incomplete": 2,
       "superseded": 12,
-      "failed": 18,
+      "failed": 19,
       "blocked": 2,
       "still_open": 8
     },
@@ -327,11 +327,12 @@
         "logs/research_2026_12_23ad_q",
         "logs/research_2026_12_24ad_19q",
         "logs/research_2026_12_24ad_21q",
-        "logs/research_2026_12_25ad_22q"
+        "logs/research_2026_12_25ad_22q",
+        "logs/research_2026_12_25ad_23q"
       ],
       "handoff_files": [],
       "claim_ledgers": [],
-      "remaining_gap": "Has 1 phase pytest file(s) and 5 log dir(s), mapped to representative study_*.py scripts without per-claim SHA-256 audit ledger or dedicated phase-Q handoff."
+      "remaining_gap": "Has 1 phase pytest file(s) and 6 log dir(s), mapped to representative study_*.py scripts without per-claim SHA-256 audit ledger or dedicated phase-Q handoff."
     },
     {
       "phase": "R",
@@ -587,7 +588,7 @@
     {
       "phase": "AD",
       "coverage_tier": "FULL_PER_CLAIM_MACHINE_AUDITED",
-      "test_files_count": 14,
+      "test_files_count": 15,
       "test_files": [
         "tests/test_phase_ad0_to_ad3.py",
         "tests/test_phase_ad4_to_ad9.py",
@@ -601,6 +602,7 @@
         "tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py",
         "tests/test_phase_ad_followup_ad21_ad23.py",
         "tests/test_phase_ad_followup_ad222q_and_ad223q.py",
+        "tests/test_phase_ad_followup_ad223q_and_ad224q.py",
         "tests/test_phase_ad_followup_ad24_ad25.py",
         "tests/test_phase_ad_followup_ad26q_to_ad29q.py"
       ],
@@ -621,7 +623,8 @@
         "docs/handoffs/2026-12-24-0-phase-ad216q-repairs-ad217q-and-ad218q.md",
         "docs/handoffs/2026-12-24-1-phase-ad218q-repairs-3b-and-ad219q-prototype.md",
         "docs/handoffs/2026-12-24-2-phase-ad219q-corrections-ad221q-and-ad222q.md",
-        "docs/handoffs/2026-12-25-0-phase-ad222q-temporal-cegis-and-ad223q-factorization.md"
+        "docs/handoffs/2026-12-25-0-phase-ad222q-temporal-cegis-and-ad223q-factorization.md",
+        "docs/handoffs/2026-12-25-1-phase-ad223q-comparison-and-ad224q-active-ambiguity.md"
       ],
       "claim_ledgers": [
         "docs/phase_ad_coverage_inventory.json"
@@ -2076,6 +2079,77 @@
       "historical_replacement": null,
       "owner": "Astra AD2.22-Q + Carbon Assumption/Automorphism/Economics Audit",
       "receipt_sha256": "09846544cc58006f33a1dbad38622fec0efa131bfb00fbd2d7915195d91cbab5"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP31_AD223Q_COMPARISON_BOUNDARY_HITTING_SET_AND_LEAN4_OVERLAP",
+      "theme": "memory",
+      "subtheme": "counterexample_history_overlap_factorization_and_arbitrary_length_lean4",
+      "phase": "AD",
+      "requested_experiment": "Replicate `AD223Q_Replay.zip` (`256` historical seeds, `12` observed + `4` held-back edges, `40,320` binary enumeration + `A/D` verdict ambiguity, `288 + 120` equivalence-query graphs, and `27` fresh transfer episodes across `K = 2..10`), instrument the true-history-only boundary, check whether single sides force a code under a stronger `20,160`-class learner, recheck the `6`-edge minimum with an independent algorithm, charge 6 transfer cost components vs equal-observation unselected clean samples, and extend `Overlap.lean` to arbitrary word length under an explicit partial-connectivity condition in Lean 4 (`4.19.0` & `4.33.0-rc2`).",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup31_ad223q_comparison_and_audit.py",
+        "llmopt/weightspace/phase_ad_followup33_receipt_bound_handoff_ad223q_ad224q.py",
+        "scratch/leancheck/Overlap.lean",
+        "scratch/leancheck/OverlapArbitraryLength.lean"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad223q_and_ad224q.py"
+      ],
+      "replay_command": "lake --dir scratch/leancheck build Overlap OverlapArbitraryLength && .venv/bin/python -O -m pytest tests/test_phase_ad_followup_ad223q_and_ad224q.py",
+      "receipt_path": "logs/research_2026_12_25ad_23q/phase_ad_followup31_ad223q_comparison_and_audit0.json",
+      "assumptions": "Failed-question counterexample histories kept strictly separate from full-graph equivalence queries; boundary telemetry rejects reset tags, report values, edge probabilities, and certified traces; `../axiom` untouched (`status: pending`).",
+      "evidence_tier": "CLEANROOM_REPLAY_INDEPENDENT_HITTING_SET_AND_DUAL_LEAN4_KERNEL",
+      "outcome": "Reproduced all `256` paired fits (`12` observed + `4` held-back edges, `0` interim wrong), `288 / 288` equivalence-query graphs (`41,701` queries, `41,413 / 65,304` positive edges, `0 / 120` controls), and `27 / 27` fresh transfers (`7,671` failures / `8,031` draws vs `23/27` and `24/27` unselected clean samples without `O(N^2)` table memory); proved under the stronger `20,160`-class learner that `rival`-only forces a unique code on `256 / 256` seeds while `actual`-only leaves `2` (`76` seeds) or `6` (`180` seeds) worlds and `bus`-only yields `0` shift worlds; quantified the `40,320`-bijection hierarchy (`2` exact \u2282 `8` ordered-equality \u2282 `48` verdict-compatible \u2282 `1,024` useful `[0,2,1,0]` codes), confirmed `0` 5-edge and `26` 6-edge sets via Pareto-antichain hitting-set B&B, proved `4^4 = 256 / 1,820 = 14.07%` uniform 12-edge fiber connectivity (`7.11x` counterexample bias), and proved `recursiveWordFactorization_arbitraryLength` in Lean `4.19.0` & `4.33.0-rc2` (`0` `sorry`).",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.23-Q + Carbon Stronger-Learner, Hitting-Set, & Lean 4 Arbitrary-Length Extension",
+      "receipt_sha256": "03cbf86cfb91588a97d23186a6d8ba7eca6bca573b60547864e5a7f1be512896"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP32_AD224Q_ACTIVE_AMBIGUITY_UNEQUAL_DEPTH_AND_TWO_WORLD_WITNESSES",
+      "theme": "memory",
+      "subtheme": "active_ambiguity_resolution_unequal_depth_factorization_and_impossibility_witnesses",
+      "phase": "AD",
+      "requested_experiment": "Freeze the `AD2.24-Q` active ambiguity-resolution learner (`07ba566d...`) in Commit 1 (`9bf9ee98`) strictly before unpacking `AD223Q_Replay.zip`; compare `random`, `balanced_split`, `worst_case_active`, and `fixed_offline_evidence` across directed membership probes (`u ->? v`, pos+neg) and feasible counterexample requests for whole-encoding recovery vs answering a single target equality question (`z(0) == z(3)`); recover independent unequal-depth histories (`B(2,3)xB(2,2)`, `B(2,4)xB(2,2)`, `B(3,3)xB(2,2)`); and certify unidentifiable coordinate queries with explicit two-world witnesses.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup32a_ad224q_active_ambiguity_freeze.py",
+        "llmopt/weightspace/phase_ad_followup32b_ad224q_postfreeze_evaluation.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad223q_and_ad224q.py"
+      ],
+      "replay_command": ".venv/bin/python -O -m llmopt.weightspace.phase_ad_followup32b_ad224q_postfreeze_evaluation && .venv/bin/python -O -m pytest tests/test_phase_ad_followup_ad223q_and_ad224q.py",
+      "receipt_path": "logs/research_2026_12_25ad_23q/phase_ad_followup32b_ad224q_postfreeze_evaluation0.json",
+      "assumptions": "Solver frozen prior to unpacking `AD223Q_Replay.zip` and evaluating `64`-shuffle panels; 6-edge positive teaching set excluded from cold-start policies (`ceil(log2(20,160)) = 15` worst-case binary tree floor); every impossibility claim requires two observation-consistent worlds disagreeing on the target.",
+      "evidence_tier": "PRE_UNPACK_COMMIT_LOCKED_AND_EXACT_TWO_WORLD_CERTIFIED",
+      "outcome": "Across `64` shuffled 8-token graphs, active `balanced_split` and `worst_case_active` strictly reduced membership probes over `random` and `fixed_offline_evidence`, and Goal-B single-equality stopping (`z(0) == z(3)`) halted early with significantly fewer probes than full `20,160 -> 1` encoding recovery; uniform-multiplicity multi-stream overlap factorization recovered `24 / 24` `mixed` `B(2,3)xB(2,2)` (`32`-token), `12 / 12` `B(2,4)xB(2,2)` (`64`-token), and `12 / 12` coprime `B(3,3)xB(2,2)` (`108`-token) unequal-depth graphs (`0 / 96` false accepts on unstructured controls); and `4 / 4` unidentifiable coordinate regimes were certified with explicit two-world witnesses.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/weightspace)",
+      "receipt_sha256": "127d557c85a7def162b168326c6ac9abd0c09cbd8cbd4d57c648c61cf16ca605"
+    },
+    {
+      "claim_id": "CLM_AD223Q_AD224Q_SINGLE_SIDE_VERDICT_6QUERY_COLDSTART_AND_GAUGE_IMPOSSIBILITY_NEGATIVES",
+      "theme": "memory",
+      "subtheme": "verdict_ambiguity_coldstart_lower_bound_and_cross_stream_shear_gauge",
+      "phase": "AD",
+      "requested_experiment": "Test whether binary pass/fail verdicts on all `128` fixed questions uniquely identify the 8-token codebook, whether `actual`-only or `delivered`-only counterexample traces determine the code, whether the `6`-edge positive teaching set yields a `6`-query cold-start policy, whether `41,701`-query equivalence recovery is sparse, or whether shorter-stream coordinates in unequal-depth `B(2,3)xB(2,2)` are uniquely identifiable without cross-stream shear ambiguity.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup31_ad223q_comparison_and_audit.py",
+        "llmopt/weightspace/phase_ad_followup32b_ad224q_postfreeze_evaluation.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad223q_and_ad224q.py"
+      ],
+      "replay_command": ".venv/bin/python -O -m pytest tests/test_phase_ad_followup_ad223q_and_ad224q.py",
+      "receipt_path": "logs/research_2026_12_25ad_23q/phase_ad_followup32b_ad224q_postfreeze_evaluation0.json",
+      "assumptions": "Exact `40,320`-bijection enumeration and constructive two-world automorphism witnesses.",
+      "evidence_tier": "EXACT_COMBINATORIAL_LOWER_BOUND_AND_TWO_WORLD_COUNTEREXAMPLES",
+      "outcome": "FAILED / HONEST NEGATIVES & IMPOSSIBILITIES PRESERVED: (1) All `128` pass/fail verdicts still leave `48` bijections (`24` mod global rename, disagreeing on `z(A) == z(D)`), `actual`-only leaves `2` or `6` classes on `256 / 256` seeds even under an exhaustive learner (`0 / 256` under recursive union-find), and `delivered`-only leaves `0` consistent shift worlds on `256 / 256` seeds; (2) `20,160 > 2^14` forbids any `< 15`-query worst-case cold-start binary membership policy (`6` positive edges requires an informed teacher); (3) equivalence-query recovery consumes `41,413 / 65,304` (`63.4%`) positive edges (non-sparse) and exploratory counterexample transfer allocates `O(N^2)` table memory; (4) four unidentifiable coordinate queries (`U1` absolute bit under `0<->1`, `U2` `z` vs `x` under undirected edges, `U3` stream swap in `B(2,3)^2`, and `U4` additive cross-stream shear `(b_0,b_1) <-> (b_0^a_0, b_1^a_1)` in unequal-depth `B(2,3)xB(2,2)`) are proved impossible via observation-identical two-world witnesses.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.23-Q + Carbon Stronger-Learner & Gauge-Shear Audit",
+      "receipt_sha256": "127d557c85a7def162b168326c6ac9abd0c09cbd8cbd4d57c648c61cf16ca605"
     },
     {
       "claim_id": "CLM_AD221Q_AD222Q_PACKET_ONLY_COHERENT_BLINDNESS_AND_AVERAGE_RISK_RARE_BRANCH_NEGATIVES",
