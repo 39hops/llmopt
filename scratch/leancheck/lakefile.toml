@@ -97,3 +97,9 @@ name = "Warning"
 
 [[lean_lib]]
 name = "IsolatedPulseNecessity"
+
+[[lean_lib]]
+name = "Strict"
+
+[[lean_lib]]
+name = "StrictHistoryBridge"

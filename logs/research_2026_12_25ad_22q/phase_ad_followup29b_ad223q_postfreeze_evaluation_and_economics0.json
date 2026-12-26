@@ -1,0 +1,654 @@
+{
+  "schema_version": "phase_ad_followup29b_ad223q_postfreeze_evaluation_and_economics.v1",
+  "commit1_29a_freeze_verification": {
+    "solver_source_sha256": "4c9f07a5251c9d2d5e873f67e55d7c4f1faa51667cc3ee81b5ab23fe668cbde0",
+    "matches_commit1_29a_receipt": true
+  },
+  "fresh_alphabets_K3_and_K4_and_coordinate_contradictions": {
+    "K=3": {
+      "num_anonymous_tokens": 27,
+      "shuffles_evaluated": 16,
+      "shuffles_factorized_ok": 16,
+      "strict_lead_0210_invariant_and_certified": 16,
+      "shared_canonical_deadline_sum_certified": 16,
+      "mean_factorization_wall_ms": 0.0608,
+      "mean_verification_wall_ms": 0.6554,
+      "coordinate_ambiguity_and_contradiction_audit": {
+        "indistinguishable_coordinate_systems_count": 2,
+        "strict_lead_public_0210_equality_rule": {
+          "contradictory_decisions": false,
+          "action": "CERTIFIED_INVARIANT_DECISION"
+        },
+        "deadline_cyclic_sum_yz_mod_K": {
+          "contradictory_decisions": false,
+          "action": "CERTIFIED_INVARIANT_DECISION",
+          "distinct_partition_count": 1,
+          "sample_witness_cells": null
+        },
+        "asymmetric_y_plus_2z_mod_K": {
+          "contradictory_decisions": false,
+          "action": "CERTIFIED_INVARIANT_DECISION",
+          "distinct_partition_count": 1,
+          "sample_witness_cells": null
+        }
+      }
+    },
+    "K=4": {
+      "num_anonymous_tokens": 64,
+      "shuffles_evaluated": 16,
+      "shuffles_factorized_ok": 16,
+      "strict_lead_0210_invariant_and_certified": 16,
+      "shared_canonical_deadline_sum_certified": 16,
+      "mean_factorization_wall_ms": 0.2033,
+      "mean_verification_wall_ms": 3.0376,
+      "coordinate_ambiguity_and_contradiction_audit": {
+        "indistinguishable_coordinate_systems_count": 6,
+        "strict_lead_public_0210_equality_rule": {
+          "contradictory_decisions": false,
+          "action": "CERTIFIED_INVARIANT_DECISION"
+        },
+        "deadline_cyclic_sum_yz_mod_K": {
+          "contradictory_decisions": true,
+          "action": "ABSTAIN_CONTRADICTORY_COORDINATE_DECISIONS",
+          "distinct_partition_count": 3,
+          "sample_witness_cells": [
+            [
+              0,
+              4,
+              3,
+              1
+            ],
+            [
+              0,
+              7,
+              2,
+              3
+            ],
+            [
+              0,
+              9,
+              1,
+              2
+            ],
+            [
+              0,
+              12,
+              3,
+              2
+            ],
+            [
+              0,
+              13,
+              2,
+              3
+            ],
+            [
+              0,
+              17,
+              3,
+              2
+            ]
+          ]
+        },
+        "asymmetric_y_plus_2z_mod_K": {
+          "contradictory_decisions": true,
+          "action": "ABSTAIN_CONTRADICTORY_COORDINATE_DECISIONS",
+          "distinct_partition_count": 3,
+          "sample_witness_cells": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              4,
+              1,
+              2
+            ],
+            [
+              0,
+              5,
+              3,
+              0
+            ],
+            [
+              0,
+              7,
+              2,
+              1
+            ],
+            [
+              0,
+              11,
+              1,
+              3
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "non_product_and_missing_symbol_fail_closed_abstentions": {
+    "non_product_7token_quotient": {
+      "status": "ABSTAIN_NON_CUBIC_TOKEN_COUNT",
+      "K": null,
+      "witness": {
+        "kind": "NON_PRODUCT_CARDINALITY",
+        "num_tokens": 7,
+        "nearest_cube": 8
+      }
+    },
+    "non_product_8token_degree_skew": {
+      "status": "ABSTAIN_NON_PRODUCT_TOKENIZATION",
+      "K": 2,
+      "witness": {
+        "kind": "DEGREE_EXCEEDS_PRODUCT_SHIFT_BOUND",
+        "token": 0,
+        "out_neighbors": [
+          0,
+          1,
+          4
+        ],
+        "in_neighbors": [
+          0,
+          1
+        ],
+        "max_allowed_degree": 2
+      }
+    },
+    "non_product_8token_2regular_circulant": {
+      "status": "ABSTAIN_NON_PRODUCT_TOKENIZATION",
+      "K": 2,
+      "witness": {
+        "kind": "OUT2_FIBER_DECOMPOSITION_MISMATCH",
+        "expected_K_classes_of_size": [
+          2,
+          4
+        ],
+        "observed_class_count": 8,
+        "sample_fibers": [
+          {
+            "out2_size": 3,
+            "fiber_tokens_count": 1,
+            "sample_token": 0
+          },
+          {
+            "out2_size": 3,
+            "fiber_tokens_count": 1,
+            "sample_token": 1
+          },
+          {
+            "out2_size": 3,
+            "fiber_tokens_count": 1,
+            "sample_token": 2
+          },
+          {
+            "out2_size": 3,
+            "fiber_tokens_count": 1,
+            "sample_token": 3
+          }
+        ]
+      }
+    },
+    "missing_symbols_K2_competing_embeddings": {
+      "status": "MULTIPLE_COMPETING_FACTORIZATIONS",
+      "competing_count": 8,
+      "two_embedding_witness": {
+        "kind": "TWO_COMPETING_COORDINATE_EMBEDDINGS",
+        "embedding_a": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "embedding_b": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "underdetermined_tokens": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "decision_consistency_action": "ABSTAIN_CONTRADICTORY_COORDINATE_DECISIONS",
+      "contradictory_cells_sample": [
+        [
+          0,
+          6,
+          1,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          1
+        ]
+      ]
+    },
+    "missing_symbols_K3_unobserved_symbol2": {
+      "status": "ABSTAIN_MISSING_SYMBOLS_UNDERDETERMINED",
+      "K": 3,
+      "witness": {
+        "kind": "INCOMPLETE_TRANSITION_DEGREES",
+        "underdetermined_tokens_count": 27,
+        "sample_underdetermined_tokens": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "phase_shifts_one_sided_feedback_and_observation_delays": {
+    "announced_odd_tick_phase_transfer": {
+      "strict_lead_0210_ok": true,
+      "deadline_sum_yz_ok": true,
+      "unannounced_phase_shift_behavior": "FALSE_ALARM_ON_CLEAN_STREAM_AT_TICK_1"
+    },
+    "observation_reply_delay_matrix_K3": {
+      "Delta=0": {
+        "0210_r3_strict_lead_ok": true,
+        "0210_r3_deadline_ok": true,
+        "sum_yz_rK_deadline_ok": true,
+        "full_truth_r27_strict_lead_ok": true,
+        "full_truth_r27_deadline_ok": true,
+        "smallest_failing_trace_0210_strict_lead": null,
+        "smallest_failing_trace_sum_deadline": null
+      },
+      "Delta=1": {
+        "0210_r3_strict_lead_ok": false,
+        "0210_r3_deadline_ok": true,
+        "sum_yz_rK_deadline_ok": true,
+        "full_truth_r27_strict_lead_ok": false,
+        "full_truth_r27_deadline_ok": true,
+        "smallest_failing_trace_0210_strict_lead": {
+          "ok": false,
+          "Ticks": 3,
+          "onset_b": 1,
+          "failing_trace_report_pulse_nominal": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              9
+            ],
+            [
+              3,
+              0,
+              3
+            ]
+          ]
+        },
+        "smallest_failing_trace_sum_deadline": null
+      },
+      "Delta=2": {
+        "0210_r3_strict_lead_ok": false,
+        "0210_r3_deadline_ok": false,
+        "sum_yz_rK_deadline_ok": false,
+        "full_truth_r27_strict_lead_ok": false,
+        "full_truth_r27_deadline_ok": false,
+        "smallest_failing_trace_0210_strict_lead": {
+          "ok": false,
+          "Ticks": 2,
+          "onset_b": 0,
+          "failing_trace_report_pulse_nominal": [
+            [
+              9,
+              0,
+              9
+            ],
+            [
+              3,
+              0,
+              3
+            ]
+          ]
+        },
+        "smallest_failing_trace_sum_deadline": {
+          "ok": false,
+          "Ticks": 4,
+          "onset_b": 1,
+          "failing_trace_report_pulse_nominal": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              9
+            ],
+            [
+              3,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "xy_vs_yz_delay1_asymmetry_K3": {
+      "xy_mod_3_deadline_Delta0_ok": true,
+      "xy_mod_3_deadline_Delta1_ok": false,
+      "yz_mod_3_deadline_Delta1_ok": true,
+      "xy_Delta1_smallest_failing_trace": {
+        "ok": false,
+        "Ticks": 3,
+        "onset_b": 0,
+        "failing_trace_report_pulse_nominal": [
+          [
+            9,
+            0,
+            9
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "one_sided_feedback_ablation": {
+      "nominal_only_feedback": {
+        "learned_table": "constant_0 (r=1)",
+        "nominal_false_alarm_rate": 0.0,
+        "pulse_veto_rate": 0.0,
+        "failure_mode": "COLLAPSES_TO_PERMISSIVE_NO_OP"
+      },
+      "pulse_only_feedback": {
+        "learned_policy": "stateless_overlap_mismatch_alarm",
+        "single_fault_nominal_false_alarm_rate": 1.0,
+        "pulse_veto_rate": 1.0,
+        "failure_mode": "VIOLATES_PERMIT_ONE_NOMINAL_FAULT_SILENCE"
+      },
+      "paired_pulse_vs_nominal_counterexamples": {
+        "nominal_false_alarm_rate": 0.0,
+        "pulse_veto_rate": 1.0
+      }
+    }
+  },
+  "four_way_baselines_and_6component_economics": {
+    "K=2": {
+      "baselines": {
+        "1_explicit_field_alignment_hints": {
+          "supplied_field_alignment": true,
+          "certified": true,
+          "verifier_calls": 1,
+          "verifier_wall_ms": 0.073
+        },
+        "2_ad223q_anonymous_debruijn_factorization_lift": {
+          "supplied_field_alignment": false,
+          "certified_public_0210_r3": true,
+          "certified_static_yz_rK2": true,
+          "verifier_calls_per_rule": 1,
+          "setup_factorization_wall_ms": 0.02,
+          "verifier_wall_ms": 0.039
+        },
+        "3_train_from_scratch_cegis_no_factorization": {
+          "certified_within_400_verifier_calls": true,
+          "verifier_calls": 25,
+          "proposer_hypotheses_scored": 338,
+          "wall_ms": 2.117,
+          "unfactorized_table_variables_C_times_D": 64,
+          "factorized_4entry_lift_cells": 4
+        },
+        "4_random_frozen_3trit_rules_64_trials": {
+          "trials": 64,
+          "certified_count": 0
+        }
+      },
+      "economics_192tick_episode": {
+        "public_conditioned_0210_when_producer_lacks_bus_must_pay_return_path": {
+          "mathematical_response_alphabet_r": 3,
+          "measured_6component_economics": {
+            "return_path_to_trusted_producer_bits_per_episode": 288,
+            "clock_and_synchronization_bits_per_episode": 192,
+            "trusted_reply_bits_per_episode": 192,
+            "total_wire_side_channel_bits_per_episode": 480,
+            "retained_history_bytes": 2,
+            "verifier_calls": 1,
+            "verifier_wall_ms": 0.039,
+            "setup_factorization_wall_ms": 0.02
+          }
+        },
+        "fixed_static_yz_pair_zero_return_path": {
+          "mathematical_response_alphabet_r": 4,
+          "measured_6component_economics": {
+            "return_path_to_trusted_producer_bits_per_episode": 0,
+            "clock_and_synchronization_bits_per_episode": 192,
+            "trusted_reply_bits_per_episode": 192,
+            "total_wire_side_channel_bits_per_episode": 192,
+            "retained_history_bytes": 2,
+            "verifier_calls": 1,
+            "verifier_wall_ms": 0.045,
+            "setup_factorization_wall_ms": 0.02
+          }
+        }
+      }
+    },
+    "K=3": {
+      "baselines": {
+        "1_explicit_field_alignment_hints": {
+          "supplied_field_alignment": true,
+          "certified": true,
+          "verifier_calls": 1,
+          "verifier_wall_ms": 0.613
+        },
+        "2_ad223q_anonymous_debruijn_factorization_lift": {
+          "supplied_field_alignment": false,
+          "certified_public_0210_r3": true,
+          "certified_static_yz_rK2": true,
+          "verifier_calls_per_rule": 1,
+          "setup_factorization_wall_ms": 0.095,
+          "verifier_wall_ms": 0.319
+        },
+        "3_train_from_scratch_cegis_no_factorization": {
+          "certified_within_400_verifier_calls": true,
+          "verifier_calls": 138,
+          "proposer_hypotheses_scored": 10020,
+          "wall_ms": 200.026,
+          "unfactorized_table_variables_C_times_D": 729,
+          "factorized_4entry_lift_cells": 4
+        },
+        "4_random_frozen_3trit_rules_64_trials": {
+          "trials": 64,
+          "certified_count": 0
+        }
+      },
+      "economics_192tick_episode": {
+        "public_conditioned_0210_when_producer_lacks_bus_must_pay_return_path": {
+          "mathematical_response_alphabet_r": 3,
+          "measured_6component_economics": {
+            "return_path_to_trusted_producer_bits_per_episode": 480,
+            "clock_and_synchronization_bits_per_episode": 192,
+            "trusted_reply_bits_per_episode": 192,
+            "total_wire_side_channel_bits_per_episode": 672,
+            "retained_history_bytes": 4,
+            "verifier_calls": 1,
+            "verifier_wall_ms": 0.319,
+            "setup_factorization_wall_ms": 0.095
+          }
+        },
+        "fixed_static_yz_pair_zero_return_path": {
+          "mathematical_response_alphabet_r": 9,
+          "measured_6component_economics": {
+            "return_path_to_trusted_producer_bits_per_episode": 0,
+            "clock_and_synchronization_bits_per_episode": 192,
+            "trusted_reply_bits_per_episode": 384,
+            "total_wire_side_channel_bits_per_episode": 384,
+            "retained_history_bytes": 4,
+            "verifier_calls": 1,
+            "verifier_wall_ms": 0.287,
+            "setup_factorization_wall_ms": 0.095
+          }
+        }
+      }
+    },
+    "K=4": {
+      "baselines": {
+        "1_explicit_field_alignment_hints": {
+          "supplied_field_alignment": true,
+          "certified": true,
+          "verifier_calls": 1,
+          "verifier_wall_ms": 3.203
+        },
+        "2_ad223q_anonymous_debruijn_factorization_lift": {
+          "supplied_field_alignment": false,
+          "certified_public_0210_r3": true,
+          "certified_static_yz_rK2": true,
+          "verifier_calls_per_rule": 1,
+          "setup_factorization_wall_ms": 0.178,
+          "verifier_wall_ms": 1.628
+        },
+        "3_train_from_scratch_cegis_no_factorization": {
+          "certified_within_400_verifier_calls": false,
+          "verifier_calls": 400,
+          "proposer_hypotheses_scored": 85471,
+          "wall_ms": 4647.968,
+          "unfactorized_table_variables_C_times_D": 4096,
+          "factorized_4entry_lift_cells": 4
+        },
+        "4_random_frozen_3trit_rules_64_trials": {
+          "trials": 64,
+          "certified_count": 0
+        }
+      },
+      "economics_192tick_episode": {
+        "public_conditioned_0210_when_producer_lacks_bus_must_pay_return_path": {
+          "mathematical_response_alphabet_r": 3,
+          "measured_6component_economics": {
+            "return_path_to_trusted_producer_bits_per_episode": 576,
+            "clock_and_synchronization_bits_per_episode": 192,
+            "trusted_reply_bits_per_episode": 192,
+            "total_wire_side_channel_bits_per_episode": 768,
+            "retained_history_bytes": 6,
+            "verifier_calls": 1,
+            "verifier_wall_ms": 1.628,
+            "setup_factorization_wall_ms": 0.178
+          }
+        },
+        "fixed_static_yz_pair_zero_return_path": {
+          "mathematical_response_alphabet_r": 16,
+          "measured_6component_economics": {
+            "return_path_to_trusted_producer_bits_per_episode": 0,
+            "clock_and_synchronization_bits_per_episode": 192,
+            "trusted_reply_bits_per_episode": 384,
+            "total_wire_side_channel_bits_per_episode": 384,
+            "retained_history_bytes": 6,
+            "verifier_calls": 1,
+            "verifier_wall_ms": 1.346,
+            "setup_factorization_wall_ms": 0.178
+          }
+        }
+      }
+    }
+  },
+  "total_wall_ms": 5014.724
+}

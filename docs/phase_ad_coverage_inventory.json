@@ -10,7 +10,7 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 87,
+    "total_claims": 90,
     "by_theme": {
       "precision": 4,
       "phase_rotations": 2,
@@ -20,14 +20,14 @@
       "structured_models": 3,
       "mathematical_widths": 15,
       "arithmetic": 36,
-      "memory": 16
+      "memory": 19
     },
     "by_classification": {
       "implemented": 23,
-      "independently_replayed": 24,
+      "independently_replayed": 25,
       "incomplete": 2,
-      "superseded": 11,
-      "failed": 17,
+      "superseded": 12,
+      "failed": 18,
       "blocked": 2,
       "still_open": 8
     },
@@ -326,11 +326,12 @@
         "logs/research_2026_12_15q",
         "logs/research_2026_12_23ad_q",
         "logs/research_2026_12_24ad_19q",
-        "logs/research_2026_12_24ad_21q"
+        "logs/research_2026_12_24ad_21q",
+        "logs/research_2026_12_25ad_22q"
       ],
       "handoff_files": [],
       "claim_ledgers": [],
-      "remaining_gap": "Has 1 phase pytest file(s) and 4 log dir(s), mapped to representative study_*.py scripts without per-claim SHA-256 audit ledger or dedicated phase-Q handoff."
+      "remaining_gap": "Has 1 phase pytest file(s) and 5 log dir(s), mapped to representative study_*.py scripts without per-claim SHA-256 audit ledger or dedicated phase-Q handoff."
     },
     {
       "phase": "R",
@@ -586,7 +587,7 @@
     {
       "phase": "AD",
       "coverage_tier": "FULL_PER_CLAIM_MACHINE_AUDITED",
-      "test_files_count": 13,
+      "test_files_count": 14,
       "test_files": [
         "tests/test_phase_ad0_to_ad3.py",
         "tests/test_phase_ad4_to_ad9.py",
@@ -599,6 +600,7 @@
         "tests/test_phase_ad_followup_ad218q_repairs_3b_and_ad219q.py",
         "tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py",
         "tests/test_phase_ad_followup_ad21_ad23.py",
+        "tests/test_phase_ad_followup_ad222q_and_ad223q.py",
         "tests/test_phase_ad_followup_ad24_ad25.py",
         "tests/test_phase_ad_followup_ad26q_to_ad29q.py"
       ],
@@ -618,7 +620,8 @@
         "docs/handoffs/2026-12-23-5-phase-ad215q-billion-horizon-replication-and-ad216q.md",
         "docs/handoffs/2026-12-24-0-phase-ad216q-repairs-ad217q-and-ad218q.md",
         "docs/handoffs/2026-12-24-1-phase-ad218q-repairs-3b-and-ad219q-prototype.md",
-        "docs/handoffs/2026-12-24-2-phase-ad219q-corrections-ad221q-and-ad222q.md"
+        "docs/handoffs/2026-12-24-2-phase-ad219q-corrections-ad221q-and-ad222q.md",
+        "docs/handoffs/2026-12-25-0-phase-ad222q-temporal-cegis-and-ad223q-factorization.md"
       ],
       "claim_ledgers": [
         "docs/phase_ad_coverage_inventory.json"
@@ -1994,13 +1997,85 @@
       ],
       "replay_command": ".venv/bin/pytest tests/test_phase_ad_followup_ad219q_corrections_ad221q_and_ad222q.py",
       "receipt_path": "logs/research_2026_12_24ad_21q/phase_ad_followup26b_ad221q_pair_verifier_and_ad222q_study0.json",
-      "assumptions": "Finite anonymous world sets with explicit 6-component cost law (`clock`, `query_description`, `producer_state`, `control_dispatch`, `storage`, `alert_service` + error penalty); every guarantee backed by exhaustive zero-pair proof or minimal indistinguishable pair.",
-      "evidence_tier": "FROZEN_SOURCE_DIGEST_AND_EXACT_PAIR_CERTIFIED",
-      "outcome": "Verified `0` output shortcuts across `F1..F5` (`1/1` injected shortcut trap exposed); minimax CEGIS discovered unnamed `0x69` (3-bit parity) on `F1` (`0` unresolved pairs) and solved `12 / 12` fresh post-freeze permuted-latent tasks; belief-conditioned `adaptive_belief_conditioned_1bit` solved odd-cycle `F2` (`0` unresolved pairs) where static and alternating are impossible; `abstaining_certified_zero_error_policy` won unobservable `F4` without paying sensor/clock/producer overhead; and `self_contained_zero_signal` won `F5` at zero external bandwidth.",
+      "assumptions": "Historical `26a`/`26b` receipts preserved immutable: `F1` in `26a` was the static 3D hypercube `Q_3` single-bit-flip conflict task (`1` unique bipartition `{0x69, 0x96}`, distinct from the temporal two-packet pulse), and `_cegis_learn_unnamed_static_question` sorted `(f_wp, cex_unres, m)` by full-world score first (`[0, 105]` in `1` round, valid only as an oracle baseline).",
+      "evidence_tier": "SUPERSEDED_PROPOSER_ISOLATION_AND_TASK_LABELING",
+      "outcome": "SUPERSEDED by `CLM_AD_FOLLOWUP28_AD222Q_REPAIRS_TEMPORAL_CEGIS_AND_LEAN4_STRICT_BRIDGE` (historical `d2bd391d...` and `610b4027...` receipts preserved untouched): separated `F1_StaticCube3_SingleBitFlipConflict` (`7`-round pure counterexample path `[0, 1, 2, 6, 9, 22, 41, 105]`) from `TemporalTwoPacketPulse_EvenTickProbe` (`3` partitions `{x^y, y^z, x^y^z}`), isolated `propose_from_clauses_only` behind an unreported-world canary test, and replaced repeated-witness stopping with exact accumulated-clause `UNSAT`.",
+      "classification": "superseded",
+      "historical_replacement": "CLM_AD_FOLLOWUP28_AD222Q_REPAIRS_TEMPORAL_CEGIS_AND_LEAN4_STRICT_BRIDGE",
+      "owner": "Carbon (llmopt/weightspace)",
+      "receipt_sha256": "610b4027dee513792fb59f2e47a64b48375089d08dc40ada101c006c2f3468b0"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP28_AD222Q_REPAIRS_TEMPORAL_CEGIS_AND_LEAN4_STRICT_BRIDGE",
+      "theme": "memory",
+      "subtheme": "isolated_temporal_cegis_response_minima_and_lean4_full_history_bridge",
+      "phase": "AD",
+      "requested_experiment": "Repair `718c1057` (`26a/26b`) static-cube vs temporal-pulse labeling, full-world proposer leakage (`[0, 105]` `1` round vs `[0, 1, 2, 6, 9, 22, 41, 105]` `7` rounds), and infeasible `UNSAT` certification; freeze an independent temporal two-packet-pulse CEGIS implementation in Commit 1 (`3fb0aef8`) before opening `AD222Q_Replay.zip` scripts/findings/`Strict.lean`; replicate all `256` shuffles (`41000..41255`), `K = 2..6` `K / 2` & `K^2 / 3` minima, and `K = 2..10` `[0, 2, 1, 0]` transfer; and formalize the stream-to-local reduction bridging `Strict.lean` to full infinite histories in Lean 4 (`4.19.0` & `4.33.0-rc2`).",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup28a_ad222q_repairs_and_temporal_cegis_freeze.py",
+        "llmopt/weightspace/phase_ad_followup28b_ad222q_comparison_assumptions_and_scale.py",
+        "llmopt/weightspace/phase_ad_followup30_receipt_bound_handoff_ad222q_ad223q.py",
+        "scratch/leancheck/Strict.lean",
+        "scratch/leancheck/StrictHistoryBridge.lean"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad222q_and_ad223q.py"
+      ],
+      "replay_command": "lake --dir scratch/leancheck build Strict StrictHistoryBridge && .venv/bin/python -O -m pytest tests/test_phase_ad_followup_ad222q_and_ad223q.py",
+      "receipt_path": "logs/research_2026_12_25ad_22q/phase_ad_followup28b_ad222q_comparison_assumptions_and_scale0.json",
+      "assumptions": "Clean reset `(zero, zero)`, even-tick query clock, synchronized public packet, `>= 2` clean packets between nominal faults, and extra supplied 3-field coordinate alignments + equality tests for the compact `[0, 2, 1, 0]` transfer; `propose_from_clauses_only` sees zero world tables or hidden labels.",
+      "evidence_tier": "PRECOMPARISON_COMMIT_LOCKED_AND_DUAL_LEAN4_KERNEL_VERIFIED",
+      "outcome": "Pre-unseal Commit 1 (`3fb0aef8`) independently recovered `{x^y, y^z, x^y^z}` across `256 / 256` shuffles (`8` refutations + `3` certified = `11` verifier calls on seed `41000`) and exact `K / 2` (deadline) & `K^2 / 3` (strict lead) minima for `K = 2, 3`; post-unseal replay matched `AD222Q_Replay` (`Counter({8: 138, 9: 26, 10: 32, 11: 60})`, `[128, 96, 48, 24, 12, 10, 5, 4, 3]`, `K = 2..6` minima, and `[0, 2, 1, 0]` across `K = 2..10` up to `18,200` pair states / `2,810,000` transitions), re-audited `F1..F5` under zero-leakage clause `UNSAT`, and proved `strictLeadFullHistory_iff_separates` over arbitrary `A : Type` in Lean `4.19.0` (`-DwarningAsError=true`) and `4.33.0-rc2` (`0` `sorry`).",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.22-Q + Carbon Pre-Comparison CEGIS & Lean 4 Full-History Bridge",
+      "receipt_sha256": "981bc24899d77927823c4de87a3069872a9c06f2d84bcd3be2b85250bc07cc33"
+    },
+    {
+      "claim_id": "CLM_AD_FOLLOWUP29_AD223Q_ANONYMOUS_FACTORIZATION_AND_6TERM_ECONOMICS",
+      "theme": "memory",
+      "subtheme": "anonymous_debruijn_token_factorization_and_return_path_economics",
+      "phase": "AD",
+      "requested_experiment": "Remove supplied field alignment in `AD2.23-Q`: freeze `infer_anonymous_token_factorization` (`4c9f07a5...`) in Commit 1 (`3fb0aef8`) before testing fresh alphabets (`K = 3, 4`), non-product tokenizations, missing symbols, shifted tick phases, one-sided feedback, observation reply delays (`Delta in {0, 1, 2}`), 4-way baselines, coordinate-automorphism contradictions, and separated 6-component economics.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup29a_ad223q_anonymous_factorization_freeze.py",
+        "llmopt/weightspace/phase_ad_followup29b_ad223q_postfreeze_evaluation_and_economics.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad222q_and_ad223q.py"
+      ],
+      "replay_command": ".venv/bin/python -O -m llmopt.weightspace.phase_ad_followup29b_ad223q_postfreeze_evaluation_and_economics && .venv/bin/python -O -m pytest tests/test_phase_ad_followup_ad222q_and_ad223q.py",
+      "receipt_path": "logs/research_2026_12_25ad_22q/phase_ad_followup29b_ad223q_postfreeze_evaluation_and_economics0.json",
+      "assumptions": "Solver frozen prior to `K = 3, 4` and stress regimes; mathematical response alphabet `r` kept strictly separate from 6-component measured wire/compute economics.",
+      "evidence_tier": "PRE_FROZEN_SOLVER_EXACT_PAIR_PRODUCT_AND_6TERM_PRICED",
+      "outcome": "Recovered exact 3-field de Bruijn coordinates from anonymous clean transitions alone across `16 / 16` shuffles at `K = 3` (`27` tokens, `0.095 ms` setup, `2` automorphisms `= Aut(Z_3)`) and `16 / 16` at `K = 4` (`64` tokens, `0.178 ms` setup + `1.628 ms` verify, `1` verifier call vs `400` calls / `4,647.97 ms` uncertified for unfactorized scratch CEGIS and `0 / 64` random rules), verified announced odd-tick phase transfer, abstained fail-closed with concrete witnesses on all non-product (`7`-token quotient, `8`-token degree-skew, `8`-token `2`-regular circulant) and missing-symbol graphs, and quantified the 6-component return-path cost.",
       "classification": "implemented",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/weightspace)",
-      "receipt_sha256": "610b4027dee513792fb59f2e47a64b48375089d08dc40ada101c006c2f3468b0"
+      "receipt_sha256": "09846544cc58006f33a1dbad38622fec0efa131bfb00fbd2d7915195d91cbab5"
+    },
+    {
+      "claim_id": "CLM_AD222Q_AD223Q_FIVE_ASSUMPTION_BREAKS_DELAY_AND_AUTOMORPHISM_NEGATIVES",
+      "theme": "memory",
+      "subtheme": "temporal_assumption_failures_delay_collapse_and_z4_automorphism_clash",
+      "phase": "AD",
+      "requested_experiment": "Test whether `AD2.22-Q` / `AD2.23-Q` strict-lead and deadline guarantees survive breaking `reset`, `field_alignment`, `clock`, `synchronization`, or `permit_one_nominal_fault`, whether one-sided feedback or reply delays `Delta in {1, 2}` preserve early/deadline warning, whether `Z_4` linear sum `(y + z) mod 4` is invariant across anonymous `K = 4` shift-graph automorphisms, or whether `r = 3` `[0, 2, 1, 0]` beats `r = K^2` static `(y, z)` in wire bits when the producer lacks the public bus.",
+      "code_paths": [
+        "llmopt/weightspace/phase_ad_followup28b_ad222q_comparison_assumptions_and_scale.py",
+        "llmopt/weightspace/phase_ad_followup29b_ad223q_postfreeze_evaluation_and_economics.py"
+      ],
+      "test_paths": [
+        "tests/test_phase_ad_followup_ad222q_and_ad223q.py"
+      ],
+      "replay_command": ".venv/bin/python -O -m pytest tests/test_phase_ad_followup_ad222q_and_ad223q.py",
+      "receipt_path": "logs/research_2026_12_25ad_22q/phase_ad_followup29b_ad223q_postfreeze_evaluation_and_economics0.json",
+      "assumptions": "Constructive finite trace and pair-product closure counterexamples.",
+      "evidence_tier": "CONSTRUCTIVE_MINIMAL_TRACE_AND_AUTOMORPHISM_NEGATIVES",
+      "outcome": "FAILED / HONEST NEGATIVES & BOUNDARIES PRESERVED: (1) Minimal `1..4`-tick traces break all 5 assumptions (`reset` `1/2` ticks, `field_alignment` `2/3` ticks, `clock` `2/4` ticks, `synchronization` `3` ticks, `permit_one_nominal_fault` `1/3/2` ticks); (2) one-sided feedback collapses (`nominal_only` `0%` pulse detection, `pulse_only` `100%` single-fault false alarms), `(x + y) mod 3` fails deadline at `Delta = 1` (`3` ticks), no `r <= 27` achieves strict lead at `Delta = 1`, and no `r <= 27` meets deadline at `Delta = 2` (`4` ticks); (3) at `K = 4`, `|S_3| = 6 > |Aut(Z_4)| = 2` splits `(y + z) mod 4` into `3` contradictory partitions across indistinguishable coordinate systems; (4) when the producer lacks the public report, `r = 3` `[0, 2, 1, 0]` costs `2x` MORE wire bits at `K = 4` (`768` vs `384` bits/episode) due to `576` consumer->producer return-path bits.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Astra AD2.22-Q + Carbon Assumption/Automorphism/Economics Audit",
+      "receipt_sha256": "09846544cc58006f33a1dbad38622fec0efa131bfb00fbd2d7915195d91cbab5"
     },
     {
       "claim_id": "CLM_AD221Q_AD222Q_PACKET_ONLY_COHERENT_BLINDNESS_AND_AVERAGE_RISK_RARE_BRANCH_NEGATIVES",

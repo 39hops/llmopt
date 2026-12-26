@@ -1,0 +1,646 @@
+{
+  "schema_version": "phase_ad_followup28b_ad222q_comparison_assumptions_and_scale.v1",
+  "post_unseal_comparison_against_ad222q_replay": {
+    "pre_unseal_28a_seed_41000_refutations_and_verifier_calls": [
+      8,
+      11
+    ],
+    "pre_unseal_28a_256_shuffles_recovered_exact_three": 256,
+    "pre_unseal_28a_total_hypotheses_scored": 171753,
+    "replay_priority_proposer_256_shuffles_refutation_histogram": {
+      "8": 138,
+      "9": 26,
+      "10": 32,
+      "11": 60
+    },
+    "replay_priority_seed_41000_survivor_trajectory": [
+      128,
+      96,
+      48,
+      24,
+      12,
+      10,
+      5,
+      4,
+      3
+    ],
+    "replay_priority_seed_41000_certified_pair_product_states": [
+      28,
+      28,
+      40
+    ],
+    "replay_priority_total_verifier_calls_across_256_shuffles": 3086,
+    "replay_priority_total_hypotheses_scored_across_256_shuffles": 48941
+  },
+  "zero_leakage_static_f1_to_f5_reaudit": {
+    "families_reaudit": {
+      "F1_AnonymousIsolatedPulse_StaticParityEmergence": {
+        "zero_bit_r1_sufficient": false,
+        "static_1bit_zero_error_feasible": true,
+        "static_1bit_verifier_calls": 6,
+        "static_1bit_hypotheses_scored": 111,
+        "static_1bit_certified_table": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "static_1bit_infeasibility_proof": null,
+        "adaptive_1bit_zero_error_feasible": true,
+        "adaptive_1bit_verifier_calls": 17,
+        "adaptive_1bit_hypotheses_scored": 189
+      },
+      "F2_OddCycleFibers_AdaptiveBeatsStatic": {
+        "zero_bit_r1_sufficient": false,
+        "static_1bit_zero_error_feasible": false,
+        "static_1bit_verifier_calls": 3,
+        "static_1bit_hypotheses_scored": 135,
+        "static_1bit_certified_table": null,
+        "static_1bit_infeasibility_proof": "ACCUMULATED_CLAUSE_UNSAT_AFTER_3_COUNTEREXAMPLES",
+        "adaptive_1bit_zero_error_feasible": true,
+        "adaptive_1bit_verifier_calls": 7,
+        "adaptive_1bit_hypotheses_scored": 37
+      },
+      "F3_SkewedPrior_AverageVsWorstCaseDivergence": {
+        "zero_bit_r1_sufficient": false,
+        "static_1bit_zero_error_feasible": false,
+        "static_1bit_verifier_calls": 6,
+        "static_1bit_hypotheses_scored": 191,
+        "static_1bit_certified_table": null,
+        "static_1bit_infeasibility_proof": "ACCUMULATED_CLAUSE_UNSAT_AFTER_6_COUNTEREXAMPLES",
+        "adaptive_1bit_zero_error_feasible": false,
+        "adaptive_1bit_verifier_calls": 6,
+        "adaptive_1bit_hypotheses_scored": 191
+      },
+      "F4_OrthogonalHiddenBit_NoQuestionCanHelp": {
+        "zero_bit_r1_sufficient": false,
+        "static_1bit_zero_error_feasible": false,
+        "static_1bit_verifier_calls": 1,
+        "static_1bit_hypotheses_scored": 1,
+        "static_1bit_certified_table": null,
+        "static_1bit_infeasibility_proof": "EMPTY_CLAUSE_IDENTICAL_LATENT_REGISTER_IMPOSSIBILITY",
+        "adaptive_1bit_zero_error_feasible": false,
+        "adaptive_1bit_verifier_calls": 1,
+        "adaptive_1bit_hypotheses_scored": 1
+      },
+      "F5_SelfContainedPublicSufficient_ZeroExternalSignal": {
+        "zero_bit_r1_sufficient": true,
+        "static_1bit_zero_error_feasible": true,
+        "static_1bit_verifier_calls": 1,
+        "static_1bit_hypotheses_scored": 1,
+        "static_1bit_certified_table": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "static_1bit_infeasibility_proof": null,
+        "adaptive_1bit_zero_error_feasible": true,
+        "adaptive_1bit_verifier_calls": 1,
+        "adaptive_1bit_hypotheses_scored": 1
+      }
+    },
+    "canary_isolation_check": {
+      "proposer_signature_accepts_worlds_or_labels": false,
+      "prefix_clause_output": {
+        "status": "SAT",
+        "proposal_row0": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypotheses_scored": 4
+      }
+    }
+  },
+  "k2_to_k6_minima_and_k2_to_k10_lifted_transfer": {
+    "k2_to_k6_minima_and_pair_closure": {
+      "K=2": {
+        "deadline_fixed_min_r": 2,
+        "deadline_fixed_reachable_pair_states": 28,
+        "deadline_public_min_r": 2,
+        "deadline_public_reachable_pair_states": 28,
+        "strict_lead_fixed_min_r": 4,
+        "strict_lead_fixed_reachable_pair_states": 24,
+        "strict_lead_public_min_r": 3,
+        "strict_lead_public_reachable_pair_states": 24
+      },
+      "K=3": {
+        "deadline_fixed_min_r": 3,
+        "deadline_fixed_reachable_pair_states": 126,
+        "deadline_public_min_r": 2,
+        "deadline_public_reachable_pair_states": 162,
+        "strict_lead_fixed_min_r": 9,
+        "strict_lead_fixed_reachable_pair_states": 108,
+        "strict_lead_public_min_r": 3,
+        "strict_lead_public_reachable_pair_states": 126
+      },
+      "K=4": {
+        "deadline_fixed_min_r": 4,
+        "deadline_fixed_reachable_pair_states": 368,
+        "deadline_public_min_r": 2,
+        "deadline_public_reachable_pair_states": 560,
+        "strict_lead_fixed_min_r": 16,
+        "strict_lead_fixed_reachable_pair_states": 320,
+        "strict_lead_public_min_r": 3,
+        "strict_lead_public_reachable_pair_states": 416
+      },
+      "K=5": {
+        "deadline_fixed_min_r": 5,
+        "deadline_fixed_reachable_pair_states": 850,
+        "deadline_public_min_r": 2,
+        "deadline_public_reachable_pair_states": 1450,
+        "strict_lead_fixed_min_r": 25,
+        "strict_lead_fixed_reachable_pair_states": 750,
+        "strict_lead_public_min_r": 3,
+        "strict_lead_public_reachable_pair_states": 1050
+      },
+      "K=6": {
+        "deadline_fixed_min_r": 6,
+        "deadline_fixed_reachable_pair_states": 1692,
+        "deadline_public_min_r": 2,
+        "deadline_public_reachable_pair_states": 3132,
+        "strict_lead_fixed_min_r": 36,
+        "strict_lead_fixed_reachable_pair_states": 1512,
+        "strict_lead_public_min_r": 3,
+        "strict_lead_public_reachable_pair_states": 2232
+      }
+    },
+    "lifted_table_0210_transfer_k2_to_k10": {
+      "frozen_table": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "selected_fields": [
+        1,
+        2
+      ],
+      "extra_structural_assumptions_used": [
+        "supplied_3field_coordinate_alignment_for_public_and_trusted_tokens",
+        "exact_per_field_symbol_equality_predicates_p_j_ne_t_j"
+      ],
+      "total_transfer_verification_ms": 613.904,
+      "per_K": {
+        "K=2": {
+          "reachable_pair_states": 24,
+          "candidate_transitions_checked": 144
+        },
+        "K=3": {
+          "reachable_pair_states": 126,
+          "candidate_transitions_checked": 1782
+        },
+        "K=4": {
+          "reachable_pair_states": 416,
+          "candidate_transitions_checked": 10496
+        },
+        "K=5": {
+          "reachable_pair_states": 1050,
+          "candidate_transitions_checked": 41250
+        },
+        "K=6": {
+          "reachable_pair_states": 2232,
+          "candidate_transitions_checked": 125712
+        },
+        "K=7": {
+          "reachable_pair_states": 4214,
+          "candidate_transitions_checked": 321734
+        },
+        "K=8": {
+          "reachable_pair_states": 7296,
+          "candidate_transitions_checked": 724992
+        },
+        "K=9": {
+          "reachable_pair_states": 11826,
+          "candidate_transitions_checked": 1482786
+        },
+        "K=10": {
+          "reachable_pair_states": 18200,
+          "candidate_transitions_checked": 2810000
+        }
+      }
+    }
+  },
+  "independent_28a_verifier_cross_check_K4_0210": {
+    "ok": true,
+    "reachable_clean_prefix_product_states": 33
+  },
+  "five_assumption_breaking_minimal_traces": {
+    "1_reset_broken": {
+      "controller_1tick_clean_failure": {
+        "ticks": 1,
+        "true_bits": [
+          1,
+          0,
+          0
+        ],
+        "wire_packets": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "controller_init_memory": "pair(0, 0)",
+        "emitted_vs_true_at_t0": [
+          0,
+          1
+        ]
+      },
+      "strict_lead_2tick_unpinned_twin": {
+        "ticks": 2,
+        "onset_b": 0,
+        "wire_packets": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "pulse_true_bits": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "unpinned_nominal_twin_bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "nominal_fault_ticks": [
+          0
+        ],
+        "even_tick_0_replies_pulse_vs_nominal": [
+          1,
+          1
+        ]
+      }
+    },
+    "2_field_alignment_broken": {
+      "strict_lead_0210_2tick_failure": {
+        "ticks": 2,
+        "misaligned_swap": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "wire_packets": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "pulse_true_bits": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "nominal_twin_bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "even_tick_0_replies_pulse_vs_nominal": [
+          0,
+          0
+        ]
+      },
+      "deadline_yz_3tick_failure": {
+        "ticks": 3,
+        "misaligned_swap": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "wire_packets": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "pulse_true_bits": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "nominal_twin_bits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nominal_fault_ticks": [
+          2
+        ],
+        "even_ticks_0_and_2_replies_pulse_vs_nominal": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "3_clock_broken": {
+      "phase_slip_1tick_clean_false_alarm": {
+        "ticks": 2,
+        "clean_true_bits": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "fault_count": 0,
+        "slipped_odd_t1_reply_vs_expected_even_t0": [
+          0,
+          1
+        ]
+      },
+      "period_3_clock_deadline_miss": {
+        "ticks": 4,
+        "onset_b": 1,
+        "probed_ticks": [
+          0,
+          3
+        ],
+        "wire_packets": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "pulse_true_bits": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "nominal_twin_bits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nominal_fault_ticks": [
+          3
+        ],
+        "probed_yz_replies_pulse_vs_nominal": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "4_synchronization_broken": {
+      "reply_lag_1tick_deadline_miss": {
+        "ticks": 3,
+        "onset_b": 0,
+        "rule": "x ^ y",
+        "wire_packets": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "pulse_true_bits": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "nominal_twin_bits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "replies_available_by_deadline_t2": [
+          {
+            "probed_at": 0,
+            "arrived_at": 1,
+            "val": 0
+          }
+        ],
+        "separating_t2_reply_arrives_late_at_t3": {
+          "probed_at": 2,
+          "arrived_at": 3,
+          "val": 1
+        }
+      },
+      "public_bus_1tick_skew_clean_false_alarm": {
+        "ticks": 3,
+        "rule": "[0, 2, 1, 0] with (w_t, true_{t-1})",
+        "clean_true_bits": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "fault_count": 0,
+        "skewed_reply_at_t2_vs_expected_clean": [
+          2,
+          0
+        ]
+      }
+    },
+    "5_permit_one_nominal_fault_broken": {
+      "forbid_single_nominal_fault_1tick_false_alarm": {
+        "ticks": 1,
+        "nominal_true_bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wire_packets": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "nominal_fault_ticks": [
+          0
+        ],
+        "stateless_0210_reply_triggers_false_alarm": 1
+      },
+      "cooldown_1_permits_two_faults_in_3ticks_controller_error": {
+        "ticks": 3,
+        "nominal_true_bits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wire_packets": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "nominal_fault_ticks": [
+          0,
+          2
+        ],
+        "controller_outputs_vs_true": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "cooldown_0_permits_two_adjacent_faults_universal_collapse": {
+        "strict_lead_ticks": 2,
+        "deadline_ticks": 3,
+        "onset_b": 0,
+        "pulse_true_bits": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "identical_nominal_twin_bits": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "nominal_fault_ticks": [
+          0,
+          1
+        ],
+        "breaks_every_response_alphabet_r": true
+      }
+    }
+  },
+  "lean4_bridge_verification": {
+    "strict_lean_path": "scratch/leancheck/Strict.lean",
+    "strict_history_bridge_lean_path": "scratch/leancheck/StrictHistoryBridge.lean",
+    "toolchains_verified": [
+      "leanprover/lean4:v4.19.0 (-DwarningAsError=true)",
+      "leanprover/lean4:v4.33.0-rc2"
+    ],
+    "custom_axioms_or_sorry": 0
+  },
+  "total_wall_ms": 892.197
+}
