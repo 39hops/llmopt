@@ -89,6 +89,17 @@ TOPOLOGY_1D_RING = 0
 TOPOLOGY_COUPLED_2LANE_UNTWISTED = 1
 TOPOLOGY_COUPLED_2LANE_TWISTED_MOBIUS = 2
 TOPOLOGY_2D_TORUS_8X8 = 3
+TOPOLOGY_2D_SHIFTED_BRICK_7X9 = 4
+TOPOLOGY_3D_TORUS_4X4X4 = 5
+
+L1_WINDOW_NARROW_S2 = 0
+L1_WINDOW_STRIDE3 = 1
+L1_WINDOW_FULL_PRIMARY = 2
+
+HISTORICAL_S05_COMMIT1B_GIT_SHA = "8a65977c7238ff6f5a5638da3c2184978ffb3028"
+PINNED_S05_COMMIT1B_SELF_DIGEST = "eff397d6adfc78287cee6b0dc13dd8a2de7e14f8da478cba716b86fe233a32d4"
+PINNED_S05_COMMIT1B_INT_TREE_SHA256 = "96c4ab7917d6fda8a91575e0aa12585909d581f096c10e203c060125297f8035"
+PINNED_S05_COMMIT1B_NEURAL_SHA256 = "fa325354953475b8c16621ffbe43db356eb072b8e44589f53c2da5edac5cc7a9"
 
 SHORTCUT_UNTRIED = 0
 SHORTCUT_CLOSED_L1 = 1
@@ -146,15 +157,27 @@ class CS05ShortcutDiscoveryCert(ctypes.Structure):
         ("cone2_size", ctypes.c_int32),
         ("max_verified_level", ctypes.c_int32),
         ("l1_failed", ctypes.c_int32),
+        ("l1_stalled_later", ctypes.c_int32),
+        ("l1_verified_levels", ctypes.c_int32),
+        ("l1_first_obstruction_level", ctypes.c_int32),
+        ("l1_window_mode_used", ctypes.c_int32),
+        ("l1_layouts_tested", ctypes.c_int32),
         ("l1_best_stride", ctypes.c_int32),
         ("l1_best_offset", ctypes.c_int32),
         ("l1_cex_pattern_a", ctypes.c_uint32),
         ("l1_cex_pattern_b", ctypes.c_uint32),
+        ("l1_rej_stride", ctypes.c_int8 * 24),
+        ("l1_rej_offset", ctypes.c_int8 * 24),
+        ("l1_rej_cex_a", ctypes.c_uint32 * 24),
+        ("l1_rej_cex_b", ctypes.c_uint32 * 24),
+        ("l1_rej_count", ctypes.c_int32),
+        ("l1_union_validator_checks", ctypes.c_int32),
         ("l2_essential_tap_count", ctypes.c_int32),
         ("l2_essential_cone_mask", ctypes.c_uint32),
         ("l2_failed_nonlinearity", ctypes.c_int32),
         ("nl_cex_u", ctypes.c_uint32),
         ("nl_cex_v", ctypes.c_uint32),
+        ("l1_level_verified", ctypes.c_uint8 * 31),
         ("l1_tt8", ctypes.c_uint8 * 31),
         ("l1_offset", ctypes.c_int8 * 31),
         ("l1_stride", ctypes.c_int8 * 31),
@@ -192,6 +215,8 @@ class CS05BatchSummary(ctypes.Structure):
         ("l2_closures_discovered", ctypes.c_uint64),
         ("counterexample_refusals", ctypes.c_uint64),
         ("elapsed_wall_ns", ctypes.c_double),
+        ("warm_api_wall_ns", ctypes.c_double),
+        ("cold_api_wall_ns", ctypes.c_double),
     ]
 
 
@@ -222,7 +247,7 @@ def make_canonical_s05_ir_spec(topology_id: int, num_cells: int) -> CS05Topology
     spec.topology_id = topology_id
     spec.num_cells = num_cells
     if topology_id == TOPOLOGY_1D_RING:
-        require_contract(num_cells in (64, 61, 59), f"Unsupported 1D ring width: {num_cells}")
+        require_contract(num_cells in (64, 61, 59, 53), f"Unsupported 1D ring width: {num_cells}")
         spec.primary_period = num_cells
         spec.secondary_period = 1
         spec.twist_flag = 0
@@ -245,6 +270,18 @@ def make_canonical_s05_ir_spec(topology_id: int, num_cells: int) -> CS05Topology
         spec.secondary_period = 8
         spec.twist_flag = 0
         offs = (-1, 0, 1, -8, 8)
+    elif topology_id == TOPOLOGY_2D_SHIFTED_BRICK_7X9:
+        require_contract(num_cells == 63, "2D 7x9 shifted brick torus requires num_cells == 63")
+        spec.primary_period = 7
+        spec.secondary_period = 9
+        spec.twist_flag = 2
+        offs = (-1, 0, 1, -7, 8)
+    elif topology_id == TOPOLOGY_3D_TORUS_4X4X4:
+        require_contract(num_cells == 64, "3D 4x4x4 torus requires num_cells == 64")
+        spec.primary_period = 4
+        spec.secondary_period = 16
+        spec.twist_flag = 0
+        offs = (-1, 0, 1, 4, 16)
     else:
         raise EngineContractError(f"Unknown topology_id: {topology_id}")
     for i, v in enumerate(offs):
@@ -338,6 +375,57 @@ class CompiledS05WholeInputEngine:
             ctypes.POINTER(CS05ShortcutDiscoveryCert),
         ]
         self.lib.s05_discover_shortcut_l1_to_l2.restype = ctypes.c_int32
+
+        self.lib.s05_discover_shortcut_l1_to_l2_ex.argtypes = [
+            ctypes.POINTER(CS05TopologyIRSpec),
+            ctypes.c_uint32,
+            ctypes.c_int32,
+            ctypes.c_int32,
+            ctypes.POINTER(CS05ShortcutDiscoveryCert),
+        ]
+        self.lib.s05_discover_shortcut_l1_to_l2_ex.restype = ctypes.c_int32
+
+        self.lib.s05_workspace_create.argtypes = [ctypes.c_int32]
+        self.lib.s05_workspace_create.restype = ctypes.c_void_p
+
+        self.lib.s05_workspace_reset.argtypes = [ctypes.c_void_p, ctypes.c_int32]
+        self.lib.s05_workspace_reset.restype = None
+
+        self.lib.s05_workspace_destroy.argtypes = [ctypes.c_void_p]
+        self.lib.s05_workspace_destroy.restype = None
+
+        self.lib.s05_execute_policy_batch_ws.argtypes = [
+            ctypes.c_void_p,
+            ctypes.c_int32,
+            ctypes.c_int32,
+            ctypes.c_int32,
+            ctypes.POINTER(CS05QuerySpec),
+            ctypes.c_int32,
+            ctypes.c_int32,
+            ctypes.POINTER(CS05LearnedIntTreeNode),
+            ctypes.c_int32,
+            ctypes.POINTER(CS05NeuralPolicyWeights),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_int32),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(CS05BatchSummary),
+        ]
+        self.lib.s05_execute_policy_batch_ws.restype = ctypes.c_int32
+
+        self.lib.s05_execute_factorial_batch.argtypes = [
+            ctypes.c_void_p,
+            ctypes.c_int32,
+            ctypes.c_int32,
+            ctypes.c_int32,
+            ctypes.POINTER(CS05QuerySpec),
+            ctypes.c_int32,
+            ctypes.c_int32,
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_int32),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(CS05BatchSummary),
+        ]
+        self.lib.s05_execute_factorial_batch.restype = ctypes.c_int32
 
         self.lib.s05_execute_policy_batch.argtypes = [
             ctypes.c_int32,
@@ -1353,18 +1441,27 @@ def _verify_and_summarize_policy_stream(
 def evaluate_claim3_autonomous_shortcut_discovery(
     engine: CompiledS05WholeInputEngine,
     holdout_rules: Sequence[S05RuleDescriptor],
+    *,
+    l1_window_mode: int = L1_WINDOW_NARROW_S2,
 ) -> dict[str, Any]:
-    """Claim 3: Evaluates `L1 -> Local Collision Counterexample -> L2 -> 4-Point Nonlinearity Counterexample`
-    across all 156 unseen `(topology, tt32)` rules, independently verifying EVERY counterexample witness,
-    EVERY billion-step (`10^9` and `2^30`) `L1`/`L2` jump against independent GF(2) matrix binary
-    exponentiation, and `100%` 1-bit operator mutation rejection!
+    """Evaluates supplied-grammar `L1` vs supplied GF(2)-affine fallback `L2` across unseen rules:
+      - Separates `closed_in_L1_level_30`, `partial_L1_stalled_later`, `L2_after_initial_L1_failure`,
+        `L2_after_later_L1_stall`, and `both_L1_and_L2_refused_with_cex`.
+      - Independently validates every emitted level-1 `L1` table over the FULL union
+        `U = C_2(0) U {cL, cC, cR}` BEFORE running mutation checks.
+      - Independently verifies ALL rejected `(s, b)` layouts in `cert.l1_rej_*` (complete all-layout
+        proof objects) whenever `cert.l1_failed == 1`.
     """
     by_topology: dict[str, dict[str, int]] = {}
-    l1_closed_count = 0
-    l2_discovered_after_l1_cex_count = 0
+    l1_closed_30_count = 0
+    l1_partial_stalled_count = 0
+    l2_after_initial_l1_fail_count = 0
+    l2_after_later_l1_stall_count = 0
     both_refused_with_cex_count = 0
 
     l1_counterexamples_independently_verified = 0
+    all_layout_rejection_certificates_verified = 0
+    l1_union_cone_tables_validated_before_mutation = 0
     nl_4pt_counterexamples_independently_verified = 0
     billion_step_gf2_matrix_verifications = 0
     mutations_tested = 0
@@ -1375,23 +1472,28 @@ def evaluate_claim3_autonomous_shortcut_discovery(
     for slot, r in enumerate(holdout_rules):
         by_topology.setdefault(
             r.topology_name,
-            {"total_rules": 0, "closed_in_L1": 0, "L1_failed_discovered_L2": 0, "refused_both_with_cex": 0},
+            {
+                "total_rules": 0,
+                "closed_in_L1_level_30": 0,
+                "partial_L1_stalled": 0,
+                "L2_after_initial_L1_failure": 0,
+                "L2_after_later_L1_stall": 0,
+                "refused_both_with_cex": 0,
+            },
         )
         by_topology[r.topology_name]["total_rules"] += 1
 
         spec = make_canonical_s05_ir_spec(r.topology_id, r.num_cells)
         cert = CS05ShortcutDiscoveryCert()
-        rc = int(engine.lib.s05_discover_shortcut_l1_to_l2(ctypes.byref(spec), r.tt32, 0, ctypes.byref(cert)))
+        rc = int(
+            engine.lib.s05_discover_shortcut_l1_to_l2_ex(
+                ctypes.byref(spec), r.tt32, 0, int(l1_window_mode), ctypes.byref(cert)
+            )
+        )
         require_contract(rc == 0, f"Discovery failed on slot {slot} rc={rc}")
 
-        # Reconstruct active 2-step cone of cell 0 in Python using ONLY the independent per-cell step simulator
-        # to verify counterexamples with ZERO shared bit-parallel code!
-        # Step-1 active neighbors of cell 0:
-        f1_0 = int(engine.lib.s05_independent_reference_step_per_cell(r.topology_id, r.num_cells, r.tt32, 0)) & 1
         cone_cells: list[int] = []
-        # Match C++ `build_active_2step_cone_cell0` active 1-step tap detection & 2-step union:
-        # Rather than relying on cone index ordering for witness checks unless aligned, let's reconstruct
-        # the exact C++ `cone` order from the known 5-tap topological indices so we test the exact emitted bitmasks!
+
         def _taps_of(c_idx: int) -> list[int]:
             if r.topology_id == TOPOLOGY_1D_RING:
                 n = r.num_cells
@@ -1402,8 +1504,22 @@ def evaluate_claim3_autonomous_shortcut_discovery(
                 return [ln * 32 + ((x - 1) % 32), ln * 32 + x, ln * 32 + ((x + 1) % 32), ol * 32 + x, ol * 32 + ((x + 1) % 32)]
             if r.topology_id == TOPOLOGY_COUPLED_2LANE_TWISTED_MOBIUS:
                 return [(c_idx - 1) % 62, c_idx, (c_idx + 1) % 62, (c_idx + 31) % 62, (c_idx + 33) % 62]
-            y, x = divmod(c_idx, 8)
-            return [y * 8 + ((x - 1) % 8), y * 8 + x, y * 8 + ((x + 1) % 8), ((y - 1) % 8) * 8 + x, ((y + 1) % 8) * 8 + x]
+            if r.topology_id == TOPOLOGY_2D_TORUS_8X8:
+                y, x = divmod(c_idx, 8)
+                return [y * 8 + ((x - 1) % 8), y * 8 + x, y * 8 + ((x + 1) % 8), ((y - 1) % 8) * 8 + x, ((y + 1) % 8) * 8 + x]
+            if r.topology_id == TOPOLOGY_2D_SHIFTED_BRICK_7X9:
+                y, x = divmod(c_idx, 7)
+                return [y * 7 + ((x - 1) % 7), y * 7 + x, y * 7 + ((x + 1) % 7), ((y - 1) % 9) * 7 + x, ((y + 1) % 9) * 7 + ((x + 1) % 7)]
+            z = c_idx // 16
+            y = (c_idx // 4) % 4
+            x = c_idx % 4
+            return [
+                16 * z + 4 * y + ((x - 1) % 4),
+                c_idx,
+                16 * z + 4 * y + ((x + 1) % 4),
+                16 * z + 4 * ((y + 1) % 4) + x,
+                16 * ((z + 1) % 4) + 4 * y + x,
+            ]
 
         act5 = 0
         for t in range(5):
@@ -1444,9 +1560,13 @@ def evaluate_claim3_autonomous_shortcut_discovery(
                 return delta % 32
             if r.topology_id == TOPOLOGY_COUPLED_2LANE_TWISTED_MOBIUS:
                 return delta % 62
-            return delta % 8
+            if r.topology_id == TOPOLOGY_2D_TORUS_8X8:
+                return delta % 8
+            if r.topology_id == TOPOLOGY_2D_SHIFTED_BRICK_7X9:
+                return delta % 7
+            return delta % 4
 
-        # Verify L1 counterexample whenever `cert.l1_failed == 1`:
+        # Verify representative L1 counterexample AND all-layout rejection proof whenever `cert.l1_failed == 1`:
         if int(cert.l1_failed) == 1:
             wA = _scatter_mask(int(cert.l1_cex_pattern_a))
             wB = _scatter_mask(int(cert.l1_cex_pattern_b))
@@ -1463,6 +1583,24 @@ def evaluate_claim3_autonomous_shortcut_discovery(
             )
             l1_counterexamples_independently_verified += 1
 
+            expected_rej = 15 if l1_window_mode == L1_WINDOW_NARROW_S2 else (20 if l1_window_mode == L1_WINDOW_STRIDE3 else int(cert.l1_rej_count))
+            require_contract(
+                int(cert.l1_rej_count) == expected_rej,
+                f"Expected {expected_rej} all-layout rejection witnesses, got {cert.l1_rej_count}",
+            )
+            for r_k in range(int(cert.l1_rej_count)):
+                rk_s = int(cert.l1_rej_stride[r_k])
+                rk_b = int(cert.l1_rej_offset[r_k])
+                rk_wA = _scatter_mask(int(cert.l1_rej_cex_a[r_k]))
+                rk_wB = _scatter_mask(int(cert.l1_rej_cex_b[r_k]))
+                rk_cells = (_primary_cell(rk_b - rk_s), _primary_cell(rk_b), _primary_cell(rk_b + rk_s))
+                require_contract(
+                    tuple((rk_wA >> c) & 1 for c in rk_cells) == tuple((rk_wB >> c) & 1 for c in rk_cells)
+                    and _indep_f2_bit0(rk_wA) != _indep_f2_bit0(rk_wB),
+                    f"All-layout rejection witness {r_k} invalid on slot {slot}",
+                )
+            all_layout_rejection_certificates_verified += 1
+
         # Verify 4-point GF(2) nonlinearity counterexample whenever `cert.l2_failed_nonlinearity == 1`:
         if int(cert.l2_failed_nonlinearity) == 1:
             u_w = _scatter_mask(int(cert.nl_cex_u))
@@ -1474,38 +1612,63 @@ def evaluate_claim3_autonomous_shortcut_discovery(
             )
             nl_4pt_counterexamples_independently_verified += 1
 
-        # Classify & verify billion-step execution + 1-bit operator mutations!
+        # Classify & verify full union-cone accuracy BEFORE mutation tests!
         if int(cert.status) == SHORTCUT_CLOSED_L1:
-            l1_closed_count += 1
-            by_topology[r.topology_name]["closed_in_L1"] += 1
-            # Test 1-bit truth-table mutation on `l1_tt8[1]` -> must disagree with true `F^2` on at least 1 cone input!
+            if int(cert.l1_verified_levels) == 30:
+                l1_closed_30_count += 1
+                by_topology[r.topology_name]["closed_in_L1_level_30"] += 1
+            else:
+                l1_partial_stalled_count += 1
+                by_topology[r.topology_name]["partial_L1_stalled"] += 1
+
             g8 = int(cert.l1_tt8[1])
             b_off = int(cert.l1_offset[1])
             s_str = int(cert.l1_stride[1])
             cL, cC, cR = _primary_cell(b_off - s_str), _primary_cell(b_off), _primary_cell(b_off + s_str)
+            union_cells = list(cone_cells)
+            for c_read in (cL, cC, cR):
+                if c_read not in union_cells:
+                    union_cells.append(c_read)
+
+            # 1. Independently validate original `g8` over ALL `2^|U|` states of `U = C_2(0) U {cL, cC, cR}` FIRST!
             reachable_pats = set()
-            for m_test in range(1 << len(cone_cells)):
-                w_t = _scatter_mask(m_test)
-                pat = (((w_t >> cL) & 1) << 2) | (((w_t >> cC) & 1) << 1) | ((w_t >> cR) & 1)
+            for mu in range(1 << len(union_cells)):
+                w_u = 0
+                for j_u, c_u in enumerate(union_cells):
+                    if (mu >> j_u) & 1:
+                        w_u |= (1 << c_u)
+                pat = (((w_u >> cL) & 1) << 2) | (((w_u >> cC) & 1) << 1) | ((w_u >> cR) & 1)
                 reachable_pats.add(pat)
+                require_contract(
+                    ((g8 >> pat) & 1) == _indep_f2_bit0(w_u),
+                    f"Emitted L1 table failed union-cone validation on slot {slot} at w=0x{w_u:x}",
+                )
+            l1_union_cone_tables_validated_before_mutation += 1
+
+            # 2. Only AFTER union-cone validation succeeds, test 1-bit reachable mutations on `U`:
             for pat in sorted(reachable_pats):
                 mutations_tested += 1
                 mut_g8 = g8 ^ (1 << pat)
-                # Verify local cone rejects `mut_g8`:
                 rejected = False
-                for m_test in range(1 << len(cone_cells)):
-                    w_t = _scatter_mask(m_test)
-                    p_t = (((w_t >> cL) & 1) << 2) | (((w_t >> cC) & 1) << 1) | ((w_t >> cR) & 1)
-                    if ((mut_g8 >> p_t) & 1) != _indep_f2_bit0(w_t):
+                for mu in range(1 << len(union_cells)):
+                    w_u = 0
+                    for j_u, c_u in enumerate(union_cells):
+                        if (mu >> j_u) & 1:
+                            w_u |= (1 << c_u)
+                    p_t = (((w_u >> cL) & 1) << 2) | (((w_u >> cC) & 1) << 1) | ((w_u >> cR) & 1)
+                    if ((mut_g8 >> p_t) & 1) != _indep_f2_bit0(w_u):
                         rejected = True
                         break
                 if rejected:
                     mutations_rejected += 1
         elif int(cert.status) == SHORTCUT_L1_FAILED_DISCOVERED_L2:
-            l2_discovered_after_l1_cex_count += 1
-            by_topology[r.topology_name]["L1_failed_discovered_L2"] += 1
-            # Verify `T = 1,000,000,000` and `T = 2^30 = 1,073,741,824` via `POLICY_PREPAID_COMPILE_ALL_PLUS_EVERY_4`
-            # against independent GF(2) matrix binary powering (`s05_independent_gf2_matrix_power_eval`)!
+            if int(cert.l1_failed) == 1:
+                l2_after_initial_l1_fail_count += 1
+                by_topology[r.topology_name]["L2_after_initial_L1_failure"] += 1
+            else:
+                l2_after_later_l1_stall_count += 1
+                by_topology[r.topology_name]["L2_after_later_L1_stall"] += 1
+
             test_states = generate_initial_states(r.num_cells, 4, f"s05-claim3-huge-{slot}")
             for st_h in test_states:
                 for T_huge in (1_000_000_000, 1 << 30):
@@ -1513,9 +1676,12 @@ def evaluate_claim3_autonomous_shortcut_discovery(
                     out_s = ctypes.c_uint64(0)
                     out_st = ctypes.c_int32(0)
                     bsum = CS05BatchSummary()
-                    engine.lib.s05_execute_policy_batch(
-                        POLICY_PREPAID_COMPILE_ALL_PLUS_EVERY_4, ctypes.byref(q_h), 1, 1, None, 0, None,
-                        ctypes.byref(out_s), ctypes.byref(out_st), ctypes.byref(bsum),
+                    rc_b = int(
+                        engine.lib.s05_execute_policy_batch_ws(
+                            None, POLICY_PREPAID_COMPILE_ALL_PLUS_EVERY_4, int(l1_window_mode), 0,
+                            ctypes.byref(q_h), 1, 1, None, 0, None,
+                            ctypes.byref(out_s), ctypes.byref(out_st), None, ctypes.byref(bsum),
+                        )
                     )
                     out_mat = ctypes.c_uint64(0)
                     mrc = int(
@@ -1524,12 +1690,11 @@ def evaluate_claim3_autonomous_shortcut_discovery(
                         )
                     )
                     require_contract(
-                        mrc == 0 and out_st.value == SOLVE_OK_EXACT and out_s.value == out_mat.value,
+                        rc_b == 0 and mrc == 0 and out_st.value == SOLVE_OK_EXACT and out_s.value == out_mat.value,
                         f"Billion-step L2 mismatch on slot {slot} ({r.topology_name}) at T={T_huge}!",
                     )
                     billion_step_gf2_matrix_verifications += 1
 
-            # Test 1-bit column mutations on `l2_cols[1][0..3]` -> must disagree with `F^2(1<<j)`!
             c_vec1 = int(cert.l2_const_vec[1])
             for col_j in range(min(4, r.num_cells)):
                 mutations_tested += 1
@@ -1545,9 +1710,10 @@ def evaluate_claim3_autonomous_shortcut_discovery(
                         "rule_slot": slot,
                         "topology": r.topology_name,
                         "tt32_hex": f"0x{r.tt32:08x}",
-                        "outcome": "L1_FAILED_WITH_COUNTEREXAMPLE_DISCOVERED_L2_LEVEL_30",
+                        "outcome": "L1_REJECTED_SUPPLIED_L2_AFFINE_FITTED_LEVEL_30",
+                        "l1_first_obstruction_level": int(cert.l1_first_obstruction_level),
                         "l1_cex_cone_patterns": [int(cert.l1_cex_pattern_a), int(cert.l1_cex_pattern_b)],
-                        "discovered_l2_essential_taps": int(cert.l2_essential_tap_count),
+                        "inferred_l2_essential_taps": int(cert.l2_essential_tap_count),
                         "verified_1e9_and_2pow30_vs_gf2_matrix": True,
                     }
                 )
@@ -1571,9 +1737,17 @@ def evaluate_claim3_autonomous_shortcut_discovery(
 
     return {
         "total_unseen_rules_evaluated": len(holdout_rules),
-        "closed_in_L1_count": l1_closed_count,
-        "L1_failed_with_cex_and_discovered_L2_count": l2_discovered_after_l1_cex_count,
+        "l1_window_mode": int(l1_window_mode),
+        "language_provenance_note": "L1 and L2 are supplied program representations in C++; coefficients and active supports are inferred and verified, not autonomously invented.",
+        "closed_in_L1_level_30_count": l1_closed_30_count,
+        "partial_L1_stalled_later_count": l1_partial_stalled_count,
+        "closed_in_L1_count": l1_closed_30_count + l1_partial_stalled_count,
+        "L2_after_initial_L1_failure_count": l2_after_initial_l1_fail_count,
+        "L2_after_later_L1_stall_count": l2_after_later_l1_stall_count,
+        "L1_failed_with_cex_and_discovered_L2_count": l2_after_initial_l1_fail_count + l2_after_later_l1_stall_count,
         "both_L1_and_L2_refused_with_cex_count": both_refused_with_cex_count,
+        "l1_union_cone_tables_validated_before_mutation": l1_union_cone_tables_validated_before_mutation,
+        "all_layout_rejection_certificates_verified": all_layout_rejection_certificates_verified,
         "l1_collision_counterexamples_independently_verified": l1_counterexamples_independently_verified,
         "l2_4point_nonlinearity_counterexamples_independently_verified": nl_4pt_counterexamples_independently_verified,
         "billion_step_1e9_and_2pow30_gf2_matrix_verifications": billion_step_gf2_matrix_verifications,
@@ -1586,39 +1760,79 @@ def evaluate_claim3_autonomous_shortcut_discovery(
 def run_synthesis05_postfreeze_holdout(
     manifest_path: Path = DEFAULT_S05_MANIFEST_OUT,
     out_path: Path = DEFAULT_S05_HOLDOUT_OUT,
+    *,
+    pinned_external_manifest_digest: str = PINNED_S05_COMMIT1B_SELF_DIGEST,
+    pinned_external_tree_sha256: str = PINNED_S05_COMMIT1B_INT_TREE_SHA256,
+    pinned_external_neural_sha256: str = PINNED_S05_COMMIT1B_NEURAL_SHA256,
 ) -> dict[str, Any]:
-    """Commit-2 unseen holdout evaluation: verifies Commit-1 strict freeze integrity + bit-exact
-    deterministic retraining reproduction FIRST, then evaluates Claims 1, 2, and 3 on unseen
-    topologies (`1D_ring_61_prime`, `coupled_2lane_2x31_twisted_mobius`, `2D_torus_8x8`) and rules!
+    """Commit-2 unseen holdout evaluation: verifies Commit-1 strict freeze integrity against an
+    EXTERNALLY supplied manifest digest pin AND verifies exact serialized artifact SHA-256 identity
+    of the loaded controller arrays BEFORE dispatch (separating exact serialized replay from
+    cross-platform float64 retraining numeric & action parity!).
     """
     t0_wall = time.perf_counter()
     require_contract(manifest_path.is_file(), f"Missing Commit-1 manifest: {manifest_path}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
-    # 1. Verify strict freeze manifest (exact path set & count, recomputed self-digest, file SHA-256s):
+    # 1. Verify strict freeze manifest against EXTERNAL pin (never self-trusting manifest["manifest_self_digest_sha256"]!):
     strict_freeze = verify_strict_freeze_manifest(
         manifest_path,
         required_paths=S05_FROZEN_SOURCE_RELPATHS,
-        pinned_self_digest=str(manifest["manifest_self_digest_sha256"]),
+        pinned_self_digest=pinned_external_manifest_digest,
+        historical_git_commit_for_repaired_files=HISTORICAL_S05_COMMIT1B_GIT_SHA,
+        repaired_files_since_historical_commit=frozenset(
+            {
+                "llmopt/math_engine/csrc/synthesis05_whole_input_engine.cpp",
+                "llmopt/math_engine/synthesis05_whole_input_benchmark.py",
+                "llmopt/math_engine/synthesis04_architecture_and_eval.py",
+                "llmopt/math_engine/synthesis04_audit_repairs_and_loop_replay.py",
+            }
+        ),
     )
     require_contract(strict_freeze["freeze_intact"] is True, "Synthesis 05 Commit-1 freeze broken!")
 
+    frozen_ctrl = manifest["commit1_trained_controllers"]
+    tree_nodes = frozen_ctrl["learned_int_tree_nodes"]
+    neural_weights = frozen_ctrl["learned_neural_weights"]
+
+    # Hash actual loaded arrays directly against externally pinned serialized artifact SHA-256s BEFORE dispatch!
+    loaded_tree_sha = stable_sha256_json(tree_nodes)
+    loaded_neural_sha = stable_sha256_json(neural_weights)
+    require_contract(
+        loaded_tree_sha == pinned_external_tree_sha256,
+        f"Loaded tree array SHA-256 {loaded_tree_sha} != external pin {pinned_external_tree_sha256}",
+    )
+    require_contract(
+        loaded_neural_sha == pinned_external_neural_sha256,
+        f"Loaded neural weight array SHA-256 {loaded_neural_sha} != external pin {pinned_external_neural_sha256}",
+    )
+
     engine = CompiledS05WholeInputEngine()
     try:
-        # Re-verify deterministic Commit-1 controller training produces bit-identical tree & det_f64_matmul weights:
+        # Separate cross-platform retraining numeric & discrete-action parity check:
         retrained = train_commit1_whole_input_controllers(engine)
-        frozen_ctrl = manifest["commit1_trained_controllers"]
         require_contract(
-            retrained["learned_int_tree_sha256"] == frozen_ctrl["learned_int_tree_sha256"],
-            "Learned integer decision tree SHA-256 drifted from Commit-1 freeze!",
+            retrained["learned_int_tree_sha256"] == loaded_tree_sha,
+            "Learned integer decision tree SHA-256 drifted on retrain!",
         )
+        # Flatten numeric MLP entries to check cross-libm numeric tolerance (`<= 1e-13`) separately from exact digest:
+        def _flat_nw(nw_d: dict[str, Any]) -> np.ndarray:
+            vals: list[float] = []
+            for k in sorted(nw_d.keys()):
+                v = nw_d[k]
+                if isinstance(v[0], list):
+                    for row in v:
+                        vals.extend(float(x) for x in row)
+                else:
+                    vals.extend(float(x) for x in v)
+            return np.array(vals, dtype=np.float64)
+
+        retrain_max_diff = float(np.max(np.abs(_flat_nw(retrained["learned_neural_weights"]) - _flat_nw(neural_weights))))
         require_contract(
-            retrained["learned_neural_weights_det_f64_sha256"] == frozen_ctrl["learned_neural_weights_det_f64_sha256"],
-            "Learned det_f64_matmul neural weights SHA-256 drifted from Commit-1 freeze!",
+            retrain_max_diff <= 1e-13,
+            f"Retrained neural weights exceeded cross-platform float64 tolerance: {retrain_max_diff}",
         )
 
-        tree_nodes = frozen_ctrl["learned_int_tree_nodes"]
-        neural_weights = frozen_ctrl["learned_neural_weights"]
         c_tree = build_ctypes_tree(tree_nodes)
         c_nw = build_ctypes_neural(neural_weights)
 

@@ -409,9 +409,22 @@ class BlackBoxOracleTask:
     K_labels: int
     is_underdetermined: bool
     _eval_fn: Callable[[Sequence[Sequence[int]], int], int]
+    _cursor: int = 0
 
-    def query(self, word: Sequence[Sequence[int]], call_idx: int = 0) -> int:
+    def reset_cursor(self) -> None:
+        self._cursor = 0
+
+    def query(self, word: Sequence[Sequence[int]], call_idx: int | None = None) -> int:
+        if call_idx is None:
+            idx = self._cursor
+            self._cursor += 1
+            return self._eval_fn(word, idx)
         return self._eval_fn(word, call_idx)
+
+    def query_next(self, word: Sequence[Sequence[int]]) -> int:
+        idx = self._cursor
+        self._cursor += 1
+        return self._eval_fn(word, idx)
 
 
 def _make_blackbox_u2_cohort(split: str) -> list[BlackBoxOracleTask]:
@@ -550,15 +563,16 @@ def _run_measured_blackbox_preprobes(
     rng = random.Random(rng_seed)
     K = task.K_labels
     n_ch = task.num_channels
+    task.reset_cursor()
     calls = 0
 
     # 1. Constancy / Repeatability check (`4` repeated calls on 2 words -> detects stochastic/underdetermined inconsistency!):
     w_rep0 = (tuple(rng.randrange(K) for _ in range(n_ch)),)
     w_rep1 = (tuple(rng.randrange(K) for _ in range(n_ch)), tuple(rng.randrange(K) for _ in range(n_ch)))
-    r0_a = task.query(w_rep0, calls); calls += 1
-    r0_b = task.query(w_rep0, calls); calls += 1
-    r1_a = task.query(w_rep1, calls); calls += 1
-    r1_b = task.query(w_rep1, calls); calls += 1
+    r0_a = task.query_next(w_rep0); calls += 1
+    r0_b = task.query_next(w_rep0); calls += 1
+    r1_a = task.query_next(w_rep1); calls += 1
+    r1_b = task.query_next(w_rep1); calls += 1
     inconsistency_rate = 0.5 * (int(r0_a != r0_b) + int(r1_a != r1_b))
 
     # 2. Empirical idempotence check (`4` values x 2 lengths = `8` calls: `f([v]) == f([v, v])`):
@@ -567,8 +581,8 @@ def _run_measured_blackbox_preprobes(
     for v in probe_vs:
         u1 = (tuple([v] * n_ch),)
         u2 = (tuple([v] * n_ch), tuple([v] * n_ch))
-        y1 = task.query(u1, calls); calls += 1
-        y2 = task.query(u2, calls); calls += 1
+        y1 = task.query_next(u1); calls += 1
+        y2 = task.query_next(u2); calls += 1
         if y1 == y2:
             idemp_hits += 1
     idemp_rate = idemp_hits / len(probe_vs)
@@ -580,7 +594,7 @@ def _run_measured_blackbox_preprobes(
     for pf in prefs:
         row_v = []
         for sf in sufs:
-            row_v.append(task.query(pf + sf, calls))
+            row_v.append(task.query_next(pf + sf))
             calls += 1
         h_rows.append(tuple(row_v))
     hankel_distinct_frac = len(set(h_rows)) / 4.0
@@ -670,22 +684,23 @@ def _execute_real_architecture_attempt(
     Q_reuse: int,
     *,
     skip_validation_gate: bool = False,
+    complete_3step_wire_probes: bool = False,
 ) -> dict[str, Any]:
     """ACTUALLY executes the chosen synthesis/evaluation path against `task.query(...)`, measuring
     real oracle call counts AND real execution wall microseconds separately (zero simulated flags!).
     """
     t0 = time.perf_counter_ns()
+    workload_rng = random.Random(f"shared-workload-{task.task_id}-Q{Q_reuse}")
     rng = random.Random(f"exec-{task.task_id}-a{arch_idx}-Q{Q_reuse}")
     K = task.K_labels
     n_ch = task.num_channels
+    task.reset_cursor()
     oracle_calls = 0
     wrong_emissions = 0
 
-    # Generate `min(Q_reuse, 40)` representative workload routes and scale remaining Q evaluation wall/calls
-    # ONLY for `Q_reuse > 40`? NO — `Q_reuse` in `{3, 25, 250, 2500}` is small enough to ACTUALLY RUN
-    # EVERY SINGLE ONE OF THE `Q_reuse` QUERIES IN REAL PYTHON/IR EXECUTION (ZERO SCALING/SIMULATION)!
+    # Shared evaluation routes across ALL architectures (`arch_idx` excluded from workload seed):
     query_routes = [
-        tuple(tuple(rng.randrange(K) for _ in range(n_ch)) for _ in range(2 + (q_i % 5)))
+        tuple(tuple(workload_rng.randrange(K) for _ in range(n_ch)) for _ in range(2 + (q_i % 5)))
         for q_i in range(Q_reuse)
     ]
 
@@ -701,11 +716,11 @@ def _execute_real_architecture_attempt(
             "deployed_kind": "abstain_underdetermined",
         }
 
-    # Check repeatability on 2 validation probes first unless `skip_validation_gate=True`:
+    # Check repeatability on 2 consecutive validation probes using internal cursor `(0, 1)`:
     if not skip_validation_gate:
         w_chk = query_routes[0]
-        a1 = task.query(w_chk, oracle_calls); oracle_calls += 1
-        a2 = task.query(w_chk, oracle_calls + 1); oracle_calls += 1
+        a1 = task.query_next(w_chk); oracle_calls += 1
+        a2 = task.query_next(w_chk); oracle_calls += 1
         if a1 != a2:
             dt_ms = (time.perf_counter_ns() - t0) / 1e6
             return {
@@ -721,7 +736,7 @@ def _execute_real_architecture_attempt(
         # `direct_oracle`: queries the black-box oracle on all `Q_reuse` routes!
         preds = []
         for qr in query_routes:
-            preds.append(task.query(qr, oracle_calls))
+            preds.append(task.query_next(qr))
             oracle_calls += 1
         dt_ms = (time.perf_counter_ns() - t0) / 1e6
         if task.is_underdetermined:
@@ -735,7 +750,7 @@ def _execute_real_architecture_attempt(
             "deployed_kind": "direct_oracle",
         }
 
-    # Synthesize from training examples queried live from `task.query`:
+    # Synthesize from training examples queried live from `task.query_next`:
     fitted_eval: Callable[[Sequence[Sequence[int]]], int] | None = None
 
     if arch_idx == 1 and n_ch == 4:
@@ -743,11 +758,11 @@ def _execute_real_architecture_attempt(
         tr_ex: list[tuple[tuple[tuple[int, ...], ...], int]] = []
         for v in range(K):
             w1 = ((v, v, v, v),)
-            tr_ex.append((w1, task.query(w1, oracle_calls))); oracle_calls += 1
+            tr_ex.append((w1, task.query_next(w1))); oracle_calls += 1
         for _ in range(48):
             ln = rng.choice([1, 2, 3])
             wr = tuple(tuple(rng.randrange(K) for _ in range(4)) for _ in range(ln))
-            tr_ex.append((wr, task.query(wr, oracle_calls))); oracle_calls += 1
+            tr_ex.append((wr, task.query_next(wr))); oracle_calls += 1
         res_c = seek_compact_probe_codebook(K_labels=K, examples=tr_ex, candidate_max_regs=2, num_channels=4)
         if res_c["closure_succeeded"]:
             v2r = res_c["recovered_val_to_rank"]
@@ -771,7 +786,7 @@ def _execute_real_architecture_attempt(
         for _ in range(36):
             ln = rng.choice([1, 2, 3])
             wr = tuple(tuple(rng.randrange(K) for _ in range(4)) for _ in range(ln))
-            tr_ex2.append((wr, task.query(wr, oracle_calls))); oracle_calls += 1
+            tr_ex2.append((wr, task.query_next(wr))); oracle_calls += 1
         mr = K - 1
         for op_kind in ("min_max", "max_min", "min_add_cap", "min_xor_mod"):
             if fitted_eval is not None:
@@ -802,42 +817,34 @@ def _execute_real_architecture_attempt(
 
     elif arch_idx == 3 and n_ch == 9:
         # `bounded_3reg_ir_fit`: fits 9-channel 3-register bottleneck / fixed-0to2 widest via 1-panel channel probing!
-        # Probe single-hot panels to identify channel permutation in `9 + 24 = 33` oracle calls (instead of 9! = 362880):
         mr = K - 1
-        # Sample 40 random routes for fitting & validation:
         tr_ex3: list[tuple[tuple[tuple[int, ...], ...], int]] = []
         for _ in range(32):
             ln = rng.choice([1, 2, 3])
             wr = tuple(tuple(rng.randrange(K) for _ in range(9)) for _ in range(ln))
-            tr_ex3.append((wr, task.query(wr, oracle_calls))); oracle_calls += 1
+            tr_ex3.append((wr, task.query_next(wr))); oracle_calls += 1
 
-        # Probe which wire `c in 0..8` carries `(src, dst)` by testing 2-step isolation panels:
-        # For `bottleneck_3track` (edge low `0` passes against `mr`) vs `fixed_0to2_widest_3track` (edge high `mr` passes against `0`):
         for mode3 in ("bottleneck3", "fixed_widest3"):
             if fitted_eval is not None:
                 break
             bg = mr if mode3 == "bottleneck3" else 0
             fg = 0 if mode3 == "bottleneck3" else mr
-            # Identify wire for `(src, dst)`:
-            # Step 1 activates ONLY track `src` from initial state, Step 2 routes `src -> dst`!
-            # Even simpler: probe all 9 single-wire panels `(fg at w1)` followed by all 9 single-wire panels `(fg at w2)` (`81` calls)!
             active_pairs: list[tuple[int, int]] = []
             single_pass: list[int] = []
             for w1 in range(9):
                 p1 = tuple(fg if i == w1 else bg for i in range(9))
-                y1 = task.query((p1,), oracle_calls); oracle_calls += 1
+                y1 = task.query_next((p1,)); oracle_calls += 1
                 if y1 == fg:
                     single_pass.append(w1)
             for w1 in range(9):
                 p1 = tuple(fg if i == w1 else bg for i in range(9))
                 for w2 in range(9):
                     p2 = tuple(fg if i == w2 else bg for i in range(9))
-                    y12 = task.query((p1, p2), oracle_calls); oracle_calls += 1
+                    y12 = task.query_next((p1, p2)); oracle_calls += 1
                     if y12 == fg:
                         active_pairs.append((w1, w2))
 
             if mode3 == "fixed_widest3" and len(single_pass) == 1 and len(active_pairs) == 3:
-                # `single_pass[0]` is wire `0 -> 2`! The 3 `active_pairs` `(w1, w2)` are `(0->0, 0->2)`, `(0->1, 1->2)`, `(0->2, 2->2)`!
                 w_02 = single_pass[0]
                 w_00 = next((a for a, b in active_pairs if b == w_02 and a != w_02), -1)
                 w_22 = next((b for a, b in active_pairs if a == w_02 and b != w_02), -1)
@@ -845,7 +852,39 @@ def _execute_real_architecture_attempt(
                 if w_00 >= 0 and w_22 >= 0 and len(rem_p) == 1:
                     w_01, w_12 = rem_p[0]
                     rem_wires = [w for w in range(9) if w not in {w_00, w_01, w_02, w_12, w_22}]
-                    for p4 in itertools.permutations(rem_wires):
+                    if complete_3step_wire_probes and len(rem_wires) == 4:
+                        # Uniquely identify `(w_10, w_11, w_20, w_21)` via 3-step isolation panels (`<= 12` calls):
+                        def _p1hot(w_idx: int) -> tuple[int, ...]:
+                            return tuple(fg if i == w_idx else bg for i in range(9))
+
+                        w_11 = -1
+                        w_10 = -1
+                        w_21 = -1
+                        for wr_c in rem_wires:
+                            if w_11 < 0:
+                                y3 = task.query_next((_p1hot(w_01), _p1hot(wr_c), _p1hot(w_12))); oracle_calls += 1
+                                if y3 == fg:
+                                    w_11 = wr_c
+                                    continue
+                            if w_10 < 0:
+                                y3 = task.query_next((_p1hot(w_01), _p1hot(wr_c), _p1hot(w_02))); oracle_calls += 1
+                                if y3 == fg:
+                                    w_10 = wr_c
+                                    continue
+                            if w_21 < 0:
+                                y3 = task.query_next((_p1hot(w_02), _p1hot(wr_c), _p1hot(w_12))); oracle_calls += 1
+                                if y3 == fg:
+                                    w_21 = wr_c
+                                    continue
+                        left = [w for w in rem_wires if w not in {w_10, w_11, w_21}]
+                        if w_10 >= 0 and w_11 >= 0 and w_21 >= 0 and len(left) == 1:
+                            p4_cands: list[tuple[int, ...]] = [(w_10, w_11, left[0], w_21)]
+                        else:
+                            p4_cands = list(itertools.permutations(rem_wires))
+                    else:
+                        p4_cands = list(itertools.permutations(rem_wires))
+
+                    for p4 in p4_cands:
                         # `p4` assigns `(1->0, 1->1, 2->0, 2->1)`:
                         cp_cand = [w_00, w_01, w_02, p4[0], p4[1], w_12, p4[2], p4[3], w_22]
 
@@ -895,7 +934,7 @@ def _execute_real_architecture_attempt(
     if fitted_eval is not None and not skip_validation_gate:
         for v_i in range(16):
             wv = tuple(tuple(rng.randrange(K) for _ in range(n_ch)) for _ in range(2 + (v_i % 4)))
-            y_true_v = task.query(wv, oracle_calls); oracle_calls += 1
+            y_true_v = task.query_next(wv); oracle_calls += 1
             if fitted_eval(wv) != y_true_v:
                 fitted_eval = None
                 break
@@ -904,8 +943,8 @@ def _execute_real_architecture_attempt(
         # Execute all `Q_reuse` workload queries using the verified synthesized evaluator (`0` further oracle calls!):
         preds = [fitted_eval(qr) for qr in query_routes]
         dt_ms = (time.perf_counter_ns() - t0) / 1e6
-        # Ground-truth audit check (NOT charged to solver!) to count any `wrong_emissions` honestly:
-        for qr, pr in zip(query_routes[:24], preds[:24]):
+        # Ground-truth audit check across ALL `Q_reuse` emitted predictions (zero [:24] truncation!):
+        for qr, pr in zip(query_routes, preds):
             if task.is_underdetermined or pr != task.query(qr, 0):
                 wrong_emissions += 1
         return {
@@ -918,10 +957,10 @@ def _execute_real_architecture_attempt(
         }
 
     if skip_validation_gate:
-        # Unguarded mode deploys a naive length-1 min guess without fallback -> records real wrong emissions!
+        # Unguarded mode deploys a naive length-1 min guess without fallback -> records real wrong emissions across ALL Q_reuse!
         preds = [min(qr[0]) for qr in query_routes]
         dt_ms = (time.perf_counter_ns() - t0) / 1e6
-        for qr, pr in zip(query_routes[:24], preds[:24]):
+        for qr, pr in zip(query_routes, preds):
             if task.is_underdetermined or pr != task.query(qr, 0):
                 wrong_emissions += 1
         return {
@@ -935,7 +974,7 @@ def _execute_real_architecture_attempt(
 
     # Verified synthesis failed -> honest fallback to `direct_oracle` for all `Q_reuse` queries (paying BOTH wasted synthesis AND direct queries!):
     for qr in query_routes:
-        _ = task.query(qr, oracle_calls)
+        _ = task.query_next(qr)
         oracle_calls += 1
     dt_ms = (time.perf_counter_ns() - t0) / 1e6
     return {
@@ -948,7 +987,7 @@ def _execute_real_architecture_attempt(
     }
 
 
-def run_audit_fix2_withdrawal_and_measured_u2() -> dict[str, Any]:
+def run_audit_fix2_withdrawal_and_measured_u2(*, complete_3step_wire_probes: bool = False) -> dict[str, Any]:
     """Withdraws historical `S04_U2` as independent discovery and runs the measured, black-box,
     held-out-mechanism `U2_Repaired` benchmark with feature deduplication and a lookup baseline.
     """
@@ -962,7 +1001,10 @@ def run_audit_fix2_withdrawal_and_measured_u2() -> dict[str, Any]:
     for t in train_tasks:
         for q in Q_train:
             pp = _run_measured_blackbox_preprobes(t, q, f"preprobe-tr-{t.task_id}-q{q}")
-            outcomes = [_execute_real_architecture_attempt(t, a_i, q) for a_i in range(5)]
+            outcomes = [
+                _execute_real_architecture_attempt(t, a_i, q, complete_3step_wire_probes=complete_3step_wire_probes)
+                for a_i in range(5)
+            ]
             # Oracle cost metric for training target: total oracle calls (preprobe + attempt) + 500 * wrong + missed_solve:
             target_calls = []
             for a_i, oc in enumerate(outcomes):
@@ -1064,6 +1106,23 @@ def run_audit_fix2_withdrawal_and_measured_u2() -> dict[str, Any]:
     train_X_flat = np.array([r["X"].reshape(-1) for r in train_rows], dtype=np.float64)
     train_best_a = [r["best_arch"] for r in train_rows]
 
+    # Precompute all 5 guarded outcomes once per held-out `(task, Q)` row (identical across policies!):
+    precomputed_test_evals: list[tuple[list[dict[str, Any]], int]] = []
+    for tr in test_rows:
+        t = tr["task"]
+        q = tr["Q"]
+        pp = tr["preprobe"]
+        all_5 = [
+            _execute_real_architecture_attempt(t, a_i, q, complete_3step_wire_probes=complete_3step_wire_probes)
+            for a_i in range(5)
+        ]
+        opt_calls = min(
+            pp["probe_oracle_calls"] + oc["oracle_calls_charged"]
+            for oc in all_5
+            if (t.is_underdetermined and oc["safe_abstained"]) or ((not t.is_underdetermined) and oc["solved_determinable"])
+        )
+        precomputed_test_evals.append((all_5, opt_calls))
+
     for pol in policies:
         tot_oracle_calls = 0
         tot_wall_ms = 0.0
@@ -1074,19 +1133,11 @@ def run_audit_fix2_withdrawal_and_measured_u2() -> dict[str, Any]:
         wrong_em = 0
         optimal_cost_matches = 0
 
-        for tr in test_rows:
+        for tr, (all_5, opt_calls) in zip(test_rows, precomputed_test_evals):
             t = tr["task"]
             q = tr["Q"]
             pp = tr["preprobe"]
             X = tr["X"]
-
-            # Precompute all 5 guarded outcomes once for exact optimal-cost regret comparison:
-            all_5 = [_execute_real_architecture_attempt(t, a_i, q) for a_i in range(5)]
-            opt_calls = min(
-                pp["probe_oracle_calls"] + oc["oracle_calls_charged"]
-                for a_i, oc in enumerate(all_5)
-                if (t.is_underdetermined and oc["safe_abstained"]) or ((not t.is_underdetermined) and oc["solved_determinable"])
-            )
 
             t_dec0 = time.perf_counter_ns()
             if pol == "always_direct_oracle":

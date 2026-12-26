@@ -56,6 +56,7 @@ from llmopt.math_engine.synthesis05_whole_input_benchmark import (
     CompiledS05WholeInputEngine,
     DEFAULT_S05_HOLDOUT_OUT,
     DEFAULT_S05_MANIFEST_OUT,
+    HISTORICAL_S05_COMMIT1B_GIT_SHA,
     HISTORICAL_S05_COMMIT1_MANIFEST,
     POLICY_PREPAID_COMPILE_ALL_PLUS_EVERY_4,
     S05_FROZEN_SOURCE_RELPATHS,
@@ -250,6 +251,15 @@ def test_fix5_strict_freeze_manifest_mutations_and_det_f64_matmul() -> None:
         DEFAULT_S05_MANIFEST_OUT,
         required_paths=S05_FROZEN_SOURCE_RELPATHS,
         pinned_self_digest=EXPECTED_S05_COMMIT1_SELF_DIGEST,
+        historical_git_commit_for_repaired_files=HISTORICAL_S05_COMMIT1B_GIT_SHA,
+        repaired_files_since_historical_commit=frozenset(
+            {
+                "llmopt/math_engine/csrc/synthesis05_whole_input_engine.cpp",
+                "llmopt/math_engine/synthesis05_whole_input_benchmark.py",
+                "llmopt/math_engine/synthesis04_architecture_and_eval.py",
+                "llmopt/math_engine/synthesis04_audit_repairs_and_loop_replay.py",
+            }
+        ),
     )
     _check(ver_ok["freeze_intact"] is True, "Genuine S05 Commit-1 freeze manifest failed verification")
 
@@ -264,7 +274,11 @@ def test_fix5_strict_freeze_manifest_mutations_and_det_f64_matmul() -> None:
         p_empty = td_p / "empty.json"
         p_empty.write_text(json.dumps(m_empty), encoding="utf-8")
         _expect_contract_error(
-            lambda: verify_strict_freeze_manifest(p_empty, required_paths=S05_FROZEN_SOURCE_RELPATHS),
+            lambda: verify_strict_freeze_manifest(
+                p_empty,
+                required_paths=S05_FROZEN_SOURCE_RELPATHS,
+                pinned_self_digest=m_empty["manifest_self_digest_sha256"],
+            ),
             "Empty file map manifest must be rejected",
         )
 
@@ -274,7 +288,11 @@ def test_fix5_strict_freeze_manifest_mutations_and_det_f64_matmul() -> None:
         p_bad = td_p / "bad_dig.json"
         p_bad.write_text(json.dumps(m_bad_dig), encoding="utf-8")
         _expect_contract_error(
-            lambda: verify_strict_freeze_manifest(p_bad, required_paths=S05_FROZEN_SOURCE_RELPATHS),
+            lambda: verify_strict_freeze_manifest(
+                p_bad,
+                required_paths=S05_FROZEN_SOURCE_RELPATHS,
+                pinned_self_digest="0" * 64,
+            ),
             "Corrupted self-digest manifest must be rejected",
         )
 
@@ -288,8 +306,39 @@ def test_fix5_strict_freeze_manifest_mutations_and_det_f64_matmul() -> None:
         p_drop = td_p / "drop.json"
         p_drop.write_text(json.dumps(m_drop), encoding="utf-8")
         _expect_contract_error(
-            lambda: verify_strict_freeze_manifest(p_drop, required_paths=S05_FROZEN_SOURCE_RELPATHS),
+            lambda: verify_strict_freeze_manifest(
+                p_drop,
+                required_paths=S05_FROZEN_SOURCE_RELPATHS,
+                pinned_self_digest=m_drop["manifest_self_digest_sha256"],
+            ),
             "Dropped-file manifest must be rejected",
+        )
+
+        # Mutation D: missing/None external pinned_self_digest MUST fail closed!
+        _expect_contract_error(
+            lambda: verify_strict_freeze_manifest(
+                DEFAULT_S05_MANIFEST_OUT,
+                required_paths=S05_FROZEN_SOURCE_RELPATHS,
+                pinned_self_digest=None,  # type: ignore[arg-type]
+            ),
+            "None pinned_self_digest must fail closed",
+        )
+
+        # Mutation E: swapped tree_node payload with refreshed internal self-digest MUST be rejected by external pin!
+        m_swap = copy.deepcopy(orig)
+        m_swap["commit1_trained_controllers"]["learned_int_tree_nodes"][0]["leaf_action"] ^= 1
+        m_swap["manifest_self_digest_sha256"] = stable_sha256_json(
+            {k: v for k, v in m_swap.items() if k != "manifest_self_digest_sha256"}
+        )
+        p_swap = td_p / "swap_tree.json"
+        p_swap.write_text(json.dumps(m_swap), encoding="utf-8")
+        _expect_contract_error(
+            lambda: verify_strict_freeze_manifest(
+                p_swap,
+                required_paths=S05_FROZEN_SOURCE_RELPATHS,
+                pinned_self_digest=EXPECTED_S05_COMMIT1_SELF_DIGEST,
+            ),
+            "Tree-swapped manifest with refreshed internal digest must fail external pin",
         )
 
     # BLAS-independent `det_f64_matmul` check:

@@ -3225,22 +3225,35 @@ EXPECTED_HISTORICAL_S04_COMMIT1D_SELF_DIGEST = (
 )
 
 
+EXPECTED_HISTORICAL_S04_MANIFEST_PINS: dict[str, str] = {
+    "synthesis04_commit1_frozen_manifest0.json": "0f464ff5c11eef0809ea993130b9ede808bc95c13989d2383a68e54013990785",
+    "synthesis04_commit1b_frozen_manifest0.json": "8a5a3e1132e676b503480d454cbe50fc96a0ba376dc1d885f706be937c7a3653",
+    "synthesis04_commit1c_frozen_manifest0.json": "3ee60369356edc2742931af25ffadab3a24390ab53aedf1fb6ede158742e96ed",
+    "synthesis04_commit1d_frozen_manifest0.json": EXPECTED_HISTORICAL_S04_COMMIT1D_SELF_DIGEST,
+}
+
+
 def verify_strict_freeze_manifest(
     manifest_path: Path,
     *,
     required_paths: Sequence[str],
-    pinned_self_digest: str | None = None,
+    pinned_self_digest: str,
     historical_git_commit_for_repaired_files: str | None = None,
     repaired_files_since_historical_commit: frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
-    """Hardened Commit-1 freeze verifier (Audit Fix #5):
-      1. Requires `manifest_path` to contain a non-empty `frozen_source_files_sha256` dict whose
-         keys match `set(required_paths)` and exact count `len(required_paths)` (rejecting empty
-         or partial file maps!).
-      2. Recomputes `manifest_self_digest_sha256` over all non-timing fields and rejects any
-         mismatch with the stored `manifest_self_digest_sha256` OR with `pinned_self_digest`!
-      3. Verifies every file SHA-256 byte-for-byte.
+    """Hardened Commit-1 freeze verifier (Audit Fix #5 + S05 Audit P1 #4):
+      1. Requires `pinned_self_digest` as a MANDATORY externally supplied 64-hex string (`None`
+         or non-hex strings fail closed so callers cannot self-trust an incoming manifest!).
+      2. Requires `manifest_path` to contain a non-empty `frozen_source_files_sha256` dict whose
+         keys match `set(required_paths)` and exact count `len(required_paths)`.
+      3. Recomputes `manifest_self_digest_sha256` over all non-timing fields and rejects any
+         mismatch with BOTH `stored_self_digest` AND `pinned_self_digest`!
+      4. Verifies every file SHA-256 byte-for-byte.
     """
+    require_contract(
+        isinstance(pinned_self_digest, str) and len(pinned_self_digest) == 64 and all(c in "0123456789abcdef" for c in pinned_self_digest),
+        f"External 64-hex pinned_self_digest is mandatory; got {pinned_self_digest!r}",
+    )
     require_contract(manifest_path.is_file(), f"Freeze manifest missing: {manifest_path}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     require_contract(isinstance(manifest, dict), "Malformed manifest root")
@@ -3257,11 +3270,10 @@ def verify_strict_freeze_manifest(
         recomputed_self_digest == stored_self_digest,
         f"Manifest internal self-digest mismatch: recomputed {recomputed_self_digest} != stored {stored_self_digest}",
     )
-    if pinned_self_digest is not None:
-        require_contract(
-            stored_self_digest == pinned_self_digest,
-            f"Manifest pinned digest mismatch: {stored_self_digest} != {pinned_self_digest}",
-        )
+    require_contract(
+        stored_self_digest == pinned_self_digest,
+        f"Manifest pinned digest mismatch: {stored_self_digest} != {pinned_self_digest}",
+    )
 
     expected_files = manifest.get("frozen_source_files_sha256")
     require_contract(
@@ -3300,15 +3312,14 @@ def verify_strict_freeze_manifest(
 
 def verify_synthesis04_commit1_freeze_intact(
     manifest_path: Path = DEFAULT_S04_MANIFEST_OUT,
+    pinned_self_digest: str | None = None,
 ) -> dict[str, Any]:
-    """Verifies the preserved Synthesis 04 Commit-1d freeze manifest (`ab0dc770...`) with full
-    path-set, count, recomputed self-digest, pinned digest, and preserved Commit-1d Git-blob checks.
-    """
-    is_default_1d = manifest_path.resolve() == DEFAULT_S04_MANIFEST_OUT.resolve()
+    """Verifies a preserved Synthesis 04 freeze manifest (`ab0dc770...`) against an external pin."""
+    ext_pin = pinned_self_digest if pinned_self_digest is not None else EXPECTED_HISTORICAL_S04_MANIFEST_PINS.get(manifest_path.name, "")
     res = verify_strict_freeze_manifest(
         manifest_path,
         required_paths=FROZEN_S04_SOURCE_PATHS,
-        pinned_self_digest=EXPECTED_HISTORICAL_S04_COMMIT1D_SELF_DIGEST if is_default_1d else None,
+        pinned_self_digest=ext_pin,
         historical_git_commit_for_repaired_files=EXPECTED_HISTORICAL_S04_COMMIT1D_GIT_SHA,
         repaired_files_since_historical_commit=frozenset(
             {
