@@ -102,8 +102,9 @@ struct S07RedundantCodeImpl {
     std::vector<uint64_t> enc_cols; // size = n_dim * m_words
     std::vector<uint64_t> enc_e0;   // size = m_words
 
-    // Packed decoder `D` (`n_dim` rows, each `m_words` uint64s; `D_i(z) = parity(D_row_i & (z ^ e0))`):
+    // Packed decoder `D` (`n_dim` rows, each `m_words` uint64s; `D_i(z) = parity(D_row_i & (z ^ e0)) ^ ((dec_offset >> i) & 1)`):
     std::vector<uint64_t> dec_rows; // size = n_dim * m_words
+    uint64_t dec_offset = 0;
 
     // 30 jump tables, each of length `m_bits`:
     std::vector<S07JumpRowRule> jump_rules; // size = S07_NUM_LEVELS * m_bits
@@ -221,6 +222,7 @@ inline uint64_t execute_single_query_impl(
         }
         x_out |= (parity << i);
     }
+    x_out ^= code.dec_offset;
     bit_ops_accum += static_cast<uint64_t>(n) * mw * 64ULL;
 
     // 4. Optional 1-step odd horizon remainder `T = 2*m + 1`:
@@ -245,6 +247,7 @@ void* s07_code_create(
     const uint64_t* enc_cols_words,
     const uint64_t* enc_e0_words,
     const uint64_t* dec_rows_words,
+    uint64_t dec_offset,
     const S07JumpRowRule* jump_rules_30xm,
     const uint64_t* fallback_l2_cols_30xn,
     const uint64_t* fallback_l2_offsets_30,
@@ -301,6 +304,7 @@ void* s07_code_create(
         impl->enc_cols.assign(enc_cols_words, enc_cols_words + n_dim * mw);
         impl->enc_e0.assign(enc_e0_words, enc_e0_words + mw);
         impl->dec_rows.assign(dec_rows_words, dec_rows_words + n_dim * mw);
+        impl->dec_offset = dec_offset;
         impl->jump_rules.assign(jump_rules_30xm, jump_rules_30xm + S07_NUM_LEVELS * mb);
         impl->buf_a.assign(mw, 0ULL);
         impl->buf_b.assign(mw, 0ULL);

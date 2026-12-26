@@ -127,8 +127,11 @@ PRESERVED_S06_07_COMMIT2B_MANIFEST = (
 PRESERVED_S06_07_COMMIT2C_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2c_frozen_manifest0.json"
 )
-DEFAULT_S06_07_BLIND_MANIFEST_OUT = (
+PRESERVED_S06_07_COMMIT2D_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2d_frozen_manifest0.json"
+)
+DEFAULT_S06_07_BLIND_MANIFEST_OUT = (
+    REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2e_frozen_manifest0.json"
 )
 DEFAULT_S06_07_BLIND_RESULTS_OUT = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_postfreeze_results0.json"

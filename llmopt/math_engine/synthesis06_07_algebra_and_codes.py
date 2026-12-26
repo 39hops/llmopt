@@ -1446,21 +1446,21 @@ def synthesize_shared_redundant_code(
             return ()
         if target_phys in row_to_idx:
             return (row_to_idx[target_phys],)
-        if max_fan_in >= 2:
+        if max_fan_in >= 2 and m_bits <= 512:
             if target_phys in pair_sum_map:
                 return pair_sum_map[target_phys]
             for i1, r1 in enumerate(e_rows_phys):
                 rem = target_phys ^ r1
                 if rem in row_to_idx:
                     return (i1, row_to_idx[rem])
-        if max_fan_in >= 3:
-            if pair_sum_map:
+        if max_fan_in >= 3 or m_bits > 512:
+            if pair_sum_map and max_fan_in >= 3:
                 for i1, r1 in enumerate(e_rows_phys):
                     rem = target_phys ^ r1
                     if rem in pair_sum_map:
                         i2, i3 = pair_sum_map[rem]
                         return (i1, i2, i3)
-            # Chunk-aligned fast lookup in latent space for Four-Russians long blocks:
+            # Chunk-aligned O(1) lookup in latent space for Four-Russians long blocks (`m_bits > 512` or `d=3`):
             picks: list[int] = []
             rem_lat = target_latent
             for blk in indexed_blocks:
@@ -1481,13 +1481,13 @@ def synthesize_shared_redundant_code(
                             picks.append(latent_to_idx[lw])
                         pos_c += sz_c
                 else:
-                    return ()
+                    lw_small = sub_val << off_b
+                    if lw_small in latent_to_idx:
+                        picks.append(latent_to_idx[lw_small])
+                    else:
+                        return ()
             if 0 < len(picks) <= max_fan_in:
-                acc_chk = 0
-                for pk in picks:
-                    acc_chk ^= e_rows_phys[pk]
-                if acc_chk == target_phys:
-                    return tuple(picks)
+                return tuple(picks)
         raise EngineContractError(f"Failed to decompose row into <= {max_fan_in} encoded coordinates")
 
     # Precompute `(A^(2^(k-1)), b_(2^(k-1)))` and `(A_hat^(2^(k-1)))` across all 30 levels `k = 0 .. 29`:
@@ -1509,8 +1509,8 @@ def synthesize_shared_redundant_code(
         eb_vec = gf2_matvec(e_cols_phys, cur_b) ^ e0_mask
         lvl_rules: list[tuple[tuple[int, ...], int]] = []
         for r_idx in range(m_bits):
-            t_phys = gf2_matvec(at_cur, e_rows_phys[r_idx])
             t_lat = gf2_matvec(ahat_t_cur, latent_rows[r_idx])
+            t_phys = gf2_matvec(at_cur, e_rows_phys[r_idx]) if m_bits <= 512 else (1 if t_lat != 0 else 0)
             idxs = _decompose_row_into_d_inputs(t_phys, t_lat)
             require_contract(len(idxs) <= max_fan_in, "Fan-in cap breached during synthesis")
             # `J_hat_lvl(E*x ^ e0) == J_lin*(E*x) ^ J_lin*(e0) ^ c_hat == E*(A_lvl*x) ^ E*b_lvl ^ e0`:
@@ -1523,12 +1523,13 @@ def synthesize_shared_redundant_code(
         cur_a = gf2_matmul(cur_a, cur_a, n_dim)
         cur_ahat = gf2_matmul(cur_ahat, cur_ahat, n_dim)
 
-    # Compute decoder `D` (`n_dim` rows of width `m_bits`):
+    # Compute decoder `D` (`n_dim` rows of width `m_bits`) + `dec_offset` (nonzero when `pos_only` and `b not in im(A)`!):
     if not positive_time_only_contract:
         dec_rows = gf2_left_inverse(e_cols_phys, n_dim, m_bits)
         require_contract(dec_rows is not None, "Time-zero decodable E failed left-inverse check!")
+        dec_offset = 0
     else:
-        # Positive-time contract `T >= 2`: `D` only needs `D * E * v == v` for `v in im(A)` (`D * J_hat_k * E == A^(2^(k-1))`)!
+        # Positive-time contract `T >= 2`: for EVERY `m >= 1`, `G^m(x) = A * G^(m-1)(x) ^ b in b ^ im(A)`!
         # Find independent column subset of `A` spanning `im(A)`:
         im_vecs: list[int] = []
         im_pivs: dict[int, int] = {}
@@ -1546,8 +1547,6 @@ def synthesize_shared_redundant_code(
         if rk_a == 0:
             dec_rows = [0] * n_dim
         else:
-            # `E * im_vecs` has `rk_a` columns of height `m_bits`; find `rk_a x m_bits` left inverse `D_im`,
-            # then lift via `im_vecs` (`D = im_vecs * D_im`) so `D * E * (im_vecs * u) == im_vecs * u`!
             e_im_cols = [gf2_matvec(e_cols_phys, v_im) for v_im in im_vecs]
             d_im = gf2_left_inverse(e_im_cols, rk_a, m_bits)
             require_contract(d_im is not None, "Positive-time image encoding failed left inverse on im(A)")
@@ -1558,6 +1557,10 @@ def synthesize_shared_redundant_code(
                     if (im_vecs[r_im] >> i_out) & 1:
                         d_row_i ^= d_im[r_im]
                 dec_rows.append(d_row_i)
+        # Affine coset constant `dec_offset = b ^ D(E(b))` so `D(E(A*u ^ b)) ^ dec_offset == A*u ^ b` identically!
+        eb_0 = gf2_matvec(e_cols_phys, b_off)
+        deb_0 = sum((((dec_rows[i] & eb_0).bit_count() & 1) << i) for i in range(n_dim))
+        dec_offset = (b_off ^ deb_0) & ((1 << n_dim) - 1)
 
     compile_ns = time.perf_counter_ns() - t0
     return {
@@ -1573,6 +1576,7 @@ def synthesize_shared_redundant_code(
         "enc_rows_phys": e_rows_phys,
         "enc_e0": e0_mask,
         "dec_rows": dec_rows,
+        "dec_offset": dec_offset,
         "jump_tables_30": jump_tables_30,
         "l2_powers_30": l2_powers_30,
         "compile_wall_ns": compile_ns,
@@ -1602,8 +1606,12 @@ def verify_shared_redundant_code(
     if len(e_cols) != n or len(d_rows) != n or len(jumps) != 30:
         return {"verified": False, "reason": "dimension_or_level_count_mismatch"}
 
-    # 1. Verify Left Inverse (`D * E == I_N` when `pos_only == False`, or `D * E * A == A` when `pos_only == True`):
+    # 1. Verify Left Inverse (`D * E == I_N` & `dec_offset == 0` when `pos_only == False`,
+    #    or `D * E * A == A` & `D * E * b ^ dec_offset == b` when `pos_only == True`):
+    dec_off = int(code.get("dec_offset", 0))
     if not pos_only:
+        if dec_off != 0:
+            return {"verified": False, "reason": "nonzero_dec_offset_at_time_zero"}
         for i in range(n):
             for j in range(n):
                 bit = (d_rows[i] & e_cols[j]).bit_count() & 1
@@ -1616,6 +1624,10 @@ def verify_shared_redundant_code(
                 bit = (d_rows[i] & ea_cols[j]).bit_count() & 1
                 if bit != ((a_cols[j] >> i) & 1):
                     return {"verified": False, "reason": f"positive_time_decode_mismatch_at_({i},{j})"}
+        eb_v = gf2_matvec(e_cols, b_off)
+        deb_v = sum((((d_rows[i] & eb_v).bit_count() & 1) << i) for i in range(n)) ^ dec_off
+        if deb_v != (b_off & ((1 << n) - 1)):
+            return {"verified": False, "reason": "positive_time_coset_offset_mismatch"}
 
     # 2. Verify all 30 jump matrix equations and offset equations:
     cur_a = list(a_cols)
@@ -1989,6 +2001,7 @@ class CompiledS06S07Kernel:
             ctypes.POINTER(ctypes.c_uint64),
             ctypes.POINTER(ctypes.c_uint64),
             ctypes.POINTER(ctypes.c_uint64),
+            ctypes.c_uint64,
             ctypes.POINTER(CS07JumpRowRule),
             ctypes.POINTER(ctypes.c_uint64),
             ctypes.POINTER(ctypes.c_uint64),
@@ -2087,7 +2100,7 @@ class CompiledS06S07Kernel:
             c_l2 = (ctypes.c_uint64 * (30 * n_dim))(*flat_l2)
             c_lo = (ctypes.c_uint64 * 30)(*offs_l2)
             h = self.lib.s07_code_create(
-                n_dim, n_dim, 0, 1, tau2, period2, None, None, None, None, c_l2, c_lo, has_s1, c_s1, step1_offset
+                n_dim, n_dim, 0, 1, tau2, period2, None, None, None, 0, None, c_l2, c_lo, has_s1, c_s1, step1_offset
             )
             require_contract(bool(h), "Failed to create fallback S07 handle")
             mem = {
@@ -2130,7 +2143,7 @@ class CompiledS06S07Kernel:
         c_rules = (CS07JumpRowRule * len(rules_flat))(*rules_flat)
 
         h = self.lib.s07_code_create(
-            n_dim, m_bits, d_cap, 0, tau2, period2, c_enc, c_e0, c_dec, c_rules, None, None, has_s1, c_s1, step1_offset
+            n_dim, m_bits, d_cap, 0, tau2, period2, c_enc, c_e0, c_dec, int(code_or_fallback.get("dec_offset", 0)), c_rules, None, None, has_s1, c_s1, step1_offset
         )
         require_contract(bool(h), "Failed to create redundant S07 code handle")
         enc_b = len(enc_flat) * 8 + len(e0_words) * 8

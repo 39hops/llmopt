@@ -1,0 +1,191 @@
+{
+  "frozen_fresh_prospective_counts": {
+    "fresh_s07_composite_short_block_cases": 6,
+    "fresh_s07_long_block_budget_refusal_cases": 4,
+    "non_collapsing_refutation_cases": 12
+  },
+  "frozen_fresh_prospective_suites_sha256": "d76a84daa37345a91452bf37d9f55a3e63c57ee014b0f0a7c4d939a4fb51a3fa",
+  "frozen_induced_symbolic_stopping_predicate": {
+    "best_1atom_candidate": {
+      "dev_false_positives": 0,
+      "dev_true_positives": 196,
+      "formula": "X[0,2] >= 1.000000",
+      "observability_counterexample_note": "Induces exact target-singleton threshold (`0` FP on 480 target-ancestral dev traces), while `_build_clockfree_restricted_options` masks `mean_w` to `0.0` whenever `w_t == 0`, censoring non-ancestor side-branch contradictions from `X_t` and proving why retaining the full interval solver's global fixed-point consistency check is mandatory!"
+    },
+    "certified_0fp_induced_2atom_stopping_rule": {
+      "atoms": [
+        {
+          "col_idx": 2,
+          "kind": "opt0_feature_threshold",
+          "op": ">=",
+          "threshold": 1.0
+        }
+      ],
+      "dev_false_positives": 0,
+      "dev_true_positives": 196,
+      "formula": "X[0,2] >= 1.000000"
+    },
+    "dev_positive_safe_stop_transitions": 244,
+    "induced_stall_escalation_rule": {
+      "formula": "IF NOT stop_predicate: TAKE_INTERNAL_STEP WHILE NOT obs_unchanged_after_internal_step ELSE argmax_{REQUEST_FACT}(X[i,3] > 0.10) ELSE ABSTAIN"
+    },
+    "num_dev_episodes_inspected": 480,
+    "num_dev_step_transitions": 3311,
+    "predicate_sha256": "43f66a7070960bbc66fdd0f7efaeedbb89c0ffd606f66fb4aa9ff7b975da0782",
+    "schema": "s06_s07_induced_symbolic_stopping_predicate.v1"
+  },
+  "frozen_limits_and_criteria": {
+    "dev_traces_for_predicate_induction": 480,
+    "fan_in_candidates_d": [
+      1,
+      2,
+      3
+    ],
+    "honest_framing_fence": "Exploratory study over supplied candidate representation families (reversible GL(N, GF(2)) conjugacy, shared fan-in-d redundant encodings, global affine periodicity, and threshold-atom trace predicates); does NOT claim autonomous discovery of the measurement language itself.",
+    "max_period_search_steps": 1024,
+    "memory_budget_sweep": [
+      256,
+      1024,
+      2048,
+      8192
+    ],
+    "primary_max_encoded_bits_budget": 2048,
+    "u4_generous_deadline_us": 1000000
+  },
+  "frozen_presearch_level_predictor": {
+    "feature_names": [
+      "sample_row_max_wt_lvl1",
+      "krylov12_rank",
+      "krylov32_rank",
+      "first_zero_vec_level",
+      "first_fixed_vec_level",
+      "first_repeat_vec_level"
+    ],
+    "num_synthetic_training_matrices": 110,
+    "predictor_sha256": "1d6621152e5e45b76a2f22ad030cec4b39db318227fcf806077868de971b592b",
+    "schema": "s06_presearch_krylov_level_predictor.v1",
+    "train_exact_joint_accuracy": 1.0,
+    "training_dimensions_only": [
+      20,
+      28,
+      36,
+      44,
+      50
+    ],
+    "tree": {
+      "feature_idx": 1,
+      "feature_name": "krylov12_rank",
+      "leaf": false,
+      "left": {
+        "feature_idx": 5,
+        "feature_name": "first_repeat_vec_level",
+        "leaf": false,
+        "left": {
+          "feature_idx": 1,
+          "feature_name": "krylov12_rank",
+          "leaf": false,
+          "left": {
+            "feature_idx": 1,
+            "feature_name": "krylov12_rank",
+            "leaf": false,
+            "left": {
+              "feature_idx": 3,
+              "feature_name": "first_zero_vec_level",
+              "leaf": false,
+              "left": {
+                "feature_idx": 4,
+                "feature_name": "first_fixed_vec_level",
+                "leaf": false,
+                "left": {
+                  "leaf": true,
+                  "n_train": 5,
+                  "pred_class": 2,
+                  "pred_level": 1
+                },
+                "right": {
+                  "leaf": true,
+                  "n_train": 5,
+                  "pred_class": 1,
+                  "pred_level": 2
+                },
+                "threshold": 0
+              },
+              "right": {
+                "leaf": true,
+                "n_train": 5,
+                "pred_class": 1,
+                "pred_level": 2
+              },
+              "threshold": 0
+            },
+            "right": {
+              "leaf": true,
+              "n_train": 11,
+              "pred_class": 1,
+              "pred_level": 3
+            },
+            "threshold": 2
+          },
+          "right": {
+            "leaf": true,
+            "n_train": 15,
+            "pred_class": 2,
+            "pred_level": 1
+          },
+          "threshold": 4
+        },
+        "right": {
+          "leaf": true,
+          "n_train": 10,
+          "pred_class": 1,
+          "pred_level": 4
+        },
+        "threshold": 4
+      },
+      "right": {
+        "feature_idx": 0,
+        "feature_name": "sample_row_max_wt_lvl1",
+        "leaf": false,
+        "left": {
+          "leaf": true,
+          "n_train": 19,
+          "pred_class": 0,
+          "pred_level": 1
+        },
+        "right": {
+          "feature_idx": 5,
+          "feature_name": "first_repeat_vec_level",
+          "leaf": false,
+          "left": {
+            "leaf": true,
+            "n_train": 30,
+            "pred_class": 3,
+            "pred_level": 0
+          },
+          "right": {
+            "leaf": true,
+            "n_train": 10,
+            "pred_class": 1,
+            "pred_level": 5
+          },
+          "threshold": 0
+        },
+        "threshold": 3
+      },
+      "threshold": 8
+    }
+  },
+  "frozen_source_files_sha256": {
+    "llmopt/math_engine/csrc/synthesis06_07_encoding_kernel.cpp": "510a3ea99e793817555a5153a66d72e945ff83d02c3b003b02aa10079e50eb25",
+    "llmopt/math_engine/synthesis06_07_algebra_and_codes.py": "38e45fb715fd9861a0dc711f7703ee9e3124d37cabc5ea1abb3c81d245eb82ce",
+    "llmopt/math_engine/synthesis06_07_blind_replication.py": "ee673028511ed8aef8c62bc11f520007b1c06ea36a246edcf118ca0a3a964c9b",
+    "scratch/leancheck/Synthesis06And07Proofs.lean": "2b26d343bd6459bc68c32a3ef41d185f8f2ff6c87efb381fac5a5139f312fb66"
+  },
+  "manifest_self_digest_sha256": "59784c316509034ae13c0e8bb3e1303599cd7415b80f4edf6a291d7c7b0d7011",
+  "replay_archives_opened_or_listed": false,
+  "schema_version": "synthesis06_07_blind_preinspection_freeze.v1",
+  "sealed_unopened_replay_archive_sha256s": {
+    "Synthesis06_Replay.zip": "4a1aff693823b14bcf9b1bb7886793c38053d02e0c7e8ab27a446024ad1f1cc8",
+    "Synthesis07_Replay.zip": "4bbbb55f6a9265f16d27736343d710a54b734ea1009b8604af559c9ac9e4a881"
+  }
+}
