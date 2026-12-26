@@ -61,7 +61,8 @@ enum S05ShortcutStatus : int32_t {
 enum S05L1WindowMode : int32_t {
     L1_WINDOW_NARROW_S2     = 0, // s in 0..2, b in -2..2 (15 layouts)
     L1_WINDOW_STRIDE3       = 1, // s in 0..3, b in -2..2 (20 layouts)
-    L1_WINDOW_FULL_PRIMARY  = 2  // s in 0..period/2, b in 0..period-1 (all primary triples)
+    L1_WINDOW_FULL_PRIMARY  = 2, // s in 0..period/2, b in 0..period-1 (all primary triples)
+    L1_WINDOW_NONE_L2_ONLY  = 3  // skip L1 search entirely -> compile straight to supplied L2 affine representation
 };
 
 enum S05SolveStatus : int32_t {
@@ -808,7 +809,7 @@ int32_t s05_discover_shortcut_l1_to_l2_ex(
     if (!out_cert) return -1;
     const int32_t vrc = validate_s05_topology_ir(spec);
     if (vrc != 0) return vrc;
-    if (l1_window_mode < L1_WINDOW_NARROW_S2 || l1_window_mode > L1_WINDOW_FULL_PRIMARY) return -38;
+    if (l1_window_mode < L1_WINDOW_NARROW_S2 || l1_window_mode > L1_WINDOW_NONE_L2_ONLY) return -38;
     std::memset(out_cert, 0, sizeof(S05ShortcutDiscoveryCert));
     out_cert->l1_window_mode_used = l1_window_mode;
 
@@ -888,6 +889,8 @@ int32_t s05_discover_shortcut_l1_to_l2_ex(
         s_max = period / 2;
         b_min = 0;
         b_max = period - 1;
+    } else if (l1_window_mode == L1_WINDOW_NONE_L2_ONLY) {
+        s_max = -1; // Skip L1 search completely -> evaluate L2-only representation at matched affine coverage
     }
 
     bool l1_lvl1_ok = false;
@@ -1059,7 +1062,7 @@ int32_t s05_discover_shortcut_l1_to_l2_ex(
         }
         out_cert->l1_stalled_later = 1;
         out_cert->l1_first_obstruction_level = max_lvl + 1;
-    } else {
+    } else if (l1_window_mode != L1_WINDOW_NONE_L2_ONLY) {
         out_cert->l1_failed = 1;
         out_cert->l1_verified_levels = 0;
         out_cert->l1_first_obstruction_level = 1;
@@ -1675,7 +1678,7 @@ int32_t s05_execute_policy_batch_ws(
     const auto t_cold0 = std::chrono::steady_clock::now();
     if (!queries || !out_final_states || !out_solve_statuses || !out_summary) return -1;
     if (num_queries <= 0 || num_rule_slots <= 0 || num_rule_slots > 16384) return -33;
-    if (l1_window_mode < L1_WINDOW_NARROW_S2 || l1_window_mode > L1_WINDOW_FULL_PRIMARY) return -38;
+    if (l1_window_mode < L1_WINDOW_NARROW_S2 || l1_window_mode > L1_WINDOW_NONE_L2_ONLY) return -38;
     std::memset(out_summary, 0, sizeof(S05BatchSummary));
 
     std::unique_ptr<S05Workspace, void(*)(S05Workspace*)> owned_ws(nullptr, s05_workspace_destroy);
@@ -1884,7 +1887,7 @@ int32_t s05_execute_factorial_batch(
     if (!queries || !out_final_states || !out_solve_statuses || !out_summary) return -1;
     if (num_queries <= 0 || num_rule_slots <= 0 || num_rule_slots > 16384) return -33;
     if (setup_mode < 0 || setup_mode > 3 || check_mode < 0 || check_mode > 3) return -40;
-    if (l1_window_mode < L1_WINDOW_NARROW_S2 || l1_window_mode > L1_WINDOW_FULL_PRIMARY) return -38;
+    if (l1_window_mode < L1_WINDOW_NARROW_S2 || l1_window_mode > L1_WINDOW_NONE_L2_ONLY) return -38;
     std::memset(out_summary, 0, sizeof(S05BatchSummary));
 
     std::unique_ptr<S05Workspace, void(*)(S05Workspace*)> owned_ws(nullptr, s05_workspace_destroy);
