@@ -999,7 +999,7 @@ Census: library 224, reproduce-pinned 10, results-cited 724, spec-cited 74, tool
 | log | log_hygiene.py | library | RESULTS, specs | RESULTS×3, specs×7 | 2 | 1 | — | — |
 | markov | markov_eval.py | UNCITED | — | — | — | — | — | — |
 | markov | markov_prior.py | spec-cited | specs | specs×3 | — | — | — | — |
-| math | math_engine_cli.py | library | specs | specs×1 | — | 2 | — | — |
+| math | math_engine_cli.py | library | specs | specs×10 | — | 5 | — | — |
 | mine | mine_highways.py | UNCITED | — | — | — | — | 1 | — |
 | mine | mine_prior_update.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | moe | moe_router_stats.py | results-cited | RESULTS, specs | RESULTS×4, specs×3 | — | — | 4 | — |

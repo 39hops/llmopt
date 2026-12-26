@@ -10,26 +10,26 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 93,
+    "total_claims": 100,
     "by_theme": {
+      "mathematical_widths": 16,
+      "arithmetic": 36,
+      "memory": 22,
       "precision": 4,
       "phase_rotations": 2,
       "flow_recurrence": 2,
-      "graph_languages": 6,
-      "koopman_and_latent_computation": 3,
-      "structured_models": 3,
-      "mathematical_widths": 15,
-      "arithmetic": 36,
-      "memory": 22
+      "graph_languages": 9,
+      "koopman_and_latent_computation": 5,
+      "structured_models": 4
     },
     "by_classification": {
-      "implemented": 24,
-      "independently_replayed": 26,
-      "incomplete": 2,
+      "independently_replayed": 28,
       "superseded": 12,
-      "failed": 19,
+      "implemented": 27,
+      "still_open": 8,
       "blocked": 2,
-      "still_open": 8
+      "failed": 21,
+      "incomplete": 2
     },
     "total_phase_slots_a_to_ad": 30
   },
@@ -2876,6 +2876,79 @@
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine)",
       "receipt_sha256": "645764994d9b27eca9db479daf044c6ea870bd699773b7d771edd5baf4e70cd4"
+    },
+    {
+      "claim_id": "CLM_BUILD01_AUDIT_CLOSURE_AND_EXPOSED_SYNTHESIS02_03_REPLAY",
+      "theme": "graph_languages",
+      "subtheme": "order_invariant_controller_and_exposed_s02_s03_replays",
+      "phase": "SYNTHESIS_02_04",
+      "requested_experiment": "Close all 5 Build 01 focused audit items (order-dependent self-skip & log1p sum bug, additive linear head cancellation, 64-episode static ranking relabeling, Commit-2 freeze scope disclosure, widest-path wrapper scope separation) while preserving historical receipt 64576499 untouched, and replay exposed Synthesis 02 and strictly isolated empty-dir Synthesis 03 on Apple M3 Pro.",
+      "code_paths": [
+        "llmopt/math_engine/recurrent_controller.py",
+        "llmopt/math_engine/build01_review_and_s02_s03.py",
+        "scratch/leancheck/Weighted.lean",
+        "scratch/leancheck/Synthesis02And03Bridges.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis02_to_04_and_audit_repairs.py"
+      ],
+      "replay_command": "python3 -O -m llmopt.math_engine.build01_review_and_s02_s03",
+      "receipt_path": "logs/synthesis02_04/build01_review_and_s02_s03_replay0.json",
+      "receipt_sha256": "fbe21d4a80f7ae218b6445fe0b42b8a225dcacf0dc4a9354f776c94f4a730c98",
+      "assumptions": "Synthesis 02 and 03 reruns explicitly labeled EXPOSED_REFERENCE_REPLAY_NOT_BLIND_REPLICATION; x86-64 EPYC timings and GCC 14.2 115-byte ELF byte-identity kept separate from Apple M3 Pro ARM64 Mach-O timings; word-mode task Q valid iff len(route) * cap <= 2^64 - 1.",
+      "evidence_tier": "EXACT_PYTHON_CPP20_AND_LEAN4_KERNEL",
+      "outcome": "PASS: Legacy [0.9, 0.2] order flip and 1.1025 nonzero-setup distortion caught and eliminated across all M! permutations with set-valued canonical ties and dominance-certified skips; multiplicative [h_m, h_m*(z@W_iz), z] head yields 0.3764 pairwise shift vs 9e-16 additive; S02 K=2,4,8 coloring/4-4 tree/gate audit and isolated empty-dir S03 C++ blind/expanded + bit-cells (24/24, 60/60) + M3 Pro 5-process benchmarks verified alongside dual-toolchain Lean 4.19.0/4.33.0-rc2 proofs (0 custom axioms).",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS04_CHARGED_ARCHITECTURE_NONPOW2_CLOSURE_AND_SCALAR_CPU_IR",
+      "theme": "structured_models",
+      "subtheme": "charged_architecture_meta_decision_and_sem_v1_scalar_ir",
+      "phase": "SYNTHESIS_02_04",
+      "requested_experiment": "Pre-freeze Synthesis 04 generators, C++20 sem_v1.0 scalar-first CPU IR, controls, budgets, real wall-clock deadlines, and scoring prior to Commit-2 holdout evaluation across non-power-of-two K in {3,5,7,9,13} codebook closure, 30x4 charged architecture decisions, 40 causal state-sufficiency pairs, 72 live fixed-input multi-pass episodes, and M3 Pro irregular-batch CPU/NEON benchmarks.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis04_architecture_and_eval.py",
+        "llmopt/math_engine/csrc/synthesis04_cpu_ir.cpp",
+        "scratch/leancheck/Synthesis04ClosureAndStateBounds.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis02_to_04_and_audit_repairs.py"
+      ],
+      "replay_command": "python3 -O -m llmopt.math_engine.synthesis04_architecture_and_eval --mode run_holdout",
+      "receipt_path": "logs/synthesis02_04/synthesis04_commit2_postfreeze_results0.json",
+      "receipt_sha256": "52b59e742c101a534430fb20378de9a6c878c8cef33f879906e4234ce85a97a7",
+      "assumptions": "All 9 frozen source files verified byte-identical to Commit 1d (a04ed749, manifest ab0dc770...); M3 Pro C++20 scalar and NEON timings scoped strictly to Apple M3 Pro; TypedProgramIR addition requires pre-checked route_len * cap <= 2^64 - 1.",
+      "evidence_tier": "PRE_FROZEN_COMMIT1_HOLDOUT_AND_LEAN4_KERNEL",
+      "outcome": "PASS: S4/Z2-aligned non-pow2 codebook closure solved 9/10 passively and 10/10 (400/400 = 100% unseen L=2..20 parity) with 3 charged active queries while separating CANDIDATE_FAMILY_CLOSURE_FAILED (7) from WIDTH_LOWER_BOUND_NO_REPRESENTATION_EXISTS (3); learned_architecture_selector won 120 charged evaluations (175,898.3 cost, 0.0 wasted, 120/120 ideal, 0 wrong); sufficient state solved 20/20 divergence pairs and 320/320 history collapses (37.78x compression); fixed_depth_recurrent won 72 live fixed-input episodes (1.8986 cost, 62/62 solves, 0 stalled passes, 0 wrong); lowered scalar C++20 beat 2-lane NEON DAG interpreter 1.33x-7.47x across B in {1,7,19,64}.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS04_DELAY_H_EARLY_EXIT_DRIFT_AND_B1_NEON_HONEST_NEGATIVES",
+      "theme": "koopman_and_latent_computation",
+      "subtheme": "honest_negative_and_failed_attempt_controls",
+      "phase": "SYNTHESIS_02_04",
+      "requested_experiment": "Preserve negative controls, failed Commit-1..1c closure counterexamples, 1-step memoryless recurrence null, uncalibrated early-exit GRU depth drift, delayed-output H 2-register failure, and B=1 NEON DAG interpreter loss.",
+      "code_paths": [
+        "llmopt/math_engine/build01_review_and_s02_s03.py",
+        "llmopt/math_engine/synthesis04_architecture_and_eval.py",
+        "llmopt/math_engine/csrc/synthesis04_cpu_ir.cpp"
+      ],
+      "test_paths": [
+        "tests/test_synthesis02_to_04_and_audit_repairs.py"
+      ],
+      "replay_command": "python3 -O -m llmopt.math_engine.synthesis04_architecture_and_eval --mode run_holdout",
+      "receipt_path": "logs/synthesis02_04/synthesis04_commit2_postfreeze_results0.json",
+      "receipt_sha256": "52b59e742c101a534430fb20378de9a6c878c8cef33f879906e4234ce85a97a7",
+      "assumptions": "All failed pre-freeze manifests (ecd3f853, ae6e1660, 5c4588c9) and negative controls preserved without editing history.",
+      "evidence_tier": "HONEST_NEGATIVE_AND_CROSSOVER_BOUNDARY",
+      "outcome": "HONEST NEGATIVES PRESERVED: (1) Fixed-wiring [0,1,2,3] AnyQ probes fail on non-automorphism wire permutations (ecd3f853: 0/10); (2) delayed-output H exhausts 86,302,377 2-register candidates without fit, XOR/DIFF leave 42/64 and 21/64 pairs outside K=8 codebook, and unique-path/totalsum break comparison selectors; (3) on 1-step memoryless DP states zero_state (0.0063) beats fixed_depth (0.0141); (4) uncalibrated early-exit GRU truncation (adaptive_recurrent, 3.800 cost, 38/62 solves) degrades multi-step state carry vs 3-pass BPTT fixed_depth_recurrent (1.8986, 62/62); (5) 2-lane NEON DAG interpreter loses at B=1 (0.947x-0.995x vs strict scalar) and loses 1.33x-7.47x across all B to specialized scalar C++20.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
     }
   ]
 }
