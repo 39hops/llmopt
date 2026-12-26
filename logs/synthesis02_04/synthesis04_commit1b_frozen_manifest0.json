@@ -1,0 +1,90 @@
+{
+  "schema_version": "synthesis04_commit1_pre_evaluation_freeze.v1",
+  "holdout_cohorts_evaluated_in_commit1": false,
+  "frozen_source_files_sha256": {
+    "llmopt/math_engine/core.py": "23f2ce5d7a0377dcafb8d9b8fe4cbe6dfb35e2d7f70a379999839a47a42474b5",
+    "llmopt/math_engine/recurrent_controller.py": "3e681b53409fe96b5dd23542b218e0b7f96de7db6a5d97366ca6b2e6fd5a28e9",
+    "llmopt/math_engine/build01_review_and_s02_s03.py": "24528593cba6904873c49aa0221e0d186dfcdd4f7da04d20b194ef945a46b8b0",
+    "llmopt/math_engine/synthesis04_architecture_and_eval.py": "284fc96bfed57eaeab67430e32c2aa1d01258ac53a2df20c4537409e127a9936",
+    "llmopt/math_engine/csrc/synthesis04_cpu_ir.cpp": "82f50e21218b6b8e4e0ed2af39a2fed091a30e3197c98751e670e00c18caac07",
+    "scratch/leancheck/Procedures.lean": "1fa9a64acbf26606f51f652579513a356f0701f0a9fc55f911c57baefb712c4f",
+    "scratch/leancheck/Weighted.lean": "5131635832d7895908112ea1609fa14c180be76ebbbbd479a931f7930d06c958",
+    "scratch/leancheck/Synthesis02And03Bridges.lean": "d92c7ab5729942a51c45fc24b7a3b19827e69f7b296127f17ba8ad1c32230d34",
+    "scratch/leancheck/Synthesis04ClosureAndStateBounds.lean": "2d47b80035b7e8c172cf21cd49e8ef31b0ae1491a8132e3688a3b4c99180b569"
+  },
+  "frozen_budgets_and_deadlines": {
+    "semantics_version": "sem_v1.0",
+    "s04_u1_nonpow2_K_values": [
+      3,
+      5,
+      7,
+      9,
+      13
+    ],
+    "s04_u1_tasks_count": 20,
+    "s04_u2_tasks_count": 30,
+    "s04_u2_reuse_horizons_Q": [
+      1,
+      10,
+      100,
+      10000
+    ],
+    "s04_u3_necessary_divergence_pairs": 20,
+    "s04_u3_sufficient_collapse_pairs": 20,
+    "s04_u3_continuations_per_collapse_pair": 16,
+    "s04_u4_live_multipass_episodes": 72,
+    "s04_u4_primary_episode_deadline_us": 450.0,
+    "s04_u4_stress_fallback_deadline_us": 15.0,
+    "s04_u4_max_decision_steps_per_episode": 7,
+    "s04_u5_m3_bench_batches": [
+      1,
+      7,
+      19,
+      64
+    ],
+    "s04_u5_m3_bench_lengths": [
+      32,
+      197,
+      512
+    ],
+    "s04_u5_m3_bench_trials": 5,
+    "charged_cost_model_units": {
+      "direct_solver_per_query_2track": 3.2,
+      "direct_solver_per_query_3track": 7.8,
+      "probe_call_unit": 0.08,
+      "closure_check_base": 4.5,
+      "synthesis_2reg_attempt": 14.0,
+      "synthesis_3reg_attempt": 48.0,
+      "verifier_equivalence_check": 3.5,
+      "additional_observation_request": 6.0,
+      "cpp_cpu_ir_lowering": 2.5,
+      "lowered_ir_per_query_2reg": 0.045,
+      "lowered_ir_per_query_3reg": 0.075,
+      "probe_tree_per_query_step": 0.42,
+      "certified_abstention_cost": 4.0,
+      "wrong_emission_penalty": 250.0
+    }
+  },
+  "frozen_commit1_trained_weights": {
+    "architecture_selector_weights_sha256": "e6c0d79d5d996d98059a8dce49a536034ee2fe022d20904fd6ecb9a627964f2c",
+    "architecture_selector_train_receipt": {
+      "commit1_arch_train_samples": 224
+    },
+    "multipass_controller_weights_sha256": "baa5c778a3620ac5aef44569856d318543880a876ff521aadd629fc0fd9a804f",
+    "multipass_controller_train_receipt": {
+      "commit1_multipass_train_graphs": 96,
+      "bptt_step_samples": 521
+    }
+  },
+  "canonical_ir_digests": {
+    "bottleneck_2track": "59517abbd05f3e70bd1356f5fc76a38f72c822faeb520c40237a0c132f5ca3de",
+    "widest_2track": "2ad2608403eb354e464eb48cd28a78317e67b6e44696e42f636adf4d9a00028d",
+    "totalsum_2track": "e56f894db4748fa5cce5ab00388cdf6a965c0b1400d1cdfa2653eb5330bfad19",
+    "fixed_ab_bottleneck_2track": "20e4d30f3c8a64d16492073aa89fa343e68635e90342de20184eed5c31b27777",
+    "bottleneck_3track": "9d50b4834218eeca7c75188dd6ed9da5c735015e1c79264210e8a18990a7e7be",
+    "fixed_0to2_widest_3track": "b2be99ed96784a878a4829b1aff885e261ce79e6ba8415ac71115d33639dbbde",
+    "delay3_chan0_2track": "818dcde3ed30a91e7d0ce1acab96a9f265138be5b189fce6e3b6d99cc932ffc6"
+  },
+  "freeze_wall_seconds": 6.373,
+  "manifest_self_digest_sha256": "8a5a3e1132e676b503480d454cbe50fc96a0ba376dc1d885f706be937c7a3653"
+}

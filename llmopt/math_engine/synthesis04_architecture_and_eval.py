@@ -72,8 +72,11 @@ from llmopt.math_engine.recurrent_controller import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CSRC_IR_PATH = REPO_ROOT / "llmopt" / "math_engine" / "csrc" / "synthesis04_cpu_ir.cpp"
-DEFAULT_S04_MANIFEST_OUT = (
+HISTORICAL_S04_COMMIT1_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit1_frozen_manifest0.json"
+)
+DEFAULT_S04_MANIFEST_OUT = (
+    REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit1b_frozen_manifest0.json"
 )
 DEFAULT_S04_HOLDOUT_OUT = (
     REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit2_postfreeze_results0.json"
@@ -676,44 +679,94 @@ def seek_compact_probe_codebook(
     # Anchor examples per observed answer label:
     anchors: dict[int, tuple[tuple[int, ...], ...]] = {}
     for w, y in examples:
-        anchors.setdefault(y, w)
+        if y not in anchors or len(w) < len(anchors[y]):
+            anchors[y] = w
 
-    # Enumerate unordered colorings (exhaustive for K <= 9 -> 2^9 = 512; for K = 13 -> 2^13 = 8192,
-    # also fast in Python because anchor rejection prunes ~99% in K=13 anchor calls!):
-    surviving_probes: list[dict[str, Any]] = []
+    len1_examples = [(w, y) for w, y in examples if len(w) == 1]
+    multi_examples = [(w, y) for w, y in examples if len(w) >= 2]
+    all_anchors_len1 = all(len(w) == 1 for w in anchors.values())
+
+    # Exact S_4-invariance on length-1 panels (`AnyQ([m]) = (m != 0)` and `UniqueQ([m]) = (popcount(m) == 1)`):
+    # Filter candidate `(tool_nm, color)` pairs losslessly on `len1_examples` before aligning 2-step wire topology!
+    len1_candidates: list[tuple[str, Any, tuple[int, ...]]] = []
     for color in itertools.product((0, 1), repeat=K_labels):
         if sum(color) in (0, K_labels):
             continue
         for tool_nm, tool_fn in (("any2", _bool_any_2track), ("uniq2", _bool_unique_2track)):
+            if all_anchors_len1:
+                ans_sig1: dict[int, int] = {}
+                for y_lbl, anc_w in anchors.items():
+                    p_w = [sum(color[v] << j for j, v in enumerate(row)) for row in anc_w]
+                    ans_sig1[y_lbl] = tool_fn(p_w)
+                    probe_calls += 1
+                if len(set(ans_sig1.values())) < 2:
+                    continue
+                ok1 = True
+                for w, y_lbl in len1_examples:
+                    p_w = [sum(color[v] << j for j, v in enumerate(row)) for row in w]
+                    rep = tool_fn(p_w)
+                    probe_calls += 1
+                    if rep != ans_sig1[y_lbl]:
+                        ok1 = False
+                        break
+                if not ok1:
+                    continue
+            len1_candidates.append((tool_nm, tool_fn, color))
+
+    # 12 canonical 4-wire symmetries modulo track swap `(0,1,2,3) <-> (3,2,1,0)`, with identity `(0,1,2,3)` first:
+    canon_wire_perms: list[tuple[int, ...]] = [(0, 1, 2, 3)] + [
+        p
+        for p in itertools.permutations(range(4))
+        if p != (0, 1, 2, 3) and p < (p[3], p[2], p[1], p[0])
+    ]
+
+    surviving_probes: list[dict[str, Any]] = []
+    best_separated = 0
+    best_wire_perm: tuple[int, ...] = (0, 1, 2, 3)
+    fixed_0123_separated = 1
+
+    for w_idx, w_perm in enumerate(canon_wire_perms):
+        cand_surv: list[dict[str, Any]] = []
+        for tool_nm, tool_fn, color in len1_candidates:
             ans_sig: dict[int, int] = {}
             for y_lbl, anc_w in anchors.items():
-                p_w = [sum(color[v] << j for j, v in enumerate(row)) for row in anc_w]
+                p_w = [sum(color[row[w_perm[j]]] << j for j in range(4)) for row in anc_w]
                 ans_sig[y_lbl] = tool_fn(p_w)
                 probe_calls += 1
             if len(set(ans_sig.values())) < 2:
                 continue
             ok = True
-            for w, y_lbl in examples:
-                p_w = [sum(color[v] << j for j, v in enumerate(row)) for row in w]
+            check_iter = multi_examples if all_anchors_len1 else examples
+            for w, y_lbl in check_iter:
+                p_w = [sum(color[row[w_perm[j]]] << j for j in range(4)) for row in w]
                 rep = tool_fn(p_w)
                 probe_calls += 1
                 if rep != ans_sig[y_lbl]:
                     ok = False
                     break
             if ok:
-                surviving_probes.append(
+                cand_surv.append(
                     {
                         "tool": tool_nm,
                         "color": color,
                         "answer_replies": ans_sig,
+                        "wire_perm": list(w_perm),
                     }
                 )
+        cols_here = {
+            y: tuple(p["answer_replies"][y] for p in cand_surv) for y in observed_answers
+        }
+        sep_here = len(set(cols_here.values()))
+        if w_idx == 0:
+            fixed_0123_separated = sep_here
+        if sep_here > best_separated or (w_idx == 0):
+            best_separated = sep_here
+            surviving_probes = cand_surv
+            best_wire_perm = w_perm
+        if sep_here == k_eff:
+            break
 
-    # Check if surviving probes separate all `observed_answers`:
-    ans_columns = {
-        y: tuple(p["answer_replies"][y] for p in surviving_probes) for y in observed_answers
-    }
-    separated_classes = len(set(ans_columns.values()))
+    separated_classes = best_separated
 
     if separated_classes < k_eff:
         # Probes failed to separate all answer classes -> extract a concrete counterexample & check Hankel rank!
@@ -884,6 +937,8 @@ def seek_compact_probe_codebook(
         "recovered_val_to_rank": val_to_rank,
         "recovered_rank_to_ans": rank_to_ans,
         "recovered_channel_perm": matched_perm,
+        "probe_wire_alignment_perm": list(best_wire_perm),
+        "fixed_wire_0123_separated_classes": fixed_0123_separated,
         "verification_tier": "Lean4_Homomorphism (Synthesis04Certs.homomorphicCodebookOutput)",
         "wall_ms": round((time.perf_counter_ns() - t0) / 1e6, 3),
     }
@@ -990,7 +1045,7 @@ def run_s04_u1_general_codebook_closure_holdout() -> dict[str, Any]:
     #   v3: 3-track 9-channel bottleneck or unique_min_bottleneck (width=2 MUST FAIL with lower bound / counterexample!)
     for k_idx, K in enumerate(K_list):
         for v_idx in range(4):
-            rng = random.Random(f"s04-u1-holdout-K{K}-v{v_idx}")
+            rng = random.Random(f"s04-u1-unseen-r2-K{K}-v{v_idx}")
             perm_labels = list(range(K))
             rng.shuffle(perm_labels)
             chan_perm = [0, 1, 2, 3]
@@ -1115,6 +1170,8 @@ def run_s04_u1_general_codebook_closure_holdout() -> dict[str, Any]:
                     "surviving_probes_count": res["surviving_probes_count"],
                     "tree_worst_depth": res["tree_worst_depth"],
                     "probe_calls_charged": res["probe_calls_charged"],
+                    "fixed_wire_0123_separated_classes": res.get("fixed_wire_0123_separated_classes"),
+                    "probe_wire_alignment_perm": res.get("probe_wire_alignment_perm"),
                     "holdout_exact": f"{holdout_exact_here}/{holdout_total_here}" if holdout_total_here else "N/A_refused_cleanly",
                     "short_counterexample": res.get("short_counterexample"),
                 }
