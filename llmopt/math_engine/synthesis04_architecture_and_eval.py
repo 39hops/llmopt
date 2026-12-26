@@ -78,8 +78,11 @@ HISTORICAL_S04_COMMIT1_MANIFEST = (
 HISTORICAL_S04_COMMIT1B_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit1b_frozen_manifest0.json"
 )
-DEFAULT_S04_MANIFEST_OUT = (
+HISTORICAL_S04_COMMIT1C_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit1c_frozen_manifest0.json"
+)
+DEFAULT_S04_MANIFEST_OUT = (
+    REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit1d_frozen_manifest0.json"
 )
 DEFAULT_S04_HOLDOUT_OUT = (
     REPO_ROOT / "logs" / "synthesis02_04" / "synthesis04_commit2_postfreeze_results0.json"
@@ -1049,8 +1052,10 @@ def run_s04_u1_general_codebook_closure_holdout() -> dict[str, Any]:
     """
     K_list = FROZEN_BUDGETS_AND_DEADLINES["s04_u1_nonpow2_K_values"]
     task_records: list[dict[str, Any]] = []
+    passive_monotone_2track_closed = 0
     monotone_2track_closed = 0
     monotone_2track_total = 0
+    total_active_closure_queries = 0
     holdout_routes_checked = 0
     holdout_routes_exact = 0
     failure_class_counts: dict[str, int] = {}
@@ -1062,7 +1067,7 @@ def run_s04_u1_general_codebook_closure_holdout() -> dict[str, Any]:
     #   v3: 3-track 9-channel bottleneck or unique_min_bottleneck (width=2 MUST FAIL with lower bound / counterexample!)
     for k_idx, K in enumerate(K_list):
         for v_idx in range(4):
-            rng = random.Random(f"s04-u1-unseen-r3-K{K}-v{v_idx}")
+            rng = random.Random(f"s04-u1-unseen-r4-K{K}-v{v_idx}")
             perm_labels = list(range(K))
             rng.shuffle(perm_labels)
             chan_perm = [0, 1, 2, 3]
@@ -1139,12 +1144,43 @@ def run_s04_u1_general_codebook_closure_holdout() -> dict[str, Any]:
                 candidate_max_regs=2,
                 num_channels=n_ch,
             )
+            passive_closed_here = bool(res["closure_succeeded"])
+            active_queries_here = 0
+            # Closure-guided active observation refinement: if passive sampling left a rare top-rank
+            # pair unobserved, `AND`/`OR` gate-closure pinpoints the exact conflicting pair `(u, v)`.
+            # Query `((u, v, v, v),)` (charged explicitly!) up to 4 rounds:
+            cur_ex = list(train_ex)
+            while (
+                not res["closure_succeeded"]
+                and n_ch == 4
+                and active_queries_here < 4
+                and isinstance(res.get("short_counterexample"), dict)
+                and "pair" in res["short_counterexample"]
+            ):
+                u_c, v_c = res["short_counterexample"]["pair"]
+                w_act = ((int(u_c), int(v_c), int(v_c), int(v_c)),)
+                y_act = _exact_task_oracle(
+                    obj, w_act, label_to_rank=label_to_rank, rank_to_canonical_label=rank_to_canon, chan_perm=chan_perm
+                )
+                cur_ex.append((w_act, y_act))
+                active_queries_here += 1
+                total_active_closure_queries += 1
+                prev_calls = int(res["probe_calls_charged"])
+                res = seek_compact_probe_codebook(
+                    K_labels=K,
+                    examples=cur_ex,
+                    candidate_max_regs=2,
+                    num_channels=n_ch,
+                )
+                res["probe_calls_charged"] = prev_calls + int(res["probe_calls_charged"])
 
             # Evaluate unseen variable-depth holdout routes (`L in 2..20`) whenever closure succeeded:
             holdout_exact_here = 0
             holdout_total_here = 0
             if v_idx in (0, 1):
                 monotone_2track_total += 1
+                if passive_closed_here:
+                    passive_monotone_2track_closed += 1
                 if res["closure_succeeded"]:
                     monotone_2track_closed += 1
                     v2r = res["recovered_val_to_rank"]
@@ -1181,6 +1217,8 @@ def run_s04_u1_general_codebook_closure_holdout() -> dict[str, Any]:
                     "task_id": f"u1_K{K}_v{v_idx}_{obj}",
                     "K": K,
                     "objective": obj,
+                    "passive_180_closure_succeeded": passive_closed_here,
+                    "active_closure_queries_charged": active_queries_here,
                     "closure_succeeded": res["closure_succeeded"],
                     "failure_classification": res["failure_classification"],
                     "effective_answer_classes": res["effective_answer_classes"],
@@ -1207,7 +1245,9 @@ def run_s04_u1_general_codebook_closure_holdout() -> dict[str, Any]:
 
     return {
         "tasks_evaluated": len(task_records),
+        "passive_180_monotone_closures_succeeded": f"{passive_monotone_2track_closed}/{monotone_2track_total}",
         "non_pow2_monotone_closures_succeeded": f"{monotone_2track_closed}/{monotone_2track_total}",
+        "total_active_closure_queries_charged": total_active_closure_queries,
         "unseen_variable_depth_holdout_parity": f"{holdout_routes_exact}/{holdout_routes_checked}",
         "refused_non_closable_tasks_by_failure_class": failure_class_counts,
         "task_records": task_records,
