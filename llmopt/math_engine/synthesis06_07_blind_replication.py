@@ -130,8 +130,11 @@ PRESERVED_S06_07_COMMIT2C_MANIFEST = (
 PRESERVED_S06_07_COMMIT2D_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2d_frozen_manifest0.json"
 )
-DEFAULT_S06_07_BLIND_MANIFEST_OUT = (
+PRESERVED_S06_07_COMMIT2E_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2e_frozen_manifest0.json"
+)
+DEFAULT_S06_07_BLIND_MANIFEST_OUT = (
+    REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2f_frozen_manifest0.json"
 )
 DEFAULT_S06_07_BLIND_RESULTS_OUT = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_postfreeze_results0.json"
@@ -2070,7 +2073,7 @@ def run_s07_studies_1_to_4(
         horizon_checks_passed = 0
 
         for idx_c, item in enumerate(cases):
-            cid = item.get("case_id", f"slot_{item['slot']}_{item['topology_name']}")
+            cid = item["case_id"] if "case_id" in item else f"slot_{item['slot']}_{item['topology_name']}"
             n = int(item["n_dim"])
             a_orig = item["A_cols"]
             b_orig = int(item["b_offset"])
