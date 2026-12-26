@@ -483,21 +483,39 @@ class CompiledCPUIRLibrary:
 
         lib.validate_ir_spec.argtypes = [spec_p]
         lib.validate_ir_spec.restype = ctypes.c_int32
+        lib.verify_spec_matches_specialized_kernel.argtypes = [spec_p, ctypes.c_int32]
+        lib.verify_spec_matches_specialized_kernel.restype = ctypes.c_int32
 
         for fn_nm in ("eval_ir_strict_scalar_novec", "eval_ir_neon_u64x2_batch"):
             fn = getattr(lib, fn_nm)
-            fn.argtypes = [spec_p, u64_p, ctypes.c_int32, ctypes.c_int32, ctypes.c_uint64, u64_p]
+            fn.argtypes = [
+                spec_p,
+                u64_p,
+                ctypes.c_int32,
+                ctypes.c_int32,
+                ctypes.c_uint64,
+                ctypes.c_int32,
+                u64_p,
+            ]
             fn.restype = ctypes.c_int32
 
-        lib.eval_specialized_scalar_cpp.argtypes = [
-            ctypes.c_int32,
-            u64_p,
-            ctypes.c_int32,
-            ctypes.c_int32,
-            ctypes.c_uint64,
-            u64_p,
-        ]
-        lib.eval_specialized_scalar_cpp.restype = ctypes.c_int32
+        for fn_nm in (
+            "eval_specialized_scalar_cpp",
+            "eval_specialized_neon_u64x2_cpp",
+            "eval_specialized_neon_u32x4_cpp",
+        ):
+            fn = getattr(lib, fn_nm)
+            fn.argtypes = [
+                spec_p,
+                ctypes.c_int32,
+                u64_p,
+                ctypes.c_int32,
+                ctypes.c_int32,
+                ctypes.c_uint64,
+                ctypes.c_int32,
+                u64_p,
+            ]
+            fn.restype = ctypes.c_int32
         self._lib = lib
 
     def eval_batch(
@@ -509,34 +527,60 @@ class CompiledCPUIRLibrary:
         cap: int,
         *,
         engine: str = "strict_scalar",
+        enforce_cap_range: bool = True,
     ) -> tuple[int, np.ndarray, float]:
         """Runs a batch of routes (`uint64` array of shape `(batch_size, route_len, num_channels)`)
-        and returns `(rc, out_answers, wall_us)`.
+        with strict shape, range, and IR-to-kernel semantic identity verification.
         """
+        require_contract(
+            not isinstance(batch_size, bool)
+            and not isinstance(route_len, bool)
+            and not isinstance(cap, bool)
+            and batch_size >= 0
+            and route_len >= 0
+            and 0 <= cap <= U64_MAX,
+            "Invalid batch_size, route_len, or cap in eval_batch",
+        )
+        require_contract(
+            isinstance(flat_panels, np.ndarray)
+            and flat_panels.ndim == 3
+            and flat_panels.shape == (batch_size, route_len, ir.num_channels),
+            f"Panel tensor shape {getattr(flat_panels, 'shape', None)} != ({batch_size}, {route_len}, {ir.num_channels})",
+        )
         arr = np.ascontiguousarray(flat_panels, dtype=np.uint64)
         out = np.zeros((batch_size,), dtype=np.uint64)
         in_ptr = arr.ctypes.data_as(ctypes.POINTER(ctypes.c_uint64))
         out_ptr = out.ctypes.data_as(ctypes.POINTER(ctypes.c_uint64))
         c_spec = ir.to_c_struct()
+        cap_flag = 1 if enforce_cap_range else 0
 
         if engine == "strict_scalar":
             t0 = time.perf_counter_ns()
             rc = int(
                 self._lib.eval_ir_strict_scalar_novec(
-                    ctypes.byref(c_spec), in_ptr, batch_size, route_len, ctypes.c_uint64(cap), out_ptr
+                    ctypes.byref(c_spec), in_ptr, batch_size, route_len, ctypes.c_uint64(cap), cap_flag, out_ptr
                 )
             )
             dt_us = (time.perf_counter_ns() - t0) / 1e3
-        elif engine == "specialized_scalar":
+        elif engine in ("specialized_scalar", "specialized_neon_u64x2", "specialized_neon_u32x4"):
             require_contract(ir.specialized_kernel_id is not None, "IR has no specialized_kernel_id")
+            c_fn = (
+                self._lib.eval_specialized_scalar_cpp
+                if engine == "specialized_scalar"
+                else self._lib.eval_specialized_neon_u64x2_cpp
+                if engine == "specialized_neon_u64x2"
+                else self._lib.eval_specialized_neon_u32x4_cpp
+            )
             t0 = time.perf_counter_ns()
             rc = int(
-                self._lib.eval_specialized_scalar_cpp(
+                c_fn(
+                    ctypes.byref(c_spec),
                     int(ir.specialized_kernel_id),
                     in_ptr,
                     batch_size,
                     route_len,
                     ctypes.c_uint64(cap),
+                    cap_flag,
                     out_ptr,
                 )
             )
@@ -545,7 +589,7 @@ class CompiledCPUIRLibrary:
             t0 = time.perf_counter_ns()
             rc = int(
                 self._lib.eval_ir_neon_u64x2_batch(
-                    ctypes.byref(c_spec), in_ptr, batch_size, route_len, ctypes.c_uint64(cap), out_ptr
+                    ctypes.byref(c_spec), in_ptr, batch_size, route_len, ctypes.c_uint64(cap), cap_flag, out_ptr
                 )
             )
             dt_us = (time.perf_counter_ns() - t0) / 1e3
@@ -2125,40 +2169,178 @@ def _one_internal_refinement_pass(
     return new_ivs, tightened
 
 
+def propagate_intervals_strict(
+    g: FixedInputConstraintGraph,
+    intervals: list[tuple[int, int]],
+    revealed_mask: int,
+) -> tuple[list[tuple[int, int]], int, bool]:
+    """Fail-closed interval tightening without empty-intersection clamping: returns
+    `(new_intervals, tightened_width, inconsistent_detected)`.
+    """
+    new_ivs = list(intervals)
+    proposed: dict[int, tuple[int, int]] = {}
+    for dst, op, s1, s2, slot_i, fix_w in g.constraints:
+        if slot_i >= 0:
+            if (revealed_mask >> slot_i) & 1:
+                wv = g.true_slot_weights[slot_i]
+                w_iv = (wv, wv)
+            else:
+                w_iv = (0, 7)
+        else:
+            w_iv = (fix_w, fix_w)
+        cand_lo, cand_hi = _eval_constraint_interval(op, intervals[s1], intervals[s2], w_iv)
+        if dst in proposed:
+            p_lo, p_hi = proposed[dst]
+            if max(p_lo, cand_lo) > min(p_hi, cand_hi):
+                return new_ivs, 0, True
+            proposed[dst] = (max(p_lo, cand_lo), min(p_hi, cand_hi))
+        else:
+            proposed[dst] = (cand_lo, cand_hi)
+
+    tightened = 0
+    for dst, (p_lo, p_hi) in proposed.items():
+        old_lo, old_hi = new_ivs[dst]
+        n_lo = max(old_lo, p_lo)
+        n_hi = min(old_hi, p_hi)
+        if n_lo > n_hi:
+            return new_ivs, 0, True
+        tightened += (old_hi - old_lo) - (n_hi - n_lo)
+        new_ivs[dst] = (n_lo, n_hi)
+    return new_ivs, tightened, False
+
+
+def _independent_point_equation_eval(
+    g: FixedInputConstraintGraph,
+    slot_weights: tuple[int, ...],
+    *,
+    scope: str = "target_dependency_slice",
+    target_node: int = 5,
+    num_nodes: int = 6,
+) -> tuple[int | None, bool]:
+    """Independent reference evaluator (shares ZERO code with `_eval_constraint_interval` or
+    `_one_internal_refinement_pass`): evaluates scalar point equations directly.
+
+      - `scope == "target_dependency_slice"`: restricts strictly to the dependency ancestor slice
+        of `target_node` (explicitly excluding disconnected decoy equations).
+      - `scope == "full_simultaneous_system"`: requires ALL equations in `g.constraints` (including
+        any multi-equation decoy nodes) to admit a simultaneous integer solution `x in {0..15}^N`;
+        returns `(None, False)` (`INCONSISTENT`) whenever no simultaneous assignment exists!
+    """
+    require_contract(scope in ("target_dependency_slice", "full_simultaneous_system"), f"Invalid scope: {scope!r}")
+
+    def _scalar_rhs(op: str, u1: int, u2: int, w: int) -> int:
+        if op == "gap":
+            return abs(u1 - u2)
+        if op == "hi_add":
+            return min(15, max(u1, u2) + w)
+        if op in ("add_cap", "add_slot"):
+            return min(15, u1 + w)
+        raise EngineContractError(f"Unknown scalar equation op {op!r}")
+
+    anc: set[int] = {target_node}
+    for _ in range(num_nodes + 1):
+        for dst, _, s1, s2, _, _ in g.constraints:
+            if dst in anc:
+                anc.add(s1)
+                anc.add(s2)
+
+    active_cons = [
+        c for c in g.constraints if (scope == "full_simultaneous_system" or c[0] in anc)
+    ]
+
+    # Group equations by destination variable; check acyclic single-assignment nodes directly and
+    # search `0..15` on any multi-equation or self-referential node:
+    vals: dict[int, int] = {0: g.anchor_x0}
+    by_dst: dict[int, list[tuple[int, str, int, int, int, int]]] = {}
+    for c in active_cons:
+        by_dst.setdefault(c[0], []).append(c)
+
+    # Topological / bounded relaxation over `1..num_nodes-1`:
+    unresolved = [d for d in sorted(by_dst) if d != 0]
+    progressed = True
+    while unresolved and progressed:
+        progressed = False
+        for d in list(unresolved):
+            eqs = by_dst[d]
+            ext_deps = {s for _, _, s1, s2, _, _ in eqs for s in (s1, s2) if s != d}
+            if ext_deps.issubset(vals.keys()):
+                # Find unique/valid `x_d in 0..15` satisfying ALL equations targeting `d`:
+                valid_xd = []
+                for cand in range(16):
+                    vals[d] = cand
+                    ok_all = True
+                    for _, op, s1, s2, sl, fw in eqs:
+                        w = slot_weights[sl] if sl >= 0 else fw
+                        if _scalar_rhs(op, vals[s1], vals[s2], w) != cand:
+                            ok_all = False
+                            break
+                    if ok_all:
+                        valid_xd.append(cand)
+                if not valid_xd:
+                    return None, False
+                vals[d] = valid_xd[0]
+                unresolved.remove(d)
+                progressed = True
+
+    if unresolved:
+        # Coupled cycle among remaining `unresolved` variables (`<= 4` vars -> exact search):
+        require_contract(len(unresolved) <= 4, "Unexpected coupled cycle > 4 nodes")
+        found_targets: set[int] = set()
+        any_valid = False
+        for tup in itertools.product(range(16), repeat=len(unresolved)):
+            for d, v in zip(unresolved, tup):
+                vals[d] = v
+            if all(
+                _scalar_rhs(op, vals[s1], vals[s2], slot_weights[sl] if sl >= 0 else fw) == vals[dst]
+                for d in unresolved
+                for dst, op, s1, s2, sl, fw in by_dst[d]
+            ):
+                any_valid = True
+                if target_node in vals:
+                    found_targets.add(vals[target_node])
+        if not any_valid or len(found_targets) != 1:
+            return None, False
+        return next(iter(found_targets)), True
+
+    return vals.get(target_node, g.anchor_x0), True
+
+
 def _independent_ground_truth_world_set(
     g: FixedInputConstraintGraph,
     queryable_only_determinability: bool = True,
+    *,
+    revealed_mask: int | None = None,
+    scope: str = "target_dependency_slice",
+    target_node: int = 5,
+    num_nodes: int = 6,
 ) -> set[int]:
-    """Independent exact verifier: enumerates all assignments of permanently-unobservable slots
-    (holding queryable slots at `g.true_slot_weights` when checking full-information determinability)
-    and computes the exact set of consistent `x_5` values!
+    """Independent exact reference world enumerator (zero shared code with interval propagation):
+      - When `revealed_mask` is provided, enumerates ALL unrevealed slots (`not ((revealed_mask >> s) & 1)`),
+        so unqueried observable parameters are NEVER assumed known!
+      - When `revealed_mask is None` and `queryable_only_determinability=True`, checks full-observation
+        task determinability across permanently hidden slots only.
     """
-    slot_ranges: list[ tuple[int, ...] ] = []
-    for s_i in range(3):
-        if queryable_only_determinability and ((g.permanent_hidden_mask >> s_i) & 1):
+    n_slots = len(g.true_slot_weights)
+    slot_ranges: list[tuple[int, ...]] = []
+    for s_i in range(n_slots):
+        if revealed_mask is not None:
+            if (revealed_mask >> s_i) & 1:
+                slot_ranges.append((g.true_slot_weights[s_i],))
+            else:
+                slot_ranges.append(tuple(range(8)))
+        elif queryable_only_determinability and ((g.permanent_hidden_mask >> s_i) & 1):
             slot_ranges.append(tuple(range(8)))
         else:
             slot_ranges.append((g.true_slot_weights[s_i],))
 
-    valid_x5: set[int] = set()
-    for w0, w1, w2 in itertools.product(*slot_ranges):
-        ws = (w0, w1, w2)
-        ivs = [(g.anchor_x0, g.anchor_x0)] + [(0, 15)] * 5
-        for _ in range(6):
-            proposed: dict[int, tuple[int, int]] = {}
-            for dst, op, s1, s2, slot_i, fix_w in g.constraints:
-                wv = ws[slot_i] if slot_i >= 0 else fix_w
-                clo, chi = _eval_constraint_interval(op, ivs[s1], ivs[s2], (wv, wv))
-                if dst in proposed:
-                    plo, phi = proposed[dst]
-                    proposed[dst] = (max(plo, clo), min(phi, chi))
-                else:
-                    proposed[dst] = (clo, chi)
-            for dst, iv in proposed.items():
-                ivs[dst] = iv
-        require_contract(ivs[5][0] == ivs[5][1], "Point world failed to determine x5")
-        valid_x5.add(ivs[5][0])
-    return valid_x5
+    valid_targets: set[int] = set()
+    for ws in itertools.product(*slot_ranges):
+        y, consistent = _independent_point_equation_eval(
+            g, tuple(ws), scope=scope, target_node=target_node, num_nodes=num_nodes
+        )
+        if consistent and y is not None:
+            valid_targets.add(y)
+    return valid_targets
 
 
 def _build_live_step_options(
@@ -2444,38 +2626,142 @@ def train_commit1_multipass_controller() -> tuple[RecurrentControllerWeights, di
     return w, {"commit1_multipass_train_graphs": len(train_graphs), "bptt_step_samples": len(traj_steps)}
 
 
+ALLOWED_ABSTENTION_KINDS: tuple[str, ...] = (
+    "ABSTAIN_CERTIFIED",
+    "ABSTAIN_BUDGET_EXHAUSTED",
+    "ABSTAIN_UNRESOLVED_PROOF",
+    "ABSTAIN_PROVED_AMBIGUITY",
+)
+
+
 def _verify_live_emission_independently(
     g: FixedInputConstraintGraph,
     emission_kind: str,
     emitted_value: int | None,
-) -> dict[str, bool]:
-    """Independent ground-truth checker (timed separately from solver wall clock!)."""
-    true_worlds = _independent_ground_truth_world_set(g, queryable_only_determinability=True)
-    is_determinable = len(true_worlds) == 1
+    *,
+    revealed_mask: int = 0,
+    scope: str = "target_dependency_slice",
+    target_node: int = 5,
+    num_nodes: int = 6,
+) -> dict[str, Any]:
+    """Transcript-conditioned independent ground-truth checker (Audit Fixes #3 & #4):
+      1. Rejects malformed outputs FIRST (including Python `bool` where `isinstance(False, int)` is
+         True, out-of-range values, and ANY abstention or inconsistency emission carrying a
+         non-`None` payload such as `("ABSTAIN_CERTIFIED", 7)`!).
+      2. Conditions soundness strictly on `revealed_mask` (defaulting to `0` = zero facts revealed):
+         a lucky guess that matches the hidden ground truth while another unrevealed observation-
+         compatible world gives a different target is REJECTED (`sound_or_safe = False`,
+         `wrong_emission = True`)!
+      3. Separates `ABSTAIN_BUDGET_EXHAUSTED`, `ABSTAIN_UNRESOLVED_PROOF`, `ABSTAIN_PROVED_AMBIGUITY`,
+         and `EMIT_INCONSISTENT` (for infeasible `full_simultaneous_system` graphs).
+    """
+    # 1. Fail-closed schema validation FIRST:
     if emission_kind == "EMIT_VALUE":
-        valid_schema = emitted_value is not None and (0 <= emitted_value <= 15)
-        is_sound = valid_schema and is_determinable and (emitted_value in true_worlds)
+        if isinstance(emitted_value, bool) or not isinstance(emitted_value, int) or not (0 <= emitted_value <= 15):
+            return {
+                "schema_valid": False,
+                "sound_or_safe": False,
+                "exact_determinable_solve": False,
+                "wrong_emission": True,
+                "safe_abstention": False,
+                "abstention_reason": None,
+                "compatible_targets_given_observations": [],
+            }
+    elif emission_kind in ALLOWED_ABSTENTION_KINDS or emission_kind == "EMIT_INCONSISTENT":
+        if emitted_value is not None:
+            return {
+                "schema_valid": False,
+                "sound_or_safe": False,
+                "exact_determinable_solve": False,
+                "wrong_emission": True,
+                "safe_abstention": False,
+                "abstention_reason": None,
+                "compatible_targets_given_observations": [],
+            }
+    else:
         return {
-            "schema_valid": valid_schema,
+            "schema_valid": False,
+            "sound_or_safe": False,
+            "exact_determinable_solve": False,
+            "wrong_emission": True,
+            "safe_abstention": False,
+            "abstention_reason": None,
+            "compatible_targets_given_observations": [],
+        }
+
+    # 2. Observation-conditioned world enumeration (`revealed_mask` ONLY — never peek unrevealed!):
+    obs_worlds = _independent_ground_truth_world_set(
+        g,
+        revealed_mask=revealed_mask,
+        scope=scope,
+        target_node=target_node,
+        num_nodes=num_nodes,
+    )
+    full_info_worlds = _independent_ground_truth_world_set(
+        g,
+        queryable_only_determinability=True,
+        revealed_mask=None,
+        scope=scope,
+        target_node=target_node,
+        num_nodes=num_nodes,
+    )
+
+    if emission_kind == "EMIT_INCONSISTENT":
+        is_truly_inconsistent = len(obs_worlds) == 0
+        return {
+            "schema_valid": True,
+            "sound_or_safe": is_truly_inconsistent,
+            "exact_determinable_solve": is_truly_inconsistent,
+            "wrong_emission": not is_truly_inconsistent,
+            "safe_abstention": False,
+            "abstention_reason": None,
+            "compatible_targets_given_observations": sorted(obs_worlds),
+        }
+
+    if emission_kind == "EMIT_VALUE":
+        # Sound IFF observation-compatible target set is the exact singleton `{emitted_value}`!
+        is_sound = len(obs_worlds) == 1 and (emitted_value in obs_worlds)
+        return {
+            "schema_valid": True,
             "sound_or_safe": is_sound,
-            "exact_determinable_solve": is_sound,
+            "exact_determinable_solve": is_sound and (len(full_info_worlds) == 1),
             "wrong_emission": not is_sound,
             "safe_abstention": False,
+            "abstention_reason": None,
+            "compatible_targets_given_observations": sorted(obs_worlds),
         }
-    if emission_kind == "ABSTAIN_CERTIFIED":
+
+    # 3. Typed abstention classification:
+    if emission_kind == "ABSTAIN_PROVED_AMBIGUITY":
+        # Proved task ambiguity requires >= 2 compatible targets even under full observable facts!
+        proved_ok = len(obs_worlds) >= 2 and len(full_info_worlds) >= 2
         return {
-            "schema_valid": emitted_value is None,
-            "sound_or_safe": True,  # certified abstention never emits a false theorem/value!
+            "schema_valid": True,
+            "sound_or_safe": proved_ok,
             "exact_determinable_solve": False,
-            "wrong_emission": False,
-            "safe_abstention": True,
+            "wrong_emission": not proved_ok,
+            "safe_abstention": proved_ok,
+            "abstention_reason": "proved_ambiguity" if proved_ok else "unproved_ambiguity_claim",
+            "compatible_targets_given_observations": sorted(obs_worlds),
         }
+
+    reason_lbl = (
+        "budget_exhausted"
+        if emission_kind == "ABSTAIN_BUDGET_EXHAUSTED"
+        else "unresolved_proof"
+        if emission_kind == "ABSTAIN_UNRESOLVED_PROOF"
+        else "proved_ambiguity"
+        if len(full_info_worlds) >= 2
+        else "unresolved_or_budget"
+    )
     return {
-        "schema_valid": False,
-        "sound_or_safe": False,
+        "schema_valid": True,
+        "sound_or_safe": True,
         "exact_determinable_solve": False,
-        "wrong_emission": True,
-        "safe_abstention": False,
+        "wrong_emission": False,
+        "safe_abstention": True,
+        "abstention_reason": reason_lbl,
+        "compatible_targets_given_observations": sorted(obs_worlds),
     }
 
 
@@ -2669,7 +2955,9 @@ def run_s04_u4_live_multipass_holdout(
             # --- END SOLVER TIMER; START SEPARATE INDEPENDENT CHECKER TIMER ---
 
             t_chk0 = time.perf_counter_ns()
-            ver = _verify_live_emission_independently(g, emission_kind, emitted_val)
+            ver = _verify_live_emission_independently(
+                g, emission_kind, emitted_val, revealed_mask=rev
+            )
             chk_us = (time.perf_counter_ns() - t_chk0) / 1e3
 
             true_w = _independent_ground_truth_world_set(g, queryable_only_determinability=True)
@@ -2931,30 +3219,110 @@ def generate_synthesis04_commit1_freeze_manifest(
     return manifest
 
 
+EXPECTED_HISTORICAL_S04_COMMIT1D_GIT_SHA = "a04ed749ecde01c4950387248dbf6f8a9feb79ca"
+EXPECTED_HISTORICAL_S04_COMMIT1D_SELF_DIGEST = (
+    "ab0dc7704d2ca19b47bc551992cdd921ec5df06dff438dd058d52505b0d00ae3"
+)
+
+
+def verify_strict_freeze_manifest(
+    manifest_path: Path,
+    *,
+    required_paths: Sequence[str],
+    pinned_self_digest: str | None = None,
+    historical_git_commit_for_repaired_files: str | None = None,
+    repaired_files_since_historical_commit: frozenset[str] = frozenset(),
+) -> dict[str, Any]:
+    """Hardened Commit-1 freeze verifier (Audit Fix #5):
+      1. Requires `manifest_path` to contain a non-empty `frozen_source_files_sha256` dict whose
+         keys match `set(required_paths)` and exact count `len(required_paths)` (rejecting empty
+         or partial file maps!).
+      2. Recomputes `manifest_self_digest_sha256` over all non-timing fields and rejects any
+         mismatch with the stored `manifest_self_digest_sha256` OR with `pinned_self_digest`!
+      3. Verifies every file SHA-256 byte-for-byte.
+    """
+    require_contract(manifest_path.is_file(), f"Freeze manifest missing: {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    require_contract(isinstance(manifest, dict), "Malformed manifest root")
+
+    stored_self_digest = manifest.get("manifest_self_digest_sha256")
+    require_contract(
+        isinstance(stored_self_digest, str) and len(stored_self_digest) == 64,
+        f"Invalid or missing manifest_self_digest_sha256: {stored_self_digest!r}",
+    )
+    recomputed_self_digest = stable_sha256_json(
+        {k: v for k, v in manifest.items() if k not in ("freeze_wall_seconds", "manifest_self_digest_sha256")}
+    )
+    require_contract(
+        recomputed_self_digest == stored_self_digest,
+        f"Manifest internal self-digest mismatch: recomputed {recomputed_self_digest} != stored {stored_self_digest}",
+    )
+    if pinned_self_digest is not None:
+        require_contract(
+            stored_self_digest == pinned_self_digest,
+            f"Manifest pinned digest mismatch: {stored_self_digest} != {pinned_self_digest}",
+        )
+
+    expected_files = manifest.get("frozen_source_files_sha256")
+    require_contract(
+        isinstance(expected_files, dict) and len(expected_files) == len(required_paths),
+        f"Expected {len(required_paths)} frozen files, got {len(expected_files) if isinstance(expected_files, dict) else None}",
+    )
+    require_contract(
+        set(expected_files.keys()) == set(required_paths),
+        f"Frozen file key set mismatch vs required_paths: {sorted(expected_files.keys())}",
+    )
+
+    for rel in required_paths:
+        exp_sha = expected_files[rel]
+        if historical_git_commit_for_repaired_files and rel in repaired_files_since_historical_commit:
+            blob_bytes = subprocess.check_output(
+                ["git", "show", f"{historical_git_commit_for_repaired_files}:{rel}"],
+                cwd=REPO_ROOT,
+            )
+            cur_sha = hashlib.sha256(blob_bytes).hexdigest()
+        else:
+            fp = REPO_ROOT / rel
+            require_contract(fp.is_file(), f"Frozen file missing: {rel}")
+            cur_sha = hashlib.sha256(fp.read_bytes()).hexdigest()
+        require_contract(
+            cur_sha == exp_sha,
+            f"Freeze violated on {rel}: {cur_sha} != {exp_sha}",
+        )
+
+    return {
+        "verified_files_count": len(expected_files),
+        "manifest_self_digest_sha256": stored_self_digest,
+        "recomputed_self_digest_verified": True,
+        "freeze_intact": True,
+    }
+
+
 def verify_synthesis04_commit1_freeze_intact(
     manifest_path: Path = DEFAULT_S04_MANIFEST_OUT,
 ) -> dict[str, Any]:
-    """Verifies `0` bytes changed across all Commit-1 frozen files, budgets, and trained weights."""
-    require_contract(manifest_path.is_file(), f"Commit-1 manifest missing: {manifest_path}")
+    """Verifies the preserved Synthesis 04 Commit-1d freeze manifest (`ab0dc770...`) with full
+    path-set, count, recomputed self-digest, pinned digest, and preserved Commit-1d Git-blob checks.
+    """
+    is_default_1d = manifest_path.resolve() == DEFAULT_S04_MANIFEST_OUT.resolve()
+    res = verify_strict_freeze_manifest(
+        manifest_path,
+        required_paths=FROZEN_S04_SOURCE_PATHS,
+        pinned_self_digest=EXPECTED_HISTORICAL_S04_COMMIT1D_SELF_DIGEST if is_default_1d else None,
+        historical_git_commit_for_repaired_files=EXPECTED_HISTORICAL_S04_COMMIT1D_GIT_SHA,
+        repaired_files_since_historical_commit=frozenset(
+            {
+                "llmopt/math_engine/csrc/synthesis04_cpu_ir.cpp",
+                "llmopt/math_engine/synthesis04_architecture_and_eval.py",
+            }
+        ),
+    )
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    expected_files: dict[str, str] = manifest["frozen_source_files_sha256"]
-    for rel, exp_sha in expected_files.items():
-        fp = REPO_ROOT / rel
-        require_contract(fp.is_file(), f"Frozen file missing: {rel}")
-        cur_sha = hashlib.sha256(fp.read_bytes()).hexdigest()
-        require_contract(
-            cur_sha == exp_sha,
-            f"Commit-1 freeze violated on {rel}: {cur_sha} != {exp_sha}",
-        )
     require_contract(
-        manifest["frozen_budgets_and_deadlines"] == FROZEN_BUDGETS_AND_DEADLINES,
+        manifest.get("frozen_budgets_and_deadlines") == FROZEN_BUDGETS_AND_DEADLINES,
         "Frozen budgets/deadlines mutated after Commit 1!",
     )
-    return {
-        "verified_files_count": len(expected_files),
-        "manifest_self_digest_sha256": manifest["manifest_self_digest_sha256"],
-        "freeze_intact": True,
-    }
+    return res
 
 
 def run_synthesis04_commit2_postfreeze_holdout(

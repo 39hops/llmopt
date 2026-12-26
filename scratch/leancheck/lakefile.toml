@@ -130,3 +130,9 @@ name = "Synthesis02And03Bridges"
 
 [[lean_lib]]
 name = "Synthesis04ClosureAndStateBounds"
+
+[[lean_lib]]
+name = "Skip"
+
+[[lean_lib]]
+name = "SkipAndAffineShortcut"
