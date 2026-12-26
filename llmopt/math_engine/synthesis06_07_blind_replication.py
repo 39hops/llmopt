@@ -96,6 +96,7 @@ from llmopt.math_engine.synthesis06_07_algebra_and_codes import (
     gf2_identity,
     gf2_matmul,
     gf2_matvec,
+    independent_5tap_neighbors,
     independent_check_tt32_is_1step_affine,
     independent_eval_affine_power,
     independent_step_from_tt32,
@@ -117,8 +118,11 @@ from llmopt.math_engine.synthesis06_07_external_pins import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LEAN_S06_07_PATH = REPO_ROOT / "scratch" / "leancheck" / "Synthesis06And07Proofs.lean"
-DEFAULT_S06_07_BLIND_MANIFEST_OUT = (
+PRESERVED_S06_07_COMMIT2_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_frozen_manifest0.json"
+)
+DEFAULT_S06_07_BLIND_MANIFEST_OUT = (
+    REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2b_frozen_manifest0.json"
 )
 DEFAULT_S06_07_BLIND_RESULTS_OUT = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_postfreeze_results0.json"
