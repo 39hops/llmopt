@@ -16,7 +16,7 @@ this also drives `library`; from lab tooling it drives
 comments or plain strings; `via` names the cited caller a file
 inherits its class from when no document names the file itself.
 
-Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool-referenced 4, UNCITED 142 (of 1175; library rows that are also doc-cited: 210)
+Census: library 224, reproduce-pinned 10, results-cited 724, spec-cited 74, tool-referenced 4, UNCITED 142 (of 1178; library rows that are also doc-cited: 218)
 
 ## scratch/
 
@@ -842,7 +842,7 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 
 | family | file | class | cited by | doc citations | imports | invoked by | mentions | via |
 |---|---|---|---|---|---|---|---|---|
-|  | __init__.py | spec-cited | specs | specs×2 | — | — | 2 | — |
+|  | __init__.py | spec-cited | specs | specs×2 | — | — | 3 | — |
 | adaptive | adaptive_math_engine_cli.py | library | RESULTS | RESULTS×30 | — | 6 | — | — |
 | adjudicate | adjudicate.py | library | RESULTS, specs, TOOLING | RESULTS×35, specs×5, TOOLING×2 | — | 13 | 5 | — |
 | anchor | anchor_guard.py | spec-cited | specs | specs×2 | — | — | 1 | — |
@@ -986,7 +986,7 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | gen | gen_prereg_adjudication_pins.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
 | gen | gen_proposer_data.py | results-cited | RESULTS, specs | RESULTS×1, specs×9 | — | — | 1 | — |
 | gen | gen_readme.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×25, TOOLING×5 | 2 | 5 | 2 | — |
-| gen | gen_receipt_lock.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×4, TOOLING×9 | 1 | 10 | — | — |
+| gen | gen_receipt_lock.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×5, TOOLING×9 | 1 | 10 | — | — |
 | gen | gen_regret_labels.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
 | gen | gen_results_index.py | library | RESULTS, specs, TOOLING | RESULTS×8, specs×20, TOOLING×9 | 1 | 8 | 2 | — |
 | gen | gen_scoreboard.py | library | RESULTS, specs, TOOLING | RESULTS×1, specs×3, TOOLING×2 | — | 2 | — | — |
@@ -999,6 +999,7 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | log | log_hygiene.py | library | RESULTS, specs | RESULTS×3, specs×7 | 2 | 1 | — | — |
 | markov | markov_eval.py | UNCITED | — | — | — | — | — | — |
 | markov | markov_prior.py | spec-cited | specs | specs×3 | — | — | — | — |
+| math | math_engine_cli.py | library | specs | specs×1 | — | 2 | — | — |
 | mine | mine_highways.py | UNCITED | — | — | — | — | 1 | — |
 | mine | mine_prior_update.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | moe | moe_router_stats.py | results-cited | RESULTS, specs | RESULTS×4, specs×3 | — | — | 4 | — |
@@ -1026,9 +1027,9 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | sol | sol_generate_tables.py | spec-cited | specs | specs×3 | — | — | — | — |
 | step | step_grpo.py | results-cited | RESULTS, specs | RESULTS×1, specs×1 | — | — | — | — |
 | step | step_grpo_micro.py | library | RESULTS, specs, TOOLING | RESULTS×45, specs×26, TOOLING×2 | 95 | 4 | 3 | — |
-| study | study_adaptive_geometry_superposition_and_multiview.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_adaptive_geometry_superposition_and_multiview.py | library | RESULTS | RESULTS×5 | — | 1 | — | — |
 | study | study_adaptive_operator_runtime_search_and_stability.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
-| study | study_amgm_isoperimetric_butterfly_and_qwen38_parity.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_amgm_isoperimetric_butterfly_and_qwen38_parity.py | library | RESULTS | RESULTS×5 | — | 1 | — | — |
 | study | study_arithmetic_tensor_geometry_multispace_and_lean_q.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_axiom_difficulty_replication.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
 | study | study_axiom_rational_int_v2.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
@@ -1039,7 +1040,7 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | study | study_blind_law_optimizer_port_ham_scaling_versionspace_and_meta.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_cad_mod3_exact_quotient_large_irka_and_auto_bounds.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_causal_law_emergence_grokking4k_precision_and_lie_mobius.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
-| study | study_certified_adaptive_engine_resistor_schur_and_mesh_hpt.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
+| study | study_certified_adaptive_engine_resistor_schur_and_mesh_hpt.py | library | RESULTS | RESULTS×3 | — | 1 | — | — |
 | study | study_challenges_2a_2h_and_qwen_s16_perm.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_chaos_precision_horizon_and_koopman.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_compiled_exact_acc_logit_margins_interval_hd_and_crt.py | results-cited | RESULTS | RESULTS×3 | — | — | — | — |
@@ -1108,12 +1109,12 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | study | study_phase_j_reconciliation_foundations_and_lean.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_k_reconciliation_puiseux_lie_poincare_and_lean.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
 | study | study_phase_l_reconciliation_kl_puiseux_and_lean80.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
-| study | study_phase_m_reconciliation_quotient_bounds_and_lean96.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
+| study | study_phase_m_reconciliation_quotient_bounds_and_lean96.py | library | RESULTS | RESULTS×5 | — | 1 | — | — |
 | study | study_phase_n_reconciliation_mod3_replay_func_rd_and_lean112.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_phase_o_reconciliation_general_bpl_and_lean158.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_p_reconciliation_typed_bpl_came2_and_248k_sound.py | results-cited | RESULTS | RESULTS×5 | — | — | — | — |
 | study | study_phase_q_reconciliation_exact_integrity_and_alg_kernels.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
-| study | study_phase_r_reconciliation_global_precision_and_mobius.py | results-cited | RESULTS | RESULTS×6 | — | — | — | — |
+| study | study_phase_r_reconciliation_global_precision_and_mobius.py | library | RESULTS | RESULTS×6 | — | 1 | — | — |
 | study | study_phase_s_audit_repro_and_precision_geometry.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_algorithm_discovery_plateau_and_self_opt.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
 | study | study_phase_t_boundary_sampling_and_adaptive_precision.py | results-cited | RESULTS | RESULTS×4 | — | — | — | — |
@@ -1201,4 +1202,6 @@ Census: library 216, reproduce-pinned 10, results-cited 729, spec-cited 74, tool
 | train | train_value_head.py | results-cited | RESULTS, TOOLING | RESULTS×2, TOOLING×1 | — | — | — | — |
 | train | train_weight_reader.py | results-cited | RESULTS, specs | RESULTS×1, specs×4 | — | — | — | — |
 | validity | validity_autopsy.py | results-cited | RESULTS | RESULTS×1 | — | — | — | — |
+| verify | verify_coverage_inventory.py | library | specs | specs×3 | 1 | 2 | — | — |
 | verify | verify_lean_typed_trig.py | results-cited | RESULTS | RESULTS×2 | — | — | — | — |
+| verify | verify_width_claim_registry.py | library | specs | specs×5 | 2 | 4 | — | — |

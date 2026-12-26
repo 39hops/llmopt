@@ -1,0 +1,3219 @@
+{
+  "schema_version": "build01_commit2_postfreeze_evaluation.v1",
+  "commit1_freeze_integrity_verification": {
+    "freeze_intact": true,
+    "all_19_module_file_sha256_exact_match": true,
+    "all_6_fixture_file_sha256_exact_match": true,
+    "verified_combined_transitive_manifest_sha256": "b84098ff46035ef19b2ba7f76bfd863f78a3a1a90fc36fe915c3abf1e6cc4778",
+    "active_interpreter_python_version": "3.12.4",
+    "active_interpreter_ast_manifest_sha256": "dbc7767c2d53a443ed8099a9e17d5c98eba204d9caac18964b25ab49e0b4397a",
+    "transitive_module_count": 19,
+    "fixture_count": 6,
+    "cpp_kernels_verified": 2
+  },
+  "demo_a_unseen_switchboards": {
+    "unseen_switchboards_evaluated": 12,
+    "controller_comparison_general_15": {
+      "greedy": {
+        "episodes": 12,
+        "answer_count": 0,
+        "ambiguous_count": 12,
+        "probes_stats": {
+          "p50": 26.0,
+          "p95": 30.0,
+          "mean": 27.0,
+          "min": 25.0,
+          "max": 30.0
+        },
+        "wall_us_stats": {
+          "p50": 1839.708,
+          "p95": 33299.459,
+          "mean": 9957.379,
+          "min": 1485.625,
+          "max": 33299.459
+        },
+        "peak_ambiguity_memory_bytes": 1537
+      },
+      "fixed": {
+        "episodes": 12,
+        "answer_count": 0,
+        "ambiguous_count": 12,
+        "probes_stats": {
+          "p50": 26.0,
+          "p95": 30.0,
+          "mean": 27.0,
+          "min": 25.0,
+          "max": 30.0
+        },
+        "wall_us_stats": {
+          "p50": 1661.417,
+          "p95": 32886.542,
+          "mean": 10266.143,
+          "min": 1515.167,
+          "max": 32886.542
+        },
+        "peak_ambiguity_memory_bytes": 1537
+      },
+      "random": {
+        "episodes": 12,
+        "answer_count": 0,
+        "ambiguous_count": 12,
+        "probes_stats": {
+          "p50": 27.0,
+          "p95": 32.0,
+          "mean": 27.5,
+          "min": 25.0,
+          "max": 32.0
+        },
+        "wall_us_stats": {
+          "p50": 2061.979,
+          "p95": 48393.291,
+          "mean": 14652.642,
+          "min": 1488.75,
+          "max": 48393.291
+        },
+        "peak_ambiguity_memory_bytes": 1537
+      }
+    },
+    "box9_vs_general15_unseen_audit": [
+      {
+        "spec_id": "UNSEEN_A32_00",
+        "menu_name": "xor_antidiag",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": true,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A32_01",
+        "menu_name": "asymmetric_quadrants",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": false,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A32_02",
+        "menu_name": "linked_identical_pair",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": true,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A32_03",
+        "menu_name": "coupled_unseen_mix",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": true,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A32_04",
+        "menu_name": "xor_antidiag",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": true,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A32_05",
+        "menu_name": "asymmetric_quadrants",
+        "box9_outcome": "AMBIGUOUS",
+        "box9_wrong_vs_unrestricted_truth": false,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A32_06",
+        "menu_name": "linked_identical_pair",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": true,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A32_07",
+        "menu_name": "coupled_unseen_mix",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": true,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A64_00",
+        "menu_name": "coupled_unseen_mix",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": true,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A64_01",
+        "menu_name": "coupled_unseen_mix",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": true,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A64_02",
+        "menu_name": "coupled_unseen_mix",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": true,
+        "general15_outcome": "AMBIGUOUS"
+      },
+      {
+        "spec_id": "UNSEEN_A64_03",
+        "menu_name": "coupled_unseen_mix",
+        "box9_outcome": "ANSWER",
+        "box9_wrong_vs_unrestricted_truth": true,
+        "general15_outcome": "AMBIGUOUS"
+      }
+    ],
+    "linked_button_counterexamples_and_joint_fallbacks": [],
+    "sampled_next_state_rare_and_noisy_trials": {
+      "trial_count": 18,
+      "false_impossibility_inferences_from_absence": 0,
+      "trials": [
+        {
+          "spec_id": "UNSEEN_A32_00",
+          "regime": "sampled_clean_rare_0p025",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 48,
+          "resets_used": 0,
+          "oracle_cost": 48.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 1
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.0,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_00",
+          "regime": "sampled_tight_budget_rare_0p025",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 10,
+          "resets_used": 0,
+          "oracle_cost": 10.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 0
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.0,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_00",
+          "regime": "sampled_noisy_slip_0p05",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 36,
+          "resets_used": 0,
+          "oracle_cost": 36.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 1
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.05,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_01",
+          "regime": "sampled_clean_rare_0p025",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 48,
+          "resets_used": 0,
+          "oracle_cost": 48.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 0
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.0,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_01",
+          "regime": "sampled_tight_budget_rare_0p025",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 10,
+          "resets_used": 0,
+          "oracle_cost": 10.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 0
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.0,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_01",
+          "regime": "sampled_noisy_slip_0p05",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 36,
+          "resets_used": 0,
+          "oracle_cost": 36.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 1
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.05,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_02",
+          "regime": "sampled_clean_rare_0p025",
+          "outcome_kind": "ANSWER",
+          "probes_used": 1,
+          "resets_used": 0,
+          "oracle_cost": 1.0,
+          "sampled_estimates": {
+            "distinct_positive_button_edges_seen": 1,
+            "rare_outcome_empirical_rate": 0.0
+          },
+          "sampled_uncertainty": {
+            "unseen_rare_edge_max_miss_prob_at_8_trials": 0.816652,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_02",
+          "regime": "sampled_tight_budget_rare_0p025",
+          "outcome_kind": "ANSWER",
+          "probes_used": 1,
+          "resets_used": 0,
+          "oracle_cost": 1.0,
+          "sampled_estimates": {
+            "distinct_positive_button_edges_seen": 1,
+            "rare_outcome_empirical_rate": 0.0
+          },
+          "sampled_uncertainty": {
+            "unseen_rare_edge_max_miss_prob_at_8_trials": 0.816652,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_02",
+          "regime": "sampled_noisy_slip_0p05",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 36,
+          "resets_used": 0,
+          "oracle_cost": 36.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.0,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 5
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.05,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_03",
+          "regime": "sampled_clean_rare_0p025",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 48,
+          "resets_used": 0,
+          "oracle_cost": 48.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 1
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.0,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_03",
+          "regime": "sampled_tight_budget_rare_0p025",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 10,
+          "resets_used": 0,
+          "oracle_cost": 10.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 0
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.0,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_03",
+          "regime": "sampled_noisy_slip_0p05",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 36,
+          "resets_used": 0,
+          "oracle_cost": 36.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 2
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.05,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_04",
+          "regime": "sampled_clean_rare_0p025",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 48,
+          "resets_used": 0,
+          "oracle_cost": 48.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 0
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.0,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_04",
+          "regime": "sampled_tight_budget_rare_0p025",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 10,
+          "resets_used": 0,
+          "oracle_cost": 10.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 1
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.0,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_04",
+          "regime": "sampled_noisy_slip_0p05",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 36,
+          "resets_used": 0,
+          "oracle_cost": 36.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 1
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.05,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_05",
+          "regime": "sampled_clean_rare_0p025",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 48,
+          "resets_used": 0,
+          "oracle_cost": 48.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 1
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.0,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_05",
+          "regime": "sampled_tight_budget_rare_0p025",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 10,
+          "resets_used": 0,
+          "oracle_cost": 10.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 0
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.0,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        },
+        {
+          "spec_id": "UNSEEN_A32_05",
+          "regime": "sampled_noisy_slip_0p05",
+          "outcome_kind": "UNKNOWN",
+          "probes_used": 36,
+          "resets_used": 0,
+          "oracle_cost": 36.0,
+          "sampled_estimates": {
+            "surviving_code_fraction_target_true": 0.5,
+            "surviving_codes_under_positive_evidence": 8,
+            "rare_outcomes_observed": 3
+          },
+          "sampled_uncertainty": {
+            "assumed_rare_outcome_prob_floor": 0.025,
+            "assumed_noise_slip_eps": 0.05,
+            "max_state_action_samples": 1,
+            "unseen_rare_branch_miss_upper_bound": 0.975,
+            "impossibility_inferred_from_absence": false
+          }
+        }
+      ]
+    },
+    "shifting_vs_stable_drift_guard": {
+      "guard_probes_count": 2,
+      "stable_false_alarm": false,
+      "post_calibration_shift_caught": true
+    },
+    "forbidden_state_two_world_blindspot_certificate": {
+      "outcome": "AMBIGUOUS",
+      "impossibility_certified_by_recomputed_two_worlds": true,
+      "problem_id": "switchboard_forbidden_state_blindspot",
+      "target_function": "matching_button_at_forbidden_state_0",
+      "observations_recomputed_per_world": 744,
+      "world_a_id": "stationary_4pattern_world",
+      "world_b_id": "forbidden_state_swapped_world",
+      "recomputed_target_a": 0,
+      "recomputed_target_b": 1
+    },
+    "reuse_amortization_Q_1_10_100_10000": [
+      {
+        "requests_Q": 1,
+        "one_time_graph_factorization_setup_us": 580.334,
+        "observed_cached_solve_loop_us": 885.875,
+        "total_wall_including_setup_us": 1466.209,
+        "amortized_wall_per_request_us": 1466.209,
+        "uncached_repeated_setup_total_us": 1466.209,
+        "speedup_over_uncached": 1.0,
+        "verified_nonempty_episodes": 1
+      },
+      {
+        "requests_Q": 10,
+        "one_time_graph_factorization_setup_us": 580.334,
+        "observed_cached_solve_loop_us": 10408.625,
+        "total_wall_including_setup_us": 10988.959,
+        "amortized_wall_per_request_us": 1098.896,
+        "uncached_repeated_setup_total_us": 16211.965,
+        "speedup_over_uncached": 1.475,
+        "verified_nonempty_episodes": 10
+      },
+      {
+        "requests_Q": 100,
+        "one_time_graph_factorization_setup_us": 580.334,
+        "observed_cached_solve_loop_us": 103478.041,
+        "total_wall_including_setup_us": 104058.375,
+        "amortized_wall_per_request_us": 1040.584,
+        "uncached_repeated_setup_total_us": 161511.441,
+        "speedup_over_uncached": 1.552,
+        "verified_nonempty_episodes": 100
+      },
+      {
+        "requests_Q": 10000,
+        "one_time_graph_factorization_setup_us": 580.334,
+        "observed_cached_solve_loop_us": 10238965.875,
+        "total_wall_including_setup_us": 10239546.209,
+        "amortized_wall_per_request_us": 1023.955,
+        "uncached_repeated_setup_total_us": 16042305.875,
+        "speedup_over_uncached": 1.567,
+        "verified_nonempty_episodes": 10000
+      }
+    ],
+    "stress_case_more_planning_always_loses_at_Q1": {
+      "direct_shortcut_oracle_cost": 1.0,
+      "direct_shortcut_probes": 1,
+      "direct_shortcut_wall_us": 591.166,
+      "forced_planning_oracle_cost": 15.0,
+      "forced_planning_probes": 15,
+      "forced_planning_wall_us": 1553.583,
+      "honest_planning_loss_ratio_cost": 15.0
+    },
+    "replayable_failure_case": {
+      "failure_id": "REPLAYABLE_MISSPECIFIED_LANGUAGE_UNSEEN_A32_00",
+      "seed": 88100,
+      "num_states": 32,
+      "true_code_index": 0,
+      "button_masks": [
+        1,
+        6,
+        3,
+        12,
+        15,
+        6
+      ],
+      "misspecified_assumption": "button_effect_language=box_9 (omits coupled XOR/XNOR/3-pattern masks 6, 9, 7, 11)",
+      "box9_outcome_kind": "ANSWER",
+      "box9_disagreed_with_true_world": true,
+      "probes_used": 10,
+      "transcript_sha256": "f8df8d5d063444a245b69d96b2c1df9947f06c47be8920f79ff1f3badbe35e7f",
+      "transcript_head": [
+        {
+          "step": 1,
+          "request": {
+            "kind": "guaranteed_feasibility",
+            "button": 0,
+            "edge": [
+              0,
+              1
+            ]
+          },
+          "reply": true,
+          "step_cost": 1.0
+        },
+        {
+          "step": 2,
+          "request": {
+            "kind": "guaranteed_feasibility",
+            "button": 0,
+            "edge": [
+              0,
+              8
+            ]
+          },
+          "reply": false,
+          "step_cost": 1.0
+        },
+        {
+          "step": 3,
+          "request": {
+            "kind": "guaranteed_feasibility",
+            "button": 0,
+            "edge": [
+              1,
+              4
+            ]
+          },
+          "reply": false,
+          "step_cost": 1.0
+        },
+        {
+          "step": 4,
+          "request": {
+            "kind": "guaranteed_feasibility",
+            "button": 0,
+            "edge": [
+              2,
+              10
+            ]
+          },
+          "reply": true,
+          "step_cost": 1.0
+        }
+      ],
+      "resolution_under_general_15": "AMBIGUOUS"
+    }
+  },
+  "demo_b_unseen_posets_and_blind_cross_family": {
+    "unseen_posets_multi_op_and_cache_invalidation": [
+      {
+        "spec_id": "UNSEEN_B_LAYERED_00_N10",
+        "n": 10,
+        "input_format": "graph",
+        "dilworth_width": 4,
+        "mirsky_height": 3,
+        "cached_3op_wall_us": 89.958,
+        "direct_uncached_3op_wall_us": 87.542,
+        "post_edit_comparable_pairs_verified": 18
+      },
+      {
+        "spec_id": "UNSEEN_B_LAYERED_01_N10",
+        "n": 10,
+        "input_format": "table",
+        "dilworth_width": 4,
+        "mirsky_height": 3,
+        "cached_3op_wall_us": 60.543,
+        "direct_uncached_3op_wall_us": 72.208,
+        "post_edit_comparable_pairs_verified": 17
+      },
+      {
+        "spec_id": "UNSEEN_B_LAYERED_02_N14",
+        "n": 14,
+        "input_format": "graph",
+        "dilworth_width": 5,
+        "mirsky_height": 4,
+        "cached_3op_wall_us": 84.083,
+        "direct_uncached_3op_wall_us": 102.333,
+        "post_edit_comparable_pairs_verified": 39
+      },
+      {
+        "spec_id": "UNSEEN_B_LAYERED_03_N14",
+        "n": 14,
+        "input_format": "table",
+        "dilworth_width": 6,
+        "mirsky_height": 4,
+        "cached_3op_wall_us": 87.085,
+        "direct_uncached_3op_wall_us": 110.791,
+        "post_edit_comparable_pairs_verified": 46
+      },
+      {
+        "spec_id": "UNSEEN_B_LAYERED_04_N18",
+        "n": 18,
+        "input_format": "graph",
+        "dilworth_width": 5,
+        "mirsky_height": 5,
+        "cached_3op_wall_us": 105.584,
+        "direct_uncached_3op_wall_us": 158.292,
+        "post_edit_comparable_pairs_verified": 94
+      },
+      {
+        "spec_id": "UNSEEN_B_LAYERED_05_N18",
+        "n": 18,
+        "input_format": "table",
+        "dilworth_width": 5,
+        "mirsky_height": 5,
+        "cached_3op_wall_us": 160.792,
+        "direct_uncached_3op_wall_us": 148.916,
+        "post_edit_comparable_pairs_verified": 100
+      }
+    ],
+    "random_named_isomorphism_invariance_checks": [
+      {
+        "spec_id": "UNSEEN_B_LAYERED_00_N10",
+        "width_original": 4,
+        "width_random_named_isomorph": 4,
+        "exact_match": true
+      },
+      {
+        "spec_id": "UNSEEN_B_LAYERED_01_N10",
+        "width_original": 4,
+        "width_random_named_isomorph": 4,
+        "exact_match": true
+      },
+      {
+        "spec_id": "UNSEEN_B_LAYERED_02_N14",
+        "width_original": 5,
+        "width_random_named_isomorph": 5,
+        "exact_match": true
+      },
+      {
+        "spec_id": "UNSEEN_B_LAYERED_03_N14",
+        "width_original": 6,
+        "width_random_named_isomorph": 6,
+        "exact_match": true
+      },
+      {
+        "spec_id": "UNSEEN_B_LAYERED_04_N18",
+        "width_original": 5,
+        "width_random_named_isomorph": 5,
+        "exact_match": true
+      },
+      {
+        "spec_id": "UNSEEN_B_LAYERED_05_N18",
+        "width_original": 5,
+        "width_random_named_isomorph": 5,
+        "exact_match": true
+      }
+    ],
+    "twin_and_minimal_cycle_verdicts": {
+      "UNSEEN_B_TWIN_MISSING_CONSTRAINT": {
+        "outcome_kind": "AMBIGUOUS",
+        "verified": true,
+        "answer_or_witness_summary": {
+          "world_a_target": "LESS",
+          "world_b_target": "GREATER"
+        }
+      },
+      "UNSEEN_B_TWIN_ADDED_ONE_CONSTRAINT": {
+        "outcome_kind": "ANSWER",
+        "verified": true,
+        "answer_or_witness_summary": {
+          "relation": "LESS",
+          "chain_indices": [
+            1,
+            2,
+            4,
+            6
+          ],
+          "chain_names": [
+            "node_1",
+            "node_2",
+            "node_4",
+            "node_6"
+          ]
+        }
+      },
+      "UNSEEN_B_MINIMAL_5CYCLE_INCONSISTENT": {
+        "outcome_kind": "INCONSISTENT",
+        "verified": true,
+        "minimal_cycle_length": 5
+      }
+    },
+    "blind_cross_family_A_and_B_panel": {
+      "total_shuffled_anonymous_tasks": 32,
+      "verified_count": 32,
+      "outcomes_histogram": {
+        "ANSWER": 20,
+        "AMBIGUOUS": 12
+      },
+      "wall_us_quantiles": {
+        "p50": 688.521,
+        "p95": 37122.958,
+        "mean": 4806.388,
+        "min": 22.709,
+        "max": 51335.666
+      }
+    }
+  },
+  "demo_c_proof_checking_and_hostile_audit": {
+    "lean4_and_axiom_interface11": {
+      "lean_modules_verified_count": 6,
+      "lean_modules": [
+        {
+          "module_name": "Overlap",
+          "repo_relative_path": "scratch/leancheck/Overlap.lean",
+          "sha256": "4a1bb7ac55b0fb62cf3e4b145838d02016298c761b6a38abfadd1e1232390b1d",
+          "compiled_olean_present": true,
+          "signatures_verified": 3,
+          "verifier_backend": "Lean4_Kernel"
+        },
+        {
+          "module_name": "Parallel",
+          "repo_relative_path": "scratch/leancheck/Parallel.lean",
+          "sha256": "fa8917b7968c0294b4f108f76855f91b36a0f9cfe6257fa6dceda47aacf6c041",
+          "compiled_olean_present": true,
+          "signatures_verified": 3,
+          "verifier_backend": "Lean4_Kernel"
+        },
+        {
+          "module_name": "Domains",
+          "repo_relative_path": "scratch/leancheck/Domains.lean",
+          "sha256": "f796deb9bbd219418ecc8415672eb67f3bb6c76453c3d614dbb6d1114239bb1b",
+          "compiled_olean_present": true,
+          "signatures_verified": 2,
+          "verifier_backend": "Lean4_Kernel"
+        },
+        {
+          "module_name": "Strict",
+          "repo_relative_path": "scratch/leancheck/Strict.lean",
+          "sha256": "288b4d243fe0829a20cb44c5ac0449dea7ba4acfe4f7fc820f432475bfa0412b",
+          "compiled_olean_present": true,
+          "signatures_verified": 3,
+          "verifier_backend": "Lean4_Kernel"
+        },
+        {
+          "module_name": "Build01LinkedDomainsAndAnalysis",
+          "repo_relative_path": "scratch/leancheck/Build01LinkedDomainsAndAnalysis.lean",
+          "sha256": "991db1261ea9511ce254d6dfe86ed39e83a616587c4f454e08dab1c0ba52efe9",
+          "compiled_olean_present": true,
+          "signatures_verified": 6,
+          "verifier_backend": "Lean4_Kernel"
+        },
+        {
+          "module_name": "Procedures",
+          "repo_relative_path": "scratch/leancheck/Procedures.lean",
+          "sha256": "1fa9a64acbf26606f51f652579513a356f0701f0a9fc55f911c57baefb712c4f",
+          "compiled_olean_present": true,
+          "signatures_verified": 2,
+          "verifier_backend": "Lean4_Kernel"
+        }
+      ],
+      "axiom_interface11_checks": [
+        {
+          "identity_id": "geom_series_1step_step",
+          "expected_equivalent": true,
+          "axiom_available": true,
+          "axiom_interface_version": 11,
+          "axiom_git_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+          "classification": "EXACT_IDENTITY",
+          "witness_abs_diff": 0.0,
+          "verified_match": true
+        },
+        {
+          "identity_id": "bernoulli_deg3_difference",
+          "expected_equivalent": true,
+          "axiom_available": true,
+          "axiom_interface_version": 11,
+          "axiom_git_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+          "classification": "EXACT_IDENTITY",
+          "witness_abs_diff": 0.0,
+          "verified_match": true
+        },
+        {
+          "identity_id": "padovan_rational_numerator_step",
+          "expected_equivalent": true,
+          "axiom_available": true,
+          "axiom_interface_version": 11,
+          "axiom_git_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+          "classification": "EXACT_IDENTITY",
+          "witness_abs_diff": 0.0,
+          "verified_match": true
+        },
+        {
+          "identity_id": "negative_non_identity_control",
+          "expected_equivalent": false,
+          "axiom_available": true,
+          "axiom_interface_version": 11,
+          "axiom_git_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+          "classification": "NOT_EQUIVALENT",
+          "witness_abs_diff": 0.1369000000000008,
+          "verified_match": true
+        }
+      ],
+      "commit1_enum_token_audit_note": "Live CPython-3.12 axiom_sym returns classification='EXACT_IDENTITY' (plus equivalent()==True); Commit-1 frozen core.py remained 100% unedited to preserve exact b84098ff... pre-evaluation freeze."
+    },
+    "deliberately_broken_proof_variants": {
+      "broken_variants_tested": 7,
+      "broken_variants_rejected": 7,
+      "details": [
+        {
+          "variant_id": "B1_sorry_placeholder",
+          "rejected_fail_closed": true,
+          "failure_code": "SORRY_OR_ADMIT_DETECTED"
+        },
+        {
+          "variant_id": "B2_undeclared_custom_axiom",
+          "rejected_fail_closed": true,
+          "failure_code": "CUSTOM_AXIOM_DECLARED:['magicBernoulli']"
+        },
+        {
+          "variant_id": "B3_statement_drift_compiles_cleanly_weakened_rhs",
+          "rejected_fail_closed": true,
+          "failure_code": "TARGET_STATEMENT_DRIFT_OR_MISSING_THEOREM"
+        },
+        {
+          "variant_id": "B4_vacuous_contradictory_hypothesis",
+          "rejected_fail_closed": true,
+          "failure_code": "VACUOUS_OR_CONTRADICTORY_PREMISE:1 = 0"
+        },
+        {
+          "variant_id": "B5_circular_assumed_conclusion_parameter",
+          "rejected_fail_closed": true,
+          "failure_code": "TARGET_STATEMENT_DRIFT_OR_MISSING_THEOREM"
+        },
+        {
+          "variant_id": "B6_missing_print_axioms_audit_directive",
+          "rejected_fail_closed": true,
+          "failure_code": "MISSING_PRINT_AXIOMS_REPORT_DIRECTIVE"
+        },
+        {
+          "variant_id": "B7_finite_numerical_check_claimed_as_universal_proof",
+          "rejected_fail_closed": true,
+          "failure_code": "REFUTED_BY_COUNTEREXAMPLE",
+          "counterexample_found": {
+            "n": 40,
+            "value": 1681,
+            "factor": 41
+          }
+        }
+      ]
+    },
+    "hostile_proof_bridge_skeletons": {
+      "S1_finite_zero_check_vs_universal_target": {
+        "target_statement": "forall rho in CriticalStrip, Zeta(rho) = 0 -> Re(rho) = 1/2",
+        "claimed_final_statement": "All zeros with 0 < Im(rho) <= 10^6 satisfy Re(rho) = 1/2",
+        "target_statement_exact_match": false,
+        "proof_classification": "REJECTED_TARGET_STATEMENT_DRIFT",
+        "unconditional_promotion_allowed": false,
+        "strongest_unproved_bridge_id": null,
+        "strongest_unproved_bridge": null,
+        "all_unproved_bridges": [],
+        "finite_numerical_checks_on_path": [
+          "Z_finite_window"
+        ],
+        "explicit_conditional_premises": [],
+        "hidden_assumptions_flagged": [],
+        "counterexamples_found": {},
+        "candidate_rh_manuscript_supplied_in_build01": false
+      },
+      "S2_conditional_formalization_not_unconditional": {
+        "target_statement": "forall rho in CriticalStrip, Zeta(rho) = 0 -> Re(rho) = 1/2",
+        "claimed_final_statement": "forall rho in CriticalStrip, Zeta(rho) = 0 -> Re(rho) = 1/2",
+        "target_statement_exact_match": true,
+        "proof_classification": "CONDITIONAL_FORMALIZATION_NOT_UNCONDITIONAL",
+        "unconditional_promotion_allowed": false,
+        "strongest_unproved_bridge_id": null,
+        "strongest_unproved_bridge": null,
+        "all_unproved_bridges": [],
+        "finite_numerical_checks_on_path": [],
+        "explicit_conditional_premises": [
+          "H_hilbert_polya_premise"
+        ],
+        "hidden_assumptions_flagged": [],
+        "counterexamples_found": {},
+        "candidate_rh_manuscript_supplied_in_build01": false
+      },
+      "S3_hostile_bridge_isolated_and_refuted": {
+        "target_statement": "forall s, TruncatedDirichletFreeOfOffLineZeros(s)",
+        "claimed_final_statement": "forall s, TruncatedDirichletFreeOfOffLineZeros(s)",
+        "target_statement_exact_match": true,
+        "proof_classification": "REFUTED_BY_COUNTEREXAMPLE",
+        "unconditional_promotion_allowed": false,
+        "strongest_unproved_bridge_id": "L2_unweighted_dirichlet_kernel_nonneg_bridge",
+        "strongest_unproved_bridge": {
+          "node_id": "L2_unweighted_dirichlet_kernel_nonneg_bridge",
+          "claim": "Unweighted partial sum D_2(theta) = 1 + 2 cos(theta) + 2 cos(2 theta) >= 0",
+          "evidence_kind": "UNPROVED_ASSERTION",
+          "hidden_assumptions": [
+            "dropped_cesaro_weights_without_sign_preservation"
+          ],
+          "distance_from_conclusion": 1
+        },
+        "all_unproved_bridges": [
+          {
+            "node_id": "L2_unweighted_dirichlet_kernel_nonneg_bridge",
+            "claim": "Unweighted partial sum D_2(theta) = 1 + 2 cos(theta) + 2 cos(2 theta) >= 0",
+            "evidence_kind": "UNPROVED_ASSERTION",
+            "hidden_assumptions": [
+              "dropped_cesaro_weights_without_sign_preservation"
+            ],
+            "distance_from_conclusion": 1
+          }
+        ],
+        "finite_numerical_checks_on_path": [],
+        "explicit_conditional_premises": [],
+        "hidden_assumptions_flagged": [
+          {
+            "node_id": "L2_unweighted_dirichlet_kernel_nonneg_bridge",
+            "hidden_assumptions": [
+              "dropped_cesaro_weights_without_sign_preservation"
+            ]
+          }
+        ],
+        "counterexamples_found": {
+          "L2_unweighted_dirichlet_kernel_nonneg_bridge": {
+            "theta_rad": 1.413717,
+            "dirichlet_sum_value": -0.589244
+          }
+        },
+        "candidate_rh_manuscript_supplied_in_build01": false
+      }
+    }
+  },
+  "silicon_addendum_lowlevel_and_representation_choice": {
+    "silicon_replay_reconstruction": {
+      "episodes": 1152,
+      "updates": 23444,
+      "total_rtl_vectors": 24596,
+      "input_txt_sha256": "74b7f242cf22c8db5b847cc2b07ce15c185a8a70ff572600a879bdd3309bab84",
+      "vectors_hex_sha256": "30ab18e7b1145ed3a8d31615d53765d2c29e1778b86be860b360a7756bacab21",
+      "joint_box_wrong_world_count": 192,
+      "joint_general_two_world_ambiguous_count": 192,
+      "multi_world_tie_or_ambiguous_stops": 768
+    },
+    "systemverilog_filter8_rtl_simulation": {
+      "vectors_simulated": 24596,
+      "synchronous_resets_verified": 1152,
+      "valid_observation_cycles_verified": 23444,
+      "mismatches": 0,
+      "edge_cases_verified": [
+        "reserved_bit0_masked_to_zero",
+        "invalid_button_ge_6_clears_until_reset"
+      ],
+      "architectural_register_accounting": {
+        "declared_domain_flip_flops_bits": 768,
+        "active_non_reserved_domain_flip_flops_bits": 720,
+        "alive_register_bits": 8,
+        "total_declared_state_bits": 776,
+        "cycles_per_observation_update": 1
+      },
+      "python_cycle_exact_sim_wall_ms": 35.297,
+      "external_hdl_toolchains_detected": {
+        "iverilog": false,
+        "vvp": false,
+        "verilator": false,
+        "yosys": false
+      },
+      "synthesis_fmax_and_power_status": "UNMEASURED (iverilog/verilator/yosys not installed on local M3 Pro; no fabricated LUT, gate, MHz, or mW estimates per Build 01 Addendum #4)"
+    },
+    "m3_pro_arm64_neon_cpp20_benchmark": {
+      "compiler": "/usr/bin/clang++",
+      "compile_wall_ms": 730.873,
+      "cold_verify_wall_ms": 350.196,
+      "verification": {
+        "verified_episodes": 1152,
+        "verified_updates": 23444,
+        "checksum": 11421726671798034445,
+        "arm_neon_enabled": 1
+      },
+      "num_processes": 5,
+      "rounds_per_process": 11,
+      "arms": {
+        "filter_neon_u16x8": {
+          "p50_us_per_episode": 0.0429,
+          "p95_us_per_episode": 0.0435,
+          "min_proc_median_us": 0.0408,
+          "max_proc_median_us": 0.0432,
+          "p50_ns_per_update": 2.108
+        },
+        "filter_scalar": {
+          "p50_us_per_episode": 0.0604,
+          "p95_us_per_episode": 0.0614,
+          "min_proc_median_us": 0.0602,
+          "max_proc_median_us": 0.0608,
+          "p50_ns_per_update": 2.968
+        },
+        "planner_hoist_neon_filter": {
+          "p50_us_per_episode": 10.5709,
+          "p95_us_per_episode": 10.6634,
+          "min_proc_median_us": 10.4342,
+          "max_proc_median_us": 10.6378,
+          "p50_ns_per_update": 519.4368
+        },
+        "planner_hoist_scalar": {
+          "p50_us_per_episode": 10.6253,
+          "p95_us_per_episode": 10.7679,
+          "min_proc_median_us": 10.4637,
+          "max_proc_median_us": 10.647,
+          "p50_ns_per_update": 522.1099
+        },
+        "planner_question_neon_u64x2": {
+          "p50_us_per_episode": 3.6111,
+          "p95_us_per_episode": 3.7231,
+          "min_proc_median_us": 3.5953,
+          "max_proc_median_us": 3.6321,
+          "p50_ns_per_update": 177.4436
+        },
+        "planner_scalar": {
+          "p50_us_per_episode": 11.2367,
+          "p95_us_per_episode": 11.3226,
+          "min_proc_median_us": 11.1121,
+          "max_proc_median_us": 11.2929,
+          "p50_ns_per_update": 552.1531
+        },
+        "planner_world_neon_u16x8": {
+          "p50_us_per_episode": 3.3584,
+          "p95_us_per_episode": 3.4484,
+          "min_proc_median_us": 3.2673,
+          "max_proc_median_us": 3.3904,
+          "p50_ns_per_update": 165.0263
+        }
+      },
+      "speedup_ratios_m3_pro": {
+        "filter_scalar_over_filter_neon_u16x8": 1.408,
+        "planner_scalar_over_world_neon": 3.346,
+        "planner_scalar_over_question_neon": 3.112,
+        "planner_hoist_scalar_over_question_neon": 2.942,
+        "world_neon_over_question_neon": 0.93
+      },
+      "x86_avx512_reference_preserved_separately": {
+        "hardware_scope": "Supplied x86 AVX-512 run ONLY (never extrapolated to Apple Silicon M3 Pro)",
+        "filter_lanes_us_per_episode": 0.202,
+        "filter_sse_us_per_episode": 0.06,
+        "filter_mask_avx512_us_per_episode": 0.062,
+        "planner_lanes_us_per_episode": 25.695,
+        "planner_hoist_lanes_us_per_episode": 18.953,
+        "planner_parallel_avx512_us_per_episode": 5.907
+      }
+    },
+    "apple_metal_batched_world_crossover": {
+      "metal_available": true,
+      "aliasing_guard_regression_rejected": true,
+      "cold_compile_and_first_dispatch_us": 4703.375,
+      "batch_1_honest_verdict": "CPU ARM64 NEON wins decisively at B=1 (167.1 ns vs Metal 470541.0 ns due to ~470.5 us Metal command-buffer launch overhead)",
+      "breakeven_batch_size_B_star_warm": 4096,
+      "batches": [
+        {
+          "batch_size_B": 1,
+          "is_power_of_two": true,
+          "cpu_bit_parity_verified": true,
+          "transfer_setup_us": 19.542,
+          "first_call_us": 4703.375,
+          "warm_p50_dispatch_us": 470.541,
+          "warm_p95_dispatch_us": 534.0,
+          "warm_ns_per_problem_step": 470541.0,
+          "e2e_with_transfer_ns_per_problem_step": 490083.0,
+          "cpu_neon_reference_ns_per_problem_step": 167.134,
+          "speedup_vs_cpu_neon_warm": 0.0004,
+          "speedup_vs_cpu_neon_with_transfer": 0.0003,
+          "memory_traffic_bytes": 4828
+        },
+        {
+          "batch_size_B": 7,
+          "is_power_of_two": false,
+          "cpu_bit_parity_verified": true,
+          "transfer_setup_us": 28.375,
+          "first_call_us": 783.875,
+          "warm_p50_dispatch_us": 470.334,
+          "warm_p95_dispatch_us": 485.209,
+          "warm_ns_per_problem_step": 67190.571,
+          "e2e_with_transfer_ns_per_problem_step": 71244.143,
+          "cpu_neon_reference_ns_per_problem_step": 167.134,
+          "speedup_vs_cpu_neon_warm": 0.0025,
+          "speedup_vs_cpu_neon_with_transfer": 0.0023,
+          "memory_traffic_bytes": 6148
+        },
+        {
+          "batch_size_B": 13,
+          "is_power_of_two": false,
+          "cpu_bit_parity_verified": true,
+          "transfer_setup_us": 23.291,
+          "first_call_us": 751.708,
+          "warm_p50_dispatch_us": 252.084,
+          "warm_p95_dispatch_us": 277.708,
+          "warm_ns_per_problem_step": 19391.077,
+          "e2e_with_transfer_ns_per_problem_step": 21182.692,
+          "cpu_neon_reference_ns_per_problem_step": 167.134,
+          "speedup_vs_cpu_neon_warm": 0.0086,
+          "speedup_vs_cpu_neon_with_transfer": 0.0079,
+          "memory_traffic_bytes": 7468
+        },
+        {
+          "batch_size_B": 32,
+          "is_power_of_two": true,
+          "cpu_bit_parity_verified": true,
+          "transfer_setup_us": 15.5,
+          "first_call_us": 255.458,
+          "warm_p50_dispatch_us": 249.5,
+          "warm_p95_dispatch_us": 272.25,
+          "warm_ns_per_problem_step": 7796.875,
+          "e2e_with_transfer_ns_per_problem_step": 8281.25,
+          "cpu_neon_reference_ns_per_problem_step": 167.134,
+          "speedup_vs_cpu_neon_warm": 0.0214,
+          "speedup_vs_cpu_neon_with_transfer": 0.0202,
+          "memory_traffic_bytes": 11648
+        },
+        {
+          "batch_size_B": 64,
+          "is_power_of_two": true,
+          "cpu_bit_parity_verified": true,
+          "transfer_setup_us": 20.375,
+          "first_call_us": 252.209,
+          "warm_p50_dispatch_us": 248.958,
+          "warm_p95_dispatch_us": 292.25,
+          "warm_ns_per_problem_step": 3889.969,
+          "e2e_with_transfer_ns_per_problem_step": 4208.328,
+          "cpu_neon_reference_ns_per_problem_step": 167.134,
+          "speedup_vs_cpu_neon_warm": 0.043,
+          "speedup_vs_cpu_neon_with_transfer": 0.0397,
+          "memory_traffic_bytes": 18688
+        },
+        {
+          "batch_size_B": 256,
+          "is_power_of_two": true,
+          "cpu_bit_parity_verified": true,
+          "transfer_setup_us": 24.458,
+          "first_call_us": 252.375,
+          "warm_p50_dispatch_us": 484.75,
+          "warm_p95_dispatch_us": 510.333,
+          "warm_ns_per_problem_step": 1893.555,
+          "e2e_with_transfer_ns_per_problem_step": 1989.094,
+          "cpu_neon_reference_ns_per_problem_step": 167.134,
+          "speedup_vs_cpu_neon_warm": 0.0883,
+          "speedup_vs_cpu_neon_with_transfer": 0.084,
+          "memory_traffic_bytes": 60928
+        },
+        {
+          "batch_size_B": 1024,
+          "is_power_of_two": true,
+          "cpu_bit_parity_verified": true,
+          "transfer_setup_us": 31.792,
+          "first_call_us": 530.792,
+          "warm_p50_dispatch_us": 522.75,
+          "warm_p95_dispatch_us": 550.5,
+          "warm_ns_per_problem_step": 510.498,
+          "e2e_with_transfer_ns_per_problem_step": 541.545,
+          "cpu_neon_reference_ns_per_problem_step": 167.134,
+          "speedup_vs_cpu_neon_warm": 0.3274,
+          "speedup_vs_cpu_neon_with_transfer": 0.3086,
+          "memory_traffic_bytes": 229888
+        },
+        {
+          "batch_size_B": 4096,
+          "is_power_of_two": true,
+          "cpu_bit_parity_verified": true,
+          "transfer_setup_us": 66.458,
+          "first_call_us": 851.458,
+          "warm_p50_dispatch_us": 270.125,
+          "warm_p95_dispatch_us": 332.541,
+          "warm_ns_per_problem_step": 65.948,
+          "e2e_with_transfer_ns_per_problem_step": 82.174,
+          "cpu_neon_reference_ns_per_problem_step": 167.134,
+          "speedup_vs_cpu_neon_warm": 2.5343,
+          "speedup_vs_cpu_neon_with_transfer": 2.0339,
+          "memory_traffic_bytes": 905728
+        },
+        {
+          "batch_size_B": 16384,
+          "is_power_of_two": true,
+          "cpu_bit_parity_verified": true,
+          "transfer_setup_us": 200.375,
+          "first_call_us": 917.875,
+          "warm_p50_dispatch_us": 818.333,
+          "warm_p95_dispatch_us": 1317.875,
+          "warm_ns_per_problem_step": 49.947,
+          "e2e_with_transfer_ns_per_problem_step": 62.177,
+          "cpu_neon_reference_ns_per_problem_step": 167.134,
+          "speedup_vs_cpu_neon_warm": 3.3462,
+          "speedup_vs_cpu_neon_with_transfer": 2.688,
+          "memory_traffic_bytes": 3609088
+        }
+      ]
+    },
+    "unseen_representation_choice_family": {
+      "regime1_small_Q1_direct_wins": {
+        "selected": "direct_enumeration",
+        "amortized_wall_us": 942.458
+      },
+      "regime2_reuse_Q_sweep": [
+        {
+          "expected_reuse_q": 1,
+          "selected_representation": "factorized_96b_masks",
+          "compile_setup_wall_us": 0.0,
+          "amortized_wall_us_per_episode": 1571.25,
+          "compiled_table_cache_hits": 0
+        },
+        {
+          "expected_reuse_q": 5,
+          "selected_representation": "factorized_96b_masks",
+          "compile_setup_wall_us": 0.0,
+          "amortized_wall_us_per_episode": 1168.358,
+          "compiled_table_cache_hits": 0
+        },
+        {
+          "expected_reuse_q": 50,
+          "selected_representation": "compiled_decision_tables",
+          "compile_setup_wall_us": 1190.041,
+          "amortized_wall_us_per_episode": 196.493,
+          "compiled_table_cache_hits": 929
+        },
+        {
+          "expected_reuse_q": 2000,
+          "selected_representation": "compiled_decision_tables",
+          "compile_setup_wall_us": 1136.709,
+          "amortized_wall_us_per_episode": 193.124,
+          "compiled_table_cache_hits": 929
+        }
+      ],
+      "regime3_linked_buttons_representation_counterexample": {
+        "shortcut_counterexamples_caught": 2,
+        "sample_counterexample": {
+          "episode": 1,
+          "failed_representation": "factorized_96b_masks",
+          "false_surviving_code": 2,
+          "local_d0": [
+            6
+          ],
+          "local_d1": [
+            6
+          ],
+          "violated_constraint": "b0_neq_b1"
+        },
+        "episode_diagnoses": [
+          "NONE",
+          "BOTH_REPRESENTATION_SHORTCUT_AND_ENVIRONMENT_MODEL_INCONSISTENT"
+        ]
+      },
+      "regime4_exact_representation_vs_violated_environment": {
+        "initial_representation": "direct_enumeration",
+        "final_representation": "direct_enumeration",
+        "probes_used": 0,
+        "surviving_codes": [],
+        "representation_shortcut_valid": true,
+        "environment_assumptions_valid": false,
+        "diagnosis": "REPRESENTATION_EXACT_BUT_ENVIRONMENT_VIOLATED_STATIONARY_HYPOTHESIS",
+        "state_specific_drift_canary_verification": {
+          "representation_used": "direct_enumeration",
+          "representation_approximation_error": 0,
+          "even_state_edge": [
+            0,
+            14
+          ],
+          "odd_state_same_pattern_edge": [
+            1,
+            24
+          ],
+          "shared_change_pattern_under_surviving_code": 3,
+          "stationary_environment_assumption_refuted_by_canary": true
+        }
+      }
+    }
+  },
+  "synthesis01_sequence_predicate_and_reuse": {
+    "exposed_baseline_and_judge_audit": {
+      "discovered_summary": {
+        "any": {
+          "states": 4,
+          "rounds": 3,
+          "oracle_stats": {
+            "distinct_membership": 187,
+            "total_membership_calls": 330,
+            "bounded_teacher_words_scanned": 4458,
+            "max_queried_len": 3
+          },
+          "gates": 7
+        },
+        "unique": {
+          "states": 6,
+          "rounds": 3,
+          "oracle_stats": {
+            "distinct_membership": 279,
+            "total_membership_calls": 458,
+            "bounded_teacher_words_scanned": 4522,
+            "max_queried_len": 3
+          },
+          "gates": null
+        },
+        "many": {
+          "states": 9,
+          "rounds": 5,
+          "oracle_stats": {
+            "distinct_membership": 689,
+            "total_membership_calls": 1639,
+            "bounded_teacher_words_scanned": 4797,
+            "max_queried_len": 3
+          },
+          "gates": null
+        },
+        "ring": {
+          "states": 16,
+          "rounds": 6,
+          "program": [
+            "or",
+            [
+              "any",
+              1,
+              1
+            ],
+            [
+              "any",
+              2,
+              4
+            ]
+          ],
+          "oracle_stats": {
+            "bounded_teacher_words_scanned": 4393,
+            "total_membership_calls": 0
+          }
+        },
+        "forced": {
+          "states": 16,
+          "rounds": 4,
+          "program": [
+            "xor",
+            [
+              "any",
+              null,
+              null
+            ],
+            [
+              "ring",
+              null,
+              null
+            ]
+          ],
+          "oracle_stats": {
+            "bounded_teacher_words_scanned": 4379,
+            "total_membership_calls": 0
+          }
+        }
+      },
+      "forced_minimization_16_to_13": {
+        "states_before": 16,
+        "reachable_states": 16,
+        "states_after": 13,
+        "refinement_rounds": 2,
+        "absorbing_zero_sinks": [
+          1
+        ],
+        "minimization_wall_us": 52.166
+      },
+      "explicit_path_enumeration_words_checked": 633,
+      "explicit_path_enumeration_mismatches": 0,
+      "transition_mutations_tested": 816,
+      "transition_mutations_rejected": 816,
+      "lean4_procedures_scope_and_cpp_parity_audit": {
+        "lean4_theorems_verified": [
+          "Synthesis.AnyQ.correct",
+          "Synthesis.UniqueQ.correct",
+          "Synthesis.ManyQ.correct",
+          "Synthesis.RingQ.correct",
+          "Synthesis.ForcedQ.correct",
+          "Synthesis.SmallQ.correct"
+        ],
+        "lean4_formal_specification": "Saturating natural-number pair/endpoint count recurrence (foldl step / foldl both)",
+        "explicit_path_enumeration_bridge": "Independently checked in Python (not proved inside Procedures.lean)",
+        "cpp_and_bitplane_parity_status": "EMPIRICAL_PARITY_ONLY (not formally verified in Lean 4; checked on 61,632 words + 1,000 weighted routes and M3 Pro NEON/bitplane benchmarks)",
+        "judge_interface_audit_findings": [
+          "Original judge.py executed candidate Python closures in-process within the same interpreter holding @lru_cache ground truth; SealedSequenceOracle replaces closure execution with immutable data-only LearnedDFA inspection.",
+          "Original distinct membership counts (187, 279, 689) omitted total calls (330, 458, 1,639) and bounded length<=3 rejection scans (4,458 / 4,522 / 4,797); SealedSequenceOracle charges and reports all three.",
+          "Bounded length<=3 teacher accepts under-split tables whenever a task's distinguishing suffix exceeds length 3; active_state_refinement_with_verifier_loop fails closed via verify_exact_product_equivalence, returns the counterexample witness, and reruns."
+        ]
+      }
+    },
+    "unseen_tasks": {
+      "U1_symbol_renaming": {
+        "library_refusal_reasons": [
+          {
+            "primitive": "any",
+            "refusal_reason": "SYMBOL_SEMANTICS_ASSUMPTION_MISMATCH:2track_bit_2i_plus_j!=2track_permuted_pi_v1"
+          },
+          {
+            "primitive": "unique",
+            "refusal_reason": "SYMBOL_SEMANTICS_ASSUMPTION_MISMATCH:2track_bit_2i_plus_j!=2track_permuted_pi_v1"
+          },
+          {
+            "primitive": "many",
+            "refusal_reason": "SYMBOL_SEMANTICS_ASSUMPTION_MISMATCH:2track_bit_2i_plus_j!=2track_permuted_pi_v1"
+          },
+          {
+            "primitive": "ring",
+            "refusal_reason": "SYMBOL_SEMANTICS_ASSUMPTION_MISMATCH:2track_bit_2i_plus_j!=2track_permuted_pi_v1"
+          },
+          {
+            "primitive": "forced",
+            "refusal_reason": "SYMBOL_SEMANTICS_ASSUMPTION_MISMATCH:2track_bit_2i_plus_j!=2track_permuted_pi_v1"
+          }
+        ],
+        "active_learned_states": 4,
+        "synthesized_gates": null,
+        "oracle_stats": {
+          "distinct_membership": 187,
+          "total_membership_calls": 330,
+          "bounded_teacher_words_scanned": 4492,
+          "max_queried_len": 3
+        }
+      },
+      "U2_three_track_reachability": {
+        "minimized_states": 8,
+        "minimization_info": {
+          "states_before": 8,
+          "reachable_states": 8,
+          "states_after": 8,
+          "refinement_rounds": 2,
+          "absorbing_zero_sinks": [
+            1
+          ],
+          "minimization_wall_us": 29.417
+        },
+        "oracle_stats": {
+          "distinct_membership": 371,
+          "total_membership_calls": 554,
+          "bounded_teacher_words_scanned": 4496,
+          "max_queried_len": 4
+        }
+      },
+      "U3_mod3_range_constraint": {
+        "minimized_states": 10,
+        "minimization_info": {
+          "states_before": 10,
+          "reachable_states": 10,
+          "states_after": 10,
+          "refinement_rounds": 4,
+          "absorbing_zero_sinks": [
+            1
+          ],
+          "minimization_wall_us": 44.375
+        },
+        "oracle_stats": {
+          "distinct_membership": 1067,
+          "total_membership_calls": 3380,
+          "bounded_teacher_words_scanned": 15618,
+          "max_queried_len": 7
+        }
+      },
+      "U4_fast_dying_mixture_and_irregular_batches": {
+        "irregular_batches_verified": [
+          1,
+          7,
+          19,
+          64,
+          100
+        ],
+        "sequence_length": 1024,
+        "python_bitplane64_exact_parity": true
+      },
+      "U5_beyond_horizon_fail_closed_rerun": {
+        "training_teacher_horizon": 3,
+        "short_horizon_failures_caught": [
+          {
+            "round": 3,
+            "short_fit_states": 4,
+            "training_horizon": 3,
+            "counterexample_word": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "counterexample_length": 4
+          },
+          {
+            "round": 4,
+            "short_fit_states": 7,
+            "training_horizon": 3,
+            "counterexample_word": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "counterexample_length": 4
+          },
+          {
+            "round": 5,
+            "short_fit_states": 8,
+            "training_horizon": 3,
+            "counterexample_word": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "counterexample_length": 4
+          }
+        ],
+        "final_converged_states": 9,
+        "rounds_log": [
+          {
+            "states": 2,
+            "counterexample": [
+              1,
+              2,
+              1
+            ],
+            "source": "bounded_horizon_teacher"
+          },
+          {
+            "states": 3,
+            "counterexample": [
+              1,
+              2,
+              1
+            ],
+            "source": "bounded_horizon_teacher"
+          },
+          {
+            "states": 4,
+            "counterexample": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "source": "verifier_fail_closed_beyond_horizon"
+          },
+          {
+            "states": 7,
+            "counterexample": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "source": "verifier_fail_closed_beyond_horizon"
+          },
+          {
+            "states": 8,
+            "counterexample": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "source": "verifier_fail_closed_beyond_horizon"
+          },
+          {
+            "states": 9,
+            "counterexample": null,
+            "source": "all_length_verified"
+          }
+        ]
+      },
+      "U6_withheld_goal_5arm_reuse_comparison": {
+        "no_library_active_refinement": {
+          "minimized_states": 10,
+          "membership_calls": 1152,
+          "teacher_words_scanned": 4684,
+          "discovery_wall_us": 24448.167
+        },
+        "verified_library_subroutine_composition": {
+          "program": [
+            "and",
+            [
+              "any",
+              1,
+              4
+            ],
+            [
+              "any",
+              2,
+              1
+            ]
+          ],
+          "raw_product_states": 16,
+          "minimized_states": 10,
+          "membership_calls": 0,
+          "teacher_words_scanned": 4426,
+          "discovery_wall_us": 20619.25,
+          "eval_1000_words_n64_wall_us": 719.958
+        },
+        "candidate_library_plus_checker": {
+          "tampered_primitive_refused": true,
+          "tampered_refusal_log": [
+            {
+              "primitive": "tampered_any",
+              "refusal_reason": "PROOF_DIGEST_MISMATCH_TAMPERED_TABLE",
+              "expected": "e4d6cd46243614bf62bea2e25e1120fd494a948bb13c811b98de34023390f321",
+              "actual": "f3dd1a95ea9fe940910f0664a3f0c71f15ea5b61e88410c3322fe7b5704d660d"
+            }
+          ],
+          "tampered_product_counterexample": [
+            6
+          ],
+          "verified_candidate_discovery_plus_check_wall_us": 20373.5
+        },
+        "hand_design_reference": {
+          "states": 16,
+          "eval_1000_words_n64_wall_us": 82065.917
+        },
+        "matched_bitsliced_reference": {
+          "eval_1000_words_n64_wall_us": 5081.292
+        }
+      },
+      "U6_charged_monotone_widest_clearance_wrapper": {
+        "supplied_pilot_bottleneck_reduction_label": "EXPERIMENTER_SUPPLIED_IN_SYNTHESIS_REPLAY",
+        "synthesized_new_objective": "widest_clearance_max_min_ge_tau_star_16bit",
+        "synthesis_receipt": {
+          "synthesized_wrapper": {
+            "comparator": "ge_threshold",
+            "bit_encoding": "row_major_2i_plus_j",
+            "bsearch_direction": "maximize_feasible_tau",
+            "primitive_name": "any"
+          },
+          "search_candidates_evaluated": 1,
+          "search_primitive_calls_charged": 204,
+          "synthesis_wall_us": 1384.459
+        },
+        "unseen_200_corridors_n48_exact_matches": 200,
+        "unseen_200_corridors_primitive_calls": 3400,
+        "unseen_200_corridors_eval_wall_us": 73079.791,
+        "total_wall_including_charged_synthesis_us": 74464.25
+      },
+      "U7_and_resource_cap_refusals": {
+        "nonregular_predicate_status": "REFUSED_UNSUPPORTED_CONSTRAINT",
+        "nonregular_reason": "Unbounded integer balance predicate has infinite Myhill-Nerode index (non-regular)",
+        "state_cap_5_on_10state_task_status": "REFUSED_STATE_CAP_EXCEEDED",
+        "state_cap_reason": "states=6>max_states_cap=5"
+      }
+    },
+    "m3_pro_cpp20_bitplane_and_neon_benchmark": {
+      "verification": {
+        "verified_irregular_words": 4356,
+        "arm_neon_enabled": 1
+      },
+      "measurements": [
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 68.85,
+          "ns_per_word": 68.85
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 5.43,
+          "ns_per_word": 5.43
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 5.33,
+          "ns_per_word": 5.33
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 45.2,
+          "ns_per_word": 45.2
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 224.63,
+          "ns_per_word": 224.63
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 21.08,
+          "ns_per_word": 21.08
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 21.35,
+          "ns_per_word": 21.35
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 102.98,
+          "ns_per_word": 102.98
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 97.47,
+          "ns_per_word": 97.47
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 41.6,
+          "ns_per_word": 41.6
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 214.8,
+          "ns_per_word": 214.8
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 212.02,
+          "ns_per_word": 212.02
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 60.38,
+          "ns_per_word": 60.38
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 94.95,
+          "ns_per_word": 94.95
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 93.65,
+          "ns_per_word": 93.65
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 39.27,
+          "ns_per_word": 39.27
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 200.05,
+          "ns_per_word": 200.05
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 199.13,
+          "ns_per_word": 199.13
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 1394.23,
+          "ns_per_word": 1394.23
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 3.21,
+          "ns_per_word": 3.21
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 3.21,
+          "ns_per_word": 3.21
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 2610.05,
+          "ns_per_word": 2610.05
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 13004.28,
+          "ns_per_word": 13004.28
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 1,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 12.82,
+          "ns_per_word": 12.82
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 1166.67,
+          "ns_per_word": 1166.67
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 6435.9,
+          "ns_per_word": 6435.9
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 6162.38,
+          "ns_per_word": 6162.38
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 2630.33,
+          "ns_per_word": 2630.33
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 13004.26,
+          "ns_per_word": 13004.26
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 1,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 13082.26,
+          "ns_per_word": 13082.26
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 6443.38,
+          "ns_per_word": 6443.38
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 6230.77,
+          "ns_per_word": 6230.77
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 6180.54,
+          "ns_per_word": 6180.54
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 2539.51,
+          "ns_per_word": 2539.51
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 13003.21,
+          "ns_per_word": 13003.21
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 1,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 13004.28,
+          "ns_per_word": 13004.28
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 1045.93,
+          "ns_per_word": 55.05
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 94.27,
+          "ns_per_word": 4.96
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 52.75,
+          "ns_per_word": 2.78
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 41.72,
+          "ns_per_word": 2.2
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 836.03,
+          "ns_per_word": 44.0
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 277.57,
+          "ns_per_word": 14.61
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 1047.13,
+          "ns_per_word": 55.11
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 1688.53,
+          "ns_per_word": 88.87
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 450.27,
+          "ns_per_word": 23.7
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 41.18,
+          "ns_per_word": 2.17
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 833.77,
+          "ns_per_word": 43.88
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 847.37,
+          "ns_per_word": 44.6
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 1042.03,
+          "ns_per_word": 54.84
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 1688.88,
+          "ns_per_word": 88.89
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 450.32,
+          "ns_per_word": 23.7
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 41.17,
+          "ns_per_word": 2.17
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 834.8,
+          "ns_per_word": 43.94
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 849.15,
+          "ns_per_word": 44.69
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 98121.79,
+          "ns_per_word": 5164.3
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 96.15,
+          "ns_per_word": 5.06
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 47.0,
+          "ns_per_word": 2.47
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 2543.79,
+          "ns_per_word": 133.88
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 52841.9,
+          "ns_per_word": 2781.15
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 19,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 242.54,
+          "ns_per_word": 12.77
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 120367.51,
+          "ns_per_word": 6335.13
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 118786.31,
+          "ns_per_word": 6251.91
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 32930.56,
+          "ns_per_word": 1733.19
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 2538.46,
+          "ns_per_word": 133.6
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 52753.21,
+          "ns_per_word": 2776.48
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 19,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 53132.49,
+          "ns_per_word": 2796.45
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 122855.77,
+          "ns_per_word": 6466.09
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 118679.49,
+          "ns_per_word": 6246.29
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 34035.26,
+          "ns_per_word": 1791.33
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 2538.46,
+          "ns_per_word": 133.6
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 53189.1,
+          "ns_per_word": 2799.43
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 19,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 53170.92,
+          "ns_per_word": 2798.47
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 3546.2,
+          "ns_per_word": 55.41
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 408.07,
+          "ns_per_word": 6.38
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 174.6,
+          "ns_per_word": 2.73
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 53.07,
+          "ns_per_word": 0.83
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 584.93,
+          "ns_per_word": 9.14
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 212.6,
+          "ns_per_word": 3.32
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 3548.53,
+          "ns_per_word": 55.45
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 5704.33,
+          "ns_per_word": 89.13
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 805.07,
+          "ns_per_word": 12.58
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 53.07,
+          "ns_per_word": 0.83
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 584.73,
+          "ns_per_word": 9.14
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 603.07,
+          "ns_per_word": 9.42
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 3538.2,
+          "ns_per_word": 55.28
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 5710.87,
+          "ns_per_word": 89.23
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 805.33,
+          "ns_per_word": 12.58
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 53.07,
+          "ns_per_word": 0.83
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 584.93,
+          "ns_per_word": 9.14
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 598.13,
+          "ns_per_word": 9.35
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 348601.89,
+          "ns_per_word": 5446.9
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 347.22,
+          "ns_per_word": 5.43
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 166.67,
+          "ns_per_word": 2.6
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 2564.78,
+          "ns_per_word": 40.07
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 36004.56,
+          "ns_per_word": 562.57
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 64,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 213.0,
+          "ns_per_word": 3.33
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 406338.0,
+          "ns_per_word": 6349.03
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 398356.56,
+          "ns_per_word": 6224.32
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 57203.67,
+          "ns_per_word": 893.81
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 2564.89,
+          "ns_per_word": 40.08
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 35953.67,
+          "ns_per_word": 561.78
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 64,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 36310.22,
+          "ns_per_word": 567.35
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 413777.78,
+          "ns_per_word": 6465.28
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 398805.56,
+          "ns_per_word": 6231.34
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 57342.56,
+          "ns_per_word": 895.98
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 2564.78,
+          "ns_per_word": 40.07
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 35949.11,
+          "ns_per_word": 561.7
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 64,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 36296.33,
+          "ns_per_word": 567.13
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 5702.12,
+          "ns_per_word": 57.02
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 611.58,
+          "ns_per_word": 6.12
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 370.39,
+          "ns_per_word": 3.7
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 100.86,
+          "ns_per_word": 1.01
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 2103.47,
+          "ns_per_word": 21.03
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 962.14,
+          "ns_per_word": 9.62
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 5540.67,
+          "ns_per_word": 55.41
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 8988.88,
+          "ns_per_word": 89.89
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 1540.56,
+          "ns_per_word": 15.41
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 98.36,
+          "ns_per_word": 0.98
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 1985.98,
+          "ns_per_word": 19.86
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 2019.33,
+          "ns_per_word": 20.19
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 64,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 5526.34,
+          "ns_per_word": 55.26
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 64,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 8883.01,
+          "ns_per_word": 88.83
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 64,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 1540.26,
+          "ns_per_word": 15.4
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 64,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 98.46,
+          "ns_per_word": 0.98
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 64,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 1985.88,
+          "ns_per_word": 19.86
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 64,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 2014.82,
+          "ns_per_word": 20.15
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 548479.12,
+          "ns_per_word": 5484.79
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 880.25,
+          "ns_per_word": 8.8
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 447.88,
+          "ns_per_word": 4.48
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 5203.12,
+          "ns_per_word": 52.03
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 127640.62,
+          "ns_per_word": 1276.41
+        },
+        {
+          "task": "any",
+          "family": "random",
+          "B": 100,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 718.75,
+          "ns_per_word": 7.19
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 636187.5,
+          "ns_per_word": 6361.88
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 623671.88,
+          "ns_per_word": 6236.72
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 111088.62,
+          "ns_per_word": 1110.89
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 5036.5,
+          "ns_per_word": 50.37
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 124963.62,
+          "ns_per_word": 1249.64
+        },
+        {
+          "task": "any",
+          "family": "corridors",
+          "B": 100,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 125708.38,
+          "ns_per_word": 1257.08
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 4096,
+          "arm": "ordinary_table_cpp",
+          "ns_batch": 648140.62,
+          "ns_per_word": 6481.41
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 4096,
+          "arm": "ordinary_early_stop_cpp",
+          "ns_batch": 625317.62,
+          "ns_per_word": 6253.18
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 4096,
+          "arm": "neon_byte_lanes_u8x16",
+          "ns_batch": 111182.25,
+          "ns_per_word": 1111.82
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 4096,
+          "arm": "bitplane64_prepacked",
+          "ns_batch": 5031.25,
+          "ns_per_word": 50.31
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 4096,
+          "arm": "bitplane64_live_pack_no_stop",
+          "ns_batch": 124598.88,
+          "ns_per_word": 1245.99
+        },
+        {
+          "task": "any",
+          "family": "branches",
+          "B": 100,
+          "n": 4096,
+          "arm": "bitplane64_fused_neon_pack_sink",
+          "ns_batch": 125291.62,
+          "ns_per_word": 1252.92
+        }
+      ],
+      "x86_avx512_note": "Synthesis_Replay AVX-512 bit-plane packing numbers apply ONLY to AMD EPYC 9V74 x86."
+    }
+  },
+  "recurrent_controller_evaluation": {
+    "training_receipt": {
+      "train_states_count": 128,
+      "val_states_count": 32,
+      "tie_states_in_bank": 64,
+      "train_wall_ms": 452.827,
+      "initial_val_mean_regret": 2.75,
+      "initial_val_optimal_action_rate": 0.2812,
+      "trained_val_fixed_depth_mean_regret": 0.0141,
+      "trained_val_fixed_depth_optimal_rate": 0.9375,
+      "trained_val_adaptive_exit_mean_regret": 0.0141,
+      "trained_val_adaptive_exit_optimal_rate": 0.9375,
+      "ablated_no_vector_val_mean_regret": 0.0141,
+      "ablated_no_vector_val_optimal_rate": 0.9375
+    },
+    "permutation_equivariance_verified": true,
+    "heldout_episodes_count": 64,
+    "equal_probe_comparison": {
+      "best_cheap_heuristic": {
+        "optimal_action_rate": 1.0,
+        "oracle_cost_per_verified_episode": {
+          "p50": 3.406,
+          "p95": 4.549,
+          "mean": 3.434,
+          "min": 1.782,
+          "max": 4.672
+        }
+      },
+      "no_learned_vector": {
+        "optimal_action_rate": 1.0,
+        "oracle_cost_per_verified_episode": {
+          "p50": 3.406,
+          "p95": 4.549,
+          "mean": 3.434,
+          "min": 1.782,
+          "max": 4.672
+        }
+      },
+      "fixed_depth_vector": {
+        "optimal_action_rate": 1.0,
+        "oracle_cost_per_verified_episode": {
+          "p50": 3.406,
+          "p95": 4.549,
+          "mean": 3.434,
+          "min": 1.782,
+          "max": 4.672
+        }
+      },
+      "adaptive_early_exit": {
+        "optimal_action_rate": 1.0,
+        "oracle_cost_per_verified_episode": {
+          "p50": 3.406,
+          "p95": 4.549,
+          "mean": 3.434,
+          "min": 1.782,
+          "max": 4.672
+        }
+      }
+    },
+    "equal_cpu_time_comparison": {
+      "best_cheap_heuristic": {
+        "cpu_cap_us_per_episode": 65.0,
+        "episodes_within_cpu_cap": 64,
+        "cpu_budget_overruns": 0,
+        "decision_wall_us": {
+          "p50": 11.521,
+          "p95": 15.125,
+          "mean": 11.658,
+          "min": 7.042,
+          "max": 15.375
+        }
+      },
+      "no_learned_vector": {
+        "cpu_cap_us_per_episode": 65.0,
+        "episodes_within_cpu_cap": 64,
+        "cpu_budget_overruns": 0,
+        "decision_wall_us": {
+          "p50": 41.438,
+          "p95": 55.5,
+          "mean": 42.318,
+          "min": 25.459,
+          "max": 57.833
+        }
+      },
+      "fixed_depth_vector": {
+        "cpu_cap_us_per_episode": 65.0,
+        "episodes_within_cpu_cap": 14,
+        "cpu_budget_overruns": 50,
+        "decision_wall_us": {
+          "p50": 91.479,
+          "p95": 121.583,
+          "mean": 93.236,
+          "min": 56.541,
+          "max": 122.75
+        }
+      },
+      "adaptive_early_exit": {
+        "cpu_cap_us_per_episode": 65.0,
+        "episodes_within_cpu_cap": 20,
+        "cpu_budget_overruns": 44,
+        "decision_wall_us": {
+          "p50": 80.271,
+          "p95": 109.084,
+          "mean": 78.078,
+          "min": 27.583,
+          "max": 110.833
+        }
+      }
+    },
+    "end_to_end_comparison": {
+      "best_cheap_heuristic": {
+        "combined_cost_quantiles": {
+          "p50": 3.649,
+          "p95": 4.849,
+          "mean": 3.667,
+          "min": 1.942,
+          "max": 4.951
+        },
+        "self_skips_taken": 0,
+        "recurrent_passes_executed": 0,
+        "verified_validity_rate": 1.0,
+        "errors": 0
+      },
+      "no_learned_vector": {
+        "combined_cost_quantiles": {
+          "p50": 4.214,
+          "p95": 5.587,
+          "mean": 4.281,
+          "min": 2.307,
+          "max": 5.766
+        },
+        "self_skips_taken": 0,
+        "recurrent_passes_executed": 0,
+        "verified_validity_rate": 1.0,
+        "errors": 0
+      },
+      "fixed_depth_vector": {
+        "combined_cost_quantiles": {
+          "p50": 5.192,
+          "p95": 6.908,
+          "mean": 5.299,
+          "min": 2.932,
+          "max": 6.929
+        },
+        "self_skips_taken": 0,
+        "recurrent_passes_executed": 606,
+        "verified_validity_rate": 1.0,
+        "errors": 0
+      },
+      "adaptive_early_exit": {
+        "combined_cost_quantiles": {
+          "p50": 5.023,
+          "p95": 6.685,
+          "mean": 4.996,
+          "min": 2.37,
+          "max": 6.786
+        },
+        "self_skips_taken": 16,
+        "recurrent_passes_executed": 186,
+        "verified_validity_rate": 1.0,
+        "errors": 0
+      }
+    }
+  },
+  "total_postfreeze_suite_wall_seconds": 31.06
+}

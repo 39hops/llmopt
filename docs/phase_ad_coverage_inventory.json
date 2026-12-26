@@ -2773,6 +2773,109 @@
       "historical_replacement": null,
       "owner": "Backlog / Historical Audit Gap",
       "receipt_sha256": null
+    },
+    {
+      "claim_id": "CLM_BUILD01_CARBON_AUDIT_REPAIRS_AND_TRANSITIVE_FREEZE",
+      "theme": "graph_languages",
+      "subtheme": "two_world_ambiguity_witness_and_transitive_ast_freeze",
+      "phase": "BUILD01",
+      "requested_experiment": "Close all items in Integration/Carbon_Audit.md: recompute Git heads and blob SHA-256s, implement fail-closed domain-specific two-world witness recomputation rejecting 6/6 adversarial mutations under python -O, build transitive AST+evaluator manifest, verify all 16 Boolean twists (8 affine + 8 nonlinear) + [24,24] vs [24,1] alignment + 0/72 mixed-graph mutation controls, and map 275 archive SHA-256s reconciling AD2.18-Q vs Seven_Questions.md.",
+      "code_paths": [
+        "llmopt/math_engine/audit_repairs.py",
+        "llmopt/math_engine/archive_map.py",
+        "llmopt/math_engine/frozen_benchmarks.py",
+        "docs/build01_archive_experiment_map.json"
+      ],
+      "test_paths": [
+        "tests/test_build01_math_engine.py"
+      ],
+      "replay_command": "python3 -O -m llmopt.math_engine.audit_repairs",
+      "receipt_path": "logs/build01_math_engine/build01_step1_carbon_audit_repairs0.json",
+      "assumptions": "Zero removable assert statements; zero built-in hash(); Commit 1 frozen at 8f8d377b (combined_transitive_manifest_sha256 = b84098ff46035ef19b2ba7f76bfd863f78a3a1a90fc36fe915c3abf1e6cc4778) strictly prior to evaluating unseen test cohorts.",
+      "evidence_tier": "EXACT_PYTHON_AND_LEAN4_KERNEL",
+      "outcome": "PASS: 6/6 witness mutations rejected under python -O, 320 U1 verdicts replayed, 16/16 Boolean twists (8 affine + 8 nonlinear -> 8 partitions mod complement) verified, 0/72 false accepts across 32-node mixed-graph mutations, and 275 archive digests mapped with explicit AD2.18-Q vs Seven_Questions non-identity reconciliation.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)",
+      "receipt_sha256": "8f045b077918e393fa89735eb7bb024ebc4ba1f8a1c748367ce793295cb39966"
+    },
+    {
+      "claim_id": "CLM_BUILD01_UNIFIED_ENGINE_DEMOS_ABC_SILICON_AND_SYNTHESIS01",
+      "theme": "graph_languages",
+      "subtheme": "unified_math_engine_m3_neon_rtl_metal_and_sequence_synthesis",
+      "phase": "BUILD01",
+      "requested_experiment": "Evaluate Commit-1 frozen unified math engine across unseen Demo A (32/64-state switchboards, linked-button counterexample, sampled rare outcomes p_rare=0.025, drift guard, Q=1..10000), Demo B (N=10..18 posets, Dilworth chain covers, cache invalidation, twins, 5-cycle), Blind Cross-Family A+B (32 tasks), Demo C (6 Lean modules, live Axiom Interface 11, 7/7 broken variants, 3/3 hostile bridges), M3 Pro C++20 NEON + 24,596-vector filter8 RTL sim + Metal B=1..16384 crossover, and Synthesis 01 (U1..U7, H_train=3 fail-closed rerun, tampered primitive refusal, charged monotone widest-clearance wrapper).",
+      "code_paths": [
+        "llmopt/math_engine/core.py",
+        "llmopt/math_engine/domain_switchboard.py",
+        "llmopt/math_engine/domain_poset.py",
+        "llmopt/math_engine/domain_proof_audit.py",
+        "llmopt/math_engine/domain_sequence_synthesis.py",
+        "llmopt/math_engine/silicon_lowlevel.py",
+        "llmopt/math_engine/csrc/ad225q_neon_engine.cpp",
+        "llmopt/math_engine/csrc/synthesis01_neon_bitplane.cpp",
+        "llmopt/math_engine/postfreeze_eval.py",
+        "scripts/math_engine_cli.py"
+      ],
+      "test_paths": [
+        "tests/test_build01_math_engine.py"
+      ],
+      "replay_command": ".venv/bin/python -O -m llmopt.math_engine.postfreeze_eval",
+      "receipt_path": "logs/build01_math_engine/build01_commit2_postfreeze_evaluation0.json",
+      "assumptions": "M3 Pro Apple Silicon timings and Metal crossover (B* = 4096) apply strictly to Apple Silicon (x86 AVX-512 numbers preserved separately as x86-only); RTL gate synthesis/power unmeasured (no external EDA toolchain installed); C++ and bit-plane parity are empirical while Lean 4 checks Parallel, Domains, Build01LinkedDomainsAndAnalysis, and Procedures.",
+      "evidence_tier": "LEAN4_DUAL_KERNEL_AND_HARDWARE_TIMED_POSTFREEZE",
+      "outcome": "32/32 blind A+B tasks verified; 0/18 false impossibility inferences in sampled rollouts; 6/6 Lean modules + live Axiom Interface 11 + 7/7 broken proofs rejected; 24,596/24,596 filter8 RTL vectors matched (0 mismatches); M3 Pro world-parallel NEON 3.3584 us/ep (3.346x scalar) & filter NEON 2.108 ns/update; Metal crossover B* = 4096 (3.346x warm / 2.688x w/ transfer at B=16384); Synthesis 01 U5 caught 3 beyond-horizon witnesses (2,2,2,2) -> 9-state convergence, U6 reused verified any with 0 membership calls and matched 200/200 unseen 16-bit widest-clearance corridors.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)",
+      "receipt_sha256": "645764994d9b27eca9db479daf044c6ea870bd699773b7d771edd5baf4e70cd4"
+    },
+    {
+      "claim_id": "CLM_BUILD01_LOGICORE_3906_PROMPT_ONLY_AND_LLMOPT_DISK_PILOT",
+      "theme": "mathematical_widths",
+      "subtheme": "deduplicated_discrete_math_and_external_catalog_pilots",
+      "phase": "BUILD01",
+      "requested_experiment": "Execute pinned external data & /Volumes/LLMOPT disk pilots: Pantherrr14/Logicore-Discrete-Math (26727abc..., CC-BY-4.0) relations and partial_orders solved strictly from prompt after canonical deduplication, microsoft/orca-math-word-problems-200k (29255d17..., MIT) exact-rational parser check, and single-shard (<2 GiB) maurienne-ai/annas_archive_index_2026-02-08_parquet (1a851ce6..., LicenseRef-MITNC-1.0) metadata quality/rights assessment on /Volumes/LLMOPT.",
+      "code_paths": [
+        "llmopt/math_engine/data_pilots.py",
+        "llmopt/math_engine/domain_poset.py"
+      ],
+      "test_paths": [
+        "tests/test_build01_math_engine.py"
+      ],
+      "replay_command": ".venv/bin/python -O -m llmopt.math_engine.data_pilots",
+      "receipt_path": "logs/build01_math_engine/build01_data_and_disk_pilot0.json",
+      "assumptions": "All raw parquet shards remain isolated on /Volumes/LLMOPT/scratch/build01_data_pilots/ out of Git; zero prose/final-answer/meta fields read by solver; Anna's Archive shard carries LicenseRef-MITNC-1.0 flow-down restriction (metadata preview only, zero full-text or mirror).",
+      "evidence_tier": "PINNED_EXTERNAL_CORPUS_ORACLE_VERIFIED",
+      "outcome": "Logicore: 1,610/5,516 canonical duplicates removed (29.19%), 3,906/3,906 unique relations & posets solved from prompt with 100.0% 7-field ground-truth agreement and 3,800/3,800 (100.0%) hard-negative rejections; Orca-Math: 597 arithmetic steps recomputed in exact Fraction (494 exact, 103 rounding/drift flagged); Anna's Archive shard (233.53 MiB on /Volumes/LLMOPT, 1,596.35 GiB free): 1,023,625 journal records, 99.68% DOI coverage, 99.95% DOI uniqueness, 151,082.8 charter-filtered math/physics records/GiB.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)",
+      "receipt_sha256": "3ccba2fb2b360244b460ccc29183e64174490bc6151ce15a4e0940eadd27233a"
+    },
+    {
+      "claim_id": "CLM_BUILD01_HONEST_OVERPLANNING_BATCH1_METAL_AND_RECURRENT_WALL_LOSSES",
+      "theme": "koopman_and_latent_computation",
+      "subtheme": "honest_negative_and_crossover_controls",
+      "phase": "BUILD01",
+      "requested_experiment": "Test where multi-probe planning, restrictive box_9 masks, factorized 96B masks on linked buttons, B=1 Apple Metal dispatch, live-packed bit-planes on single/corridor words, and fixed-depth recurrent latent vectors lose against exact direct or cheap baselines.",
+      "code_paths": [
+        "llmopt/math_engine/postfreeze_eval.py",
+        "llmopt/math_engine/recurrent_controller.py",
+        "llmopt/math_engine/silicon_lowlevel.py"
+      ],
+      "test_paths": [
+        "tests/test_build01_math_engine.py"
+      ],
+      "replay_command": ".venv/bin/python -O -m llmopt.math_engine.postfreeze_eval",
+      "receipt_path": "logs/build01_math_engine/build01_commit2_postfreeze_evaluation0.json",
+      "assumptions": "All setup, decision, transfer, and verification wall times charged end-to-end on M3 Pro; exact bitset/graph evidence store preserved alongside recurrent vector.",
+      "evidence_tier": "HONEST_NEGATIVE_AND_CROSSOVER_BOUNDARY",
+      "outcome": "HONEST NEGATIVES / LOSSES PRESERVED: (1) At Q=1 when direct measurement is permitted, forced multi-probe planning loses 15.0x on oracle cost and 2.63x on wall latency; (2) restrictive box_9 is confidently wrong on 10/12 unseen coupled switchboards; (3) Apple Metal loses 2,815x at B=1 (470.5 us launch overhead vs 167.1 ns CPU NEON) and stays slower below B* = 4096; (4) live-packed 64-bit bit-planes lose at B=1 (212 ns vs 21.35 ns ordinary table on n=64 corridors); (5) fixed_depth_vector buys 0.0 pp probe gain over best_cheap_heuristic once exact evidence statistics are retained while incurring 50/64 65-us CPU cap overruns (91.5 us vs 11.5 us p50), so best_cheap_heuristic stays default.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)",
+      "receipt_sha256": "645764994d9b27eca9db479daf044c6ea870bd699773b7d771edd5baf4e70cd4"
     }
   ]
 }

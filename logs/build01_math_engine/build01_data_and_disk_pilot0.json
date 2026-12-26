@@ -1,0 +1,410 @@
+{
+  "schema_version": "build01_data_and_disk_pilot.v1",
+  "logicore_discrete_math_pilot": {
+    "provenance": {
+      "dataset_id": "Pantherrr14/Logicore-Discrete-Math",
+      "revision_sha": "26727abc40088ab564ff670bf21debf1bf922669",
+      "shard_path": "data/core-test-00000.parquet",
+      "license": "CC-BY-4.0",
+      "attribution": "Pantherrr14/Logicore-Discrete-Math (Creative Commons Attribution 4.0 International)"
+    },
+    "download_receipt": {
+      "external_filename": "logicore_core_test_00000.parquet",
+      "bytes": 7739447,
+      "megabytes": 7.381,
+      "sha256": "9b035ada5cc81148b6b39182401ffc0512bfbf222146c6f6a35cdd1948b6be54",
+      "downloaded_fresh": false,
+      "wall_seconds": 0.0,
+      "effective_mb_per_s": null
+    },
+    "total_shard_rows": 27733,
+    "relations_and_partial_orders_rows": 5516,
+    "family_difficulty_distribution": {
+      "partial_orders_easy": 78,
+      "partial_orders_expert": 952,
+      "partial_orders_hard": 1114,
+      "partial_orders_medium": 673,
+      "relations_easy": 64,
+      "relations_expert": 885,
+      "relations_hard": 1002,
+      "relations_medium": 748
+    },
+    "unparsed_rows_count": 0,
+    "canonical_duplicates_removed_before_eval": 1610,
+    "independently_solved_unique_canonical_instances": 3906,
+    "solved_by_family_and_difficulty": {
+      "partial_orders_easy": 20,
+      "partial_orders_expert": 770,
+      "partial_orders_hard": 518,
+      "partial_orders_medium": 156,
+      "relations_easy": 62,
+      "relations_expert": 853,
+      "relations_hard": 881,
+      "relations_medium": 646
+    },
+    "exact_7field_ground_truth_agreements": 3906,
+    "agreement_rate": 1.0,
+    "hard_negatives_present": 3800,
+    "hard_negatives_independently_rejected": 3800,
+    "hard_negative_rejection_rate": 1.0,
+    "hard_negative_error_types_caught": {
+      "antichain_from_ends": 96,
+      "antisymmetric_as_not_symmetric": 459,
+      "closure_stopped_early": 627,
+      "composition_includes_r": 677,
+      "counted_steps": 496,
+      "single_minimal_element": 417,
+      "singletons_left_out": 573,
+      "transitive_pairs_as_covers": 455
+    },
+    "quarantined_disagreements_count": 0,
+    "quarantined_disagreements_sample": [],
+    "active_curriculum_next_20_selection_summary": {
+      "verifier_and_transfer_gap_count": 0,
+      "high_difficulty_uncertain_count": 14,
+      "uniform_retention_reserve_count": 6,
+      "selected_record_ids": [
+        "5a2eb930dbce10c5",
+        "0d4fb5f805f40ef1",
+        "f63575122afb6bbd",
+        "db7931bdc0652e91",
+        "29deddc3e5c55db7",
+        "467b6531868ff2a6",
+        "f0c372c8eeb2e620",
+        "0118e6b8abf23b8e",
+        "56ce2e6b0f8fbafa",
+        "59f13cd9f76de598",
+        "50e81e9854f41718",
+        "fba8ced0d2b8d013",
+        "f2ce3913093eea22",
+        "3042766275cacbe7",
+        "0f0a699c17024587",
+        "53ea34f5b5bd714d",
+        "23fec5db9e30e70b",
+        "5c0a3a6206375d4a",
+        "572111ba9acdf799",
+        "6066630e7b060adc"
+      ]
+    },
+    "sealed_tests_isolated_from_training": true
+  },
+  "orca_math_optional_exact_parser_pilot": {
+    "provenance": {
+      "dataset_id": "microsoft/orca-math-word-problems-200k",
+      "revision_sha": "29255d1770cc4eac66e5e7fa378cba542c026350",
+      "shard_path": "data/train-00000-of-00001.parquet",
+      "license": "MIT"
+    },
+    "download_receipt": {
+      "external_filename": "orca_math_train_00000.parquet",
+      "bytes": 84248748,
+      "megabytes": 80.346,
+      "sha256": "38513af71b04e2f710c6cd98f750bf72a87b7a4da1804caaa76f898585c1cfaf",
+      "downloaded_fresh": false,
+      "wall_seconds": 0.0,
+      "effective_mb_per_s": null
+    },
+    "scope_fence": "OPTIONAL_PARSER_PILOT_ONLY_EXCLUDED_FROM_CORE_PLANNING_BENCHMARK",
+    "rows_sampled": 1000,
+    "unit_bearing_questions_count": 305,
+    "explicit_arithmetic_steps_recomputed_exact_fraction": 597,
+    "exact_fraction_matches": 494,
+    "decimal_rounding_or_step_drift_flagged": 103,
+    "exact_step_match_rate": 0.8275
+  },
+  "annas_archive_single_shard_metadata_pilot": {
+    "external_hdd_mount": {
+      "mount_path": "/Volumes/LLMOPT",
+      "total_gib": 1862.79,
+      "used_gib": 266.44,
+      "free_gib": 1596.35
+    },
+    "provenance_and_terms_audit": {
+      "dataset_id": "maurienne-ai/annas_archive_index_2026-02-08_parquet",
+      "revision_sha": "1a851ce62f70c4f3193689efd18176f191c09670",
+      "shard_path": "data/aarecords_journals/part-00-0002.parquet",
+      "license": "LicenseRef-MITNC-1.0 (MIT + NO CLAUDE License \u2014 mandatory Section 1/2 flow-down restriction)",
+      "pilot_cap_bytes": 2147483648,
+      "full_text_retrieval_performed": false,
+      "raw_duplication_or_bulk_mirror_performed": false,
+      "rights_and_governance_recommendation": "Shard carries LicenseRef-MITNC-1.0 (mandatory Section 1/2 flow-down restriction) and indexes shadow-library aggregation records. Kept strictly isolated on /Volumes/LLMOPT scratch for schema/uniqueness measurement only; zero records or derived indexes imported into llmopt. For Build 02+ proof/literature indexing, prefer openly licensed primary catalogs (Crossref CC0 metadata, OpenAlex CC0, arXiv OAI-PMH, and Mathlib4 Apache-2.0)."
+    },
+    "single_journal_shard_download": {
+      "external_filename": "aarecords_journals_part_00_0002.parquet",
+      "bytes": 244877960,
+      "megabytes": 233.534,
+      "sha256": "a8c71202196cdbcbf14d02196af7d50929739b3f380282fe259a138e033a9256",
+      "downloaded_fresh": false,
+      "wall_seconds": 0.0,
+      "effective_mb_per_s": null
+    },
+    "parquet_schema_columns": [
+      {
+        "name": "collection",
+        "arrow_type": "string"
+      },
+      {
+        "name": "id",
+        "arrow_type": "string"
+      },
+      {
+        "name": "md5",
+        "arrow_type": "string"
+      },
+      {
+        "name": "title",
+        "arrow_type": "string"
+      },
+      {
+        "name": "author",
+        "arrow_type": "string"
+      },
+      {
+        "name": "publisher",
+        "arrow_type": "string"
+      },
+      {
+        "name": "year",
+        "arrow_type": "int32"
+      },
+      {
+        "name": "year_raw",
+        "arrow_type": "string"
+      },
+      {
+        "name": "edition",
+        "arrow_type": "string"
+      },
+      {
+        "name": "language",
+        "arrow_type": "string"
+      },
+      {
+        "name": "languages",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "content_type",
+        "arrow_type": "string"
+      },
+      {
+        "name": "description",
+        "arrow_type": "string"
+      },
+      {
+        "name": "comments",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "doi",
+        "arrow_type": "string"
+      },
+      {
+        "name": "dois",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "isbn13",
+        "arrow_type": "string"
+      },
+      {
+        "name": "isbn13s",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "isbn10s",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "issns",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "oclc_ids",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "pmids",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "lccns",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "openlibrary_ids",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "source",
+        "arrow_type": "string"
+      },
+      {
+        "name": "sources",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "extension",
+        "arrow_type": "string"
+      },
+      {
+        "name": "filesize",
+        "arrow_type": "int64"
+      },
+      {
+        "name": "original_filename",
+        "arrow_type": "string"
+      },
+      {
+        "name": "added_date",
+        "arrow_type": "string"
+      },
+      {
+        "name": "other_titles",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "other_authors",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "other_publishers",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "other_editions",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "other_years",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "other_descriptions",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "source_shard",
+        "arrow_type": "int16"
+      },
+      {
+        "name": "source_line",
+        "arrow_type": "int64"
+      },
+      {
+        "name": "primary_source",
+        "arrow_type": "string"
+      },
+      {
+        "name": "source_record_types",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "other_cover_urls",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "language_codes_detected",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "cover_url",
+        "arrow_type": "string"
+      },
+      {
+        "name": "ddc",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "lcc",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "orcid_raw",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "subjects",
+        "arrow_type": "list<element: struct<scheme: string, values: list<element: string>>>"
+      },
+      {
+        "name": "oclc_holdings",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "oclc_editions",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "md5s",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "has_aa_downloads",
+        "arrow_type": "bool"
+      },
+      {
+        "name": "has_meaningful_problems",
+        "arrow_type": "bool"
+      },
+      {
+        "name": "file_problems",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "better_ids",
+        "arrow_type": "list<element: string>"
+      },
+      {
+        "name": "catalog_ids",
+        "arrow_type": "list<element: struct<scheme: string, values: list<element: string>>>"
+      }
+    ],
+    "shard_quality_and_relevance_metrics": {
+      "total_records_in_shard": 1023625,
+      "records_with_doi": 1020383,
+      "doi_coverage_rate": 0.9968,
+      "distinct_doi_uniqueness_rate": 0.9995,
+      "records_with_title": 566985,
+      "normalized_title_uniqueness_rate": 0.951,
+      "top_languages": [
+        {
+          "lang": "unspecified",
+          "count": 599649
+        },
+        {
+          "lang": "en",
+          "count": 397569
+        },
+        {
+          "lang": "de",
+          "count": 15479
+        },
+        {
+          "lang": "fr",
+          "count": 3707
+        },
+        {
+          "lang": "ru",
+          "count": 3626
+        },
+        {
+          "lang": "it",
+          "count": 1052
+        },
+        {
+          "lang": "nl",
+          "count": 608
+        },
+        {
+          "lang": "es",
+          "count": 345
+        }
+      ],
+      "charter_filtered_math_physics_records": 34456,
+      "math_physics_share": 0.0337,
+      "usable_math_physics_records_per_gib": 151082.8
+    }
+  },
+  "total_pilot_wall_seconds": 0.846
+}
