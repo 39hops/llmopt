@@ -1,0 +1,20 @@
+{
+  "fixture_id": "demo_b_poset_dilworth_crown6",
+  "domain": "poset",
+  "presentation": {
+    "format": "graph",
+    "elements": ["a0", "a1", "a2", "b0", "b1", "b2"],
+    "less_edges": [
+      ["a0", "b1"],
+      ["a0", "b2"],
+      ["a1", "b0"],
+      ["a1", "b2"],
+      ["a2", "b0"],
+      ["a2", "b1"]
+    ]
+  },
+  "objective": "maximum_antichain",
+  "controller": "greedy",
+  "expected_outcome_kind": "ANSWER",
+  "expected_width": 3
+}

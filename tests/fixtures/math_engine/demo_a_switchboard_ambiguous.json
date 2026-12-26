@@ -1,0 +1,12 @@
+{
+  "fixture_id": "demo_a_switchboard_coupled_ambiguous",
+  "domain": "switchboard",
+  "seed": 52000,
+  "true_code_index": 0,
+  "button_masks": [15, 15, 3, 9, 9, 1],
+  "goal_kind": "full_code",
+  "hypothesis_language": "general_15",
+  "controller": "greedy",
+  "max_probes_budget": 40,
+  "expected_outcome_kind": "AMBIGUOUS"
+}

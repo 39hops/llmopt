@@ -1,0 +1,6 @@
+{
+  "fixture_id": "demo_c_proof_audit_lean_and_hostile",
+  "domain": "proof_audit",
+  "mode": "full_suite",
+  "expected_outcome_kind": "ANSWER"
+}

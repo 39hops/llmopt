@@ -1,0 +1,12 @@
+{
+  "fixture_id": "synthesis01_six_link_word_996999",
+  "domain": "sequence_synthesis",
+  "hex_word": "996999",
+  "expected_answers": {
+    "any": 1,
+    "unique": 0,
+    "many": 1,
+    "ring": 0,
+    "forced": 1
+  }
+}

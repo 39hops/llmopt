@@ -1,0 +1,20 @@
+{
+  "fixture_id": "demo_b_poset_minimal_cycle_inconsistent",
+  "domain": "poset",
+  "presentation": {
+    "format": "table",
+    "elements": ["u", "v", "w", "z"],
+    "matrix": [
+      [0, 1, null, null],
+      [-1, 0, 1, null],
+      [1, -1, 0, 1],
+      [null, null, -1, 0]
+    ]
+  },
+  "objective": "forced_comparison",
+  "objective_params": {
+    "pair": [0, 3]
+  },
+  "controller": "greedy",
+  "expected_outcome_kind": "INCONSISTENT"
+}

@@ -109,3 +109,15 @@ name = "Overlap"
 
 [[lean_lib]]
 name = "OverlapArbitraryLength"
+
+[[lean_lib]]
+name = "Parallel"
+
+[[lean_lib]]
+name = "Domains"
+
+[[lean_lib]]
+name = "Build01LinkedDomainsAndAnalysis"
+
+[[lean_lib]]
+name = "Procedures"

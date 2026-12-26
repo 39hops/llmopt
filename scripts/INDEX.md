@@ -1387,6 +1387,12 @@ Markov bigram move-prior (Artin's question: 'can't Markov chains predict certain
 - `rule_of(label: str) -> str`
 - `main() -> None`
 
+### scripts/math_engine_cli.py
+Build 01 Unified Math Engine CLI (`scripts/math_engine_cli.py`).
+
+- `execute_fixture(fixture_path: Path) -> dict[str, Any]` — Solves and independently verifies a JSON fixture file across any of the 4 engine domains.
+- `main() -> None`
+
 ### scripts/mine_highways.py
 Highway mining (Artin's contraction-hierarchy analogy): recurring rule n-grams in winning paths = macro-move candidates with traffic data. Analysis only — promotion to actual macros is a future spec.
 

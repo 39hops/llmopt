@@ -1,0 +1,13 @@
+{
+  "fixture_id": "demo_a_linked_buttons_counterexample",
+  "domain": "switchboard",
+  "seed": 52001,
+  "true_code_index": 2,
+  "button_masks": [5, 5, 3, 15, 9, 1],
+  "goal_kind": "full_code",
+  "hypothesis_language": "general_15",
+  "linked_buttons_constraint": "b0_neq_b1",
+  "controller": "greedy",
+  "max_probes_budget": 50,
+  "expected_outcome_kind": "INCONSISTENT"
+}

@@ -1,0 +1,286 @@
+{
+  "schema_version": "build01_step1_carbon_audit_repairs.v1",
+  "item4_heads_and_receipt_sha256_verification": {
+    "verified_lineage_commits": {
+      "ad222q_ad223q_freeze": "3fb0aef871d690aa1d1e0b82b79da5921cc0f113",
+      "ad222q_ad223q_complete": "4ac21adcfb856c04bbfcc7d1c1907454322f9229",
+      "ad224q_freeze_commit1": "9bf9ee98f212bce1d11f27a9237d02bef02753e1",
+      "ad223q_comp_ad224q_eval_commit2": "be916560ff85b1453a9f510be7bdfdb3bc9c8b7a"
+    },
+    "disk_receipt_sha256": {
+      "31": "03cbf86cfb91588a97d23186a6d8ba7eca6bca573b60547864e5a7f1be512896",
+      "32a": "fa9be742801cf5950da5d5f6d88d5e37c8a4e524f160da2cc711f9b049b8c6aa",
+      "32b": "127d557c85a7def162b168326c6ac9abd0c09cbd8cbd4d57c648c61cf16ca605"
+    },
+    "git_blob_at_be916560_sha256": {
+      "31": "03cbf86cfb91588a97d23186a6d8ba7eca6bca573b60547864e5a7f1be512896",
+      "32a": "fa9be742801cf5950da5d5f6d88d5e37c8a4e524f160da2cc711f9b049b8c6aa",
+      "32b": "127d557c85a7def162b168326c6ac9abd0c09cbd8cbd4d57c648c61cf16ca605"
+    },
+    "chat_summary_typo_reconciliation": {
+      "misquoted_chat_prefixes_withdrawn": [
+        "e223c1b0",
+        "0b0ad42f"
+      ],
+      "committed_json_receipts_and_handoff33_agreed_all_along": true,
+      "receipts_preserved_untouched": true
+    }
+  },
+  "item1_recomputed_two_world_verifier_and_mutations": {
+    "recomputed_certificates": {
+      "U1": {
+        "outcome": "AMBIGUOUS",
+        "impossibility_certified_by_recomputed_two_worlds": true,
+        "problem_id": "U1_B2_3_global_complement",
+        "target_function": "absolute_bit_value_y(tok_0)==1",
+        "observations_recomputed_per_world": 320,
+        "world_a_id": "identity_2pow3",
+        "world_b_id": "global_bit_complement",
+        "recomputed_target_a": false,
+        "recomputed_target_b": true
+      },
+      "U2": {
+        "outcome": "AMBIGUOUS",
+        "impossibility_certified_by_recomputed_two_worlds": true,
+        "problem_id": "U2_B2_3_undirected_time_reversal",
+        "target_function": "last_coord_eq_z(tok_0)==z(tok_4)",
+        "observations_recomputed_per_world": 36,
+        "world_a_id": "forward_time_shift",
+        "world_b_id": "time_reversed_shift",
+        "recomputed_target_a": true,
+        "recomputed_target_b": false
+      },
+      "U3": {
+        "outcome": "AMBIGUOUS",
+        "impossibility_certified_by_recomputed_two_worlds": true,
+        "problem_id": "U3_B2_3_x_B2_3_stream_exchange",
+        "target_function": "stream1_middle_eq_y1(tok_0)==y1(tok_2)",
+        "observations_recomputed_per_world": 4096,
+        "world_a_id": "stream1_then_stream2",
+        "world_b_id": "stream2_swapped_with_stream1",
+        "recomputed_target_a": true,
+        "recomputed_target_b": false
+      },
+      "U4": {
+        "outcome": "AMBIGUOUS",
+        "impossibility_certified_by_recomputed_two_worlds": true,
+        "problem_id": "U4_B2_3_x_B2_2_cross_stream_shear",
+        "target_function": "shorter_stream_b0_eq_b0(tok_0)==b0(tok_16)",
+        "observations_recomputed_per_world": 1024,
+        "world_a_id": "unsheared_B23xB22",
+        "world_b_id": "cross_stream_sheared_B23xB22",
+        "recomputed_target_a": true,
+        "recomputed_target_b": false
+      }
+    },
+    "u1_explicit_verdict_replay": {
+      "forward_and_reverse_graph_verdicts_replayed": 128,
+      "all_3coord_pairwise_equality_verdicts_replayed": 192,
+      "total_verdicts_replayed_per_world": 320,
+      "all_320_verdicts_identical_across_complement_pair": true
+    },
+    "legal_edges_vs_ordered_pairs_accounting": {
+      "U1_B2_3": {
+        "state_count": 8,
+        "legal_directed_edges": 16,
+        "ordered_state_pairs": 64
+      },
+      "U3_B2_3_x_B2_3": {
+        "state_count": 64,
+        "legal_directed_edges": 256,
+        "ordered_state_pairs": 4096
+      },
+      "U4_B2_3_x_B2_2": {
+        "state_count": 32,
+        "legal_directed_edges": 128,
+        "ordered_state_pairs": 1024
+      }
+    },
+    "negative_mutations_tested": 6,
+    "negative_mutations_rejected": 6,
+    "negative_mutation_details": {
+      "empty_evidence_no_code": {
+        "rejected_fail_closed": true,
+        "error": "mut_empty: world_a missing 'code'"
+      },
+      "mutate_claimed_target": {
+        "rejected_fail_closed": true,
+        "error": "mut_target: world_a claimed target True != recomputed False"
+      },
+      "omit_code": {
+        "rejected_fail_closed": true,
+        "error": "mut_omit_code: world_a missing 'code'"
+      },
+      "change_one_observed_edge": {
+        "rejected_fail_closed": true,
+        "error": "mut_one_edge: world_a failed observation ('fwd_edge', 0, 0): got True, expected False"
+      },
+      "remove_one_requested_observation": {
+        "rejected_fail_closed": true,
+        "error": "mut_remove_obs: insufficient observations (319 < 320)"
+      },
+      "duplicate_world": {
+        "rejected_fail_closed": true,
+        "error": "mut_dup_world: duplicate world code cannot certify ambiguity"
+      }
+    }
+  },
+  "item2_tightened_freeze_scope_and_transitive_manifest": {
+    "historical_32a_32b_three_bucket_classification": {
+      "frozen_protocol_at_9bf9ee98": [
+        "arm1_directed_membership_probes_plan",
+        "arm2_feasible_counterexample_requests_plan",
+        "unequal_depth_multi_stream_test_plan",
+        "two_world_impossibility_witness_requirement"
+      ],
+      "frozen_implementations_in_07ba566d_digest": [
+        "BinaryDeBruijnEncodingBank",
+        "select_next_membership_probe",
+        "run_membership_probe_episode",
+        "extract_true_history_union_edges_only",
+        "select_next_feasible_question_arm2",
+        "build_two_world_impossibility_witness (retained for historical 32a hash parity ONLY; superseded by certify_two_world_ambiguity_recomputed)"
+      ],
+      "newly_written_post_freeze_code_at_be916560": [
+        "factor_unequal_depth_multi_stream",
+        "evaluate_equality_target_on_encoding",
+        "evaluate_arm1_membership_probes_64_shuffles",
+        "evaluate_arm2_feasible_counterexample_requests_64_shuffles",
+        "evaluate_unequal_depth_histories",
+        "evaluate_unidentifiable_coordinates_with_two_world_witnesses"
+      ],
+      "historical_32a_solver_bundle_sha256": "07ba566d0b2a3e4b1aafe605873edcaf7b61465658755faf473b375b88986a02"
+    },
+    "retrospective_transitive_manifest_32a_32b": {
+      "transitive_module_count": 8,
+      "combined_transitive_manifest_sha256": "570ee1e872c9237c4fbeee0fad065f9457d427ce96499aa47311a6fe85ea2c99"
+    },
+    "exposed_files_read_before_build01_commit1": [
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "00_START_BUILD.md",
+        "sha256": "acaa65f664fd6c2bacc2eba9cda5ca887592e0ec36b7b766d18f6ac18fdc5caf"
+      },
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "Carbon_Build_01.md",
+        "sha256": "503a6522517809556a855c7058132d5fde2f2719667b6c950ddf7438b81fbfe6"
+      },
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "Integration/Carbon_Audit.md",
+        "sha256": "b9d4226f49a026d65b7c3b6a3d360b8213036504c12591575217afd0aff44d2b"
+      },
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "Integration/audit.log",
+        "sha256": "7f18d47362f70373baeb8e1f4c0d68ca8055a8f59028ceafebfc9f0c2d0c8e0f"
+      },
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "Integration/Added.csv",
+        "sha256": "d6f9e5f3a478cb1ed26aaafd0f7d492ae8abe464de5780b0978abc9085dcc5fe"
+      },
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "Integration/Proofs/Parallel.lean",
+        "sha256": "fa8917b7968c0294b4f108f76855f91b36a0f9cfe6257fa6dceda47aacf6c041"
+      },
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "Integration/AD224Q/AD224Q_Findings.md",
+        "sha256": "ec1d38af4649805c763766bdcbf5a70001ba8529da4daa61b95523e75603a670"
+      },
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "Integration/Recovered/AD220Q_Findings.md",
+        "sha256": "2a7216b07e89c043e721c74858c7b538c40abe9bb7d1b979524bfa4ec924ba75"
+      },
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "Integration/Recovered/Carbon_AD220Q_Relay.md",
+        "sha256": "abcc189b59f5cbcd962a29c6772c86d867d0092e53a60122ac9e2a1e666bac87"
+      },
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "Integration/AD225Q/AD225Q_Findings.md",
+        "sha256": "b87f42215966366918dee9d7b99083d5253d19c2ac81b75ef02fce2aa7b63953"
+      },
+      {
+        "packet": "Research_Arc_Build01.zip",
+        "packet_sha256": "b17ec607cdb3409dbab23c6045a0f4afbe75698104f42ae155bf3915a69af42f",
+        "relative_path": "Integration/AD225Q/AD225Q_Explorer.html",
+        "sha256": "ff118f9341f944f4770b86c865a9aa38f19c57d483b72878caf035911ce321f5"
+      },
+      {
+        "packet": "AD225Q_Replay.zip",
+        "packet_sha256": "22f5de2ab73745ffd6bb1534b58017f0dd93ac0100d6da613e06db7fdeb92553",
+        "relative_path": "audit.py + policy.py + experiment.py + control.py + transfer.py + guard.py + crosscheck.py + discover.py + twins.py + study.py + replay.sh",
+        "sha256": "22f5de2ab73745ffd6bb1534b58017f0dd93ac0100d6da613e06db7fdeb92553"
+      },
+      {
+        "packet": "Silicon_Replay.zip",
+        "packet_sha256": "3527703c02d55a7e8731cf91e3bacae6bd5884e9a3d1121d630b0abbb20a2c0b",
+        "relative_path": "Carbon_Silicon_Addendum.md + Domains.lean + engine.cpp + update.sv + testbench.sv + traces.py + vectors.py + summarize.py + replay.sh",
+        "sha256": "3527703c02d55a7e8731cf91e3bacae6bd5884e9a3d1121d630b0abbb20a2c0b"
+      },
+      {
+        "packet": "Synthesis_Replay.zip",
+        "packet_sha256": "0d05e2a3a2b9c7f7617a95156284ac97e86e51a9ed5bc812be2ff84a1183f18d",
+        "relative_path": "Carbon_Synthesis_01.md + Synthesis_Findings.md + Procedures.lean + judge.py + learner.py + discover.py + compress.py + verify.py + emit.py + fuse.py + trial.cpp + rebuild.py + replay.sh",
+        "sha256": "0d05e2a3a2b9c7f7617a95156284ac97e86e51a9ed5bc812be2ff84a1183f18d"
+      }
+    ]
+  },
+  "item3_scope_nonlinear_twists_and_72_mixed_controls": {
+    "factorizer_scope_clarification": {
+      "implemented_depths": "1 or 2 distinct stream depths via explicit two-tier contraction-ratio check",
+      "within_fiber_labeling": "arbitrary deterministic sorted-ID tie-break (valid for edge prediction, NOT unique physical source identification)",
+      "lean4_kernel_theorems": [
+        "Parallel.involution",
+        "Parallel.support",
+        "Parallel.kernel",
+        "Build01Certs.nonlinearAndTwistPreservesArc",
+        "Build01Certs.nonlinearAndTwistDiffersFromLinearShear"
+      ]
+    },
+    "boolean_twists_checked": 16,
+    "affine_twists": 8,
+    "nonlinear_twists": 8,
+    "nonlinear_and_twist_verified": true,
+    "distinct_short_bit_partitions_mod_complement": 8,
+    "historical_vs_shuffled_alignment": {
+      "historical_numbering": {
+        "exact_edge_reproduction": 24,
+        "physical_long_stream_alignment_mod_flip": 24,
+        "physical_short_stream_alignment_mod_flip": 24
+      },
+      "fully_shuffled": {
+        "exact_edge_reproduction": 24,
+        "physical_long_stream_alignment_mod_flip": 24,
+        "physical_short_stream_alignment_mod_flip": 1
+      }
+    },
+    "mixed_32node_negative_controls_tested": 72,
+    "mixed_32node_negative_controls_false_accepts": 0,
+    "mixed_32node_false_accepts_by_kind": {
+      "degree_preserving_switch": 0,
+      "delete_one_edge": 0,
+      "insert_one_edge": 0
+    }
+  },
+  "item5_arm2_cost_and_oracle_comparability_scope": {
+    "worst_case_active_arm2_scope": "Policy name for a stride-sampled hypothesis scorer + refutation/edge-balance heuristic surrogate; carries NO global optimality certificate.",
+    "oracle_information_difference": "Follow-Up 32b Arm 2 queries temporal/feasible counterexamples (> 1 bit per reply), whereas Astra AD2.24-Q Part B uses a graph-equivalence missing/spurious edge teacher and Part A uses 1-bit membership probes over all 20,160 worlds. Cross-study counts are comparable only when matching oracle bits, planner compute, and teacher work."
+  }
+}

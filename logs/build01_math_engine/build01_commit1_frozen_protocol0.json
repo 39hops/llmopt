@@ -1,0 +1,2222 @@
+{
+  "schema_version": "build01_commit1_frozen_protocol.v1",
+  "freeze_stage": "PRE_EVALUATION_COMMIT_1",
+  "post_freeze_unseen_benchmarks_evaluated_yet": false,
+  "transitive_code_and_evaluator_manifest": {
+    "transitive_module_count": 19,
+    "fixture_count": 6,
+    "combined_transitive_manifest_sha256": "b84098ff46035ef19b2ba7f76bfd863f78a3a1a90fc36fe915c3abf1e6cc4778",
+    "modules": [
+      {
+        "repo_relative_path": "llmopt/math_engine/audit_repairs.py",
+        "role": "evaluator",
+        "bytes": 47116,
+        "file_sha256": "df0f0ecef7139a563508710a1aba30920b3e126d206f3205e1b1c31bb80b5ec6",
+        "normalized_ast_sha256": "76222daebc0c7ff8b4142b64148406049a68788ba67b08f87096464ac909bc3a",
+        "top_level_definitions": [
+          "AuditVerificationError",
+          "_require",
+          "sha256_bytes",
+          "sha256_file",
+          "verify_heads_and_receipt_blobs",
+          "package_unverified_two_world_summary",
+          "certify_two_world_ambiguity_recomputed",
+          "verify_u1_to_u4_and_negative_mutations",
+          "_resolve_inrepo_module_path",
+          "compute_transitive_content_manifest",
+          "verify_nonlinear_twists_shuffled_alignment_and_72_mixed_controls",
+          "run_build01_step1_audit_repairs"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/math_engine/blind_router.py",
+        "role": "entrypoint",
+        "bytes": 15658,
+        "file_sha256": "6d9638bf8588a139ebfa8b3edd6bc33428ff7bca3db8a32dc58ecb62ec7cb1ad",
+        "normalized_ast_sha256": "565fa57140aa292adb798bf01537e5e45a63c243cdc1bb24fad801d391f3de8e",
+        "top_level_definitions": [
+          "solve_anonymous_problem",
+          "CompiledDecisionTable",
+          "choose_and_execute_representation_batch"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/math_engine/core.py",
+        "role": "evaluator",
+        "bytes": 26496,
+        "file_sha256": "23f2ce5d7a0377dcafb8d9b8fe4cbe6dfb35e2d7f70a379999839a47a42474b5",
+        "normalized_ast_sha256": "654c63ed353f43d0f48ace15d3c9decca17050f3be9268821f4725303d1e8bc5",
+        "top_level_definitions": [
+          "EngineContractError",
+          "require_contract",
+          "stable_sha256_json",
+          "GuaranteedFeasibilityRequest",
+          "SampledObservationRequest",
+          "SampledObservationReply",
+          "RelationPairRequest",
+          "DirectMeasurementRequest",
+          "CostVector",
+          "AnonymousProblemView",
+          "EvaluatorVault",
+          "OracleGateway",
+          "Factorized96BMaskStore",
+          "ExactJointBitsetStore",
+          "BeliefState",
+          "OperatorSpec",
+          "OutcomeKind",
+          "EngineOutcome",
+          "AxiomInterface11Bridge",
+          "ReferenceVerifier"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/math_engine/domain_poset.py",
+        "role": "entrypoint",
+        "bytes": 49643,
+        "file_sha256": "ec6b3292042f510e82223fe9c7887b27dff2f81924fd62846a7a7a741870ef7b",
+        "normalized_ast_sha256": "2ec64af2a7d69a603150a960a1a95b142af5bb88b2a0444922d12fa3c6f5bd70",
+        "top_level_definitions": [
+          "parse_poset_presentation",
+          "find_minimal_directed_cycle",
+          "compute_bitset_transitive_closure",
+          "compute_maximum_chain_with_level_cover",
+          "compute_dilworth_antichain_and_chain_cover",
+          "count_poset_objects",
+          "linear_extension_preferring",
+          "solve_poset_problem",
+          "_shortest_edge_path",
+          "_independent_floyd_warshall_tc",
+          "_verify_poset_contradiction",
+          "_verify_forced_comparison_chain",
+          "_verify_max_chain_and_dual_levels",
+          "_verify_dilworth_antichain_and_cover",
+          "_find_poset_counterexample",
+          "_verify_poset_counterexample",
+          "_verify_poset_count_independent",
+          "build_poset_instance"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/math_engine/domain_proof_audit.py",
+        "role": "entrypoint",
+        "bytes": 29463,
+        "file_sha256": "76aa5d4446d32ab7cb519cb914adbeac14ca972896d87f4c92dddb8858d0bbd7",
+        "normalized_ast_sha256": "b2f9869a5dc5bfec72b2ccacbfe9f3db89d16ae50adda81c37bebc31c4b2bd9a",
+        "top_level_definitions": [
+          "normalize_statement_signature",
+          "inspect_and_verify_lean_source",
+          "verify_build01_lean_and_axiom_suite",
+          "_check_int_poly_grid",
+          "run_deliberately_broken_proof_variants",
+          "audit_hostile_proof_dag",
+          "run_synthetic_hostile_proof_skeletons"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/math_engine/domain_sequence_synthesis.py",
+        "role": "entrypoint",
+        "bytes": 52033,
+        "file_sha256": "beba75637dbc4a836457d7ae0193dad7e7dd021b031676b958e8fa6f83d3c3bf",
+        "normalized_ast_sha256": "9ae53e596b3c0f321c9946a6350f68e6ec633dc5b416b90ceef837eff42feb06",
+        "top_level_definitions": [
+          "ReferenceAutomatonSpec",
+          "LearnedDFA",
+          "VerifiedPrimitive",
+          "VerifiedPrimitiveLibrary",
+          "SealedSequenceOracle",
+          "verify_exact_product_equivalence",
+          "minimize_dfa",
+          "synthesize_small_gate_circuit",
+          "active_state_refinement_with_verifier_loop",
+          "compose_verified_subroutines",
+          "_lower_program_to_product_dfa",
+          "evaluate_packed_bitplane64_python",
+          "synthesize_monotone_threshold_wrapper",
+          "evaluate_synthesized_monotone_wrapper",
+          "_run_threshold_bsearch",
+          "make_2track_spec",
+          "audit_exposed_synthesis01_baseline"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/math_engine/domain_switchboard.py",
+        "role": "entrypoint",
+        "bytes": 53385,
+        "file_sha256": "993cdf1f2f21dc9c3bbf564bbaee4d40fe07d1f889578ac823d1feef63901083",
+        "normalized_ast_sha256": "f0e13d485eb49c3d1ec882344307d8f1066ab5d7db4dad2e25049ea32dd38ad0",
+        "top_level_definitions": [
+          "discover_anonymous_two_stream_codes",
+          "edge_change_pattern",
+          "precompute_feature_signatures",
+          "select_next_query_factorized",
+          "solve_switchboard_problem",
+          "_verify_switchboard_inconsistency",
+          "_verify_switchboard_unique_answer",
+          "_solve_sampled_switchboard",
+          "make_mixed_b23_b22_graph",
+          "make_unseen_mixed_b24_b22_graph",
+          "build_switchboard_instance",
+          "verify_forbidden_state_two_world_blindspot"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/math_engine/frozen_benchmarks.py",
+        "role": "evaluator",
+        "bytes": 22830,
+        "file_sha256": "8a8b76b08a7905e07968ace32c81cbf009aa4abbf23b7480b976b0532a7d9fd3",
+        "normalized_ast_sha256": "e502563ae41c3f20d4a4993e4e4a51389b0c0069d35d2e33eb2e62771b25bd3e",
+        "top_level_definitions": [
+          "generate_frozen_demo_a_specs",
+          "_canonical_poset_degree_profile",
+          "generate_frozen_demo_b_specs",
+          "build_frozen_synthesis01_unseen_specs",
+          "write_commit1_freeze_manifest"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/math_engine/recurrent_controller.py",
+        "role": "entrypoint",
+        "bytes": 23134,
+        "file_sha256": "0d4778439195c99f49e45e36b524a1d0c8ac113bf16e2f245e23b17e0187bbe9",
+        "normalized_ast_sha256": "6c9a9e81d8197d1467a8839e297230172e070219350592b2acb0469ac662951e",
+        "top_level_definitions": [
+          "_sigmoid",
+          "RecurrentControllerWeights",
+          "SyntheticDPTrainingState",
+          "extract_anonymous_option_features",
+          "build_small_dp_training_bank",
+          "SmallRecurrentController",
+          "train_small_recurrent_controller"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/math_engine/silicon_lowlevel.py",
+        "role": "entrypoint",
+        "bytes": 37541,
+        "file_sha256": "c7629b4328702de886268d8f3c74673dd88eae1c990ef8a0ee14a8598ba1f00a",
+        "normalized_ast_sha256": "ad849a71091f8237e46e357732283047ed352121bc171009eb6af12a5ee73ec5",
+        "top_level_definitions": [
+          "reconstruct_silicon_input_and_vectors",
+          "simulate_filter8_rtl_vectors",
+          "run_m3_pro_neon_switchboard_benchmark",
+          "run_m3_pro_synthesis01_bitplane_benchmark",
+          "validate_disjoint_metal_buffers",
+          "run_apple_metal_batch_planner_crossover"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/weightspace/phase_ad7_verifier_boundary_and_axiom.py",
+        "role": "transitive_helper",
+        "bytes": 26930,
+        "file_sha256": "71beb03a73c22b886f65e9f39a5d17049abc4f5d391fa50b96758e0856e0ad65",
+        "normalized_ast_sha256": "7e34363027a1b4cd395288d6e849c4224dd7c3a3e831ce20ab83bb2bf6b2445e",
+        "top_level_definitions": [
+          "_is_strict_int",
+          "_check_int_matrix",
+          "verify_fixture_v1",
+          "build_canonical_v1_fixtures",
+          "run_readonly_axiom_symbolic_bridge_check",
+          "run_negative_and_corruption_suite",
+          "audit_formal_evidence_boundaries",
+          "run_phase_ad7",
+          "main"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/weightspace/phase_ad_followup24a_ad219q_prototype_and_generator_freeze.py",
+        "role": "transitive_helper",
+        "bytes": 76330,
+        "file_sha256": "d025b460194146fa03ea4e62135763b0031d6de14f6fa946736310f6a0fa71cb",
+        "normalized_ast_sha256": "a24d745dafe644b3e0292fddc16302b10bff1a4d6d9372816f48a0d29c10db41",
+        "top_level_definitions": [
+          "AD219VerificationError",
+          "_require",
+          "prune_unreachable",
+          "minimal_teacher",
+          "canonical_behavior_key",
+          "shortest_reachable_histories",
+          "test_memoryless_signal_factorization",
+          "set_partition_catalog",
+          "_candidate_partitions_for_size",
+          "_canonical_tuple",
+          "_try_commuting_coordinate_change",
+          "_try_short_modular_recurrence",
+          "synthesize_controller_plans",
+          "execute_controller_step",
+          "PlanVerificationResult",
+          "verify_controller_plan",
+          "run_seven_verifier_mutation_tests",
+          "simulate_stream_with_sync_and_checkpoints",
+          "build_and_verify_ad219q_axiom_typed_fixtures",
+          "generate_frozen_finite_machine_panel",
+          "generate_frozen_directed_graph_panel",
+          "generate_frozen_real_execution_trace_panel",
+          "sealed_holdout_family_manifest",
+          "fit_ranker_on_exposed_dev_only",
+          "_exogenous_signals",
+          "verify_tiny_oracle_optimality",
+          "freeze_ad219q_protocol"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/weightspace/phase_ad_followup26a_ad221q_and_ad222q_blind_freeze.py",
+        "role": "transitive_helper",
+        "bytes": 49533,
+        "file_sha256": "c286c1543043cf0691407d4c32b704392798c7dab138829399893671b7c1ebad",
+        "normalized_ast_sha256": "834448d7e8fd33e889f89771bd5eba36e70a960c8486ae01e04b12f26130cf53",
+        "top_level_definitions": [
+          "_require",
+          "parse_five_state_controller",
+          "build_nominal_generator_automaton",
+          "verify_controller_zero_error_on_nominal_product",
+          "build_exact_causal_belief_dfa",
+          "_sample_nominal_opaque_episode",
+          "fit_blind_word_table_learner",
+          "check_word_table_nominal_inclusion_by_product",
+          "generate_blind_episode",
+          "score_alarm_tick_against_episode",
+          "_run_word_table_monitor_on_obs",
+          "_run_exact_belief_monitor_on_obs",
+          "analyze_blind_isolated_pulse_three_questions",
+          "evaluate_reconstructed_carbon_periodic_clock_sensors",
+          "build_frozen_ad222q_anonymous_world_families",
+          "run_blind_ad221q_and_freeze_ad222q"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/weightspace/phase_ad_followup28a_ad222q_repairs_and_temporal_cegis_freeze.py",
+        "role": "transitive_helper",
+        "bytes": 46629,
+        "file_sha256": "2293368bcf73128de927057bb6715aff5df692ebbb6bbeeb6102d975cd575247",
+        "normalized_ast_sha256": "2f89b9c343054314eab45346cf440ab8a67f28429d0081149372037fe500020c",
+        "top_level_definitions": [
+          "_require",
+          "canonicalize_partition_rgs",
+          "propose_from_clauses_only",
+          "reconcile_26a_26b_static_cube_and_proposer_leak",
+          "TemporalTwoPacketPulseVerifier",
+          "run_exhaustive_binary_deadline_cegis_one_shuffle",
+          "find_minimum_response_alphabet_r",
+          "freeze_followup28a"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/weightspace/phase_ad_followup28b_ad222q_comparison_assumptions_and_scale.py",
+        "role": "transitive_helper",
+        "bytes": 39404,
+        "file_sha256": "3e212400e959e1f7ff18dd7baf47036e7af2edd0ad2eb7aa2a48cc5531db64a1",
+        "normalized_ast_sha256": "4b1882b5c42c9e68d4a71960251b3848739a4b21ba8c60ccf911b14d6af553bc",
+        "top_level_definitions": [
+          "ReplayCompatiblePairProductOracle",
+          "_priority_clause_only_propose_replay_order",
+          "compare_preunseal_28a_against_ad222q_replay",
+          "reaudit_static_families_f1_to_f5_without_leakage",
+          "verify_k2_to_k6_minima_and_k2_to_k10_lifted_transfer",
+          "construct_and_verify_five_assumption_breaking_traces",
+          "run_followup28b"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/weightspace/phase_ad_followup31_ad223q_comparison_and_audit.py",
+        "role": "transitive_helper",
+        "bytes": 53465,
+        "file_sha256": "ed80fb00f57afc7c4f5b57ec6ec6f8b3f776c5dfa303b6955d42a07d49175353",
+        "normalized_ast_sha256": "2e35f474089a886394afdd4ad213bebf6f40ac834c06bfd2610fa722d6881ecc",
+        "top_level_definitions": [
+          "FactorizerBoundaryTelemetry",
+          "recursive_overlap_factor",
+          "inspect_raw_overlap_tower",
+          "abstract_global_rename",
+          "legal_shift_edges",
+          "_replay_one_ad222q_seed_log",
+          "run_item1_256_seeds_and_stronger_single_side_audit",
+          "run_item2_complete_enumeration_and_independent_6edge_solver",
+          "run_item3_288_graphs_120_controls_and_bias_audit",
+          "_challenge_exploratory_sampler",
+          "run_item4_27_fresh_transfers_6costs_and_unselected_control",
+          "run_followup31"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/weightspace/phase_ad_followup32a_ad224q_active_ambiguity_freeze.py",
+        "role": "transitive_helper",
+        "bytes": 26880,
+        "file_sha256": "ebc75472458ba7072105ec4555dc1520f0be025c0a81c81a54d5df02e904551e",
+        "normalized_ast_sha256": "ca7afe0e75e6a5808e2cb336d77ca2aff5149e36cdfa7484ffc40b44da115c0d",
+        "top_level_definitions": [
+          "_require",
+          "BinaryDeBruijnEncodingBank",
+          "get_encoding_bank",
+          "evaluate_equality_target_on_encoding",
+          "build_fixed_offline_probe_schedule_64",
+          "select_next_membership_probe",
+          "run_membership_probe_episode",
+          "extract_true_history_union_edges_only",
+          "select_next_feasible_question_arm2",
+          "build_two_world_impossibility_witness",
+          "freeze_followup32a"
+        ]
+      },
+      {
+        "repo_relative_path": "llmopt/weightspace/phase_ad_followup32b_ad224q_postfreeze_evaluation.py",
+        "role": "transitive_helper",
+        "bytes": 43408,
+        "file_sha256": "e870e7e633392819e005e95fc5cf90d657ebaafffa55a71c8fce5a0aab0eebf0",
+        "normalized_ast_sha256": "8c1126167175f1e8873b667f070662e1e20c9b9514a136797e646d5314d8ee23",
+        "top_level_definitions": [
+          "_verify_commit1_32a_freeze",
+          "evaluate_arm1_membership_probes_64_shuffles",
+          "evaluate_arm2_feasible_counterexample_requests_64_shuffles",
+          "factor_unequal_depth_multi_stream",
+          "evaluate_unequal_depth_histories",
+          "evaluate_unidentifiable_coordinates_with_two_world_witnesses",
+          "run_followup32b"
+        ]
+      },
+      {
+        "repo_relative_path": "scripts/math_engine_cli.py",
+        "role": "entrypoint",
+        "bytes": 11665,
+        "file_sha256": "2ca0d2397d66b91416a0b7a1e11dfdb2ce4a26c23fd22c9c4d8f3f775695cf00",
+        "normalized_ast_sha256": "05923a1ba79c59858bd2de727b42b83a93949a8ecac03698fbcb401f16f9f727",
+        "top_level_definitions": [
+          "execute_fixture",
+          "main"
+        ]
+      }
+    ],
+    "fixtures": [
+      {
+        "repo_relative_path": "tests/fixtures/math_engine/demo_a_linked_buttons_fallback.json",
+        "bytes": 373,
+        "file_sha256": "7dc9a4a60db075fb16d00e3aba5bb1f951c3f64532a1f8073b1b4d7f638ec383"
+      },
+      {
+        "repo_relative_path": "tests/fixtures/math_engine/demo_a_switchboard_ambiguous.json",
+        "bytes": 327,
+        "file_sha256": "f2df8526dfaaf744fba9f5cbb7ab79faf1ce26ea8756e18d773d809dd3ad246c"
+      },
+      {
+        "repo_relative_path": "tests/fixtures/math_engine/demo_b_poset_cycle_inconsistent.json",
+        "bytes": 441,
+        "file_sha256": "e03fdbfe8688ffa52afe13391e3eae60c5ba98e9f6e916980f9745fe9b12d5ec"
+      },
+      {
+        "repo_relative_path": "tests/fixtures/math_engine/demo_b_poset_dilworth_antichain.json",
+        "bytes": 441,
+        "file_sha256": "fa1a102be0fec702c1d5af660fcd7a1168ee90ca372fb40138142aa00d481c90"
+      },
+      {
+        "repo_relative_path": "tests/fixtures/math_engine/demo_c_proof_hostile_bridge.json",
+        "bytes": 146,
+        "file_sha256": "642fe20e672ab64f7e3c07e25683513112757955c5717ae4c95c98689d2d995b"
+      },
+      {
+        "repo_relative_path": "tests/fixtures/math_engine/synthesis01_sequence_predicate.json",
+        "bytes": 219,
+        "file_sha256": "46c39574cfd0e9fb2aac40b45a005c9c2ef7eabf17b17fc9b4e86f066ca0175a"
+      }
+    ]
+  },
+  "lowlevel_cpp_kernel_digests": [
+    {
+      "repo_relative_path": "llmopt/math_engine/csrc/ad225q_neon_engine.cpp",
+      "bytes": 18940,
+      "sha256": "fe2bfe44510d4ddcb90f2c0116cae79a0d6b918dd447c49eac28731528dcd517"
+    },
+    {
+      "repo_relative_path": "llmopt/math_engine/csrc/synthesis01_neon_bitplane.cpp",
+      "bytes": 18030,
+      "sha256": "99c2bfaf9a23a76f0b394ea86cafcbc5f116972272634cab8cd7ad9ed7629087"
+    }
+  ],
+  "frozen_cohorts": {
+    "demo_a_unseen_switchboards": {
+      "count": 12,
+      "specs_sha256": "83a361d45ef491905451d61a06573b5709390976b63ae5dbe81cc2601120b92a",
+      "excluded_exposed_seeds_range": [
+        52000,
+        52023
+      ],
+      "specs": [
+        {
+          "spec_id": "UNSEEN_A32_00",
+          "shape": "B(2,3)xB(2,2)",
+          "num_states": 32,
+          "seed": 88100,
+          "true_code_index": 0,
+          "menu_name": "xor_antidiag",
+          "button_masks": [
+            1,
+            6,
+            3,
+            12,
+            15,
+            6
+          ],
+          "linked_buttons_constraint": null
+        },
+        {
+          "spec_id": "UNSEEN_A32_01",
+          "shape": "B(2,3)xB(2,2)",
+          "num_states": 32,
+          "seed": 88101,
+          "true_code_index": 3,
+          "menu_name": "asymmetric_quadrants",
+          "button_masks": [
+            15,
+            7,
+            4,
+            2,
+            11,
+            8
+          ],
+          "linked_buttons_constraint": null
+        },
+        {
+          "spec_id": "UNSEEN_A32_02",
+          "shape": "B(2,3)xB(2,2)",
+          "num_states": 32,
+          "seed": 88102,
+          "true_code_index": 6,
+          "menu_name": "linked_identical_pair",
+          "button_masks": [
+            9,
+            3,
+            6,
+            1,
+            6,
+            15
+          ],
+          "linked_buttons_constraint": "b0_neq_b1"
+        },
+        {
+          "spec_id": "UNSEEN_A32_03",
+          "shape": "B(2,3)xB(2,2)",
+          "num_states": 32,
+          "seed": 88103,
+          "true_code_index": 1,
+          "menu_name": "coupled_unseen_mix",
+          "button_masks": [
+            9,
+            15,
+            6,
+            3,
+            1,
+            12
+          ],
+          "linked_buttons_constraint": null
+        },
+        {
+          "spec_id": "UNSEEN_A32_04",
+          "shape": "B(2,3)xB(2,2)",
+          "num_states": 32,
+          "seed": 88104,
+          "true_code_index": 4,
+          "menu_name": "xor_antidiag",
+          "button_masks": [
+            3,
+            12,
+            6,
+            1,
+            15,
+            6
+          ],
+          "linked_buttons_constraint": null
+        },
+        {
+          "spec_id": "UNSEEN_A32_05",
+          "shape": "B(2,3)xB(2,2)",
+          "num_states": 32,
+          "seed": 88105,
+          "true_code_index": 7,
+          "menu_name": "asymmetric_quadrants",
+          "button_masks": [
+            11,
+            7,
+            8,
+            2,
+            4,
+            15
+          ],
+          "linked_buttons_constraint": null
+        },
+        {
+          "spec_id": "UNSEEN_A32_06",
+          "shape": "B(2,3)xB(2,2)",
+          "num_states": 32,
+          "seed": 88106,
+          "true_code_index": 2,
+          "menu_name": "linked_identical_pair",
+          "button_masks": [
+            6,
+            9,
+            15,
+            6,
+            3,
+            1
+          ],
+          "linked_buttons_constraint": "b0_neq_b1"
+        },
+        {
+          "spec_id": "UNSEEN_A32_07",
+          "shape": "B(2,3)xB(2,2)",
+          "num_states": 32,
+          "seed": 88107,
+          "true_code_index": 5,
+          "menu_name": "coupled_unseen_mix",
+          "button_masks": [
+            1,
+            15,
+            12,
+            6,
+            9,
+            3
+          ],
+          "linked_buttons_constraint": null
+        },
+        {
+          "spec_id": "UNSEEN_A64_00",
+          "shape": "B(2,4)xB(2,2)",
+          "num_states": 64,
+          "seed_str": "b24-unseen-00",
+          "true_code_index": 0,
+          "menu_name": "coupled_unseen_mix",
+          "button_masks": [
+            9,
+            12,
+            6,
+            15,
+            1,
+            3
+          ],
+          "linked_buttons_constraint": null
+        },
+        {
+          "spec_id": "UNSEEN_A64_01",
+          "shape": "B(2,4)xB(2,2)",
+          "num_states": 64,
+          "seed_str": "b24-unseen-01",
+          "true_code_index": 5,
+          "menu_name": "coupled_unseen_mix",
+          "button_masks": [
+            3,
+            9,
+            12,
+            6,
+            1,
+            15
+          ],
+          "linked_buttons_constraint": null
+        },
+        {
+          "spec_id": "UNSEEN_A64_02",
+          "shape": "B(2,4)xB(2,2)",
+          "num_states": 64,
+          "seed_str": "b24-unseen-02",
+          "true_code_index": 10,
+          "menu_name": "coupled_unseen_mix",
+          "button_masks": [
+            9,
+            6,
+            15,
+            12,
+            3,
+            1
+          ],
+          "linked_buttons_constraint": null
+        },
+        {
+          "spec_id": "UNSEEN_A64_03",
+          "shape": "B(2,4)xB(2,2)",
+          "num_states": 64,
+          "seed_str": "b24-unseen-03",
+          "true_code_index": 15,
+          "menu_name": "coupled_unseen_mix",
+          "button_masks": [
+            9,
+            1,
+            3,
+            15,
+            6,
+            12
+          ],
+          "linked_buttons_constraint": null
+        }
+      ]
+    },
+    "demo_b_unseen_posets": {
+      "count": 9,
+      "specs_sha256": "932f30d087ad823cee75db2c313e1a44a8d1ab4771e5633a026f1af7968db850",
+      "specs": [
+        {
+          "spec_id": "UNSEEN_B_LAYERED_00_N10",
+          "kind": "valid_poset_multi_op",
+          "n": 10,
+          "presentation": {
+            "format": "graph",
+            "elements": [
+              "el_48567_0",
+              "el_54215_4",
+              "el_73071_7",
+              "el_21760_1",
+              "el_82741_5",
+              "el_47309_3",
+              "el_23107_9",
+              "el_24979_6",
+              "el_62528_2",
+              "el_78911_8"
+            ],
+            "less_edges": [
+              [
+                "el_48567_0",
+                "el_54215_4"
+              ],
+              [
+                "el_48567_0",
+                "el_73071_7"
+              ],
+              [
+                "el_82741_5",
+                "el_73071_7"
+              ],
+              [
+                "el_23107_9",
+                "el_21760_1"
+              ],
+              [
+                "el_24979_6",
+                "el_54215_4"
+              ],
+              [
+                "el_24979_6",
+                "el_73071_7"
+              ],
+              [
+                "el_24979_6",
+                "el_21760_1"
+              ],
+              [
+                "el_24979_6",
+                "el_23107_9"
+              ],
+              [
+                "el_62528_2",
+                "el_54215_4"
+              ],
+              [
+                "el_62528_2",
+                "el_82741_5"
+              ],
+              [
+                "el_62528_2",
+                "el_47309_3"
+              ],
+              [
+                "el_62528_2",
+                "el_23107_9"
+              ],
+              [
+                "el_78911_8",
+                "el_21760_1"
+              ],
+              [
+                "el_78911_8",
+                "el_82741_5"
+              ]
+            ]
+          },
+          "heldout_op_sequence": [
+            "maximum_antichain",
+            "maximum_chain",
+            "count:order_ideals",
+            "edge_edit_and_revalidate"
+          ]
+        },
+        {
+          "spec_id": "UNSEEN_B_LAYERED_01_N10",
+          "kind": "valid_poset_multi_op",
+          "n": 10,
+          "presentation": {
+            "format": "table",
+            "elements": [
+              "el_63192_2",
+              "el_59820_8",
+              "el_64728_0",
+              "el_69271_1",
+              "el_99313_4",
+              "el_93555_7",
+              "el_49625_5",
+              "el_15396_3",
+              "el_86038_9",
+              "el_95005_6"
+            ],
+            "matrix": [
+              [
+                0,
+                1,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                1,
+                1
+              ],
+              [
+                -1,
+                0,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                0,
+                null,
+                null,
+                null,
+                -1,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                0,
+                null,
+                -1,
+                null,
+                null,
+                -1,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                1,
+                null,
+                1,
+                1
+              ],
+              [
+                null,
+                null,
+                null,
+                1,
+                null,
+                0,
+                1,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                1,
+                null,
+                -1,
+                -1,
+                0,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                0,
+                1,
+                null
+              ],
+              [
+                -1,
+                null,
+                null,
+                1,
+                -1,
+                null,
+                null,
+                -1,
+                0,
+                null
+              ],
+              [
+                -1,
+                null,
+                null,
+                null,
+                -1,
+                null,
+                null,
+                null,
+                null,
+                0
+              ]
+            ]
+          },
+          "heldout_op_sequence": [
+            "maximum_antichain",
+            "maximum_chain",
+            "count:order_ideals",
+            "edge_edit_and_revalidate"
+          ]
+        },
+        {
+          "spec_id": "UNSEEN_B_LAYERED_02_N14",
+          "kind": "valid_poset_multi_op",
+          "n": 14,
+          "presentation": {
+            "format": "graph",
+            "elements": [
+              "el_50528_8",
+              "el_95987_11",
+              "el_86352_12",
+              "el_65236_0",
+              "el_99049_9",
+              "el_68889_3",
+              "el_98519_1",
+              "el_41951_7",
+              "el_34258_13",
+              "el_60586_5",
+              "el_69753_2",
+              "el_49646_6",
+              "el_35204_10",
+              "el_92742_4"
+            ],
+            "less_edges": [
+              [
+                "el_50528_8",
+                "el_95987_11"
+              ],
+              [
+                "el_50528_8",
+                "el_86352_12"
+              ],
+              [
+                "el_50528_8",
+                "el_68889_3"
+              ],
+              [
+                "el_50528_8",
+                "el_60586_5"
+              ],
+              [
+                "el_65236_0",
+                "el_60586_5"
+              ],
+              [
+                "el_65236_0",
+                "el_49646_6"
+              ],
+              [
+                "el_65236_0",
+                "el_35204_10"
+              ],
+              [
+                "el_99049_9",
+                "el_86352_12"
+              ],
+              [
+                "el_99049_9",
+                "el_68889_3"
+              ],
+              [
+                "el_99049_9",
+                "el_41951_7"
+              ],
+              [
+                "el_99049_9",
+                "el_60586_5"
+              ],
+              [
+                "el_99049_9",
+                "el_69753_2"
+              ],
+              [
+                "el_99049_9",
+                "el_35204_10"
+              ],
+              [
+                "el_68889_3",
+                "el_49646_6"
+              ],
+              [
+                "el_98519_1",
+                "el_68889_3"
+              ],
+              [
+                "el_98519_1",
+                "el_34258_13"
+              ],
+              [
+                "el_98519_1",
+                "el_35204_10"
+              ],
+              [
+                "el_41951_7",
+                "el_68889_3"
+              ],
+              [
+                "el_41951_7",
+                "el_35204_10"
+              ],
+              [
+                "el_41951_7",
+                "el_92742_4"
+              ],
+              [
+                "el_34258_13",
+                "el_86352_12"
+              ],
+              [
+                "el_34258_13",
+                "el_49646_6"
+              ],
+              [
+                "el_69753_2",
+                "el_68889_3"
+              ],
+              [
+                "el_69753_2",
+                "el_49646_6"
+              ],
+              [
+                "el_69753_2",
+                "el_35204_10"
+              ],
+              [
+                "el_35204_10",
+                "el_86352_12"
+              ],
+              [
+                "el_92742_4",
+                "el_60586_5"
+              ]
+            ]
+          },
+          "heldout_op_sequence": [
+            "maximum_antichain",
+            "maximum_chain",
+            "count:order_ideals",
+            "edge_edit_and_revalidate"
+          ]
+        },
+        {
+          "spec_id": "UNSEEN_B_LAYERED_03_N14",
+          "kind": "valid_poset_multi_op",
+          "n": 14,
+          "presentation": {
+            "format": "table",
+            "elements": [
+              "el_61794_5",
+              "el_60624_7",
+              "el_59939_2",
+              "el_76162_9",
+              "el_80106_8",
+              "el_58127_12",
+              "el_89695_1",
+              "el_55758_3",
+              "el_98929_11",
+              "el_91975_0",
+              "el_85582_10",
+              "el_79559_6",
+              "el_19983_4",
+              "el_15511_13"
+            ],
+            "matrix": [
+              [
+                0,
+                null,
+                null,
+                null,
+                null,
+                null,
+                1,
+                null,
+                null,
+                null,
+                1,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                0,
+                null,
+                null,
+                null,
+                -1,
+                1,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                null,
+                1
+              ],
+              [
+                null,
+                null,
+                0,
+                1,
+                -1,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                null,
+                -1,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                -1,
+                0,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                null,
+                null,
+                -1,
+                null,
+                -1
+              ],
+              [
+                null,
+                null,
+                1,
+                null,
+                0,
+                null,
+                1,
+                null,
+                null,
+                1,
+                null,
+                null,
+                1,
+                null
+              ],
+              [
+                null,
+                1,
+                null,
+                null,
+                null,
+                0,
+                1,
+                null,
+                null,
+                1,
+                null,
+                null,
+                1,
+                null
+              ],
+              [
+                -1,
+                -1,
+                null,
+                null,
+                -1,
+                -1,
+                0,
+                -1,
+                null,
+                -1,
+                null,
+                -1,
+                1,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                1,
+                0,
+                null,
+                1,
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                1,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                1,
+                null,
+                -1,
+                -1,
+                1,
+                -1,
+                null,
+                0,
+                1,
+                null,
+                null,
+                null
+              ],
+              [
+                -1,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                0,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                1,
+                1,
+                1,
+                null,
+                null,
+                1,
+                null,
+                null,
+                null,
+                null,
+                0,
+                1,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null,
+                -1,
+                -1,
+                -1,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                0,
+                -1
+              ],
+              [
+                null,
+                -1,
+                null,
+                1,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                1,
+                0
+              ]
+            ]
+          },
+          "heldout_op_sequence": [
+            "maximum_antichain",
+            "maximum_chain",
+            "count:order_ideals",
+            "edge_edit_and_revalidate"
+          ]
+        },
+        {
+          "spec_id": "UNSEEN_B_LAYERED_04_N18",
+          "kind": "valid_poset_multi_op",
+          "n": 18,
+          "presentation": {
+            "format": "graph",
+            "elements": [
+              "el_67713_15",
+              "el_52558_14",
+              "el_15781_4",
+              "el_90151_3",
+              "el_90311_5",
+              "el_23246_12",
+              "el_99028_13",
+              "el_30957_1",
+              "el_45897_2",
+              "el_65887_0",
+              "el_91642_9",
+              "el_78474_11",
+              "el_43704_17",
+              "el_18284_8",
+              "el_40109_10",
+              "el_86085_7",
+              "el_59778_6",
+              "el_75901_16"
+            ],
+            "less_edges": [
+              [
+                "el_67713_15",
+                "el_90151_3"
+              ],
+              [
+                "el_15781_4",
+                "el_67713_15"
+              ],
+              [
+                "el_15781_4",
+                "el_52558_14"
+              ],
+              [
+                "el_15781_4",
+                "el_65887_0"
+              ],
+              [
+                "el_15781_4",
+                "el_18284_8"
+              ],
+              [
+                "el_90311_5",
+                "el_90151_3"
+              ],
+              [
+                "el_23246_12",
+                "el_52558_14"
+              ],
+              [
+                "el_23246_12",
+                "el_90151_3"
+              ],
+              [
+                "el_23246_12",
+                "el_90311_5"
+              ],
+              [
+                "el_23246_12",
+                "el_65887_0"
+              ],
+              [
+                "el_23246_12",
+                "el_18284_8"
+              ],
+              [
+                "el_99028_13",
+                "el_52558_14"
+              ],
+              [
+                "el_99028_13",
+                "el_90151_3"
+              ],
+              [
+                "el_99028_13",
+                "el_90311_5"
+              ],
+              [
+                "el_99028_13",
+                "el_65887_0"
+              ],
+              [
+                "el_30957_1",
+                "el_67713_15"
+              ],
+              [
+                "el_30957_1",
+                "el_52558_14"
+              ],
+              [
+                "el_30957_1",
+                "el_90311_5"
+              ],
+              [
+                "el_45897_2",
+                "el_67713_15"
+              ],
+              [
+                "el_45897_2",
+                "el_15781_4"
+              ],
+              [
+                "el_45897_2",
+                "el_65887_0"
+              ],
+              [
+                "el_45897_2",
+                "el_40109_10"
+              ],
+              [
+                "el_45897_2",
+                "el_86085_7"
+              ],
+              [
+                "el_45897_2",
+                "el_59778_6"
+              ],
+              [
+                "el_65887_0",
+                "el_90151_3"
+              ],
+              [
+                "el_91642_9",
+                "el_67713_15"
+              ],
+              [
+                "el_91642_9",
+                "el_90311_5"
+              ],
+              [
+                "el_91642_9",
+                "el_30957_1"
+              ],
+              [
+                "el_91642_9",
+                "el_18284_8"
+              ],
+              [
+                "el_91642_9",
+                "el_40109_10"
+              ],
+              [
+                "el_91642_9",
+                "el_59778_6"
+              ],
+              [
+                "el_78474_11",
+                "el_67713_15"
+              ],
+              [
+                "el_78474_11",
+                "el_52558_14"
+              ],
+              [
+                "el_78474_11",
+                "el_15781_4"
+              ],
+              [
+                "el_78474_11",
+                "el_90311_5"
+              ],
+              [
+                "el_78474_11",
+                "el_23246_12"
+              ],
+              [
+                "el_78474_11",
+                "el_30957_1"
+              ],
+              [
+                "el_78474_11",
+                "el_65887_0"
+              ],
+              [
+                "el_78474_11",
+                "el_40109_10"
+              ],
+              [
+                "el_78474_11",
+                "el_86085_7"
+              ],
+              [
+                "el_43704_17",
+                "el_90151_3"
+              ],
+              [
+                "el_43704_17",
+                "el_65887_0"
+              ],
+              [
+                "el_43704_17",
+                "el_18284_8"
+              ],
+              [
+                "el_43704_17",
+                "el_40109_10"
+              ],
+              [
+                "el_40109_10",
+                "el_52558_14"
+              ],
+              [
+                "el_40109_10",
+                "el_90311_5"
+              ],
+              [
+                "el_40109_10",
+                "el_99028_13"
+              ],
+              [
+                "el_40109_10",
+                "el_65887_0"
+              ],
+              [
+                "el_40109_10",
+                "el_18284_8"
+              ],
+              [
+                "el_40109_10",
+                "el_59778_6"
+              ],
+              [
+                "el_86085_7",
+                "el_15781_4"
+              ],
+              [
+                "el_86085_7",
+                "el_90151_3"
+              ],
+              [
+                "el_86085_7",
+                "el_23246_12"
+              ],
+              [
+                "el_86085_7",
+                "el_99028_13"
+              ],
+              [
+                "el_59778_6",
+                "el_67713_15"
+              ],
+              [
+                "el_59778_6",
+                "el_52558_14"
+              ],
+              [
+                "el_59778_6",
+                "el_65887_0"
+              ],
+              [
+                "el_59778_6",
+                "el_18284_8"
+              ],
+              [
+                "el_75901_16",
+                "el_90151_3"
+              ],
+              [
+                "el_75901_16",
+                "el_90311_5"
+              ],
+              [
+                "el_75901_16",
+                "el_99028_13"
+              ],
+              [
+                "el_75901_16",
+                "el_18284_8"
+              ]
+            ]
+          },
+          "heldout_op_sequence": [
+            "maximum_antichain",
+            "maximum_chain",
+            "count:comparable_pairs",
+            "edge_edit_and_revalidate"
+          ]
+        },
+        {
+          "spec_id": "UNSEEN_B_LAYERED_05_N18",
+          "kind": "valid_poset_multi_op",
+          "n": 18,
+          "presentation": {
+            "format": "table",
+            "elements": [
+              "el_29339_1",
+              "el_65996_3",
+              "el_20359_10",
+              "el_82670_15",
+              "el_42220_12",
+              "el_77814_5",
+              "el_16044_13",
+              "el_96054_14",
+              "el_20868_16",
+              "el_67523_7",
+              "el_28412_9",
+              "el_80692_2",
+              "el_39097_6",
+              "el_40272_4",
+              "el_60664_0",
+              "el_98487_17",
+              "el_68569_11",
+              "el_56081_8"
+            ],
+            "matrix": [
+              [
+                0,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                1,
+                null,
+                1,
+                null,
+                -1,
+                null,
+                -1,
+                null,
+                -1,
+                1
+              ],
+              [
+                null,
+                0,
+                null,
+                null,
+                null,
+                1,
+                1,
+                1,
+                1,
+                -1,
+                1,
+                -1,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                0,
+                1,
+                1,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                -1,
+                null,
+                1
+              ],
+              [
+                null,
+                null,
+                -1,
+                0,
+                null,
+                1,
+                1,
+                null,
+                1,
+                -1,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                -1,
+                -1,
+                null
+              ],
+              [
+                null,
+                null,
+                -1,
+                null,
+                0,
+                null,
+                1,
+                1,
+                1,
+                -1,
+                null,
+                null,
+                null,
+                -1,
+                -1,
+                -1,
+                -1,
+                null
+              ],
+              [
+                null,
+                -1,
+                null,
+                -1,
+                null,
+                0,
+                -1,
+                null,
+                null,
+                -1,
+                null,
+                -1,
+                -1,
+                -1,
+                -1,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                -1,
+                null,
+                -1,
+                -1,
+                1,
+                0,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                null,
+                null,
+                -1,
+                -1,
+                -1,
+                null
+              ],
+              [
+                null,
+                -1,
+                null,
+                null,
+                -1,
+                null,
+                null,
+                0,
+                null,
+                -1,
+                1,
+                -1,
+                null,
+                null,
+                -1,
+                null,
+                -1,
+                null
+              ],
+              [
+                -1,
+                -1,
+                null,
+                -1,
+                -1,
+                null,
+                null,
+                null,
+                0,
+                null,
+                1,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                null,
+                null
+              ],
+              [
+                null,
+                1,
+                null,
+                1,
+                1,
+                1,
+                null,
+                1,
+                null,
+                0,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                -1,
+                -1,
+                null,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                -1,
+                null,
+                0,
+                null,
+                null,
+                -1,
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                1,
+                null,
+                null,
+                null,
+                1,
+                1,
+                1,
+                null,
+                null,
+                null,
+                0,
+                -1,
+                null,
+                -1,
+                -1,
+                null,
+                1
+              ],
+              [
+                1,
+                null,
+                null,
+                null,
+                null,
+                1,
+                null,
+                null,
+                null,
+                null,
+                null,
+                1,
+                0,
+                null,
+                null,
+                null,
+                1,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null,
+                1,
+                1,
+                null,
+                null,
+                null,
+                null,
+                1,
+                null,
+                null,
+                0,
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                1,
+                null,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                null,
+                null,
+                null,
+                1,
+                null,
+                null,
+                0,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                1,
+                1,
+                1,
+                null,
+                1,
+                null,
+                1,
+                null,
+                null,
+                1,
+                null,
+                null,
+                null,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                null,
+                null,
+                1,
+                1,
+                null,
+                1,
+                1,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                null,
+                null,
+                -1,
+                0,
+                null
+              ],
+              [
+                -1,
+                null,
+                -1,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                -1,
+                null,
+                null,
+                null,
+                -1,
+                null,
+                0
+              ]
+            ]
+          },
+          "heldout_op_sequence": [
+            "maximum_antichain",
+            "maximum_chain",
+            "count:comparable_pairs",
+            "edge_edit_and_revalidate"
+          ]
+        },
+        {
+          "spec_id": "UNSEEN_B_TWIN_MISSING_CONSTRAINT",
+          "kind": "twin_missing_evidence_ambiguous",
+          "n": 8,
+          "presentation": {
+            "format": "graph",
+            "elements": [
+              "node_0",
+              "node_1",
+              "node_2",
+              "node_3",
+              "node_4",
+              "node_5",
+              "node_6",
+              "node_7"
+            ],
+            "less_edges": [
+              [
+                "node_0",
+                "node_2"
+              ],
+              [
+                "node_0",
+                "node_3"
+              ],
+              [
+                "node_1",
+                "node_3"
+              ],
+              [
+                "node_2",
+                "node_4"
+              ],
+              [
+                "node_3",
+                "node_5"
+              ],
+              [
+                "node_4",
+                "node_6"
+              ],
+              [
+                "node_5",
+                "node_7"
+              ]
+            ]
+          },
+          "query_pair": [
+            1,
+            6
+          ]
+        },
+        {
+          "spec_id": "UNSEEN_B_TWIN_ADDED_ONE_CONSTRAINT",
+          "kind": "twin_forced_after_one_edge",
+          "n": 8,
+          "presentation": {
+            "format": "graph",
+            "elements": [
+              "node_0",
+              "node_1",
+              "node_2",
+              "node_3",
+              "node_4",
+              "node_5",
+              "node_6",
+              "node_7"
+            ],
+            "less_edges": [
+              [
+                "node_0",
+                "node_2"
+              ],
+              [
+                "node_0",
+                "node_3"
+              ],
+              [
+                "node_1",
+                "node_3"
+              ],
+              [
+                "node_2",
+                "node_4"
+              ],
+              [
+                "node_3",
+                "node_5"
+              ],
+              [
+                "node_4",
+                "node_6"
+              ],
+              [
+                "node_5",
+                "node_7"
+              ],
+              [
+                "node_1",
+                "node_2"
+              ]
+            ]
+          },
+          "query_pair": [
+            1,
+            6
+          ]
+        },
+        {
+          "spec_id": "UNSEEN_B_MINIMAL_5CYCLE_INCONSISTENT",
+          "kind": "inconsistent_minimal_cycle",
+          "n": 12,
+          "presentation": {
+            "format": "graph",
+            "elements": [
+              "rel_00",
+              "rel_01",
+              "rel_02",
+              "rel_03",
+              "rel_04",
+              "rel_05",
+              "rel_06",
+              "rel_07",
+              "rel_08",
+              "rel_09",
+              "rel_10",
+              "rel_11"
+            ],
+            "less_edges": [
+              [
+                "rel_00",
+                "rel_01"
+              ],
+              [
+                "rel_01",
+                "rel_02"
+              ],
+              [
+                "rel_02",
+                "rel_03"
+              ],
+              [
+                "rel_03",
+                "rel_04"
+              ],
+              [
+                "rel_04",
+                "rel_00"
+              ],
+              [
+                "rel_05",
+                "rel_06"
+              ],
+              [
+                "rel_06",
+                "rel_07"
+              ],
+              [
+                "rel_08",
+                "rel_09"
+              ],
+              [
+                "rel_09",
+                "rel_10"
+              ],
+              [
+                "rel_10",
+                "rel_11"
+              ]
+            ]
+          },
+          "expected_cycle_length": 5
+        }
+      ]
+    },
+    "silicon_addendum_rep_choice_protocol": {
+      "reuse_counts_q": [
+        1,
+        5,
+        50,
+        2000
+      ],
+      "arms": [
+        "direct_enumeration",
+        "factorized_96b_masks",
+        "compiled_decision_tables"
+      ],
+      "counterexample_regimes": [
+        "stationary_clean_small_3button",
+        "stationary_clean_6button_reuse_sweep",
+        "linked_b0_neq_b1_representation_counterexample",
+        "state_specific_drift_environment_assumption_violation"
+      ]
+    },
+    "synthesis01_disjoint_unseen_tasks": [
+      {
+        "key": "U1_symbol_renaming",
+        "spec_id": "S01_U1_ArbitrarySymbolRenaming",
+        "alphabet_size": 16,
+        "assumptions": [
+          "two_tracks_permuted_alphabet_pi_v1",
+          "both_starts_enabled"
+        ],
+        "supports_finite_state": true
+      },
+      {
+        "key": "U2_three_tracks",
+        "spec_id": "S01_U2_ThreeTrackReachTrack2FromTrack0",
+        "alphabet_size": 16,
+        "assumptions": [
+          "three_tracks_16symbol_palette",
+          "start_track0_target_track2"
+        ],
+        "supports_finite_state": true
+      },
+      {
+        "key": "U3_mod3_range",
+        "spec_id": "S01_U3_ReachableAtMod3Step",
+        "alphabet_size": 16,
+        "assumptions": [
+          "two_tracks_standard_bit_order_2i_plus_j",
+          "mod3_length_alignment"
+        ],
+        "supports_finite_state": true
+      },
+      {
+        "key": "U5_beyond_horizon",
+        "spec_id": "S01_U5_SuffixExceedsHorizon3_NoFourConsecutiveCrosses",
+        "alphabet_size": 4,
+        "assumptions": [
+          "four_symbol_link_subalphabet",
+          "forbid_run4_of_cross"
+        ],
+        "supports_finite_state": true
+      },
+      {
+        "key": "U6_withheld_both_cross_reuse",
+        "spec_id": "S01_U6_WithheldBothCrossEndpoints_0to1_AND_1to0",
+        "alphabet_size": 16,
+        "assumptions": [
+          "two_tracks_standard_bit_order_2i_plus_j",
+          "both_starts_enabled"
+        ],
+        "supports_finite_state": true
+      },
+      {
+        "key": "U7_unsupported_nonregular_refusal",
+        "spec_id": "S01_U7_UnsupportedUnboundedCenterBalance",
+        "alphabet_size": 16,
+        "assumptions": [
+          "context_free_unbounded_counter"
+        ],
+        "supports_finite_state": false
+      }
+    ],
+    "external_data_pilot_protocol": {
+      "logicore_dataset": "Pantherrr14/Logicore-Discrete-Math (CC-BY)",
+      "orca_math_optional_parser": "microsoft/orca-math-word-problems-200k",
+      "annas_archive_metadata_only": "maurienne-ai/annas_archive_index_2026-02-08_parquet (<2GB single-shard cap, metadata only, zero full-text/mirror)",
+      "sealed_tests_isolated_from_training": true
+    }
+  }
+}
