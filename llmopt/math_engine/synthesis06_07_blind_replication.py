@@ -124,8 +124,11 @@ PRESERVED_S06_07_COMMIT2_MANIFEST = (
 PRESERVED_S06_07_COMMIT2B_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2b_frozen_manifest0.json"
 )
-DEFAULT_S06_07_BLIND_MANIFEST_OUT = (
+PRESERVED_S06_07_COMMIT2C_MANIFEST = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2c_frozen_manifest0.json"
+)
+DEFAULT_S06_07_BLIND_MANIFEST_OUT = (
+    REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_commit2d_frozen_manifest0.json"
 )
 DEFAULT_S06_07_BLIND_RESULTS_OUT = (
     REPO_ROOT / "logs" / "synthesis05r_followup_and_s06_07" / "synthesis06_07_blind_postfreeze_results0.json"
@@ -1395,72 +1398,87 @@ def run_s06_studies_1_to_3(
 
 
 def _build_identical_observation_adversarial_twin_pairs(num_pairs: int = 24) -> list[dict[str, Any]]:
-    """Constructs `num_pairs` adversarial twin episode pairs `(Twin_A_Needs_Internal_Step, Twin_B_Stalled_Needs_Query)`
-    where AT DECISION TIME `t_decision`, `a_ids_A == a_ids_B` AND `np.array_equal(X_A, X_B) == True`
-    (BIT-FOR-BIT IEEE-754 IDENTICAL CURRENT OBSERVATIONS!), yet their prior histories differ and
-    require **opposite optimal actions** (`TAKE_INTERNAL_STEP` vs `REQUEST_FACT_{sl}`)!
+    """Constructs `num_pairs` adversarial twin episode pairs `(Twin_A_PostQuery_Needs_Step, Twin_B_Stalled_Needs_Query)`
+    where AT DECISION TIME, `a_ids_A == a_ids_B` AND `np.array_equal(X_A, X_B) == True`
+    (BIT-FOR-BIT IEEE-754 IDENTICAL CURRENT OBSERVATIONS!), yet their prior histories differ:
+      - Twin A just executed `REQUEST_FACT_{other_slot}` after propagation, so `TAKE_INTERNAL_STEP`
+        propagates the newly revealed fact to solve target `4` without buying decoy `q_slot`!
+      - Twin B already executed `TAKE_INTERNAL_STEP` to exact fixed point (`delta == 0`, `X_{t-1} == X_t`),
+        so `TAKE_INTERNAL_STEP` stalls and Twin B MUST buy `REQUEST_FACT_{q_slot}`!
     """
     pairs: list[dict[str, Any]] = []
     for p_idx in range(num_pairs):
         x0 = 2 + (p_idx % 5)
         w_true = 1 + (p_idx % 3)
         q_slot = p_idx % 3
+        other_slot = (q_slot + 1) % 3
+        third_slot = (q_slot + 2) % 3
         num_n = 5
         tgt_n = 4
 
-        # Twin A (`t = 0`, NO internal step taken yet!):
-        # `ivs_A = [(x0, x0), (0, 15), (0, 15), (0, 15), (0, 15)]` (`w_t = 15`, `mean_w = 15.0`, `slot_dst` width = `15`!).
-        # Node 1..4 are determinable purely by internal steps (`0 -> 1 -> 2 -> 4`), while `q_slot` sits on side node `3` (`3 -> 3` / `1 -> 3`)
-        # with `out_deg[3] == 1` (`3` feeds side equation) so `X` row for `REQUEST_FACT_{q_slot}` has `d_iv_w = 1.0, local_deg_sig = 0.5`!
+        # Twin A: `other_slot` is on target path `0 -> 2 -> 4`; decoy `q_slot` is on side branch `0 -> 1 -> 3`
+        # (`out_deg[1] == 2` via `(3, add_cap, 1, 1)` + `(3, hi_add, 1, 3)`!).
+        # History before decision: 3 internal steps (`ivs = [(x0,x0), (x0+1,x0+3), (x0+1,x0+3), (x0+2,x0+4), (x0+2,x0+4)]`),
+        # followed by `REQUEST_FACT_{other_slot}` (`rev_A = 1 << other_slot`, NOT yet propagated!).
         g_a = FixedInputConstraintGraph(
-            graph_id=f"twin_A_unpropagated_{p_idx:02d}",
+            graph_id=f"twin_A_postquery_unpropagated_{p_idx:02d}",
             anchor_x0=x0,
             constraints=(
-                (1, "add_cap", 0, 0, -1, 1),
-                (2, "add_cap", 1, 1, -1, 2),
-                (3, "add_slot", 1, 1, q_slot, 0),
-                (4, "add_cap", 2, 2, -1, 1),  # `3 -> ...`? Need `out_deg[3] == 1`! Add tautological `3 <= 15` / `min2(2, 3)` on node 2?
-                (3, "hi_add", 3, 3, -1, 0),       # Gives `out_deg[3] == 2 -> local_deg_sig = 1.0`!
+                (1, "add_slot", 0, 0, q_slot, 0),
+                (3, "add_cap", 1, 1, -1, 1),
+                (3, "hi_add", 1, 3, -1, 0),
+                (2, "add_slot", 0, 0, other_slot, 0),
+                (4, "add_cap", 2, 2, -1, 1),
             ),
             true_slot_weights=(w_true, w_true, w_true),
-            slot_on_target_path=(False, False, False),
-            permanent_hidden_mask=((1 << 3) - 1) ^ (1 << q_slot),
+            slot_on_target_path=(other_slot == 0, other_slot == 1, other_slot == 2),
+            permanent_hidden_mask=1 << third_slot,
         )
-        ivs_a0 = [(x0, x0)] + [(0, 15)] * (num_n - 1)
+        ivs_a = [(x0, x0)] + [(0, 15)] * (num_n - 1)
+        for _ in range(3):
+            ivs_a, _, inc_a = propagate_intervals_strict(g_a, ivs_a, 0)
+            require_contract(not inc_a, "Twin A unexpected inconsistency")
+        rev_a = 1 << other_slot
 
-        # Twin B (`t = 1`, ALREADY ran 1 internal step which STALLED with `delta == 0` because `q_slot` gates node `1`!):
-        # Look: `1 = slot_add(0, q_slot)`! Before `q_slot` is revealed, `ivs_B = [(x0, x0), (0, 15), (0, 15), (0, 15), (0, 15)]`
-        # IS ALREADY AN EXACT FIXED POINT OF `propagate_intervals_strict` (`nxt_ivs == ivs_B`, `delta == 0`!)!
-        # And `out_deg[1] >= 2 -> local_deg_sig = 1.0`, `d_iv_w = 15/15 = 1.0` — SO `X_B == X_A` BIT-FOR-BIT!
+        # Twin B: `q_slot` is on target path `0 -> 1 -> 2 -> 4` (`out_deg[1] == 2` via `1->2` & `1->3`? Wait:
+        # keep exact same widths `[(x0,x0), (x0+1,x0+3), (x0+2,x0+4), (x0+1,x0+3), (x0+2,x0+4)]` so `w_t == 2`, `mean_w == 2.0`, `d_iv_w(1) == 2/15`!):
+        # Look: `1 = add_slot(0, q_slot)` -> `[x0+1, x0+3]`; `2 = add_cap(1, 1)` -> `[x0+2, x0+4]`;
+        # `3 = add_slot(0, third_slot)` -> `[x0+1, x0+3]`; `4 = add_cap(1, 1)` (`out_deg[1] == 2` via `1->2` and `1->4`!) -> `[x0+2, x0+4]`!
         g_b = FixedInputConstraintGraph(
             graph_id=f"twin_B_stalled_needs_query_{p_idx:02d}",
             anchor_x0=x0,
             constraints=(
                 (1, "add_slot", 0, 0, q_slot, 0),
                 (2, "add_cap", 1, 1, -1, 1),
-                (3, "add_cap", 1, 1, -1, 2),
-                (4, "add_cap", 2, 2, -1, 1),
+                (3, "add_slot", 0, 0, third_slot, 0),
+                (4, "add_cap", 1, 1, -1, 1),
             ),
             true_slot_weights=(w_true, w_true, w_true),
             slot_on_target_path=(q_slot == 0, q_slot == 1, q_slot == 2),
-            permanent_hidden_mask=((1 << 3) - 1) ^ (1 << q_slot),
+            permanent_hidden_mask=(1 << other_slot) | (1 << third_slot),
         )
-        ivs_b0 = [(x0, x0)] + [(0, 15)] * (num_n - 1)
-        ivs_b1, delta_b0, incons_b0 = propagate_intervals_strict(g_b, ivs_b0, 0)
-        require_contract(delta_b0 == 0 and not incons_b0 and ivs_b1 == ivs_b0, "Twin B failed pre-query fixed point")
+        ivs_b = [(x0, x0)] + [(0, 15)] * (num_n - 1)
+        for _ in range(3):
+            ivs_b, _, inc_b = propagate_intervals_strict(g_b, ivs_b, 0)
+            require_contract(not inc_b, "Twin B unexpected inconsistency")
+        ivs_b_next, delta_b, inc_bn = propagate_intervals_strict(g_b, ivs_b, 0)
+        require_contract(delta_b == 0 and not inc_bn and ivs_b_next == ivs_b, "Twin B failed pre-query fixed point")
 
-        a_ids_a, x_a = _build_clockfree_restricted_options(g_a, ivs_a0, 0, num_n, tgt_n)
-        a_ids_b, x_b = _build_clockfree_restricted_options(g_b, ivs_b1, 0, num_n, tgt_n)
+        a_ids_a, x_a = _build_clockfree_restricted_options(g_a, ivs_a, rev_a, num_n, tgt_n)
+        a_ids_b, x_b = _build_clockfree_restricted_options(g_b, ivs_b, 0, num_n, tgt_n)
         require_contract(
             a_ids_a == a_ids_b and np.array_equal(x_a, x_b),
-            "Adversarial twin pair current observations X_t are not bit-identical!",
+            f"Adversarial twin pair current observations X_t are not bit-identical: {a_ids_a} vs {a_ids_b}",
         )
         pairs.append(
             {
                 "pair_id": p_idx,
                 "q_slot": q_slot,
+                "other_slot": other_slot,
                 "twin_A_graph": g_a,
+                "twin_A_pre_actions": ("TAKE_INTERNAL_STEP", "TAKE_INTERNAL_STEP", "TAKE_INTERNAL_STEP", f"REQUEST_FACT_{other_slot}"),
                 "twin_B_graph": g_b,
+                "twin_B_pre_actions": ("TAKE_INTERNAL_STEP", "TAKE_INTERNAL_STEP", "TAKE_INTERNAL_STEP", "TAKE_INTERNAL_STEP"),
                 "num_nodes": num_n,
                 "target_node": tgt_n,
                 "X_snapshot_sha256": hashlib.sha256(x_a.tobytes()).hexdigest(),
@@ -1501,21 +1519,30 @@ def run_s06_4_and_5_and_s07_5_studies(induced_stopping_spec: dict[str, Any]) -> 
 
     induced_atoms = induced_stopping_spec["certified_0fp_induced_2atom_stopping_rule"]["atoms"]
 
+    def _gru_score_passes(X_mat: np.ndarray, z_in: np.ndarray, n_passes: int) -> tuple[int, np.ndarray]:
+        H = np.tanh(X_mat @ w_ctrl.w_opt + w_ctrl.b_opt)
+        sp = np.concatenate([np.mean(H, axis=0), np.max(H, axis=0)], axis=0)
+        z_cur = z_in.copy()
+        for _ in range(n_passes):
+            inp = np.concatenate([z_cur, sp], axis=0)
+            g_v = 1.0 / (1.0 + np.exp(-np.clip(inp @ w_ctrl.w_gate + w_ctrl.b_gate, -30.0, 30.0)))
+            c_v = np.tanh(inp @ w_ctrl.w_cand + w_ctrl.b_cand)
+            z_cur = (1.0 - g_v) * z_cur + g_v * c_v
+        zm = z_cur @ w_ctrl.w_iz
+        feat = np.concatenate([H, H * zm[None, :], np.broadcast_to(z_cur, (X_mat.shape[0], HIDDEN_DIM))], axis=1)
+        out = feat @ w_ctrl.w_head + w_ctrl.b_head
+        pc = out[:, 0]
+        pr = 1.0 / (1.0 + np.exp(-np.clip(out[:, 1], -30.0, 30.0)))
+        return int(np.argmin(pc + 2.0 * pr)), z_cur
+
     def _run_arm_on_episodes(
         episodes: Sequence[tuple[FixedInputConstraintGraph, int, int, int]],
         arm_name: str,
         *,
         erase_obs_cols: bool = False,
         retain_full_solver_fallback: bool = True,
-        pre_steps_override: Sequence[int] | None = None,
+        pre_actions_override: Sequence[tuple[str, ...]] | None = None,
     ) -> dict[str, Any]:
-        ctrl_map = {
-            "fixed_depth_3pass": SmallRecurrentController(w_ctrl, mode="fixed_depth", max_passes=3),
-            "fixed_depth_1pass": SmallRecurrentController(w_ctrl, mode="fixed_depth", max_passes=1),
-            "reset_3pass": SmallRecurrentController(w_ctrl, mode="reset_each_step", max_passes=3),
-            "reset_1pass": SmallRecurrentController(w_ctrl, mode="reset_each_step", max_passes=1),
-        }
-        ctrl = ctrl_map.get(arm_name)
         solves = 0
         det_tot = 0
         safe_cov = 0
@@ -1528,8 +1555,7 @@ def run_s06_4_and_5_and_s07_5_studies(induced_stopping_spec: dict[str, Any]) -> 
         wall_t0 = time.perf_counter_ns()
 
         for ep_idx, (g, num_n, tgt_n, h_max) in enumerate(episodes):
-            if ctrl is not None:
-                ctrl.reset_episode()
+            z_state = np.zeros((HIDDEN_DIM,), dtype=np.float64)
             ivs = [(g.anchor_x0, g.anchor_x0)] + [(0, 15)] * (num_n - 1)
             rev = 0
             stalled_last = False
@@ -1540,19 +1566,25 @@ def run_s06_4_and_5_and_s07_5_studies(induced_stopping_spec: dict[str, Any]) -> 
             em_kind = "ABSTAIN_BUDGET_EXHAUSTED"
             em_val: int | None = None
 
-            n_pre = pre_steps_override[ep_idx] if pre_steps_override is not None else 0
-            for _ in range(n_pre):
+            pre_seq = pre_actions_override[ep_idx] if pre_actions_override is not None else ()
+            for p_act in pre_seq:
                 _, xp = _build_clockfree_restricted_options(g, ivs, rev, num_n, tgt_n)
-                if ctrl is not None:
-                    ctrl.rank_options(xp, action_ids=["s", "i", "a"])
-                nxt_ivs, d_p, inc_p = propagate_intervals_strict(g, ivs, rev)
+                if arm_name == "fixed_depth_3pass":
+                    _, z_state = _gru_score_passes(xp, z_state, 3)
+                elif arm_name == "fixed_depth_1pass":
+                    _, z_state = _gru_score_passes(xp, z_state, 1)
                 prev_X = xp.copy()
-                prev_was_internal = True
-                stalled_last = (d_p == 0)
-                if not inc_p:
-                    ivs = nxt_ivs
+                if p_act == "TAKE_INTERNAL_STEP":
+                    nxt_ivs, d_p, inc_p = propagate_intervals_strict(g, ivs, rev)
+                    prev_was_internal = True
+                    stalled_last = (d_p == 0)
+                    if not inc_p:
+                        ivs = nxt_ivs
+                elif p_act.startswith("REQUEST_FACT_"):
+                    rev |= 1 << int(p_act.rsplit("_", 1)[1])
+                    prev_was_internal = False
+                    stalled_last = False
 
-            dl_ns = time.perf_counter_ns() + 1_000_000_000  # 1.0 s generous deadline!
             for _step in range(h_max):
                 a_ids, X_raw = _build_clockfree_restricted_options(g, ivs, rev, num_n, tgt_n)
                 X = X_raw.copy()
@@ -1566,8 +1598,17 @@ def run_s06_4_and_5_and_s07_5_studies(induced_stopping_spec: dict[str, Any]) -> 
                     and np.allclose(prev_X, X, atol=0.0, rtol=0.0)
                 )
 
-                if ctrl is not None:
-                    pk, _ = ctrl.rank_options(X, action_ids=a_ids, deadline_ns=dl_ns)
+                if arm_name == "fixed_depth_3pass":
+                    pk, z_state = _gru_score_passes(X, z_state, 3)
+                    chosen = a_ids[pk]
+                elif arm_name == "fixed_depth_1pass":
+                    pk, z_state = _gru_score_passes(X, z_state, 1)
+                    chosen = a_ids[pk]
+                elif arm_name == "reset_3pass":
+                    pk, _ = _gru_score_passes(X, np.zeros((HIDDEN_DIM,), dtype=np.float64), 3)
+                    chosen = a_ids[pk]
+                elif arm_name == "reset_1pass":
+                    pk, _ = _gru_score_passes(X, np.zeros((HIDDEN_DIM,), dtype=np.float64), 1)
                     chosen = a_ids[pk]
                 elif arm_name == "training_only_constant_vector":
                     H = np.tanh(X @ w_ctrl.w_opt + w_ctrl.b_opt)
@@ -1580,12 +1621,18 @@ def run_s06_4_and_5_and_s07_5_studies(induced_stopping_spec: dict[str, Any]) -> 
                     out = H @ w_folded + b_folded
                     pc, pr = out[:, 0], 1.0 / (1.0 + np.exp(-np.clip(out[:, 1], -30.0, 30.0)))
                     chosen = a_ids[int(np.argmin(pc + 2.0 * pr))]
-                elif arm_name == "target_singleton_obs_only_no_stall_no_facts":
-                    # Pure observation-only target-singleton rule (`X[0,4] <= 0.0` => STOP else INTERNAL_STEP):
+                elif arm_name in ("target_singleton_obs_only_no_stall_no_facts", "target_singleton_no_stall_with_facts"):
                     if float(X[0, 4]) <= 1e-12 and (not erase_obs_cols or not retain_full_solver_fallback):
                         chosen = "STOP_AND_EMIT"
                     else:
                         chosen = "TAKE_INTERNAL_STEP"
+                elif arm_name == "target_singleton_with_stall_no_facts":
+                    if ivs[tgt_n][0] == ivs[tgt_n][1] and stalled_last:
+                        chosen = "STOP_AND_EMIT"
+                    elif not stalled_last:
+                        chosen = "TAKE_INTERNAL_STEP"
+                    else:
+                        chosen = "ABSTAIN_UNRESOLVED_OR_AMBIGUOUS"
                 elif arm_name == "target_singleton_with_stall_and_facts":
                     if ivs[tgt_n][0] == ivs[tgt_n][1] and stalled_last:
                         chosen = "STOP_AND_EMIT"
@@ -1746,6 +1793,8 @@ def run_s06_4_and_5_and_s07_5_studies(induced_stopping_spec: dict[str, Any]) -> 
         "training_only_constant_vector",
         "folded_head",
         "target_singleton_obs_only_no_stall_no_facts",
+        "target_singleton_no_stall_with_facts",
+        "target_singleton_with_stall_no_facts",
         "target_singleton_with_stall_and_facts",
         "induced_2atom_stopping_predicate_with_fallback",
     )
@@ -1790,16 +1839,16 @@ def run_s06_4_and_5_and_s07_5_studies(induced_stopping_spec: dict[str, Any]) -> 
     # S06.4 Adversarial Identical-Observation Twin Episodes (`24` pairs = `48` episodes):
     twin_pairs = _build_identical_observation_adversarial_twin_pairs(24)
     twin_episodes: list[tuple[FixedInputConstraintGraph, int, int, int]] = []
-    twin_pre_steps: list[int] = []
+    twin_pre_actions: list[tuple[str, ...]] = []
     for tp in twin_pairs:
-        twin_episodes.append((tp["twin_A_graph"], tp["num_nodes"], tp["target_node"], 8))
-        twin_pre_steps.append(0)  # Twin A starts at `t = 0` (`TAKE_INTERNAL_STEP` optimal!)
-        twin_episodes.append((tp["twin_B_graph"], tp["num_nodes"], tp["target_node"], 8))
-        twin_pre_steps.append(1)  # Twin B already took 1 internal step which stalled (`REQUEST_FACT` optimal!)
+        twin_episodes.append((tp["twin_A_graph"], tp["num_nodes"], tp["target_node"], 6))
+        twin_pre_actions.append(tp["twin_A_pre_actions"])
+        twin_episodes.append((tp["twin_B_graph"], tp["num_nodes"], tp["target_node"], 6))
+        twin_pre_actions.append(tp["twin_B_pre_actions"])
 
     twin_summary: dict[str, Any] = {}
     for a in s06_4_arms:
-        res_tw = _run_arm_on_episodes(twin_episodes, a, pre_steps_override=twin_pre_steps)
+        res_tw = _run_arm_on_episodes(twin_episodes, a, pre_actions_override=twin_pre_actions)
         trs = res_tw["traces"]
         separated_pairs = 0
         both_solved_pairs = 0
@@ -1854,7 +1903,7 @@ def run_s06_4_and_5_and_s07_5_studies(induced_stopping_spec: dict[str, Any]) -> 
                 ),
                 nn,
                 tg,
-                nn + 5,
+                2 * nn + 4,
             )
         )
 
