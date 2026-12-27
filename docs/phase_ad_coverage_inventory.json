@@ -3278,6 +3278,78 @@
       "classification": "failed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS10_BLIND_QUESTION_LATE_STREAMING_RECORDER_AND_LEAN4",
+      "theme": "koopman_and_latent_computation",
+      "subtheme": "blind_preinspection_s10_question_late_streaming_recorder_precommitted_records_and_lean4",
+      "phase": "SYNTHESIS_10",
+      "requested_experiment": "Before opening or listing Synthesis10_Replay.zip (c66a6c6e...), freeze (Commit 1 = 111078a4, manifest c5276c72..., 2,110-subspace catalog 86e31767...) and evaluate (Commit 2 = 4bfba26f) a streaming recorder + separate late decoder over two anonymous coupled 5-bit modules, 6 ticks, <=1 private boundary bit/sender, <=1 tx/sender/tick, <=4 total transmissions (counting scheduled zeroes, clocks, timing channels, metadata), and 3 surviving shared bits across Items 1-6 (transition vs question-profile learning, 0..6 tx sweep, pre-reveal version-bound episode record commitment, 5 profiles x 8 baselines on held-out worlds, 6 Core Lean 4 theorems + colliding history refusal pairs + 4,096-word C++20 verification + rare 4/4096 exception denial + post-freeze linear/nonlinear compound questions settled from old records while parts are undecidable, unannounced abrupt/gradual/transient traffic shifts under 7-part cost ledger, and M3 Pro C++20 warm throughput + communication-price sweep).",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis10_kernel.cpp",
+        "llmopt/math_engine/synthesis10_external_pins.py",
+        "llmopt/math_engine/synthesis10_question_late.py",
+        "scratch/leancheck/Synthesis10Proofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis10_question_late.py"
+      ],
+      "replay_command": "python3 -W error -O -m pytest tests/test_synthesis10_question_late.py",
+      "receipt_path": "logs/synthesis10/synthesis10_blind_postfreeze_results0.json",
+      "receipt_sha256": "89443b8d5dfa7a21f2ba2a2749cee4633051f3c53c640df30f8ee8e3b7eb6deb",
+      "assumptions": "Scoped strictly as an experimental study with zero runtime promotion (NOT_PROMOTED_RESEARCH_EXPERIMENT_ONLY); no performance claims from logical bit counts alone; Synthesis10_Replay.zip unopened at Commit 1 and Commit 2.",
+      "evidence_tier": "BLIND_PREINSPECTION_FROZEN_CPP20_AND_DUAL_LEAN4_KERNEL",
+      "outcome": "PASS: Exact 2,110-subspace streaming theorem proved 651/651 2D subspaces achievable in <=4 tx ({2:273, 3:342, 4:36}) and 1,227/1,395 3D in <=4 tx ({3:423, 4:804, 5:168}); pre-committed 3,840 version-bound 3-bit episode records (70262f43...) before revealing shuffled queries; 0.0 error rate across all 8 policies x 5 profiles (4,096/4,096 error-free held-out worlds), with timing_and_span_optimizer leading all 4-tx/3-bit arms (familiar 2,151/4,096 = 52.51% vs greedy 2,080, fixed_clocks 1,182, endpoint 1,010, no_private 988, raw 122; cross_module 471 vs 412/100/25/25/0; reversed 380; unlisted 73; uniform 24); verified 100% of refusals return colliding history pairs (u_0, u_1), denied rare 4/4,096 exception passing 64-sample spot-check, settled both linear P1^P2 and nonlinear P1==P2==P3 across 4,096/4,096 worlds from old frozen records while individual parts are undecidable, beat hair-trigger/static/rolling under 7-part cost charging on abrupt (3,942.0, 178 exact) & gradual (3,828.0, 191 exact) shifts, measured M3 Pro C++20 crossover >= 2 ns/tx (7.383 ns 4-tx vs 1.118 ns 12-tx raw at 0 ns/tx -> 15.383 vs 25.118 ns at 2 ns/tx), and verified 6/6 zero-axiom Core Lean 4 theorems.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS10_POSTREVEAL_REPLAY_AND_ADVERSARIAL_BREAKS",
+      "theme": "mathematical_widths",
+      "subtheme": "postreveal_s10_replay_2110_dp_equivalence_and_five_adversarial_breaks",
+      "phase": "SYNTHESIS_10",
+      "requested_experiment": "After committing blind Commit 1 (111078a4) and Commit 2 (4bfba26f), unseal Synthesis10_Replay.zip (40/40 SHA256SUMS, locked.bin 070e6d0c...) off-repo, replay all standalone Python & Apple M3 Pro C++20 code paths, cross-validate s10/core.py's backward lane() timing DP against our forward 6-tick BFS across all 2,110 subspaces of GF(2)^6 of dim <= 3, and adversarially attack the measurement-span restriction, timing optimizer, refusal certificates, scheduled-zero representation, and data-isolation/version boundaries.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis10_postreveal_comparison.py",
+        "llmopt/math_engine/synthesis10_question_late.py"
+      ],
+      "test_paths": [
+        "tests/test_synthesis10_question_late.py"
+      ],
+      "replay_command": "python3 -W error -O -m llmopt.math_engine.synthesis10_postreveal_comparison",
+      "receipt_path": "logs/synthesis10/synthesis10_postreveal_comparison0.json",
+      "receipt_sha256": "d038f299894f25b34004902e419210ddfe22fca5667a8a7cf4bb9edf589db5f0",
+      "assumptions": "Strictly labeled POST_FREEZE_EXPOSED_REPLAY_AND_ADVERSARIAL_AUDIT with runtime_promotion_status = NOT_PROMOTED_RESEARCH_EXPERIMENT_ONLY; Commit-1 manifest (c5276c72...) and Commit-2 receipts (70262f43..., 89443b8d...) verified byte-for-byte untouched; zero archive files copied into Git.",
+      "evidence_tier": "POSTFREEZE_CROSS_REPLAY_AND_CONSTRUCTIVE_COUNTEREXAMPLE_AUDIT",
+      "outcome": "PASS: Replayed s10 archive (67,658/196,608 = 34.4126% usual hits, 0 errors across 16 arms x 5 profiles, 555,008 AND settled despite undecidable operands, M3 Pro native.cpp 9.6232 ns learned [8.9773 enc + 0.6815 dec] vs 0.9868 ns raw12 & 0.5901 ns endpoint10), proved 0/2,110 discrepancies between backward lane() DP and forward 6-tick BFS, and established 5 constructive adversarial breaks: (1) candidates(W) + -len(H) tie-break leaves the 3rd shared bit dead (len(H)==2) on 23/48 machines (0-extra-tx wire reuse upgrades 8/23 for +32 parities 332->364; non-W 4-tx upgrades 10/23 for +44 parities 332->376; 10/48 rank<10 plants decide 15/31/63 parities via ker(F^T); 1-bit nonlinear m_A&m_B settles AND on 4,096/4,096 vs 2,048/4,096 linear; 1-bit 3-way parity settles q1&q2&q3==0 on 2,048/4,096 worlds where all 3 pairwise together() lookups return all 4 pairs); (2) Decoder.ask omits runtime colliding-history witnesses, accepts unreachable z=7 (0 preimages) on 23/48 len(H)==2 models, and homogeneous Z0==0 kernel tables invert 4,096/4,096 worlds under odd F(0)!=0; (3) sum(m!=0) conflates scheduled zeroes with silence (rc=-5 enforced in CS10TickSenderOp); (4) choose(lib) loses 1/48 to greedy(W) from 4,096-draw variance and drift.py drops to 7.05% vs 34.03% static on Batch 7 reversal; (5) train.py queries all 4,096 words pre-freeze, 64/4,096 calibration inputs reappear in test permutations, and locked.bin lacks per-record version tags.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS10_UNIFORM_COLLAPSE_CPU_LOSS_AND_REFUSAL_CERT_NEGATIVES",
+      "theme": "memory",
+      "subtheme": "uniform_3bit_coverage_ceiling_0ns_cpu_popcnt_loss_event_timing_channel_and_transient_replan_negatives",
+      "phase": "SYNTHESIS_10",
+      "requested_experiment": "Test where 3-bit / 4-transmission question-late streaming recording hits fundamental information-theoretic, timing-channel, local-CPU, and transient-adaptation limits against 12-bit raw storage, static schedules, and spot-checked or homogeneous certificates.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis10_question_late.py",
+        "llmopt/math_engine/synthesis10_postreveal_comparison.py",
+        "scratch/leancheck/Synthesis10Proofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis10_question_late.py"
+      ],
+      "replay_command": "python3 -W error -O -m pytest tests/test_synthesis10_question_late.py",
+      "receipt_path": "logs/synthesis10/synthesis10_blind_postfreeze_results0.json",
+      "receipt_sha256": "89443b8d5dfa7a21f2ba2a2749cee4633051f3c53c640df30f8ee8e3b7eb6deb",
+      "assumptions": "All communication, timing-channel, monitoring, replanning, verification, versioning, and local CPU costs charged explicitly on Apple M3 Pro.",
+      "evidence_tier": "LEAN4_IMPOSSIBILITY_AND_EMPIRICAL_NEGATIVE_CONFIRMED",
+      "outcome": "HONEST NEGATIVES / BOUNDARIES CONFIRMED: (1) Under uniform 1,023-parity traffic on rank-10 plants, any 3-bit linear summary decides at most (2^3 - 1)/1,023 = 7/1,023 (~0.68%) of nonzero parities (blind uniform_all_1023: 24/4,096 = 0.586% exact, 99.41% certified abstentions), and 168/1,395 3D single-side subspaces provably require 5 transmissions (>4-tx cap); (2) at 0 ns/transmission (single-core register bit-packing), 12-bit raw POPCNT parity beats 6-tick bit-serial 4-tx/3-bit streaming on M3 Pro (blind 1.118 vs 7.383 ns; comparator 0.9868 / 0.5901 vs 9.6232 ns), winning only when physical inter-sender transmission >= 2 ns/tx; (3) event-triggered input-dependent sends exceed the 3-shared-bit cutoff on a single pulse once the implicit 6-tick clock channel is charged (1 payload + 3 clock bits = 4 > 3; 22 uncharged 2-pulse patterns); (4) on transient traffic spikes, static_frozen (2,934.0 cost, 0 replans) beats all adaptive/rolling policies (3,028.0..3,308.0; comparator Batch 7 drift.py drops to 7.05% vs 34.03% static); (5) 64-sample spot-checking fails to catch rare 4/4,096 (0.098%) nonlinear carry flips (0/64 mismatches), requiring exhaustive 4,096-word verification.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
     }
   ]
 }

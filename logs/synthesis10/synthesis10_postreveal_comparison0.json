@@ -1,0 +1,74 @@
+{
+  "adversarial_breaks_and_audit_findings": {
+    "break_1_measurement_span_and_wasted_third_bit": {
+      "nonlinear_1bit_collector_AND_worlds_settled": "4096/4096 vs 2048/4096 max 1-bit linear",
+      "rank_deficient_conservation_law_expansion": "10/48 s10 machines have rank(F) < 10 (6 rank-9 -> 15 parities, 3 rank-8 -> 31 parities, 1 rank-7 -> 63 parities decidable from 3 bits via zero-tx conservation laws ker(F^T)).",
+      "s10_archive_lenH_eq_2_machines": "23/48",
+      "three_way_AND_settled_where_all_pairwise_lookups_ambiguous": {
+        "forced_3way_conjunction_value": 0,
+        "pairwise_admissible_counts": [
+          4,
+          4,
+          4
+        ],
+        "worlds_settled_at_z0_eq_0": "2048/4096"
+      },
+      "within_4tx_budget_non_W_upgraded_machines": "10/23 (+44 exact decidable parities: 332 -> 376)",
+      "zero_extra_tx_wire_reuse_upgraded_machines": "8/23 (+32 exact decidable parities: 332 -> 364)"
+    },
+    "break_2_refusal_certificates_and_unreachable_records": {
+      "nonzero_initial_state_affine_offset_breaks_homogeneous_kernel_cert": "4096/4096 wrong under homogeneous parity(record & m) vs 0/4096 under our 8-entry LUT certifier",
+      "runtime_decoder_emits_colliding_history_pair": false,
+      "s10_decoder_accepts_unreachable_z7_without_error": true,
+      "unreachable_record_z7_preimage_count_when_lenH_eq_2": 0
+    },
+    "break_3_scheduled_zero_representation_conflation": {
+      "defect": "s10/core.py and runtime.py encode no-send as m==0 (counting sum(m!=0)), so a scheduled zero message (tx_active=1, msg=0) cannot be distinguished from silence (tx_active=0), and (m=0, s=0, u=7) passes Compiled.load with 0 charged messages. Our CS10TickSenderOp separates tx_active from (msg_use_p, msg_use_u, msg_const) to count scheduled zeroes."
+    },
+    "break_4_timing_optimizer_and_adaptation_thrash": {
+      "batch7_transient_reversal_lag_loss": "s10/drift.py drops to 7.05% vs 34.03% static on Batch 7 restoration; hysteresis cost-gating avoids thrash on brief transient spikes",
+      "calibration_64sample_rank_assumption": "s10/core.py:fit() crashes if 64 random 12-bit draws have rank < 12 (no active basis probe or fallback)",
+      "empirical_sample_variance_loss_vs_greedy": "1/48 machines on usual (10W/37T/1L) due to 4,096-sample historical count noise",
+      "single_port_dp_exactness": "0/2,110 discrepancies vs forward 6-tick BFS (lane() is exact on 1-port min-tx masks)"
+    },
+    "break_5_data_isolation_and_version_binding_audit": {
+      "calibration_inputs_in_test_permutation": "64/4,096 calibration inputs per machine (3,072/196,608 total) reappear in the 4,096-word test permutation (vs our exclude=train_u_set held-out world split)",
+      "full_4096_simulator_access_in_train_certify": "train.py:21 evaluates truth(x) on all 4,096 words before freezing models.jsonl (disclosed as strong assumption in Findings L15)",
+      "unversioned_locked_bin": "locked.bin stores raw headerless bytes bound only by file offset & dict order (no per-record model_version_id tag, unlike our FrozenEpisodeRecord)"
+    }
+  },
+  "blind_boundary_integrity": {
+    "blind_artifacts_untouched": true,
+    "commit1_manifest_sha256": "c5276c72f731e90052f8f4a17cf31071419ac6feccce7e46fd948470df0df214",
+    "commit2_blind_results_sha256": "89443b8d5dfa7a21f2ba2a2749cee4633051f3c53c640df30f8ee8e3b7eb6deb",
+    "commit2_committed_records_sha256": "70262f43be0b699e973d47862c954bf4d93ef4bde575974205123bbe246b728d",
+    "freeze_check": {
+      "freeze_intact": true,
+      "manifest_sha256": "c5276c72f731e90052f8f4a17cf31071419ac6feccce7e46fd948470df0df214",
+      "verified_files": 3
+    },
+    "synthesis10_locked_bin_sha256_verified": "070e6d0c65ed53ac4d072e719c3eccfbc15501168f12babdcd7467e7aecfbeb7",
+    "synthesis10_replay_zip_sha256sums_verified": "40/40"
+  },
+  "comparator_headline_reproduction_on_apple_m3_pro": {
+    "apple_m3_pro_native_cpp20_median_ns_per_episode": {
+      "direct_10bit_endpoint_plus_popcnt_ns": 0.5901,
+      "learned_4tx_3bit_encode_plus_decode": 9.6232,
+      "learned_decode_stage_ns": 0.6815,
+      "learned_encode_stage_ns": 8.9773,
+      "raw_12bit_archive_plus_lut_ns": 0.9868
+    },
+    "emitted_answer_errors_across_16_arms_x_5_profiles": 0,
+    "learned_usual_hits": "67,658 / 196,608 (34.4126%)",
+    "post_cutoff_AND_certain_despite_neither_operand_known": 555008
+  },
+  "epistemic_label": "POST_FREEZE_EXPOSED_REPLAY_AND_ADVERSARIAL_AUDIT",
+  "runtime_promotion_status": "NOT_PROMOTED_RESEARCH_EXPERIMENT_ONLY",
+  "schema": "S10_POSTFREEZE_EXPOSED_COMPARISON_AND_ADVERSARIAL_AUDIT_V1",
+  "timing_dp_cross_validation": {
+    "discrepancies": 0,
+    "exact_single_port_optimality_confirmed": true,
+    "subspaces_cross_validated": 2110
+  },
+  "wall_ms": 965.45
+}
