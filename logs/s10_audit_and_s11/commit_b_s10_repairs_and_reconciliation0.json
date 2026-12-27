@@ -1,0 +1,284 @@
+{
+  "historical_s10_receipts_preserved_untouched": {
+    "commit1_git_blob_freeze_check": {
+      "freeze_intact": true,
+      "manifest_sha256": "c5276c72f731e90052f8f4a17cf31071419ac6feccce7e46fd948470df0df214",
+      "verified_files": 3
+    },
+    "commit1_manifest_sha256": "c5276c72f731e90052f8f4a17cf31071419ac6feccce7e46fd948470df0df214",
+    "commit2_blind_results_sha256": "89443b8d5dfa7a21f2ba2a2749cee4633051f3c53c640df30f8ee8e3b7eb6deb",
+    "commit2_committed_records_sha256": "70262f43be0b699e973d47862c954bf4d93ef4bde575974205123bbe246b728d",
+    "commit3_postreveal_sha256": "d038f299894f25b34004902e419210ddfe22fca5667a8a7cf4bb9edf589db5f0"
+  },
+  "item_b3_s10_fb_08_collapsed_control_and_degree2_repair": {
+    "autonomous_discovery_claimed": false,
+    "epistemic_classification": "POST_REVIEW_ANALYST_CONSTRUCTED_EXAMPLE_WITH_FROZEN_MODEL_ACCESS",
+    "repaired_genuine_degree2_compound_1_18_322": {
+      "anf_over_12bit_inputs": {
+        "anf_degree": 2,
+        "nonzero_monomials_by_degree": {
+          "0": 1,
+          "1": 5,
+          "2": 8
+        },
+        "quadratic_monomial_count": 8,
+        "sample_quadratic_monomial_masks": [
+          48,
+          80,
+          96,
+          144,
+          192,
+          528,
+          544,
+          640
+        ]
+      },
+      "constituent_questions": [
+        1,
+        18,
+        322
+      ],
+      "decidable_difference_masks": [
+        19,
+        323
+      ],
+      "exhaustive_4096_exact_matches": "4096/4096",
+      "exhaustive_4096_positives": 1024,
+      "part_local_ambiguity_cells_verified": "12/12",
+      "reachable_records_count": 4,
+      "realized_difference_pair_histogram": {
+        "0,0": 1024,
+        "0,1": 1024,
+        "1,0": 1024,
+        "1,1": 1024
+      },
+      "unchanged_256_precommitted_records_exact_matches": "256/256",
+      "unchanged_256_precommitted_records_positives": 58
+    },
+    "retained_collapsed_negative_control_1_18_47": {
+      "anf_over_12bit_inputs": {
+        "anf_degree": 1,
+        "nonzero_monomials_by_degree": {
+          "0": 1,
+          "1": 3
+        },
+        "quadratic_monomial_count": 0,
+        "sample_quadratic_monomial_masks": []
+      },
+      "collapse_mechanism": "Mask 46 = 1 ^ 47 is identically 0 across all 512 reachable endpoints, so P_1 == P_3 everywhere and 3-way agreement collapses to degree-1 affine 1 ^ parity(19).",
+      "constituent_questions": [
+        1,
+        18,
+        47
+      ],
+      "distinct_plant_endpoints": 512,
+      "mask_46_ones_out_of_4096": 0,
+      "positives_out_of_4096": 2048
+    }
+  },
+  "items_b1_b2_decoder_witnesses_reachability_and_deep_freeze": {
+    "episode_and_ledger_accounting": {
+      "computed_unconstrained_reference_baselines": {
+        "complete_state_baseline_10bit_computed_exact": "20480/20480",
+        "unrestricted_raw_storage_12bit_computed_exact": "20480/20480"
+      },
+      "constrained_arms_count": 6,
+      "episodes_per_constrained_arm": 4096,
+      "episodes_per_system": 256,
+      "prior_prose_3840_correction": "Corrected erroneous 3,840 prose figure to exact 16 * 256 * 6 = 24,576 committed 3-bit payloads across 96 version digests in synthesis10_committed_episode_records0.json.",
+      "systems_count": 16,
+      "total_committed_3bit_payloads": 24576,
+      "total_registered_model_versions": 96
+    },
+    "exhaustive_768_slot_and_349866_cell_verification": {
+      "reachable_slots": 342,
+      "total_version_payload_slots": 768,
+      "unreachable_empty_slots": 426,
+      "unreachable_empty_slots_rejected": 426,
+      "verdict_errors": 0,
+      "verified_reachable_nonzero_question_cells": 349866,
+      "verified_reachable_zero_question_cells": 342
+    },
+    "local_witness_audit_on_frozen_profile_sweep": {
+      "legacy_global_witness_wrong_record_count": 72904,
+      "legacy_global_witness_wrong_record_pct": 64.6937,
+      "legacy_optimizer_refusals": 17381,
+      "legacy_optimizer_wrong_record_count": 13261,
+      "repaired_local_witness_wrong_record_count": 0,
+      "s10_ow_00_r3_q727_example": {
+        "legacy_witness_encoded_record": 1,
+        "legacy_witness_pair": [
+          1,
+          4
+        ],
+        "repaired_local_witness_pair": [
+          2,
+          7
+        ],
+        "repaired_witness_encoded_record": 3
+      },
+      "total_refusals_across_6_arms_x_5_profiles": 112691
+    },
+    "mutation_and_validation_controls": {
+      "duplicate_version_id_rejected": true,
+      "forged_inference_table_digest_mismatch_rejected": true,
+      "local_witness_dict_mutation_raises_typeerror": true,
+      "lut_dict_mutation_raises_typeerror": true,
+      "q1024_rejected_not_truncated": true,
+      "q_bool_true_rejected": true,
+      "q_neg1_rejected": true,
+      "unknown_version_rejected": true,
+      "z8_out_of_range_rejected": true,
+      "z_bool_false_rejected": true,
+      "z_neg1_rejected": true
+    }
+  },
+  "items_b4_b5_accounting_collector_drift_and_exposure": {
+    "actual_measured_vs_modeled_latency": {
+      "actual_measured_16_plant_mixed_traffic_warm_cpu_ns_per_episode": {
+        "all_message_12tx_raw_input_popcnt": 1.1115,
+        "compiled_4tx_3bit_recorder_plus_lut_or_abstain": 4.1498,
+        "complete_state_12tx_coupled_plant_sim": 17.5905,
+        "mixed_traffic_decidable_queries": 8576,
+        "mixed_traffic_refusal_queries": 7808
+      },
+      "modeled_serial_wire_price_scenarios_note": "Per-transmission prices (2..2,000 ns/tx) are MODELED_ADDITIVE_WIRE_PRICE_SCENARIOS (T_measured_cpu + n_tx * p_ns), not physical multi-socket/RPC hardware measurements."
+    },
+    "adaptive_drift_functional_plan_vs_label_hash": {
+      "abrupt_shift": {
+        "legacy_commit2_label_hash_no_25pp_gate": {
+          "candidates_rejected_by_25pp_improvement_gate": 0,
+          "certified_refusals": 182,
+          "exact_correct": 178,
+          "noop_functional_plan_candidates_seen": 2,
+          "switches_committed": 7,
+          "total_charged_cost": 4140.0
+        },
+        "repaired_functional_plan_with_25pp_gate": {
+          "candidates_rejected_by_25pp_improvement_gate": 113,
+          "certified_refusals": 199,
+          "exact_correct": 161,
+          "noop_functional_plan_candidates_seen": 6,
+          "switches_committed": 3,
+          "total_charged_cost": 4116.0
+        }
+      },
+      "gradual_drift": {
+        "legacy_commit2_label_hash_no_25pp_gate": {
+          "candidates_rejected_by_25pp_improvement_gate": 0,
+          "certified_refusals": 169,
+          "exact_correct": 191,
+          "noop_functional_plan_candidates_seen": 1,
+          "switches_committed": 5,
+          "total_charged_cost": 3956.0
+        },
+        "repaired_functional_plan_with_25pp_gate": {
+          "candidates_rejected_by_25pp_improvement_gate": 85,
+          "certified_refusals": 179,
+          "exact_correct": 181,
+          "noop_functional_plan_candidates_seen": 0,
+          "switches_committed": 2,
+          "total_charged_cost": 3916.0
+        }
+      },
+      "transient_spike": {
+        "legacy_commit2_label_hash_no_25pp_gate": {
+          "candidates_rejected_by_25pp_improvement_gate": 0,
+          "certified_refusals": 73,
+          "exact_correct": 287,
+          "noop_functional_plan_candidates_seen": 0,
+          "switches_committed": 1,
+          "total_charged_cost": 3028.0
+        },
+        "repaired_functional_plan_with_25pp_gate": {
+          "candidates_rejected_by_25pp_improvement_gate": 16,
+          "certified_refusals": 73,
+          "exact_correct": 287,
+          "noop_functional_plan_candidates_seen": 0,
+          "switches_committed": 0,
+          "total_charged_cost": 2988.0
+        }
+      }
+    },
+    "all_4095_one_bit_linear_summaries_cpp20": {
+      "settled_worlds_histogram": {
+        "0": 4092,
+        "2048": 3
+      },
+      "three_2048_world_masks": [
+        45,
+        3264,
+        3309
+      ]
+    },
+    "analytic_64sample_transfer_certification": {
+      "disclosure": "While _certify_and_seal_model_version visits all 4,096 worlds offline to prevent false certificates on arbitrary plants, on all 96 GF(2)-linear versions the 64 historical calibration streams determine the exact same decidable sets and LUTs with zero visits to the 4,032 non-calibration worlds.",
+      "versions_matching_4096_exhaustive_certifier": "96/96"
+    },
+    "collector_retention_with_same_outgoing_messages": {
+      "original_48_machine_s10_archive": {
+        "base_decidable_machine_question_pairs": 332,
+        "evidence_source": "COMPUTED_PROGRAMMATICALLY_FROM_SHA256_PINNED_MODELS_JSONL",
+        "len_H_eq_2_machines": 23,
+        "metric_scope_note": "Counts unweighted (machine, nonzero-question) decidability pairs; routing into and maintaining the 3rd collector bit still incurs local computational work.",
+        "models_jsonl_sha256": "afc5d2e85dbbeeaf66128939782e516a6c07406af0e016a732de30837ae5bc72",
+        "same_outgoing_messages_collector_xor_upgrades": {
+          "added_decidable_pairs": 36,
+          "machines": 9,
+          "new_total": 368,
+          "pure_multi_wire_xor_examples": [
+            {
+              "added_decidable_questions": 4,
+              "existing_H": [
+                3268,
+                712
+              ],
+              "machine_id": 11,
+              "new_collector_xor_row": 12,
+              "outgoing_wire_masks": [
+                4,
+                8,
+                704,
+                3264
+              ]
+            }
+          ]
+        },
+        "single_existing_wire_upgrades": {
+          "added_decidable_pairs": 32,
+          "machines": 8,
+          "new_total": 364
+        }
+      },
+      "own_96_frozen_versions": {
+        "versions_upgradable_from_already_sent_wires": 33,
+        "versions_with_sub3_decidable_rank": 87
+      }
+    },
+    "preserved_s09_tick62_feedback_rank_histogram": [
+      4,
+      1,
+      17,
+      10,
+      43,
+      69
+    ],
+    "s10_exposure_record": {
+      "classification": "ANALYST_INFORMED_PROGRAM_SYNTHESIS_WITH_RESTRICTED_LEARNER",
+      "prior_known_constructions": [
+        "Synthesis10_Replay.zip 555,008 post-cutoff AND decisions settled with neither operand known",
+        "Original s10/decode.py Decoder.together pairwise possibility-set lookup",
+        "Three-way parity / agreement constructions over shared linear summaries"
+      ],
+      "unexposed_blind_investigator_discovery_claimed": false
+    }
+  },
+  "lean4_record_certainty_proofs": {
+    "lean4_v4_19_0_executed_and_passed": true,
+    "lean_file": "scratch/leancheck/Synthesis10RecordCertaintyProofs.lean",
+    "lean_sha256": "7ebde87167ed1954292ab51c791964e0e79b9ca0d3e2c135728a1bb7bf18aec4",
+    "theorems_count": 6
+  },
+  "schema": "COMMIT_B_SYNTHESIS10_DECODER_DEGREE2_AND_ACCOUNTING_REPAIRS_V1",
+  "wall_ms": 20483.98
+}

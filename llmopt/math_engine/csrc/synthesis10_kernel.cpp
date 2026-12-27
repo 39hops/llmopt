@@ -329,4 +329,123 @@ int32_t s10_bench_warm_streaming_modes(
     return 0;
 }
 
+// Per-record `(z in 0..7, q in 0..1023)` exact reachability, singleton-certainty, and record-local
+// colliding-history witness certifier across all `4,096` input words:
+//   - `out_support_counts_8[z]` = number of histories `u in 0..4095` with `records_4096[u] == z`.
+//   - `out_reachable_mask8` = 8-bit mask where bit `z` is `1` iff `out_support_counts_8[z] > 0`.
+//   - For each cell `idx = z * 1024 + q`:
+//       * `status = 0` (`UNREACHABLE_PAYLOAD`) if `out_support_counts_8[z] == 0` (even for `q == 0`!),
+//       * `status = 1` (`CERTAIN_ANSWER`) if `support > 0` and all histories in fiber `z` agree on
+//         `parity(endpoints_4096[u] & q)` (`out_cell_answer` = `0` or `1`),
+//       * `status = 2` (`LOCAL_AMBIGUITY`) if `support > 0` and fiber `z` contains histories with
+//         both `0` and `1` (`out_local_w0 < out_local_w1`, BOTH mapping to exact record `z`!).
+int32_t s10_certify_per_record_parities_4096(
+    const uint16_t* endpoints_4096,
+    const uint8_t* records_4096,
+    uint16_t* out_support_counts_8,
+    uint8_t* out_reachable_mask8,
+    uint8_t* out_cell_status_8x1024,
+    uint8_t* out_cell_answer_8x1024,
+    uint16_t* out_local_w0_8x1024,
+    uint16_t* out_local_w1_8x1024
+) {
+    if (endpoints_4096 == nullptr || records_4096 == nullptr || out_support_counts_8 == nullptr ||
+        out_reachable_mask8 == nullptr || out_cell_status_8x1024 == nullptr ||
+        out_cell_answer_8x1024 == nullptr || out_local_w0_8x1024 == nullptr ||
+        out_local_w1_8x1024 == nullptr) {
+        return -1;
+    }
+
+    for (uint32_t z = 0U; z < 8U; ++z) {
+        out_support_counts_8[z] = 0U;
+    }
+    for (uint32_t u = 0U; u < 4096U; ++u) {
+        const uint32_t z = records_4096[u] & 7U;
+        ++out_support_counts_8[z];
+    }
+    uint8_t rmask = 0U;
+    for (uint32_t z = 0U; z < 8U; ++z) {
+        if (out_support_counts_8[z] > 0U) {
+            rmask |= static_cast<uint8_t>(1U << z);
+        }
+    }
+    *out_reachable_mask8 = rmask;
+
+    for (uint32_t q = 0U; q < 1024U; ++q) {
+        uint16_t first_zero[8] = {0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU};
+        uint16_t first_one[8]  = {0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU};
+
+        for (uint32_t u = 0U; u < 4096U; ++u) {
+            const uint32_t z = records_4096[u] & 7U;
+            const uint32_t ans = (q == 0U)
+                ? 0U
+                : static_cast<uint32_t>(std::popcount(endpoints_4096[u] & q) & 1);
+            if (ans == 0U) {
+                if (first_zero[z] == 0xFFFFU) {
+                    first_zero[z] = static_cast<uint16_t>(u);
+                }
+            } else {
+                if (first_one[z] == 0xFFFFU) {
+                    first_one[z] = static_cast<uint16_t>(u);
+                }
+            }
+        }
+
+        for (uint32_t z = 0U; z < 8U; ++z) {
+            const uint32_t idx = z * 1024U + q;
+            if (out_support_counts_8[z] == 0U) {
+                out_cell_status_8x1024[idx] = 0U;
+                out_cell_answer_8x1024[idx] = 0xFFU;
+                out_local_w0_8x1024[idx] = 0U;
+                out_local_w1_8x1024[idx] = 0U;
+            } else if (first_zero[z] != 0xFFFFU && first_one[z] != 0xFFFFU) {
+                out_cell_status_8x1024[idx] = 2U;
+                out_cell_answer_8x1024[idx] = 0xFFU;
+                const uint16_t a = first_zero[z];
+                const uint16_t b = first_one[z];
+                out_local_w0_8x1024[idx] = (a < b) ? a : b;
+                out_local_w1_8x1024[idx] = (a < b) ? b : a;
+            } else {
+                out_cell_status_8x1024[idx] = 1U;
+                out_cell_answer_8x1024[idx] = (first_one[z] != 0xFFFFU) ? 1U : 0U;
+                out_local_w0_8x1024[idx] = 0U;
+                out_local_w1_8x1024[idx] = 0U;
+            }
+        }
+    }
+    return 0;
+}
+
+// Exhaustively evaluates all `4,095` nonzero 1-bit linear input summaries `h in 1..4095` against
+// an arbitrary Boolean target `target_4096[0..4095]`, writing `out_settled_worlds_4096[h]` = number
+// of worlds settled deterministically by `z(u) = popcount(u & h) & 1`.
+int32_t s10_sweep_all_4095_one_bit_linear_summaries(
+    const uint8_t* target_4096,
+    uint16_t* out_settled_worlds_4096
+) {
+    if (target_4096 == nullptr || out_settled_worlds_4096 == nullptr) {
+        return -1;
+    }
+    out_settled_worlds_4096[0] = 0U;
+    for (uint32_t h = 1U; h < 4096U; ++h) {
+        uint32_t cnt[2] = {0U, 0U};
+        uint32_t seen_mask[2] = {0U, 0U};
+        for (uint32_t u = 0U; u < 4096U; ++u) {
+            const uint32_t b = static_cast<uint32_t>(std::popcount(u & h) & 1);
+            const uint32_t y = target_4096[u] & 1U;
+            ++cnt[b];
+            seen_mask[b] |= (1U << y);
+        }
+        uint32_t settled = 0U;
+        if (seen_mask[0] == 1U || seen_mask[0] == 2U) {
+            settled += cnt[0];
+        }
+        if (seen_mask[1] == 1U || seen_mask[1] == 2U) {
+            settled += cnt[1];
+        }
+        out_settled_worlds_4096[h] = static_cast<uint16_t>(settled);
+    }
+    return 0;
+}
+
 } // extern "C"

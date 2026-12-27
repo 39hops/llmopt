@@ -137,9 +137,11 @@ def run_adversarial_breaks_and_checks() -> dict[str, Any]:
         if z_nl == gt_and[u]:
             nonlinear_1bit_exact_worlds += 1
 
-    # Check ALL `4,095` nonzero 1-bit linear records `z_lin(u) = parity(h12 & u)`:
+    # Exhaustively check ALL `4,095` nonzero 1-bit linear records `z_lin(u) = parity(h12 & u)`:
     # On which cells `b in {0, 1}` is `gt_and` constant across `{u : z_lin(u) == b}`?
-    for h12 in (alpha6, beta6 << 6, alpha6 | (beta6 << 6), 0b111111111111):
+    settled_hist: dict[int, int] = {}
+    winning_linear_masks: list[int] = []
+    for h12 in range(1, 4096):
         vals_by_cell: dict[int, set[int]] = {0: set(), 1: set()}
         counts_by_cell = {0: 0, 1: 0}
         for u in range(4096):
@@ -147,12 +149,18 @@ def run_adversarial_breaks_and_checks() -> dict[str, Any]:
             vals_by_cell[c].add(gt_and[u])
             counts_by_cell[c] += 1
         cert_worlds = sum(counts_by_cell[c] for c in (0, 1) if len(vals_by_cell[c]) == 1)
+        settled_hist[cert_worlds] = settled_hist.get(cert_worlds, 0) + 1
+        if cert_worlds == 2048:
+            winning_linear_masks.append(h12)
         if cert_worlds > best_1bit_linear_exact_worlds:
             best_1bit_linear_exact_worlds = cert_worlds
 
     require_contract(
-        nonlinear_1bit_exact_worlds == 4096 and best_1bit_linear_exact_worlds == 2048,
-        "Nonlinear 1-bit AND break check mismatch",
+        nonlinear_1bit_exact_worlds == 4096
+        and best_1bit_linear_exact_worlds == 2048
+        and settled_hist == {0: 4092, 2048: 3}
+        and winning_linear_masks == [alpha6, beta6 << 6, alpha6 | (beta6 << 6)],
+        f"Nonlinear 1-bit AND 4,095-mask sweep mismatch: hist={settled_hist}, winners={winning_linear_masks}",
     )
 
     # Break 1B: 3-way conjunction `a_1 & a_2 & a_3` settled on `2,048/4,096` worlds from ONE recorded
