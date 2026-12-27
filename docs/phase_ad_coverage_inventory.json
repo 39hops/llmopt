@@ -10,11 +10,11 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 120,
+    "total_claims": 122,
     "by_theme": {
-      "mathematical_widths": 20,
+      "mathematical_widths": 21,
       "arithmetic": 37,
-      "memory": 26,
+      "memory": 27,
       "precision": 4,
       "phase_rotations": 2,
       "flow_recurrence": 6,
@@ -25,10 +25,10 @@
     "by_classification": {
       "independently_replayed": 34,
       "superseded": 18,
-      "implemented": 30,
+      "implemented": 31,
       "still_open": 8,
       "blocked": 2,
-      "failed": 26,
+      "failed": 27,
       "incomplete": 2
     },
     "total_phase_slots_a_to_ad": 30
@@ -3449,6 +3449,56 @@
       "assumptions": "All calibration, query, sentinel, and recompilation trade-offs reported with zero silent post-hoc filtering.",
       "evidence_tier": "LEAN4_WITNESS_AND_EMPIRICAL_STRESS_NEGATIVE_CONFIRMED",
       "outcome": "HONEST NEGATIVES / BOUNDARIES CONFIRMED: (1) Under incomplete 6-row calibration (< 8 triples in {0,1}^3), unguarded empirical-subset law induction emits 23/88 false certificates (eliminated to 0/88 false certificates, 49/88 certified, by conservative completeness gating); (2) under unannounced post-calibration machine swaps, pure info-gain stopping skips logically implied probes (info_gain == 0 when cur_mask <= w_{1-b}) and suffers 2/4 silent drift errors when swapped outputs stay consistent on queried probes, requiring sentinel probes / re-calibration to catch drift; (3) pairwise-linear 18-probe catalogs suffer 16/528 catalog-restricted missed certainties on 3-way/nonlinear archived records (matching Lean 4 threeWayParityCatalogBlindnessWitness); (4) unconstrained fresh-demand recorder recompilation degrades original S10 familiar coverage on 16/16 plants (29.63% -> 1.63%) unless Pareto zero-degradation retention is enforced.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS12_QUESTION_FREE_RECORDER_REDESIGN_AND_LEAN4",
+      "theme": "mathematical_widths",
+      "subtheme": "question_free_isolated_recorder_redesign_resource_sweeps_and_dual_lean4",
+      "phase": "SYNTHESIS_12",
+      "requested_experiment": "With S12 replay, findings, and explorer unopened (LEARNER_ISOLATION_WITH_INFORMED_RESEARCHER), reconstruct the 23 S10 systems retaining 2 effective bits with a 3-bit collector plus a 24-machine unfiltered transfer cohort, 16 local S10 systems, and 8 fresh no-spare-space machines; freeze an isolated python -I -S -P -O learner receiving ONLY 6-tick local streams and anonymous shuffled (old_record_class_id, endpoint_class_id) partitions (Commit 1 = c93fd1ea, 68071c02...); compare Stage 2A frozen-send register-update programs (single-copy, random-32, learned) and Stage 2B full 6-tick protocol synthesis minimizing worst remaining distinct endpoints across 18 resource/storage-movement/deadline/clock-latency arms; and evaluate all 4,096 histories, actual S10 demand streams, 16 unfamiliar predicates, and 24 conjunctions across C++20 and an independent Python simulator (Commit 2 = 6a51069b, dc6195a7...).",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis12_kernel.cpp",
+        "llmopt/math_engine/synthesis12_isolated_redesign_worker.py",
+        "llmopt/math_engine/synthesis12_prereveal_redesign.py",
+        "llmopt/math_engine/synthesis12_postreveal_evaluation.py",
+        "scratch/leancheck/Synthesis12RedesignProofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis12_question_free_redesign.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_synthesis12_question_free_redesign.py",
+      "receipt_path": "logs/synthesis12/commit2_s12_full_evaluation_and_sparse_threshold0.json",
+      "receipt_sha256": "dc6195a71e7d9a0e507a74f18d605260b6e409a2ab82e26562badb1d5b5dff98",
+      "assumptions": "Prior exposure to S10, the S08-10 audit, and S11 explicitly disclosed (LEARNER_ISOLATION_WITH_INFORMED_RESEARCHER); S12 reference archive unopened through Commit 1 (c93fd1ea) and Commit 2 (6a51069b); zero runtime promotion.",
+      "evidence_tier": "ISOLATED_PROCESS_PREFREEZE_CPP20_INDEP_SIM_AND_DUAL_LEAN4_KERNEL",
+      "outcome": "PASS: On the 23 S10 sub-rank-3 systems, Stage 2A (preserving every actual send) upgraded 8/23 via single-copy and 9/23 via learned sequential register updates (discovering disjoint-wire conditional equivalence XOR2(m_0,m_1) ~ XOR2(m_2,m_3) on id=11), Stage 2B (preserving (1,1,C=3,tx<=4) cap) upgraded 10/23, moving existing private storage ((2,0)/(0,2), 0 net added bits) upgraded 11/23 (unlocking id=21), adding private storage (2,2,tx<=4) upgraded 14/23, and tx<=5 upgraded 23/23 (on unfiltered Transfer-24: 14 subrank -> 4 Stage-2A, 5 Stage-2B; on local Own-Clocks-16: 237,568 -> 688,128 parity-history hits [2.90x] & unfamiliar 3,072 -> 13,824 [4.50x]); verified 0 discrepancies across 1,425,408 C++20 vs independent Python simulator runs, 0 forgetting, 0 wrong answers, 139,969/139,969 valid local refusal witnesses, 778/778 unreachable record rejections, 12/12 label-permutation invariances, monotonic S10 unseen-stream gains (any: 0.6772% -> 0.8280% -> 0.8407% -> 0.8821%, unlisted: 1.3332% -> 1.5678%, usual/reversed 29.4168%/4.0145% preserved bit-identical), and 8/8 dual-toolchain Core Lean 4 theorems (Lean 4.19.0 & 4.33.0-rc2).",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS12_NONLINEAR_IMPOSSIBILITY_ZEROSHOT_AND_SPARSE_NEGATIVES",
+      "theme": "memory",
+      "subtheme": "four_tx_rectangle_and_1priv_nonlinear_impossibilities_no_spare_rigidity_zeroshot_forgetting_and_sparse_thresholds",
+      "phase": "SYNTHESIS_12",
+      "requested_experiment": "Certify whether arbitrary deterministic nonlinear sender/collector protocols can overcome the 14/23 Stage-2A, 13/23 Stage-2B (1,1,tx<=4), 9/23 (2,2,tx<=4), and 8/8 saturated C=3 failures; test zero-shot cross-machine reuse of full Stage 2B sender schedules vs per-machine refitting; and determine how little sparse calibration suffices before losing answer-certification rights.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis12_prereveal_redesign.py",
+        "llmopt/math_engine/synthesis12_postreveal_evaluation.py",
+        "scratch/leancheck/Synthesis12RedesignProofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis12_question_free_redesign.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_synthesis12_question_free_redesign.py",
+      "receipt_path": "logs/synthesis12/commit2_s12_full_evaluation_and_sparse_threshold0.json",
+      "receipt_sha256": "dc6195a71e7d9a0e507a74f18d605260b6e409a2ab82e26562badb1d5b5dff98",
+      "assumptions": "Grammar-scoped search misses explicitly distinguished from unconditional deterministic nonlinear impossibility certificates; complete-4096 and sparse-N experiments strictly separated.",
+      "evidence_tier": "LEAN4_UNCONDITIONAL_NONLINEAR_IMPOSSIBILITY_AND_EMPIRICAL_THRESHOLDS",
+      "outcome": "HONEST NEGATIVES & UNCONDITIONAL NONLINEAR IMPOSSIBILITY BOUNDARIES CONFIRMED: (1) All 14/23 Stage-2A frozen-send failures and all 13/23 Stage-2B (1,1,C=3,tx<=4) failures are unconditionally impossible for ARBITRARY deterministic nonlinear strategies — 9/13 by 4-tx (2,2) Communication-Rectangle Bijection Rigidity (holds even at unbounded private memory p_A=p_B=6 and C=4; Lean 4 two_port_four_tx_rectangle_rigidity) and 4/13 (ids 13,17,21,31) by exhaustive 1-private-bit nonlinear Myhill-Nerode partition closure (0 <=2-tx partitions on the 2D port; 1-3 valid 4-tx pairs all stuck at 2^(r-2)); (2) 8/8 fresh no-spare-space machines (and 23/23 at C=2) admit 0 strict zero-forgetting refinement by bijection rigidity; (3) zero-shot cross-machine reuse of full Stage 2B sender schedules violates zero-forgetting on 24/24 unseen transfer machines (vs 0/24 violations under Stage 2A additive reuse & per-machine refitting); (4) certification rights break below N=4,096 without a linearity promise (16 false certs at N=4,095), below N=13 affinely independent histories under GF(2)-affine late-question certification (4,430 unguarded false certs at N=12 vs 0 rank-12-gated; random N=13 retains right on only 15/50 = 30% of draws), and below the birthday-collision kernel threshold (N >= 256..512) under anonymous ep_class-only calibration.",
       "classification": "failed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
