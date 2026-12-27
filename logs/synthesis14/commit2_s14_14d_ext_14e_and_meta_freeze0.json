@@ -1,0 +1,55 @@
+{
+  "commit1_preextension_receipt_sha256": "2a8a06c14e3415e24260493d15d1fdf75b04ada64a9ce952be0daff147ba5c22",
+  "frozen_meta_controller_and_library_path": "logs/synthesis14/commit2_s14_frozen_meta_controller_and_library0.json",
+  "frozen_meta_controller_and_library_sha256": "e2e5695d980af081d09537613d9f6d98378550221adc9c83613ebafc3ed582bc",
+  "schema": "synthesis14_commit2_14d_ext_14e_and_meta_freeze_v1",
+  "wall_ms": 51554.68,
+  "work_package_14d_part2_fresh_cohort_extension_confirmation": {
+    "cohort_id": "S14_14D_POST_EXTENSION_BENT6_CONFIRM_V2",
+    "collisions_with_commit1_preextension_cohort": 0,
+    "cpp20_vs_independent_discrepancies": 0,
+    "machines": 24,
+    "strict_machine_upgrades_out_of_24": 16,
+    "v1_linear_only_mean_weighted_coverage": 0.0,
+    "v2_nonlinear_darboux_extension_mean_weighted_coverage": 0.336458,
+    "wrong_accepted_answers": 0
+  },
+  "work_package_14e_compile_and_reuse": {
+    "pattern_proof_and_falsification": {
+      "falsified_naive_generalization": "Lean 4 Theorem 4 (bent4_falsifies_naive_top_walsh_pair_generalization) & Theorem 5 (bent6_all_1bit_and_2bit_linear_zero_certified): top Walsh pair (1,2) certifies 0% on rank-4 bent4 (only 15/35 Lagrangian difference pairs work), and 0/651 2D linear subspaces work on rank-6 bent6.",
+      "proved_pattern": "Lean 4 Theorem 2 (quad_xor_lin_2d_subspaces_6_of_7_dichotomy): 6/6 Walsh-peak pairs certify 50% on rank-2 quad-XOR-linear while 2nd-difference radical span(l1,l2) certifies 0%."
+    },
+    "per_machine_discovery_vs_dev_compiled_library_16_machines": {
+      "P14_DEV_EXP_CHEAP": {
+        "dev_compiled_library": 0.527344,
+        "old_disabled": 0.01123,
+        "per_machine_online_discovery": 0.514844
+      },
+      "P14_DEV_EXP_DEAR": {
+        "dev_compiled_library": 0.278906,
+        "old_disabled": 0.01123,
+        "per_machine_online_discovery": 0.114844
+      }
+    },
+    "semantic_equivalence_and_axiom_iv11": {
+      "P4_vs_P2_second_diff_radical_matches_of_8": 0,
+      "P4_vs_P5_single_channel_rank2_exact_matches_of_8": 8,
+      "axiom_iv11_darboux_xor_of_2ands_identity": "EXACT_IDENTITY",
+      "multi_channel_collision_tiebreak_separates_P4_from_P5": true
+    },
+    "standalone_cpp20_executable": {
+      "channels_tested": 16,
+      "exact_2d_subspace_set_matches_vs_python_dsl": 16,
+      "executable_sha256": "59a62e49c1acb22fa358cf38fd5f95c629e96709a1476f0151dc9ce0df9df492",
+      "mean_native_fwht_and_subspace_us": 6.823,
+      "mean_os_subprocess_roundtrip_ms": 2.363
+    }
+  },
+  "work_package_14g_unsupervised_meta_controller_training": {
+    "development_episodes_rolled_out": 280,
+    "episodes_where_invest_strictly_paid_for_itself_H1": 154,
+    "episodes_where_skip_or_deeper_search_won_or_tied_H1": 126,
+    "hand_labeled_invest_or_skip_targets_used": false,
+    "training_signal": "COUNTERFACTUAL_100_CREDIT_NET_VERIFIED_DEPLOYMENT_RETURNS_ON_DEV_ONLY"
+  }
+}

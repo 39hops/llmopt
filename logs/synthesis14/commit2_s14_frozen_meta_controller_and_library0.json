@@ -1,0 +1,124 @@
+{
+  "commit1_preextension_receipt_sha256": "2a8a06c14e3415e24260493d15d1fdf75b04ada64a9ce952be0daff147ba5c22",
+  "commit1_preextension_v1_sha256": "ee3e9e796061b69a91acf616bc312305a5f17b75ad5a0f448cb4294667cccae5",
+  "compiled_dev_library_ids": [
+    "P4_COLLISION_FILTERED_AGREEMENT",
+    "P6_DARBOUX_NONLINEAR_SYNC_XOR_AND"
+  ],
+  "dsl_tier_frozen": "V2_WITH_NONLINEAR_SYNC_COLLECTOR",
+  "dsl_v2_programs": [
+    [
+      "P0_OLD_S13_RREF_DESC",
+      "GRAD_AND_2DIFF",
+      "GLOBAL_RREF",
+      "BUILD_DESC_3_2_1",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P1_UNIT_COORDS_ASC",
+      "UNIT_12",
+      "IDENTITY",
+      "BUILD_ASC_1_2_3",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P2_SECOND_DIFF_RADICAL_ONLY",
+      "SECOND_DIFF_12",
+      "PER_CH_RREF",
+      "BUILD_2D_ONLY",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P3_PAIRWISE_XOR_GRAD",
+      "FIRST_DIFF_12",
+      "PAIRWISE_XOR_CLOSURE",
+      "BUILD_DESC_3_2_1",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P4_COLLISION_FILTERED_AGREEMENT",
+      "PARITY_AGREEMENT_512",
+      "COLLISION_AND_DIFF_CLOSURE",
+      "PER_CH_YIELD_3_2_1",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P5_AGREEMENT_DIFF_CLOSURE_PURE",
+      "PARITY_AGREEMENT_512",
+      "DIFF_CLOSURE_ONLY",
+      "PER_CH_YIELD_3_2_1",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P6_DARBOUX_NONLINEAR_SYNC_XOR_AND",
+      "PARITY_AGREEMENT_AND_BILINEAR_DARBOUX",
+      "DARBOUX_FACTOR_PLUS_DIFF",
+      "PER_CH_YIELD_PLUS_SYNC_XOR_AND",
+      "LINEAR_PLUS_SYNC_XOR_AND"
+    ]
+  ],
+  "hand_labeled_invest_skip_used": false,
+  "heldout_14f_14g_test_cohorts_or_heldout_prices_drawn_yet": false,
+  "meta_controller_weights": {
+    "DEEPER_SEARCH_OLD_METHOD": [
+      0.0430348349,
+      0.014978102,
+      -0.1129651367,
+      0.0433807484,
+      -0.0623795643,
+      0.0274209831,
+      0.0156138518,
+      0.075153209,
+      -0.0414414607,
+      -0.0542195418,
+      0.0383252394,
+      0.0324353636,
+      -0.0277928067,
+      0.0
+    ],
+    "INVEST_PILOT_IMPROVE": [
+      0.0422467496,
+      0.3107386591,
+      -0.2722061135,
+      0.194726118,
+      -0.1818801094,
+      0.0072667429,
+      0.0349800067,
+      -0.1620364932,
+      -0.1799209958,
+      0.0103543895,
+      0.3192784071,
+      0.3158955129,
+      -0.0260649909,
+      0.0
+    ],
+    "SKIP_IMPROVE": [
+      0.031712253,
+      0.0062983219,
+      -0.0717496353,
+      0.0271115976,
+      -0.0465207541,
+      0.0245178604,
+      0.0071943927,
+      0.0497836637,
+      -0.0264407251,
+      -0.0344763422,
+      0.0262250544,
+      0.020877761,
+      -0.0195909429,
+      0.0
+    ]
+  },
+  "priority_ranker_weights_8_v2": [
+    0.1842410671,
+    -0.1618972361,
+    -0.0546947495,
+    -0.2075877237,
+    0.3355267442,
+    0.1226979612,
+    0.0708455321,
+    0.3258335107
+  ],
+  "s14_reference_findings_explorer_or_replay_opened": false,
+  "schema": "synthesis14_commit2_frozen_meta_controller_and_library_v1"
+}
