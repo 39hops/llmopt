@@ -1,0 +1,205 @@
+{
+  "commit3_frozen_followup_policy_sha256": "ff0c341eeffafa17e023de26a08a936c377ba5777128d7ffdd9e424c8cb23b7d",
+  "cpp20_vs_independent_discrepancies": 0,
+  "fresh_ordinary_24_heldout_prices": {
+    "arms": {
+      "larger_search_original_actions": {
+        "mean_search_candidates_evaluated": 19.3,
+        "mean_spent_credits": 66.6001,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.180078,
+          "ci95_low": 0.144271,
+          "mean": 0.161914
+        }
+      },
+      "original_frozen": {
+        "mean_search_candidates_evaluated": 13.77,
+        "mean_spent_credits": 65.813,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.178711,
+          "ci95_low": 0.143099,
+          "mean": 0.160612
+        }
+      },
+      "richer_walsh_actions": {
+        "mean_search_candidates_evaluated": 13.08,
+        "mean_spent_credits": 86.3122,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.199089,
+          "ci95_low": 0.166927,
+          "mean": 0.183789
+        }
+      }
+    },
+    "episodes_per_arm": 96,
+    "machines": 24,
+    "richer_minus_larger_search_ci95": {
+      "ci95_high": 0.033333,
+      "ci95_low": 0.011589,
+      "machine_ties": 12,
+      "mean": 0.021875,
+      "strict_machine_losses": 1,
+      "strict_machine_wins": 11
+    },
+    "richer_minus_original_ci95": {
+      "ci95_high": 0.033984,
+      "ci95_low": 0.01276,
+      "machine_ties": 10,
+      "mean": 0.023177,
+      "strict_machine_losses": 1,
+      "strict_machine_wins": 13
+    }
+  },
+  "fresh_ordinary_24_seen_prices": {
+    "arms": {
+      "larger_search_original_actions": {
+        "mean_search_candidates_evaluated": 21.85,
+        "mean_spent_credits": 82.8993,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.294727,
+          "ci95_low": 0.198112,
+          "mean": 0.24694
+        }
+      },
+      "original_frozen": {
+        "mean_search_candidates_evaluated": 13.5,
+        "mean_spent_credits": 81.6461,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.289518,
+          "ci95_low": 0.193815,
+          "mean": 0.242122
+        }
+      },
+      "richer_walsh_actions": {
+        "mean_search_candidates_evaluated": 20.3,
+        "mean_spent_credits": 87.824,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.312891,
+          "ci95_low": 0.200977,
+          "mean": 0.255924
+        }
+      }
+    },
+    "episodes_per_arm": 96,
+    "machines": 24,
+    "richer_minus_larger_search_ci95": {
+      "ci95_high": 0.022982,
+      "ci95_low": -0.005404,
+      "machine_ties": 4,
+      "mean": 0.008984,
+      "strict_machine_losses": 7,
+      "strict_machine_wins": 13
+    },
+    "richer_minus_original_ci95": {
+      "ci95_high": 0.027799,
+      "ci95_low": -0.001302,
+      "machine_ties": 4,
+      "mean": 0.013802,
+      "strict_machine_losses": 4,
+      "strict_machine_wins": 16
+    }
+  },
+  "fresh_shifted_24_heldout_prices": {
+    "arms": {
+      "larger_search_original_actions": {
+        "mean_search_candidates_evaluated": 11.7,
+        "mean_spent_credits": 61.3757,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.028776,
+          "ci95_low": 0.007031,
+          "mean": 0.016927
+        }
+      },
+      "original_frozen": {
+        "mean_search_candidates_evaluated": 11.26,
+        "mean_spent_credits": 61.3232,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.028646,
+          "ci95_low": 0.006641,
+          "mean": 0.016927
+        }
+      },
+      "richer_walsh_actions": {
+        "mean_search_candidates_evaluated": 12.5,
+        "mean_spent_credits": 86.2014,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.054688,
+          "ci95_low": 0.036979,
+          "mean": 0.045443
+        }
+      }
+    },
+    "episodes_per_arm": 96,
+    "machines": 24,
+    "richer_minus_larger_search_ci95": {
+      "ci95_high": 0.037891,
+      "ci95_low": 0.019922,
+      "machine_ties": 4,
+      "mean": 0.028516,
+      "strict_machine_losses": 0,
+      "strict_machine_wins": 20
+    },
+    "richer_minus_original_ci95": {
+      "ci95_high": 0.037891,
+      "ci95_low": 0.020052,
+      "machine_ties": 4,
+      "mean": 0.028516,
+      "strict_machine_losses": 0,
+      "strict_machine_wins": 20
+    }
+  },
+  "fresh_shifted_24_seen_prices": {
+    "arms": {
+      "larger_search_original_actions": {
+        "mean_search_candidates_evaluated": 19.94,
+        "mean_spent_credits": 75.7241,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.05026,
+          "ci95_low": 0.01849,
+          "mean": 0.033333
+        }
+      },
+      "original_frozen": {
+        "mean_search_candidates_evaluated": 12.26,
+        "mean_spent_credits": 73.0725,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.042057,
+          "ci95_low": 0.01276,
+          "mean": 0.026562
+        }
+      },
+      "richer_walsh_actions": {
+        "mean_search_candidates_evaluated": 19.19,
+        "mean_spent_credits": 88.5505,
+        "weighted_coverage_ci95": {
+          "ci95_high": 0.08431,
+          "ci95_low": 0.038997,
+          "mean": 0.060612
+        }
+      }
+    },
+    "episodes_per_arm": 96,
+    "machines": 24,
+    "richer_minus_larger_search_ci95": {
+      "ci95_high": 0.040104,
+      "ci95_low": 0.015104,
+      "machine_ties": 6,
+      "mean": 0.027279,
+      "strict_machine_losses": 1,
+      "strict_machine_wins": 17
+    },
+    "richer_minus_original_ci95": {
+      "ci95_high": 0.048633,
+      "ci95_low": 0.020312,
+      "machine_ties": 6,
+      "mean": 0.034049,
+      "strict_machine_losses": 1,
+      "strict_machine_wins": 17
+    }
+  },
+  "incorrect_certificates": 0,
+  "prior_cohort_truth_collisions": 0,
+  "schedules_independently_verified": 1152,
+  "schema": "synthesis13_commit4_postfreeze_fresh_cohort_results_v1",
+  "wall_ms": 28701.58
+}

@@ -22,6 +22,11 @@ from llmopt.math_engine.synthesis13_commit1_dev_and_workpackages import (
 from llmopt.math_engine.synthesis13_commit2_heldout_13g_eval import (
     S13_COMMIT2_RECEIPT_PATH,
 )
+from llmopt.math_engine.synthesis13_after_freeze_followup import (
+    S13_COMMIT3_COMPARISON_PATH,
+    S13_COMMIT3_FROZEN_FOLLOWUP_POLICY_PATH,
+    S13_COMMIT4_FRESH_COHORT_PATH,
+)
 from llmopt.math_engine.synthesis13_independent_verifier import (
     independent_interpret_schedule_4096,
     run_six_category_mutation_suite,
@@ -179,5 +184,75 @@ def test_s13_commit1_and_commit2_receipts_verifier_and_mutations() -> None:
         _check(u_tok not in txt and h_tok not in txt, f"Privacy leak in {rel}")
 
     for jp in (S13_FROZEN_POLICY_PATH, S13_COMMIT1_RECEIPT_PATH, S13_COMMIT2_RECEIPT_PATH):
+        jtxt = jp.read_text(encoding="utf-8")
+        _check(u_tok not in jtxt and h_tok not in jtxt, f"Privacy leak in {jp.name}")
+
+
+def test_s13_commit3_and_commit4_after_freeze_followup() -> None:
+    for p in (
+        S13_COMMIT3_FROZEN_FOLLOWUP_POLICY_PATH,
+        S13_COMMIT3_COMPARISON_PATH,
+        S13_COMMIT4_FRESH_COHORT_PATH,
+    ):
+        _check(p.is_file(), f"Missing Synthesis 13 post-freeze artifact: {p.name}")
+
+    fpol_sha = hashlib.sha256(S13_COMMIT3_FROZEN_FOLLOWUP_POLICY_PATH.read_bytes()).hexdigest()
+    c3 = json.loads(S13_COMMIT3_COMPARISON_PATH.read_text(encoding="utf-8"))
+    c4 = json.loads(S13_COMMIT4_FRESH_COHORT_PATH.read_text(encoding="utf-8"))
+
+    _check(
+        c3["frozen_followup_policy_sha256"] == fpol_sha
+        and c4["commit3_frozen_followup_policy_sha256"] == fpol_sha
+        and c3["archive_files_copied_into_git"] == 0
+        and c4["prior_cohort_truth_collisions"] == 0
+        and c4["cpp20_vs_independent_discrepancies"] == 0
+        and c4["incorrect_certificates"] == 0
+        and c4["schedules_independently_verified"] == 1152,
+        "Commit 3 -> Commit 4 post-freeze chain or zero-error invariant failed",
+    )
+
+    ch = c3["five_adversarial_challenges"]
+    _check(
+        ch["challenge3_homogeneous_78_monomial_false_certificates_on_affine_offset"][
+            "wrong_answers_across_4096_histories"
+        ]
+        > 1000
+        and ch["challenge4_rref_scrambling_and_linear_only_collector_ceiling"][
+            "best_2bit_subset_of_rref_or_s_radical_certified_histories"
+        ]
+        == 0
+        and ch["challenge4_rref_scrambling_and_linear_only_collector_ceiling"][
+            "walsh_2bit_pair_7_and_30_certified_histories"
+        ]
+        == 2048,
+        "Commit 3 adversarial challenge checks failed",
+    )
+
+    _check(
+        c4["fresh_shifted_24_seen_prices"]["richer_minus_larger_search_ci95"]["ci95_low"] > 0.0
+        and c4["fresh_shifted_24_heldout_prices"]["richer_minus_larger_search_ci95"]["ci95_low"] > 0.0
+        and c4["fresh_ordinary_24_heldout_prices"]["richer_minus_larger_search_ci95"]["ci95_low"] > 0.0,
+        "Richer Walsh action set did not outperform larger search on fresh post-freeze cohorts",
+    )
+
+    u_tok = "/Us" + "ers/"
+    h_tok = "/ho" + "me/"
+    rel = "llmopt/math_engine/synthesis13_after_freeze_followup.py"
+    txt = (REPO_ROOT / rel).read_text(encoding="utf-8")
+    tr = ast.parse(txt, filename=rel)
+    _check(not any(isinstance(n, ast.Assert) for n in ast.walk(tr)), f"Removable assert in {rel}")
+    _check(
+        not any(
+            isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "hash"
+            for n in ast.walk(tr)
+        ),
+        f"Built-in hash() in {rel}",
+    )
+    _check(u_tok not in txt and h_tok not in txt, f"Privacy leak in {rel}")
+    for jp in (
+        S13_COMMIT3_FROZEN_FOLLOWUP_POLICY_PATH,
+        S13_COMMIT3_COMPARISON_PATH,
+        S13_COMMIT4_FRESH_COHORT_PATH,
+    ):
         jtxt = jp.read_text(encoding="utf-8")
         _check(u_tok not in jtxt and h_tok not in jtxt, f"Privacy leak in {jp.name}")

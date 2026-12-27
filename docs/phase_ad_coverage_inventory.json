@@ -3576,6 +3576,28 @@
       "classification": "failed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS13_POSTFREEZE_REPLAY_CHALLENGES_AND_RICHER_WALSH_VS_LARGER_SEARCH",
+      "theme": "memory",
+      "subtheme": "postfreeze_synthesis13_replay_5_challenges_axiom_iv11_and_richer_walsh_vs_larger_search_fresh_cohort",
+      "phase": "SYNTHESIS_13",
+      "requested_experiment": " strictly after pushing the blind Synthesis 13 freeze at d590beb7, replay Synthesis13_Replay.zip (35b931a0...) in a clean off-repo directory, reconcile differences across contract/observation access/implementation/pricing, challenge its strongest assumptions, compare a richer Walsh-subspace action set against a larger search inside the original 15-action set under matched 100.00-credit budgets, freeze the follow-up policy in Commit 3 (be8c6073, policy ff0c341e..., receipt 18b4f17c...) BEFORE drawing or evaluating a fresh post-freeze cohort in Commit 4, and verify which algebraic certificate checks Axiom Interface 11 validates.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis13_after_freeze_followup.py"
+      ],
+      "test_paths": [
+        "tests/test_synthesis13_budgeted_discovery.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_synthesis13_budgeted_discovery.py",
+      "receipt_path": "logs/synthesis13/commit4_s13_postfreeze_fresh_cohort_results0.json",
+      "receipt_sha256": "eb099240a8555f571f2825c3b20cef762fb0600d2393f0e1bb49023e57ac7236",
+      "assumptions": "Strictly post-freeze follow-up after d590beb7; zero archive files copied into Git; prior Commit 1 (32ee0234..., 2987b1b8...) and Commit 2 (0bf86fb5...) preserved byte-for-byte untouched; Commit 3 frozen in Git at be8c6073 before Commit 4 fresh cohorts were drawn.",
+      "evidence_tier": "POST_FREEZE_CLEAN_REPLAY_ADVERSARIAL_COUNTEREXAMPLES_PRE_FRESH_GIT_FREEZE_AND_AXIOM_IV11",
+      "outcome": "PASS: Verified 43/43 MANIFEST.sha256 entries and all 9 stage sha256 manifests off-repo (Replay passed 37.3s on M3 Pro, policy b7cc94d3...), reconciled contract/observation-access/implementation/pricing differences, executed 5 adversarial challenges breaking reference assumptions (unseen-tariff KeyError; 100% dependence on 4,096-history external certify() veto for all <78-probe modes under samples_costly; >1,000 wrong answers with rank==78, conflicts==0, audited==False on affine 1^(u&1) due to omitting constant monomial 1; global RREF & S-radical span(l1,l2) 0/4,096 vs Walsh (7,30) 2,048/4,096 on <7,u>^(<25,u>&<97,u>); ids[:4] missing 2/48 1-channel drifts = 2,048 wrong answers), verified live AxiomInterface11Bridge (69c6c0ba, IV=11) EXACT_IDENTITY / NOT_EQUIVALENT polynomial certificate checks, froze 28-weight richer-Walsh follow-up policy (ff0c341e...) in Commit 3 (be8c6073) doubling existing Shift-24 diagnostic 2.93% -> 5.85% (vs 2.99% perfect chooser & 3.22% larger search), and on untouched Commit-4 fresh 24 ordinary + 24 shifted machines (0 prior truth collisions, 1,152 schedules = 4,718,592 history runs, 0 C++20 diffs, 0 wrong certs) richer_walsh_actions beat larger_search_original_actions and original_frozen under matched 100-credit budgets: Fresh Shifted Seen 6.06% vs 3.33% larger-search (+2.73 pp [1.51, 4.01], 17W/6T/1L, 19.19 vs 19.94 cands) & 2.66% orig; Fresh Shifted Held-Out 4.54% vs 1.69% larger-search & 1.69% orig (+2.85 pp [1.99, 3.79], 20W/4T/0L); Fresh Ordinary Held-Out 18.38% vs 16.19% larger-search (+2.19 pp [1.16, 3.33], 11W/12T/1L) & 16.06% orig; Fresh Ordinary Seen 25.59% vs 24.69% & 24.21%.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
     }
   ]
 }
