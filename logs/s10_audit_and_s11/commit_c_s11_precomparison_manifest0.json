@@ -1,0 +1,31 @@
+{
+  "frozen_pair_predictions_sha256": "ca0a8b7b38f58f8f7136e3dce02dcb600fa95233e9b4b8ab80e001d1cb6c28ea",
+  "frozen_source_sha256": {
+    "llmopt/math_engine/csrc/synthesis11_kernel.cpp": "9b863d6772657fa47a78e61b4d31aef833a2912f27749a0dcf3ec9053d7a14fd",
+    "llmopt/math_engine/synthesis11_independent_discovery.py": "8459c1934c1f7eaa2f3a975b39312750a0ff7705144480f2b995c640e171d54d",
+    "llmopt/math_engine/synthesis11_isolated_learner_worker.py": "7c62327a67afabdfd898311018e5798e3752541674dfcffd218b7e8ebfc9a4ae",
+    "scratch/leancheck/Synthesis11DiscoveryProofs.lean": "8b6c1d2431e239a12a940385a867fa176568b319c5bd59121d46dfb952fa3c18"
+  },
+  "frozen_triple_joint_sets_sha256": "8daef0ea3ff212a3d39d5a4bbdd00db0986e029c326ce739defe103db1fd454c",
+  "learned_small_world_policy_params": {
+    "ast_cost_penalty": 0.05,
+    "collapse_weight": 1.5,
+    "direct_bonus": 0.85,
+    "min_score_stop": 0.08,
+    "prior_exponent": 2.0
+  },
+  "process_isolation_boundary": {
+    "filesystem_reads_in_worker": 0,
+    "ipc_protocol": "line_delimited_json_rpc_stdin_stdout",
+    "llmopt_imports_in_worker": 0,
+    "shuffled_opaque_tokens_enforced": true,
+    "worker_invocation": "python -I -O synthesis11_isolated_learner_worker.py"
+  },
+  "s11_external_replay_or_findings_opened": false,
+  "schema": "COMMIT_C_SYNTHESIS11_PRECOMPARISON_FREEZE_MANIFEST_V1",
+  "what_grammar_and_catalogs_encode": {
+    "alternate_catalog_24": "24 shuffled plausible auxiliary probes mixing historical parities, XOR difference bridges, unlisted parities, nonlinear conjunction/disjunction probes, and 6+ side-bit decoy probes that correlate only partially and must not be trusted as universal laws.",
+    "boolean_expression_grammar": "Depth <= 2 closed Boolean ASTs over {CONST, VAR, NOT, AND, OR, XOR, EQ} linking constituent inputs X_i and auxiliary catalog probes P_j; encodes zero GF(2)^12 bitmasks, zero plant transition equations, and zero hand-selected special cases.",
+    "primary_catalog_14": "14 shuffled opaque probes corresponding to historical single-parity traffic IDs (supplies single linear parities observed in prior traffic; omits unlisted bridges)."
+  }
+}
