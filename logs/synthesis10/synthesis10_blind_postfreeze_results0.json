@@ -1,0 +1,1141 @@
+{
+  "freeze_verification": {
+    "freeze_intact": true,
+    "manifest_sha256": "c5276c72f731e90052f8f4a17cf31071419ac6feccce7e46fd948470df0df214",
+    "verified_files": 3
+  },
+  "item_4_proofs_refusals_rare_exceptions_and_compound": {
+    "compound_questions_from_undecidable_parts_on_old_records": {
+      "answer_can_settle_while_neither_part_decidable": "YES",
+      "lean_theorem": "Synthesis10Proofs.compoundQuestionsDecidableFromUndecidableParts",
+      "linear_compound_P1_xor_P2_verified_all_4096": "4096/4096",
+      "nonlinear_3way_agreement_P1_eq_P2_eq_P3_verified_all_4096": "4096/4096",
+      "nonlinear_positive_world_fraction": "2048/4096",
+      "part_refusal_witness_pairs": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "scored_on_precommitted_old_episode_records": "256/256",
+      "undecidable_nonlinear_P1_and_P2_refused_with_witness": [
+        0,
+        8
+      ],
+      "undecidable_part_questions": [
+        1,
+        18,
+        47
+      ]
+    },
+    "rare_exception_audit": {
+      "colliding_history_witness_pair": [
+        16,
+        1023
+      ],
+      "rare_flip_worlds_out_of_4096": "4/4096 (0.0977%)",
+      "unsupported_64sample_spotcheck_mismatches": 0,
+      "unsupported_certificate_denied_by_4096_verifier": true
+    }
+  },
+  "item_5_unannounced_traffic_regime_adaptation": {
+    "episodes_per_scenario": 360,
+    "scenarios": {
+      "abrupt_shift": {
+        "hair_trigger_adaptive": {
+          "certified_refusals": 183,
+          "cost_ledger": {
+            "communication_cost": 1260.0,
+            "monitoring_cost": 54.0,
+            "refusal_cost": 1464.0,
+            "replanning_cost": 576.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 4968.0,
+            "verification_cost": 384.0,
+            "versioning_cost": 330.0
+          },
+          "exact_correct": 177,
+          "replans_triggered": 32,
+          "wrong_answers": 0
+        },
+        "hysteresis_cost_gated_adaptive": {
+          "certified_refusals": 182,
+          "cost_ledger": {
+            "communication_cost": 1242.0,
+            "monitoring_cost": 54.0,
+            "refusal_cost": 1456.0,
+            "replanning_cost": 126.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 3942.0,
+            "verification_cost": 84.0,
+            "versioning_cost": 80.0
+          },
+          "exact_correct": 178,
+          "replans_triggered": 7,
+          "wrong_answers": 0
+        },
+        "periodic_rolling_every40": {
+          "certified_refusals": 198,
+          "cost_ledger": {
+            "communication_cost": 1280.0,
+            "monitoring_cost": 54.0,
+            "refusal_cost": 1584.0,
+            "replanning_cost": 144.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 4148.0,
+            "verification_cost": 96.0,
+            "versioning_cost": 90.0
+          },
+          "exact_correct": 162,
+          "replans_triggered": 8,
+          "wrong_answers": 0
+        },
+        "static_frozen": {
+          "certified_refusals": 265,
+          "cost_ledger": {
+            "communication_cost": 1440.0,
+            "monitoring_cost": 0.0,
+            "refusal_cost": 2120.0,
+            "replanning_cost": 0.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 4470.0,
+            "verification_cost": 0.0,
+            "versioning_cost": 10.0
+          },
+          "exact_correct": 95,
+          "replans_triggered": 0,
+          "wrong_answers": 0
+        }
+      },
+      "gradual_drift": {
+        "hair_trigger_adaptive": {
+          "certified_refusals": 167,
+          "cost_ledger": {
+            "communication_cost": 1326.0,
+            "monitoring_cost": 54.0,
+            "refusal_cost": 1336.0,
+            "replanning_cost": 504.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 4746.0,
+            "verification_cost": 336.0,
+            "versioning_cost": 290.0
+          },
+          "exact_correct": 193,
+          "replans_triggered": 28,
+          "wrong_answers": 0
+        },
+        "hysteresis_cost_gated_adaptive": {
+          "certified_refusals": 169,
+          "cost_ledger": {
+            "communication_cost": 1312.0,
+            "monitoring_cost": 54.0,
+            "refusal_cost": 1352.0,
+            "replanning_cost": 90.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 3828.0,
+            "verification_cost": 60.0,
+            "versioning_cost": 60.0
+          },
+          "exact_correct": 191,
+          "replans_triggered": 5,
+          "wrong_answers": 0
+        },
+        "periodic_rolling_every40": {
+          "certified_refusals": 161,
+          "cost_ledger": {
+            "communication_cost": 1360.0,
+            "monitoring_cost": 54.0,
+            "refusal_cost": 1288.0,
+            "replanning_cost": 144.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 3932.0,
+            "verification_cost": 96.0,
+            "versioning_cost": 90.0
+          },
+          "exact_correct": 199,
+          "replans_triggered": 8,
+          "wrong_answers": 0
+        },
+        "static_frozen": {
+          "certified_refusals": 222,
+          "cost_ledger": {
+            "communication_cost": 1440.0,
+            "monitoring_cost": 0.0,
+            "refusal_cost": 1776.0,
+            "replanning_cost": 0.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 4126.0,
+            "verification_cost": 0.0,
+            "versioning_cost": 10.0
+          },
+          "exact_correct": 138,
+          "replans_triggered": 0,
+          "wrong_answers": 0
+        }
+      },
+      "transient_spike": {
+        "hair_trigger_adaptive": {
+          "certified_refusals": 70,
+          "cost_ledger": {
+            "communication_cost": 1440.0,
+            "monitoring_cost": 54.0,
+            "refusal_cost": 560.0,
+            "replanning_cost": 126.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 3244.0,
+            "verification_cost": 84.0,
+            "versioning_cost": 80.0
+          },
+          "exact_correct": 290,
+          "replans_triggered": 7,
+          "wrong_answers": 0
+        },
+        "hysteresis_cost_gated_adaptive": {
+          "certified_refusals": 73,
+          "cost_ledger": {
+            "communication_cost": 1440.0,
+            "monitoring_cost": 54.0,
+            "refusal_cost": 584.0,
+            "replanning_cost": 18.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 3028.0,
+            "verification_cost": 12.0,
+            "versioning_cost": 20.0
+          },
+          "exact_correct": 287,
+          "replans_triggered": 1,
+          "wrong_answers": 0
+        },
+        "periodic_rolling_every40": {
+          "certified_refusals": 73,
+          "cost_ledger": {
+            "communication_cost": 1440.0,
+            "monitoring_cost": 54.0,
+            "refusal_cost": 584.0,
+            "replanning_cost": 144.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 3308.0,
+            "verification_cost": 96.0,
+            "versioning_cost": 90.0
+          },
+          "exact_correct": 287,
+          "replans_triggered": 8,
+          "wrong_answers": 0
+        },
+        "static_frozen": {
+          "certified_refusals": 73,
+          "cost_ledger": {
+            "communication_cost": 1440.0,
+            "monitoring_cost": 0.0,
+            "refusal_cost": 584.0,
+            "replanning_cost": 0.0,
+            "retained_state_cost": 900.0,
+            "total_charged_cost": 2934.0,
+            "verification_cost": 0.0,
+            "versioning_cost": 10.0
+          },
+          "exact_correct": 287,
+          "replans_triggered": 0,
+          "wrong_answers": 0
+        }
+      }
+    }
+  },
+  "item_6_cpp20_warm_throughput_and_formal_checks": {
+    "communication_price_sweep": [
+      {
+        "comm_price_ns_per_transmission": 0.0,
+        "effective_ns_per_episode": {
+          "all_message_12tx_raw_input_matrix_decoder": 1.118,
+          "compiled_4tx_3bit_recorder_plus_lut_decoder": 7.383,
+          "complete_state_12tx_coupled_plant_sim_decoder": 17.593
+        },
+        "fastest_arm": "all_message_12tx_raw_input_matrix_decoder"
+      },
+      {
+        "comm_price_ns_per_transmission": 2.0,
+        "effective_ns_per_episode": {
+          "all_message_12tx_raw_input_matrix_decoder": 25.118,
+          "compiled_4tx_3bit_recorder_plus_lut_decoder": 15.383,
+          "complete_state_12tx_coupled_plant_sim_decoder": 41.593
+        },
+        "fastest_arm": "compiled_4tx_3bit_recorder_plus_lut_decoder"
+      },
+      {
+        "comm_price_ns_per_transmission": 20.0,
+        "effective_ns_per_episode": {
+          "all_message_12tx_raw_input_matrix_decoder": 241.118,
+          "compiled_4tx_3bit_recorder_plus_lut_decoder": 87.383,
+          "complete_state_12tx_coupled_plant_sim_decoder": 257.593
+        },
+        "fastest_arm": "compiled_4tx_3bit_recorder_plus_lut_decoder"
+      },
+      {
+        "comm_price_ns_per_transmission": 200.0,
+        "effective_ns_per_episode": {
+          "all_message_12tx_raw_input_matrix_decoder": 2401.118,
+          "compiled_4tx_3bit_recorder_plus_lut_decoder": 807.383,
+          "complete_state_12tx_coupled_plant_sim_decoder": 2417.593
+        },
+        "fastest_arm": "compiled_4tx_3bit_recorder_plus_lut_decoder"
+      },
+      {
+        "comm_price_ns_per_transmission": 2000.0,
+        "effective_ns_per_episode": {
+          "all_message_12tx_raw_input_matrix_decoder": 24001.118,
+          "compiled_4tx_3bit_recorder_plus_lut_decoder": 8007.383,
+          "complete_state_12tx_coupled_plant_sim_decoder": 24017.593
+        },
+        "fastest_arm": "compiled_4tx_3bit_recorder_plus_lut_decoder"
+      }
+    ],
+    "honest_cpu_vs_communication_reading": "At 0 ns/transmission (single-core register bit-packing), 12-bit raw POPCNT parity executes in ~1-2 ns/episode and beats 6-tick bit-serial state updates; the 4-tx 3-bit compiled recorder crosses over and wins end-to-end latency once inter-sender transmission cost reaches realistic cross-core/bus/RPC latencies (>= 2 ns/tx).",
+    "independent_formal_checks": {
+      "axiom_bridge_compound_cancellation_check": {
+        "axiom_available": false,
+        "backend": "Pending",
+        "reason": "sibling_axiom_build_rel_not_present",
+        "verified_by_axiom": false
+      },
+      "lean4_file": "scratch/leancheck/Synthesis10Proofs.lean",
+      "lean4_sha256": "d8b3f051c2a4aba9633c1ca2bb57f842516042f80511ed8367abc1d46f53cb8f",
+      "lean4_theorem_count": 6,
+      "lean4_theorems": [
+        "indistinguishableHistoriesForceImpossibility",
+        "compoundQuestionsDecidableFromUndecidableParts",
+        "zeroPrivateMemoryOneTxCannotDecideTwoTickParity",
+        "onePrivateBitZeroEarlyTxPigeonholeCollision",
+        "decidableQuestionsClosedUnderPointwiseXor",
+        "zeroQuestionAlwaysDecidable"
+      ]
+    },
+    "setup_and_verification_timings_ns": {
+      "exhaustive_4096_word_cpp20_verification_ns": 129584,
+      "transition_discovery_ns": 16166
+    },
+    "transmissions_per_episode": {
+      "all_message_12tx_raw_input_matrix_decoder": 12.0,
+      "compiled_4tx_3bit_recorder_plus_lut_decoder": 4.0,
+      "complete_state_12tx_coupled_plant_sim_decoder": 12.0
+    },
+    "warm_cpu_compute_only_ns_per_episode": {
+      "all_message_12tx_raw_input_matrix_decoder": 1.118,
+      "compiled_4tx_3bit_recorder_plus_lut_decoder": 7.383,
+      "complete_state_12tx_coupled_plant_sim_decoder": 17.593
+    }
+  },
+  "items_1_2_3_streaming_recorder_and_profiles": {
+    "committed_episode_records_relpath": "logs/synthesis10/synthesis10_committed_episode_records0.json",
+    "committed_episode_records_sha256": "70262f43be0b699e973d47862c954bf4d93ef4bde575974205123bbe246b728d",
+    "five_profiles_x_eight_arms": {
+      "cross_module_joint": {
+        "complete_state_baseline": {
+          "abstention_rate": 0.0,
+          "correct_coverage_rate": 1.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 0,
+            "correct": 4096,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 12,
+            "private_boundary_bits_per_sender": 10,
+            "surviving_shared_bits": 10
+          },
+          "shared_amortized_model_metadata_bytes": 50
+        },
+        "endpoint_coordinates": {
+          "abstention_rate": 0.993896,
+          "correct_coverage_rate": 0.006104,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4071,
+            "correct": 25,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "fixed_transmission_clocks": {
+          "abstention_rate": 0.975586,
+          "correct_coverage_rate": 0.024414,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3996,
+            "correct": 100,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "greedy_compiler": {
+          "abstention_rate": 0.899414,
+          "correct_coverage_rate": 0.100586,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3684,
+            "correct": 412,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "no_private_memory": {
+          "abstention_rate": 0.993896,
+          "correct_coverage_rate": 0.006104,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4071,
+            "correct": 25,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 0,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "raw_coordinates": {
+          "abstention_rate": 1.0,
+          "correct_coverage_rate": 0.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4096,
+            "correct": 0,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "timing_and_span_optimizer": {
+          "abstention_rate": 0.88501,
+          "correct_coverage_rate": 0.11499,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3625,
+            "correct": 471,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "unrestricted_raw_storage": {
+          "abstention_rate": 0.0,
+          "correct_coverage_rate": 1.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 0,
+            "correct": 4096,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 12,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 12
+          },
+          "shared_amortized_model_metadata_bytes": 0
+        }
+      },
+      "familiar_concentrated": {
+        "complete_state_baseline": {
+          "abstention_rate": 0.0,
+          "correct_coverage_rate": 1.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 0,
+            "correct": 4096,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 12,
+            "private_boundary_bits_per_sender": 10,
+            "surviving_shared_bits": 10
+          },
+          "shared_amortized_model_metadata_bytes": 50
+        },
+        "endpoint_coordinates": {
+          "abstention_rate": 0.753418,
+          "correct_coverage_rate": 0.246582,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3086,
+            "correct": 1010,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "fixed_transmission_clocks": {
+          "abstention_rate": 0.711426,
+          "correct_coverage_rate": 0.288574,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 2914,
+            "correct": 1182,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "greedy_compiler": {
+          "abstention_rate": 0.492188,
+          "correct_coverage_rate": 0.507812,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 2016,
+            "correct": 2080,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "no_private_memory": {
+          "abstention_rate": 0.758789,
+          "correct_coverage_rate": 0.241211,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3108,
+            "correct": 988,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 0,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "raw_coordinates": {
+          "abstention_rate": 0.970215,
+          "correct_coverage_rate": 0.029785,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3974,
+            "correct": 122,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "timing_and_span_optimizer": {
+          "abstention_rate": 0.474854,
+          "correct_coverage_rate": 0.525146,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 1945,
+            "correct": 2151,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "unrestricted_raw_storage": {
+          "abstention_rate": 0.0,
+          "correct_coverage_rate": 1.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 0,
+            "correct": 4096,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 12,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 12
+          },
+          "shared_amortized_model_metadata_bytes": 0
+        }
+      },
+      "reversed_priority": {
+        "complete_state_baseline": {
+          "abstention_rate": 0.0,
+          "correct_coverage_rate": 1.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 0,
+            "correct": 4096,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 12,
+            "private_boundary_bits_per_sender": 10,
+            "surviving_shared_bits": 10
+          },
+          "shared_amortized_model_metadata_bytes": 50
+        },
+        "endpoint_coordinates": {
+          "abstention_rate": 0.960938,
+          "correct_coverage_rate": 0.039062,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3936,
+            "correct": 160,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "fixed_transmission_clocks": {
+          "abstention_rate": 0.937988,
+          "correct_coverage_rate": 0.062012,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3842,
+            "correct": 254,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "greedy_compiler": {
+          "abstention_rate": 0.912842,
+          "correct_coverage_rate": 0.087158,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3739,
+            "correct": 357,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "no_private_memory": {
+          "abstention_rate": 0.968994,
+          "correct_coverage_rate": 0.031006,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3969,
+            "correct": 127,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 0,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "raw_coordinates": {
+          "abstention_rate": 0.977783,
+          "correct_coverage_rate": 0.022217,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4005,
+            "correct": 91,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "timing_and_span_optimizer": {
+          "abstention_rate": 0.907227,
+          "correct_coverage_rate": 0.092773,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 3716,
+            "correct": 380,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "unrestricted_raw_storage": {
+          "abstention_rate": 0.0,
+          "correct_coverage_rate": 1.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 0,
+            "correct": 4096,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 12,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 12
+          },
+          "shared_amortized_model_metadata_bytes": 0
+        }
+      },
+      "uniform_all_1023": {
+        "complete_state_baseline": {
+          "abstention_rate": 0.0,
+          "correct_coverage_rate": 1.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 0,
+            "correct": 4096,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 12,
+            "private_boundary_bits_per_sender": 10,
+            "surviving_shared_bits": 10
+          },
+          "shared_amortized_model_metadata_bytes": 50
+        },
+        "endpoint_coordinates": {
+          "abstention_rate": 0.997803,
+          "correct_coverage_rate": 0.002197,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4087,
+            "correct": 9,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "fixed_transmission_clocks": {
+          "abstention_rate": 0.997559,
+          "correct_coverage_rate": 0.002441,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4086,
+            "correct": 10,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "greedy_compiler": {
+          "abstention_rate": 0.995117,
+          "correct_coverage_rate": 0.004883,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4076,
+            "correct": 20,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "no_private_memory": {
+          "abstention_rate": 0.997559,
+          "correct_coverage_rate": 0.002441,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4086,
+            "correct": 10,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 0,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "raw_coordinates": {
+          "abstention_rate": 0.996338,
+          "correct_coverage_rate": 0.003662,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4081,
+            "correct": 15,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "timing_and_span_optimizer": {
+          "abstention_rate": 0.994141,
+          "correct_coverage_rate": 0.005859,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4072,
+            "correct": 24,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "unrestricted_raw_storage": {
+          "abstention_rate": 0.0,
+          "correct_coverage_rate": 1.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 0,
+            "correct": 4096,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 12,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 12
+          },
+          "shared_amortized_model_metadata_bytes": 0
+        }
+      },
+      "unlisted_novel_parities": {
+        "complete_state_baseline": {
+          "abstention_rate": 0.0,
+          "correct_coverage_rate": 1.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 0,
+            "correct": 4096,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 12,
+            "private_boundary_bits_per_sender": 10,
+            "surviving_shared_bits": 10
+          },
+          "shared_amortized_model_metadata_bytes": 50
+        },
+        "endpoint_coordinates": {
+          "abstention_rate": 1.0,
+          "correct_coverage_rate": 0.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4096,
+            "correct": 0,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "fixed_transmission_clocks": {
+          "abstention_rate": 0.99585,
+          "correct_coverage_rate": 0.00415,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4079,
+            "correct": 17,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "greedy_compiler": {
+          "abstention_rate": 0.986328,
+          "correct_coverage_rate": 0.013672,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4040,
+            "correct": 56,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "no_private_memory": {
+          "abstention_rate": 1.0,
+          "correct_coverage_rate": 0.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4096,
+            "correct": 0,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 0,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "raw_coordinates": {
+          "abstention_rate": 0.995117,
+          "correct_coverage_rate": 0.004883,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4076,
+            "correct": 20,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "timing_and_span_optimizer": {
+          "abstention_rate": 0.982178,
+          "correct_coverage_rate": 0.017822,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 4023,
+            "correct": 73,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 4,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 3
+          },
+          "shared_amortized_model_metadata_bytes": 168
+        },
+        "unrestricted_raw_storage": {
+          "abstention_rate": 0.0,
+          "correct_coverage_rate": 1.0,
+          "error_rate": 0.0,
+          "exact_counts": {
+            "abstained": 0,
+            "correct": 4096,
+            "errors": 0,
+            "heldout_worlds_100pct_error_free": 4096,
+            "total_queries": 4096
+          },
+          "per_episode_cost": {
+            "max_transmissions": 12,
+            "private_boundary_bits_per_sender": 1,
+            "surviving_shared_bits": 12
+          },
+          "shared_amortized_model_metadata_bytes": 0
+        }
+      }
+    },
+    "message_budget_sweep_familiar_profile": [
+      {
+        "max_tx_budget": 0,
+        "mean_familiar_exact_coverage": 0.0,
+        "surviving_shared_bits": 3
+      },
+      {
+        "max_tx_budget": 1,
+        "mean_familiar_exact_coverage": 0.24,
+        "surviving_shared_bits": 3
+      },
+      {
+        "max_tx_budget": 2,
+        "mean_familiar_exact_coverage": 0.295,
+        "surviving_shared_bits": 3
+      },
+      {
+        "max_tx_budget": 3,
+        "mean_familiar_exact_coverage": 0.543333,
+        "surviving_shared_bits": 3
+      },
+      {
+        "max_tx_budget": 4,
+        "mean_familiar_exact_coverage": 0.596667,
+        "surviving_shared_bits": 3
+      },
+      {
+        "max_tx_budget": 5,
+        "mean_familiar_exact_coverage": 0.62,
+        "surviving_shared_bits": 3
+      },
+      {
+        "max_tx_budget": 6,
+        "mean_familiar_exact_coverage": 0.7,
+        "surviving_shared_bits": 3
+      }
+    ],
+    "subspace_catalog_stats": {
+      "catalog_sha256": "86e31767b9dee8ab6c19bde7ae5063c067cb31796f75f0ebdb8f686465bcb11e",
+      "dim2_min_tx_histogram": {
+        "2": 273,
+        "3": 342,
+        "4": 36
+      },
+      "dim3_min_tx_histogram": {
+        "3": 423,
+        "4": 804,
+        "5": 168
+      },
+      "total_dim_le_3_subspaces_in_GF2_6": 2110
+    },
+    "supplied_primitives_and_adaptation_taxonomy": {
+      "across_episode_adaptation": "Updates model_version_id between episodes from revealed past question_ids only (Item 5).",
+      "fixed_schedule": "Tick transmission mask and XOR weights fixed by immutable model_version_id (0 timing-channel bits; scheduled zeroes counted).",
+      "input_dependent_decisions": {
+        "fixed_schedule_implicit_timing_channel_bits": 0,
+        "fixed_schedule_zeroes_counted": true,
+        "honest_clock_tagged_cost_per_event_pulse_bits": 4,
+        "uncharged_event_triggered_2pulse_distinct_patterns_over_6ticks": 22,
+        "verdict": "Event-triggered input-dependent sends exceed the 3-shared-bit cutoff on a single pulse (1 payload bit + 3 tick-clock bits = 4 bits > 3) once timing channels are honestly charged; version-bound fixed schedules carry 0 timing-channel overhead."
+      },
+      "supplied_primitives": [
+        "1_bit_private_xor_latch_per_sender",
+        "1_bit_scheduled_linear_tx_per_sender_tick",
+        "3_bit_shared_collector_xor_accumulator",
+        "8_entry_certified_late_lut_and_colliding_pair_refusal"
+      ]
+    }
+  },
+  "receipt_version": "S10_UNMODIFIED_BLIND_POSTFREEZE_RESULTS_V1",
+  "total_wall_ms": 1309.94
+}
