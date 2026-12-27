@@ -142,3 +142,6 @@ name = "Synthesis06And07Proofs"
 
 [[lean_lib]]
 name = "Synthesis08And09Proofs"
+
+[[lean_lib]]
+name = "Synthesis10Proofs"

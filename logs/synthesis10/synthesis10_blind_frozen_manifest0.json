@@ -1,0 +1,43 @@
+{
+  "frozen_contract_and_budgets": {
+    "comparison_arms": [
+      "timing_and_span_optimizer",
+      "greedy_compiler",
+      "fixed_transmission_clocks",
+      "endpoint_coordinates",
+      "raw_coordinates",
+      "no_private_memory",
+      "unrestricted_raw_storage",
+      "complete_state_baseline"
+    ],
+    "deck_size": 16,
+    "eval_episodes_per_system_precommitted": 256,
+    "external_bits_per_side_per_tick": 1,
+    "modules": "2 anonymous coupled 5-bit modules",
+    "primary_total_transmission_budget": 4,
+    "private_bits_crossing_tick_boundary_per_sender_max": 1,
+    "profiles": [
+      "familiar_concentrated",
+      "reversed_priority",
+      "unlisted_novel_parities",
+      "cross_module_joint",
+      "uniform_all_1023"
+    ],
+    "surviving_shared_bits_cutoff": 3,
+    "ticks": 6,
+    "transmissions_per_sender_per_tick_max": 1
+  },
+  "frozen_source_sha256": {
+    "llmopt/math_engine/csrc/synthesis10_kernel.cpp": "66a07670c583bf6749a12cf513f69a63bceb0be02cd0dd3a9db14e58589e1e51",
+    "llmopt/math_engine/synthesis10_question_late.py": "6500dde9029bf448dbb165d6b74f351dcbcc0bcb663ccd4ed0b955bd789d8bdf",
+    "scratch/leancheck/Synthesis10Proofs.lean": "d8b3f051c2a4aba9633c1ca2bb57f842516042f80511ed8367abc1d46f53cb8f"
+  },
+  "manifest_version": "S10_BLIND_PRE_INSPECTION_FREEZE_V1",
+  "pinned_exact_2110_subspace_catalog_sha256": "86e31767b9dee8ab6c19bde7ae5063c067cb31796f75f0ebdb8f686465bcb11e",
+  "prior_exposure_disclosure": {
+    "author_prior_phases": "PHASE_S_THROUGH_SYNTHESIS_09_AUTHOR",
+    "s09_recommendation_note_seen": "Synthesis09_Findings.md closing 3-sentence recommendation mentioning late-arriving questions; Carbon_Synthesis_10.md 16-line prompt read.",
+    "sealed_synthesis10_replay_zip_outer_sha256": "c66a6c6e7cdce12b7346ac2cd0fb1a727197f49e369cd505935d0b8d192e94bb",
+    "synthesis10_replay_zip_opened_or_listed": false
+  }
+}
