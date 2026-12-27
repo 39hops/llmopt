@@ -1,0 +1,490 @@
+{
+  "commit1_prereveal_receipt_sha256": "68071c02ae63205acdd73645cab1cb038e7571ef1587580f2f6c55a027fc70fe",
+  "item1_and_item6_sparse_calibration_certification_threshold": {
+    "regime1_promise_free_nonlinear_plants_4_of_4096_exceptions": {
+      "1024": {
+        "promise_free_certified_record_question_cells": 0,
+        "promise_free_completeness_gated_false_certificates": 0,
+        "unguarded_empirical_false_certificates": 16
+      },
+      "2048": {
+        "promise_free_certified_record_question_cells": 0,
+        "promise_free_completeness_gated_false_certificates": 0,
+        "unguarded_empirical_false_certificates": 16
+      },
+      "256": {
+        "promise_free_certified_record_question_cells": 0,
+        "promise_free_completeness_gated_false_certificates": 0,
+        "unguarded_empirical_false_certificates": 32
+      },
+      "4095": {
+        "promise_free_certified_record_question_cells": 0,
+        "promise_free_completeness_gated_false_certificates": 0,
+        "unguarded_empirical_false_certificates": 16
+      },
+      "4096": {
+        "promise_free_certified_record_question_cells": 112,
+        "promise_free_completeness_gated_false_certificates": 0,
+        "unguarded_empirical_false_certificates": 0
+      },
+      "64": {
+        "promise_free_certified_record_question_cells": 0,
+        "promise_free_completeness_gated_false_certificates": 0,
+        "unguarded_empirical_false_certificates": 32
+      }
+    },
+    "regime2_gf2_affine_late_question_certification": {
+      "active_12_missing_1_basis_dir": {
+        "calibration_histories": 12,
+        "certification_right_retained_rate": 0.0,
+        "certification_right_retained_trials": 0,
+        "rank12_gated_false_certificates": 0,
+        "sampling_strategy": "active_basis",
+        "trials": 50,
+        "unguarded_empirical_false_certificates": 4430
+      },
+      "active_13_full_affine_basis": {
+        "calibration_histories": 13,
+        "certification_right_retained_rate": 1.0,
+        "certification_right_retained_trials": 50,
+        "rank12_gated_false_certificates": 0,
+        "sampling_strategy": "active_basis",
+        "trials": 50,
+        "unguarded_empirical_false_certificates": 4265
+      },
+      "random_13_iid": {
+        "calibration_histories": 13,
+        "certification_right_retained_rate": 0.3,
+        "certification_right_retained_trials": 15,
+        "rank12_gated_false_certificates": 0,
+        "sampling_strategy": "iid_random",
+        "trials": 50,
+        "unguarded_empirical_false_certificates": 3836
+      },
+      "random_16_iid": {
+        "calibration_histories": 16,
+        "certification_right_retained_rate": 0.86,
+        "certification_right_retained_trials": 43,
+        "rank12_gated_false_certificates": 0,
+        "sampling_strategy": "iid_random",
+        "trials": 50,
+        "unguarded_empirical_false_certificates": 2805
+      },
+      "random_20_iid": {
+        "calibration_histories": 20,
+        "certification_right_retained_rate": 1.0,
+        "certification_right_retained_trials": 50,
+        "rank12_gated_false_certificates": 0,
+        "sampling_strategy": "iid_random",
+        "trials": 50,
+        "unguarded_empirical_false_certificates": 1698
+      },
+      "random_24_iid": {
+        "calibration_histories": 24,
+        "certification_right_retained_rate": 1.0,
+        "certification_right_retained_trials": 50,
+        "rank12_gated_false_certificates": 0,
+        "sampling_strategy": "iid_random",
+        "trials": 50,
+        "unguarded_empirical_false_certificates": 903
+      },
+      "random_32_iid": {
+        "calibration_histories": 32,
+        "certification_right_retained_rate": 1.0,
+        "certification_right_retained_trials": 50,
+        "rank12_gated_false_certificates": 0,
+        "sampling_strategy": "iid_random",
+        "trials": 50,
+        "unguarded_empirical_false_certificates": 353
+      },
+      "random_64_iid": {
+        "calibration_histories": 64,
+        "certification_right_retained_rate": 1.0,
+        "certification_right_retained_trials": 50,
+        "rank12_gated_false_certificates": 0,
+        "sampling_strategy": "iid_random",
+        "trials": 50,
+        "unguarded_empirical_false_certificates": 0
+      },
+      "random_8": {
+        "calibration_histories": 8,
+        "certification_right_retained_rate": 0.0,
+        "certification_right_retained_trials": 0,
+        "rank12_gated_false_certificates": 0,
+        "sampling_strategy": "iid_random",
+        "trials": 50,
+        "unguarded_empirical_false_certificates": 6351
+      }
+    },
+    "regime3_anonymous_endpoint_class_only_sparse_redesign": {
+      "1024": {
+        "calibration_histories": 1024,
+        "collision_gated_certification_retained_machines": 10,
+        "collision_gated_suboptimal_when_retained": 0,
+        "collision_gated_true_minimax_halved_when_retained": 10,
+        "unguarded_kernel_contaminated_suboptimal_machines": 0,
+        "unguarded_true_minimax_halved_machines": 10,
+        "upgradable_machines_tested": 10
+      },
+      "128": {
+        "calibration_histories": 128,
+        "collision_gated_certification_retained_machines": 2,
+        "collision_gated_suboptimal_when_retained": 0,
+        "collision_gated_true_minimax_halved_when_retained": 2,
+        "unguarded_kernel_contaminated_suboptimal_machines": 0,
+        "unguarded_true_minimax_halved_machines": 10,
+        "upgradable_machines_tested": 10
+      },
+      "16": {
+        "calibration_histories": 16,
+        "collision_gated_certification_retained_machines": 0,
+        "collision_gated_suboptimal_when_retained": 0,
+        "collision_gated_true_minimax_halved_when_retained": 0,
+        "unguarded_kernel_contaminated_suboptimal_machines": 5,
+        "unguarded_true_minimax_halved_machines": 5,
+        "upgradable_machines_tested": 10
+      },
+      "256": {
+        "calibration_histories": 256,
+        "collision_gated_certification_retained_machines": 10,
+        "collision_gated_suboptimal_when_retained": 0,
+        "collision_gated_true_minimax_halved_when_retained": 10,
+        "unguarded_kernel_contaminated_suboptimal_machines": 0,
+        "unguarded_true_minimax_halved_machines": 10,
+        "upgradable_machines_tested": 10
+      },
+      "32": {
+        "calibration_histories": 32,
+        "collision_gated_certification_retained_machines": 0,
+        "collision_gated_suboptimal_when_retained": 0,
+        "collision_gated_true_minimax_halved_when_retained": 0,
+        "unguarded_kernel_contaminated_suboptimal_machines": 4,
+        "unguarded_true_minimax_halved_machines": 6,
+        "upgradable_machines_tested": 10
+      },
+      "512": {
+        "calibration_histories": 512,
+        "collision_gated_certification_retained_machines": 10,
+        "collision_gated_suboptimal_when_retained": 0,
+        "collision_gated_true_minimax_halved_when_retained": 10,
+        "unguarded_kernel_contaminated_suboptimal_machines": 0,
+        "unguarded_true_minimax_halved_machines": 10,
+        "upgradable_machines_tested": 10
+      },
+      "64": {
+        "calibration_histories": 64,
+        "collision_gated_certification_retained_machines": 0,
+        "collision_gated_suboptimal_when_retained": 0,
+        "collision_gated_true_minimax_halved_when_retained": 0,
+        "unguarded_kernel_contaminated_suboptimal_machines": 2,
+        "unguarded_true_minimax_halved_machines": 8,
+        "upgradable_machines_tested": 10
+      }
+    },
+    "three_regime_threshold_summary": {
+      "1_promise_free_nonlinear_threshold": "N = 4,096 (100% domain coverage): omitting even 1 history (N = 4,095) loses unconditional certification right on nonlinear carry-exception / spike systems.",
+      "2_gf2_affine_promise_named_late_question_threshold": "N = 13 affinely independent histories (u_0 + 12 basis directions, affine_diff_rank == 12): N <= 12 loses certification right on 100% of trials (50% false certificates on orthogonal parities if unguarded); under i.i.d. random draws, 13-16 samples frequently miss rank 12.",
+      "3_gf2_affine_promise_anonymous_ep_class_only_redesign_threshold": "Anonymous birthday-collision kernel threshold: at N = 16..64, random samples rarely yield enough endpoint collisions (P_collide = 3/4095 on rank-10) to span ker(F), causing unguarded anonymous learners to pick ker(F)-contaminated splits; half-split collision gating withholds redesign certification until ker(F) collisions stabilize (N >= 256..512)."
+    }
+  },
+  "item5_full_histories_demand_streams_safety_and_zeroshot": {
+    "actual_s10_demand_streams_on_23_subrank_systems": {
+      "forgetting_losses": 0,
+      "full_48_machine_fleet_usual_hits": {
+        "old_s10_learned": 67658,
+        "stage2a_learned_reg": 67658,
+        "stage2a_single_copy": 67658,
+        "stage2b_full_4tx": 67658
+      },
+      "full_48_machine_fleet_usual_rates": {
+        "old_s10_learned": 0.344126,
+        "stage2a_learned_reg": 0.344126,
+        "stage2a_single_copy": 0.344126,
+        "stage2b_full_4tx": 0.344126
+      },
+      "hits_by_arm_and_stream": {
+        "old_s10_learned": {
+          "any": 638,
+          "cross": 549,
+          "reversed": 3782,
+          "unlisted": 1256,
+          "usual": 27713
+        },
+        "stage2a_learned_reg": {
+          "any": 792,
+          "cross": 549,
+          "reversed": 3782,
+          "unlisted": 1477,
+          "usual": 27713
+        },
+        "stage2a_single_copy": {
+          "any": 780,
+          "cross": 549,
+          "reversed": 3782,
+          "unlisted": 1477,
+          "usual": 27713
+        },
+        "stage2b_full_4tx": {
+          "any": 831,
+          "cross": 573,
+          "reversed": 3782,
+          "unlisted": 1477,
+          "usual": 27713
+        }
+      },
+      "queries_per_stream": 94208,
+      "rates_by_arm_and_stream": {
+        "old_s10_learned": {
+          "any": 0.006772,
+          "cross": 0.005828,
+          "reversed": 0.040145,
+          "unlisted": 0.013332,
+          "usual": 0.294168
+        },
+        "stage2a_learned_reg": {
+          "any": 0.008407,
+          "cross": 0.005828,
+          "reversed": 0.040145,
+          "unlisted": 0.015678,
+          "usual": 0.294168
+        },
+        "stage2a_single_copy": {
+          "any": 0.00828,
+          "cross": 0.005828,
+          "reversed": 0.040145,
+          "unlisted": 0.015678,
+          "usual": 0.294168
+        },
+        "stage2b_full_4tx": {
+          "any": 0.008821,
+          "cross": 0.006082,
+          "reversed": 0.040145,
+          "unlisted": 0.015678,
+          "usual": 0.294168
+        }
+      },
+      "wrong_emissions": 0
+    },
+    "cohort_exhaustive_and_predicate_evaluations": {
+      "cohort_a_s10_23_subrank_systems": {
+        "arms": {
+          "old_baseline": {
+            "all_1023_parity_certified_history_pairs": 643072,
+            "all_1023_parity_exact_rate": 0.006673,
+            "conjunctions_24_certified_history_pairs": 108544,
+            "conjunctions_24_exact_rate": 0.048007,
+            "unfamiliar_16_certified_history_pairs": 15360,
+            "unfamiliar_16_exact_rate": 0.01019
+          },
+          "stage2a_learned_reg": {
+            "all_1023_parity_certified_history_pairs": 790528,
+            "all_1023_parity_exact_rate": 0.008203,
+            "conjunctions_24_certified_history_pairs": 114688,
+            "conjunctions_24_exact_rate": 0.050725,
+            "unfamiliar_16_certified_history_pairs": 17408,
+            "unfamiliar_16_exact_rate": 0.011549
+          },
+          "stage2a_single_copy": {
+            "all_1023_parity_certified_history_pairs": 774144,
+            "all_1023_parity_exact_rate": 0.008033,
+            "conjunctions_24_certified_history_pairs": 114688,
+            "conjunctions_24_exact_rate": 0.050725,
+            "unfamiliar_16_certified_history_pairs": 17408,
+            "unfamiliar_16_exact_rate": 0.011549
+          },
+          "stage2b_full_4tx": {
+            "all_1023_parity_certified_history_pairs": 823296,
+            "all_1023_parity_exact_rate": 0.008543,
+            "conjunctions_24_certified_history_pairs": 116736,
+            "conjunctions_24_exact_rate": 0.05163,
+            "unfamiliar_16_certified_history_pairs": 17408,
+            "unfamiliar_16_exact_rate": 0.011549
+          }
+        },
+        "machines": 23
+      },
+      "cohort_b_fresh_unfiltered_transfer_24": {
+        "arms": {
+          "old_baseline": {
+            "all_1023_parity_certified_history_pairs": 524288,
+            "all_1023_parity_exact_rate": 0.005213,
+            "conjunctions_24_certified_history_pairs": 78848,
+            "conjunctions_24_exact_rate": 0.03342,
+            "unfamiliar_16_certified_history_pairs": 13312,
+            "unfamiliar_16_exact_rate": 0.008464
+          },
+          "stage2a_learned_reg": {
+            "all_1023_parity_certified_history_pairs": 589824,
+            "all_1023_parity_exact_rate": 0.005865,
+            "conjunctions_24_certified_history_pairs": 91136,
+            "conjunctions_24_exact_rate": 0.038628,
+            "unfamiliar_16_certified_history_pairs": 18432,
+            "unfamiliar_16_exact_rate": 0.011719
+          },
+          "stage2a_single_copy": {
+            "all_1023_parity_certified_history_pairs": 589824,
+            "all_1023_parity_exact_rate": 0.005865,
+            "conjunctions_24_certified_history_pairs": 91136,
+            "conjunctions_24_exact_rate": 0.038628,
+            "unfamiliar_16_certified_history_pairs": 18432,
+            "unfamiliar_16_exact_rate": 0.011719
+          },
+          "stage2b_full_4tx": {
+            "all_1023_parity_certified_history_pairs": 606208,
+            "all_1023_parity_exact_rate": 0.006028,
+            "conjunctions_24_certified_history_pairs": 87040,
+            "conjunctions_24_exact_rate": 0.036892,
+            "unfamiliar_16_certified_history_pairs": 18432,
+            "unfamiliar_16_exact_rate": 0.011719
+          }
+        },
+        "machines": 24
+      },
+      "cohort_c1_local_own_s10_clocks_16": {
+        "arms": {
+          "old_baseline": {
+            "all_1023_parity_certified_history_pairs": 237568,
+            "all_1023_parity_exact_rate": 0.003543,
+            "conjunctions_24_certified_history_pairs": 32768,
+            "conjunctions_24_exact_rate": 0.020833,
+            "unfamiliar_16_certified_history_pairs": 3072,
+            "unfamiliar_16_exact_rate": 0.00293
+          },
+          "stage2a_learned_reg": {
+            "all_1023_parity_certified_history_pairs": 335872,
+            "all_1023_parity_exact_rate": 0.00501,
+            "conjunctions_24_certified_history_pairs": 38912,
+            "conjunctions_24_exact_rate": 0.02474,
+            "unfamiliar_16_certified_history_pairs": 4096,
+            "unfamiliar_16_exact_rate": 0.003906
+          },
+          "stage2a_single_copy": {
+            "all_1023_parity_certified_history_pairs": 335872,
+            "all_1023_parity_exact_rate": 0.00501,
+            "conjunctions_24_certified_history_pairs": 38912,
+            "conjunctions_24_exact_rate": 0.02474,
+            "unfamiliar_16_certified_history_pairs": 4096,
+            "unfamiliar_16_exact_rate": 0.003906
+          },
+          "stage2b_full_4tx": {
+            "all_1023_parity_certified_history_pairs": 688128,
+            "all_1023_parity_exact_rate": 0.010264,
+            "conjunctions_24_certified_history_pairs": 61440,
+            "conjunctions_24_exact_rate": 0.039062,
+            "unfamiliar_16_certified_history_pairs": 13824,
+            "unfamiliar_16_exact_rate": 0.013184
+          }
+        },
+        "machines": 16
+      },
+      "cohort_c2_local_own_s10_optimizer_16": {
+        "arms": {
+          "old_baseline": {
+            "all_1023_parity_certified_history_pairs": 376832,
+            "all_1023_parity_exact_rate": 0.005621,
+            "conjunctions_24_certified_history_pairs": 55296,
+            "conjunctions_24_exact_rate": 0.035156,
+            "unfamiliar_16_certified_history_pairs": 4096,
+            "unfamiliar_16_exact_rate": 0.003906
+          },
+          "stage2a_learned_reg": {
+            "all_1023_parity_certified_history_pairs": 458752,
+            "all_1023_parity_exact_rate": 0.006843,
+            "conjunctions_24_certified_history_pairs": 65536,
+            "conjunctions_24_exact_rate": 0.041667,
+            "unfamiliar_16_certified_history_pairs": 6144,
+            "unfamiliar_16_exact_rate": 0.005859
+          },
+          "stage2a_single_copy": {
+            "all_1023_parity_certified_history_pairs": 458752,
+            "all_1023_parity_exact_rate": 0.006843,
+            "conjunctions_24_certified_history_pairs": 65536,
+            "conjunctions_24_exact_rate": 0.041667,
+            "unfamiliar_16_certified_history_pairs": 6144,
+            "unfamiliar_16_exact_rate": 0.005859
+          },
+          "stage2b_full_4tx": {
+            "all_1023_parity_certified_history_pairs": 491520,
+            "all_1023_parity_exact_rate": 0.007331,
+            "conjunctions_24_certified_history_pairs": 61440,
+            "conjunctions_24_exact_rate": 0.039062,
+            "unfamiliar_16_certified_history_pairs": 6144,
+            "unfamiliar_16_exact_rate": 0.005859
+          }
+        },
+        "machines": 16
+      },
+      "cohort_c3_fresh_no_spare_space_8": {
+        "arms": {
+          "old_baseline": {
+            "all_1023_parity_certified_history_pairs": 360448,
+            "all_1023_parity_exact_rate": 0.010753,
+            "conjunctions_24_certified_history_pairs": 67584,
+            "conjunctions_24_exact_rate": 0.085938,
+            "unfamiliar_16_certified_history_pairs": 15360,
+            "unfamiliar_16_exact_rate": 0.029297
+          },
+          "stage2a_learned_reg": {
+            "all_1023_parity_certified_history_pairs": 360448,
+            "all_1023_parity_exact_rate": 0.010753,
+            "conjunctions_24_certified_history_pairs": 67584,
+            "conjunctions_24_exact_rate": 0.085938,
+            "unfamiliar_16_certified_history_pairs": 15360,
+            "unfamiliar_16_exact_rate": 0.029297
+          },
+          "stage2a_single_copy": {
+            "all_1023_parity_certified_history_pairs": 360448,
+            "all_1023_parity_exact_rate": 0.010753,
+            "conjunctions_24_certified_history_pairs": 67584,
+            "conjunctions_24_exact_rate": 0.085938,
+            "unfamiliar_16_certified_history_pairs": 15360,
+            "unfamiliar_16_exact_rate": 0.029297
+          },
+          "stage2b_full_4tx": {
+            "all_1023_parity_certified_history_pairs": 360448,
+            "all_1023_parity_exact_rate": 0.010753,
+            "conjunctions_24_certified_history_pairs": 67584,
+            "conjunctions_24_exact_rate": 0.085938,
+            "unfamiliar_16_certified_history_pairs": 15360,
+            "unfamiliar_16_exact_rate": 0.029297
+          }
+        },
+        "machines": 8
+      }
+    },
+    "cpp20_vs_independent_python_simulator": {
+      "discrepancies": 0,
+      "total_history_executions_cross_checked": 1425408
+    },
+    "five_safety_and_invariance_confirmations": {
+      "forgetting_violations": 0,
+      "invalid_input_control_batteries_passed": 348,
+      "label_permutation_mismatches": 0,
+      "label_permutation_trials_checked": 12,
+      "local_refusal_witness_validity_rate": 1.0,
+      "local_refusal_witnesses_checked": 139969,
+      "unreachable_record_slots_rejected": 778,
+      "unreachable_record_slots_tested": 778,
+      "valid_local_refusal_witnesses": 139969,
+      "wrong_per_record_certified_answers": 0
+    },
+    "zero_shot_reuse_vs_per_machine_refitting_on_unfiltered_transfer_24": {
+      "per_machine_refit_stage2a_upgraded_out_of_24": 4,
+      "per_machine_refit_stage2b_upgraded_out_of_24": 5,
+      "zero_shot_stage2a_additive_xor01_upgraded_out_of_24": 2,
+      "zero_shot_stage2a_additive_xor01_zero_forgetting_safe_out_of_24": 24,
+      "zero_shot_stage2b_full_schedule_forgetting_failures_out_of_24": 24,
+      "zero_shot_stage2b_full_schedule_upgraded_and_safe_out_of_24": 0,
+      "zero_shot_stage2b_full_schedule_zero_forgetting_safe_out_of_24": 0
+    }
+  },
+  "open_limits_and_honest_negatives": [
+    "13/23 S10 sub-rank-3 systems cannot reduce worst remaining endpoints below 2^(r-2) under (p_A=1, p_B=1, C=3, tx<=4) with zero forgetting \u2014 proved impossible even for arbitrary deterministic nonlinear strategies (9 by 4-tx (2,2) rectangle rigidity across all p_A,p_B<=6; 4 by exhaustive 1-private-bit Myhill-Nerode closure).",
+    "8/8 fresh saturated 3-bit machines (no spare collector space) admit 0 strict zero-forgetting refinement at C=3 (bijection rigidity), requiring C>=4.",
+    "Zero-shot cross-machine reuse of full Stage 2B sender schedules violates zero-forgetting on unseen machines whose old records depend on different stream ticks, whereas per-machine refitting and Stage 2A additive spare-bit reuse preserve 0 forgetting across 24/24 transfer machines.",
+    "Under anonymous endpoint_class_id calibration without endpoint bit coordinates, sparse samples N <= 64 lack sufficient birthday collisions (3/4095 per pair on rank-10) to identify ker(F), requiring collision-completeness gating (N >= 256..512) or active kernel probing."
+  ],
+  "s12_reference_archive_or_findings_opened_before_commit2": false,
+  "schema": "SYNTHESIS12_COMMIT2_POSTFREEZE_EVALUATION_AND_SPARSE_THRESHOLD_V1",
+  "total_commit2_wall_ms": 18745.34
+}
