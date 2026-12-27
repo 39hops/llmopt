@@ -3502,6 +3502,29 @@
       "classification": "failed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS12_POSTFREEZE_REPLAY_CHALLENGES_AND_CALIBRATION_CLIFF",
+      "theme": "memory",
+      "subtheme": "postfreeze_synthesis12_replay_numpy_nep50_failure_unchecked_partition_cost_and_sparse_cliff",
+      "phase": "SYNTHESIS_12",
+      "requested_experiment": "After pushing the unexposed independent Synthesis 12 freeze at 9f93287fb3e5b327698d1258b1cb0cd8b790b3aa (Commit 1 c93fd1ea / 68071c02..., Commit 2 6a51069b / dc6195a7...), reproduce Synthesis12_Replay.zip (fb50ea14...), keep failed out-of-the-box tests visible, challenge its search/bound/decoder assumptions, quantify the sparse-calibration certification cliff across the 23 systems, and reconcile all metrics with Commit 1 & Commit 2.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis12_postfreeze_comparison.py",
+        "llmopt/math_engine/synthesis12_isolated_redesign_worker.py"
+      ],
+      "test_paths": [
+        "tests/test_synthesis12_question_free_redesign.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_synthesis12_question_free_redesign.py",
+      "receipt_path": "logs/synthesis12/commit3_s12_postfreeze_comparison0.json",
+      "receipt_sha256": "91b4a4479a0a16572be595415fe5c66dcd0fad8b2ea0c0970833e4812012ba3d",
+      "assumptions": "Strictly post-freeze comparison after 9f93287f; zero archive files copied into Git; prior Commit 1 (68071c02...) and Commit 2 (dc6195a7...) receipts preserved byte-for-byte untouched.",
+      "evidence_tier": "POST_FREEZE_EXACT_REPLAY_AND_ADVERSARIAL_COUNTEREXAMPLE_VERIFICATION",
+      "outcome": "PASS: Verified 31/31 SHA256SUMS entries off-repo, exposed two out-of-the-box test failures in unmodified Synthesis12_Replay.zip (s12/native.py:69 OverflowError under NumPy 2.5.1 NEP-50 uint8 coercion of -1, verified 7/7 end.sha256 matches once explicitly typed int8; s12/replay.py:3 aborting under python -O across 31 removable asserts), reproduced all 752 programs and every headline table (Original 23: 157 -> 193 [9/23] -> 201 [10/23] -> 205 [11/23, Machine 21 q78] -> 245 [14/23] -> 337 [23/23], 323/256 random, 9+4 cuts; Fresh 48 = 24 sat + 24 spare: 116 -> 144 -> 148 -> 148 -> 172 -> 256, 405/512 random, 12+4 cuts), proved via executable anonymous-partition counterexample (peak=10) that s12/search.py:compile_one omits partition_cost(y,z_new) and picks peak=8 (tx=3) over optimal peak=5 (tx=3) whereas Commit 1's isolated worker recovers peak=5, quantified the 3-way sparse calibration cliff (4,096 promise-free; 12 active unit probes / rank-12 WITH linear domain completion [0 false certs vs 85-818 naive empirical false certs even at rank 12!]; N >= 256 collision-only anonymous partition), and pinpointed the single tied-subspace machine (Machine 9: [1856,131,60] vs [1987,60,28], both 128->64 & +8 atoms) explaining Commit 2's +24 cross-module (573 vs 549) & +1 uniform (831 vs 830) hits.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
     }
   ]
 }

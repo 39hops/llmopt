@@ -13,6 +13,11 @@ from llmopt.math_engine.synthesis12_postreveal_evaluation import (
     VerifiedRecordPredicateDecoder,
     independent_python_bit_serial_simulator_4096,
 )
+from llmopt.math_engine.synthesis12_postfreeze_comparison import (
+    COMMIT2_POSTREVEAL_SHA256,
+    S12_ARCHIVE_OUTER_SHA256,
+    S12_COMMIT3_COMPARISON_PATH,
+)
 from llmopt.math_engine.synthesis12_prereveal_redesign import (
     S12_CPP_SRC_PATH,
     S12_LEAN_PATH,
@@ -154,6 +159,65 @@ def test_s12_commit1_and_commit2_receipts_bounds_safety_and_privacy() -> None:
             )
         _check(u_tok not in txt and h_tok not in txt, f"Privacy leak in {rel}")
 
-    for jp in (S12_PREREVEAL_RECEIPT_PATH, S12_POSTREVEAL_EVAL_PATH):
+    for jp in (S12_PREREVEAL_RECEIPT_PATH, S12_POSTREVEAL_EVAL_PATH, S12_COMMIT3_COMPARISON_PATH):
         jtxt = jp.read_text(encoding="utf-8")
         _check(u_tok not in jtxt and h_tok not in jtxt, f"Privacy leak in {jp.name}")
+
+
+def test_s12_commit3_postfreeze_replay_and_challenges() -> None:
+    _check(S12_COMMIT3_COMPARISON_PATH.is_file(), "Missing Commit 3 post-freeze comparison receipt")
+    c2_sha = hashlib.sha256(S12_POSTREVEAL_EVAL_PATH.read_bytes()).hexdigest()
+    _check(c2_sha == COMMIT2_POSTREVEAL_SHA256, f"Commit 2 receipt mutated: {c2_sha}")
+
+    c3 = json.loads(S12_COMMIT3_COMPARISON_PATH.read_text(encoding="utf-8"))
+    _check(
+        c3["prefrozen_commit1_sha256"] == COMMIT1_PREREVEAL_SHA256
+        and c3["prefrozen_commit2_sha256"] == COMMIT2_POSTREVEAL_SHA256
+        and c3["reference_archive_outer_sha256"] == S12_ARCHIVE_OUTER_SHA256
+        and c3["archive_files_copied_into_git"] == 0,
+        "Commit 3 provenance binding mismatch",
+    )
+
+    rep = c3["exact_intree_reproduction_of_s12_findings"]
+    old_arms = rep["original_23_s10_subrank"]["arms"]
+    fresh_arms = rep["fresh_48_s12_unknown"]["arms_on_spare_24"]
+    _check(
+        [old_arms[a]["atoms"] for a in ("base", "reuse", "standard", "move", "more_private", "fifth")]
+        == [157, 193, 201, 205, 245, 337]
+        and [fresh_arms[a]["atoms"] for a in ("base", "reuse", "standard", "move", "more_private", "fifth")]
+        == [116, 144, 148, 148, 172, 256]
+        and rep["total_compiled_programs_verified"] == 752,
+        "Exact S12 reference reproduction counts mismatch",
+    )
+
+    ch2 = c3["five_adversarial_challenges"]["challenge2_unchecked_partition_cost_in_search_compile_one"]
+    _check(
+        ch2["original_worst_endpoints_per_record"] == 10
+        and ch2["s12_search_selected_worst_endpoints"] == 8
+        and ch2["commit1_isolated_worker_selected_worst_endpoints"] == 5,
+        f"Challenge 2 unchecked-partition-cost witness mismatch: {ch2}",
+    )
+
+    ch4 = c3["five_adversarial_challenges"]["challenge4_sparse_calibration_certification_cliff"]
+    _check(
+        ch4["promise_free_unrestricted_boolean_cliff"]["minimum_calibration_histories_for_sound_certification"] == 4096
+        and ch4["declared_homogeneous_gf2_linear_promise_cliff"]["active_unit_basis_minimum_histories"] == 12
+        and all(
+            row["rank12_with_linear_domain_completion_false_certificates"] == 0
+            for row in ch4["declared_homogeneous_gf2_linear_promise_cliff"][
+                "passive_random_sweep_across_23_machines"
+            ].values()
+        ),
+        "Challenge 4 sparse calibration cliff invariant failed",
+    )
+
+    txt = (REPO_ROOT / "llmopt/math_engine/synthesis12_postfreeze_comparison.py").read_text(encoding="utf-8")
+    tr = ast.parse(txt, filename="synthesis12_postfreeze_comparison.py")
+    _check(not any(isinstance(n, ast.Assert) for n in ast.walk(tr)), "Removable assert in S12 Commit 3 module")
+    _check(
+        not any(
+            isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "hash"
+            for n in ast.walk(tr)
+        ),
+        "Built-in hash() in S12 Commit 3 module",
+    )

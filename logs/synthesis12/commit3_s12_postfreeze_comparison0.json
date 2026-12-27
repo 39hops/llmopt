@@ -1,0 +1,500 @@
+{
+  "archive_files_copied_into_git": 0,
+  "exact_intree_reproduction_of_s12_findings": {
+    "fresh_48_s12_unknown": {
+      "already_saturated_8_records": 24,
+      "arms_on_spare_24": {
+        "base": {
+          "atoms": 116,
+          "listed": 54,
+          "neither": 227328,
+          "new": 62,
+          "one_wire": 6,
+          "pairs": 2770944,
+          "peak": 5408,
+          "tx": 96
+        },
+        "fifth": {
+          "atoms": 256,
+          "improved": 24,
+          "listed": 55,
+          "neither": 303104,
+          "new": 201,
+          "one_wire": 6,
+          "pairs": 2893824,
+          "peak": 2704,
+          "tx": 112
+        },
+        "more_private": {
+          "atoms": 172,
+          "improved": 12,
+          "listed": 54,
+          "neither": 270336,
+          "new": 118,
+          "one_wire": 6,
+          "pairs": 2813952,
+          "peak": 4000,
+          "tx": 94
+        },
+        "move": {
+          "atoms": 148,
+          "improved": 8,
+          "listed": 54,
+          "neither": 268288,
+          "new": 94,
+          "one_wire": 6,
+          "pairs": 2811904,
+          "peak": 4384,
+          "tx": 96
+        },
+        "reuse": {
+          "atoms": 144,
+          "improved": 7,
+          "listed": 54,
+          "neither": 258048,
+          "new": 90,
+          "one_wire": 6,
+          "pairs": 2801664,
+          "peak": 4512,
+          "tx": 96
+        },
+        "standard": {
+          "atoms": 148,
+          "improved": 8,
+          "listed": 54,
+          "neither": 268288,
+          "new": 94,
+          "one_wire": 6,
+          "pairs": 2811904,
+          "peak": 4384,
+          "tx": 96
+        }
+      },
+      "cut_certificates_16_failures": {
+        "prefix": 4,
+        "saturated": 12
+      },
+      "random_gate_expected_improved": "405/512",
+      "spare_slot_24_evaluated": 24,
+      "total_generated": 48
+    },
+    "original_23_s10_subrank": {
+      "arms": {
+        "base": {
+          "atoms": 157,
+          "listed": 52,
+          "neither": 219136,
+          "new": 105,
+          "one_wire": 8,
+          "pairs": 2668544,
+          "peak": 4320,
+          "tx": 91
+        },
+        "fifth": {
+          "atoms": 337,
+          "improved": 23,
+          "listed": 57,
+          "neither": 301056,
+          "new": 280,
+          "one_wire": 8,
+          "pairs": 2985984,
+          "peak": 2160,
+          "tx": 105
+        },
+        "more_private": {
+          "atoms": 245,
+          "improved": 14,
+          "listed": 52,
+          "neither": 258048,
+          "new": 193,
+          "one_wire": 8,
+          "pairs": 2707456,
+          "peak": 2848,
+          "tx": 92
+        },
+        "move": {
+          "atoms": 205,
+          "improved": 11,
+          "listed": 52,
+          "neither": 233472,
+          "new": 153,
+          "one_wire": 8,
+          "pairs": 2682880,
+          "peak": 2976,
+          "tx": 92
+        },
+        "reuse": {
+          "atoms": 193,
+          "improved": 9,
+          "listed": 52,
+          "neither": 227328,
+          "new": 141,
+          "one_wire": 8,
+          "pairs": 2676736,
+          "peak": 3168,
+          "tx": 91
+        },
+        "standard": {
+          "atoms": 201,
+          "improved": 10,
+          "listed": 52,
+          "neither": 227328,
+          "new": 149,
+          "one_wire": 8,
+          "pairs": 2676736,
+          "peak": 3104,
+          "tx": 92
+        }
+      },
+      "cut_certificates_13_failures": {
+        "prefix": 4,
+        "saturated": 9
+      },
+      "machine_21_asymmetric_2_plus_0": {
+        "base_answerable_ids": [
+          13,
+          16,
+          29
+        ],
+        "move_answerable_ids": [
+          13,
+          16,
+          29,
+          67,
+          78,
+          83,
+          94
+        ]
+      },
+      "random_gate_expected_improved": "323/256",
+      "traffic_5streams_94208_each": {
+        "base": [
+          27713,
+          3782,
+          1256,
+          549,
+          638
+        ],
+        "fifth": [
+          28280,
+          5017,
+          2317,
+          1186,
+          1355
+        ],
+        "more_private": [
+          27713,
+          3782,
+          1692,
+          804,
+          992
+        ],
+        "move": [
+          27713,
+          3782,
+          1477,
+          623,
+          841
+        ],
+        "standard": [
+          27713,
+          3782,
+          1477,
+          549,
+          830
+        ]
+      }
+    },
+    "total_compiled_programs_verified": 752
+  },
+  "five_adversarial_challenges": {
+    "challenge1_numpy_nep50_crash_and_assert_dependence": {
+      "replay_aborts_under_python_minus_O": true,
+      "unmodified_native_py_crashes_on_numpy_2_5": true
+    },
+    "challenge2_unchecked_partition_cost_in_search_compile_one": {
+      "commit1_isolated_worker_selected_worst_endpoints": 5,
+      "commit1_isolated_worker_tx": 3,
+      "mechanism": "s12/search.py:compile_one filters linear input masks by constant_features(y) and ranks them by (tx, work_proxy, h) without ever computing partition_cost(y, z_new); when endpoint classes are non-uniform across linear slices (nonlinear/piecewise plant), an endpoint-constant linear mask need not halve any legacy cell.",
+      "original_worst_endpoints_per_record": 10,
+      "s12_search_selected_basis": [
+        64,
+        1,
+        2
+      ],
+      "s12_search_selected_tx": 3,
+      "s12_search_selected_worst_endpoints": 8,
+      "s12_verify_line104_exact_halving_assertion_would_crash": true
+    },
+    "challenge3_nonlinear_legacy_and_empty_subspace_crashes": {
+      "nonlinear_4cell_legacy_crashes_search_line113": true,
+      "rank2_or_nonlinear_endpoint_empty_programs_crashes_bound_line45_and_verify_line124": true
+    },
+    "challenge4_sparse_calibration_certification_cliff": {
+      "declared_homogeneous_gf2_linear_promise_cliff": {
+        "active_12_exact_full_domain_identification_out_of_23": 23,
+        "active_unit_basis_domain_fraction": 0.00293,
+        "active_unit_basis_minimum_histories": 12,
+        "declared_affine_gf2_minimum_histories": 13,
+        "iid_12_random_draws_full_rank_probability": 0.288859,
+        "passive_random_sweep_across_23_machines": {
+          "10": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 46,
+            "calibration_histories": 10,
+            "full_rank12_span_rate": 0.0,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 0,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 1564
+          },
+          "1024": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 0,
+            "calibration_histories": 1024,
+            "full_rank12_span_rate": 1.0,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 0,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 0
+          },
+          "12": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 46,
+            "calibration_histories": 12,
+            "full_rank12_span_rate": 0.173913,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 250,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 1345
+          },
+          "14": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 46,
+            "calibration_histories": 14,
+            "full_rank12_span_rate": 0.76087,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 777,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 1037
+          },
+          "16": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 46,
+            "calibration_histories": 16,
+            "full_rank12_span_rate": 0.934783,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 818,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 878
+          },
+          "20": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 46,
+            "calibration_histories": 20,
+            "full_rank12_span_rate": 1.0,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 487,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 487
+          },
+          "24": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 46,
+            "calibration_histories": 24,
+            "full_rank12_span_rate": 1.0,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 256,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 256
+          },
+          "256": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 0,
+            "calibration_histories": 256,
+            "full_rank12_span_rate": 1.0,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 0,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 0
+          },
+          "32": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 46,
+            "calibration_histories": 32,
+            "full_rank12_span_rate": 1.0,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 85,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 85
+          },
+          "4095": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 0,
+            "calibration_histories": 4095,
+            "full_rank12_span_rate": 1.0,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 0,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 0
+          },
+          "4096": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 0,
+            "calibration_histories": 4096,
+            "full_rank12_span_rate": 1.0,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 0,
+            "trials": 23,
+            "unguarded_empirical_lut_false_certificates": 0
+          },
+          "64": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 25,
+            "calibration_histories": 64,
+            "full_rank12_span_rate": 1.0,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 3,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 3
+          },
+          "8": {
+            "anonymous_partition_collision_only_spurious_wire_trials": 46,
+            "calibration_histories": 8,
+            "full_rank12_span_rate": 0.0,
+            "rank12_with_linear_domain_completion_false_certificates": 0,
+            "rank12_without_completion_empirical_lut_false_certificates": 0,
+            "trials": 46,
+            "unguarded_empirical_lut_false_certificates": 2002
+          }
+        }
+      },
+      "promise_free_unrestricted_boolean_cliff": {
+        "at_4095_histories_corrupted_machines_out_of_23": 18,
+        "at_4095_histories_unguarded_false_listed_certificates": 24,
+        "minimum_calibration_histories_for_sound_certification": 4096
+      }
+    },
+    "challenge5_decoder_lut_safety_gaps": {
+      "commit2_verified_decoder_unreachable_rejected": 778,
+      "missing_record_local_two_history_refusal_witnesses": true,
+      "negative_record_index_wraps_in_lut": true
+    }
+  },
+  "offrepo_replay_and_visible_failures": {
+    "python_optimize_flag_failure_visible": {
+      "error": "RuntimeError: Assertions required",
+      "file_and_line": "s12/replay.py:3",
+      "removable_assert_count_across_s12": 31
+    },
+    "sha256sums_entries_verified": "31/31 OK",
+    "unmodified_replay_failure_visible": {
+      "environment": "Python 3.12.4, NumPy 2.5.1, Apple clang++ -std=c++20 -O2",
+      "error": "OverflowError: Python integer -1 out of bounds for uint8",
+      "file_and_line": "s12/native.py:69",
+      "root_cause": "par has dtype uint8 so bits = par[ee[:,None]&Q] is uint8; NumPy >= 2.4 NEP-50 rejects coercing Python -1 into uint8 in np.where(cond, bits[0], -1).",
+      "typed_int8_fix_end_sha256_verification": "7/7 end.sha256 outputs verified bit-for-bit OK"
+    }
+  },
+  "prefrozen_branch_commit": "9f93287fb3e5b327698d1258b1cb0cd8b790b3aa",
+  "prefrozen_commit1_sha256": "68071c02ae63205acdd73645cab1cb038e7571ef1587580f2f6c55a027fc70fe",
+  "prefrozen_commit2_sha256": "dc6195a71e7d9a0e507a74f18d605260b6e409a2ab82e26562badb1d5b5dff98",
+  "reconciliation_with_prefrozen_commit1_and_commit2": {
+    "original_23_exact_agreement_across_all_arms": {
+      "base_atoms": [
+        157,
+        157
+      ],
+      "fifth_send_1plus1_improved": [
+        23,
+        23
+      ],
+      "learned_register_reuse_improved_and_atoms": [
+        [
+          9,
+          193
+        ],
+        [
+          9,
+          193
+        ]
+      ],
+      "more_private_4tx_improved": [
+        14,
+        14
+      ],
+      "move_2bit_private_improved_and_machine21": [
+        [
+          11,
+          21
+        ],
+        [
+          11,
+          21
+        ]
+      ],
+      "nonlinear_impossibility_split_13": [
+        {
+          "prefix": 4,
+          "saturated": 9
+        },
+        {
+          "prefix": 4,
+          "saturated": 9
+        }
+      ],
+      "single_copy_improved": [
+        8,
+        8
+      ],
+      "standard_4tx_1plus1_improved_and_atoms": [
+        [
+          10,
+          201
+        ],
+        [
+          10,
+          201
+        ]
+      ]
+    },
+    "s10_traffic_stream_tiebreak_reconciliation": {
+      "base_5streams_both": [
+        27713,
+        3782,
+        1256,
+        549,
+        638
+      ],
+      "commit2_stage2b_4tx_5streams": [
+        27713,
+        3782,
+        1477,
+        573,
+        831
+      ],
+      "exact_agreement_on_usual_reversed_unlisted": true,
+      "explanation": "Both question-blind compilers upgrade the exact same 10 machines and unlock 201 total answerable parities, but break ties among equally halving <=4-tx 3D subspaces using different hardware proxies; Commit 1's tie-breaker selected a cross-module tied subspace yielding +24 cross-module hits (573 vs 549) and +1 uniform hit (831 vs 830).",
+      "s12_standard_4tx_5streams": [
+        27713,
+        3782,
+        1477,
+        549,
+        830
+      ],
+      "tied_optimal_subspace_machines": [
+        {
+          "both_halve_worst_endpoints_to": 64,
+          "both_newly_answerable_parities": 8,
+          "commit1_worker_rref_basis": [
+            1856,
+            131,
+            60
+          ],
+          "s10_machine_id": 9,
+          "s12_search_basis": [
+            1987,
+            60,
+            28
+          ]
+        }
+      ],
+      "tied_optimal_subspace_machines_count": 1
+    },
+    "transfer_cohort_seed_scope_reconciliation": {
+      "commit1_transfer_cohorts": "24 unfiltered Transfer_24 systems (10 saturated + 14 spare-slot; 5/14 standard, 14/14 fifth) + 16 own-S10 clocks + 16 own-S10 optimizer + 8 dedicated No_Spare_8 systems",
+      "s12_fresh_cohort": "48 unfiltered systems seeded S12-unknown-0..47 (24 saturated + 24 spare-slot; 8/24 standard, 24/24 fifth)"
+    }
+  },
+  "reference_archive_outer_sha256": "fb50ea14d11c291252b919f46abec02660d56beb12553530e2ef01f10f077724",
+  "schema": "synthesis12_commit3_postfreeze_comparison_v1",
+  "wall_ms": 5948.46
+}
