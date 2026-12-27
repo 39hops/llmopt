@@ -10,9 +10,9 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 120,
+    "total_claims": 121,
     "by_theme": {
-      "mathematical_widths": 20,
+      "mathematical_widths": 21,
       "arithmetic": 37,
       "memory": 26,
       "precision": 4,
@@ -23,7 +23,7 @@
       "structured_models": 6
     },
     "by_classification": {
-      "independently_replayed": 34,
+      "independently_replayed": 35,
       "superseded": 18,
       "implemented": 30,
       "still_open": 8,
@@ -3452,6 +3452,29 @@
       "classification": "failed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_COMMIT_D_SYNTHESIS11_POSTFREEZE_REPLAY_AND_CHALLENGE",
+      "theme": "mathematical_widths",
+      "subtheme": "postfreeze_s11_replay_plant_conservation_misattribution_and_affine_flat_closed_form",
+      "phase": "SYNTHESIS_11_POSTFREEZE",
+      "requested_experiment": "After freezing and pushing Commit C (087ce3aa / b25f5be1) unexposed, unseal Synthesis11_Replay.zip (outer SHA-256 d4b90fec..., 28/28 CHECKSUMS.sha256 OK) off-repo, reproduce all s11/replay.sh Python verdicts and headline counts (54,263,808 pair cases across 80,592 groups with 555,008 rescues; 397,934,592 triple cases across 591,008 groups with 3,530,752 = 1,945,600 + 1,585,152), challenge reference assumptions/claims, and reconcile every cohort/catalog difference against Commit C.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis11_postfreeze_comparison.py",
+        "llmopt/math_engine/synthesis11_independent_discovery.py"
+      ],
+      "test_paths": [
+        "tests/test_commit_c_synthesis11_discovery.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_commit_c_synthesis11_discovery.py",
+      "receipt_path": "logs/s10_audit_and_s11/commit_d_s11_postfreeze_comparison0.json",
+      "receipt_sha256": "c1bbc68179f896bc8ecc234fc29831c91f7964e70c7291ed3c43a15b8cac1867",
+      "assumptions": "Strictly labeled POST_FREEZE_EXPOSED_REPLAY_AND_COMPARISON; Commit C frozen receipts (71e7a498..., 5d5d3862..., ca0a8b7b..., 8daef0ea...) verified byte-for-byte untouched; zero archive files copied into Git.",
+      "evidence_tier": "POSTFREEZE_EXACT_REPLAY_AND_ALGEBRAIC_AUDIT",
+      "outcome": "PASS: Reproduced 28/28 CHECKSUMS.sha256, exact s11/replay.sh digests (and2 b682fc72..., support2 a75cb8a1..., support3 cead0c7e..., predictions ef1b5d20...), and every headline count (80,592 pair groups / 54,263,808 cases / 555,008 rescues [434,176 old + 120,832 unlisted, 12,288 cross-module]; 591,008 triple groups / 397,934,592 cases / 3,530,752 blind3); proved 6 adversarial findings: (1) refuted Synthesis11_Findings.md L48's claim that all 1,585,152 nonconstant blind3 cases are supplied by the record — 90,112 cases (88 groups) on the 10/48 rank<10 machines have F^T(q1^q2^q3)==0 (0-bit plant conservation laws holding even with empty record H=()), leaving 1,495,040 (2,192 groups, matching mask 150) genuinely record-supplied (and explaining pair mask_9 559,104 = 555,008 + 4,096); (2) s11/blind.py:single accepts unreachable z=7 on 23/23 len(H)==2 machines and wraps q=-1 -> table[1023] on 48/48 machines; (3) restricting s11's 1,023-span catalog to the 24 historical single-module questions wipes out 120,832 rescues incl. 100% (12,288/12,288) of cross-module rescues and crashes blind.py:40; (4) homogeneous (r&z) parity emits false AND==0 certs when F(0)!=0; (5) assertion-only checks vanish under python -O; (6) proved closed-form GF(2) affine-flat lattice theorem explaining 11/15 (8/240 lost) and 51/255 (4,440/65,280 lost = sum 2*(2^(2^n-|S|) - 2^(2^n-|aff(S)|))).",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
     }
   ]
 }

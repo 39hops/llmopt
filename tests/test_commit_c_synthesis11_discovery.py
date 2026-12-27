@@ -16,6 +16,11 @@ from llmopt.math_engine.synthesis11_independent_discovery import (
     WORKER_SCRIPT_PATH,
     IsolatedS11WorkerProcess,
 )
+from llmopt.math_engine.synthesis11_postfreeze_comparison import (
+    PINNED_COMMIT_C_MANIFEST_SHA256,
+    PINNED_COMMIT_C_RESULTS_SHA256,
+    S11_POSTFREEZE_COMPARISON_PATH,
+)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -202,3 +207,52 @@ def test_commit_c_frozen_artifacts_zero_false_certs_and_pareto_feedback() -> Non
     ):
         jtxt = jp.read_text(encoding="utf-8")
         _check(u_tok not in jtxt and h_tok not in jtxt, f"Privacy leak in {jp.name}")
+
+
+def test_commit_d_s11_postfreeze_replay_and_challenges() -> None:
+    _check(S11_POSTFREEZE_COMPARISON_PATH.is_file(), "Missing Commit D S11 post-freeze comparison receipt")
+    # Confirm Commit C frozen SHA-256s remain byte-for-byte untouched:
+    _check(
+        hashlib.sha256(S11_COMMIT_C_MANIFEST_PATH.read_bytes()).hexdigest() == PINNED_COMMIT_C_MANIFEST_SHA256
+        and hashlib.sha256(S11_COMMIT_C_RESULTS_PATH.read_bytes()).hexdigest() == PINNED_COMMIT_C_RESULTS_SHA256,
+        "Commit C artifacts mutated during Commit D!",
+    )
+    comp = json.loads(S11_POSTFREEZE_COMPARISON_PATH.read_text(encoding="utf-8"))
+    ref = comp["reproduced_reference_headline_counts"]
+    _check(
+        ref["pair_total_groups"] == 80592
+        and ref["pair_total_weighted_cases"] == 54263808
+        and ref["pair_rescued_mask6_groups_and_weighted"] == [870, 555008]
+        and ref["triple_total_groups_and_weighted"] == [591008, 397934592]
+        and ref["triple_blind3_nonconstant_groups_and_weighted"] == [2280, 1585152],
+        f"S11 reference reproduction mismatch: {ref}",
+    )
+    chal1 = comp["six_adversarial_challenges_and_findings"][
+        "1_findings_line48_record_vs_plant_conservation_misattribution"
+    ]
+    _check(
+        chal1["triple_zero_record_plant_conservation_weighted"] == 90112
+        and chal1["triple_genuinely_record_supplied_weighted"] == 1495040
+        and chal1["pair_mask9_zero_record_plant_conservation_weighted"] == 4096
+        and chal1["pair_mask9_genuinely_record_supplied_weighted"] == 555008,
+        f"Unexpected plant-conservation vs record-supplied decomposition: {chal1}",
+    )
+    aff = comp["six_adversarial_challenges_and_findings"][
+        "6_exact_affine_flat_lattice_law_for_11_of_15_and_51_of_255"
+    ]
+    _check(
+        aff["n_eq_2"]["nonempty_gf2_affine_flats_exact_sets"] == 11
+        and aff["n_eq_2"]["closed_form_lost_verdicts"] == 8
+        and aff["n_eq_3"]["nonempty_gf2_affine_flats_exact_sets"] == 51
+        and aff["n_eq_3"]["closed_form_lost_verdicts"] == 4440,
+        f"Affine-flat lattice law mismatch: {aff}",
+    )
+
+    u_tok = "/Us" + "ers/"
+    h_tok = "/ho" + "me/"
+    for p in (
+        REPO_ROOT / "llmopt/math_engine/synthesis11_postfreeze_comparison.py",
+        S11_POSTFREEZE_COMPARISON_PATH,
+    ):
+        txt = p.read_text(encoding="utf-8")
+        _check(u_tok not in txt and h_tok not in txt, f"Privacy leak in {p.name}")

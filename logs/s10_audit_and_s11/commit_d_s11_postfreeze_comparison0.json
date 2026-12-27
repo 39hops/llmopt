@@ -1,0 +1,126 @@
+{
+  "commit_c_frozen_artifacts_verified_untouched": {
+    "commit_c_git_sha": "087ce3aa3b1c6a86123d7f8e25ad98e5f3ffcbe2",
+    "frozen_pair_predictions_sha256": "ca0a8b7b38f58f8f7136e3dce02dcb600fa95233e9b4b8ab80e001d1cb6c28ea",
+    "frozen_triple_joint_sets_sha256": "8daef0ea3ff212a3d39d5a4bbdd00db0986e029c326ce739defe103db1fd454c",
+    "manifest_sha256": "71e7a498dcb2e91c398c9ebcc81751e3702dc6887dd8aa8d071465ddca2ff88d",
+    "results_sha256": "5d5d3862a0785a1f8750aef6f6b702a40b64788d66183a9c5fa1d60d06e4f03c"
+  },
+  "evaluation_label": "POST_FREEZE_EXPOSED_REPLAY_AND_COMPARISON",
+  "mismatch_reconciliation_between_reference_and_commit_c": {
+    "cohort_and_objective_scope_difference": "Synthesis11_Replay.zip evaluates C(24,2)=276 historical AND_2 pairs across all 48 s10 systems (80,592 groups, 54,263,808 weighted cases, full 1,023-parity public catalog), whereas pre-frozen Commit C (087ce3aa) evaluated first on our own frozen 16-plant Commit-2 S10 records (70262f43...) plus 8 fresh nonlinear/3-way S11 systems across 6 diverse 2-input objectives and 6 3-input objectives under paired restricted (14-probe) vs enriched+decoy (24-probe) catalogs.",
+    "cross_execution_agreement_on_reference_rescues": {
+      "commit_c_isolated_worker_exact_recoveries": 32,
+      "false_certificates_in_both_implementations_on_valid_reachable_records": 0,
+      "machine0_record1_q96_q512_q608_witness_verified": true,
+      "sample_reference_rescue_groups_tested_in_commit_c_isolated_worker": 32
+    }
+  },
+  "reference_archive_checksums_verified": "28/28 OK (CHECKSUMS.sha256)",
+  "reference_archive_outer_zip_sha256": "d4b90fecb52acd766fb876c64d93790d7eebd4ada419f11940523ebde5a2e091",
+  "reference_replay_sh_exact_execution": "PASSED (and2 b682fc72..., support2 a75cb8a1..., support3 cead0c7e..., predictions ef1b5d20...)",
+  "reproduced_reference_headline_counts": {
+    "pair_both_known_groups_and_weighted": [
+      1140,
+      655360
+    ],
+    "pair_certified_false_true_refuse_weighted": [
+      7127040,
+      163840,
+      46972928
+    ],
+    "pair_direct_only_weighted": 6735872,
+    "pair_equal_mask9_groups_and_weighted": [
+      874,
+      559104
+    ],
+    "pair_logical_reads_total_and_mean": [
+      146245632,
+      2.695086
+    ],
+    "pair_one_known_false_groups_and_weighted": [
+      9624,
+      6080512
+    ],
+    "pair_one_known_true_groups_and_weighted": [
+      9624,
+      6080512
+    ],
+    "pair_rescue_scope_old_vs_unlisted_and_cross_module": {
+      "cross_module": 12288,
+      "old": 434176,
+      "old_groups": 684,
+      "unlisted": 120832,
+      "unlisted_groups": 186
+    },
+    "pair_rescued_mask6_groups_and_weighted": [
+      870,
+      555008
+    ],
+    "pair_total_groups": 80592,
+    "pair_total_weighted_cases": 54263808,
+    "pair_unconstrained_mask15_groups_and_weighted": [
+      58460,
+      40333312
+    ],
+    "triple_blind3_nonconstant_groups_and_weighted": [
+      2280,
+      1585152
+    ],
+    "triple_blind3_total_groups_and_weighted": [
+      5084,
+      3530752
+    ],
+    "triple_inexact_without_human_constant_patch_weighted": 1945600,
+    "triple_missing_zero_column_weighted": 2891776,
+    "triple_nonconstant_machines_count": 48,
+    "triple_total_groups_and_weighted": [
+      591008,
+      397934592
+    ],
+    "triple_unconstrained_weighted": 238178304
+  },
+  "schema": "COMMIT_D_SYNTHESIS11_POSTFREEZE_REPLAY_AND_CHALLENGE_V1",
+  "six_adversarial_challenges_and_findings": {
+    "1_findings_line48_record_vs_plant_conservation_misattribution": {
+      "challenged_claim": "Synthesis11_Findings.md L48 states: 'Only the first 1,585,152 demonstrate an additional restriction supplied by the record.'",
+      "finding": "Because s11/blind.py:calibrate(i) builds a 1,023 x 1,024 table over ALL 1,024 hypothetical 10-bit vectors rather than the machine's actual reachable endpoints Im(F), on the 10/48 rank-deficient machines (rank(F) < 10) there are 88 triple groups (90,112 weighted cases) where q1^q2^q3 != 0 in GF(2)^10 (nonconstant in calibrate(i)), YET F^T(q1^q2^q3) == 0 in GF(2)^12! Those 90,112 cases hold across ALL 4,096 histories EVEN WITH A 0-BIT EMPTY RECORD H = (), leaving exactly 1,495,040 weighted cases (2,192 groups, matching mask 150 = 1,495,040!) genuinely supplied by the archived record z. Similarly, 4/874 groups (4,096/559,104 weighted) in pair mask_9 are 0-bit plant conservation laws (explaining 559,104 - 555,008 = 4,096).",
+      "pair_mask9_genuinely_record_supplied_groups": 870,
+      "pair_mask9_genuinely_record_supplied_weighted": 555008,
+      "pair_mask9_zero_record_plant_conservation_groups": 4,
+      "pair_mask9_zero_record_plant_conservation_weighted": 4096,
+      "triple_genuinely_record_supplied_groups": 2192,
+      "triple_genuinely_record_supplied_weighted": 1495040,
+      "triple_zero_record_plant_conservation_groups": 88,
+      "triple_zero_record_plant_conservation_weighted": 90112
+    },
+    "2_unreachable_record_and_negative_query_vulnerabilities": {
+      "commit_c_and_b_comparison": "Our Commit B/C decoders reject unreachable z and out-of-range/bool q fail-closed (INVALID_RECORD / UNREACHABLE_PAYLOAD / INVALID_INPUT).",
+      "negative_q_minus1_silently_wraps_to_q1023_machines": "48/48",
+      "unreachable_z7_accepted_with_fabricated_certainty_on_lenH2_machines": "23/23"
+    },
+    "3_catalog_restriction_and_cross_module_fragility": {
+      "blind_py_crash_on_missing_catalog_probe": "s11/blind.py:40 asserts all 3 matched ops exist in the catalog (and under python -O crashes with KeyError: None at reverse[mapping[op]]), whereas our Commit C isolated active learner handles restricted/partial catalogs dynamically with 0 crashes and 0 false certificates.",
+      "cross_module_rescues_in_full_1023_span_catalog": 12288,
+      "cross_module_rescues_surviving_if_restricted_to_24_historical_ids": 0,
+      "unlisted_rescues_lost_under_24_historical_id_catalog": 120832
+    },
+    "4_homogeneous_zero_offset_assumption": "s11/blind.py:single computes (r & z).bit_count() % 2 (always 0 at z=0), emitting false AND_2 == 0 certificates on affine plants with nonzero initial state F(0) != 0 when q_A.F(0) ^ q_B.F(0) == 1.",
+    "5_in_process_convention_and_python_dash_O_fragility": "s11 runs learner and scorer in one Python process with 128 KiB hypothetical 1,024-endpoint tables and relies on removable assert statements (disabled under python -O), whereas Commit C enforces an OS subprocess boundary (python -I -S -P -O in /tmp, can_import_llmopt == False) and require_contract.",
+    "6_exact_affine_flat_lattice_law_for_11_of_15_and_51_of_255": {
+      "n_eq_2": {
+        "closed_form_lost_verdicts": 8,
+        "nonempty_gf2_affine_flats_exact_sets": 11,
+        "nonempty_subsets": 15,
+        "total_subset_objective_pairs": 240
+      },
+      "n_eq_3": {
+        "closed_form_lost_verdicts": 4440,
+        "nonempty_gf2_affine_flats_exact_sets": 51,
+        "nonempty_subsets": 255,
+        "total_subset_objective_pairs": 65280
+      }
+    }
+  },
+  "total_wall_ms": 476.98
+}
