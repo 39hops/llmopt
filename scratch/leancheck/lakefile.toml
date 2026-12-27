@@ -139,3 +139,6 @@ name = "SkipAndAffineShortcut"
 
 [[lean_lib]]
 name = "Synthesis06And07Proofs"
+
+[[lean_lib]]
+name = "Synthesis08And09Proofs"

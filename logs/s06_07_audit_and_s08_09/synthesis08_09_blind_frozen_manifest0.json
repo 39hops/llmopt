@@ -1,0 +1,58 @@
+{
+  "frozen_budgets_and_scope": {
+    "s08_1_cohorts": {
+      "holdout_new_combinations": 24,
+      "holdout_new_components": 24,
+      "train": 48
+    },
+    "s08_1_controls": [
+      "constant_median_ctrl",
+      "rank_only_ctrl",
+      "period_only_ctrl",
+      "memorization_raw_ab_1nn_ctrl",
+      "random_label_permutation_ctrl",
+      "omitted_component_signature_ctrl"
+    ],
+    "s08_2_exhaustive_max_dim": 8,
+    "s08_3_clock_strides": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      11,
+      15
+    ],
+    "s08_3_exact_enumeration_groups": [
+      "GL(3,2)",
+      "GL(4,2)",
+      "GL(5,2)"
+    ],
+    "s09_track_a_contracts": [
+      "C1_ONE_REQUESTED_BIT",
+      "C2_ONE_COMPONENT",
+      "C3_ENTIRE_ENDPOINT_STATE",
+      "C4_FULL_TRAJECTORY"
+    ],
+    "s09_track_a_m4_budget_cap_probes": 2048,
+    "s09_track_b_max_probe_budget": 200000
+  },
+  "frozen_source_sha256": {
+    "llmopt/math_engine/csrc/synthesis08_09_kernels.cpp": "730d8d5566c620869e45524f905f4b02246ccdf455854c8dc93cd643f257d9de",
+    "llmopt/math_engine/synthesis08_09_blind_runner.py": "57b282d4db783134bd46d3e3f42a295b21ac9a02d5370cf2f9c3cd6b5509317d",
+    "llmopt/math_engine/synthesis08_blind_challenge.py": "99085dfe50e9d0c629defdb3c58c72541c9a9c94ae8a39a5b1e3d826c3c3c739",
+    "llmopt/math_engine/synthesis09_blind_challenge.py": "15d11833aff2c9026feb52d06ad843d80b02b287fb1d5d84c8379d83fa341b12",
+    "scratch/leancheck/Synthesis08And09Proofs.lean": "20ea614e91ff42f2cbed0f5f4959592cbcd4b163551b6938f628a0b7e0ed7ac3"
+  },
+  "manifest_version": "S08_S09_BLIND_PRE_INSPECTION_FREEZE_V1",
+  "pinned_s08_1_signature_weights_sha256": "fae7146d5c82b0501df6bc4848197cdfbd1af620a3b82023d985cfe0cd888613",
+  "prior_exposure_disclosure": {
+    "author_prior_phases": "PHASE_S_THROUGH_SYNTHESIS_07_AUTHOR",
+    "exposed_diagnostic_cohort": "37_TWO_STEP_OBSTRUCTED_SLOTS_FROM_862831EA_AND_610B9A01_AUDIT_NOTES",
+    "sealed_synthesis08_replay_zip_outer_sha256": "61c9df6fd41c74ab2663d83e0ceb8c2e948c746654e018c3530cb657c749dc76",
+    "sealed_synthesis09_replay_zip_outer_sha256": "aea514831f92df5548f30ff450c39f9cfb101e6d457eff2b770b926516e45e9b",
+    "synthesis08_replay_zip_opened_or_listed": false,
+    "synthesis09_replay_zip_opened_or_listed": false,
+    "synthesis10_replay_zip_opened_or_listed": false
+  }
+}
