@@ -3175,6 +3175,109 @@
       "classification": "failed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_S06_07_PRIORITY_AUDIT_CORRECTIONS_1_TO_5",
+      "theme": "flow_recurrence",
+      "subtheme": "s06_s07_native_time_range_handle_contracts_s05b_semantics_u4_policy_synthesis_and_mixing_scope",
+      "phase": "S06_07_AUDIT_FIXES",
+      "requested_experiment": "Close all 5 Priority Audit Corrections on 610b9a01 before opening S08/S09/S10 replays: (1) enforce 30-level horizon bounds after certified period reduction across all redundant, physical L2, cached W2, and resident W4 execution paths + Python plain-int validation + independent 1-step power oracle; (2) bind min_two_step_jumps, allowed_units_mask, has_step1, period_certified, and out_of_contract_mode to handles, rejecting odd physical 1/3/63 without step1 and T=0/1 on positive-time handles or serving via exact physical fallback; (3) reproduce byte-20 bit-0 toggle on 1-entry N=53 ECA 244 stride-3 S05B (0 -> 2^53-1 under framing-only) and enforce default semantic operator + trusted SHA-256 receipt binding; (4) reclassify Commit-3 s06_5/s07_5 honestly, synthesize & pin all 4 U4 choices + retained verifier, and evaluate T1..T4 older-evidence twins; (5) disclose 6/10 tested + 4/10 omitted 0x29 d=2 pairings and label 6,139 / 3,145,726 strictly as Four-Russians construction costs.",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis06_07_encoding_kernel.cpp",
+        "llmopt/math_engine/synthesis06_07_algebra_and_codes.py",
+        "llmopt/math_engine/synthesis05r_audit_followup.py",
+        "llmopt/math_engine/synthesis06_07_postreveal_comparison.py",
+        "llmopt/math_engine/synthesis06_07_priority_audit_fixes.py"
+      ],
+      "test_paths": [
+        "tests/test_s06_07_audit_fixes_and_s08_09.py",
+        "tests/test_synthesis05r_followup_and_s06_07.py"
+      ],
+      "replay_command": "python3 -W error -O -m llmopt.math_engine.synthesis06_07_priority_audit_fixes",
+      "receipt_path": "logs/s06_07_audit_and_s08_09/s06_07_priority_corrections_audit0.json",
+      "receipt_sha256": "eca0fccfef03dafbdae54a9a1f948906b8d03e68a6ac671bd1a3b18b8e133eed",
+      "assumptions": "Preserves 610b9a01 and all historical JSON receipts byte-for-byte untouched; Commit 1 (3dd854ec) recorded prior to opening any S08/S09/S10 archive.",
+      "evidence_tier": "AUDIT_REPRODUCED_COUNTEREXAMPLE_AND_CPP20_CONTRACT_ENFORCEMENT",
+      "outcome": "PASS: Reproduced pre-fix 2^31 mismatches {99:62, 101:62, 105:63, 106:63}/63 and T=0/1 positive-time mismatches, enforcing rc=-51/-52/-53/-54 fail-closed and 63/63 exact 64-bit physical fallback; reproduced N=53 ECA 244 byte-20 bit-0 toggle (0 -> 9,007,199,254,740,991) and rejected tampered/forged S05B payloads via semantic verification and trusted_sha256 receipt binding; synthesized & SHA-256-pinned full 4-branch U4 policy (a6bdb06f...) separating 24/24 (48/48 solves) across T1, T2 (matched a_{t-1}+X_t, previous_action_only 24/24 -> 0/24), and T3 (matched a_{t-1}+X_{t-1}+X_t wavefront twins, 1-step stasis -> 0/24) + 12/12 valid abstentions on T4; verified 1,260 additional 0x29 d=2 minimal-orbit pairs (0 savings) with explicit construction-cost scoping.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS08_09_BLIND_CLOCK_DESYNC_AND_COUPLED_COMMUNICATION",
+      "theme": "koopman_and_latent_computation",
+      "subtheme": "blind_preinspection_s08_clock_desync_and_s09_coupled_machine_omission_and_summaries",
+      "phase": "SYNTHESIS_08_09",
+      "requested_experiment": "Before opening or listing Synthesis08_Replay.zip or Synthesis09_Replay.zip, freeze (Commit 2 = 6a8da0cd, manifest 8e6371ae...) and evaluate (Commit 3 = 87ef4011) S08.1-S08.5 (anonymous shuffled pairs + unnamed 8-col integer labels w/ 6 controls & genuinely unseen component families; ground-truth 2^N block evaluator; exact 47-family GL(3..5,2) clock granularity enumeration; fixed-basis M=N Delta=0 desynchronized component-local schedules without global intermediate time + neutral vs corrupt mutations + representation-independent bounds/counterexamples; matched-horizon M3 Pro C++20 timings) and S09 Track A & B (anonymous coupled FSM omission across 4 contracts + overlapping paths + greedy crossover + budget fallback; minimum initial summary bits + initial-value vs mechanism irrelevance + cancellation scope + delayed sync) + 19 Core Lean 4 theorems.",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis08_09_kernels.cpp",
+        "llmopt/math_engine/synthesis08_09_external_pins.py",
+        "llmopt/math_engine/synthesis08_blind_challenge.py",
+        "llmopt/math_engine/synthesis09_blind_challenge.py",
+        "llmopt/math_engine/synthesis08_09_blind_runner.py",
+        "scratch/leancheck/Synthesis08And09Proofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_s06_07_audit_fixes_and_s08_09.py"
+      ],
+      "replay_command": "python3 -W error -O -m pytest tests/test_s06_07_audit_fixes_and_s08_09.py",
+      "receipt_path": "logs/s06_07_audit_and_s08_09/synthesis08_09_blind_postfreeze_results0.json",
+      "receipt_sha256": "0370752c2ca3b54d1a62db09c93d9110e1eeaa630f84504ab5139a2a7bd2c794",
+      "assumptions": "Scoped strictly to supplied GF(2)-affine / coupled-FSM candidate grammars; no silicon speed claim from logical fan-in or message counts; Synthesis08/09/10 replay archives unopened at Commit 2 and Commit 3.",
+      "evidence_tier": "BLIND_PREINSPECTION_FROZEN_CPP20_AND_DUAL_LEAN4_KERNEL",
+      "outcome": "PASS: S08.1 learned invariant signature achieved 142/144 exact matches on unseen combinations and 142/144 on genuinely unseen deg-4/deg-6/Jordan-square/nonremovable-shift components while abstaining on 2/2 decoys; S08.2 rejected wrong-direction A vs A^T, dropped offsets, rank-deficient decoders, nonlinear impostors, and short-jump traps with 0 refusal/Delta=0 conflations; S08.3 proved 4-quadrant independent movement of period and M_d across 329 exact C++20 certificates (47 GL(3..5,2) families x 7 strides); S08.4 synthesized M=62 (Delta=0) d in {2,3} component-local desynchronized programs across slots 99,101,105,106, separated 4/4 corruptions from 3/3 neutral mutations, and proved unconditional d=1 prime-period M>=31 bound alongside 3 nonlinear counterexamples (0x2f->0x25 M=5 d=3, 0x13 CRT M=8<15 d=1, 2x5D 33-necklace M=31<62 d=1); S09 Track A & B verified C1..C4 monotonicity, mandatory=0 < k_min=2 overlapping paths, greedy cost crossover, N=12 budget fallback, k_min=2 rank-deficient summary, 0-bit initial state vs 256/256 link-deletion errors, even & period-3 cancellation + nonlinear break + D=5 delayed sync, and 19/19 Core Lean 4 theorems (0 sorry, 0 custom axioms).",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS08_09_POSTREVEAL_SYLVESTER_AND_LOWER_BOUNDS",
+      "theme": "mathematical_widths",
+      "subtheme": "postreveal_s08_clock_sweep_s09_sylvester_34596_dichotomy_and_prose_audit",
+      "phase": "SYNTHESIS_08_09",
+      "requested_experiment": "After committing blind Commit 3 (87ef4011), unseal Synthesis08_Replay.zip (43/43 SHA256SUMS) and Synthesis09_Replay.zip (38/38 SHA256SUMS) off-repo, verify all standalone Python & Apple M3 Pro C++20 code paths, independently verify 08C's 30-stride clock table, 08D's 15-exponent 2-layer component-local menus, and 09B's 34,596-case Tick-31 rank-1 Sylvester intertwiner dichotomy, test whether rank-1 can be dropped to rank-2, and audit Synthesis09_Findings.md prose tables against SHA256-locked logs.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis08_09_postreveal_comparison.py",
+        "llmopt/math_engine/synthesis08_blind_challenge.py",
+        "llmopt/math_engine/synthesis09_blind_challenge.py"
+      ],
+      "test_paths": [
+        "tests/test_s06_07_audit_fixes_and_s08_09.py"
+      ],
+      "replay_command": "python3 -W error -O -m llmopt.math_engine.synthesis08_09_postreveal_comparison",
+      "receipt_path": "logs/s06_07_audit_and_s08_09/synthesis08_09_postreveal_comparison0.json",
+      "receipt_sha256": "91b92cc142c6b5e3a6c3c7f4c147fd4ad1b01bd0ed1c952ea44828ead41af0d7",
+      "assumptions": "Strictly labeled POST_FREEZE_EXPOSED_REPLAY_AND_COMPARISON; Commit-2 manifest (8e6371ae...) and Commit-3 receipt (0370752c...) verified untouched; Synthesis10_Replay.zip remains unopened.",
+      "evidence_tier": "POSTFREEZE_CROSS_REPLAY_AND_EXHAUSTIVE_ALGEBRAIC_VERIFICATION",
+      "outcome": "PASS: Independently verified 30/30 clock strides on the shared 62-bit linear map ({0:10, 2:15, 6:5} extra bits at fixed period 31), 8/8 prime-61 domain-guard rejections, Jordan-square (p_47)^2 r/5=1 boundary, 15-exponent 2-layer component-local coverage on types 47 & 59 (M3 Pro timeit.cpp mean 4.146 / 4.472 / 9.092 / 16.445 ns), S09A 366/782/974 optima & draw-5 feedback counterexample, and all 34,596 rank-1 Tick-31 Sylvester cases (28,830 rank 0 + 5,766 rank 5) plus an explicit rank-2 matching-type cancellation counterexample proving rank-1 is sharp; caught a prose transcription discrepancy in Synthesis09_Findings.md L53 (Tick 62 feedback counts [4,1,2,10,43,84] vs actual boundary.log [4,1,17,10,43,69]).",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS08_09_CPU_REALITY_JOINT_DELETION_AND_FEEDBACK_NEGATIVES",
+      "theme": "memory",
+      "subtheme": "cpu_word_xor_vs_sparse_fanin_loss_joint_deletion_failure_and_feedback_mechanism_trap",
+      "phase": "SYNTHESIS_08_09",
+      "requested_experiment": "Test whether M=62 d<=3 two-layer/desynchronized sparse jump tables beat physical 64-bit rotations or precomposed maps on scalar CPUs, whether individually safe link omissions remain valid when combined jointly, whether 0-bit initial-state dependence permits disabling inter-module links, and whether linear one-way interaction cancellation survives nonlinear or feedback dynamics.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis08_blind_challenge.py",
+        "llmopt/math_engine/synthesis09_blind_challenge.py",
+        "llmopt/math_engine/synthesis08_09_postreveal_comparison.py",
+        "scratch/leancheck/Synthesis08And09Proofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_s06_07_audit_fixes_and_s08_09.py"
+      ],
+      "replay_command": "python3 -W error -O -m pytest tests/test_s06_07_audit_fixes_and_s08_09.py",
+      "receipt_path": "logs/s06_07_audit_and_s08_09/synthesis08_09_blind_postfreeze_results0.json",
+      "receipt_sha256": "0370752c2ca3b54d1a62db09c93d9110e1eeaa630f84504ab5139a2a7bd2c794",
+      "assumptions": "Cold discovery/compile/verify and warm query costs measured separately on Apple M3 Pro; all probe costs charged.",
+      "evidence_tier": "LEAN4_COUNTEREXAMPLE_AND_EMPIRICAL_NEGATIVE_CONFIRMED",
+      "outcome": "HONEST NEGATIVES / BOUNDARIES CONFIRMED: (1) On Apple M3 Pro (and AMD EPYC), physical rotations & precomposed maps (4.15-4.47 ns/query) beat 2-layer / component-local d<=3 encoded tables (9.09 ns resident, 16.45 ns w/ conversion); (2) single-link omission safety is not closed under joint deletion (blind M1 mandatory=0 < k_min=2; S09A draw-5 8/10 safe alone -> 32/64 wrong jointly); (3) single-bit-optimized schedules alter full endpoints on 64/64 S09A systems; (4) 0-bit dependence on sender initial state does NOT allow link removal (blind B4 256/256 errors; S09B 77/87 zero-rank feedback cases fail when links are disabled); (5) one-way tick-31 trace shortcut drops from 144/144 to 11/144 under feedback and even-horizon linear cancellation breaks under quadratic nonlinear feedback.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
     }
   ]
 }

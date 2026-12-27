@@ -1,0 +1,230 @@
+{
+  "blind_boundary_integrity": {
+    "blind_artifacts_untouched": true,
+    "commit2_manifest_sha256": "8e6371ae98b045d567b8ef5fd672183950d7e428cd8a8b4b0949bfab6b198a0a",
+    "commit3_blind_results_sha256": "0370752c2ca3b54d1a62db09c93d9110e1eeaa630f84504ab5139a2a7bd2c794",
+    "freeze_check": {
+      "freeze_intact": true,
+      "manifest_sha256": "8e6371ae98b045d567b8ef5fd672183950d7e428cd8a8b4b0949bfab6b198a0a",
+      "verified_file_count": 5
+    },
+    "s08_archive_sha256sums_verified": "43/43",
+    "s09_archive_sha256sums_verified": "38/38",
+    "synthesis10_replay_zip_still_unopened": true
+  },
+  "epistemic_label": "POST_FREEZE_EXPOSED_REPLAY_AND_COMPARISON",
+  "five_category_epistemic_ledger": {
+    "1_exact_theorems": [
+      "Core Lean 4 (Synthesis08And09Proofs.lean, 19 theorems, 0 sorry, 0 custom axioms on Lean 4.19.0 & 4.33.0-rc2): clockGranularitySubsamplesPowers, desynchronizedProductScheduleEndpointExact, desynchronizedIntermediateStateNotAnyGlobalTime, xorOperandSwapNeutral, operatorPowersCommuteNeutral, singleLinkSafeDoesNotImplyJointDeletionSafe, initialSummarySoundAndComplete, initialValueIrrelevantYetMechanismMandatory, xorLinearCouplingCancelsAtEvenHorizons, nonlinearCouplingFailsTwoStepCancellation, nonlinearCycleConjugacyExact, oneJuntaClosedUnderComposition.",
+      "Representation-independent d=1 functional-graph lower bound: M >= sum_{p^e || P, p odd} p^e across arbitrary nonlinear (E, D, J), giving M >= 31 unconditionally on prime period 31 and M >= 8 on composite period 15 = 3*5.",
+      "Constructive nonlinear counterexamples proving linear/affine lower bounds are NOT representation-independent: 5-bit cycle bijection 0x2f -> 0x25 achieves 1-layer dyadic d<=3 jumps in M=5 (Delta=0) vs M_lin=6; CRT discrete-log achieves d=1 on 0x13 (P=15) in M=8 vs M_lin=15; 33-necklace cyclic shift achieves d=1 on 2x5D (P=31, 1024 states) in M=31 vs M_lin=62.",
+      "Tick-31 rank-1 Sylvester intertwiner dichotomy on 5D irreducible GF(2) modules (S=0 for unlike types, rank(S)=5 invertible for matching types) + constructive rank-2 counterexample proving rank-1 is sharp."
+    ],
+    "2_bounded_enumerations": [
+      "S08.3 exact C++20 subset enumeration across all 47 rational canonical families of GL(3,2) [6], GL(4,2) [14], and GL(5,2) [27] x 7 clock strides (329 exact certificates, 0 heuristic bounds), plus 30/30 clock strides h=1..30 on the 62-bit historical map ({0:10, 2:15, 6:5} extra bits at fixed period 31).",
+      "S08.4 / 08D exhaustive 5-mask basis enumeration on deg-5 irreducibles confirming max 15 single-layer d<=3 exponents per component (2-layer component-local coverage of all 31 residues at M=62, Delta=0) vs max 27 endpoints in 2 layers for any <=6-item synchronized common menu.",
+      "PC5 10D cross-component minimal-orbit MRV checks covering 9/10 projection-type pairings at d=2 (incl. 1,260 new 0x29 pairs; 0x29+0x29 left unscanned because each 0x29 already has Delta=0 at M=5).",
+      "S09A exact verification across 2,883,584 schedules x 3 objectives (64 linear 5-bit multi-module systems: 366 / 782 / 974 optimal messages) + blind S09 Track A exact 2^(L*H) enumerations on M1, M2, M3.",
+      "S09B exhaustive verification across all 34,596 ordered deg-5 type pairs x rank-1 couplings at t=31 (28,830 rank 0 + 5,766 rank 5)."
+    ],
+    "3_exploratory_signatures": [
+      "S08.1 data-learned sparse invariant regression over human-supplied GF(2) probe grammar (142/144 exact on unseen combinations and 142/144 exact on genuinely unseen deg-4, deg-6, Jordan-square, and nonremovable-shift component families; 2/2 decoys abstained) \u2014 scoped strictly to GF(2)-affine dynamics, zero claim of autonomous invention of finite-field linear algebra.",
+      "08A/08B comparator kernel-dimension rule extra_d3 = dim ker p_47(A) / 5 (200/200 new compositions, 64/64 higher multiplicities within squarefree deg<=5 domain excluding x+1).",
+      "09B tick-31 trace-equality rule predicting 144/144 one-way rank-1 systems (32 train + 112 unseen) while failing on 133/144 feedback systems (11/144 correct)."
+    ],
+    "4_negative_results": [
+      "Scalar 64-bit CPU wall-time reality check (S08.5 & 08E): direct physical rotations / precomposed maps (4.15\u20134.47 ns/query on M3 Pro; 10.57\u201312.82 ns on EPYC) beat sparse-fan-in encoded tables (9.09\u201316.45 ns on M3 Pro; 25.72\u201345.26 ns on EPYC); logical fan-in d<=3 and logical message counts yield zero CPU speedup claim.",
+      "S08.1 control failures: memorization raw-matrix 1-NN, rank-only, period-only, random-label permutation, and omitted-component signatures fail OOD; 08A withholding type 47 misses 131/131 held-out targets containing 47.",
+      "S09 Track A & 09A: single-switch deletion safety is NOT closed under joint deletion (draw-5 feedback 8/10 safe individually -> 32/64 wrong jointly; blind M1 mandatory intersection = 0 while k_min = 2); single-bit-optimized schedules corrupt full endpoints on 64/64 systems; uncertified N=12 schedules under 2,048-probe budget cap refuse omission and fall back to direct solver.",
+      "S09 Track B & 09B: 0-bit dependence on A's initial state does NOT imply the A<->B link can be disabled (blind B4 256/256 errors; 09B 77/87 zero-rank feedback cases break when links are disabled); nonlinear feedback breaks even-horizon linear cancellation; 1-way trace shortcut collapses to 11/144 under feedback."
+    ],
+    "5_timings": [
+      "Apple M3 Pro blind S08.5 (slot 105, H=10^9 reduced): warm direct precomposed map ~7\u201318 ns/query & reduced physical L2 ~25\u201335 ns/query vs bit-serial sparse pass unpack, priced separately from cold pair discovery, compile, and basis+offset+trajectory verification.",
+      "Apple M3 Pro replay of comparator s08/timeit.cpp (mean across slots 99, 101, 105, 106): 4.146 ns/query physical rotations+XOR, 4.472 ns/query precomposed byte tables, 9.092 ns/query 2-layer resident encoded, 16.445 ns/query 2-layer incl. encode+decode."
+    ]
+  },
+  "s08_independent_domain_verification": {
+    "apple_m3_pro_s08_replay_timings_ns_per_query_mean4slots": {
+      "physical_precomposed_byte_tables": 4.472,
+      "physical_rotations_and_xor": 4.146,
+      "two_layer_byte_tables_incl_encode_decode": 16.445,
+      "two_layer_byte_tables_resident_encoded": 9.092
+    },
+    "clock_intervention_30_strides_exact_match_08C": {
+      "0": [
+        5,
+        9,
+        10,
+        15,
+        18,
+        20,
+        23,
+        27,
+        29,
+        30
+      ],
+      "2": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        12,
+        14,
+        16,
+        17,
+        19,
+        24,
+        25,
+        28
+      ],
+      "6": [
+        11,
+        13,
+        21,
+        22,
+        26
+      ]
+    },
+    "dim_ker_p47_on_62bit_map": 10,
+    "jordan_square_p47_sq_domain_boundary_note": "On 10D repeated-factor (p_47(x))^2, dim ker p_47(A) == 5 (r/5 = 1), confirming 08B's r/5 formula holds strictly under 08A's squarefree direct-sum domain guard, whereas S08.1's blockwise dual-closure signature handles repeated-factor Jordan blocks directly.",
+    "prime61_slots_rejected_by_domain_product_guard": "8/8",
+    "shared_62bit_linear_part_across_4_slots": true,
+    "two_layer_15exponent_component_local_menus_verified_08D": {
+      "common_menu_size_6_max_2layer_endpoints": 27,
+      "poly_47_0x2f": {
+        "max_single_layer_exponents_count": 15,
+        "orbit_reduced_bases_with_ge7_exponents": 12655,
+        "poly": 47,
+        "sample_optimal_5row_basis": [
+          1,
+          2,
+          5,
+          15,
+          16
+        ],
+        "single_layer_exponents": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          15,
+          18,
+          19,
+          20,
+          21,
+          22,
+          25,
+          28,
+          29,
+          30
+        ],
+        "two_layer_covers_all_1_to_31": true
+      },
+      "poly_59_0x3b": {
+        "max_single_layer_exponents_count": 15,
+        "orbit_reduced_bases_with_ge7_exponents": 12655,
+        "poly": 59,
+        "sample_optimal_5row_basis": [
+          1,
+          2,
+          6,
+          10,
+          31
+        ],
+        "single_layer_exponents": [
+          3,
+          5,
+          7,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19,
+          22,
+          24,
+          26,
+          29,
+          30
+        ],
+        "two_layer_covers_all_1_to_31": true
+      }
+    }
+  },
+  "s09_independent_domain_verification": {
+    "rank2_matching_type_counterexample_proving_rank1_essential": {
+      "C_rank2_cols": [
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "conclusion": "Rank-2 coupling between identical irreducible 5D modules can cancel identically at t=31 (tr(RD)=0), proving 09B's rank-1 hypothesis is sharp.",
+      "poly_A_and_B": "0x25 (37)",
+      "rank_of_C": 2,
+      "sylvester_sum_at_tick31_is_zero": true
+    },
+    "s09_findings_prose_vs_log_discrepancy_caught": {
+      "actual_sha256_locked_boundary_log_and_m3pro_replay_counts": [
+        4,
+        1,
+        17,
+        10,
+        43,
+        69
+      ],
+      "discrepancy_delta": "15 feedback systems at tick 62 require 2 bits (17 total) rather than 5 bits (69 total, not 84); all other rows (Tick 1, Tick 31, Tick 10^9) match 100%.",
+      "location": "Synthesis09_Findings.md line 53 (Tick 62 feedback minimum message distribution)",
+      "prose_table_counts_0_to_5_bits": [
+        4,
+        1,
+        2,
+        10,
+        43,
+        84
+      ]
+    },
+    "s09a_64system_replay_verified": {
+      "all_modules_full_cone_greedy_opt": [
+        976,
+        976,
+        976,
+        974
+      ],
+      "draw5_feedback_counterexample": {
+        "individually_removable_switches": 8,
+        "joint_removal_wrong_inputs_out_of_64": 32,
+        "mandatory_intersection_size": 0,
+        "optimal_3message_schedules": 4,
+        "total_switches": 10
+      },
+      "literal_input_checks_passed": 7680,
+      "one_bit_full_cone_greedy_opt": [
+        976,
+        864,
+        376,
+        366
+      ],
+      "one_module_full_cone_greedy_opt": [
+        976,
+        864,
+        782,
+        782
+      ]
+    },
+    "sylvester_tick31_rank1_exhaustive_34596": {
+      "intermediate_ranks_1_to_4": 0,
+      "matching_types_rank5_invertible": 5766,
+      "total_cases": 34596,
+      "unlike_types_zero_transfer": 28830
+    }
+  },
+  "schema": "S08_S09_POSTFREEZE_EXPOSED_COMPARISON_V1",
+  "wall_ms": 2025.19
+}

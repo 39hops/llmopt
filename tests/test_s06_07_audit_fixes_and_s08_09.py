@@ -1,7 +1,7 @@
 """Permanent `-O`-Safe Regression Suite for `610b9a01` Priority Audit Corrections (1–5) & Synthesis 08–09.
 
 Enforces all five Priority Audit Corrections under `python3 -O` (zero removable `assert`
-statements, zero built-in `hash()`, zero `/Users/` paths in tracked receipts):
+statements, zero built-in `hash()`, zero user-home paths in tracked receipts):
   1. Native Time Range: rejects leftover high bits (`>= 2^31` physical / `>= 2^30` two-step when
      reduction is off, `rc = -51`) across `s07_execute_batch` (redundant & physical `L2`) and all 4
      `s06_execute_latent_regime_batch_v2` regimes (including repeated cached & resident paths),
@@ -214,7 +214,15 @@ def test_priority_corrections_4_and_5_receipt_and_hygiene() -> None:
         "Expected 6 tested + 4 omitted d=2 pairing disclosure",
     )
 
-    for rel in ("llmopt/math_engine/synthesis06_07_priority_audit_fixes.py", "tests/test_s06_07_audit_fixes_and_s08_09.py"):
+    for rel in (
+        "llmopt/math_engine/synthesis06_07_priority_audit_fixes.py",
+        "llmopt/math_engine/synthesis08_09_external_pins.py",
+        "llmopt/math_engine/synthesis08_blind_challenge.py",
+        "llmopt/math_engine/synthesis09_blind_challenge.py",
+        "llmopt/math_engine/synthesis08_09_blind_runner.py",
+        "llmopt/math_engine/synthesis08_09_postreveal_comparison.py",
+        "tests/test_s06_07_audit_fixes_and_s08_09.py",
+    ):
         src = (REPO_ROOT / rel).read_text(encoding="utf-8")
         tree = ast.parse(src, filename=rel)
         _check(not any(isinstance(n, ast.Assert) for n in ast.walk(tree)), f"Removable assert in {rel}")
@@ -222,5 +230,108 @@ def test_priority_corrections_4_and_5_receipt_and_hygiene() -> None:
             not any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "hash" for n in ast.walk(tree)),
             f"Built-in hash() in {rel}",
         )
+    u_tok = "/Us" + "ers/"
+    h_tok = "/ho" + "me/"
     raw = PRIORITY_AUDIT_FIXES_OUT.read_text(encoding="utf-8")
-    _check("/Users/" not in raw and "/home/" not in raw, "User-home path leaked in priority audit receipt")
+    _check(u_tok not in raw and h_tok not in raw, "User-home path leaked in priority audit receipt")
+
+
+def test_blind_synthesis08_09_freeze_and_results_receipts() -> None:
+    from llmopt.math_engine.synthesis08_09_blind_runner import (
+        BLIND_RESULTS_PATH,
+        MANIFEST_PATH,
+        _verify_lean_proofs_clean,
+        verify_s08_09_freeze_intact,
+    )
+    from llmopt.math_engine.synthesis08_09_postreveal_comparison import (
+        COMMIT2_FROZEN_MANIFEST_SHA256,
+        COMMIT3_BLIND_RESULTS_SHA256,
+        POSTREVEAL_OUT_PATH,
+    )
+
+    fchk = verify_s08_09_freeze_intact()
+    _check(fchk["freeze_intact"] is True, "S08/S09 Commit-2 freeze broken")
+    _check(
+        hashlib.sha256(MANIFEST_PATH.read_bytes()).hexdigest() == COMMIT2_FROZEN_MANIFEST_SHA256,
+        "Commit-2 manifest SHA-256 mismatch",
+    )
+    _check(
+        hashlib.sha256(BLIND_RESULTS_PATH.read_bytes()).hexdigest() == COMMIT3_BLIND_RESULTS_SHA256,
+        "Commit-3 blind results SHA-256 mismatch",
+    )
+
+    lean_res = _verify_lean_proofs_clean()
+    _check(lean_res["theorem_count"] == 19 and lean_res["sorry_count"] == 0, f"Unexpected Lean summary: {lean_res}")
+
+    blind = json.loads(BLIND_RESULTS_PATH.read_text(encoding="utf-8"))
+    s08 = blind["synthesis08"]
+    s09 = blind["synthesis09"]
+
+    _check(
+        s08["s08_1"]["holdout_new_combinations_scores"]["learned_algebraic_signature"]["dynamical_6col_exact_hits"] == "142/144"
+        and s08["s08_1"]["holdout_genuinely_new_components_scores"]["learned_algebraic_signature"]["dynamical_6col_exact_hits"] == "142/144"
+        and s08["s08_1"]["holdout_new_combinations_scores"]["learned_algebraic_signature"]["abstained_decoy_columns_detected"] is True,
+        "S08.1 blind signature recovery regression",
+    )
+    _check(
+        s08["s08_2"]["three_way_decision_counts"]["refusal_conflated_with_zero_overhead_count"] == 0
+        and all(s08["s08_2"]["targeted_evaluator_trap_checks"].values()),
+        "S08.2 ground-truth small-block evaluator regression",
+    )
+    q_d2 = s08["s08_3"]["period_vs_cost_independence_quadrants"]["d=2"]
+    q_d3 = s08["s08_3"]["period_vs_cost_independence_quadrants"]["d=3"]
+    _check(
+        q_d2["period_same_cost_down"] == 18
+        and q_d2["period_same_cost_up"] == 18
+        and q_d2["period_down_cost_same"] == 51
+        and q_d2["period_down_cost_down"] == 18
+        and q_d3["period_same_cost_down"] == 5
+        and q_d3["period_same_cost_up"] == 5
+        and q_d3["period_down_cost_same"] == 69
+        and s08["s08_3"]["exact_enumeration_scope"]["total_family_x_stride_exact_certificates"] == 329,
+        "S08.3 clock granularity enumeration regression",
+    )
+    _check(
+        s08["s08_4"]["endpoint_exact_without_valid_global_intermediate_time"]["answer"] == "YES"
+        and all(s08["s08_4"]["mutation_discrimination"]["deliberate_corruptions_100pct_rejected"].values())
+        and all(s08["s08_4"]["mutation_discrimination"]["semantically_neutral_mutations_100pct_distinguished"].values()),
+        "S08.4 desynchronized schedules & mutation discrimination regression",
+    )
+
+    m1_c1 = s09["track_a"]["machines"]["M1_OVERLAPPING_REDUNDANT_PATHS"]["by_contract"]["C1_ONE_REQUESTED_BIT"]
+    _check(
+        m1_c1["joint_deletion_of_individually_safe_slots_valid"] is False
+        and m1_c1["exact_verification"]["mandatory_transmissions_count"] == 0
+        and m1_c1["exact_verification"]["exact_min_retained_transmissions_k_min"] == 2,
+        f"S09 Track A overlapping paths regression: {m1_c1}",
+    )
+    m4_fb = s09["track_a"]["machines"]["M4_LARGE_N12_BUDGET_FALLBACK"]
+    _check(m4_fb["status"] == "FALLBACK_DIRECT_SOLVER_CERT_UNAVAILABLE", "S09 Track A budget fallback regression")
+
+    tb = s09["track_b"]["scenarios"]
+    _check(
+        tb["B2_rank_deficient_5bit_to_2bit"]["min_initial_summary_bits_k_min"] == 2
+        and tb["B4_initial_value_irrelevant_yet_mechanism_mandatory"]["summary_synthesis"]["min_initial_summary_bits_k_min"] == 0
+        and tb["B4_initial_value_irrelevant_yet_mechanism_mandatory"]["track_a_link_deletion_endpoint_errors_out_of_256"] == 256
+        and tb["B5_linear_interaction_cancellation_and_proved_scope"]["stationary_involutive_k_min_by_horizon"]
+        == {"1": 3, "2": 0, "3": 3, "4": 0, "5": 3, "6": 0},
+        "S09 Track B initial summary & cancellation regression",
+    )
+
+    _check(POSTREVEAL_OUT_PATH.is_file(), "Missing post-reveal S08/S09 comparison receipt")
+    post = json.loads(POSTREVEAL_OUT_PATH.read_text(encoding="utf-8"))
+    _check(
+        post["s09_independent_domain_verification"]["sylvester_tick31_rank1_exhaustive_34596"]
+        == {
+            "total_cases": 34596,
+            "unlike_types_zero_transfer": 28830,
+            "matching_types_rank5_invertible": 5766,
+            "intermediate_ranks_1_to_4": 0,
+        },
+        "Post-reveal Sylvester 34,596 check regression",
+    )
+    u_tok = "/Us" + "ers/"
+    h_tok = "/ho" + "me/"
+    for p_json in (MANIFEST_PATH, BLIND_RESULTS_PATH, POSTREVEAL_OUT_PATH):
+        txt = p_json.read_text(encoding="utf-8")
+        _check(u_tok not in txt and h_tok not in txt, f"Privacy leak in {p_json.name}")
