@@ -1,0 +1,113 @@
+{
+  "archive_files_copied_into_git": 0,
+  "five_adversarial_challenges": {
+    "challenge1_no_heldout_price_generalization": {
+      "our_prefrozen_s13_heldout_price_split": "4 unseen tariffs evaluated in Commit 2 Split C & D (+2.78 pp [1.91, 3.75], 31W/17T/0L)",
+      "reference_tariffs_all_seen_in_training": [
+        "even",
+        "audit_costly",
+        "samples_costly",
+        "link_costly",
+        "memory_costly"
+      ],
+      "unseen_tariff_behavior_in_deploy_py": "KeyError on POL['flat'|'skew'][name]"
+    },
+    "challenge2_mandatory_4096_external_veto_dependency_on_partial_models": {
+      "our_subflat_rm2_self_certification": "46/56/67 affine-subflat probes self-certify with 0 external veto calls",
+      "reference_partial_modes": [
+        "cheap (6)",
+        "passive (12)",
+        "active (12)",
+        "linear16 (16)"
+      ],
+      "reference_samples_costly_78_probe_cost": 124.8,
+      "reference_samples_costly_reliance": "100% of 24.70% score relies on paid 4,096-history external certify() veto service"
+    },
+    "challenge3_homogeneous_78_monomial_false_certificates_on_affine_offset": {
+      "our_79_monomial_rm2_wrong_answers": 0,
+      "probes_78_matched_with_zero_conflict": true,
+      "reference_full_route_audited_flag": false,
+      "target_affine_degree1_channel": "1 ^ (u & 1)",
+      "wrong_answers_across_4096_histories": 2016
+    },
+    "challenge4_rref_scrambling_and_linear_only_collector_ceiling": {
+      "best_2bit_subset_of_rref_or_s_radical_certified_histories": 0,
+      "our_r1_nonlinear_tick_fold_certified_histories": 4096,
+      "r1_linear_conjunction_max_histories": 2048,
+      "rref_basis_of_derivatives": [
+        64,
+        32,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "shifted_channel_witness": "l0=7, l1=25, l2=97: c(u) = <7,u> ^ (<25,u> & <97,u>)",
+      "walsh_2bit_pair_7_and_30_certified_histories": 2048
+    },
+    "challenge5_four_probe_drift_monitor_misses_single_channel_changes": {
+      "our_diverse_8_post_alarm_wrong_answers": 0,
+      "reference_one_column_detected_out_of_48": 46,
+      "reference_one_column_missed_changes": 2,
+      "reference_one_column_wrong_answers": 2048
+    }
+  },
+  "four_axis_reconciliation": {
+    "contract": "Both use 72 dev / 48 ordinary / 24 shifted 2x6-tick 8-channel S10 machines under 100 credits with equal & (40,16,8,6,4,3,2,1) demand and 0 false certificates. Our S13 allows inhomogeneous RM(2,12) offsets (79 monomials), rank-4 dual-product shifted channels, and nonlinear collector LUTs; reference S13 assumes homogeneous C(0)=0 (78 monomials) and linear-only payload(H) subspaces.",
+    "implementation": "Our S13 runs an isolated /tmp python -I -S -P -O JSON-RPC worker + -O3 C++20 kernel + 10 dual-Lean-4 theorems + 18 mutations; reference S13 runs in-process NumPy functions requiring Python assertions.",
+    "observation_access": "Our S13 self-certifies every partial/full model via GF(2)^79 nullspace orthogonality and 46/56/67 affine-subflat active probing (0 external veto calls in 13G); reference S13 relies on a paid omniscient 4,096-history external certify() veto service for all <78-probe modes.",
+    "pricing": "Our S13 meters per-candidate search (p_search * N_cands) and tests 4 genuinely held-out tariffs separately from 4 training tariffs; reference S13 trains a lookup table over all 5 named tariffs."
+  },
+  "frozen_followup_policy_path": "logs/synthesis13/commit3_s13_frozen_followup_policy0.json",
+  "frozen_followup_policy_sha256": "ff0c341eeffafa17e023de26a08a936c377ba5777128d7ffdd9e424c8cb23b7d",
+  "live_axiom_validation_and_retention_decision": {
+    "axiom_git_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+    "interface_version": 11,
+    "module_sha256": "ee87ea156caf5abf88212d7866d07bda7d6b8ba67e422202358429d57664eac2",
+    "or_of_ands_demorgan_lifting_verified": "EXACT_IDENTITY",
+    "retention_and_validation_decision": {
+      "axiom_independently_validatable_checks": "Multilinear Z[u]-lifted algebraic equivalence of collector/channel Boolean expressions (e.g. De Morgan OR-of-ANDs, tick-fold composition, and subflat conditional collapse l1=b -> XOR(l0, b*l2)) via Interface 11 classify_functional_equivalence == literal 'EXACT_IDENTITY' with empty extra_conditions_required.",
+      "checks_remaining_in_llmopt_verifier": "6-tick temporal schedule causality, hardware latch/retention caps, centicredit trace-ledger accounting (including repeat probes and scheduled zeros), and GF(2)^79 calibration-probe nullspace membership.",
+      "do_not_promote_to_production": "Keep llmopt/lab/ and serving untouched; keep integrated external verifier promotion hold and PR #33 hold active.",
+      "retain_in_llmopt": [
+        "llmopt/math_engine/csrc/synthesis13_kernel.cpp (-O3 C++20 6-tick bit-serial validator & timer)",
+        "llmopt/math_engine/synthesis13_isolated_deployment_worker.py (79-monomial RM(2,12) + affine-subflat calibrator + nonlinear tick-fold & Walsh compiler)",
+        "llmopt/math_engine/synthesis13_independent_verifier.py (standalone schedule interpreter, centicredit trace-ledger recomputer, direct-grouping certifier & 18-mutation gate)",
+        "scratch/leancheck/Synthesis13BudgetDiscoveryProofs.lean (10 Core Lean 4 theorems)",
+        "tests/test_synthesis13_budgeted_discovery.py (permanent -O regression suite)"
+      ]
+    },
+    "shifted_subflat_collapse_identity_verified": "EXACT_IDENTITY",
+    "spoofed_missing_crossterm_rejected": "NOT_EQUIVALENT"
+  },
+  "matched_100cr_diagnostic_on_existing_shift24_before_fresh_cohort": {
+    "larger_search_original_actions_matched_100cr_mean": 0.032161,
+    "original_frozen_learned_mean": 0.029297,
+    "perfect_clairvoyant_chooser_in_original_15_actions_heldout_prices": 0.013802,
+    "perfect_clairvoyant_chooser_in_original_15_actions_seen_prices": 0.029948,
+    "richer_walsh_actions_matched_100cr_mean": 0.058529
+  },
+  "offrepo_clean_replay": {
+    "manifest_sha256_entries": "43/43 OK",
+    "reference_headline_ordinary_48": {
+      "fixed": 0.2737,
+      "hindsight": 0.3188,
+      "learned": 0.2969,
+      "raw": 0.1555
+    },
+    "reference_headline_shifted_24": {
+      "fixed": 0.0024,
+      "hindsight": 0.0065,
+      "learned": 0.0034,
+      "walsh_revised": 0.0536
+    },
+    "replay_py_status": "Replay passed 37.3s on Apple M3 Pro (all 9 stage sha256 manifests OK)"
+  },
+  "prefrozen_commit1_policy_sha256": "32ee02344a2f260a980ed4599614c7d2325ea4b3c559032874867ed08f7c29cb",
+  "prefrozen_commit2_receipt_sha256": "0bf86fb594f562a80af1898b9339d0e8a2527dba88362e98863a539132cef191",
+  "reference_archive_outer_sha256": "35b931a01504ce9011487a8f56d5f064002fddd33c572a2e9bb3c32cd0f5e4db",
+  "reference_main_policy_sha256_verified": "b7cc94d3e77a667fdd4da485f553ac50c9e3dff68aa1d0c9b2acbf76a3b2d7e5",
+  "schema": "synthesis13_commit3_after_freeze_comparison_and_followup_v1",
+  "wall_ms": 91747.97
+}
