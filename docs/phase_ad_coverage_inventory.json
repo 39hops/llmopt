@@ -10,25 +10,25 @@
     "note": "Pass --source-evidence-csv to re-parse private audit/source_evidence.csv directly."
   },
   "summary_counts": {
-    "total_claims": 109,
+    "total_claims": 120,
     "by_theme": {
-      "mathematical_widths": 17,
-      "arithmetic": 36,
-      "memory": 23,
+      "mathematical_widths": 20,
+      "arithmetic": 37,
+      "memory": 26,
       "precision": 4,
       "phase_rotations": 2,
-      "flow_recurrence": 5,
+      "flow_recurrence": 6,
       "graph_languages": 9,
-      "koopman_and_latent_computation": 7,
+      "koopman_and_latent_computation": 10,
       "structured_models": 6
     },
     "by_classification": {
-      "independently_replayed": 31,
-      "superseded": 16,
-      "implemented": 27,
+      "independently_replayed": 34,
+      "superseded": 18,
+      "implemented": 30,
       "still_open": 8,
       "blocked": 2,
-      "failed": 23,
+      "failed": 26,
       "incomplete": 2
     },
     "total_phase_slots_a_to_ad": 30
@@ -3299,9 +3299,9 @@
       "receipt_sha256": "89443b8d5dfa7a21f2ba2a2749cee4633051f3c53c640df30f8ee8e3b7eb6deb",
       "assumptions": "Scoped strictly as an experimental study with zero runtime promotion (NOT_PROMOTED_RESEARCH_EXPERIMENT_ONLY); no performance claims from logical bit counts alone; Synthesis10_Replay.zip unopened at Commit 1 and Commit 2.",
       "evidence_tier": "BLIND_PREINSPECTION_FROZEN_CPP20_AND_DUAL_LEAN4_KERNEL",
-      "outcome": "PASS: Exact 2,110-subspace streaming theorem proved 651/651 2D subspaces achievable in <=4 tx ({2:273, 3:342, 4:36}) and 1,227/1,395 3D in <=4 tx ({3:423, 4:804, 5:168}); pre-committed 3,840 version-bound 3-bit episode records (70262f43...) before revealing shuffled queries; 0.0 error rate across all 8 policies x 5 profiles (4,096/4,096 error-free held-out worlds), with timing_and_span_optimizer leading all 4-tx/3-bit arms (familiar 2,151/4,096 = 52.51% vs greedy 2,080, fixed_clocks 1,182, endpoint 1,010, no_private 988, raw 122; cross_module 471 vs 412/100/25/25/0; reversed 380; unlisted 73; uniform 24); verified 100% of refusals return colliding history pairs (u_0, u_1), denied rare 4/4,096 exception passing 64-sample spot-check, settled both linear P1^P2 and nonlinear P1==P2==P3 across 4,096/4,096 worlds from old frozen records while individual parts are undecidable, beat hair-trigger/static/rolling under 7-part cost charging on abrupt (3,942.0, 178 exact) & gradual (3,828.0, 191 exact) shifts, measured M3 Pro C++20 crossover >= 2 ns/tx (7.383 ns 4-tx vs 1.118 ns 12-tx raw at 0 ns/tx -> 15.383 vs 25.118 ns at 2 ns/tx), and verified 6/6 zero-axiom Core Lean 4 theorems.",
-      "classification": "independently_replayed",
-      "historical_replacement": null,
+      "outcome": "SUPERSEDED BY CLM_COMMIT_B_S10_REPAIRS_RECONCILIATION_AND_LEAN4 (historical receipt 89443b8d... preserved untouched): Commit B repaired record-local refusal witnesses (72,904/112,691 global-vs-local mismatches -> 0/112,691), enforced 5-way LateDecoder validation (rejecting unreachable z and invalid q rather than truncating), deep-froze ImmutableModelVersionArtifact, retained S10_FB_08 (1,18,47) as a collapsed degree-1 negative control while verifying genuine degree-2 (1,18,322) on unchanged 70262f43... records, corrected episode accounting (16*256*6 = 24,576 payloads across 96 versions vs 3,840 prose), enforced functional_plan_sha256 + >=25-pp improvement hysteresis, and recorded S10 exposure explicitly (ANALYST_INFORMED_PROGRAM_SYNTHESIS_WITH_RESTRICTED_LEARNER).",
+      "classification": "superseded",
+      "historical_replacement": "CLM_COMMIT_B_S10_REPAIRS_RECONCILIATION_AND_LEAN4",
       "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
     },
     {
@@ -3322,9 +3322,9 @@
       "receipt_sha256": "d038f299894f25b34004902e419210ddfe22fca5667a8a7cf4bb9edf589db5f0",
       "assumptions": "Strictly labeled POST_FREEZE_EXPOSED_REPLAY_AND_ADVERSARIAL_AUDIT with runtime_promotion_status = NOT_PROMOTED_RESEARCH_EXPERIMENT_ONLY; Commit-1 manifest (c5276c72...) and Commit-2 receipts (70262f43..., 89443b8d...) verified byte-for-byte untouched; zero archive files copied into Git.",
       "evidence_tier": "POSTFREEZE_CROSS_REPLAY_AND_CONSTRUCTIVE_COUNTEREXAMPLE_AUDIT",
-      "outcome": "PASS: Replayed s10 archive (67,658/196,608 = 34.4126% usual hits, 0 errors across 16 arms x 5 profiles, 555,008 AND settled despite undecidable operands, M3 Pro native.cpp 9.6232 ns learned [8.9773 enc + 0.6815 dec] vs 0.9868 ns raw12 & 0.5901 ns endpoint10), proved 0/2,110 discrepancies between backward lane() DP and forward 6-tick BFS, and established 5 constructive adversarial breaks: (1) candidates(W) + -len(H) tie-break leaves the 3rd shared bit dead (len(H)==2) on 23/48 machines (0-extra-tx wire reuse upgrades 8/23 for +32 parities 332->364; non-W 4-tx upgrades 10/23 for +44 parities 332->376; 10/48 rank<10 plants decide 15/31/63 parities via ker(F^T); 1-bit nonlinear m_A&m_B settles AND on 4,096/4,096 vs 2,048/4,096 linear; 1-bit 3-way parity settles q1&q2&q3==0 on 2,048/4,096 worlds where all 3 pairwise together() lookups return all 4 pairs); (2) Decoder.ask omits runtime colliding-history witnesses, accepts unreachable z=7 (0 preimages) on 23/48 len(H)==2 models, and homogeneous Z0==0 kernel tables invert 4,096/4,096 worlds under odd F(0)!=0; (3) sum(m!=0) conflates scheduled zeroes with silence (rc=-5 enforced in CS10TickSenderOp); (4) choose(lib) loses 1/48 to greedy(W) from 4,096-draw variance and drift.py drops to 7.05% vs 34.03% static on Batch 7 reversal; (5) train.py queries all 4,096 words pre-freeze, 64/4,096 calibration inputs reappear in test permutations, and locked.bin lacks per-record version tags.",
-      "classification": "independently_replayed",
-      "historical_replacement": null,
+      "outcome": "SUPERSEDED BY CLM_COMMIT_B_S10_REPAIRS_RECONCILIATION_AND_LEAN4 (historical receipt d038f299... preserved untouched): Commit B bound off-repo models.jsonl (afc5d2e8...) counts programmatically (replacing interactive hard-coded constants and verifying 9/23 = 332->368 collector XOR upgrades with identical outgoing messages, incl. machine 11 4^8=12, plus 33/87 on our own 96 versions), reran all 4,095 1-bit linear masks in C++20 ({0:4092, 2048:3}), separated actual 16-plant warm C++20 timings from modeled wire-price scenarios, and preserved the corrected S09 tick-62 histogram [4,1,17,10,43,69].",
+      "classification": "superseded",
+      "historical_replacement": "CLM_COMMIT_B_S10_REPAIRS_RECONCILIATION_AND_LEAN4",
       "owner": "Carbon (llmopt/math_engine)"
     },
     {
@@ -3347,6 +3347,108 @@
       "assumptions": "All communication, timing-channel, monitoring, replanning, verification, versioning, and local CPU costs charged explicitly on Apple M3 Pro.",
       "evidence_tier": "LEAN4_IMPOSSIBILITY_AND_EMPIRICAL_NEGATIVE_CONFIRMED",
       "outcome": "HONEST NEGATIVES / BOUNDARIES CONFIRMED: (1) Under uniform 1,023-parity traffic on rank-10 plants, any 3-bit linear summary decides at most (2^3 - 1)/1,023 = 7/1,023 (~0.68%) of nonzero parities (blind uniform_all_1023: 24/4,096 = 0.586% exact, 99.41% certified abstentions), and 168/1,395 3D single-side subspaces provably require 5 transmissions (>4-tx cap); (2) at 0 ns/transmission (single-core register bit-packing), 12-bit raw POPCNT parity beats 6-tick bit-serial 4-tx/3-bit streaming on M3 Pro (blind 1.118 vs 7.383 ns; comparator 0.9868 / 0.5901 vs 9.6232 ns), winning only when physical inter-sender transmission >= 2 ns/tx; (3) event-triggered input-dependent sends exceed the 3-shared-bit cutoff on a single pulse once the implicit 6-tick clock channel is charged (1 payload + 3 clock bits = 4 > 3; 22 uncharged 2-pulse patterns); (4) on transient traffic spikes, static_frozen (2,934.0 cost, 0 replans) beats all adaptive/rolling policies (3,028.0..3,308.0; comparator Batch 7 drift.py drops to 7.05% vs 34.03% static); (5) 64-sample spot-checking fails to catch rare 4/4,096 (0.098%) nonlinear carry flips (0/64 mismatches), requiring exhaustive 4,096-word verification.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_COMMIT_A_AXIOM_INTERFACE11_VERIFIER_BOUNDARY_REPAIR",
+      "theme": "arithmetic",
+      "subtheme": "axiom_interface11_exact_identity_classification_and_caller_blast_radius",
+      "phase": "SYNTHESIS_11_PREREQ",
+      "requested_experiment": "Reproduce and repair the llmopt/math_engine/core.py Interface 11 substring-matching defect (NOT_EQUIVALENT -> True, EXACT_IDENTITY -> False) against pinned 39hops/axiom main 69c6c0babffbf363ed2ea2db13217552e8ac08f8; accept only literal EXACT_IDENTITY with empty extra_conditions_required on INTERFACE_VERSION == 11 for unconditional claims; keep CONDITIONAL_IDENTITY separate with domain obligations; fail closed on NOT_EQUIVALENT, UNRESOLVED, unavailable, incompatible, unknown, and malformed responses; build & qualify sibling ../axiom/build-rel/axiom_sym locally with zero Axiom repo edits; and audit all callers and prior receipts.",
+      "code_paths": [
+        "llmopt/math_engine/core.py",
+        "llmopt/math_engine/commit_a_verifier_qualification.py",
+        "llmopt/math_engine/postfreeze_eval.py",
+        "llmopt/math_engine/synthesis04_architecture_and_eval.py",
+        "llmopt/math_engine/synthesis06_07_algebra_and_codes.py"
+      ],
+      "test_paths": [
+        "tests/test_commit_a_verifier_boundary.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_commit_a_verifier_boundary.py",
+      "receipt_path": "logs/s10_audit_and_s11/commit_a_verifier_boundary_qualification0.json",
+      "receipt_sha256": "28bfb26226c15aa96953b808df8dd1b012cb49b11ff75c91b5e67a60e4799e80",
+      "assumptions": "Integrated verifier promotion remains ON_HOLD pending independent review; Python-only, actual Lean 4 kernel execution, and actual C++23 Axiom execution reported explicitly as separate booleans; sibling ../axiom checkout clean at 69c6c0ba.",
+      "evidence_tier": "LIVE_CPP23_AXIOM_IV11_AND_24_FIXTURE_PROTOCOL_DOUBLE",
+      "outcome": "PASS: Enforced fail-closed AxiomInterface11Bridge (24/24 protocol fixtures + 12/12 audit bridge_probe checks), built & verified live ../axiom/build-rel/axiom_sym (SHA-256 f549983c..., GIT_SHA 69c6c0ba..., INTERFACE_VERSION 11) under CPython 3.12.4 across 10/10 real EXACT_IDENTITY, NOT_EQUIVALENT (-5..5 integer-grid spoof caught), CONDITIONAL_IDENTITY (domain obligations preserved), and UNRESOLVED examples plus live Build01 & S06/07 suites, and verified 0 historical receipts suffered false positives or false negatives (prior core.py receipts skipped in Python 3.14 while postfreeze_eval/weightspace checked EXACT_IDENTITY directly; 2 latent live-Axiom defects in domain_proof_audit.py and synthesis06_07 repaired).",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_COMMIT_B_S10_REPAIRS_RECONCILIATION_AND_LEAN4",
+      "theme": "mathematical_widths",
+      "subtheme": "repaired_s10_record_local_witnesses_5way_reachability_degree2_compound_and_24576_accounting",
+      "phase": "SYNTHESIS_10_REPAIRED",
+      "requested_experiment": "Repair Synthesis 10 before reusing records: enforce 5-way LateDecoder outcomes (INVALID_INPUT, UNSUPPORTED_VERSION, UNREACHABLE_PAYLOAD, CERTAIN_ANSWER, LOCAL_AMBIGUITY) with nonempty support (even for q=0), record-local colliding histories (u_0, u_1) at exact queried z, strict q validation without 10-bit truncation, deep-frozen ImmutableModelVersionArtifact binding witnesses/reachability into version_sha256 & functional_plan_sha256, reproduce 72,904/112,691 mismatched local witnesses, retain collapsed S10_FB_08 (1,18,47) as negative control while verifying genuine degree-2 (1,18,322) on unchanged 70262f43... records, reconcile 24,576-payload accounting, 12-bit/10-bit baselines, 4,095 1-bit masks, >=25-pp functional-plan hysteresis, programmatic models.jsonl (afc5d2e8...) collector XOR retention, and explicit S10 exposure labeling.",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis10_kernel.cpp",
+        "llmopt/math_engine/synthesis10_question_late.py",
+        "llmopt/math_engine/synthesis10_postreveal_comparison.py",
+        "llmopt/math_engine/synthesis10_audit_repairs.py",
+        "scratch/leancheck/Synthesis10RecordCertaintyProofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_commit_b_s10_repairs.py",
+        "tests/test_synthesis10_question_late.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_commit_b_s10_repairs.py tests/test_synthesis10_question_late.py",
+      "receipt_path": "logs/s10_audit_and_s11/commit_b_s10_repairs_and_reconciliation0.json",
+      "receipt_sha256": "93cd098b1141fce06feebf12af02c47d02ff4106617ca59a37e712213e856a1e",
+      "assumptions": "Exposure labeled ANALYST_INFORMED_PROGRAM_SYNTHESIS_WITH_RESTRICTED_LEARNER (constructed degree-2 triple labeled POST_REVIEW_ANALYST_CONSTRUCTED_EXAMPLE_WITH_FROZEN_MODEL_ACCESS); untouched historical receipts 70262f43..., 89443b8d..., d038f299... preserved; zero runtime promotion.",
+      "evidence_tier": "EXHAUSTIVE_768_SLOT_VERIFIED_CPP20_AND_DUAL_LEAN4_KERNEL",
+      "outcome": "PASS: Reproduced 72,904/112,691 (64.6937%) legacy wrong-record refusal witnesses (13,261/17,381 optimizer) -> 0/112,691 post-fix; exhaustively verified all 768 (version, payload) slots across 96 versions (342 reachable = 349,866 nonzero + 342 q=0 cells with 0 errors; 426/426 unreachable rejected fail-closed) + 11/11 deep-freeze/validation/collision controls; retained S10_FB_08 (1,18,47) as collapsed degree-1 control (mask 46 == 0) and verified genuinely degree-2 (1,18,322) (masks 19, 323 realizing all 4 pairs x 1,024, 12-bit ANF degree 2, 1,024/4,096 & 58/256 positives, 12/12 local ambiguity cells); reconciled 16*256*6 = 24,576 payloads, 20,480/20,480 12-bit/10-bit baselines, 96/96 64-sample transfer-matrix equivalence, 4,095 C++20 1-bit masks ({0:4092, 2048:3}), functional_plan_sha256 + >=25-pp hysteresis (switches 7->3 abrupt, 5->2 gradual, 1->0 transient), 9/23 (332->368) same-message collector XOR upgrades on models.jsonl (afc5d2e8...) & 33/87 on own 96 versions, S09 [4,1,17,10,43,69], and 6/6 zero-axiom Core Lean 4 theorems.",
+      "classification": "independently_replayed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_COMMIT_C_SYNTHESIS11_ISOLATED_ACTIVE_DISCOVERY_AND_LEAN4",
+      "theme": "koopman_and_latent_computation",
+      "subtheme": "isolated_subprocess_s11_active_ternary_probe_discovery_joint_sets_and_pareto_feedback",
+      "phase": "SYNTHESIS_11",
+      "requested_experiment": "With Synthesis11_Replay.zip unopened, train and evaluate an isolated subprocess learner (python -I -S -P -O over minimal JSON stdin/stdout RPC with shuffled R_*, X_*, P_* tokens and an atomic ternary oracle 0 | 1 | AMBIGUOUS | INVALID_RECORD) across independently generated small worlds, freeze 384 pair-task predictions across 6 policies & 2 paired catalogs before revealing history groups (separating OWN_FROZEN_S10_RECORDS from FRESH_INDEPENDENT_S11_COHORT, old vs unlisted IDs, same vs cross module), freeze 3-input joint possibility sets before revealing 6 objectives across 7 stress regimes, price 4-action bit acquisition without an unpriced target oracle, test Pareto zero-degradation recorder feedback on fresh demand, separate setup/warm C++20 timings from synthetic prices, and prove 4 Core Lean 4 theorems.",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis11_kernel.cpp",
+        "llmopt/math_engine/synthesis11_isolated_learner_worker.py",
+        "llmopt/math_engine/synthesis11_independent_discovery.py",
+        "scratch/leancheck/Synthesis11DiscoveryProofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_commit_c_synthesis11_discovery.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_commit_c_synthesis11_discovery.py",
+      "receipt_path": "logs/s10_audit_and_s11/commit_c_s11_independent_discovery_results0.json",
+      "receipt_sha256": "5d5d3862a0785a1f8750aef6f6b702a40b64788d66183a9c5fa1d60d06e4f03c",
+      "assumptions": "Committed at 087ce3aa prior to any Synthesis11_Replay.zip availability on disk (COMMIT_C_FROZEN_AND_PUSHED_AWAITING_SYNTHESIS11_REPLAY_ZIP); zero runtime promotion; catalog and expression grammar inductive biases explicitly stated.",
+      "evidence_tier": "ISOLATED_PROCESS_PREFREEZE_CPP20_AND_DUAL_LEAN4_KERNEL",
+      "outcome": "PASS: Isolated python -I -S -P -O learner (can_import_llmopt == False) frozen before group/objective reveal (pair SHA ca0a8b7b..., triple SHA 8daef0ea...) achieved 0 false certificates across all sound policies, lifting OWN_FROZEN_S10_RECORDS alternate-catalog pair coverage from 21.05% (128/608, direct_questions_only, 1.87 queries) to 47.70% (290/608, 1.07 queries — matching query_all_probes 15.08-26.0 queries at >14x fewer queries, and lifting unlisted_ids ~8.6x) and lifting paired FRESH_INDEPENDENT_S11_COHORT from 38.64% (136/352, 18 catalog-restricted misses on primary_historical_14) to 43.75% (154/352, 0 misses on alternate_plausible_aux_24, 1.64 vs 26.0 queries); frozen 3-input joint sets settled 332/528 group-objectives with 0 false certificates (vs 262 direct-only and 316 pairwise-linear-18probe with 16 catalog-restricted misses); non-clairvoyant 4-action priced selector beat all single-action policies across 126 verified conflicting explanation pairs (0.8711 / 0.8730 / 0.8214 / 0.1200); Pareto zero-degradation feedback improved fresh unlisted demand 0.45% -> 7.59% across 16/16 plants with 0.00 pp original-task loss (29.63% -> 31.25% vs unconstrained 1.63%); verified 4/4 zero-axiom Core Lean 4 theorems.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS11_INCOMPLETE_CAL_SILENT_DRIFT_AND_PAIRWISE_BLINDNESS_NEGATIVES",
+      "theme": "memory",
+      "subtheme": "incomplete_calibration_subset_false_certs_active_sentinel_silent_drift_pairwise_blindness_and_unconstrained_feedback_loss",
+      "phase": "SYNTHESIS_11",
+      "requested_experiment": "Stress-test isolated S11 active discovery under incomplete 6-episode calibration without completeness gating, unannounced post-calibration machine swaps under pure info-gain stopping, pairwise-only probe catalogs on 3-way parity records, and unconstrained fresh-demand recorder recompilation.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis11_isolated_learner_worker.py",
+        "llmopt/math_engine/synthesis11_independent_discovery.py",
+        "scratch/leancheck/Synthesis11DiscoveryProofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_commit_c_synthesis11_discovery.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_commit_c_synthesis11_discovery.py",
+      "receipt_path": "logs/s10_audit_and_s11/commit_c_s11_independent_discovery_results0.json",
+      "receipt_sha256": "5d5d3862a0785a1f8750aef6f6b702a40b64788d66183a9c5fa1d60d06e4f03c",
+      "assumptions": "All calibration, query, sentinel, and recompilation trade-offs reported with zero silent post-hoc filtering.",
+      "evidence_tier": "LEAN4_WITNESS_AND_EMPIRICAL_STRESS_NEGATIVE_CONFIRMED",
+      "outcome": "HONEST NEGATIVES / BOUNDARIES CONFIRMED: (1) Under incomplete 6-row calibration (< 8 triples in {0,1}^3), unguarded empirical-subset law induction emits 23/88 false certificates (eliminated to 0/88 false certificates, 49/88 certified, by conservative completeness gating); (2) under unannounced post-calibration machine swaps, pure info-gain stopping skips logically implied probes (info_gain == 0 when cur_mask <= w_{1-b}) and suffers 2/4 silent drift errors when swapped outputs stay consistent on queried probes, requiring sentinel probes / re-calibration to catch drift; (3) pairwise-linear 18-probe catalogs suffer 16/528 catalog-restricted missed certainties on 3-way/nonlinear archived records (matching Lean 4 threeWayParityCatalogBlindnessWitness); (4) unconstrained fresh-demand recorder recompilation degrades original S10 familiar coverage on 16/16 plants (29.63% -> 1.63%) unless Pareto zero-degradation retention is enforced.",
       "classification": "failed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
