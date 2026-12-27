@@ -549,50 +549,201 @@ class EngineOutcome:
 # ==============================================================================
 
 
+PINNED_AXIOM_INTERFACE_VERSION = 11
+PINNED_AXIOM_GIT_SHA = "69c6c0babffbf363ed2ea2db13217552e8ac08f8"
+LEGAL_AXIOM_INTERFACE11_CLASSIFICATIONS = frozenset(
+    {
+        "EXACT_IDENTITY",
+        "CONDITIONAL_IDENTITY",
+        "NOT_EQUIVALENT",
+        "UNRESOLVED",
+    }
+)
+
+
 class AxiomInterface11Bridge:
-    """Read-only bridge to sibling `../axiom/build-rel/axiom_sym` (`INTERFACE_VERSION = 11`).
+    """Read-only bridge to sibling `../axiom/build-rel/axiom_sym` (`INTERFACE_VERSION == 11`).
 
     Validates ONLY the symbolic polynomial/rational equivalence subset that `axiom_sym` actually
-    checks, leaving `../axiom` completely untouched and labeling everything else honestly.
+    checks, leaving `../axiom` completely untouched. Enforces exact literal classification
+    semantics (`cls_str == "EXACT_IDENTITY"` ONLY for unconditional equivalence; keeps
+    `CONDITIONAL_IDENTITY` separate with its domain obligations; fails closed on `NOT_EQUIVALENT`,
+    `UNRESOLVED`, malformed responses, non-integer/mismatched `INTERFACE_VERSION`, or mismatched
+    `GIT_SHA` when present).
     """
 
-    def __init__(self) -> None:
+    def __init__(self, *, require_pinned_git_sha: bool = False) -> None:
         self._mod: Any | None = None
         self.available: bool = False
         self.interface_version: int = 0
+        self.axiom_git_sha: str | None = None
+        self.module_basename: str | None = None
+        self.module_sha256: str | None = None
         self.unavailable_reason: str = ""
         if AXIOM_BUILD_DIR.is_dir():
+            added_sys_path = False
             if str(AXIOM_BUILD_DIR) not in sys.path:
                 sys.path.insert(0, str(AXIOM_BUILD_DIR))
+                added_sys_path = True
             try:
                 import axiom_sym as ax  # type: ignore[import-not-found]
 
+                version = getattr(ax, "INTERFACE_VERSION", None)
+                if type(version) is not int or version != PINNED_AXIOM_INTERFACE_VERSION:
+                    self.unavailable_reason = "unsupported_axiom_interface"
+                    return
+
+                raw_git_sha = getattr(ax, "GIT_SHA", None)
+                if raw_git_sha is not None:
+                    if type(raw_git_sha) is not str or raw_git_sha != PINNED_AXIOM_GIT_SHA:
+                        self.unavailable_reason = "unsupported_axiom_git_sha"
+                        return
+                    self.axiom_git_sha = raw_git_sha
+                elif require_pinned_git_sha:
+                    self.unavailable_reason = "missing_axiom_git_sha"
+                    return
+
+                if not callable(getattr(ax, "classify_functional_equivalence", None)):
+                    self.unavailable_reason = "classify_functional_equivalence_missing"
+                    return
+
+                mod_file = getattr(ax, "__file__", None)
+                if type(mod_file) is str and Path(mod_file).is_file():
+                    mp = Path(mod_file).resolve()
+                    self.module_basename = mp.name
+                    self.module_sha256 = hashlib.sha256(mp.read_bytes()).hexdigest()
+
+                self.interface_version = version
                 self._mod = ax
                 self.available = True
-                self.interface_version = int(getattr(ax, "INTERFACE_VERSION", 0))
             except Exception as exc:
-                self.unavailable_reason = str(exc)
+                self.unavailable_reason = f"{type(exc).__name__}:{exc}"
+                if added_sys_path and str(AXIOM_BUILD_DIR) in sys.path:
+                    sys.path.remove(str(AXIOM_BUILD_DIR))
         else:
             self.unavailable_reason = "sibling_axiom_build_rel_not_present"
 
     def check_polynomial_equivalence(
         self, lhs_expr: str, rhs_expr: str, variables: list[str]
     ) -> dict[str, Any]:
-        if not self.available or self._mod is None or not hasattr(self._mod, "classify_functional_equivalence"):
+        if (
+            type(lhs_expr) is not str
+            or not lhs_expr.strip()
+            or type(rhs_expr) is not str
+            or not rhs_expr.strip()
+            or not isinstance(variables, (list, tuple))
+            or len(variables) == 0
+            or any(type(v) is not str or not v.strip() for v in variables)
+        ):
+            return {
+                "backend": "Invalid_Input",
+                "axiom_available": self.available,
+                "classification": "INVALID_INPUT",
+                "valid_response": False,
+                "is_conditional_identity": False,
+                "extra_conditions_required": [],
+                "lhs_domain_conditions": [],
+                "rhs_domain_conditions": [],
+                "verified_by_axiom": False,
+                "proof_boundary_status": {
+                    "python_only_executed": False,
+                    "lean_kernel_executed": False,
+                    "axiom_cpp_executed": False,
+                },
+            }
+
+        if (
+            not self.available
+            or self.interface_version != PINNED_AXIOM_INTERFACE_VERSION
+            or self._mod is None
+            or not callable(getattr(self._mod, "classify_functional_equivalence", None))
+        ):
             return {
                 "backend": "Pending",
                 "axiom_available": False,
                 "reason": self.unavailable_reason or "classify_functional_equivalence_missing",
+                "classification": "UNAVAILABLE",
+                "valid_response": False,
+                "is_conditional_identity": False,
+                "extra_conditions_required": [],
+                "lhs_domain_conditions": [],
+                "rhs_domain_conditions": [],
                 "verified_by_axiom": False,
+                "proof_boundary_status": {
+                    "python_only_executed": False,
+                    "lean_kernel_executed": False,
+                    "axiom_cpp_executed": False,
+                },
             }
-        res = self._mod.classify_functional_equivalence(lhs_expr, rhs_expr, variables)
-        cls_str = str(getattr(res, "classification", repr(res)))
-        is_eq = "EQUIVALENT" in cls_str.upper() and "NON" not in cls_str.upper() and "IN" not in cls_str.upper()
+
+        try:
+            res = self._mod.classify_functional_equivalence(lhs_expr, rhs_expr, list(variables))
+        except Exception as exc:
+            return {
+                "backend": f"Axiom_Interface{self.interface_version}",
+                "axiom_available": True,
+                "classification": "INVALID_RESPONSE",
+                "error": f"{type(exc).__name__}",
+                "valid_response": False,
+                "is_conditional_identity": False,
+                "extra_conditions_required": [],
+                "lhs_domain_conditions": [],
+                "rhs_domain_conditions": [],
+                "verified_by_axiom": False,
+                "proof_boundary_status": {
+                    "python_only_executed": False,
+                    "lean_kernel_executed": False,
+                    "axiom_cpp_executed": True,
+                },
+            }
+
+        raw_cls = getattr(res, "classification", None)
+        valid_cls = type(raw_cls) is str and raw_cls in LEGAL_AXIOM_INTERFACE11_CLASSIFICATIONS
+        cls_str = raw_cls if valid_cls else "INVALID_RESPONSE"
+
+        raw_extra = getattr(res, "extra_conditions_required", [])
+        raw_lhs_cond = getattr(res, "lhs_domain_conditions", [])
+        raw_rhs_cond = getattr(res, "rhs_domain_conditions", [])
+        extra_conds = [str(c) for c in raw_extra] if isinstance(raw_extra, (list, tuple)) else None
+        lhs_conds = [str(c) for c in raw_lhs_cond] if isinstance(raw_lhs_cond, (list, tuple)) else None
+        rhs_conds = [str(c) for c in raw_rhs_cond] if isinstance(raw_rhs_cond, (list, tuple)) else None
+        if extra_conds is None or lhs_conds is None or rhs_conds is None:
+            cls_str = "INVALID_RESPONSE"
+            valid_cls = False
+            extra_conds = extra_conds or []
+            lhs_conds = lhs_conds or []
+            rhs_conds = rhs_conds or []
+
+        raw_diff = getattr(res, "witness_abs_diff", 0.0)
+        witness_diff = float(raw_diff) if isinstance(raw_diff, (int, float)) and type(raw_diff) is not bool else 0.0
+        raw_pt = getattr(res, "witness_point", {})
+        witness_pt = {str(k): float(v) for k, v in raw_pt.items()} if isinstance(raw_pt, dict) else {}
+
+        # Interface 11 classify_functional_equivalence uses identity labels:
+        # ONLY literal "EXACT_IDENTITY" with zero extra domain obligations counts as unconditional verification.
+        is_exact = valid_cls and cls_str == "EXACT_IDENTITY" and len(extra_conds) == 0
+        is_cond = valid_cls and cls_str == "CONDITIONAL_IDENTITY"
+
         return {
             "backend": f"Axiom_Interface{self.interface_version}",
             "axiom_available": True,
+            "axiom_git_sha": self.axiom_git_sha,
+            "module_basename": self.module_basename,
+            "module_sha256": self.module_sha256,
             "classification": cls_str,
-            "verified_by_axiom": is_eq,
+            "valid_response": valid_cls,
+            "is_conditional_identity": is_cond,
+            "extra_conditions_required": extra_conds,
+            "lhs_domain_conditions": lhs_conds,
+            "rhs_domain_conditions": rhs_conds,
+            "witness_abs_diff": witness_diff,
+            "witness_point": witness_pt,
+            "verified_by_axiom": is_exact,
+            "proof_boundary_status": {
+                "python_only_executed": False,
+                "lean_kernel_executed": False,
+                "axiom_cpp_executed": True,
+            },
         }
 
 

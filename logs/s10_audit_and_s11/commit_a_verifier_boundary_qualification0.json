@@ -1,0 +1,451 @@
+{
+  "historical_caller_and_receipt_audit": {
+    "caller_audit": [
+      {
+        "caller": "llmopt/math_engine/core.py:AxiomInterface11Bridge.check_polynomial_equivalence",
+        "detail": "Substring check accepted NOT_EQUIVALENT as True (false positive) and rejected EXACT_IDENTITY as False (false negative). Repaired to require literal cls_str == 'EXACT_IDENTITY' with empty extra_conditions_required on INTERFACE_VERSION == 11.",
+        "historical_impact_class": "DEFECT_ORIGIN_REPAIRED",
+        "historical_receipt": null
+      },
+      {
+        "caller": "llmopt/math_engine/domain_proof_audit.py:run_demo_c_lean_and_axiom_verification",
+        "detail": "Calls check_polynomial_equivalence on 3 true polynomial identities. Skipped in sandboxed Python 3.14; under live CPython 3.12 pre-fix, EXACT_IDENTITY -> False triggered EngineContractError (false negative). Verified 3/3 EXACT_IDENTITY passing live post-fix.",
+        "historical_impact_class": "SKIP_IN_SANDBOX__LATENT_FALSE_NEGATIVE_CRASH_WHEN_LIVE",
+        "historical_receipt": null
+      },
+      {
+        "caller": "llmopt/math_engine/postfreeze_eval.py:_evaluate_demo_c_postfreeze",
+        "detail": "Called ax_bridge._mod.classify_functional_equivalence directly and checked EXACT_IDENTITY on 3 positives and NOT_EQUIVALENT on 1 negative (0 false positives, 0 false negatives in receipt 64576499...). Migrated to repaired check_polynomial_equivalence.",
+        "historical_impact_class": "UNAFFECTED_BYPASSED_ADAPTER_0_FP_0_FN",
+        "historical_receipt": "logs/build01_math_engine/build01_commit2_postfreeze_evaluation0.json"
+      },
+      {
+        "caller": "llmopt/math_engine/synthesis06_07_algebra_and_codes.py:discover_and_certify_reversible_latent_conjugacy",
+        "detail": "Historical receipt 9cfe38c5... ran with axiom_available=False (NOT_RUN). Fixed latent verify_polynomial_identity -> check_polynomial_equivalence('((x + y) - y)', 'x', ['x', 'y']).",
+        "historical_impact_class": "SKIP_IN_HISTORICAL_RECEIPT__LATENT_METHOD_NAME_BUG_FIXED",
+        "historical_receipt": "logs/synthesis05r_followup_and_s06_07/synthesis06_07_blind_postfreeze_results0.json"
+      },
+      {
+        "caller": "llmopt/math_engine/synthesis10_question_late.py:run_item_6_cpp20_benchmarks_lean_and_axiom",
+        "detail": "Historical receipt 89443b8d... recorded axiom_available=False, verified_by_axiom=False (sibling_axiom_build_rel_not_present in sandboxed Python 3.14). Zero S10 scores depended on it; had it run live pre-fix on '(a - b) + (b - c) == a - c', it would have returned a false negative.",
+        "historical_impact_class": "SKIP_IN_HISTORICAL_RECEIPT__ZERO_SCORE_DEPENDENCE",
+        "historical_receipt": "logs/synthesis10/synthesis10_blind_postfreeze_results0.json"
+      },
+      {
+        "caller": "llmopt/weightspace/math_ir.py & phase_aa12 / phase_ad7 direct axiom_sym callers",
+        "detail": "Read rep.classification directly against 'EXACT_IDENTITY' / 'CONDITIONAL_IDENTITY' / 'NOT_EQUIVALENT' without using llmopt/math_engine/core.py.",
+        "historical_impact_class": "UNAFFECTED_DIRECT_CLASSIFICATION_API_0_FP_0_FN",
+        "historical_receipt": "logs/research_2026_12_21aa/phase_aa12_executable_lean_axiom0.json"
+      }
+    ],
+    "historical_false_negative_receipts_count": 0,
+    "historical_false_positive_receipts_count": 0,
+    "historical_receipts_untouched": {
+      "logs/build01_math_engine/build01_commit2_postfreeze_evaluation0.json": {
+        "sha256": "645764994d9b27eca9db479daf044c6ea870bd699773b7d771edd5baf4e70cd4",
+        "untouched_verified": true
+      },
+      "logs/s06_07_audit_and_s08_09/synthesis08_09_blind_postfreeze_results0.json": {
+        "sha256": "0370752c2ca3b54d1a62db09c93d9110e1eeaa630f84504ab5139a2a7bd2c794",
+        "untouched_verified": true
+      },
+      "logs/synthesis05r_followup_and_s06_07/synthesis06_07_blind_postfreeze_results0.json": {
+        "sha256": "9cfe38c59f6f68e83584885ff56e9351245ff88e5ad4c63862863f8352b36c2c",
+        "untouched_verified": true
+      },
+      "logs/synthesis10/synthesis10_blind_postfreeze_results0.json": {
+        "sha256": "89443b8d5dfa7a21f2ba2a2749cee4633051f3c53c640df30f8ee8e3b7eb6deb",
+        "untouched_verified": true
+      },
+      "logs/synthesis10/synthesis10_committed_episode_records0.json": {
+        "sha256": "70262f43be0b699e973d47862c954bf4d93ef4bde575974205123bbe246b728d",
+        "untouched_verified": true
+      },
+      "logs/synthesis10/synthesis10_postreveal_comparison0.json": {
+        "sha256": "d038f299894f25b34004902e419210ddfe22fca5667a8a7cf4bb9edf589db5f0",
+        "untouched_verified": true
+      }
+    },
+    "historical_skipped_receipts_count": 2,
+    "lean4_v4_19_0_execution_verified": true
+  },
+  "live_sibling_axiom_qualification": {
+    "cmake_target_axiom_sym_build_verified": true,
+    "integrated_verifier_promotion_status": "HOLD_INTEGRATED_VERIFIER_PROMOTION_PENDING_CROSS_ENV_ABI_PACKAGING",
+    "live_axiom_cpp_executed": true,
+    "live_caller_smoke": {
+      "domain_proof_audit_3_identities_verified": true,
+      "s06_07_conjugacy_subset_caller_no_attribute_error": true
+    },
+    "live_cases": [
+      {
+        "case_id": "pos_telescoping_compound_diff",
+        "classification": "EXACT_IDENTITY",
+        "extra_conditions_required": [],
+        "is_conditional_identity": false,
+        "verified_by_axiom": true,
+        "witness_abs_diff": 0.0
+      },
+      {
+        "case_id": "pos_geom_series_deg4",
+        "classification": "EXACT_IDENTITY",
+        "extra_conditions_required": [],
+        "is_conditional_identity": false,
+        "verified_by_axiom": true,
+        "witness_abs_diff": 0.0
+      },
+      {
+        "case_id": "pos_padovan_numerator_deg8",
+        "classification": "EXACT_IDENTITY",
+        "extra_conditions_required": [],
+        "is_conditional_identity": false,
+        "verified_by_axiom": true,
+        "witness_abs_diff": 0.0
+      },
+      {
+        "case_id": "neg_sign_flip",
+        "classification": "NOT_EQUIVALENT",
+        "extra_conditions_required": [],
+        "is_conditional_identity": false,
+        "verified_by_axiom": false,
+        "witness_abs_diff": 3.394
+      },
+      {
+        "case_id": "neg_sqrt_square_branch_mismatch",
+        "classification": "NOT_EQUIVALENT",
+        "extra_conditions_required": [
+          "sqrt_arg(x^2) >= 0"
+        ],
+        "is_conditional_identity": false,
+        "verified_by_axiom": false,
+        "witness_abs_diff": 0.74
+      },
+      {
+        "case_id": "neg_int_grid_minus5_to_5_vanishing_spoof",
+        "classification": "NOT_EQUIVALENT",
+        "extra_conditions_required": [],
+        "is_conditional_identity": false,
+        "verified_by_axiom": false,
+        "witness_abs_diff": 4312.486804
+      },
+      {
+        "case_id": "cond_removable_pole_x_eq_1",
+        "classification": "CONDITIONAL_IDENTITY",
+        "extra_conditions_required": [
+          "den(x - 1) != 0"
+        ],
+        "is_conditional_identity": true,
+        "verified_by_axiom": false,
+        "witness_abs_diff": 0.0
+      },
+      {
+        "case_id": "cond_two_var_cubic_quotient",
+        "classification": "CONDITIONAL_IDENTITY",
+        "extra_conditions_required": [
+          "den(x - y) != 0"
+        ],
+        "is_conditional_identity": true,
+        "verified_by_axiom": false,
+        "witness_abs_diff": 0.0
+      },
+      {
+        "case_id": "unres_multivar_angle_addition",
+        "classification": "UNRESOLVED",
+        "extra_conditions_required": [],
+        "is_conditional_identity": false,
+        "verified_by_axiom": false,
+        "witness_abs_diff": 0.0
+      },
+      {
+        "case_id": "unres_multivar_exp_homomorphism",
+        "classification": "UNRESOLVED",
+        "extra_conditions_required": [],
+        "is_conditional_identity": false,
+        "verified_by_axiom": false,
+        "witness_abs_diff": 0.0
+      }
+    ],
+    "live_classification_cases_verified": 10,
+    "pinned_axiom_git_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+    "pinned_axiom_repo_clean_zero_changes": true,
+    "pinned_axiom_repo_head_verified": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+    "pinned_interface_version": 11,
+    "pinned_module_basename": "axiom_sym.cpython-312-darwin.so",
+    "pinned_module_rel_hint": "../axiom/build-rel/axiom_sym.cpython-312-darwin.so",
+    "pinned_module_sha256": "ee87ea156caf5abf88212d7866d07bda7d6b8ba67e422202358429d57664eac2",
+    "python_runtime_version": "3.12.4"
+  },
+  "pinned_target_axiom_git_sha": "69c6c0babffbf363ed2ea2db13217552e8ac08f8",
+  "pinned_target_axiom_repo": "39hops/axiom",
+  "pinned_target_interface_version": 11,
+  "promotion_holds": {
+    "integrated_verifier_promotion": "ON_HOLD",
+    "pr33_and_mod5_hold": "ON_HOLD_UNMERGED",
+    "runtime_promotion": "NOT_PROMOTED_RESEARCH_ONLY"
+  },
+  "proof_boundary_execution_status": {
+    "actual_axiom_cpp_executed": true,
+    "actual_lean4_kernel_executed": true,
+    "python_only_executed": true
+  },
+  "protocol_double_qualification": {
+    "fixtures": [
+      {
+        "expected_verified_by_axiom": true,
+        "fixture_id": "legal_exact_identity",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "EXACT_IDENTITY",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": true,
+        "repaired_verified_by_axiom": true
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "legal_conditional_identity",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "CONDITIONAL_IDENTITY",
+        "repaired_is_conditional": true,
+        "repaired_valid_response": true,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "legal_not_equivalent",
+        "legacy_450fd733_verdict": true,
+        "passed": true,
+        "repaired_classification": "NOT_EQUIVALENT",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": true,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "legal_unresolved",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "UNRESOLVED",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": true,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "invalid_legacy_equivalent",
+        "legacy_450fd733_verdict": true,
+        "passed": true,
+        "repaired_classification": "INVALID_RESPONSE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "invalid_trailing_space",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "INVALID_RESPONSE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "invalid_lowercase",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "INVALID_RESPONSE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "invalid_unknown_token",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "INVALID_RESPONSE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "invalid_none_cls",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "INVALID_RESPONSE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "invalid_int_cls",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "INVALID_RESPONSE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "invalid_bool_cls",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "INVALID_RESPONSE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "spoofed_exact_with_extra_conds",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "EXACT_IDENTITY",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": true,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "malformed_extra_conds_not_list",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "INVALID_RESPONSE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "bad_version_10",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "UNAVAILABLE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "bad_version_12",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "UNAVAILABLE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "bad_version_str_11",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "UNAVAILABLE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "bad_version_none",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "UNAVAILABLE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "bad_version_bool_true",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "UNAVAILABLE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "bad_version_10_not_eq",
+        "legacy_450fd733_verdict": true,
+        "passed": true,
+        "repaired_classification": "UNAVAILABLE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "bad_git_sha_mismatch",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "UNAVAILABLE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "missing_git_sha_when_required",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "UNAVAILABLE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "raising_callable",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "INVALID_RESPONSE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "non_callable_attr",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "UNAVAILABLE",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      },
+      {
+        "expected_verified_by_axiom": false,
+        "fixture_id": "invalid_empty_variables",
+        "legacy_450fd733_verdict": false,
+        "passed": true,
+        "repaired_classification": "INVALID_INPUT",
+        "repaired_is_conditional": false,
+        "repaired_valid_response": false,
+        "repaired_verified_by_axiom": false
+      }
+    ],
+    "legacy_450fd733_defect_reproduced": {
+      "EQUIVALENT_returned": true,
+      "EXACT_IDENTITY_returned": false,
+      "NOT_EQUIVALENT_returned": true,
+      "total_legacy_mismatches_across_24_fixtures": 4
+    },
+    "legal_classifications_supported": [
+      "CONDITIONAL_IDENTITY",
+      "EXACT_IDENTITY",
+      "NOT_EQUIVALENT",
+      "UNRESOLVED"
+    ],
+    "repaired_adapter_errors": 0,
+    "total_fixtures": 24
+  },
+  "schema": "COMMIT_A_VERIFIER_BOUNDARY_REPAIR_AND_AXIOM_QUALIFICATION_V1",
+  "wall_ms": 8085.71
+}

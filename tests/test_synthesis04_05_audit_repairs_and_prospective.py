@@ -316,6 +316,7 @@ def test_synthesis05r_prospective_freeze_disjointness_and_results() -> None:
         repaired_files_since_historical_commit=frozenset(
             {
                 "llmopt/math_engine/csrc/synthesis05_whole_input_engine.cpp",
+                "llmopt/math_engine/synthesis04_architecture_and_eval.py",
                 "llmopt/math_engine/synthesis05r_prospective_benchmark.py",
             }
         ),

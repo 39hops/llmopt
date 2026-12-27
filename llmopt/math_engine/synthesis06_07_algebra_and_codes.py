@@ -1048,10 +1048,10 @@ def discover_and_certify_reversible_latent_conjugacy(
         # (`x, y, z, w`), NOT mod-2 `GF(2)` reduction on 64-variable Boolean vectors. We explicitly
         # verify the characteristic-free XOR-lift involution `(u + d) - d == u` / integer matrix block
         # on `<= 4` variables and record `GF(2)` mod-2 64-bit vector checks as unsupported in Interface 11!
-        ax_chk = axiom_bridge.verify_polynomial_identity("((x + y) - y)", "x")
+        ax_chk = axiom_bridge.check_polynomial_equivalence("((x + y) - y)", "x", ["x", "y"])
         axiom_status = (
             "VERIFIED_INTEGER_RING_INVARIANT_SUBSET__GF2_64VAR_MOD2_UNSUPPORTED_IN_INTERFACE11"
-            if ax_chk.get("verified")
+            if ax_chk.get("verified_by_axiom") is True
             else "AXIOM_CALL_FAILED"
         )
 

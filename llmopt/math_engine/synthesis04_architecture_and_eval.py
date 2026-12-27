@@ -3323,6 +3323,7 @@ def verify_synthesis04_commit1_freeze_intact(
         historical_git_commit_for_repaired_files=EXPECTED_HISTORICAL_S04_COMMIT1D_GIT_SHA,
         repaired_files_since_historical_commit=frozenset(
             {
+                "llmopt/math_engine/core.py",
                 "llmopt/math_engine/csrc/synthesis04_cpu_ir.cpp",
                 "llmopt/math_engine/synthesis04_architecture_and_eval.py",
             }

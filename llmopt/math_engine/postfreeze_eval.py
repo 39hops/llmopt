@@ -195,7 +195,10 @@ def verify_commit1_freeze_intact() -> dict[str, Any]:
     #    post-review on `feat/build01-review-and-synthesis-02-04` to eliminate order-dependent self-skip
     #    and linear state cancellation while keeping Commit 1 `8f8d377b` immutable in Git history:
     build01_commit1_sha = "8f8d377bc3d9da1a201c97e6800285b69687d7d7"
-    repaired_post_review_paths = {"llmopt/math_engine/recurrent_controller.py"}
+    repaired_post_review_paths = {
+        "llmopt/math_engine/core.py",
+        "llmopt/math_engine/recurrent_controller.py",
+    }
 
     frozen_mods = {m["repo_relative_path"]: m for m in frozen_manifest["modules"]}
     live_mods = {m["repo_relative_path"]: m for m in live_manifest["modules"]}
@@ -1655,10 +1658,10 @@ def _evaluate_demo_c_postfreeze() -> dict[str, Any]:
     axiom_checks: list[dict[str, Any]] = []
     for id_name, lhs, rhs, vars_l, expected_eq in identities:
         if ax_bridge.available and ax_bridge._mod is not None:
-            rep_obj = ax_bridge._mod.classify_functional_equivalence(lhs, rhs, vars_l)
-            cls_name = str(getattr(rep_obj, "classification", ""))
-            abs_diff = float(getattr(rep_obj, "witness_abs_diff", 0.0))
-            is_exact = ("EXACT_IDENTITY" in cls_name.upper()) and (abs_diff == 0.0)
+            rep_dict = ax_bridge.check_polynomial_equivalence(lhs, rhs, vars_l)
+            cls_name = str(rep_dict["classification"])
+            abs_diff = float(rep_dict["witness_abs_diff"])
+            is_exact = bool(rep_dict["verified_by_axiom"]) and (cls_name == "EXACT_IDENTITY") and (abs_diff == 0.0)
             require_contract(
                 is_exact == expected_eq,
                 f"Axiom Interface {ax_bridge.interface_version} verdict {is_exact} != expected {expected_eq} on {id_name}",

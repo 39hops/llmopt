@@ -882,6 +882,14 @@ def run_synthesis05r_prospective_evaluation(
         manifest_path,
         required_paths=S05R_FROZEN_SOURCE_RELPATHS,
         pinned_self_digest=PINNED_S05R_MANIFEST_SELF_DIGEST,
+        historical_git_commit_for_repaired_files="a98908d738387268c6a07954dd162a7d24ebfb75",
+        repaired_files_since_historical_commit=frozenset(
+            {
+                "llmopt/math_engine/csrc/synthesis05_whole_input_engine.cpp",
+                "llmopt/math_engine/synthesis04_architecture_and_eval.py",
+                "llmopt/math_engine/synthesis05r_prospective_benchmark.py",
+            }
+        ),
     )
     require_contract(strict_freeze["freeze_intact"] is True, "Prospective S05R freeze broken!")
 
