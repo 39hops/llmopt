@@ -3525,6 +3525,57 @@
       "classification": "independently_replayed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS13_PRE_QUESTION_BUDGETED_RESOURCE_DISCOVERY_AND_LEAN4",
+      "theme": "memory",
+      "subtheme": "single_budget_pre_question_resource_discovery_13a_13g_rm2_subflat_and_dual_lean4",
+      "phase": "SYNTHESIS_13",
+      "requested_experiment": "With all Synthesis 13 findings, explorers, and replay archives closed, construct 72 development machines, 48 held-out ordinary machines (equal mix linear, mixed, conjunction-only), and 24 held-out GL(12,GF(2))-shifted linear+product machines across both feedback settings and paired equal vs skewed (40,16,8,6,4,3,2,1) demands; execute 13A-13F and freeze a regime-blind 100-credit isolated subprocess deployment policy (Commit 1 = bac33bbf, policy 32ee0234..., receipt 2987b1b8...) BEFORE drawing test machines or held-out prices; then evaluate 13G across seen and genuinely held-out price splits, verify all 3,456 schedules across 4,096 histories via an independent interpreter, recompute trace ledgers, recheck direct grouping, and reject 18/18 6-category mutations.",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis13_kernel.cpp",
+        "llmopt/math_engine/synthesis13_isolated_deployment_worker.py",
+        "llmopt/math_engine/synthesis13_independent_verifier.py",
+        "llmopt/math_engine/synthesis13_commit1_dev_and_workpackages.py",
+        "llmopt/math_engine/synthesis13_commit2_heldout_13g_eval.py",
+        "scratch/leancheck/Synthesis13BudgetDiscoveryProofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis13_budgeted_discovery.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_synthesis13_budgeted_discovery.py",
+      "receipt_path": "logs/synthesis13/commit2_s13_primary_13g_heldout_results0.json",
+      "receipt_sha256": "0bf86fb594f562a80af1898b9339d0e8a2527dba88362e98863a539132cef191",
+      "assumptions": "Pre-test freeze Commit 1 (bac33bbf) committed in Git before running Commit 2; zero S13 reference material available or opened; 0 regime-to-action rules or method bonuses; integer centicredit ledgers (10,000 = 100.00 credits); hardware energy honestly labeled unmeasured in userspace.",
+      "evidence_tier": "PRE_TEST_GIT_FREEZE_ISOLATED_SUBPROCESS_CPP20_INDEP_VERIFIER_AND_DUAL_LEAN4",
+      "outcome": "PASS: Verified 10/10 Core Lean 4 theorems (Synthesis13BudgetDiscoveryProofs.lean, 0 sorry, 0 custom axioms under Lean 4.19.0 & 4.33.0-rc2, proving RM(2,12)=79 vs subflat 67/56/46, GF(2) nullspace certification equivalence, the unconditional 4,096 nonlinear 1-bit linear-channel ceiling, and the 5,184 > 4,096 nonlinear 1-bit OR-of-3-ANDs super-additive conjunction breakthrough); verified 0 discrepancies across 3,456 schedules (14,155,776 history runs), 0 incorrect certificates, 3,456/3,456 trace ledgers, and 18/18 6-category mutations rejected; in 13G, frozen learned_adaptive_budget_policy beat every deployable baseline across all 4 splits with ci95_low > 0 — Ordinary-48 x Dev-Prices: 23.90% [20.62%, 27.16%] (34.84% skewed, within 0.82 pp of 24.72% post-hoc oracle ceiling) vs nonbranching 19.37% (+4.52 pp, 31W/16T/1L), fixed-11-4tx-3ret 9.44% (48W/0L), passive 7.70% (48W/0L), random 6.57%, legacy-preserving 6.50%; Ordinary-48 x Held-Out-Prices: 15.71% [14.56%, 16.89%] (within 0.42 pp of 16.13% oracle ceiling, 40/48 exact ties) vs nonbranching 12.93% (+2.78 pp, 31W/17T/0L), passive 3.17% (46W/2T/0L), random 2.38% (48W/0L), fixed-11-4tx-3ret 0.00%; Shifted-24: 2.93% (Dev-Prices, 12W/12T/0L) and 1.38% (Held-Out-Prices, 11W/13T/0L, 24/24 exact oracle ceiling ties) vs 0.00% nonbranching collapse.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS13_SHIFT_BOTTLENECK_LEGACY_COST_AND_DRIFT_PREALARM_NEGATIVES",
+      "theme": "memory",
+      "subtheme": "gl12_linear_xor_product_shift_ceiling_legacy_opportunity_cost_out_of_family_and_prealarm_drift",
+      "phase": "SYNTHESIS_13",
+      "requested_experiment": "Quantify honest limits and failures in Synthesis 13: (1) GL(12,GF(2)) input mixing + linear-XOR-product channels under a 100-credit budget (even under the post-hoc clairvoyant oracle within the 15-action set); (2) backward-compatible 2-bit legacy preservation under held-out retention/observation price squeezes; (3) out-of-family degree-3 and weight-12 exceptions without vs with the charged 1-pass veto verifier (13D); and (4) pre-alarm wrong answers during multi-epoch unannounced 1-channel and whole-system drift (13E).",
+      "code_paths": [
+        "llmopt/math_engine/synthesis13_commit1_dev_and_workpackages.py",
+        "llmopt/math_engine/synthesis13_commit2_heldout_13g_eval.py",
+        "scratch/leancheck/Synthesis13BudgetDiscoveryProofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis13_budgeted_discovery.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_synthesis13_budgeted_discovery.py",
+      "receipt_path": "logs/synthesis13/commit2_s13_primary_13g_heldout_results0.json",
+      "receipt_sha256": "0bf86fb594f562a80af1898b9339d0e8a2527dba88362e98863a539132cef191",
+      "assumptions": "Post-hoc oracle diagnostic strictly isolated as POST_HOC_ORACLE_HINDSIGHT_DIAGNOSTIC_NOT_DEPLOYABLE; pre-alarm wrong answers counted explicitly before sentinel detection.",
+      "evidence_tier": "LEAN4_LOWER_BOUND_AND_EMPIRICAL_FAILURE_BOUNDARY",
+      "outcome": "HONEST NEGATIVES & LIMITS CONFIRMED: (1) Under GL(12,GF(2)) cross-sender input scrambling + inhomogeneous l_0 ^ (l_1 & l_2) channels, best_dev_nonbranching_policy collapses to 0.00% on both price splits and even the post-hoc clairvoyant oracle inside the 15-action set is capped at 2.99% (Dev-Prices) and 1.38% (Held-Out-Prices) because inhomogeneous linear-XOR-product channels are non-constant on every 1-bit linear halfspace and require R=3 retained bits + 5-6 cross-tick transmissions when l_0, l_1, l_2 all touch tick 5; (2) preserving 2-bit legacy distinctions drops Ordinary-48 weighted coverage from 23.90% -> 6.50% (Dev-Prices) and 15.71% -> 0.00% (Held-Out-Prices) by forcing R=3 retained bits; (3) out-of-family cubic and weight-12 stealth exceptions violate RM(2,12) and cause 42 incorrect certificates without full-domain checking, eliminated to 0 incorrect certificates (7 vetoes + 1 valid uncorrupted-channel approval) by the 10-credit 1-pass veto verifier; (4) in 13E 40-epoch drift, no-sentinel and single-zero-sentinel miss 8/8 changes (4,052 / 3,162 wrong answers), while diverse-8 every-2 checking catches 8/8 changes and buys 8/8 re-identifications (0 post-alarm wrong answers) but honestly incurs 152 (whole-system) and 128 (1-channel) pre-alarm wrong answers during the 1-epoch check interval.",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
     }
   ]
 }

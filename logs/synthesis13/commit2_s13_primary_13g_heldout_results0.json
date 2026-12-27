@@ -1,0 +1,989 @@
+{
+  "commit1_frozen_policy_sha256": "32ee02344a2f260a980ed4599614c7d2325ea4b3c559032874867ed08f7c29cb",
+  "commit1_workpackages_receipt_sha256": "2987b1b885260afadeb878491458bbb8879c19a445a93da07d4ea3387441c9c8",
+  "dev_vs_heldout_truth_table_collisions": 0,
+  "genuine_discoveries_vs_supplied_structures": {
+    "genuine_discoveries": [
+      "Subflat-Targeted Reed-Muller Calibration Cliff: restricting RM(2,12) (dim 79) to a codimension-R affine record subflat requires only 67 (R=1), 56 (R=2), or 46 (R=3) weight-<=2 probes (union with 21 exploratory probes <= 57..76 probes), preserving sound exact coverage under P_HOLD_ULTRA_OBS (1.20 cr/probe) where full 79-probe calibration (94.80 cr) starves hardware.",
+      "Nonlinear Collector Super-Additivity Beyond the Linear Retention Ceiling: ANY deterministic nonlinear 1-bit recorder is bounded by <= 1.0 certified channel/history (12.50% equal-demand) on linearly independent parities (Lean 4 linear_12bit_1bit_ceiling_4096), whereas 1-bit OR-of-3-ANDs certifies 5,184/4,096 = 1.2656 channels/history and tick-5 col & (ma ^ mb) folding certifies coupled/GL(12)-shifted conjunctions at 100% in R=1 retained bit (vs 50% max for any linear R=1 bit).",
+      "Symplectic Bilinear Radical Recovery Under GL(12, GF(2)) Input Shift: the hollow second-difference matrix S_{i,j} = Delta_{i,j} c is invariant to arbitrary affine-linear interference l_0(u) ^ a_0, recovering the hidden 2D conjunction subspace span(l_1, l_2) even after invertible GL(12) cross-sender input scrambling.",
+      "Legacy-Preservation Opportunity Cost: requiring backward-compatible preservation of a 2-bit legacy record forces R=3 retained bits and consumes >=2 transmissions, collapsing coverage when retention or observation prices spike compared to fresh-record allocation."
+    ],
+    "supplied_structures": [
+      "Declared RM(2, 12) 79-monomial degree-<=2 hypothesis class & GF(2) nullspace-orthogonality certifier",
+      "15-action resource-bundle catalog over (calibration_depth, search_cap, p_A, p_B, max_tx, retained_bits)",
+      "3-family 6-tick streaming compiler (linear port subspaces, synchronous cross-sender AND/OR-of-ANDs, and tick-fold col & (ma ^ mb))",
+      "20-feature observable linear-ridge contextual value architecture (fitted solely on 72 development machines with 0 regime rules)"
+    ]
+  },
+  "independent_verification_and_mutation_audit": {
+    "cpp20_vs_independent_interpreter_discrepancies": 0,
+    "direct_grouping_incorrect_certificates_across_all_arms": 0,
+    "six_category_mutation_suite": {
+      "details": [
+        {
+          "category": "observation_identity",
+          "error": "Tampered observation identity at history u=0: logged 1 != truth 0",
+          "mutation": "flip_logged_8bit_probe_response",
+          "rejected": true
+        },
+        {
+          "category": "observation_identity",
+          "error": "Tampered observation identity at history u=1: logged 0 != truth 108",
+          "mutation": "swap_probe_history_index_without_output",
+          "rejected": true
+        },
+        {
+          "category": "observation_identity",
+          "error": "Invalid probe tuple: [4096, 0]",
+          "mutation": "out_of_domain_history_4096",
+          "rejected": true
+        },
+        {
+          "category": "price",
+          "error": "Ledger tampering/mismatch on observations_cc: reported 3159 != recomputed 3160",
+          "mutation": "undercharge_observations_cc_by_1",
+          "rejected": true
+        },
+        {
+          "category": "price",
+          "error": "Observation count mismatch",
+          "mutation": "unbilled_repeated_probe_call",
+          "rejected": true
+        },
+        {
+          "category": "price",
+          "error": "Tampered budget_cc",
+          "mutation": "inflated_budget_purse",
+          "rejected": true
+        },
+        {
+          "category": "proof",
+          "error": "Certificate contradicts calibrated model at u=0",
+          "mutation": "unsound_flipped_or_forged_certificate",
+          "rejected": true
+        },
+        {
+          "category": "proof",
+          "error": "Unsound certificate ignores nullspace ambiguity at u=4",
+          "mutation": "truncated_probe_transcript_breaking_nullspace_proof",
+          "rejected": true
+        },
+        {
+          "category": "proof",
+          "error": "Verification check count mismatch",
+          "mutation": "skipped_verification_check_count",
+          "rejected": true
+        },
+        {
+          "category": "messages",
+          "error": "Ledger tampering/mismatch on messages_cc: reported 2250 != recomputed 2700",
+          "mutation": "unbilled_scheduled_zero_transmission",
+          "rejected": true
+        },
+        {
+          "category": "messages",
+          "error": "Unscheduled Sender A tick 1 has nonzero msg_lut",
+          "mutation": "nonzero_wire_lut_on_unscheduled_tick",
+          "rejected": true
+        },
+        {
+          "category": "messages",
+          "error": "Reported scheduled_tx 6 != mask popcount 5",
+          "mutation": "mismatched_scheduled_tx_header",
+          "rejected": true
+        },
+        {
+          "category": "refusal",
+          "error": "Missing refusal witness for (0, 1)",
+          "mutation": "deleted_refusal_witness_entry",
+          "rejected": true
+        },
+        {
+          "category": "refusal",
+          "error": "Non-disagreeing refusal witness pair at 0:1",
+          "mutation": "identical_history_pair_bogus_refusal_witness",
+          "rejected": true
+        },
+        {
+          "category": "refusal",
+          "error": "Invalid reachable verdict -2 at (0, 0)",
+          "mutation": "false_unreachable_sentinel_on_reachable_record",
+          "rejected": true
+        },
+        {
+          "category": "schedule",
+          "error": "Private bits out of range: 3, 1",
+          "mutation": "private_bits_exceed_hardware_limit_2",
+          "rejected": true
+        },
+        {
+          "category": "schedule",
+          "error": "Retained bits out of range: 4",
+          "mutation": "retained_bits_exceed_hardware_limit_3",
+          "rejected": true
+        },
+        {
+          "category": "schedule",
+          "error": "Invalid Sender A latch transition at t=5",
+          "mutation": "final_tick_unreset_latch_or_oob_collector_state",
+          "rejected": true
+        }
+      ],
+      "rejected_by_category": {
+        "messages": 3,
+        "observation_identity": 3,
+        "price": 3,
+        "proof": 3,
+        "refusal": 3,
+        "schedule": 3
+      },
+      "total_mutations_rejected": 18,
+      "total_mutations_tested": 18
+    },
+    "total_4096_history_simulations_cross_checked": 14155776,
+    "total_emitted_schedules_interpreted_4096_histories": 3456,
+    "trace_ledgers_recomputed_and_matched": 3456
+  },
+  "primary_13g_splits": {
+    "split_a_seen_price_distribution_ordinary_48": {
+      "arms": {
+        "active_sensing_fixed_11_4tx_3ret_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.063151,
+          "mean_resource_usage": {
+            "observations": 19.75,
+            "private_bits": 0.5,
+            "retained_bits": 0.75,
+            "scheduled_messages_incl_zeros": 0.88,
+            "search_candidates": 11.64,
+            "spent_credits": 23.832
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.071615,
+            "ci95_low": 0.039062,
+            "mean": 0.055013
+          },
+          "skewed_demand_mean_weighted_coverage": 0.125716,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.122266,
+            "ci95_low": 0.067285,
+            "mean": 0.094434
+          }
+        },
+        "best_dev_nonbranching_policy": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.093099,
+          "mean_resource_usage": {
+            "observations": 59.25,
+            "private_bits": 1.5,
+            "retained_bits": 0.75,
+            "scheduled_messages_incl_zeros": 1.354,
+            "search_candidates": 10.67,
+            "spent_credits": 53.1526
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.09375,
+            "ci95_low": 0.075846,
+            "mean": 0.084635
+          },
+          "skewed_demand_mean_weighted_coverage": 0.294336,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.216569,
+            "ci95_low": 0.171517,
+            "mean": 0.193717
+          }
+        },
+        "learned_adaptive_budget_policy": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.129557,
+          "mean_resource_usage": {
+            "observations": 78.01,
+            "private_bits": 1.625,
+            "retained_bits": 1.5,
+            "scheduled_messages_incl_zeros": 2.078,
+            "search_candidates": 12.92,
+            "spent_credits": 81.2051
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.142253,
+            "ci95_low": 0.105469,
+            "mean": 0.123698
+          },
+          "skewed_demand_mean_weighted_coverage": 0.348372,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.271647,
+            "ci95_low": 0.206185,
+            "mean": 0.238965
+          }
+        },
+        "learned_policy_preserve_legacy_variant": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.031901,
+          "mean_resource_usage": {
+            "observations": 59.45,
+            "private_bits": 1.25,
+            "retained_bits": 3.0,
+            "scheduled_messages_incl_zeros": 2.411,
+            "search_candidates": 8.04,
+            "spent_credits": 83.6921
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.03776,
+            "ci95_low": 0.020833,
+            "mean": 0.029297
+          },
+          "skewed_demand_mean_weighted_coverage": 0.098112,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.084701,
+            "ci95_low": 0.046615,
+            "mean": 0.065007
+          }
+        },
+        "passive_calibration_matched_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.027344,
+          "mean_resource_usage": {
+            "observations": 79.0,
+            "private_bits": 1.5,
+            "retained_bits": 1.5,
+            "scheduled_messages_incl_zeros": 0.573,
+            "search_candidates": 13.3,
+            "spent_credits": 73.1305
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.043945,
+            "ci95_low": 0.023112,
+            "mean": 0.033203
+          },
+          "skewed_demand_mean_weighted_coverage": 0.126628,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.100781,
+            "ci95_low": 0.052669,
+            "mean": 0.076986
+          }
+        },
+        "posthoc_clairvoyant_hindsight_diagnostic": {
+          "classification": "POST_HOC_ORACLE_HINDSIGHT_DIAGNOSTIC_NOT_DEPLOYABLE",
+          "equal_demand_mean_weighted_coverage": 0.139323,
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.147461,
+            "ci95_low": 0.112305,
+            "mean": 0.129557
+          },
+          "skewed_demand_mean_weighted_coverage": 0.355013,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.27946,
+            "ci95_low": 0.216341,
+            "mean": 0.247168
+          }
+        },
+        "random_affordable_policy_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.028483,
+          "mean_resource_usage": {
+            "observations": 65.29,
+            "private_bits": 1.005,
+            "retained_bits": 1.896,
+            "scheduled_messages_incl_zeros": 0.76,
+            "search_candidates": 9.23,
+            "spent_credits": 66.0757
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.044759,
+            "ci95_low": 0.024658,
+            "mean": 0.034017
+          },
+          "skewed_demand_mean_weighted_coverage": 0.102995,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.08457,
+            "ci95_low": 0.046484,
+            "mean": 0.065739
+          }
+        }
+      },
+      "episodes_per_arm": 192,
+      "machines_count": 48,
+      "paired_machine_weighted_coverage_differences": {
+        "learned_minus_active_sensing_fixed_11_4tx_3ret_control": {
+          "ci95_high": 0.15957,
+          "ci95_low": 0.130404,
+          "machine_ties": 0,
+          "mean": 0.144531,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 48
+        },
+        "learned_minus_best_dev_nonbranching_policy": {
+          "ci95_high": 0.058984,
+          "ci95_low": 0.03112,
+          "machine_ties": 16,
+          "mean": 0.045247,
+          "strict_machine_losses": 1,
+          "strict_machine_wins": 31
+        },
+        "learned_minus_learned_policy_preserve_legacy_variant": {
+          "ci95_high": 0.190332,
+          "ci95_low": 0.157389,
+          "machine_ties": 0,
+          "mean": 0.173958,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 48
+        },
+        "learned_minus_passive_calibration_matched_control": {
+          "ci95_high": 0.188607,
+          "ci95_low": 0.135026,
+          "machine_ties": 0,
+          "mean": 0.161979,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 48
+        },
+        "learned_minus_posthoc_clairvoyant_hindsight_diagnostic": {
+          "ci95_high": -0.003255,
+          "ci95_low": -0.014258,
+          "machine_ties": 36,
+          "mean": -0.008203,
+          "strict_machine_losses": 12,
+          "strict_machine_wins": 0
+        },
+        "learned_minus_random_affordable_policy_control": {
+          "ci95_high": 0.201286,
+          "ci95_low": 0.145361,
+          "machine_ties": 0,
+          "mean": 0.173226,
+          "strict_machine_losses": 1,
+          "strict_machine_wins": 47
+        }
+      }
+    },
+    "split_b_seen_price_distribution_shifted_24": {
+      "arms": {
+        "active_sensing_fixed_11_4tx_3ret_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.010417,
+          "mean_resource_usage": {
+            "observations": 19.75,
+            "private_bits": 0.5,
+            "retained_bits": 0.75,
+            "scheduled_messages_incl_zeros": 0.615,
+            "search_candidates": 8.33,
+            "spent_credits": 22.1406
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.015625,
+            "ci95_low": 0.005859,
+            "mean": 0.010417
+          },
+          "skewed_demand_mean_weighted_coverage": 0.01849,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.024219,
+            "ci95_low": 0.00638,
+            "mean": 0.014453
+          }
+        },
+        "best_dev_nonbranching_policy": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.0,
+          "mean_resource_usage": {
+            "observations": 59.25,
+            "private_bits": 1.5,
+            "retained_bits": 0.75,
+            "scheduled_messages_incl_zeros": 0.0,
+            "search_candidates": 9.98,
+            "spent_credits": 44.5469
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          },
+          "skewed_demand_mean_weighted_coverage": 0.0,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          }
+        },
+        "learned_adaptive_budget_policy": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.011719,
+          "mean_resource_usage": {
+            "observations": 78.15,
+            "private_bits": 1.625,
+            "retained_bits": 1.5,
+            "scheduled_messages_incl_zeros": 0.927,
+            "search_candidates": 12.31,
+            "spent_credits": 73.6989
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.01888,
+            "ci95_low": 0.007161,
+            "mean": 0.013021
+          },
+          "skewed_demand_mean_weighted_coverage": 0.046875,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.043099,
+            "ci95_low": 0.015885,
+            "mean": 0.029297
+          }
+        },
+        "learned_policy_preserve_legacy_variant": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.0,
+          "mean_resource_usage": {
+            "observations": 59.44,
+            "private_bits": 1.25,
+            "retained_bits": 3.0,
+            "scheduled_messages_incl_zeros": 2.0,
+            "search_candidates": 8.34,
+            "spent_credits": 81.8769
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          },
+          "skewed_demand_mean_weighted_coverage": 0.0,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          }
+        },
+        "passive_calibration_matched_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.002604,
+          "mean_resource_usage": {
+            "observations": 78.94,
+            "private_bits": 1.51,
+            "retained_bits": 1.5,
+            "scheduled_messages_incl_zeros": 0.198,
+            "search_candidates": 13.15,
+            "spent_credits": 70.6933
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.00651,
+            "ci95_low": 0.000651,
+            "mean": 0.003255
+          },
+          "skewed_demand_mean_weighted_coverage": 0.015625,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.018229,
+            "ci95_low": 0.001302,
+            "mean": 0.009115
+          }
+        },
+        "posthoc_clairvoyant_hindsight_diagnostic": {
+          "classification": "POST_HOC_ORACLE_HINDSIGHT_DIAGNOSTIC_NOT_DEPLOYABLE",
+          "equal_demand_mean_weighted_coverage": 0.013021,
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.019531,
+            "ci95_low": 0.007812,
+            "mean": 0.013672
+          },
+          "skewed_demand_mean_weighted_coverage": 0.046875,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.044401,
+            "ci95_low": 0.016536,
+            "mean": 0.029948
+          }
+        },
+        "random_affordable_policy_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.005208,
+          "mean_resource_usage": {
+            "observations": 65.88,
+            "private_bits": 1.052,
+            "retained_bits": 2.01,
+            "scheduled_messages_incl_zeros": 0.26,
+            "search_candidates": 9.12,
+            "spent_credits": 65.0544
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.007161,
+            "ci95_low": 0.000651,
+            "mean": 0.003906
+          },
+          "skewed_demand_mean_weighted_coverage": 0.003125,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.007943,
+            "ci95_low": 0.001302,
+            "mean": 0.004167
+          }
+        }
+      },
+      "episodes_per_arm": 96,
+      "machines_count": 24,
+      "paired_machine_weighted_coverage_differences": {
+        "learned_minus_active_sensing_fixed_11_4tx_3ret_control": {
+          "ci95_high": 0.025391,
+          "ci95_low": 0.004687,
+          "machine_ties": 17,
+          "mean": 0.014844,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 7
+        },
+        "learned_minus_best_dev_nonbranching_policy": {
+          "ci95_high": 0.043229,
+          "ci95_low": 0.015755,
+          "machine_ties": 12,
+          "mean": 0.029297,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 12
+        },
+        "learned_minus_learned_policy_preserve_legacy_variant": {
+          "ci95_high": 0.044141,
+          "ci95_low": 0.015885,
+          "machine_ties": 12,
+          "mean": 0.029297,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 12
+        },
+        "learned_minus_passive_calibration_matched_control": {
+          "ci95_high": 0.031771,
+          "ci95_low": 0.009635,
+          "machine_ties": 13,
+          "mean": 0.020182,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 11
+        },
+        "learned_minus_posthoc_clairvoyant_hindsight_diagnostic": {
+          "ci95_high": 0.0,
+          "ci95_low": -0.001953,
+          "machine_ties": 23,
+          "mean": -0.000651,
+          "strict_machine_losses": 1,
+          "strict_machine_wins": 0
+        },
+        "learned_minus_random_affordable_policy_control": {
+          "ci95_high": 0.037891,
+          "ci95_low": 0.012891,
+          "machine_ties": 13,
+          "mean": 0.02513,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 11
+        }
+      }
+    },
+    "split_c_genuinely_heldout_prices_ordinary_48": {
+      "arms": {
+        "active_sensing_fixed_11_4tx_3ret_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.0,
+          "mean_resource_usage": {
+            "observations": 0.0,
+            "private_bits": 0.0,
+            "retained_bits": 0.0,
+            "scheduled_messages_incl_zeros": 0.0,
+            "search_candidates": 0.0,
+            "spent_credits": 1.03
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          },
+          "skewed_demand_mean_weighted_coverage": 0.0,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          }
+        },
+        "best_dev_nonbranching_policy": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.061849,
+          "mean_resource_usage": {
+            "observations": 39.5,
+            "private_bits": 1.0,
+            "retained_bits": 0.5,
+            "scheduled_messages_incl_zeros": 0.911,
+            "search_candidates": 6.96,
+            "spent_credits": 34.7694
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.058919,
+            "ci95_low": 0.053385,
+            "mean": 0.056315
+          },
+          "skewed_demand_mean_weighted_coverage": 0.19668,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.138021,
+            "ci95_low": 0.120508,
+            "mean": 0.129264
+          }
+        },
+        "learned_adaptive_budget_policy": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.084635,
+          "mean_resource_usage": {
+            "observations": 61.51,
+            "private_bits": 1.125,
+            "retained_bits": 1.0,
+            "scheduled_messages_incl_zeros": 1.354,
+            "search_candidates": 13.16,
+            "spent_credits": 65.2197
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.085938,
+            "ci95_low": 0.073242,
+            "mean": 0.079427
+          },
+          "skewed_demand_mean_weighted_coverage": 0.229557,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.168913,
+            "ci95_low": 0.145573,
+            "mean": 0.157096
+          }
+        },
+        "learned_policy_preserve_legacy_variant": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.0,
+          "mean_resource_usage": {
+            "observations": 34.97,
+            "private_bits": 0.5,
+            "retained_bits": 1.5,
+            "scheduled_messages_incl_zeros": 1.0,
+            "search_candidates": 3.21,
+            "spent_credits": 50.8502
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          },
+          "skewed_demand_mean_weighted_coverage": 0.0,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          }
+        },
+        "passive_calibration_matched_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.022135,
+          "mean_resource_usage": {
+            "observations": 62.5,
+            "private_bits": 1.0,
+            "retained_bits": 1.0,
+            "scheduled_messages_incl_zeros": 0.302,
+            "search_candidates": 13.46,
+            "spent_credits": 60.8512
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.024089,
+            "ci95_low": 0.011719,
+            "mean": 0.017904
+          },
+          "skewed_demand_mean_weighted_coverage": 0.041341,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.047786,
+            "ci95_low": 0.018197,
+            "mean": 0.031738
+          }
+        },
+        "posthoc_clairvoyant_hindsight_diagnostic": {
+          "classification": "POST_HOC_ORACLE_HINDSIGHT_DIAGNOSTIC_NOT_DEPLOYABLE",
+          "equal_demand_mean_weighted_coverage": 0.090495,
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.089193,
+            "ci95_low": 0.075846,
+            "mean": 0.082682
+          },
+          "skewed_demand_mean_weighted_coverage": 0.232161,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.173275,
+            "ci95_low": 0.15026,
+            "mean": 0.161328
+          }
+        },
+        "random_affordable_policy_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.026855,
+          "mean_resource_usage": {
+            "observations": 50.17,
+            "private_bits": 0.703,
+            "retained_bits": 1.177,
+            "scheduled_messages_incl_zeros": 0.349,
+            "search_candidates": 6.16,
+            "spent_credits": 49.8117
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.024251,
+            "ci95_low": 0.0118,
+            "mean": 0.017904
+          },
+          "skewed_demand_mean_weighted_coverage": 0.020703,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.035791,
+            "ci95_low": 0.013721,
+            "mean": 0.023779
+          }
+        }
+      },
+      "episodes_per_arm": 192,
+      "machines_count": 48,
+      "paired_machine_weighted_coverage_differences": {
+        "learned_minus_active_sensing_fixed_11_4tx_3ret_control": {
+          "ci95_high": 0.168848,
+          "ci95_low": 0.145215,
+          "machine_ties": 0,
+          "mean": 0.157096,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 48
+        },
+        "learned_minus_best_dev_nonbranching_policy": {
+          "ci95_high": 0.0375,
+          "ci95_low": 0.019076,
+          "machine_ties": 17,
+          "mean": 0.027832,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 31
+        },
+        "learned_minus_learned_policy_preserve_legacy_variant": {
+          "ci95_high": 0.16888,
+          "ci95_low": 0.145345,
+          "machine_ties": 0,
+          "mean": 0.157096,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 48
+        },
+        "learned_minus_passive_calibration_matched_control": {
+          "ci95_high": 0.140137,
+          "ci95_low": 0.109342,
+          "machine_ties": 2,
+          "mean": 0.125358,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 46
+        },
+        "learned_minus_posthoc_clairvoyant_hindsight_diagnostic": {
+          "ci95_high": -0.001302,
+          "ci95_low": -0.007812,
+          "machine_ties": 40,
+          "mean": -0.004232,
+          "strict_machine_losses": 8,
+          "strict_machine_wins": 0
+        },
+        "learned_minus_random_affordable_policy_control": {
+          "ci95_high": 0.145264,
+          "ci95_low": 0.120687,
+          "machine_ties": 0,
+          "mean": 0.133317,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 48
+        }
+      }
+    },
+    "split_d_genuinely_heldout_prices_shifted_24": {
+      "arms": {
+        "active_sensing_fixed_11_4tx_3ret_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.0,
+          "mean_resource_usage": {
+            "observations": 0.0,
+            "private_bits": 0.0,
+            "retained_bits": 0.0,
+            "scheduled_messages_incl_zeros": 0.0,
+            "search_candidates": 0.0,
+            "spent_credits": 1.03
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          },
+          "skewed_demand_mean_weighted_coverage": 0.0,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          }
+        },
+        "best_dev_nonbranching_policy": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.0,
+          "mean_resource_usage": {
+            "observations": 39.5,
+            "private_bits": 1.0,
+            "retained_bits": 0.5,
+            "scheduled_messages_incl_zeros": 0.0,
+            "search_candidates": 6.61,
+            "spent_credits": 31.0562
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          },
+          "skewed_demand_mean_weighted_coverage": 0.0,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          }
+        },
+        "learned_adaptive_budget_policy": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.009115,
+          "mean_resource_usage": {
+            "observations": 61.65,
+            "private_bits": 1.125,
+            "retained_bits": 1.0,
+            "scheduled_messages_incl_zeros": 0.573,
+            "search_candidates": 11.57,
+            "spent_credits": 61.4151
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.014974,
+            "ci95_low": 0.005208,
+            "mean": 0.009766
+          },
+          "skewed_demand_mean_weighted_coverage": 0.01849,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.023047,
+            "ci95_low": 0.00625,
+            "mean": 0.013802
+          }
+        },
+        "learned_policy_preserve_legacy_variant": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.0,
+          "mean_resource_usage": {
+            "observations": 34.96,
+            "private_bits": 0.5,
+            "retained_bits": 1.5,
+            "scheduled_messages_incl_zeros": 1.0,
+            "search_candidates": 3.33,
+            "spent_credits": 50.9559
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          },
+          "skewed_demand_mean_weighted_coverage": 0.0,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0
+          }
+        },
+        "passive_calibration_matched_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.003906,
+          "mean_resource_usage": {
+            "observations": 62.5,
+            "private_bits": 1.0,
+            "retained_bits": 1.0,
+            "scheduled_messages_incl_zeros": 0.198,
+            "search_candidates": 13.34,
+            "spent_credits": 60.0614
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.005859,
+            "ci95_low": 0.000651,
+            "mean": 0.003255
+          },
+          "skewed_demand_mean_weighted_coverage": 0.002083,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.005469,
+            "ci95_low": 0.001042,
+            "mean": 0.002995
+          }
+        },
+        "posthoc_clairvoyant_hindsight_diagnostic": {
+          "classification": "POST_HOC_ORACLE_HINDSIGHT_DIAGNOSTIC_NOT_DEPLOYABLE",
+          "equal_demand_mean_weighted_coverage": 0.009115,
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.014323,
+            "ci95_low": 0.005208,
+            "mean": 0.009766
+          },
+          "skewed_demand_mean_weighted_coverage": 0.01849,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.022786,
+            "ci95_low": 0.00625,
+            "mean": 0.013802
+          }
+        },
+        "random_affordable_policy_control": {
+          "classification": "BLIND_ISOLATED_DEPLOYABLE_POLICY",
+          "equal_demand_mean_weighted_coverage": 0.002604,
+          "mean_resource_usage": {
+            "observations": 49.71,
+            "private_bits": 0.76,
+            "retained_bits": 1.177,
+            "scheduled_messages_incl_zeros": 0.125,
+            "search_candidates": 5.49,
+            "spent_credits": 49.9803
+          },
+          "raw_coverage_machine_ci95": {
+            "ci95_high": 0.003906,
+            "ci95_low": 0.0,
+            "mean": 0.001953
+          },
+          "skewed_demand_mean_weighted_coverage": 0.005208,
+          "weighted_coverage_machine_ci95": {
+            "ci95_high": 0.009766,
+            "ci95_low": 0.0,
+            "mean": 0.003906
+          }
+        }
+      },
+      "episodes_per_arm": 96,
+      "machines_count": 24,
+      "paired_machine_weighted_coverage_differences": {
+        "learned_minus_active_sensing_fixed_11_4tx_3ret_control": {
+          "ci95_high": 0.022786,
+          "ci95_low": 0.00625,
+          "machine_ties": 13,
+          "mean": 0.013802,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 11
+        },
+        "learned_minus_best_dev_nonbranching_policy": {
+          "ci95_high": 0.022917,
+          "ci95_low": 0.00638,
+          "machine_ties": 13,
+          "mean": 0.013802,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 11
+        },
+        "learned_minus_learned_policy_preserve_legacy_variant": {
+          "ci95_high": 0.022656,
+          "ci95_low": 0.00625,
+          "machine_ties": 13,
+          "mean": 0.013802,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 11
+        },
+        "learned_minus_passive_calibration_matched_control": {
+          "ci95_high": 0.019401,
+          "ci95_low": 0.003646,
+          "machine_ties": 16,
+          "mean": 0.010807,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 8
+        },
+        "learned_minus_posthoc_clairvoyant_hindsight_diagnostic": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "machine_ties": 24,
+          "mean": 0.0,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 0
+        },
+        "learned_minus_random_affordable_policy_control": {
+          "ci95_high": 0.017318,
+          "ci95_low": 0.004036,
+          "machine_ties": 15,
+          "mean": 0.009896,
+          "strict_machine_losses": 0,
+          "strict_machine_wins": 9
+        }
+      }
+    }
+  },
+  "s13_reference_findings_explorer_or_replay_opened": false,
+  "schema": "synthesis13_commit2_primary_13g_heldout_results_v1",
+  "wall_ms": 71141.2
+}
