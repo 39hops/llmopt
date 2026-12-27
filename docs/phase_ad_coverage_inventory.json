@@ -3598,6 +3598,59 @@
       "classification": "independently_replayed",
       "historical_replacement": null,
       "owner": "Carbon (llmopt/math_engine)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS14_SPEND_TO_IMPROVE_REASONING_14A_14G_AND_DUAL_LEAN4",
+      "theme": "memory",
+      "subtheme": "spend_to_improve_meta_reasoning_14a_14g_8cat_ledger_cpp20_standalone_and_9_dual_lean4",
+      "phase": "SYNTHESIS_14",
+      "requested_experiment": "With all Synthesis 14 findings, explorers, and replay archives closed, preserve the old S13 learner unmodified and reproduce its failures/successes first; execute 14A (6-cause colliding-history diagnostics, billed, proved vs hypothesis), 14B (general frozen DSL V1 incl. unsuccessful programs & fees), 14C (learned priority ranker vs fixed/random/shuffled-return/strong-human controls on paired search spaces), and 14D Part 1 (commit the pre-extension 0.0% V1 linear-recorder negative result in Commit 1 = 2b7a5785 BEFORE adding nonlinear collector primitives); then in Commit 2 (6186758f, frozen meta-controller e2e5695d...) add the V2 Darboux nonlinear collector extension, verify on a fresh 14D cohort, execute 14E (standalone C++20 binary, semantic equivalence, Axiom IV=11, Lean 4 proof & falsification, discovery vs dev library), and freeze an unsupervised counterfactual-return 14G meta-controller (0 hand-labeled invest/skip decisions) BEFORE evaluating 14F & 14G in Commit 3 across held-out seeds, unfamiliar/mixed structures, out-of-family cubic stress, and 5 unseen tariffs across all 7 comparison arms, matched-cost post-pilot application, CPU wall overhead, and reuse horizon H=1..64.",
+      "code_paths": [
+        "llmopt/math_engine/csrc/synthesis14_kernel.cpp",
+        "llmopt/math_engine/synthesis14_isolated_meta_worker.py",
+        "llmopt/math_engine/synthesis14_independent_scorer.py",
+        "llmopt/math_engine/synthesis14_commit1_diag_dsl_and_14d_negative.py",
+        "llmopt/math_engine/synthesis14_commit2_ext_14e_and_meta_freeze.py",
+        "llmopt/math_engine/synthesis14_commit3_heldout_14f_14g_eval.py",
+        "scratch/leancheck/Synthesis14SpendToImproveProofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis14_spend_to_improve.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_synthesis14_spend_to_improve.py",
+      "receipt_path": "logs/synthesis14/commit3_s14_heldout_14f_14g_primary_results0.json",
+      "receipt_sha256": "b9cc09553b88a0564f096e8b31470455aa40312a582714d9a2d07a62c247e120",
+      "assumptions": "Three-commit pre-comparison Git freeze chain (Commit 1 = 2b7a5785 pre-extension negative freeze -> Commit 2 = 6186758f V2 extension & unsupervised meta-controller freeze -> Commit 3 untouched held-out evaluation); zero S14 reference archives available or opened; zero edits to preserved S13 files; zero hand-labeled invest/skip labels.",
+      "evidence_tier": "THREE_STAGE_GIT_FREEZE_ISOLATED_SUBPROCESS_STANDALONE_CPP20_SEPARATE_SCORER_AND_DUAL_LEAN4",
+      "outcome": "PASS: Machine-checked 9/9 Core Lean 4 theorems (Synthesis14SpendToImproveProofs.lean, 0 sorry, 0 custom axioms under Lean 4.19.0 & 4.33.0-rc2, proving 6-of-7 rank-2 Walsh-pair dichotomy vs 0% 2nd-difference radical, falsifying naive Walsh-pair generalization on bent4, proving 0/63 1-bit & 0/651 2-bit linear zero-certification on rank-6 bent6 vs 100% 1-bit nonlinear XOR-of-3-ANDs, proving 3-cube RM(2) falsification, and proving H=1 & multi-horizon H spend-to-improve break-even laws); Commit 1 (2b7a5785, receipt 2a8a06c1...) reproduced preserved S13 learner (0.00% shifted failures, 68.44% ordinary successes, 39.14% fresh unfiltered), diagnosed 18/18 6-cause failures (0 search misses called impossible), beat P0 deeper-36 search (0.00% at 4.32 cr) via P4 generator change (23.13% at 3.74 cr), beat all 4 priority controls on paired held-out spaces at K=4 (33.39% learned vs 19.43% random, 14.27% strong human, 3.80% shuffled-return learned, 0.21% fixed), and froze the 0.00% V1 linear negative result on 24 bent6 machines BEFORE adding V2 nonlinear primitives; Commit 2 (6186758f, meta-controller e2e5695d..., receipt 5497c250...) lifted fresh 24 bent6 machines 0.00% -> 33.65% in R=1 bit, verified 16/16 standalone Mach-O C++20 binary subspace matches (59a62e49...) + live Axiom IV=11 EXACT_IDENTITY, and trained the unsupervised counterfactual-Q meta-controller (154 invest-best vs 126 skip/deeper-best dev episodes); Commit 3 (b9cc0955...) verified 5,280 schedules (21,626,880 runs, 0 dev/test collisions, 0 wrong accepted answers incl. 480 out-of-family cubic stress runs, 0 C++20 diffs, 24/24 8-category/reservation mutations rejected): on Pooled 48 x Held-Out 5 Tariffs, learned_spend_to_improve (17.57%, 80.0% invest rate, 76.37 cr, 94.89 ms wall) beat method_improvement_disabled (0.93%, +16.65 pp [13.44, 19.94], 43W/2T/3L), ordinary_deeper_search (1.69%, +15.88 pp [12.83, 19.14], 43W/2T/3L), and best_fixed_strategy (0.74%), matched always_improve (17.80%, -0.22 pp [-0.48, +0.01], 6W/35T/7L) while saving 5.70 cr & 8.85 ms/deployment (and edging always_improve 10.91% vs 10.79% on Unfamiliar-16), trailed pre-amortized bank_of_past_discoveries (19.79%, 33.56 ms) and strong_specialist (22.89%), gained +26.06 pp [12.67, 40.50] (8W/10T/0L) in matched-cost post-pilot application, and amortized monotonically 41.45% (H=1) -> 46.29% (H=64) across reuse horizons.",
+      "classification": "implemented",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
+    },
+    {
+      "claim_id": "CLM_SYNTHESIS14_PREEXTENSION_BENT6_IMPOSSIBILITY_AND_H1_ONLINE_OVERHEAD_LIMITS",
+      "theme": "memory",
+      "subtheme": "v1_linear_bent6_impossibility_bent4_falsification_and_h1_online_piloting_vs_amortized_library",
+      "phase": "SYNTHESIS_14",
+      "requested_experiment": "Document and verify honest negative results and falsifications in Synthesis 14: (1) complete failure (0.00%) of the V1 linear-subspace DSL at R <= 2 on rank-6 Witt-index-3 bent quadratics despite 100% 79-probe RM(2,12) calibration fit, preserved in Commit 1 (2b7a5785) before adding nonlinear collector primitives; (2) falsification of naive top-2 Walsh-peak pairing on rank-4 bent4; (3) collapse of online per-machine discovery relative to a compiled dev library under expensive-experimentation tariffs (P14_DEV_EXP_DEAR) and H=1 parity vs always_improve.",
+      "code_paths": [
+        "llmopt/math_engine/synthesis14_commit1_diag_dsl_and_14d_negative.py",
+        "llmopt/math_engine/synthesis14_commit2_ext_14e_and_meta_freeze.py",
+        "llmopt/math_engine/synthesis14_commit3_heldout_14f_14g_eval.py",
+        "scratch/leancheck/Synthesis14SpendToImproveProofs.lean"
+      ],
+      "test_paths": [
+        "tests/test_synthesis14_spend_to_improve.py"
+      ],
+      "replay_command": ".venv/bin/python -W error -O -m pytest tests/test_synthesis14_spend_to_improve.py",
+      "receipt_path": "logs/synthesis14/commit3_s14_heldout_14f_14g_primary_results0.json",
+      "receipt_sha256": "b9cc09553b88a0564f096e8b31470455aa40312a582714d9a2d07a62c247e120",
+      "assumptions": "Pre-extension negative result committed in Git (2b7a5785) before any nonlinear collector primitive existed in synthesis14_isolated_meta_worker.py.",
+      "evidence_tier": "LEAN4_IMPOSSIBILITY_PROOF_AND_PRE_EXTENSION_GIT_FROZEN_NEGATIVE",
+      "outcome": "HONEST NEGATIVES & FALSIFICATIONS CONFIRMED: (1) Across 24/24 S14_14D_PRE_EXTENSION_BENT6_COHORT_V1 machines, 79-probe RM(2,12) calibration fits all 4,096 histories with 0 error, yet every V1 linear-subspace DSL program P0..P5 scores 0.00% at R <= 2 (proved impossible across all 63 1D and all 651 2D subspaces / 2,604 affine 2-flats in Lean 4 Theorem 5); (2) naive top-2 Walsh-peak pairing fails (0/16 certified for pair (1,2), 20/35 2D subspaces failing) on rank-4 bent4 (Lean 4 Theorem 4), where only 15/35 Lagrangian difference pairs work; (3) under expensive piloting (P14_DEV_EXP_DEAR), online per-machine discovery drops to 11.48% vs 27.89% for the dev-compiled library, and at single-episode horizon H=1 on Pooled-48 x Held-Out-Prices-5, online learned_spend_to_improve (17.57%, 94.89 ms wall) ties always_improve (17.80%, 103.73 ms wall, CI [-0.48, +0.01] pp) and trails pre-amortized bank_of_past_discoveries (19.79%, 33.56 ms wall) due to unamortized H=1 pilot fees (7.42 cr experimenting + 4.79 cr compiling).",
+      "classification": "failed",
+      "historical_replacement": null,
+      "owner": "Carbon (llmopt/math_engine + scratch/leancheck)"
     }
   ]
 }
