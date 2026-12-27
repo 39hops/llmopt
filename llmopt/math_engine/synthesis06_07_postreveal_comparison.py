@@ -483,7 +483,22 @@ extern "C" int s07_gl2_f32_walksat_15_15_k3_m11(int restarts, int steps_per_rest
 
 
 def run_cross_component_10d_mixing_study() -> dict[str, Any]:
-    """Executes the post-reveal cross-component 5D+5D mixing investigation at `d in {2, 3}`."""
+    """Executes the post-reveal cross-component 5D+5D mixing investigation at `d in {2, 3}`.
+
+    SCOPE DISCLOSURE (Priority Correction 5):
+      - At `d = 2` (`K = 2`), `pairwise_d2_checks` below tests 6 of 10 unordered 5D companion-type
+        pairings at their minimal single-block projection sizes (`(0x25,0x25)`, `(0x2f,0x2f)`,
+        `(0x25,0x2f)`, `(0x25,0x3b)`, `(0x2f,0x3b)`, `(0x3b,0x3b)`, plus `(0x2f,0x2f)` up to
+        `|S_i| <= 8`), omitting the 4 pairings involving `0x29` (`(0x29,0x25)`, `(0x29,0x29)`,
+        `(0x29,0x2f)`, `(0x29,0x3b)`), which are tested separately in
+        `synthesis06_07_priority_audit_fixes.py`.
+      - Minimal-orbit / bounded-`|S_i|` projection checks and the 6M-step `GL(2, F_32)` WalkSAT
+        search (`minimum_deficit_reached = 1` on `0x2f (+) 0x2f` at `d = 3, M = 11`) are bounded
+        or heuristic findings and do NOT establish unconditional global multi-block lower bounds
+        at `d = 2` or `d = 3` (only `d = 1 -> M = 188` is a proved global affine lower bound).
+      - The large prime-61 chunk counts (`6,139` bits on `1+30+30` and `3,145,726` bits on `1+60`)
+        are Four-Russians chunk-dictionary construction costs, NOT representation-independent lower bounds.
+    """
     t0 = time.perf_counter_ns()
     with tempfile.TemporaryDirectory(prefix="s07_mix10_") as tmp:
         tmp_p = Path(tmp)
@@ -713,6 +728,13 @@ def build_postreveal_comparison_report() -> dict[str, Any]:
         DEFAULT_S06_07_BLIND_MANIFEST_OUT,
         required_paths=FROZEN_S06_07_CODE_PATHS,
         pinned_self_digest=PINNED_S06_07_BLIND_MANIFEST_SELF_SHA256,
+        historical_git_commit_for_repaired_files="fbcaca4cfdd4050f2ae3298442b8627f8c3562d6",
+        repaired_files_since_historical_commit=frozenset(
+            {
+                "llmopt/math_engine/csrc/synthesis06_07_encoding_kernel.cpp",
+                "llmopt/math_engine/synthesis06_07_algebra_and_codes.py",
+            }
+        ),
     )
     require_contract(freeze_ver["freeze_intact"] is True, "Commit-2f source freeze broken!")
 

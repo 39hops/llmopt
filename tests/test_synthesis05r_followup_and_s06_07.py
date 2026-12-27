@@ -231,6 +231,13 @@ def test_s06_07_external_freeze_pins_and_blind_receipt_integrity() -> None:
         DEFAULT_S06_07_BLIND_MANIFEST_OUT,
         required_paths=FROZEN_S06_07_CODE_PATHS,
         pinned_self_digest=PINNED_S06_07_BLIND_MANIFEST_SELF_SHA256,
+        historical_git_commit_for_repaired_files="fbcaca4cfdd4050f2ae3298442b8627f8c3562d6",
+        repaired_files_since_historical_commit=frozenset(
+            {
+                "llmopt/math_engine/csrc/synthesis06_07_encoding_kernel.cpp",
+                "llmopt/math_engine/synthesis06_07_algebra_and_codes.py",
+            }
+        ),
     )
     _check(ver["freeze_intact"] is True and ver["verified_files_count"] == 4, f"Freeze broken: {ver}")
 
@@ -410,7 +417,16 @@ def test_s07_shared_redundant_codes_positive_time_coset_and_period_kernel() -> N
             gt = independent_eval_affine_power(a_cols, b_off, n_dim, x_in, q2)
             _check(y_got == gt, f"C++20 kernel vs independent reference mismatch at T={h_val}")
 
-        # Positive-time T >= 2 handle must match identically on all positive even horizons:
+        # Positive-time T >= 2 handle must match identically on all positive even horizons,
+        # and reject out-of-contract T = 0 and T = 1 fail-closed under default reject mode:
+        _expect_contract_error(
+            lambda: kern.execute_code_batch(h_pos, [x_sample], [0], is_two_step_units=False, enable_period_reduction=False),
+            "Positive-time handle must reject T=0 fail-closed",
+        )
+        _expect_contract_error(
+            lambda: kern.execute_code_batch(h_pos, [x_sample], [1], is_two_step_units=False, enable_period_reduction=False),
+            "Positive-time handle must reject T=1 fail-closed",
+        )
         pos_hs = [2, 62, 1000000000, 1073741824]
         out_pos, _ = kern.execute_code_batch(
             h_pos, [x_sample] * len(pos_hs), pos_hs, is_two_step_units=False, enable_period_reduction=False

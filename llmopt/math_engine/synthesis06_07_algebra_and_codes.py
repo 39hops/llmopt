@@ -1911,12 +1911,13 @@ def discover_global_affine_period(
 
 def independent_eval_affine_power(a_cols: Sequence[int], b_off: int, n_dim: int, x0: int, steps: int) -> int:
     """Standalone exact binary-power reference for `G^steps(x0)` over `GF(2)^n_dim`."""
-    require_contract(steps >= 0, "Negative horizon")
+    require_contract(type(steps) is int and steps >= 0, "Horizon must be a non-negative plain int")
+    require_contract(type(x0) is int and 0 <= x0 < (1 << n_dim), "Initial state x0 must be a valid n_dim-bit plain int")
     mask = (1 << n_dim) - 1
     res_x = x0 & mask
     base_c = list(a_cols)
     base_b = b_off & mask
-    rem = int(steps)
+    rem = steps
     while rem:
         if rem & 1:
             res_x = (gf2_matvec(base_c, res_x) ^ base_b) & mask
@@ -1925,6 +1926,46 @@ def independent_eval_affine_power(a_cols: Sequence[int], b_off: int, n_dim: int,
             base_b = (gf2_matvec(base_c, base_b) ^ base_b) & mask
             base_c = gf2_matmul(base_c, base_c, n_dim)
     return res_x
+
+
+def independent_eval_one_step_power(
+    f1_cols: Sequence[int],
+    f1_off: int,
+    n_dim: int,
+    x0: int,
+    physical_steps: int,
+) -> int:
+    """Independent 1-step affine binary-power oracle `F1^(physical_steps)(x0)` directly from `(F1, f1_0)`,
+    never factoring through 2-step `G = F1^2` or 30-level tables.
+    """
+    require_contract(type(physical_steps) is int and physical_steps >= 0, "physical_steps must be a non-negative plain int")
+    require_contract(type(x0) is int and 0 <= x0 < (1 << n_dim), "x0 must be a valid n_dim-bit plain int")
+    mask = (1 << n_dim) - 1
+    res_x = x0 & mask
+    cur_c = [int(c) & mask for c in f1_cols]
+    cur_b = int(f1_off) & mask
+    rem = physical_steps
+    while rem:
+        if rem & 1:
+            res_x = (gf2_matvec(cur_c, res_x) ^ cur_b) & mask
+        rem >>= 1
+        if rem:
+            cur_b = (gf2_matvec(cur_c, cur_b) ^ cur_b) & mask
+            cur_c = gf2_matmul(cur_c, cur_c, n_dim)
+    return res_x
+
+
+S07_UNITS_PHYSICAL_MASK = 1
+S07_UNITS_TWO_STEP_MASK = 2
+S07_UNITS_BOTH_MASK = 3
+
+S07_OOC_REJECT = 0
+S07_OOC_PHYSICAL_FALLBACK = 1
+
+S07_ERR_HORIZON_OUT_OF_RANGE = -51
+S07_ERR_UNIT_CONTRACT_VIOLATION = -52
+S07_ERR_MISSING_STEP1_CAPABILITY = -53
+S07_ERR_BELOW_MIN_HORIZON_CONTRACT = -54
 
 
 # ==============================================================================
@@ -2011,6 +2052,30 @@ class CompiledS06S07Kernel:
         ]
         self.lib.s07_code_create.restype = ctypes.c_void_p
 
+        self.lib.s07_code_create_v2.argtypes = [
+            ctypes.c_uint32,
+            ctypes.c_uint32,
+            ctypes.c_uint32,
+            ctypes.c_uint32,
+            ctypes.c_uint64,
+            ctypes.c_uint64,
+            ctypes.c_uint32,
+            ctypes.c_uint64,
+            ctypes.c_uint32,
+            ctypes.c_uint32,
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.c_uint64,
+            ctypes.POINTER(CS07JumpRowRule),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.c_uint32,
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.c_uint64,
+        ]
+        self.lib.s07_code_create_v2.restype = ctypes.c_void_p
+
         self.lib.s07_code_destroy.argtypes = [ctypes.c_void_p]
         self.lib.s07_code_destroy.restype = None
 
@@ -2045,12 +2110,36 @@ class CompiledS06S07Kernel:
         ]
         self.lib.s06_execute_latent_regime_batch.restype = ctypes.c_int32
 
+        self.lib.s06_execute_latent_regime_batch_v2.argtypes = [
+            ctypes.c_uint32,
+            ctypes.c_int32,
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.c_uint64,
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.c_int32,
+            ctypes.c_int32,
+            ctypes.c_uint32,
+            ctypes.c_uint32,
+            ctypes.c_int32,
+            ctypes.c_uint64,
+            ctypes.c_uint64,
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(CS07TimingResult),
+        ]
+        self.lib.s06_execute_latent_regime_batch_v2.restype = ctypes.c_int32
+
         self.lib.s06_fast_krylov_level_probe.argtypes = [
             ctypes.c_uint32,
             ctypes.POINTER(ctypes.c_uint64),
             ctypes.POINTER(CS06KrylovProbeFeatures),
         ]
         self.lib.s06_fast_krylov_level_probe.restype = ctypes.c_int32
+
+        self._handle_meta: dict[int, dict[str, int]] = {}
 
     def fast_krylov_probe(self, a_cols: Sequence[int], n_dim: int) -> dict[str, int]:
         c_a = (ctypes.c_uint64 * n_dim)(*a_cols)
@@ -2077,17 +2166,42 @@ class CompiledS06S07Kernel:
         b_off: int,
         tau2: int = 0,
         period2: int = 0,
+        period_certified: bool | None = None,
+        min_two_step_jumps: int | None = None,
+        allowed_units_mask: int = S07_UNITS_BOTH_MASK,
+        out_of_contract_mode: str = "reject",
         step1_cols: Sequence[int] | None = None,
         step1_offset: int = 0,
     ) -> tuple[int, dict[str, int]]:
-        """Instantiates a native C++20 `S07RedundantCodeHandle` (either synthesized `M`-bit code or
-        physical `N`-bit `L2` fallback) and returns `(handle, memory_footprint_breakdown_bytes)`.
+        """Instantiates a native C++20 `S07RedundantCodeHandle` with bound domain, unit, minimum-horizon,
+        step-1 capability, and out-of-contract fallback/rejection contracts.
         """
+        require_contract(type(n_dim) is int and 1 <= n_dim <= 64, f"Invalid n_dim: {n_dim!r}")
+        require_contract(type(tau2) is int and tau2 >= 0 and type(period2) is int and period2 >= 0, "Invalid period args")
+        require_contract(
+            type(allowed_units_mask) is int and 1 <= allowed_units_mask <= S07_UNITS_BOTH_MASK,
+            f"Invalid allowed_units_mask: {allowed_units_mask!r}",
+        )
+        require_contract(
+            out_of_contract_mode in ("reject", "physical_fallback"),
+            f"Invalid out_of_contract_mode: {out_of_contract_mode!r}",
+        )
+        ooc_code = S07_OOC_PHYSICAL_FALLBACK if out_of_contract_mode == "physical_fallback" else S07_OOC_REJECT
+        per_cert = (period2 > 0) if period_certified is None else bool(period_certified and period2 > 0)
+
+        is_pos_only = bool(code_or_fallback.get("positive_time_only_contract", False))
+        eff_min_jumps = (1 if is_pos_only else 0) if min_two_step_jumps is None else min_two_step_jumps
+        require_contract(type(eff_min_jumps) is int and 0 <= eff_min_jumps < (1 << 63), "Invalid min_two_step_jumps")
+
         has_s1 = 1 if step1_cols is not None else 0
         c_s1 = (ctypes.c_uint64 * n_dim)(*(step1_cols if step1_cols is not None else [0] * n_dim))
 
-        if code_or_fallback.get("status") != "SYNTHESIZED_SHARED_REDUNDANT_CODE":
-            # Build 30-level `L2` fallback tables:
+        # Build 30-level `L2` physical tables whenever fallback handle OR `physical_fallback` OOC mode is requested:
+        is_fb_handle = code_or_fallback.get("status") != "SYNTHESIZED_SHARED_REDUNDANT_CODE"
+        need_phys_l2 = is_fb_handle or (ooc_code == S07_OOC_PHYSICAL_FALLBACK)
+        c_l2 = None
+        c_lo = None
+        if need_phys_l2:
             cur_a = list(a_cols)
             cur_b = int(b_off)
             flat_l2: list[int] = []
@@ -2099,10 +2213,39 @@ class CompiledS06S07Kernel:
                 cur_a = gf2_matmul(cur_a, cur_a, n_dim)
             c_l2 = (ctypes.c_uint64 * (30 * n_dim))(*flat_l2)
             c_lo = (ctypes.c_uint64 * 30)(*offs_l2)
-            h = self.lib.s07_code_create(
-                n_dim, n_dim, 0, 1, tau2, period2, None, None, None, 0, None, c_l2, c_lo, has_s1, c_s1, step1_offset
+
+        if is_fb_handle:
+            h = self.lib.s07_code_create_v2(
+                n_dim,
+                n_dim,
+                0,
+                1,
+                tau2,
+                period2,
+                1 if per_cert else 0,
+                eff_min_jumps,
+                allowed_units_mask,
+                ooc_code,
+                None,
+                None,
+                None,
+                0,
+                None,
+                c_l2,
+                c_lo,
+                has_s1,
+                c_s1,
+                int(step1_offset),
             )
             require_contract(bool(h), "Failed to create fallback S07 handle")
+            h_int = int(h)
+            self._handle_meta[h_int] = {
+                "n_dim": n_dim,
+                "min_two_step_jumps": eff_min_jumps,
+                "allowed_units_mask": allowed_units_mask,
+                "has_step1": has_s1,
+                "out_of_contract_mode": ooc_code,
+            }
             mem = {
                 "is_fallback": 1,
                 "live_state_bits": n_dim,
@@ -2112,7 +2255,7 @@ class CompiledS06S07Kernel:
                 "wiring_jump_table_bytes": (30 * n_dim + 30) * 8,
                 "total_resident_bytes": (30 * n_dim + 30) * 8 + 16,
             }
-            return int(h), mem
+            return h_int, mem
 
         m_bits = int(code_or_fallback["m_bits"])
         m_words = (m_bits + 63) // 64
@@ -2142,13 +2285,41 @@ class CompiledS06S07Kernel:
                 rules_flat.append(CS07JumpRowRule(i0, i1, i2, len(idxs), cf))
         c_rules = (CS07JumpRowRule * len(rules_flat))(*rules_flat)
 
-        h = self.lib.s07_code_create(
-            n_dim, m_bits, d_cap, 0, tau2, period2, c_enc, c_e0, c_dec, int(code_or_fallback.get("dec_offset", 0)), c_rules, None, None, has_s1, c_s1, step1_offset
+        h = self.lib.s07_code_create_v2(
+            n_dim,
+            m_bits,
+            d_cap,
+            0,
+            tau2,
+            period2,
+            1 if per_cert else 0,
+            eff_min_jumps,
+            allowed_units_mask,
+            ooc_code,
+            c_enc,
+            c_e0,
+            c_dec,
+            int(code_or_fallback.get("dec_offset", 0)),
+            c_rules,
+            c_l2,
+            c_lo,
+            has_s1,
+            c_s1,
+            int(step1_offset),
         )
         require_contract(bool(h), "Failed to create redundant S07 code handle")
+        h_int = int(h)
+        self._handle_meta[h_int] = {
+            "n_dim": n_dim,
+            "min_two_step_jumps": eff_min_jumps,
+            "allowed_units_mask": allowed_units_mask,
+            "has_step1": has_s1,
+            "out_of_contract_mode": ooc_code,
+        }
         enc_b = len(enc_flat) * 8 + len(e0_words) * 8
         dec_b = len(dec_flat) * 8
         jmp_b = len(rules_flat) * ctypes.sizeof(CS07JumpRowRule)
+        fb_b = (30 * n_dim + 30) * 8 if need_phys_l2 else 0
         ws_b = 2 * m_words * 8
         mem = {
             "is_fallback": 0,
@@ -2157,12 +2328,14 @@ class CompiledS06S07Kernel:
             "encoder_bytes": enc_b,
             "decoder_bytes": dec_b,
             "wiring_jump_table_bytes": jmp_b,
-            "total_resident_bytes": enc_b + dec_b + jmp_b + ws_b,
+            "physical_fallback_table_bytes": fb_b,
+            "total_resident_bytes": enc_b + dec_b + jmp_b + fb_b + ws_b,
         }
-        return int(h), mem
+        return h_int, mem
 
     def destroy_code_handle(self, handle: int) -> None:
         if handle:
+            self._handle_meta.pop(int(handle), None)
             self.lib.s07_code_destroy(ctypes.c_void_p(handle))
 
     def execute_code_batch(
@@ -2174,8 +2347,27 @@ class CompiledS06S07Kernel:
         is_two_step_units: bool = True,
         enable_period_reduction: bool = False,
     ) -> tuple[list[int], dict[str, int]]:
+        require_contract(type(is_two_step_units) is bool and type(enable_period_reduction) is bool, "Flags must be bool")
+        meta = self._handle_meta.get(int(handle))
+        require_contract(meta is not None, "Unknown or destroyed S07 code handle")
+        n_dim = meta["n_dim"]
+        max_x = 1 << n_dim
+        max_u64 = 1 << 64
+
         q = len(x0_list)
-        require_contract(q == len(horizons) and q > 0, "Mismatched batch query arrays")
+        require_contract(q == len(horizons) and q > 0, "Mismatched or empty batch query arrays")
+        for idx in range(q):
+            xv = x0_list[idx]
+            hv = horizons[idx]
+            require_contract(
+                type(xv) is int and 0 <= xv < max_x,
+                f"Invalid initial state x0[{idx}]={xv!r} for n_dim={n_dim} (must be plain int in [0, 2^{n_dim}))",
+            )
+            require_contract(
+                type(hv) is int and 0 <= hv < max_u64,
+                f"Invalid horizon[{idx}]={hv!r} (must be plain int in [0, 2^64))",
+            )
+
         c_x0 = (ctypes.c_uint64 * q)(*x0_list)
         c_h = (ctypes.c_uint64 * q)(*horizons)
         c_out = (ctypes.c_uint64 * q)()
@@ -2192,10 +2384,82 @@ class CompiledS06S07Kernel:
                 ctypes.byref(tr),
             )
         )
-        require_contract(rc == 0 and int(tr.rc) == 0, f"s07_execute_batch failed rc={rc}")
+        require_contract(rc == 0 and int(tr.rc) == 0, f"s07_execute_batch failed contract/range check rc={rc}")
         return [int(c_out[i]) for i in range(q)], {
             "wall_ns": int(tr.wall_ns),
             "total_bit_ops_charged": int(tr.total_bit_ops_charged),
             "total_jump_levels_applied": int(tr.total_jump_levels_applied),
             "checksum_xor": int(tr.checksum_xor),
+            "rc": rc,
+        }
+
+    def execute_latent_regime_batch_checked(
+        self,
+        *,
+        n_dim: int,
+        use_latent_transform: bool,
+        p_cols: Sequence[int] | None,
+        pinv_cols: Sequence[int] | None,
+        d_off: int,
+        level_cols_30xn: Sequence[int],
+        level_offs_30: Sequence[int],
+        regime_id: int,
+        allow_composed_cache: bool,
+        num_checkpoints: int,
+        x0_list: Sequence[int],
+        jump_two_steps_list: Sequence[int],
+        enable_period_reduction: bool = False,
+        tau2: int = 0,
+        period2: int = 0,
+    ) -> tuple[list[int], dict[str, int]]:
+        require_contract(type(n_dim) is int and 1 <= n_dim <= 64, "Invalid n_dim")
+        require_contract(type(regime_id) is int and 1 <= regime_id <= 4, "Invalid regime_id")
+        require_contract(type(tau2) is int and tau2 >= 0 and type(period2) is int and period2 >= 0, "Invalid period")
+        max_x = 1 << n_dim
+        max_u64 = 1 << 64
+        n_traj = len(x0_list)
+        steps_per = max(1, num_checkpoints) if regime_id in (3, 4) else 1
+        require_contract(n_traj > 0 and len(jump_two_steps_list) == n_traj * steps_per, "Invalid trajectory/jump array sizes")
+        for xv in x0_list:
+            require_contract(type(xv) is int and 0 <= xv < max_x, f"Invalid x0 {xv!r}")
+        for hv in jump_two_steps_list:
+            require_contract(type(hv) is int and 0 <= hv < max_u64, f"Invalid two-step horizon {hv!r}")
+
+        c_p = (ctypes.c_uint64 * n_dim)(*p_cols) if (use_latent_transform and p_cols is not None) else None
+        c_pinv = (ctypes.c_uint64 * n_dim)(*pinv_cols) if (use_latent_transform and pinv_cols is not None) else None
+        c_lc = (ctypes.c_uint64 * (30 * n_dim))(*level_cols_30xn)
+        c_lo = (ctypes.c_uint64 * 30)(*level_offs_30)
+        c_x0 = (ctypes.c_uint64 * n_traj)(*x0_list)
+        c_hs = (ctypes.c_uint64 * len(jump_two_steps_list))(*jump_two_steps_list)
+        c_out = (ctypes.c_uint64 * n_traj)()
+        tr = CS07TimingResult()
+        rc = int(
+            self.lib.s06_execute_latent_regime_batch_v2(
+                n_dim,
+                1 if use_latent_transform else 0,
+                c_p,
+                c_pinv,
+                int(d_off),
+                c_lc,
+                c_lo,
+                regime_id,
+                1 if allow_composed_cache else 0,
+                n_traj,
+                num_checkpoints,
+                1 if enable_period_reduction else 0,
+                tau2,
+                period2,
+                c_x0,
+                c_hs,
+                c_out,
+                ctypes.byref(tr),
+            )
+        )
+        require_contract(rc == 0 and int(tr.rc) == 0, f"s06_execute_latent_regime_batch_v2 failed rc={rc}")
+        return [int(c_out[i]) for i in range(n_traj)], {
+            "wall_ns": int(tr.wall_ns),
+            "total_bit_ops_charged": int(tr.total_bit_ops_charged),
+            "total_jump_levels_applied": int(tr.total_jump_levels_applied),
+            "checksum_xor": int(tr.checksum_xor),
+            "rc": rc,
         }

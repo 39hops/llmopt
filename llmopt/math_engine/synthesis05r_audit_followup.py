@@ -246,21 +246,74 @@ def serialize_s05_deck_binary(
     return blob, breakdown
 
 
-def deserialize_s05_deck_binary(blob: bytes) -> dict[str, Any]:
-    """Standalone round-trip binary parser (`b"S05B"` v1) with strict trailing-byte & bounds checks."""
-    require_contract(len(blob) >= 12, "Truncated S05B header")
-    magic, ver, flags, w_mode, _res, num_rules = struct.unpack_from("<4sBBBBI", blob, 0)
+def deserialize_s05_deck_binary(
+    blob: bytes,
+    *,
+    trusted_sha256: str | None = None,
+    require_trusted_sha256: bool = False,
+    verify_semantics: bool = True,
+) -> dict[str, Any]:
+    """Standalone round-trip binary parser (`b"S05B"` v1) with explicit separation of:
+      1. Structural framing checks (magic, version, reserved byte, known flags, window enum,
+         valid `(topology_id, num_cells)`, truncation, trailing bytes, noncanonical shifts/padding),
+      2. Semantic operator consistency checks (`verify_semantics=True`: re-validates `L1` level-1
+         `(tt8, b_o, s_o)` and `L2` level-1 `(cols, const_vec)` against `tt32` + all squaring levels
+         `2..verified_levels` + refusal counterexample witnesses, catching unauthenticated payload
+         corruptions such as toggling bit 0 of byte 20 on `N=53 ECA 244`), and
+      3. Cross-trust-boundary receipt binding (`trusted_sha256`: 64-hex SHA-256 verified BEFORE
+         parsing any header or payload byte; mandatory when `require_trusted_sha256=True`).
+    """
+    require_contract(isinstance(blob, (bytes, bytearray)), "S05B blob must be bytes")
+    raw_bytes = bytes(blob)
+    actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+    if require_trusted_sha256:
+        require_contract(
+            isinstance(trusted_sha256, str) and len(trusted_sha256) == 64,
+            "Cross-trust-boundary S05B load requires a 64-hex trusted_sha256 receipt digest",
+        )
+    if trusted_sha256 is not None:
+        require_contract(
+            isinstance(trusted_sha256, str)
+            and len(trusted_sha256) == 64
+            and actual_sha == trusted_sha256.lower(),
+            f"S05B trusted receipt SHA-256 mismatch: expected {trusted_sha256!r}, got {actual_sha!r}",
+        )
+
+    require_contract(len(raw_bytes) >= 12, "Truncated S05B header")
+    magic, ver, flags, w_mode, res_byte, num_rules = struct.unpack_from("<4sBBBBI", raw_bytes, 0)
     require_contract(magic == S05B_MAGIC and ver == S05B_VERSION, f"Invalid S05B magic/version: {magic!r}, {ver}")
+    require_contract(res_byte == 0, f"Nonzero reserved header byte in S05B: {res_byte}")
+    require_contract((flags & ~0x3) == 0, f"Unknown S05B header flag bits set: 0x{flags:02x}")
+    require_contract(
+        w_mode in (L1_WINDOW_NARROW_S2, L1_WINDOW_STRIDE3, L1_WINDOW_FULL_PRIMARY, L1_WINDOW_NONE_L2_ONLY),
+        f"Invalid S05B window_mode enum: {w_mode}",
+    )
     has_refusals = bool(flags & 1)
     packed_cells = bool(flags & 2)
     off = 12
     entries: list[dict[str, Any]] = []
 
+    valid_top_dims: dict[int, tuple[int, int]] = {
+        TOPOLOGY_1D_RING: (5, 64),
+        TOPOLOGY_COUPLED_2LANE_TWISTED_MOBIUS: (62, 62),
+        TOPOLOGY_COUPLED_2LANE_UNTWISTED: (64, 64),
+        TOPOLOGY_2D_TORUS_8X8: (64, 64),
+        TOPOLOGY_2D_SHIFTED_BRICK_7X9: (63, 63),
+        TOPOLOGY_3D_TORUS_4X4X4: (64, 64),
+    }
+
     for _ in range(num_rules):
-        require_contract(off + 8 <= len(blob), "Truncated S05B rule header")
-        top_id, n_cells, st, v_lvls, tt32 = struct.unpack_from("<BBBBI", blob, off)
+        require_contract(off + 8 <= len(raw_bytes), "Truncated S05B rule header")
+        top_id, n_cells, st, v_lvls, tt32 = struct.unpack_from("<BBBBI", raw_bytes, off)
         off += 8
-        require_contract(1 <= n_cells <= 64, f"Invalid num_cells {n_cells} in S05B")
+        require_contract(top_id in valid_top_dims, f"Invalid S05B topology_id enum: {top_id}")
+        lo_n, hi_n = valid_top_dims[top_id]
+        require_contract(lo_n <= n_cells <= hi_n, f"Invalid num_cells={n_cells} for topology_id={top_id}")
+        cell_mask = ((1 << n_cells) - 1) if n_cells < 64 else 0xFFFFFFFFFFFFFFFF
+        sp = make_canonical_s05_ir_spec(top_id, n_cells)
+        p_per = int(sp.primary_period)
+        half_p = p_per // 2
+
         rec: dict[str, Any] = {
             "topology_id": top_id,
             "num_cells": n_cells,
@@ -269,36 +322,121 @@ def deserialize_s05_deck_binary(blob: bytes) -> dict[str, Any]:
             "tt32": tt32,
         }
         if st == SHORTCUT_CLOSED_L1:
-            require_contract(1 <= v_lvls <= 30 and off + 3 * v_lvls <= len(blob), "Truncated L1 payload")
+            require_contract(w_mode != L1_WINDOW_NONE_L2_ONLY, "CLOSED_L1 invalid under L2_ONLY window_mode")
+            require_contract(1 <= v_lvls <= 30 and off + 3 * v_lvls <= len(raw_bytes), "Truncated or invalid L1 payload")
             lvls_l1: dict[int, tuple[int, int, int]] = {}
             for k in range(1, v_lvls + 1):
-                tt8, b_o, s_o = struct.unpack_from("<Bbb", blob, off)
+                tt8, b_o, s_o = struct.unpack_from("<Bbb", raw_bytes, off)
                 off += 3
+                require_contract(0 <= s_o < p_per and -p_per < b_o < p_per, f"Noncanonical L1 stride/offset {(b_o, s_o)} for period {p_per}")
+                if tt8 in (0x00, 0xFF):
+                    require_contract(b_o == 0 and s_o == 0, f"Noncanonical constant L1 shift {(b_o, s_o)} for tt8=0x{tt8:02x}")
+                elif tt8 in (0x0F, 0xF0):
+                    require_contract(s_o == 0, f"Noncanonical center-unary L1 stride {s_o} for tt8=0x{tt8:02x}")
                 lvls_l1[k] = (tt8, b_o, s_o)
             rec["l1_levels"] = lvls_l1
         elif st == SHORTCUT_L1_FAILED_DISCOVERED_L2:
             cols_cnt = n_cells if packed_cells else 64
             need = 30 * 8 * (cols_cnt + 1)
-            require_contract(v_lvls == 30 and off + need <= len(blob), "Truncated L2 payload")
+            require_contract(v_lvls == 30 and off + need <= len(raw_bytes), "Truncated or invalid L2 payload")
             lvls_l2: dict[int, tuple[tuple[int, ...], int]] = {}
             for k in range(1, 31):
-                words = struct.unpack_from(f"<{cols_cnt + 1}Q", blob, off)
+                words = struct.unpack_from(f"<{cols_cnt + 1}Q", raw_bytes, off)
                 off += 8 * (cols_cnt + 1)
-                cols_padded = tuple(words[:cols_cnt]) + (0,) * (64 - cols_cnt)
+                for j_w in range(cols_cnt):
+                    require_contract((int(words[j_w]) & ~cell_mask) == 0, f"Noncanonical high bits in L2 col {j_w} level {k}")
+                for j_pad in range(n_cells, cols_cnt):
+                    require_contract(int(words[j_pad]) == 0, f"Nonzero unused padded L2 column {j_pad} at level {k}")
+                require_contract((int(words[cols_cnt]) & ~cell_mask) == 0, f"Noncanonical high bits in L2 const_vec level {k}")
+                cols_padded = tuple(int(words[j]) for j in range(n_cells)) + (0,) * (64 - n_cells)
                 lvls_l2[k] = (cols_padded, int(words[cols_cnt]))
             rec["l2_levels"] = lvls_l2
         elif st == SHORTCUT_REFUSED_WITH_COUNTEREXAMPLES:
             require_contract(v_lvls == 0, "Refused rule cannot claim verified levels")
             if has_refusals:
-                require_contract(off + 18 <= len(blob), "Truncated refusal witness payload")
-                rec["refusal_witness"] = struct.unpack_from("<bbIIII", blob, off)
+                require_contract(off + 18 <= len(raw_bytes), "Truncated refusal witness payload")
+                b_s, b_o, cex_a, cex_b, nl_u, nl_v = struct.unpack_from("<bbIIII", raw_bytes, off)
                 off += 18
+                require_contract(-p_per < b_o < p_per and 0 <= b_s < p_per, "Noncanonical refusal stride/offset")
+                rec["refusal_witness"] = (b_s, b_o, cex_a, cex_b, nl_u, nl_v)
         else:
             require_contract(False, f"Unknown S05B status tag: {st}")
         entries.append(rec)
 
-    require_contract(off == len(blob), f"Trailing unparsed bytes in S05B: {len(blob) - off}")
-    return {"window_mode": w_mode, "flags": flags, "entries": entries}
+    require_contract(off == len(raw_bytes), f"Trailing unparsed bytes in S05B: {len(raw_bytes) - off}")
+
+    if verify_semantics and entries:
+        eng = CompiledS05WholeInputEngine()
+        try:
+            for idx_e, rec in enumerate(entries):
+                top_id = int(rec["topology_id"])
+                n_c = int(rec["num_cells"])
+                tt32 = int(rec["tt32"])
+                st = int(rec["status"])
+                v_lvls = int(rec["verified_levels"])
+                sp = make_canonical_s05_ir_spec(top_id, n_c)
+                ref_cert = CS05ShortcutDiscoveryCert()
+                rc = int(eng.lib.s05_discover_shortcut_l1_to_l2_ex(ctypes.byref(sp), tt32, 0, int(w_mode), ctypes.byref(ref_cert)))
+                require_contract(rc == 0, f"Semantic verifier compile failed on entry {idx_e}")
+                require_contract(
+                    int(ref_cert.status) == st and (st != SHORTCUT_CLOSED_L1 or int(ref_cert.l1_verified_levels) == v_lvls),
+                    f"S05B entry {idx_e} status/verified_levels ({st}, {v_lvls}) contradicts tt32=0x{tt32:08x}",
+                )
+                if st == SHORTCUT_CLOSED_L1:
+                    # Verify functional equivalence across zero, all n_c unit basis states, all-ones, and squaring chain!
+                    c_mask = ((1 << n_c) - 1) if n_c < 64 else 0xFFFFFFFFFFFFFFFF
+                    probes = [0, c_mask] + [1 << j for j in range(n_c)] + [((1 << j) | (1 << ((j + 1) % n_c))) for j in range(min(n_c, 16))]
+                    for x_p in probes:
+                        got1 = eval_deserialized_rule_level(rec, x_p, 1)
+                        gt1 = int(eng.lib.s05_independent_reference_run_literal(top_id, n_c, tt32, x_p, 2))
+                        require_contract(
+                            got1 == gt1,
+                            f"S05B semantic tamper detected on entry {idx_e} L1 level 1 at x=0x{x_p:x}: got 0x{got1:x} != 0x{gt1:x}",
+                        )
+                    for k in range(2, v_lvls + 1):
+                        for x_p in (0, c_mask, 1, (1 << (n_c // 2)), 0x5555555555555555 & c_mask):
+                            prev2 = eval_deserialized_rule_level(rec, eval_deserialized_rule_level(rec, x_p, k - 1), k - 1)
+                            got_k = eval_deserialized_rule_level(rec, x_p, k)
+                            require_contract(
+                                got_k == prev2,
+                                f"S05B semantic tamper detected on entry {idx_e} L1 squaring level {k}",
+                            )
+                elif st == SHORTCUT_L1_FAILED_DISCOVERED_L2:
+                    for k in range(1, 31):
+                        cols, c_vec = rec["l2_levels"][k]
+                        ref_cols = tuple(int(ref_cert.l2_cols[k][j]) for j in range(n_c)) + (0,) * (64 - n_c)
+                        require_contract(
+                            cols == ref_cols and c_vec == int(ref_cert.l2_const_vec[k]),
+                            f"S05B semantic tamper detected on entry {idx_e} L2 level {k}",
+                        )
+                elif has_refusals:
+                    b_s, b_o, cex_a, cex_b, nl_u, nl_v = rec["refusal_witness"]
+                    require_contract(
+                        (b_s, b_o, cex_a, cex_b, nl_u, nl_v)
+                        == (
+                            int(ref_cert.l1_best_stride),
+                            int(ref_cert.l1_best_offset),
+                            int(ref_cert.l1_cex_pattern_a),
+                            int(ref_cert.l1_cex_pattern_b),
+                            int(ref_cert.nl_cex_u),
+                            int(ref_cert.nl_cex_v),
+                        ),
+                        f"S05B semantic tamper detected on entry {idx_e} refusal witness",
+                    )
+        finally:
+            eng.close()
+
+    return {"window_mode": w_mode, "flags": flags, "artifact_sha256": actual_sha, "entries": entries}
+
+
+def verify_and_deserialize_trusted_s05b(blob: bytes, trusted_receipt_sha256: str) -> dict[str, Any]:
+    """Cross-trust-boundary loader requiring an independently trusted 64-hex SHA-256 digest BEFORE parsing."""
+    return deserialize_s05_deck_binary(
+        blob,
+        trusted_sha256=trusted_receipt_sha256,
+        require_trusted_sha256=True,
+        verify_semantics=True,
+    )
 
 
 def eval_deserialized_rule_level(rec: dict[str, Any], x_word: int, level: int) -> int:
