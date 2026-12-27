@@ -1,0 +1,475 @@
+{
+  "cpp20_kernel_and_standalone_binary": {
+    "cpp_source": "llmopt/math_engine/csrc/synthesis14_kernel.cpp",
+    "cpp_source_sha256": "b7a668010a6d8cbfbaaa467f8230d939d538c21c87cda4a123ab1e339b97ad21",
+    "spot_4096_discrepancies": 0,
+    "standalone_executable_sha256": "59a62e49c1acb22fa358cf38fd5f95c629e96709a1476f0151dc9ce0df9df492"
+  },
+  "frozen_dsl_v1_and_priority_path": "logs/synthesis14/commit1_s14_frozen_dsl_v1_and_priority0.json",
+  "frozen_dsl_v1_and_priority_sha256": "ee3e9e796061b69a91acf616bc312305a5f17b75ad5a0f448cb4294667cccae5",
+  "lean4_dual_toolchain_verification": {
+    "lean_file": "scratch/leancheck/Synthesis14SpendToImproveProofs.lean",
+    "lean_sha256": "7f2d827acfb871c71265c272198f669aef97d0102af5aaad779b8679b831cec7",
+    "theorems": [
+      "quad_xor_lin_all_1bit_linear_zero_certified",
+      "quad_xor_lin_2d_subspaces_6_of_7_dichotomy",
+      "quad_xor_lin_3peak_span_full_certification",
+      "bent4_falsifies_naive_top_walsh_pair_generalization",
+      "bent6_all_1bit_and_2bit_linear_zero_certified",
+      "bent6_nonlinear_1bit_xor_of_3ands_full_certification",
+      "cubic_3rd_difference_falsifies_rm2_promise",
+      "single_deployment_spend_to_improve_payoff_iff",
+      "horizon_amortized_spend_to_improve_breakeven"
+    ],
+    "theorems_count": 9,
+    "toolchains_verified": [
+      "v4.19.0",
+      "v4.33.0-rc2"
+    ],
+    "zero_sorry_zero_custom_axioms": true
+  },
+  "preserved_old_s13_learner_reproduction": {
+    "fresh_unfiltered_16": {
+      "machines": 16,
+      "mean_spent_credits": 93.8937,
+      "mean_weighted_coverage": 0.391406,
+      "wrong_certificates": 0,
+      "zero_coverage_failures": 0
+    },
+    "preserved_s13_policy_sha256": "32ee02344a2f260a980ed4599614c7d2325ea4b3c559032874867ed08f7c29cb",
+    "preserved_s13_worker_sha256": "9ae1aa4e3d54129c0b78a3dc28f15dd9c2c0a6513f5965e11d06ce03c7ef814b",
+    "s13_ordinary_successes_8": {
+      "machines": 8,
+      "mean_spent_credits": 95.3,
+      "mean_weighted_coverage": 0.684375,
+      "wrong_certificates": 0,
+      "zero_coverage_failures": 0
+    },
+    "s13_shifted_failures_8": {
+      "machines": 8,
+      "mean_spent_credits": 75.4,
+      "mean_weighted_coverage": 0.0,
+      "wrong_certificates": 0,
+      "zero_coverage_failures": 8
+    }
+  },
+  "prior_exposure_disclosed": {
+    "prior_phases_seen": [
+      "SYNTHESIS_10",
+      "S08_S10_AUDIT",
+      "SYNTHESIS_11",
+      "SYNTHESIS_12",
+      "SYNTHESIS_13"
+    ],
+    "s14_reference_findings_explorer_or_replay_opened": false,
+    "synthesis13_replay_zip_seen": "35b931a01504ce9011487a8f56d5f064002fddd33c572a2e9bb3c32cd0f5e4db"
+  },
+  "schema": "synthesis14_commit1_14a_14d_preextension_negative_freeze_v1",
+  "wall_ms": 27242.14,
+  "work_package_14a_diagnose_failures": {
+    "cases": [
+      {
+        "case_id": "14A_INSUFF_CAL_0",
+        "diagnosed_cause": "insufficient_calibration",
+        "diagnostic_fee_cc": 220,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "rank=13<79, null_dim=66, explicit_null_vec79=8192",
+        "true_cause": "insufficient_calibration"
+      },
+      {
+        "case_id": "14A_SEARCH_LIMIT_0",
+        "claimed_impossible_from_search_miss": false,
+        "diagnosed_cause": "search_limits",
+        "diagnostic_fee_cc": 252,
+        "epistemic_status": "PROVED",
+        "epistemic_status_before_deeper_probe": "HYPOTHESIS",
+        "proof_or_witness": "same_candidate_pool_cap1_cov=0.0000 -> cap12_cov=0.5000",
+        "true_cause": "search_limits"
+      },
+      {
+        "case_id": "14A_POOR_REP_0",
+        "diagnosed_cause": "poor_representation",
+        "diagnostic_fee_cc": 398,
+        "epistemic_status": "PROVED",
+        "paired_colliding_histories": [
+          0,
+          18
+        ],
+        "proof_or_witness": "same_hw_(1,1,4,2)_P0_cov=0.0000 < P4_cov=0.2500",
+        "true_cause": "poor_representation"
+      },
+      {
+        "case_id": "14A_HW_LIMIT_0",
+        "diagnosed_cause": "hardware_limits",
+        "diagnostic_fee_cc": 150,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "Lean 4 quad_xor_lin_all_1bit_linear_zero_certified: rank=3 quad-XOR-linear has 0 constant 1-bit halfspaces across all 4,095 nonzero masks",
+        "true_cause": "hardware_limits"
+      },
+      {
+        "case_id": "14A_FALSE_ASSUMP_0",
+        "diagnosed_cause": "false_assumptions",
+        "diagnostic_fee_cc": 290,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "inconsistent_channel_mask8=89 (Lean 4 cubic_3rd_difference_falsifies_rm2_promise)",
+        "true_cause": "false_assumptions"
+      },
+      {
+        "case_id": "14A_MODEL_DRIFT_0",
+        "diagnosed_cause": "model_drift",
+        "diagnostic_fee_cc": 155,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "paid_sentinel_u0: cal=0 != live=1",
+        "true_cause": "model_drift"
+      },
+      {
+        "case_id": "14A_INSUFF_CAL_1",
+        "diagnosed_cause": "insufficient_calibration",
+        "diagnostic_fee_cc": 220,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "rank=13<79, null_dim=66, explicit_null_vec79=8192",
+        "true_cause": "insufficient_calibration"
+      },
+      {
+        "case_id": "14A_SEARCH_LIMIT_1",
+        "claimed_impossible_from_search_miss": false,
+        "diagnosed_cause": "search_limits",
+        "diagnostic_fee_cc": 252,
+        "epistemic_status": "PROVED",
+        "epistemic_status_before_deeper_probe": "HYPOTHESIS",
+        "proof_or_witness": "same_candidate_pool_cap1_cov=0.0000 -> cap12_cov=0.1000",
+        "true_cause": "search_limits"
+      },
+      {
+        "case_id": "14A_POOR_REP_1",
+        "diagnosed_cause": "poor_representation",
+        "diagnostic_fee_cc": 398,
+        "epistemic_status": "PROVED",
+        "paired_colliding_histories": [
+          1,
+          0
+        ],
+        "proof_or_witness": "same_hw_(1,1,4,2)_P0_cov=0.0000 < P4_cov=0.2500",
+        "true_cause": "poor_representation"
+      },
+      {
+        "case_id": "14A_HW_LIMIT_1",
+        "diagnosed_cause": "hardware_limits",
+        "diagnostic_fee_cc": 150,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "Lean 4 quad_xor_lin_all_1bit_linear_zero_certified: rank=3 quad-XOR-linear has 0 constant 1-bit halfspaces across all 4,095 nonzero masks",
+        "true_cause": "hardware_limits"
+      },
+      {
+        "case_id": "14A_FALSE_ASSUMP_1",
+        "diagnosed_cause": "false_assumptions",
+        "diagnostic_fee_cc": 290,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "inconsistent_channel_mask8=77 (Lean 4 cubic_3rd_difference_falsifies_rm2_promise)",
+        "true_cause": "false_assumptions"
+      },
+      {
+        "case_id": "14A_MODEL_DRIFT_1",
+        "diagnosed_cause": "model_drift",
+        "diagnostic_fee_cc": 155,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "paid_sentinel_u0: cal=0 != live=1",
+        "true_cause": "model_drift"
+      },
+      {
+        "case_id": "14A_INSUFF_CAL_2",
+        "diagnosed_cause": "insufficient_calibration",
+        "diagnostic_fee_cc": 220,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "rank=13<79, null_dim=66, explicit_null_vec79=8192",
+        "true_cause": "insufficient_calibration"
+      },
+      {
+        "case_id": "14A_SEARCH_LIMIT_2",
+        "claimed_impossible_from_search_miss": false,
+        "diagnosed_cause": "search_limits",
+        "diagnostic_fee_cc": 252,
+        "epistemic_status": "PROVED",
+        "epistemic_status_before_deeper_probe": "HYPOTHESIS",
+        "proof_or_witness": "same_candidate_pool_cap1_cov=0.0000 -> cap12_cov=0.1000",
+        "true_cause": "search_limits"
+      },
+      {
+        "case_id": "14A_POOR_REP_2",
+        "diagnosed_cause": "poor_representation",
+        "diagnostic_fee_cc": 398,
+        "epistemic_status": "PROVED",
+        "paired_colliding_histories": [
+          2,
+          0
+        ],
+        "proof_or_witness": "same_hw_(1,1,4,2)_P0_cov=0.0000 < P4_cov=0.2500",
+        "true_cause": "poor_representation"
+      },
+      {
+        "case_id": "14A_HW_LIMIT_2",
+        "diagnosed_cause": "hardware_limits",
+        "diagnostic_fee_cc": 150,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "Lean 4 quad_xor_lin_all_1bit_linear_zero_certified: rank=3 quad-XOR-linear has 0 constant 1-bit halfspaces across all 4,095 nonzero masks",
+        "true_cause": "hardware_limits"
+      },
+      {
+        "case_id": "14A_FALSE_ASSUMP_2",
+        "diagnosed_cause": "false_assumptions",
+        "diagnostic_fee_cc": 290,
+        "epistemic_status": "PROVED",
+        "proof_or_witness": "inconsistent_channel_mask8=120 (Lean 4 cubic_3rd_difference_falsifies_rm2_promise)",
+        "true_cause": "false_assumptions"
+      },
+      {
+        "case_id": "14A_MODEL_DRIFT_2",
+        "diagnosed_cause": "model_drift",
+        "diagnostic_fee_cc": 120,
+        "epistemic_status": "HYPOTHESIS",
+        "proof_or_witness": "unprobed_output_mismatch_prior_to_sentinel_spend (kept as HYPOTHESIS)",
+        "true_cause": "model_drift"
+      }
+    ],
+    "correct_diagnoses": 18,
+    "hypothesis_count": 1,
+    "proved_count": 17,
+    "search_misses_falsely_claimed_impossible": 0,
+    "total_cases": 18
+  },
+  "work_package_14b_generate_methods_v1": {
+    "candidate_eval_vs_generator_change_shifted_16": {
+      "P0_12_cands_fee_144cc_mean_cov": 0.0,
+      "P0_36_cands_deeper_eval_fee_432cc_mean_cov": 0.0,
+      "P4_generator_change_plus_12_cands_fee_374cc_mean_cov": 0.23125
+    },
+    "dsl_tier_frozen": "V1_LINEAR_SUBSPACE_ONLY",
+    "programs_evaluated": [
+      {
+        "dev_ordinary_24_mean_cov_at_12_cands": 0.063802,
+        "dev_shifted_16_mean_cov_at_12_cands": 0.0,
+        "dsl_ast": [
+          "GRAD_AND_2DIFF",
+          "GLOBAL_RREF",
+          "BUILD_DESC_3_2_1",
+          "LINEAR_ONLY"
+        ],
+        "improves_shifted_over_P0": false,
+        "program_id": "P0_OLD_S13_RREF_DESC",
+        "proposal_and_compile_fee_cc": 0
+      },
+      {
+        "dev_ordinary_24_mean_cov_at_12_cands": 0.019531,
+        "dev_shifted_16_mean_cov_at_12_cands": 0.0,
+        "dsl_ast": [
+          "UNIT_12",
+          "IDENTITY",
+          "BUILD_ASC_1_2_3",
+          "LINEAR_ONLY"
+        ],
+        "improves_shifted_over_P0": false,
+        "program_id": "P1_UNIT_COORDS_ASC",
+        "proposal_and_compile_fee_cc": 230
+      },
+      {
+        "dev_ordinary_24_mean_cov_at_12_cands": 0.239583,
+        "dev_shifted_16_mean_cov_at_12_cands": 0.0,
+        "dsl_ast": [
+          "SECOND_DIFF_12",
+          "PER_CH_RREF",
+          "BUILD_2D_ONLY",
+          "LINEAR_ONLY"
+        ],
+        "improves_shifted_over_P0": false,
+        "program_id": "P2_SECOND_DIFF_RADICAL_ONLY",
+        "proposal_and_compile_fee_cc": 230
+      },
+      {
+        "dev_ordinary_24_mean_cov_at_12_cands": 0.386198,
+        "dev_shifted_16_mean_cov_at_12_cands": 0.0,
+        "dsl_ast": [
+          "FIRST_DIFF_12",
+          "PAIRWISE_XOR_CLOSURE",
+          "BUILD_DESC_3_2_1",
+          "LINEAR_ONLY"
+        ],
+        "improves_shifted_over_P0": false,
+        "program_id": "P3_PAIRWISE_XOR_GRAD",
+        "proposal_and_compile_fee_cc": 230
+      },
+      {
+        "dev_ordinary_24_mean_cov_at_12_cands": 0.565104,
+        "dev_shifted_16_mean_cov_at_12_cands": 0.23125,
+        "dsl_ast": [
+          "PARITY_AGREEMENT_512",
+          "COLLISION_AND_DIFF_CLOSURE",
+          "PER_CH_YIELD_3_2_1",
+          "LINEAR_ONLY"
+        ],
+        "improves_shifted_over_P0": true,
+        "program_id": "P4_COLLISION_FILTERED_AGREEMENT",
+        "proposal_and_compile_fee_cc": 230
+      },
+      {
+        "dev_ordinary_24_mean_cov_at_12_cands": 0.570833,
+        "dev_shifted_16_mean_cov_at_12_cands": 0.23125,
+        "dsl_ast": [
+          "PARITY_AGREEMENT_512",
+          "DIFF_CLOSURE_ONLY",
+          "PER_CH_YIELD_3_2_1",
+          "LINEAR_ONLY"
+        ],
+        "improves_shifted_over_P0": true,
+        "program_id": "P5_AGREEMENT_DIFF_CLOSURE_PURE",
+        "proposal_and_compile_fee_cc": 230
+      }
+    ],
+    "target_correction_or_cohort_encoded": false,
+    "unsuccessful_programs_logged_with_fees": [
+      {
+        "dev_ordinary_24_mean_cov_at_12_cands": 0.019531,
+        "dev_shifted_16_mean_cov_at_12_cands": 0.0,
+        "dsl_ast": [
+          "UNIT_12",
+          "IDENTITY",
+          "BUILD_ASC_1_2_3",
+          "LINEAR_ONLY"
+        ],
+        "improves_shifted_over_P0": false,
+        "program_id": "P1_UNIT_COORDS_ASC",
+        "proposal_and_compile_fee_cc": 230
+      },
+      {
+        "dev_ordinary_24_mean_cov_at_12_cands": 0.239583,
+        "dev_shifted_16_mean_cov_at_12_cands": 0.0,
+        "dsl_ast": [
+          "SECOND_DIFF_12",
+          "PER_CH_RREF",
+          "BUILD_2D_ONLY",
+          "LINEAR_ONLY"
+        ],
+        "improves_shifted_over_P0": false,
+        "program_id": "P2_SECOND_DIFF_RADICAL_ONLY",
+        "proposal_and_compile_fee_cc": 230
+      },
+      {
+        "dev_ordinary_24_mean_cov_at_12_cands": 0.386198,
+        "dev_shifted_16_mean_cov_at_12_cands": 0.0,
+        "dsl_ast": [
+          "FIRST_DIFF_12",
+          "PAIRWISE_XOR_CLOSURE",
+          "BUILD_DESC_3_2_1",
+          "LINEAR_ONLY"
+        ],
+        "improves_shifted_over_P0": false,
+        "program_id": "P3_PAIRWISE_XOR_GRAD",
+        "proposal_and_compile_fee_cc": 230
+      }
+    ]
+  },
+  "work_package_14c_learn_priorities": {
+    "disclosed_advantage_and_cost": {
+      "billed_in_14g_ledger_as": "deciding:priority_score (2 centicredits per scored candidate)",
+      "full_4096_bitplane_eval_us_per_candidate": 45.441,
+      "priority_feature_scoring_us_per_candidate": 5.732,
+      "speedup_ratio_feature_vs_eval": 7.93
+    },
+    "heldout_machines": 24,
+    "learned_priority_weights_8": [
+      0.048564,
+      0.0,
+      -0.048455,
+      -0.064045,
+      0.241592,
+      0.103127,
+      0.07989,
+      0.268522
+    ],
+    "mean_weighted_coverage_by_eval_budget_K": {
+      "K=16": {
+        "fixed_default_order": 0.108333,
+        "learned_priority_ranker": 0.381771,
+        "randomized_order": 0.334896,
+        "shuffled_return_learned_control": 0.089063,
+        "strong_human_heuristic_control": 0.366146
+      },
+      "K=2": {
+        "fixed_default_order": 0.0,
+        "learned_priority_ranker": 0.235417,
+        "randomized_order": 0.089583,
+        "shuffled_return_learned_control": 0.007292,
+        "strong_human_heuristic_control": 0.089583
+      },
+      "K=4": {
+        "fixed_default_order": 0.002083,
+        "learned_priority_ranker": 0.333854,
+        "randomized_order": 0.194271,
+        "shuffled_return_learned_control": 0.038021,
+        "strong_human_heuristic_control": 0.142708
+      },
+      "K=8": {
+        "fixed_default_order": 0.002083,
+        "learned_priority_ranker": 0.375521,
+        "randomized_order": 0.260937,
+        "shuffled_return_learned_control": 0.063021,
+        "strong_human_heuristic_control": 0.186458
+      }
+    },
+    "paired_search_space_enforced": true,
+    "shuffled_control_weights_8": [
+      0.069044,
+      0.0,
+      -0.005136,
+      0.008226,
+      0.056219,
+      0.042258,
+      -0.024814,
+      0.062305
+    ]
+  },
+  "work_package_14d_part1_preextension_negative_result": {
+    "break1_sparse_subflat_aliasing_bad_decision": {
+      "calibration_probes": 46,
+      "machines": 12,
+      "sample_nullspace_impossibility_witnesses": [
+        {
+          "machine_id": "S14_DEV_ORD_00",
+          "witness": {
+            "kind": "RECORD_COLLISION",
+            "u0": 0,
+            "u1": 16
+          }
+        },
+        {
+          "machine_id": "S14_DEV_ORD_01",
+          "witness": {
+            "kind": "RECORD_COLLISION",
+            "u0": 0,
+            "u1": 16
+          }
+        }
+      ],
+      "subflat_aligned_decision_sound_cov_mean": 0.0,
+      "unguarded_off_subflat_decision_sound_cov_mean": 0.0,
+      "zero_calibration_residual_machines": 12
+    },
+    "break2_v1_linear_language_insufficiency_negative_result_PRE_EXTENSION": {
+      "certifiable_impossibility_witness": "Lean 4 Theorem 5 (bent6_all_1bit_and_2bit_linear_zero_certified): rank-6 Witt-index-3 bent quadratic (x0&x1)^(x2&x3)^(x4&x5) has 0 constant cells across ALL 63 1-bit linear subspaces and ALL 651 2-bit linear subspaces (2,604 affine 2-flats) of GF(2)^6.",
+      "cohort_id": "S14_14D_PRE_EXTENSION_BENT6_COHORT_V1",
+      "dsl_v1_programs_tested": [
+        "P0_OLD_S13_RREF_DESC",
+        "P1_UNIT_COORDS_ASC",
+        "P2_SECOND_DIFF_RADICAL_ONLY",
+        "P3_PAIRWISE_XOR_GRAD",
+        "P4_COLLISION_FILTERED_AGREEMENT",
+        "P5_AGREEMENT_DIFF_CLOSURE_PURE"
+      ],
+      "isolated_worker_v1_always_improve_under_dear_retention_mean_cov": 0.0,
+      "machines": 24,
+      "max_certified_coverage_across_all_v1_programs_at_R_le_2": 0.0,
+      "nonlinear_v2_primitives_added_yet": false,
+      "rm2_79probe_exact_4096_fit_machines": 24,
+      "status": "HONEST_NEGATIVE_RESULT_PRESERVED_BEFORE_ADDING_NONLINEAR_COLLECTOR_PRIMITIVE"
+    }
+  }
+}

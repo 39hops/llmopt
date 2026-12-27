@@ -1,0 +1,61 @@
+{
+  "dsl_tier": "V1_LINEAR_SUBSPACE_ONLY",
+  "dsl_v1_programs": [
+    [
+      "P0_OLD_S13_RREF_DESC",
+      "GRAD_AND_2DIFF",
+      "GLOBAL_RREF",
+      "BUILD_DESC_3_2_1",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P1_UNIT_COORDS_ASC",
+      "UNIT_12",
+      "IDENTITY",
+      "BUILD_ASC_1_2_3",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P2_SECOND_DIFF_RADICAL_ONLY",
+      "SECOND_DIFF_12",
+      "PER_CH_RREF",
+      "BUILD_2D_ONLY",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P3_PAIRWISE_XOR_GRAD",
+      "FIRST_DIFF_12",
+      "PAIRWISE_XOR_CLOSURE",
+      "BUILD_DESC_3_2_1",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P4_COLLISION_FILTERED_AGREEMENT",
+      "PARITY_AGREEMENT_512",
+      "COLLISION_AND_DIFF_CLOSURE",
+      "PER_CH_YIELD_3_2_1",
+      "LINEAR_ONLY"
+    ],
+    [
+      "P5_AGREEMENT_DIFF_CLOSURE_PURE",
+      "PARITY_AGREEMENT_512",
+      "DIFF_CLOSURE_ONLY",
+      "PER_CH_YIELD_3_2_1",
+      "LINEAR_ONLY"
+    ]
+  ],
+  "heldout_14f_14g_test_cohorts_drawn_yet": false,
+  "learned_priority_weights_8": [
+    0.0485636512,
+    0.0,
+    -0.0484548487,
+    -0.0640447948,
+    0.2415918539,
+    0.1031272319,
+    0.0798903773,
+    0.2685222175
+  ],
+  "s14_reference_findings_explorer_or_replay_opened": false,
+  "schema": "synthesis14_commit1_frozen_dsl_v1_and_priority_v1",
+  "v2_nonlinear_extension_unlocked_yet": false
+}
